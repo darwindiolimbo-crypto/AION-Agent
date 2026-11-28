@@ -71,7 +71,7 @@ def show_help():
 /edit <episode_folder> Compile episode scenes
 /package <episode_folder> Add opening and closing cards
 /logs                 Show recent logs
-/youtube-upload <file> Upload a video after exact approval (private)
+/youtube-upload <file> Upload a video after exact approval (public)
 /youtube-uploads        List recent channel uploads
 /youtube-publish <id>   Publish an existing video after approval
 /shell <command>      Approved shell execution
@@ -255,23 +255,23 @@ def youtube_upload_command(argument):
     print("Title:", title)
     print("Category ID:", category_id)
     print("Tags:", ", ".join(tags) if tags else "(none)")
-    print("Visibility: PRIVATE")
+    print("Visibility: PUBLIC")
     print("Description:", description or "(none)")
-    if input('Type UPLOAD to approve this exact upload: ').strip() != "UPLOAD":
+    if input('Type UPLOAD to approve uploading this exact video PUBLIC: ').strip() != "UPLOAD":
         print("Upload cancelled. No video was sent.")
         return
     try:
         result = upload_video_file(
             file_path=file_path, title=title, description=description,
-            category_id=category_id, tags=tags, privacy_status="private",
+            category_id=category_id, tags=tags, privacy_status="public",
             department="youtube_publisher", approved=True,
         )
         video_id = result.get("id", "unknown")
         print("\nUPLOAD COMPLETE")
         print("Video ID:", video_id)
-        print("Visibility: PRIVATE")
-        print("The video has not been published.")
-        log("YouTube private video upload completed: " + video_id)
+        print("Visibility: PUBLIC")
+        print("The video is publicly visible.")
+        log("YouTube public video upload completed: " + video_id)
     except Exception as error:
         print("YouTube upload failed:", error)
         log("YouTube upload failed: " + str(error))
