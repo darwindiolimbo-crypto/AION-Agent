@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "provider": "youtube",
+  "oauth_scopes": {
+    "channel_read": "https://www.googleapis.com/auth/youtube.readonly",
+    "video_upload": "https://www.googleapis.com/auth/youtube.upload",
+    "video_comment_caption_management": "https://www.googleapis.com/auth/youtube.force-ssl",
+    "analytics_read": "https://www.googleapis.com/auth/yt-analytics.readonly"
+  },
+  "departments": {
+    "youtube_account_manager": {
+      "read": ["channel_read", "analytics_read", "video_comment_caption_management"],
+      "write": ["video_comment_caption_management"],
+      "delete": ["video_comment_caption_management"],
+      "requires_human_approval": ["write", "delete", "account_settings"]
+    },
+    "youtube_publisher": {
+      "read": ["channel_read", "analytics_read"],
+      "write": ["video_upload", "video_comment_caption_management"],
+      "delete": [],
+      "requires_human_approval": ["upload", "publish", "schedule", "edit_metadata", "set_thumbnail"]
+    }
+  },
+  "safety": {
+    "no_auto_delete": true,
+    "no_auto_publish_without_approval": true,
+    "no_auto_comment_or_reply_without_approval": true,
+    "oauth_token_is_shared_scope_union_not_per_department": true
+  }
+}
