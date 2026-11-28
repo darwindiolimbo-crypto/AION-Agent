@@ -1,0 +1,57 @@
+name: AION Cloud Worker
+
+on:
+  schedule:
+    # Four short runs daily, offset from the top of the hour.
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aion-cloud-worker
+  cancel-in-progress: false
+
+jobs:
+  process-one-task:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out AION
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run one free-first AION task
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          AION_ALLOW_PAID: "false"
+          AION_OPENROUTER_MODEL: "openrouter/free"
+        run: python cloud_worker.py
+
+      - name: Save task report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aion-task-reports-${{ github.run_number }}
+          path: reports/
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Commit task state and report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/tasks.json reports/
+          if ! git diff --cached --quiet; then
+            git commit -m "AION cloud worker: save task report"
+            git push
+          else
+            echo "No task state or report changes to commit."
+          fi
