@@ -15,7 +15,7 @@ class TimeConfigTests(unittest.TestCase):
     def test_operating_timezone_is_manila(self):
         self.assertEqual(APP_TIMEZONE_NAME, "Asia/Manila")
         self.assertEqual(local_now().utcoffset(), timedelta(hours=8))
-        self.assertEqual(APP_TIMEZONE.utcoffset(None), timedelta(hours=8))
+        self.assertEqual(datetime(2026, 11, 29, 12, tzinfo=APP_TIMEZONE).utcoffset(), timedelta(hours=8))
 
     def test_utc_timestamp_converts_to_manila(self):
         value = datetime(2026, 11, 28, 20, 17, tzinfo=timezone.utc)
