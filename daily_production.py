@@ -81,15 +81,63 @@ def build_episode(date_label, episode_number):
         "\n\nEDIT PLAN:\n" + editor
     )
 
+    metadata = run_role(
+        "SEO Specialist",
+        "Prepare a complete proposed YouTube metadata package based on the actual "
+        "script and four-part storyboard: title (1-100 characters), accurate "
+        "description, relevant comma-separated tags, numeric YouTube category ID, "
+        "and a detailed thumbnail brief. Do not claim a thumbnail image exists; "
+        "provide a production brief. Finish with DECISION: APPROVED or "
+        "DECISION: REVISIONS REQUIRED.\n\nSCRIPT:\n" + script +
+        "\n\nSTORYBOARD:\n" + storyboard
+    )
+
+    story_review = run_role(
+        "Story and Continuity Editor",
+        "Independently compare the proposed metadata against the actual script and "
+        "four-part storyboard. Check title/description accuracy, tag relevance, "
+        "category ID validity as a numeric ID, and thumbnail truthfulness. Finish "
+        "with DECISION: APPROVED or DECISION: REVISIONS REQUIRED.\n\nMETADATA:\n" +
+        metadata + "\n\nSCRIPT:\n" + script + "\n\nSTORYBOARD:\n" + storyboard
+    )
+
+    growth_review = run_role(
+        "Audience Growth Agent",
+        "Independently review the proposed title, description, tags and thumbnail "
+        "brief for audience relevance, clarity, discoverability and honesty. Do not "
+        "recommend misleading clickbait or keyword stuffing. Finish with DECISION: "
+        "APPROVED or DECISION: REVISIONS REQUIRED.\n\nMETADATA:\n" + metadata
+    )
+
+    approvals = {
+        "child_safety_reviewer": "approved" if "PASS" in safety.upper()
+            and "REVISIONS REQUIRED" not in safety.upper() else "revisions_required",
+        "seo_specialist": "approved" if "DECISION: APPROVED" in metadata.upper()
+            else "revisions_required",
+        "story_editor": "approved" if "DECISION: APPROVED" in story_review.upper()
+            else "revisions_required",
+        "audience_growth_agent": "approved" if "DECISION: APPROVED" in growth_review.upper()
+            else "revisions_required",
+    }
+    metadata_gate = (
+        "AGENT REVIEWS PASSED" if all(value == "approved" for value in approvals.values())
+        else "REVISIONS REQUIRED"
+    )
+
     return (
         header + "\n## 1. Scriptwriter Output\n\n" + script +
         "\n\n## 2. Storyboard / Scene Producer Output\n\n" + storyboard +
         "\n\n## 3. Video Editor Output\n\n" + editor +
         "\n\n## 4. Child Safety / Quality Review\n\n" + safety +
+        "\n\n## 5. SEO Metadata Package\n\n" + metadata +
+        "\n\n## 6. Story / Metadata Review\n\n" + story_review +
+        "\n\n## 7. Audience Growth Metadata Review\n\n" + growth_review +
+        "\n\n## Agent Review Gate: " + metadata_gate + "\n\n" +
+        json.dumps(approvals, indent=2) +
         "\n\n## Final Gate\n\n"
         "- This pack contains four planned parts, not rendered video files.\n"
-        "- A human must review safety findings and all generated assets.\n"
-        "- AION must not upload or publish without exact human approval.\n"
+        "- Agent metadata reviews are recorded above; the final upload approval record must be bound to the exact rendered MP4 and exact metadata hashes.\n"
+        "- No upload is allowed if any required specialist review is missing or rejected.\n"
     )
 
 
