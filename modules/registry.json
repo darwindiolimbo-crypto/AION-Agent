@@ -83,6 +83,25 @@
         "child_safety_reviewer"
       ],
       "status": "initialized"
+    },
+    "weekly_music": {
+      "enabled": true,
+      "roles": [
+        "music_chart_researcher",
+        "music_rights_clearance",
+        "lyric_video_producer"
+      ],
+      "cadence": "weekly",
+      "scope": {
+        "local_chart": "Philippines",
+        "international_chart": "Global"
+      },
+      "handoff": {
+        "publisher": "youtube_publisher",
+        "account_manager": "youtube_account_manager"
+      },
+      "rights_gate": "Do not produce or publish a lyric video unless both master recording and composition/lyrics synchronization rights are documented.",
+      "status": "initialized"
     }
   }
 }
