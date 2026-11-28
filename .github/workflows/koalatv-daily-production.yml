@@ -1,0 +1,55 @@
+name: KoalaTV Daily Production Planner
+
+on:
+  schedule:
+    # 08:17 Asia/Manila (00:17 UTC), every day.
+    - cron: "17 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: koalatv-daily-production
+  cancel-in-progress: false
+
+jobs:
+  create-two-episode-packs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out AION
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Generate two four-part episode packs with free AI
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          AION_ALLOW_PAID: "false"
+          AION_OPENROUTER_MODEL: "openrouter/free"
+        run: python daily_production.py
+
+      - name: Save production pack artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: koalatv-daily-production-${{ github.run_number }}
+          path: production/daily/
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Commit production pack
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f production/daily/
+          if ! git diff --cached --quiet; then
+            git commit -m "KoalaTV: daily two-episode production pack"
+            git push
+          else
+            echo "No new production pack to commit."
+          fi
