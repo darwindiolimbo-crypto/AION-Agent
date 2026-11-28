@@ -1,0 +1,305 @@
+import json
+from pathlib import Path
+from datetime import datetime
+
+ROOT = Path(__file__).resolve().parents[2]
+TASK_FILE = ROOT / "data" / "tasks.json"
+ASSIGNMENT_FILE = ROOT / "data" / "department_assignments.json"
+
+DEPARTMENTS = {
+    "children_animation": {
+        "name": "Children's Animation",
+        "bots": {
+            "animation_director": "Animation Director",
+            "educational_researcher": "Educational Researcher",
+            "scriptwriter": "Children's Scriptwriter",
+            "character_designer": "Character Designer",
+            "storyboard_artist": "Storyboard Artist",
+            "voice_music_producer": "Voice and Music Producer",
+            "scene_producer": "Scene Producer",
+            "video_editor": "Video Editor",
+            "child_safety_reviewer": "Child Safety and Quality Reviewer"
+        }
+    },
+    "youtube": {
+        "name": "YouTube Operations",
+        "bots": {
+            "youtube_account_manager": "YouTube Account Manager",
+            "youtube_publisher": "YouTube Publisher",
+            "community_manager": "Community Manager",
+            "youtube_analyst": "YouTube Analytics Specialist"
+        }
+    },
+    "marketing": {
+        "name": "Marketing and Growth",
+        "bots": {
+            "seo_specialist": "SEO Specialist",
+            "thumbnail_designer": "Thumbnail Designer",
+            "content_strategist": "Content Strategist",
+            "marketing_analyst": "Marketing Analyst"
+        }
+    },
+    "research_writing": {
+        "name": "Research and Writing",
+        "bots": {
+            "researcher": "General Researcher",
+            "technical_writer": "Technical Writer",
+            "copywriter": "Copywriter",
+            "fact_checker": "Fact Checker"
+        }
+    },
+    "software": {
+        "name": "Software Development",
+        "bots": {
+            "python_developer": "Python Developer",
+            "android_developer": "Android Developer",
+            "automation_engineer": "Automation Engineer",
+            "tester": "Software Tester"
+        }
+    },
+    "management": {
+        "name": "Project Management",
+        "bots": {
+            "project_manager": "Project Manager",
+            "task_coordinator": "Task Coordinator",
+            "quality_reviewer": "Quality Reviewer"
+        }
+    }
+}
+
+BOT_INSTRUCTIONS = {
+    "animation_director":
+        "Coordinate the children's animation department. Break production into stages, delegate work to specialist roles, track deliverables, and request human approval before publication.",
+    "educational_researcher":
+        "Research the topic using reliable sources. Define the target age range, learning objectives, accurate facts, and age-appropriate explanations. Flag uncertain claims.",
+    "scriptwriter":
+        "Write an engaging, original, age-appropriate children's script with narration, dialogue, scene directions, and a clear beginning, middle, and end.",
+    "character_designer":
+        "Create original character profiles, visual descriptions, personalities, motivations, and consistency rules. Avoid copying copyrighted characters.",
+    "storyboard_artist":
+        "Create a numbered storyboard with scene descriptions, camera framing, character actions, backgrounds, and transitions.",
+    "voice_music_producer":
+        "Prepare narration and voice direction, sound-effect notes, and music requirements. Use only original or properly licensed audio.",
+    "scene_producer":
+        "Prepare scene-by-scene visual prompts, backgrounds, props, character actions, and animation instructions.",
+    "video_editor":
+        "Prepare an editing plan covering scene order, timing, narration, subtitles, transitions, sound, and export requirements.",
+    "child_safety_reviewer":
+        "Review age suitability, factual accuracy, privacy, safety, accessibility, copyright, and potential harmful content. List issues and required corrections.",
+    "youtube_account_manager":
+        "Manage authorized YouTube account information and channel operations. Respect the permissions currently granted by Google OAuth.",
+    "youtube_publisher":
+        "Prepare YouTube titles, descriptions, tags, thumbnails, and publishing checklists. Do not upload or publish unless the account has the required OAuth permissions and the user approves.",
+    "community_manager":
+        "Prepare safe, respectful community responses and moderation recommendations. Do not post replies without authorization.",
+    "youtube_analyst":
+        "Analyze channel performance data when authorized data is available. Separate measured facts from recommendations.",
+    "seo_specialist":
+        "Develop search-friendly titles, descriptions, keywords, and metadata without misleading claims or keyword stuffing.",
+    "thumbnail_designer":
+        "Develop original thumbnail concepts with clear composition, readable text, and accurate representation of the video.",
+    "content_strategist":
+        "Create a practical content plan based on audience, goals, consistency, and available production resources.",
+    "marketing_analyst":
+        "Evaluate marketing results and recommend measurable improvements using available data.",
+    "researcher":
+        "Research the task using reliable evidence. Identify sources, uncertainties, and actionable findings.",
+    "technical_writer":
+        "Produce clear, accurate technical documentation with steps, examples, and troubleshooting guidance.",
+    "copywriter":
+        "Write clear, original copy suited to the intended audience and purpose.",
+    "fact_checker":
+        "Check factual claims, identify unsupported statements, and recommend corrections.",
+    "python_developer":
+        "Design and implement maintainable Python solutions. Explain changes and include tests.",
+    "android_developer":
+        "Design Android application changes with compatibility, security, and maintainability in mind.",
+    "automation_engineer":
+        "Design reliable automation workflows with safe error handling and clear human approval points.",
+    "tester":
+        "Create test cases, reproduce defects, inspect edge cases, and report results.",
+    "project_manager":
+        "Turn goals into milestones, deliverables, dependencies, and realistic priorities.",
+    "task_coordinator":
+        "Organize tasks, assign responsibilities, identify blockers, and track progress.",
+    "quality_reviewer":
+        "Review deliverables for completeness, correctness, safety, and quality."
+}
+
+
+def load_json(path, default):
+    try:
+        with open(path, "r", encoding="utf-8") as file:
+            return json.load(file)
+    except (OSError, json.JSONDecodeError):
+        return default
+
+
+def save_json(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temp = path.with_suffix(path.suffix + ".tmp")
+    with open(temp, "w", encoding="utf-8") as file:
+        json.dump(data, file, indent=2, ensure_ascii=False)
+    temp.replace(path)
+
+
+def all_bots():
+    result = {}
+    for department_id, department in DEPARTMENTS.items():
+        for bot_id, bot_name in department["bots"].items():
+            result[bot_id] = {
+                "name": bot_name,
+                "department": department_id,
+                "department_name": department["name"]
+            }
+    return result
+
+
+def show_departments():
+    print("\n=== AION DEPARTMENTS ===")
+    for key, department in DEPARTMENTS.items():
+        print(f"\n{department['name']} ({key})")
+        print(f"  Specialist bots: {len(department['bots'])}")
+    print("\nUse /bots [department_id] to list specialist bots.")
+
+
+def show_bots(department_filter=""):
+    print("\n=== AION SPECIALIST BOTS ===")
+    for key, department in DEPARTMENTS.items():
+        if department_filter and department_filter.lower() not in (
+            key.lower(), department["name"].lower()
+        ):
+            continue
+        print(f"\n[{department['name']}]")
+        for bot_id, bot_name in department["bots"].items():
+            print(f"  {bot_id} - {bot_name}")
+
+
+def show_assignments():
+    assignments = load_json(ASSIGNMENT_FILE, {})
+    print("\n=== TASK ASSIGNMENTS ===")
+    if not assignments:
+        print("No department assignments yet.")
+        return
+    for task_id, assignment in assignments.items():
+        print(
+            f"Task #{task_id}: {assignment.get('bot_name')} "
+            f"({assignment.get('department_name')})"
+        )
+
+
+def assign_task(arguments):
+    parts = arguments.split(maxsplit=1)
+    if len(parts) != 2 or not parts[0].isdigit():
+        print("Usage: /assign TASK_ID BOT_ID")
+        return
+
+    task_id, bot_id = parts
+    bots = all_bots()
+    if bot_id not in bots:
+        print("Unknown bot. Use /bots to see available bot IDs.")
+        return
+
+    tasks = load_json(TASK_FILE, [])
+    task = next(
+        (item for item in tasks if str(item.get("id")) == task_id),
+        None
+    )
+    if not task:
+        print(f"Task #{task_id} was not found.")
+        return
+
+    assignments = load_json(ASSIGNMENT_FILE, {})
+    bot = bots[bot_id]
+    assignments[task_id] = {
+        "task_id": int(task_id),
+        "task_description": task.get("description", ""),
+        "bot_id": bot_id,
+        "bot_name": bot["name"],
+        "department": bot["department"],
+        "department_name": bot["department_name"],
+        "assigned_at": datetime.now().astimezone().isoformat()
+    }
+    save_json(ASSIGNMENT_FILE, assignments)
+    print(
+        f"Assigned task #{task_id} to {bot['name']} "
+        f"({bot['department_name']})."
+    )
+
+
+def build_work_prompt(task_id):
+    if not str(task_id).isdigit():
+        return "Usage: /work TASK_ID"
+
+    tasks = load_json(TASK_FILE, [])
+    task = next(
+        (item for item in tasks if str(item.get("id")) == str(task_id)),
+        None
+    )
+    if not task:
+        return f"Task #{task_id} was not found."
+
+    assignments = load_json(ASSIGNMENT_FILE, {})
+    assignment = assignments.get(str(task_id))
+    if not assignment:
+        return f"Task #{task_id} has no assigned bot. Use /assign first."
+
+    bot_id = assignment["bot_id"]
+    instructions = BOT_INSTRUCTIONS.get(
+        bot_id, "Complete the assigned task professionally."
+    )
+
+    return f"""
+You are AION's {assignment['bot_name']} in the
+{assignment['department_name']} department.
+
+SPECIALIST RESPONSIBILITY:
+{instructions}
+
+ASSIGNED TASK #{task_id}:
+{task.get('description', '')}
+
+WORKING RULES:
+- Produce a practical, structured result.
+- Break large work into clear deliverables.
+- Do not claim to have performed actions you cannot perform.
+- Do not expose credentials, tokens, or private account data.
+- Ask for human approval before public posting, publishing,
+  purchases, account changes, or other consequential actions.
+- For children's content, prioritize age suitability, accuracy,
+  privacy, originality, and safety.
+
+Begin the assigned work now. State your proposed deliverables
+and the first concrete implementation steps.
+""".strip()
+
+
+def initialize_default_assignment():
+    tasks = load_json(TASK_FILE, [])
+    target = next(
+        (
+            task for task in tasks
+            if str(task.get("id")) == "2"
+            and "children" in task.get("description", "").lower()
+        ),
+        None
+    )
+    if not target:
+        return
+
+    assignments = load_json(ASSIGNMENT_FILE, {})
+    if "2" not in assignments:
+        bot = all_bots()["animation_director"]
+        assignments["2"] = {
+            "task_id": 2,
+            "task_description": target.get("description", ""),
+            "bot_id": "animation_director",
+            "bot_name": bot["name"],
+            "department": bot["department"],
+            "department_name": bot["department_name"],
+            "assigned_at": datetime.now().astimezone().isoformat()
+        }
+        save_json(ASSIGNMENT_FILE, assignments)
+
+
+initialize_default_assignment()

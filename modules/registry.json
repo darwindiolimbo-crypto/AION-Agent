@@ -1,0 +1,88 @@
+{
+  "agent": "AION",
+  "version": "0.2.0",
+  "departments": {
+    "brain": {
+      "enabled": true,
+      "providers": [
+        "groq",
+        "openrouter",
+        "gemini",
+        "openai"
+      ],
+      "status": "configured"
+    },
+    "account_manager": {
+      "enabled": true,
+      "capabilities": [
+        "account_connections",
+        "upload",
+        "share",
+        "comment_moderation",
+        "comment_reply"
+      ],
+      "status": "planned"
+    },
+    "prompt_maker": {
+      "enabled": true,
+      "capabilities": [
+        "story",
+        "scene",
+        "image",
+        "video",
+        "voice"
+      ],
+      "status": "planned"
+    },
+    "producer": {
+      "enabled": true,
+      "capabilities": [
+        "script",
+        "voiceover",
+        "audio",
+        "assets"
+      ],
+      "status": "planned"
+    },
+    "video_editor": {
+      "enabled": true,
+      "capabilities": [
+        "animation",
+        "subtitles",
+        "render",
+        "export"
+      ],
+      "status": "planned"
+    },
+    "publisher": {
+      "enabled": true,
+      "capabilities": [
+        "upload",
+        "schedule",
+        "share",
+        "analytics"
+      ],
+      "status": "planned"
+    },
+    "moderation": {
+      "enabled": true,
+      "require_review_for_children_content": true,
+      "status": "planned"
+    },
+    "children_animation": {
+      "enabled": true,
+      "roles": [
+        "animation_director",
+        "educational_researcher",
+        "scriptwriter",
+        "character_designer",
+        "storyboard_artist",
+        "voice_music_producer",
+        "scene_producer",
+        "video_editor",
+        "child_safety_reviewer"
+      ],
+      "status": "initialized"
+    }
+  }
+}

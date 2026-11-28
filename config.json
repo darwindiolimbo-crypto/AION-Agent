@@ -1,0 +1,8 @@
+{
+  "agent_name": "AION",
+  "timezone": "Asia/Singapore",
+  "heartbeat_seconds": 30,
+  "max_tasks": 5,
+  "auto_restart": true,
+  "require_approval_for_shell": true
+}
