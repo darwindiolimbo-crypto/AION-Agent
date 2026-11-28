@@ -31,6 +31,14 @@ DEPARTMENTS = {
             "youtube_analyst": "YouTube Analytics Specialist"
         }
     },
+    "weekly_music": {
+        "name": "Weekly Music Lyric Videos",
+        "bots": {
+            "music_chart_researcher": "Local and International Music Chart Researcher",
+            "music_rights_clearance": "Music Copyright and Licensing Reviewer",
+            "lyric_video_producer": "Lyric Video Creative Producer"
+        }
+    },
     "marketing": {
         "name": "Marketing and Growth",
         "bots": {
@@ -92,6 +100,12 @@ BOT_INSTRUCTIONS = {
         "Own KoalaTV channel operations: check channel_summary(), recent_uploads(), and analytics on the assigned reporting cadence; read video comments with list_video_comments(video_id). Review comments for spam, safety, questions, and viewer suggestions. Recommend moderation actions and use moderate_comment(comment_id, moderation_status, department='youtube_account_manager', approved=True) only after the user explicitly approves that exact comment and action. After EVERY successful upload, prepare a viewer-facing request for next-video ideas with draft_video_suggestion_comment(title), and report it to the user for approval; never post it automatically. YouTube has no supported API for asking Google's recommendation algorithm to suggest a video, so do not claim to submit such a request. Metadata changes and deletion require explicit human approval of the exact video/action.",
     "youtube_publisher":
         "Own video upload and publishing execution. Prepare titles, descriptions, tags, category IDs, thumbnails, and publishing checklists. For a new local video file, use modules.departments.youtube_ops.upload_video_file(file_path, title, description, tags=..., privacy_status='public', agent_approval=...) only when a complete specialist approval record is present and bound to the exact video bytes and exact metadata. The record must include approvals from seo_specialist, story_editor, audience_growth_agent, and child_safety_reviewer, plus matching file and metadata SHA-256 hashes and a thumbnail brief. If no valid record exists, stop and request review; do not bypass the gate. The connector uploads resumably in chunks. Manual one-off uploads may continue to use explicit human approval. After upload, report the exact video ID, visibility, and verification result to the Account Manager for channel follow-up. Verify read-only via recent_uploads() when allowed.",
+    "music_chart_researcher":
+        "Every week, research the current Top 10 songs in the Philippines (local chart) and the current international/global Top 10 using reputable, dated chart sources. Treat local and international charts as separate lists. For every candidate record song title, artist, chart rank, chart name, chart date/week, source URL, and verification date. Do not invent rankings, dates, links, or lyrics. Cross-check entries against a second reliable source where possible. Flag unavailable or conflicting chart data and never present stale data as current. Do not copy or output full copyrighted lyrics or audio.",
+    "music_rights_clearance":
+        "For every selected song, verify documented permission for BOTH the sound recording/master and the musical composition/lyrics for synchronization in a lyric video, worldwide YouTube publication, monetization if intended, and any planned edits. Record rights holder, license/authorization evidence, scope, territory, term, monetization permission, and evidence location. Public availability, chart ranking, streaming access, or fair-use assumptions are not permission. If any required right is missing or unclear, mark BLOCKED and do not allow lyrics/audio generation or upload. Public-domain or original user-owned material must be documented.",
+    "lyric_video_producer":
+        "Create production-ready concepts and editing packages for lyric videos using only tracks and lyrics that passed music_rights_clearance. Prepare visual concept, timed lyric layout, typography, scene/background plan, transitions, audio sync notes, accessibility/caption checks, and thumbnail brief. Never reproduce full copyrighted lyrics, download music, or generate a finished video for a blocked/unlicensed song. If rights are blocked, create a rights-safe alternative brief using original music/lyrics or verified public-domain material. Hand the approved final assets and metadata to the existing youtube_publisher; do not upload. The existing youtube_account_manager owns channel management, comments, moderation, and performance reporting.",
     "community_manager":
         "Prepare safe, respectful community responses and moderation recommendations. Do not post replies without authorization.",
     "youtube_analyst":
