@@ -1,13 +1,20 @@
 """Centralized AION timekeeping.
 
 Store timestamps in UTC. Convert to Asia/Manila only for schedules and display.
+Termux and some minimal Python installs omit the IANA timezone database. The
+Philippines currently uses UTC+08:00 year-round, so a fixed-offset fallback
+keeps AION's Manila clock usable when zoneinfo data is unavailable.
 """
-from datetime import datetime, timezone
-from zoneinfo import ZoneInfo
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 UTC = timezone.utc
 APP_TIMEZONE_NAME = "Asia/Manila"
-APP_TIMEZONE = ZoneInfo(APP_TIMEZONE_NAME)
+
+try:
+    APP_TIMEZONE = ZoneInfo(APP_TIMEZONE_NAME)
+except ZoneInfoNotFoundError:
+    APP_TIMEZONE = timezone(timedelta(hours=8), name=APP_TIMEZONE_NAME)
 
 
 def utc_now():
@@ -30,7 +37,6 @@ def to_local(value):
 def next_production_date(now=None):
     """Return the next Manila calendar date for the evening production run."""
     current = to_local(now) if now is not None else local_now()
-    from datetime import timedelta
     return (current + timedelta(days=1)).date()
 
 
