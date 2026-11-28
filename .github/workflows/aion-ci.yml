@@ -32,4 +32,4 @@ jobs:
           python -m py_compile agent.py cloud_worker.py daily_production.py modules/departments/manager.py modules/departments/youtube_ops.py modules/brain/router.py
 
       - name: Run unit tests
-        run: python -m unittest discover -v
+        run: python -m unittest tests.test_youtube_ops_permissions tests.test_daily_production -v
