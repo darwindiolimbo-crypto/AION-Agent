@@ -129,13 +129,13 @@ def _require_write(department, scope_key, approval, action):
 
 
 def upload_video_file(file_path, title, description="", category_id="22",
-                      tags=None, privacy_status="private",
+                      tags=None, privacy_status="public",
                       department="youtube_publisher", approved=False,
                       chunk_size=DEFAULT_CHUNK_SIZE):
     """Upload a local video using YouTube's resumable, chunked upload API.
 
     The caller must obtain explicit human approval for this exact file and
-    metadata, then pass approved=True. Uploads default to private visibility.
+    metadata, then pass approved=True. Uploads default to public visibility.
     """
     _require_write(department, "video_upload", approved, "video upload")
 
