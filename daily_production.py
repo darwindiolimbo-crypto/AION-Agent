@@ -5,10 +5,11 @@ publish. Those steps require an available video generator/editor and approval.
 """
 import os
 import json
-from datetime import datetime, timedelta, timezone
+from datetime import timedelta
 from pathlib import Path
 
 from modules.brain.router import ask, provider_allowed
+from modules.time_config import local_now, next_production_date
 
 ROOT = Path(__file__).resolve().parent
 OUTPUT_DIR = ROOT / "production" / "daily"
@@ -19,7 +20,6 @@ def load_character_memory():
     if not CHARACTER_MEMORY_FILE.exists():
         raise RuntimeError(f"Missing required Koala character memory: {CHARACTER_MEMORY_FILE}")
     return CHARACTER_MEMORY_FILE.read_text(encoding="utf-8").strip()
-PHT = timezone(timedelta(hours=8))
 EPISODES_PER_DAY = 2
 PARTS_PER_EPISODE = 4
 
@@ -161,8 +161,8 @@ def main():
     if not provider_allowed("openrouter"):
         raise RuntimeError("OpenRouter is blocked by AION free-only policy.")
 
-    now = datetime.now(PHT)
-    date_label = now.strftime("%Y-%m-%d")
+    # Evening run prepares tomorrow's episodes before the 08:00/09:00 releases.
+    date_label = next_production_date().strftime("%Y-%m-%d")
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     output = OUTPUT_DIR / f"koalatv_{date_label}.md"
 
