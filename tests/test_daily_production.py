@@ -25,6 +25,10 @@ class DailyProductionTests(unittest.TestCase):
         self.assertEqual(mocked_ask.call_count, 7)
         self.assertTrue(all(call.kwargs["provider"] == "openrouter"
                             for call in mocked_ask.call_args_list))
+        self.assertTrue(all("mischievous little koala" in call.args[0].lower()
+                            for call in mocked_ask.call_args_list))
+        self.assertTrue(all("funny children's entertainment" in call.args[0].lower()
+                            for call in mocked_ask.call_args_list))
 
     @patch("daily_production.ask", side_effect=[
         "SCRIPT OUTPUT", "STORYBOARD OUTPUT", "EDIT OUTPUT",
