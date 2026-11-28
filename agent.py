@@ -74,6 +74,7 @@ def show_help():
 /logs                 Show recent logs
 /youtube-upload <file> Upload a video after exact approval (public)
 /youtube-uploads        List recent channel uploads
+/youtube-promote <video_id> <title> Create a safe audience promotion pack
 /youtube-publish <id>   Publish an existing video after approval\n/youtube-comments <id> List comments for a video\n/youtube-moderate <comment_id> <status> Moderate a comment after approval
 /youtube-promote <video_id> <title> Create a safe audience promotion pack
 /shell <command>      Approved shell execution
@@ -277,6 +278,9 @@ def youtube_upload_command(argument):
         print("\n=== ACCOUNT MANAGER FOLLOW-UP DRAFT ===")
         print(suggestion)
         print("Draft only — posting a comment still requires your separate approval.")
+        promo_path, _ = save_promotion_pack(video_id, title, description)
+        print("Audience Growth Agent promotion pack saved:", promo_path)
+        print("All distribution remains draft-only until you approve each post or message.")
         log("YouTube public video upload completed: " + video_id)
     except Exception as error:
         print("YouTube upload failed:", error)
@@ -292,9 +296,9 @@ def youtube_promote_command(argument):
     title = " ".join(parts[1:])
     try:
         path, content = save_promotion_pack(video_id, title)
-        print("\\n=== AUDIENCE GROWTH PROMOTION PACK ===")
+        print("\n=== AUDIENCE GROWTH PROMOTION PACK ===")
         print(content)
-        print("\\nSaved to:", path)
+        print("\nSaved to:", path)
         print("Drafts only. No posts, comments, DMs, or messages were sent.")
         log("Promotion pack created for YouTube video: " + video_id)
     except Exception as error:
@@ -465,6 +469,8 @@ def main():
                 youtube_upload_command(arg)
             elif cmd == "/youtube-uploads":
                 youtube_uploads_command()
+            elif cmd == "/youtube-promote":
+                youtube_promote_command(arg)
             elif cmd == "/youtube-publish":
                 youtube_publish_command(arg)
             elif cmd == "/youtube-comments":
