@@ -12,13 +12,24 @@ from modules.brain.router import ask, provider_allowed
 
 ROOT = Path(__file__).resolve().parent
 OUTPUT_DIR = ROOT / "production" / "daily"
+CHARACTER_MEMORY_FILE = ROOT / "memory" / "KOALA_CHARACTER.md"
+
+
+def load_character_memory():
+    if not CHARACTER_MEMORY_FILE.exists():
+        raise RuntimeError(f"Missing required Koala character memory: {CHARACTER_MEMORY_FILE}")
+    return CHARACTER_MEMORY_FILE.read_text(encoding="utf-8").strip()
 PHT = timezone(timedelta(hours=8))
 EPISODES_PER_DAY = 2
 PARTS_PER_EPISODE = 4
 
 
 def run_role(role, instructions):
+    character_memory = load_character_memory()
     prompt = f"""AION / KOALATV SPECIALIST: {role}
+
+PERSISTENT CHARACTER MEMORY — FOLLOW AS CANON:
+{character_memory}
 
 PROJECT RULES:
 - Lead character: Koala, a mischievous little koala.
@@ -39,10 +50,11 @@ Return clear Markdown. Do not claim to render or upload any video.
 
 
 def build_episode(date_label, episode_number):
+    load_character_memory()  # Fail closed if the persistent character canon is missing.
     header = (
         f"# KoalaTV Daily Production — {date_label} — Episode {episode_number}\n\n"
         f"**Target structure:** exactly {PARTS_PER_EPISODE} parts/scenes\n"
-        "**Lead character:** mischievous little Koala\n"
+        "**Lead character:** mischievous little Koala; funny, harmless troublemaker\n"
         "**Pipeline status:** text production pack; video not rendered\n"
     )
 
