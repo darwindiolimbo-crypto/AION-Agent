@@ -29,4 +29,4 @@ A Top 10 ranking is not a license. A YouTube upload, streaming subscription, pub
 - Final handoff manifest for Publisher and Account Manager.
 
 ## Operational status
-The three specialist roles and weekly department definition are registered in AION. This document does not itself create a scheduled runner, chart-data connector, music license, or video-rendering service. Those execution components must be configured and tested before AION can claim weekly videos are being produced automatically.
+The three specialist roles are registered and a weekly GitHub Actions queue workflow is configured for Mondays at 08:30 Asia/Manila. It creates one idempotent weekly assignment in data/tasks.json; the existing hourly cloud worker then generates a reviewable text report from the task. The worker does not browse the web, verify live chart sources, contact rights holders, obtain licenses, render MP4 files, or upload videos. Those capabilities remain blocked until their connectors, permission-request workflow, licensed audio/lyrics inputs, and rendering service are implemented and tested. Never describe the scheduled queue/report as completed lyric-video production.
