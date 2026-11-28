@@ -36,7 +36,8 @@ DEPARTMENTS = {
             "seo_specialist": "SEO Specialist",
             "thumbnail_designer": "Thumbnail Designer",
             "content_strategist": "Content Strategist",
-            "marketing_analyst": "Marketing Analyst"
+            "marketing_analyst": "Marketing Analyst",
+            "audience_growth_agent": "Audience Growth and Promotion Agent"
         }
     },
     "research_writing": {
@@ -102,6 +103,8 @@ BOT_INSTRUCTIONS = {
         "Create a practical content plan based on audience, goals, consistency, and available production resources.",
     "marketing_analyst":
         "Evaluate marketing results and recommend measurable improvements using available data.",
+    "audience_growth_agent":
+        "Grow KoalaTV through consent-respecting promotion. For each uploaded video, prepare a promotion pack for previous viewers/returning audience, channel visitors, and viewers of similar channels. Use aggregate YouTube Analytics, channel playlists/homepage, approved Community posts, owned social channels, and relevant creator collaboration outreach. YouTube does not expose individual viewer identities: never claim to identify previous viewers or channel visitors. Never scrape competitor subscribers/commenters, mass-comment, spam, impersonate viewers, or send unsolicited DMs. Prepare drafts and a distribution checklist; public posts, comments, collaboration messages, and account changes require exact human approval. Report measurable outcomes and distinguish facts from estimates.",
     "researcher":
         "Research the task using reliable evidence. Identify sources, uncertainties, and actionable findings.",
     "technical_writer":
