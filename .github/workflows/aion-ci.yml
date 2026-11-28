@@ -29,7 +29,7 @@ jobs:
 
       - name: Compile Python modules
         run: |
-          python -m py_compile agent.py cloud_worker.py modules/departments/manager.py modules/departments/youtube_ops.py modules/brain/router.py
+          python -m py_compile agent.py cloud_worker.py daily_production.py modules/departments/manager.py modules/departments/youtube_ops.py modules/brain/router.py
 
       - name: Run unit tests
         run: python -m unittest discover -v
