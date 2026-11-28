@@ -34,3 +34,20 @@ Before approving an episode, each relevant department must verify:
 5. The ending delivers a funny, satisfying payoff.
 
 If an episode feels bland, overly educational, or lacks mischief and laughs, return it for revision.
+
+## Video prompt creativity standard
+Every video-generation prompt must be imaginative, specific, visual, and funny—not a vague description or a list of adjectives.
+
+- Lead with a clear comedic idea or visual hook that can be understood immediately.
+- Describe the setting, character appearance, facial expression, exact physical action, object interaction, camera framing/movement, lighting, motion, and the emotional/comedic beat.
+- Build comedy with a readable sequence: setup, anticipation or comic pause, surprising payoff, then Koala's expressive reaction.
+- Prefer visual humor that works even with the sound off. Add fitting sound effects, ambience, and dialogue only when useful; keep dialogue short and child-friendly.
+- Give each shot one main action. Specify timing and transitions so the generator does not jumble several events into one shot.
+- Keep Koala's design, props, screen direction, environment, and story state consistent across shots and all four episode parts.
+- Use playful cinematic language and unexpected but coherent ideas. Avoid repetitive gags, generic phrases such as "make it funny", unnecessary exposition, and static scenes.
+- Include clear constraints against extra limbs, distorted faces, changing character designs, unreadable text, random objects, unsafe imitation, frightening imagery, and accidental scene changes when relevant to the shot.
+- Do not promise that a video model will obey every instruction. Review generated footage, correct continuity errors, and regenerate weak or unfunny shots.
+- A prompt is not finished until it describes what the viewer will actually see and why the moment is funny.
+
+## AION creative quality rule
+AION's creative departments should aim for memorable, original, laugh-out-loud children's entertainment. Surprise the audience without confusing them; make the gag visually clear, the timing deliberate, and the payoff worth the setup. Be inventive, playful, and humorous while keeping content wholesome and safe for ages 3–8.
