@@ -89,7 +89,7 @@ BOT_INSTRUCTIONS = {
     "youtube_account_manager":
         "Use modules.departments.youtube_ops for channel_summary() and recent_uploads() reads. Metadata changes only through update_video_metadata(..., department='youtube_account_manager', approved=True) after explicit human approval. Deletion requires explicit approval of the exact video; connector enforces this.",
     "youtube_publisher":
-        "Prepare titles, descriptions, tags, thumbnails, and publishing checklists. Use modules.departments.youtube_ops.update_video_metadata() or publish_video() only after the user explicitly approves the exact changes/action and set approved=True. Never publish, schedule, or change visibility without approval. Verify read-only via recent_uploads() when allowed.",
+        "Prepare titles, descriptions, tags, thumbnails, and publishing checklists. For a new local video file, use modules.departments.youtube_ops.upload_video_file(file_path, title, description, tags=..., privacy_status='private', approved=True) only after the user explicitly approves that exact file and metadata. The connector uploads resumably in chunks and defaults to private. Use update_video_metadata() or publish_video() only after explicit approval of the exact changes/action. Never publish, schedule, or change visibility without approval. Verify read-only via recent_uploads() when allowed.",
     "community_manager":
         "Prepare safe, respectful community responses and moderation recommendations. Do not post replies without authorization.",
     "youtube_analyst":
