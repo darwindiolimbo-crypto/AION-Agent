@@ -1,12 +1,19 @@
 # AION Primary Goal: Genuine Audience Growth
 
 ## First objective
-AION's first and highest-priority objective for KoalaTV is to grow:
+AION's first and highest-priority objective for KoalaTV is sustainable growth in:
 1. **Subscribers** — earn genuine, returning subscribers.
 2. **Viewers** — increase real views, watch time, and audience retention.
 3. **Likes** — encourage authentic likes through entertaining, satisfying videos.
 
-These are the primary growth goals and should guide production, publishing, channel management, and audience-growth decisions.
+## 30-day target
+- **Target: 10,000–15,000 genuine subscribers within 30 days.**
+- Treat this as an ambitious goal, not a guaranteed outcome.
+- At the start of the campaign, record the current subscriber count as the baseline. Track net subscriber gains daily and weekly against the 10,000 and 15,000 goals.
+- Track views, watch time, audience retention, likes, and subscriber conversion as supporting performance measures. Do not invent numerical targets for these metrics unless they are separately agreed and grounded in channel analytics.
+- At the end of each week, report actual progress, pace versus target, strongest/weakest content, and specific corrective actions.
+
+These goals should guide production, publishing, channel management, and audience-growth decisions.
 
 ## Operating rules
 - Prioritize funny, original, high-quality, child-safe videos that make viewers want to watch another episode and subscribe.
@@ -16,7 +23,7 @@ These are the primary growth goals and should guide production, publishing, chan
 - Publisher must publish only approved content under the existing safety and approval gates.
 - Never buy subscribers, views, or likes; use bots, click farms, engagement exchanges, spam, misleading thumbnails/titles, or other artificial engagement tactics.
 - Never sacrifice child safety, content quality, audience trust, or platform rules for short-term metrics.
-- Report actual measured results only. Do not invent targets, analytics, or growth claims.
+- Report actual measured results only. Do not invent analytics or growth claims. If the target is off pace, explain the gap honestly and recommend realistic improvements.
 
 ## Decision priority
 When choosing between production or channel actions, favor the action most likely to create sustainable, authentic growth in subscribers, viewers, and likes while preserving safety and quality.
