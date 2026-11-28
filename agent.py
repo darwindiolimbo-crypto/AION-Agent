@@ -10,7 +10,7 @@ from modules.departments.manager import show_departments, show_bots, show_assign
 from modules.brain.memory import save as brain_save
 from modules.brain.memory import load as brain_load
 from modules.video_editor import compile_episode, package_episode
-from modules.departments.youtube_ops import upload_video_file, publish_video, recent_uploads
+from modules.departments.youtube_ops import upload_video_file, publish_video, recent_uploads, draft_video_suggestion_comment
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CONFIG_FILE = os.path.join(ROOT, "config.json")
@@ -271,6 +271,10 @@ def youtube_upload_command(argument):
         print("Video ID:", video_id)
         print("Visibility: PUBLIC")
         print("The video is publicly visible.")
+        suggestion = draft_video_suggestion_comment(title)
+        print("\\n=== ACCOUNT MANAGER FOLLOW-UP DRAFT ===")
+        print(suggestion)
+        print("Draft only — posting a comment still requires your separate approval.")
         log("YouTube public video upload completed: " + video_id)
     except Exception as error:
         print("YouTube upload failed:", error)
