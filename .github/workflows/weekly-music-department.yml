@@ -1,0 +1,42 @@
+name: AION Weekly Music Department
+
+on:
+  schedule:
+    # Every Monday at 08:30 Asia/Manila (00:30 UTC).
+    - cron: "30 0 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aion-weekly-music
+  cancel-in-progress: false
+
+jobs:
+  queue-weekly-music:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out AION
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Queue weekly music assignment
+        run: python scripts/queue_weekly_music.py
+
+      - name: Commit weekly assignment
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/tasks.json
+          if git diff --cached --quiet; then
+            echo "No new weekly music task; queue is already current."
+          else
+            git commit -m "Queue weekly music lyric video department task"
+            git push
+          fi
