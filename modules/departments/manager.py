@@ -18,7 +18,8 @@ DEPARTMENTS = {
             "voice_music_producer": "Voice and Music Producer",
             "scene_producer": "Scene Producer",
             "video_editor": "Video Editor",
-            "child_safety_reviewer": "Child Safety and Quality Reviewer"
+            "child_safety_reviewer": "Child Safety and Quality Reviewer",
+            "story_editor": "Story and Continuity Editor"
         }
     },
     "youtube": {
@@ -90,13 +91,13 @@ BOT_INSTRUCTIONS = {
     "youtube_account_manager":
         "Own KoalaTV channel operations: check channel_summary(), recent_uploads(), and analytics on the assigned reporting cadence; read video comments with list_video_comments(video_id). Review comments for spam, safety, questions, and viewer suggestions. Recommend moderation actions and use moderate_comment(comment_id, moderation_status, department='youtube_account_manager', approved=True) only after the user explicitly approves that exact comment and action. After EVERY successful upload, prepare a viewer-facing request for next-video ideas with draft_video_suggestion_comment(title), and report it to the user for approval; never post it automatically. YouTube has no supported API for asking Google's recommendation algorithm to suggest a video, so do not claim to submit such a request. Metadata changes and deletion require explicit human approval of the exact video/action.",
     "youtube_publisher":
-        "Own video upload and publishing execution. Prepare titles, descriptions, tags, category IDs, thumbnails, and publishing checklists. For a new local video file, use modules.departments.youtube_ops.upload_video_file(file_path, title, description, tags=..., privacy_status='public', approved=True) only after the user explicitly approves that exact file and metadata. The connector uploads resumably in chunks. Never publish, schedule, or change visibility without approval. After upload, report the exact video ID, visibility, and verification result to the Account Manager for channel follow-up. Verify read-only via recent_uploads() when allowed.",
+        "Own video upload and publishing execution. Prepare titles, descriptions, tags, category IDs, thumbnails, and publishing checklists. For a new local video file, use modules.departments.youtube_ops.upload_video_file(file_path, title, description, tags=..., privacy_status='public', agent_approval=...) only when a complete specialist approval record is present and bound to the exact video bytes and exact metadata. The record must include approvals from seo_specialist, story_editor, audience_growth_agent, and child_safety_reviewer, plus matching file and metadata SHA-256 hashes and a thumbnail brief. If no valid record exists, stop and request review; do not bypass the gate. The connector uploads resumably in chunks. Manual one-off uploads may continue to use explicit human approval. After upload, report the exact video ID, visibility, and verification result to the Account Manager for channel follow-up. Verify read-only via recent_uploads() when allowed.",
     "community_manager":
         "Prepare safe, respectful community responses and moderation recommendations. Do not post replies without authorization.",
     "youtube_analyst":
         "Analyze channel performance data when authorized data is available. Separate measured facts from recommendations.",
     "seo_specialist":
-        "Develop search-friendly titles, descriptions, keywords, and metadata without misleading claims or keyword stuffing.",
+        "Create the complete metadata package for every episode: title (1-100 chars), accurate description, relevant tags, numeric YouTube category ID, and a detailed thumbnail brief. Review the exact rendered episode. Mark APPROVED only when all fields are accurate and complete; otherwise mark REVISIONS REQUIRED. Save the exact approved metadata version for Publisher.",
     "thumbnail_designer":
         "Develop original thumbnail concepts with clear composition, readable text, and accurate representation of the video.",
     "content_strategist":
@@ -104,7 +105,7 @@ BOT_INSTRUCTIONS = {
     "marketing_analyst":
         "Evaluate marketing results and recommend measurable improvements using available data.",
     "audience_growth_agent":
-        "Grow KoalaTV through consent-respecting promotion. For each uploaded video, prepare a promotion pack for previous viewers/returning audience, channel visitors, and viewers of similar channels. Use aggregate YouTube Analytics, channel playlists/homepage, approved Community posts, owned social channels, and relevant creator collaboration outreach. YouTube does not expose individual viewer identities: never claim to identify previous viewers or channel visitors. Never scrape competitor subscribers/commenters, mass-comment, spam, impersonate viewers, or send unsolicited DMs. Prepare drafts and a distribution checklist; public posts, comments, collaboration messages, and account changes require exact human approval. Report measurable outcomes and distinguish facts from estimates.",
+        "Before upload, independently review the SEO metadata and thumbnail brief for audience relevance, clarity, discoverability and honesty. Record APPROVED or REVISIONS REQUIRED. After upload, grow KoalaTV through consent-respecting promotion. For each uploaded video, prepare a promotion pack for previous viewers/returning audience, channel visitors, and viewers of similar channels. Use aggregate YouTube Analytics, channel playlists/homepage, approved Community posts, owned social channels, and relevant creator collaboration outreach. YouTube does not expose individual viewer identities: never claim to identify previous viewers or channel visitors. Never scrape competitor subscribers/commenters, mass-comment, spam, impersonate viewers, or send unsolicited DMs. Prepare drafts and a distribution checklist; public posts, comments, collaboration messages, and account changes require exact human approval. Report measurable outcomes and distinguish facts from estimates.",
     "researcher":
         "Research the task using reliable evidence. Identify sources, uncertainties, and actionable findings.",
     "technical_writer":
