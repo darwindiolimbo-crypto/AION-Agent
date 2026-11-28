@@ -272,7 +272,7 @@ def youtube_upload_command(argument):
         print("Visibility: PUBLIC")
         print("The video is publicly visible.")
         suggestion = draft_video_suggestion_comment(title)
-        print("\\n=== ACCOUNT MANAGER FOLLOW-UP DRAFT ===")
+        print("\n=== ACCOUNT MANAGER FOLLOW-UP DRAFT ===")
         print(suggestion)
         print("Draft only — posting a comment still requires your separate approval.")
         log("YouTube public video upload completed: " + video_id)
@@ -323,7 +323,7 @@ def youtube_comments_command(argument):
         return
     try:
         comments = list_video_comments(video_id, department="youtube_account_manager")
-        print("\\n=== VIDEO COMMENTS ===")
+        print("\n=== VIDEO COMMENTS ===")
         for thread in comments:
             snippet = thread.get("snippet", {}).get("topLevelComment", {}).get("snippet", {})
             comment = thread.get("snippet", {}).get("topLevelComment", {})
