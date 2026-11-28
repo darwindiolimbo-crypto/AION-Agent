@@ -4,6 +4,7 @@ This is a text-production pipeline only. It does not render video, upload, or
 publish. Those steps require an available video generator/editor and approval.
 """
 import os
+import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -75,8 +76,9 @@ def build_episode(date_label, episode_number):
         "Child Safety and Quality Reviewer",
         "Audit the script, storyboard, and edit plan for age suitability, physical "
         "safety, emotional tone, factual claims, privacy, originality, and copyright. "
-        "List pass/fail findings and exact corrections. If any issue exists, mark "
-        "REVISIONS REQUIRED. Never falsely mark unverified items as passed.\n\n"
+        "List pass/fail findings and exact corrections. Finish with DECISION: APPROVED "
+        "only if all checks pass; otherwise finish with DECISION: REVISIONS REQUIRED. "
+        "Never falsely mark unverified items as passed.\n\n"
         "SCRIPT:\n" + script + "\n\nSTORYBOARD:\n" + storyboard +
         "\n\nEDIT PLAN:\n" + editor
     )
@@ -110,8 +112,8 @@ def build_episode(date_label, episode_number):
     )
 
     approvals = {
-        "child_safety_reviewer": "approved" if "PASS" in safety.upper()
-            and "REVISIONS REQUIRED" not in safety.upper() else "revisions_required",
+        "child_safety_reviewer": "approved" if "DECISION: APPROVED" in safety.upper()
+            else "revisions_required",
         "seo_specialist": "approved" if "DECISION: APPROVED" in metadata.upper()
             else "revisions_required",
         "story_editor": "approved" if "DECISION: APPROVED" in story_review.upper()
