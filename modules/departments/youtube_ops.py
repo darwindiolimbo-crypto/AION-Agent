@@ -93,6 +93,50 @@ def recent_uploads(department="youtube_account_manager", limit=10):
     return playlist.get("items", [])
 
 
+
+def list_video_comments(video_id, department="youtube_account_manager", limit=100):
+    """Read top-level comments for a video; no comments are changed."""
+    perms = _department_permissions(department)
+    if "video_comment_caption_management" not in perms.get("read", []):
+        raise YouTubePermissionError("This department is not allowed to read comments.")
+    limit = max(1, min(int(limit), 100))
+    return _request("GET", "commentThreads", {
+        "part": "snippet,replies",
+        "videoId": video_id,
+        "maxResults": limit,
+        "order": "time",
+    }).get("items", [])
+
+
+def moderate_comment(comment_id, moderation_status,
+                     department="youtube_account_manager", approved=False):
+    """Hold, publish, or mark a comment as spam after exact human approval."""
+    _require_write(
+        department, "video_comment_caption_management", approved,
+        "comment moderation"
+    )
+    allowed = {"heldForReview", "published", "rejected"}
+    if moderation_status not in allowed:
+        raise ValueError(
+            "moderation_status must be heldForReview, published, or rejected."
+        )
+    if not isinstance(comment_id, str) or not comment_id.strip():
+        raise ValueError("A comment ID is required.")
+    return _request(
+        "POST", "comments/setModerationStatus",
+        {"id": comment_id, "moderationStatus": moderation_status},
+    )
+
+
+def draft_video_suggestion_comment(video_title):
+    """Prepare, but never post, a viewer-facing request for future video ideas."""
+    title = str(video_title or "this video").strip()
+    return (
+        f"🐨🍌 Thanks for watching {title}! What should Koala do in the next "
+        "episode? Share your ideas below — we may turn a suggestion into a "
+        "future adventure!"
+    )
+
 def analytics_report(department="youtube_analyst", start_date=None, end_date=None):
     perms = _department_permissions(department)
     if "analytics_read" not in perms.get("read", []):
