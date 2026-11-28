@@ -125,15 +125,19 @@ def _require_write(department, scope_key, approval, action):
 def update_video_metadata(video_id, title=None, description=None, tags=None,
                          department="youtube_publisher", approved=False):
     _require_write(department, "video_comment_caption_management", approved, "metadata update")
-    snippet = {}
+    if title is None and description is None and tags is None:
+        raise ValueError("At least one metadata field is required.")
+    existing = _request("GET", "videos", {"part": "snippet", "id": video_id})
+    items = existing.get("items", [])
+    if not items:
+        raise ValueError("Video not found or inaccessible.")
+    snippet = dict(items[0].get("snippet", {}))
     if title is not None:
         snippet["title"] = title
     if description is not None:
         snippet["description"] = description
     if tags is not None:
         snippet["tags"] = tags
-    if not snippet:
-        raise ValueError("At least one metadata field is required.")
     return _request("PUT", "videos", {"part": "snippet"}, {
         "id": video_id,
         "snippet": snippet,
