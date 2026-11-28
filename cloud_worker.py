@@ -1,8 +1,5 @@
-"""AION scheduled cloud worker.
-
-Processes one pending task per run using the OpenRouter free router.
-Generated work is saved for human review; it is never treated as completed
-or used to publish, purchase, execute shell commands, or modify source code.
+"""AION scheduled cloud worker: handles the pending queue using OpenRouter free router.
+Writes reviewable reports only; never executes commands or edits source files.
 """
 import json
 import os
@@ -18,10 +15,10 @@ REPORTS = ROOT / "reports"
 
 def load_tasks():
     with TASKS.open(encoding="utf-8") as handle:
-        value = json.load(handle)
-    if not isinstance(value, list):
+        tasks = json.load(handle)
+    if not isinstance(tasks, list):
         raise ValueError("data/tasks.json must contain a JSON list")
-    return value
+    return tasks
 
 
 def save_tasks(tasks):
@@ -32,80 +29,86 @@ def save_tasks(tasks):
     temp.replace(TASKS)
 
 
-def main():
-    if not os.getenv("OPENROUTER_API_KEY"):
-        raise RuntimeError(
-            "Missing OPENROUTER_API_KEY repository secret. "
-            "Add it under Settings > Secrets and variables > Actions."
-        )
-    if not provider_allowed("openrouter"):
-        raise RuntimeError("OpenRouter is blocked by AION's free-only policy.")
-
-    tasks = load_tasks()
-    pending = [
-        task for task in tasks
-        if task.get("status") == "pending"
-    ]
-    if not pending:
-        print("AION: no pending tasks. No AI request made.")
-        return
-
-    task = sorted(pending, key=lambda item: int(item.get("id", 0)))[0]
-    task_id = int(task["id"])
-    description = str(task.get("description", "")).strip()
-    if not description:
-        raise ValueError(f"Task #{task_id} has an empty description")
-
-    prompt = f"""AION CLOUD WORKER — TASK #{task_id}
+def make_prompt(task_id, description):
+    return f"""AION CLOUD WORKER — TASK #{task_id}
 
 TASK:
 {description}
 
-REPOSITORY CONTEXT:
-You are running in the private AION-Agent repository. You may use the task
-description and the supplied repository context only. Do not claim to have
-edited files, run tests, accessed accounts, uploaded or published anything.
+CONTEXT:
+Private AION-Agent repository. You have only the task description and general
+context; do not claim to inspect repository files, edit code, run tests,
+access accounts, upload or publish anything.
 
 DELIVERABLE:
-Produce useful, concrete work in Markdown. For implementation tasks, provide
-a prioritized implementation plan, exact files likely needing changes,
-acceptance checks, and risks. For creative tasks, provide the requested
-draft/material with safety and originality checks. For broad missions, break
-the work into milestones and identify the first actionable deliverable.
+Create concrete Markdown work. For implementation tasks: prioritized plan,
+files likely affected, acceptance checks, risks, and next executable step.
+For creative tasks: usable draft/content and safety/originality checks.
+For broad tasks: milestones and a tangible first deliverable.
 
 SAFETY:
-- Never request, reveal, or reproduce secrets or tokens.
-- Do not recommend enabling paid API use.
-- Do not publish, upload, send messages, purchase, or perform account changes.
-- Clearly distinguish completed analysis from proposed actions.
-- End with a short section titled "Human review required".
+- Never reveal or request secrets/tokens.
+- Never recommend enabling paid API use.
+- No publishing, uploading, messaging, purchasing, account changes, or shell/code execution.
+- Distinguish analysis/proposal from actions actually performed.
+- For children's content, prioritize age-appropriate, privacy-safe, accurate, original material.
+- Finish with "Human review required" and specific review checks.
 """
 
-    print(f"AION: processing task #{task_id} with OpenRouter free router")
-    result = ask(prompt, provider="openrouter", history=[])
-    if not result.strip():
-        raise RuntimeError("OpenRouter returned an empty task result")
+
+def main():
+    if not os.getenv("OPENROUTER_API_KEY"):
+        raise RuntimeError("Missing OPENROUTER_API_KEY repository secret.")
+    if not provider_allowed("openrouter"):
+        raise RuntimeError("OpenRouter is blocked by AION free-only policy.")
+
+    tasks = load_tasks()
+    pending = sorted(
+        (t for t in tasks if t.get("status") == "pending"),
+        key=lambda t: int(t.get("id", 0)),
+    )
+    if not pending:
+        print("AION: queue empty; no API request made.")
+        return
 
     REPORTS.mkdir(parents=True, exist_ok=True)
-    now = datetime.now(timezone.utc)
-    stamp = now.strftime("%Y%m%dT%H%M%SZ")
-    report_path = REPORTS / f"task_{task_id}_{stamp}.md"
-    report_path.write_text(
-        f"# AION Task #{task_id}\n\n"
-        f"**Task:** {description}\n\n"
-        f"**Generated:** {now.isoformat()}\n\n"
-        f"**Status:** Review required — AI-generated deliverable, not execution proof.\n\n"
-        f"---\n\n{result.strip()}\n",
-        encoding="utf-8",
-    )
+    processed = 0
+    for task in pending:
+        task_id = int(task["id"])
+        description = str(task.get("description", "")).strip()
+        if not description:
+            print(f"AION: skipping task #{task_id}: empty description")
+            continue
 
-    task["status"] = "review_required"
-    task["processed_at"] = now.isoformat()
-    task["report"] = str(report_path.relative_to(ROOT))
-    save_tasks(tasks)
+        print(f"AION: processing task #{task_id} using OpenRouter free router")
+        try:
+            result = ask(make_prompt(task_id, description), provider="openrouter", history=[])
+            if not result or not result.strip():
+                raise RuntimeError("AI returned an empty deliverable")
+        except Exception as error:
+            print(f"AION: task #{task_id} failed; leaving pending for retry: {error}")
+            continue
 
-    print(f"AION: saved {report_path.relative_to(ROOT)}")
-    print(f"AION: task #{task_id} moved to review_required, not completed")
+        now = datetime.now(timezone.utc)
+        stamp = now.strftime("%Y%m%dT%H%M%SZ")
+        report_path = REPORTS / f"task_{task_id}_{stamp}.md"
+        report_path.write_text(
+            f"# AION Task #{task_id}\n\n"
+            f"**Task:** {description}\n\n"
+            f"**Generated:** {now.isoformat()}\n\n"
+            f"**Status:** Review required — AI-generated deliverable, not execution proof.\n\n"
+            f"---\n\n{result.strip()}\n",
+            encoding="utf-8",
+        )
+        task["status"] = "review_required"
+        task["processed_at"] = now.isoformat()
+        task["report"] = str(report_path.relative_to(ROOT))
+        save_tasks(tasks)  # save each success so a later failure cannot lose it
+        processed += 1
+        print(f"AION: report saved for task #{task_id}; status=review_required")
+
+    print(f"AION: batch finished. {processed}/{len(pending)} tasks generated reports.")
+    print("AION: none marked complete; human review remains required.")
 
 
 if __name__ == "__main__":
