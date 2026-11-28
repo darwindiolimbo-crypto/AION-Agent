@@ -10,7 +10,7 @@ from modules.departments.manager import show_departments, show_bots, show_assign
 from modules.brain.memory import save as brain_save
 from modules.brain.memory import load as brain_load
 from modules.video_editor import compile_episode, package_episode
-from modules.departments.youtube_ops import upload_video_file, publish_video, recent_uploads, draft_video_suggestion_comment
+from modules.departments.youtube_ops import upload_video_file, publish_video, recent_uploads, draft_video_suggestion_comment, list_video_comments, moderate_comment
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CONFIG_FILE = os.path.join(ROOT, "config.json")
@@ -73,7 +73,7 @@ def show_help():
 /logs                 Show recent logs
 /youtube-upload <file> Upload a video after exact approval (public)
 /youtube-uploads        List recent channel uploads
-/youtube-publish <id>   Publish an existing video after approval
+/youtube-publish <id>   Publish an existing video after approval\n/youtube-comments <id> List comments for a video\n/youtube-moderate <comment_id> <status> Moderate a comment after approval
 /shell <command>      Approved shell execution
 /exit                 Stop agent
 
@@ -315,6 +315,50 @@ def youtube_publish_command(argument):
         log("YouTube publishing failed: " + str(error))
 
 
+
+def youtube_comments_command(argument):
+    video_id = argument.strip()
+    if not video_id or any(char.isspace() for char in video_id):
+        print("Usage: /youtube-comments VIDEO_ID")
+        return
+    try:
+        comments = list_video_comments(video_id, department="youtube_account_manager")
+        print("\\n=== VIDEO COMMENTS ===")
+        for thread in comments:
+            snippet = thread.get("snippet", {}).get("topLevelComment", {}).get("snippet", {})
+            comment = thread.get("snippet", {}).get("topLevelComment", {})
+            print("- Comment ID:", comment.get("id", "unknown"))
+            print("  Author:", snippet.get("authorDisplayName", "unknown"))
+            print("  Likes:", snippet.get("likeCount", 0))
+            print("  Text:", snippet.get("textDisplay", ""))
+        if not comments:
+            print("No comments returned.")
+    except Exception as error:
+        print("Could not read comments:", error)
+
+
+def youtube_moderate_command(argument):
+    parts = shlex.split(argument)
+    if len(parts) != 2:
+        print("Usage: /youtube-moderate COMMENT_ID heldForReview|published|rejected")
+        return
+    comment_id, moderation_status = parts
+    print("=== COMMENT MODERATION REVIEW ===")
+    print("Comment ID:", comment_id)
+    print("Action:", moderation_status)
+    if input("Type MODERATE to approve this exact action: ").strip() != "MODERATE":
+        print("Moderation cancelled.")
+        return
+    try:
+        moderate_comment(
+            comment_id, moderation_status,
+            department="youtube_account_manager", approved=True
+        )
+        print("Comment moderation updated.")
+    except Exception as error:
+        print("Comment moderation failed:", error)
+
+
 def run_shell(command):
     if not command:
         print("Usage: /shell <command>")
@@ -402,6 +446,10 @@ def main():
                 youtube_uploads_command()
             elif cmd == "/youtube-publish":
                 youtube_publish_command(arg)
+            elif cmd == "/youtube-comments":
+                youtube_comments_command(arg)
+            elif cmd == "/youtube-moderate":
+                youtube_moderate_command(arg)
             elif cmd == "/shell":
                 run_shell(arg)
             elif cmd == "/departments":
