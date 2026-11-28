@@ -29,7 +29,7 @@ jobs:
 
       - name: Compile Python modules
         run: |
-          python -m py_compile agent.py cloud_worker.py daily_production.py modules/time_config.py modules/departments/manager.py modules/departments/youtube_ops.py modules/departments/metadata_workflow.py modules/brain/router.py
+          python -m py_compile agent.py cloud_worker.py daily_production.py modules/time_config.py scripts/queue_weekly_music.py modules/departments/manager.py modules/departments/youtube_ops.py modules/departments/metadata_workflow.py modules/brain/router.py
 
       - name: Run unit tests
-        run: python -m unittest tests.test_youtube_ops_permissions tests.test_daily_production tests.test_promotion tests.test_metadata_workflow tests.test_weekly_music_department tests.test_time_config -v
+        run: python -m unittest tests.test_youtube_ops_permissions tests.test_daily_production tests.test_promotion tests.test_metadata_workflow tests.test_weekly_music_department tests.test_weekly_music_scheduler tests.test_time_config -v
