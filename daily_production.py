@@ -5,11 +5,10 @@ publish. Those steps require an available video generator/editor and approval.
 """
 import os
 import json
-from datetime import timedelta
 from pathlib import Path
 
 from modules.brain.router import ask, provider_allowed
-from modules.time_config import local_now, next_production_date
+from modules.time_config import next_production_date
 
 ROOT = Path(__file__).resolve().parent
 OUTPUT_DIR = ROOT / "production" / "daily"
