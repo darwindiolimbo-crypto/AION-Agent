@@ -11,6 +11,7 @@ from modules.brain.memory import save as brain_save
 from modules.brain.memory import load as brain_load
 from modules.video_editor import compile_episode, package_episode
 from modules.departments.youtube_ops import upload_video_file, publish_video, recent_uploads, draft_video_suggestion_comment, list_video_comments, moderate_comment
+from promotion import save_promotion_pack
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CONFIG_FILE = os.path.join(ROOT, "config.json")
@@ -74,6 +75,7 @@ def show_help():
 /youtube-upload <file> Upload a video after exact approval (public)
 /youtube-uploads        List recent channel uploads
 /youtube-publish <id>   Publish an existing video after approval\n/youtube-comments <id> List comments for a video\n/youtube-moderate <comment_id> <status> Moderate a comment after approval
+/youtube-promote <video_id> <title> Create a safe audience promotion pack
 /shell <command>      Approved shell execution
 /exit                 Stop agent
 
@@ -279,6 +281,25 @@ def youtube_upload_command(argument):
     except Exception as error:
         print("YouTube upload failed:", error)
         log("YouTube upload failed: " + str(error))
+
+
+def youtube_promote_command(argument):
+    parts = shlex.split(argument)
+    if len(parts) < 2:
+        print('Usage: /youtube-promote VIDEO_ID "Video title"')
+        return
+    video_id = parts[0]
+    title = " ".join(parts[1:])
+    try:
+        path, content = save_promotion_pack(video_id, title)
+        print("\\n=== AUDIENCE GROWTH PROMOTION PACK ===")
+        print(content)
+        print("\\nSaved to:", path)
+        print("Drafts only. No posts, comments, DMs, or messages were sent.")
+        log("Promotion pack created for YouTube video: " + video_id)
+    except Exception as error:
+        print("Promotion pack failed:", error)
+        log("Promotion pack failed: " + str(error))
 
 
 def youtube_uploads_command():
