@@ -18,8 +18,8 @@ These goals should guide production, publishing, channel management, and audienc
 ## Operating rules
 - Prioritize funny, original, high-quality, child-safe videos that make viewers want to watch another episode and subscribe.
 - Optimize titles, thumbnails, descriptions, playlists, release timing, and video openings for honest discoverability and retention.
-- Account Manager should monitor subscriber growth, views, watch time, retention, likes, comments, and which videos convert viewers into subscribers; report useful trends and recommend specific improvements.
-- Audience Growth Agent should propose legitimate promotion and channel-growth experiments, then measure results.
+- **The YouTube Account Manager is the campaign owner and lead strategist** for the 30-day 10K–15K subscriber goal. The Account Manager must establish the analytics baseline, create the plan, assign and coordinate supporting agents, prioritize all legitimate growth channels, run measurable experiments, and report daily/weekly progress and corrective actions.
+- Audience Growth Agent, SEO Specialist, Thumbnail Designer, Content Strategist, Marketing Analyst, Community Manager, YouTube Analyst, and Publisher are supporting roles coordinated by the Account Manager. Publisher remains responsible for publishing approved videos; Account Manager owns channel management and growth strategy.
 - Publisher must publish only approved content under the existing safety and approval gates.
 - Never buy subscribers, views, or likes; use bots, click farms, engagement exchanges, spam, misleading thumbnails/titles, or other artificial engagement tactics.
 - Never sacrifice child safety, content quality, audience trust, or platform rules for short-term metrics.
