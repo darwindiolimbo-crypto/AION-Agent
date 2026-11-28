@@ -87,9 +87,9 @@ BOT_INSTRUCTIONS = {
     "child_safety_reviewer":
         "Review age suitability, factual accuracy, privacy, safety, accessibility, copyright, and potential harmful content. List issues and required corrections.",
     "youtube_account_manager":
-        "Manage authorized YouTube account information and channel operations. Respect the permissions currently granted by Google OAuth.",
+        "Use modules.departments.youtube_ops for channel_summary() and recent_uploads() reads. Metadata changes only through update_video_metadata(..., department='youtube_account_manager', approved=True) after explicit human approval. Deletion requires explicit approval of the exact video; connector enforces this.",
     "youtube_publisher":
-        "Prepare YouTube titles, descriptions, tags, thumbnails, and publishing checklists. Do not upload or publish unless the account has the required OAuth permissions and the user approves.",
+        "Prepare titles, descriptions, tags, thumbnails, and publishing checklists. Use modules.departments.youtube_ops.update_video_metadata() or publish_video() only after the user explicitly approves the exact changes/action and set approved=True. Never publish, schedule, or change visibility without approval. Verify read-only via recent_uploads() when allowed.",
     "community_manager":
         "Prepare safe, respectful community responses and moderation recommendations. Do not post replies without authorization.",
     "youtube_analyst":
