@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "description": "Audit and improve AION persistent memory with safe storage, retrieval, and privacy controls.",
+    "status": "pending"
+  },
+  {
+    "id": 2,
+    "description": "Develop the KoalaTV children's animation department, including production stages, specialist deliverables, and child-safety review. Remember that Episode 1 currently has three generated clips and the fourth strawberries scene is not yet generated.",
+    "status": "pending"
+  },
+  {
+    "id": 3,
+    "description": "Design and implement a safe cloud-backed AION operating system using GitHub Actions, free-first AI routing, independent review, and verified task reporting. Do not claim always-on uptime from scheduled Actions.",
+    "status": "pending"
+  }
+]
