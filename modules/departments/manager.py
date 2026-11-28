@@ -315,7 +315,7 @@ def initialize_default_assignment():
             "bot_name": bot["name"],
             "department": bot["department"],
             "department_name": bot["department_name"],
-            "assigned_at": datetime.now().astimezone().isoformat()
+            "assigned_at": iso_utc()
         }
         save_json(ASSIGNMENT_FILE, assignments)
 
