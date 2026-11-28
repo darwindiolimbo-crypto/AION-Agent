@@ -9,16 +9,49 @@
   },
   "departments": {
     "youtube_account_manager": {
-      "read": ["channel_read", "analytics_read", "video_comment_caption_management"],
-      "write": ["video_comment_caption_management"],
-      "delete": ["video_comment_caption_management"],
-      "requires_human_approval": ["write", "delete", "account_settings"]
+      "read": [
+        "channel_read",
+        "analytics_read",
+        "video_comment_caption_management"
+      ],
+      "write": [
+        "video_comment_caption_management"
+      ],
+      "delete": [
+        "video_comment_caption_management"
+      ],
+      "requires_human_approval": [
+        "write",
+        "delete",
+        "account_settings"
+      ]
     },
     "youtube_publisher": {
-      "read": ["channel_read", "analytics_read"],
-      "write": ["video_upload", "video_comment_caption_management"],
+      "read": [
+        "channel_read",
+        "analytics_read"
+      ],
+      "write": [
+        "video_upload",
+        "video_comment_caption_management"
+      ],
       "delete": [],
-      "requires_human_approval": ["upload", "publish", "schedule", "edit_metadata", "set_thumbnail"]
+      "requires_human_approval": [
+        "upload",
+        "publish",
+        "schedule",
+        "edit_metadata",
+        "set_thumbnail"
+      ]
+    },
+    "youtube_analyst": {
+      "read": [
+        "channel_read",
+        "analytics_read"
+      ],
+      "write": [],
+      "delete": [],
+      "requires_human_approval": []
     }
   },
   "safety": {
