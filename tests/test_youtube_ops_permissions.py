@@ -52,7 +52,7 @@ class YouTubeOpsPermissionTests(unittest.TestCase):
         with self.assertRaises(YouTubePermissionError):
             _department_permissions("not_a_youtube_role")
 
-    def test_resumable_upload_sends_chunks_and_private_metadata(self):
+    def test_resumable_upload_sends_chunks_and_public_metadata(self):
         with tempfile.TemporaryDirectory() as directory:
             video_path = Path(directory) / "sample.mp4"
             video_path.write_bytes(b"x" * (256 * 1024 + 10))
@@ -63,7 +63,7 @@ class YouTubeOpsPermissionTests(unittest.TestCase):
                 "https://upload.example/session", 308, "Resume", resume_headers, None
             )
             final = FakeResponse(
-                b'{"id":"video123","status":{"privacyStatus":"private"}}',
+                b'{"id":"video123","status":{"privacyStatus":"public"}}',
                 status=201,
             )
             initiated = FakeResponse(
@@ -85,7 +85,7 @@ class YouTubeOpsPermissionTests(unittest.TestCase):
             self.assertEqual(first_chunk.get_header("Content-range"), "bytes 0-262143/262154")
             self.assertEqual(second_chunk.get_header("Content-range"), "bytes 262144-262153/262154")
             initiation_body = json.loads(mocked.call_args_list[0].args[0].data)
-            self.assertEqual(initiation_body["status"]["privacyStatus"], "private")
+            self.assertEqual(initiation_body["status"]["privacyStatus"], "public")
             self.assertEqual(initiation_body["snippet"]["title"], "Approved test")
 
 
