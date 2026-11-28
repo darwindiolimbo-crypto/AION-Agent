@@ -10,6 +10,9 @@ from modules.departments.youtube_ops import (
     _require_write,
     _department_permissions,
     upload_video_file,
+    list_video_comments,
+    moderate_comment,
+    draft_video_suggestion_comment,
 )
 
 
@@ -47,6 +50,27 @@ class YouTubeOpsPermissionTests(unittest.TestCase):
     def test_upload_requires_approval_before_file_access(self):
         with self.assertRaises(YouTubePermissionError):
             upload_video_file("/no/such/file.mp4", "Test video")
+
+    def test_account_manager_has_comment_read_and_moderation_write(self):
+        permissions = _department_permissions("youtube_account_manager")
+        self.assertIn("video_comment_caption_management", permissions["read"])
+        self.assertIn("video_comment_caption_management", permissions["write"])
+
+    def test_comment_moderation_requires_approval(self):
+        with self.assertRaises(YouTubePermissionError):
+            moderate_comment("comment123", "heldForReview", approved=False)
+
+    def test_comment_reader_uses_account_manager_role(self):
+        with patch("modules.departments.youtube_ops._request",
+                   return_value={"items": [{"id": "thread123"}]}) as request:
+            result = list_video_comments("video123")
+        self.assertEqual(result[0]["id"], "thread123")
+        self.assertEqual(request.call_args.args[0:2], ("GET", "commentThreads"))
+
+    def test_suggestion_comment_is_draft_only_text(self):
+        draft = draft_video_suggestion_comment("Koala and the Banana")
+        self.assertIn("What should Koala do", draft)
+        self.assertIn("Koala and the Banana", draft)
 
     def test_unknown_department_rejected(self):
         with self.assertRaises(YouTubePermissionError):
