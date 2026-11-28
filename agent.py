@@ -10,6 +10,7 @@ from modules.departments.manager import show_departments, show_bots, show_assign
 from modules.brain.memory import save as brain_save
 from modules.brain.memory import load as brain_load
 from modules.video_editor import compile_episode, package_episode
+from modules.departments.youtube_ops import upload_video_file, publish_video, recent_uploads
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CONFIG_FILE = os.path.join(ROOT, "config.json")
@@ -70,6 +71,9 @@ def show_help():
 /edit <episode_folder> Compile episode scenes
 /package <episode_folder> Add opening and closing cards
 /logs                 Show recent logs
+/youtube-upload <file> Upload a video after exact approval (private)
+/youtube-uploads        List recent channel uploads
+/youtube-publish <id>   Publish an existing video after approval
 /shell <command>      Approved shell execution
 /exit                 Stop agent
 
@@ -232,6 +236,81 @@ def ask(message):
         log(f"AI error: {error}")
 
 
+def youtube_upload_command(argument):
+    parts = shlex.split(argument)
+    if len(parts) != 1:
+        print('Usage: /youtube-upload "path/to/video.mp4"')
+        return
+    file_path = os.path.abspath(os.path.join(ROOT, parts[0]))
+    if not os.path.isfile(file_path):
+        print("Video file not found:", file_path)
+        return
+    title = input("Video title (1-100 characters): ").strip()
+    description = input("Video description (optional): ").strip()
+    tags_text = input("Tags separated by commas (optional): ").strip()
+    tags = [tag.strip() for tag in tags_text.split(",") if tag.strip()]
+    category_id = input("YouTube category ID [22]: ").strip() or "22"
+    print("\n=== UPLOAD REVIEW ===")
+    print("File:", file_path)
+    print("Title:", title)
+    print("Category ID:", category_id)
+    print("Tags:", ", ".join(tags) if tags else "(none)")
+    print("Visibility: PRIVATE")
+    print("Description:", description or "(none)")
+    if input('Type UPLOAD to approve this exact upload: ').strip() != "UPLOAD":
+        print("Upload cancelled. No video was sent.")
+        return
+    try:
+        result = upload_video_file(
+            file_path=file_path, title=title, description=description,
+            category_id=category_id, tags=tags, privacy_status="private",
+            department="youtube_publisher", approved=True,
+        )
+        video_id = result.get("id", "unknown")
+        print("\nUPLOAD COMPLETE")
+        print("Video ID:", video_id)
+        print("Visibility: PRIVATE")
+        print("The video has not been published.")
+        log("YouTube private video upload completed: " + video_id)
+    except Exception as error:
+        print("YouTube upload failed:", error)
+        log("YouTube upload failed: " + str(error))
+
+
+def youtube_uploads_command():
+    try:
+        videos = recent_uploads("youtube_account_manager", 10)
+        print("\n=== RECENT YOUTUBE UPLOADS ===")
+        for video in videos:
+            snippet = video.get("snippet", {})
+            details = video.get("contentDetails", {})
+            video_id = details.get("videoId", "unknown")
+            print("- " + snippet.get("title", "Untitled") + " [" + video_id + "]")
+        if not videos:
+            print("No uploads found.")
+    except Exception as error:
+        print("Could not read YouTube uploads:", error)
+
+
+def youtube_publish_command(argument):
+    video_id = argument.strip()
+    if not video_id or any(char.isspace() for char in video_id):
+        print("Usage: /youtube-publish VIDEO_ID")
+        return
+    print("You are about to make this video PUBLIC.")
+    print("Video ID:", video_id)
+    if input("Type PUBLISH to approve making this exact video public: ").strip() != "PUBLISH":
+        print("Publishing cancelled. No visibility change was made.")
+        return
+    try:
+        publish_video(video_id, department="youtube_publisher", approved=True)
+        print("Video is now public:", video_id)
+        log("YouTube video published after confirmation: " + video_id)
+    except Exception as error:
+        print("YouTube publishing failed:", error)
+        log("YouTube publishing failed: " + str(error))
+
+
 def run_shell(command):
     if not command:
         print("Usage: /shell <command>")
@@ -313,6 +392,12 @@ def main():
                 select_provider(arg)
             elif cmd == "/ask":
                 ask(arg)
+            elif cmd == "/youtube-upload":
+                youtube_upload_command(arg)
+            elif cmd == "/youtube-uploads":
+                youtube_uploads_command()
+            elif cmd == "/youtube-publish":
+                youtube_publish_command(arg)
             elif cmd == "/shell":
                 run_shell(arg)
             elif cmd == "/departments":
