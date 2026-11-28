@@ -2,8 +2,8 @@ name: AION Cloud Worker
 
 on:
   schedule:
-    # Four short runs daily, offset from the top of the hour.
-    - cron: "17 */6 * * *"
+    # Run hourly; a single run safely processes the pending queue.
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  process-one-task:
+  process-pending-queue:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -28,7 +28,7 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Run one free-first AION task
+      - name: Process pending tasks with free-first AI
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           AION_ALLOW_PAID: "false"
