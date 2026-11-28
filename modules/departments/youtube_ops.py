@@ -11,6 +11,8 @@ import urllib.request
 import urllib.error
 from pathlib import Path
 
+from modules.departments.metadata_workflow import validate_agent_approval
+
 ROOT = Path(__file__).resolve().parents[2]
 TOKEN_FILE = ROOT / "credentials" / "youtube_token.json"
 PERMISSIONS_FILE = Path(__file__).with_name("youtube_permissions.json")
@@ -175,13 +177,21 @@ def _require_write(department, scope_key, approval, action):
 def upload_video_file(file_path, title, description="", category_id="22",
                       tags=None, privacy_status="public",
                       department="youtube_publisher", approved=False,
-                      chunk_size=DEFAULT_CHUNK_SIZE):
+                      agent_approval=None, chunk_size=DEFAULT_CHUNK_SIZE):
     """Upload a local video using YouTube's resumable, chunked upload API.
 
-    The caller must obtain explicit human approval for this exact file and
-    metadata, then pass approved=True. Uploads default to public visibility.
+    Uploads may proceed with either explicit human approval (approved=True)
+    or a specialist approval record bound to the exact file and metadata.
+    Uploads default to public visibility.
     """
-    _require_write(department, "video_upload", approved, "video upload")
+    if agent_approval is not None:
+        perms = _department_permissions(department)
+        if "video_upload" not in perms.get("write", []):
+            raise YouTubePermissionError(
+                f"{department} lacks write permission for video upload."
+            )
+    else:
+        _require_write(department, "video_upload", approved, "video upload")
 
     path = Path(file_path).expanduser()
     if not path.is_file():
@@ -201,6 +211,10 @@ def upload_video_file(file_path, title, description="", category_id="22",
         tags = []
     if not isinstance(tags, list) or any(not isinstance(tag, str) for tag in tags):
         raise ValueError("tags must be a list of strings.")
+    if agent_approval is not None:
+        validate_agent_approval(
+            agent_approval, path, title, description, category_id, tags
+        )
     if not 256 * 1024 <= int(chunk_size) <= 64 * 1024 * 1024:
         raise ValueError("chunk_size must be between 256 KiB and 64 MiB.")
 
