@@ -3,10 +3,10 @@ Writes reviewable reports only; never executes commands or edits source files.
 """
 import json
 import os
-from datetime import datetime, timezone
 from pathlib import Path
 
 from modules.brain.router import ask, provider_allowed
+from modules.time_config import utc_now, iso_utc
 
 ROOT = Path(__file__).resolve().parent
 TASKS = ROOT / "data" / "tasks.json"
@@ -89,19 +89,19 @@ def main():
             print(f"AION: task #{task_id} failed; leaving pending for retry: {error}")
             continue
 
-        now = datetime.now(timezone.utc)
+        now = utc_now()
         stamp = now.strftime("%Y%m%dT%H%M%SZ")
         report_path = REPORTS / f"task_{task_id}_{stamp}.md"
         report_path.write_text(
             f"# AION Task #{task_id}\n\n"
             f"**Task:** {description}\n\n"
-            f"**Generated:** {now.isoformat()}\n\n"
+            f"**Generated:** {iso_utc(now)}\n\n"
             f"**Status:** Review required — AI-generated deliverable, not execution proof.\n\n"
             f"---\n\n{result.strip()}\n",
             encoding="utf-8",
         )
         task["status"] = "review_required"
-        task["processed_at"] = now.isoformat()
+        task["processed_at"] = iso_utc(now)
         task["report"] = str(report_path.relative_to(ROOT))
         save_tasks(tasks)  # save each success so a later failure cannot lose it
         processed += 1
