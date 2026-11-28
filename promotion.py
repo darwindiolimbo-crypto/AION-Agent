@@ -19,7 +19,7 @@ def build_promotion_pack(video_id, title, description=""):
         raise ValueError("Provide a video title between 1 and 100 characters.")
 
     url = f"https://www.youtube.com/watch?v={video_id}"
-    safe_title = title.replace("\\n", " ").strip()
+    safe_title = title.replace("\n", " ").strip()
     summary = description.strip() or "A funny, family-friendly KoalaTV adventure."
 
     return f"""# KoalaTV Promotion Pack
