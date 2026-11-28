@@ -13,7 +13,13 @@ from http.server import HTTPServer, BaseHTTPRequestHandler
 CREDENTIALS = Path("credentials/youtube_oauth.json")
 TOKEN_FILE = Path("credentials/youtube_token.json")
 REDIRECT = "http://localhost:8765/"
-SCOPE = "https://www.googleapis.com/auth/youtube.readonly"
+SCOPES = [
+    "https://www.googleapis.com/auth/youtube.readonly",
+    "https://www.googleapis.com/auth/youtube.upload",
+    "https://www.googleapis.com/auth/youtube.force-ssl",
+    "https://www.googleapis.com/auth/yt-analytics.readonly",
+]
+SCOPE = " ".join(SCOPES)
 
 if not CREDENTIALS.exists():
     raise SystemExit("OAuth credentials file not found.")
@@ -176,6 +182,7 @@ channel = items[0]["snippet"]
 print("\n=== YOUTUBE CONNECTION SUCCESSFUL ===")
 print("Channel:", channel.get("title", "Unknown"))
 print("Channel ID:", items[0]["id"])
-print("AION access: READ ONLY")
+print("AION scopes: channel read, video upload/manage, comment/caption management, analytics read")
+print("Write/publish actions require human approval in AION.")
 print("Token file:", TOKEN_FILE)
-print("Publishing: NOT ENABLED")
+print("Publishing scope: ENABLED after OAuth consent")
