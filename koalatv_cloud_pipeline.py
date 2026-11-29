@@ -119,7 +119,7 @@ def build_episode(day, slot):
     marker=f"[AION_EPISODE_ID:{eid}]"
     desc=f"Join Koala for an original, silly adventure full of harmless surprises! A cheerful animated story for children and families.\n\n{marker}\n#KoalaTV #Koala #KidsAnimation #FunnyAnimals"
     tags=["KoalaTV","koala cartoon","kids animation","funny animals","children stories",prop]
-    script="\n".join(f"{i+1}. {s['setting']}: {s['action']} Narration: {s['narration']}" for i,s in enumerate(scenes))
+    script="\n".join(f"{i+1}. {s['setting']}: {s['action']} Narration: {s['narration']}" for i,s in enumerate(scenes))+f"\nLife lesson: {lesson}"
     brief=f"Original bright cartoon thumbnail: mischievous Koala with a huge cheeky grin beside an oversized {prop}; sunny playful colors; readable title '{title}'; no franchise characters."
     return Episode(eid,title,desc,tags,"1",brief,lesson,scenes,script)
 
@@ -192,7 +192,9 @@ def render(ep,folder):
     concat.write_text("".join(f"file '{p.name}'\n" for p in clips),encoding="utf-8")
     video=folder/"episode.mp4"
     cmd(["ffmpeg","-y","-loglevel","error","-f","concat","-safe","0","-i",str(concat),"-c","copy","-movflags","+faststart",str(video)])
-    from modules.av_sync import verify_episode_av\n    verify_episode_av(clips,video,folder/"av_sync_report.json")\n    thumb=folder/"thumbnail.jpg"; make_image(thumb,ep,0)
+    from modules.av_sync import verify_episode_av
+    verify_episode_av(clips,video,folder/"av_sync_report.json")
+    thumb=folder/"thumbnail.jpg"; make_image(thumb,ep,0)
     im=Image.open(thumb).convert("RGB"); d=ImageDraw.Draw(im)
     d.rounded_rectangle((620,70,1210,205),radius=28,fill="#FFF6D9",outline="#E8A63A",width=7)
     f=font(42,True)
