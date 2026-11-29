@@ -122,7 +122,7 @@ def build_episode(day, slot):
             bank=json.loads(STORY_BANK.read_text(encoding="utf-8"))
             if bank.get("week_key")==week_key and len(bank.get("episodes",[]))==14:
                 story=bank["episodes"][day.weekday()*2 + slot - 1]
-        except (OSError, ValueError, TypeError, IndexError):
+        except (OSError, ValueError, TypeError, IndexError, KeyError, AttributeError):
             story=None
     if story:
         title=str(story["title"]).strip()
