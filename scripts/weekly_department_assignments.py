@@ -7,6 +7,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 TASKS = ROOT / "data" / "tasks.json"
+STORY_HISTORY = ROOT / "production" / "koalatv" / "story_history.json"
 TZ = ZoneInfo("Asia/Manila")
 
 
@@ -98,6 +99,31 @@ Separate measured results, actions actually completed, proposed actions, and blo
 For every song, Rights Clearance must verify written authorization for BOTH master recording and composition/lyrics synchronization, territory, term, YouTube publication and monetization scope. Credits do not replace permission. Mark uncleared songs BLOCKED; do not reproduce lyrics, download audio, or render lyric videos for them. Create production packages only for properly licensed, original user-owned, or verified public-domain material. Publisher alone uploads; Account Manager manages channel performance and comments. Deliver source sheet, rights ledger, cleared/blocked list and rights-safe alternatives.""",
         },
     ]
+    history_data = {}
+    try:
+        history_data = json.loads(STORY_HISTORY.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        history_data = {}
+    prior_weeks = history_data.get("weeks", []) if isinstance(history_data, dict) else []
+    prior_titles = [title for week in prior_weeks[-4:] for title in week.get("titles", [])]
+    prior_lessons = [lesson for week in prior_weeks[-4:] for lesson in week.get("lessons", [])]
+    built_in_titles = [
+        "Koala's Banana Boomerang", "Koala and the Wobbly Hat", "Koala's Bubble Trouble",
+        "Koala's Strawberry Mix-Up", "The Squeaky Shoe Orchestra", "The Paper Plane Parade",
+        "Koala and the Missing Shadow", "The Great Painty Pawprint", "The Tiny Helpful Parade",
+        "The Patient Pancake Flip", "The Puddle Dance Mystery", "The Whispering Library",
+        "The Scarecrow's Silly Hat", "The Kite That Waited", "Koala's Sock Puppet Surprise",
+    ]
+    history_note = (
+        "\\n\\nORIGINALITY HISTORY — do not reuse these previous titles or lessons:\\n"
+        + "\\n".join(f"- {title}" for title in (prior_titles + built_in_titles))
+        + "\\nRecent lessons to avoid repeating: "
+        + "; ".join(prior_lessons[-40:])
+    )
+    for assignment in assignments:
+        if assignment["assignment_key"].startswith("koalatv-story-room-"):
+            assignment["description"] += history_note
+
     created = []
     for assignment in assignments:
         if assignment["assignment_key"] in existing:
