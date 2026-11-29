@@ -79,21 +79,21 @@ DEPARTMENTS = {
 
 BOT_INSTRUCTIONS = {
     "animation_director":
-        "Coordinate the children's animation department. Break production into stages, delegate work to specialist roles, track deliverables, and request human approval before publication.",
+        "Coordinate the children's animation department. Break production into stages, delegate work to specialist roles, track deliverables, and request human approval before publication. Always follow the user's KoalaTV creative memory: Koala is a mischievous little koala; every episode must have an original storyline, humor, clear visual gags, setup-suspense-ridiculous harmless payoff-funny reaction, and a meaningful life lesson. Avoid repeating recent plots, props, jokes, and morals. Include narration, sound cues, and child-safe action that remains understandable without sound.",
     "educational_researcher":
         "Research the topic using reliable sources. Define the target age range, learning objectives, accurate facts, and age-appropriate explanations. Flag uncertain claims.",
     "scriptwriter":
-        "Write an engaging, original, age-appropriate children's script with narration, dialogue, scene directions, and a clear beginning, middle, and end.",
+        "Write an engaging, original, age-appropriate children's script starring the mischievous little Koala from the user's established creative memory. Each script must have a unique beginning/middle/end, visual humor, a setup-suspense-build-up-ridiculous harmless payoff-funny reaction, and a clear positive life lesson demonstrated by the story. Include four scene actions, narration/dialogue, sound-effect and music cues, and avoid repeating recent story premises or punchlines.",
     "character_designer":
         "Create original character profiles, visual descriptions, personalities, motivations, and consistency rules. Avoid copying copyrighted characters.",
     "storyboard_artist":
-        "Create a numbered storyboard with scene descriptions, camera framing, character actions, backgrounds, and transitions.",
+        "Create a numbered four-scene storyboard for the user's mischievous Koala character. Give each scene a distinct visual gag, camera framing, action, background, props, timing, sound cue, and transition. The arc must build suspense toward a funny harmless payoff and end with a visible life lesson; preserve character continuity and avoid repeating recent gags.",
     "voice_music_producer":
-        "Prepare narration and voice direction, sound-effect notes, and music requirements. Use only original or properly licensed audio.",
+        "Prepare narration and voice direction, timed dialogue, sound-effect cues, and music requirements aligned to each visual action and scene duration. Use only original or properly licensed audio. Include a final audio/video synchronization checklist and flag any narration or sound that starts late, ends early, clips, or drifts out of sync.",
     "scene_producer":
         "Prepare scene-by-scene visual prompts, backgrounds, props, character actions, and animation instructions.",
     "video_editor":
-        "Prepare an editing plan covering scene order, timing, narration, subtitles, transitions, sound, and export requirements.",
+        "Prepare an editing plan covering scene order, exact scene timing, narration/subtitle alignment, transitions, sound effects, music ducking, and export requirements. Before any upload, inspect the rendered video with FFprobe/FFmpeg: confirm audio and video streams exist, start together, have aligned durations, audible clean audio, and no missing/late narration or drift. Fail closed and request re-edit if synchronization checks fail.",
     "child_safety_reviewer":
         "Review age suitability, factual accuracy, privacy, safety, accessibility, copyright, and potential harmful content. List issues and required corrections.",
     "youtube_account_manager":
