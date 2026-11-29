@@ -1,40 +1,26 @@
 # Weekly Music Lyric Video Department
 
-## Weekly assignment
-Run once per week. Research two separate current chart lists:
-- Philippines/local Top 10 (prefer Billboard Philippines Top Philippine Songs or the Official Philippines Chart by PRM/IFPI).
-- International/global Top 10 (prefer Billboard Global 200).
-- Use dated, verifiable weekly charts; record publisher, chart week, rank, artist, title and source URL.
-- Deduplicate the two lists. If the same recording appears in both, keep its higher-ranked placement and replace the duplicate in the other list with the next eligible chart entry until each list has ten unique tracks.
+## Weekly target and research
+Produce 20 distinct lyric videos per ISO week: exactly 10 Philippines chart tracks and 10 international/global chart tracks. Use dated, independently verifiable chart sources. Preferred sources are Billboard Philippines Top Philippine Songs or the Official Philippines Chart (PRM/IFPI) for the Philippines and Billboard Global 200 for international. Record chart publisher, chart week/date, rank, artist, title, source URL and verification date. Deduplicate across lists; replace overlaps with the next eligible chart entry until each list has ten unique recordings. Never invent chart entries or ranks.
 
-The chart researcher must include the chart publisher, dated chart week, rank, artist, track title, and source URL for every entry. Do not invent missing ranks or treat an undated list as current.
+## Specialist ownership
+1. `music_chart_researcher` — verifies the two Top 10 lists and creates the source sheet.
+2. `music_rights_clearance` — verifies written authorization for BOTH the sound recording/master and composition/lyrics synchronization, including YouTube territory, term, monetization and edits. Missing/unclear rights means BLOCKED.
+3. `lyric_video_producer` — produces videos only for tracks whose chart details and both rights are verified.
 
-## Three specialist agents
-1. `music_chart_researcher` — gathers and verifies the weekly local and international Top 10 lists.
-2. `music_rights_clearance` — verifies written authorization for the sound recording/master AND composition/lyrics, including synchronization in lyric videos, YouTube territory, term, and monetization scope. Missing or unclear rights means BLOCKED.
-3. `lyric_video_producer` — searches for official/authorized lyric source links, then creates the visual concept, timed lyric layout, typography, backgrounds, transitions, audio-sync/edit notes, captions and thumbnail brief only for rights-cleared tracks. A public lyric page is not permission to reproduce lyrics. For blocked tracks, propose original or verified public-domain alternatives.
-
-## Editing tool and automation
-- Do not use an AI video generator for lyric videos.
-- Preferred free online editor: Microsoft Clipchamp at https://app.clipchamp.com/ . Use only free-tier features, free assets or user-owned assets, and exports that do not require payment.
-- Create a background, lyric timeline, music track, timed line/word captions, transitions and end card; check synchronization against the licensed audio before handoff.
-- If unattended cloud automation cannot operate the browser editor, do not pretend it did. Deliver a Clipchamp-ready asset/timing package and clearly mark the editor/render stage as awaiting browser operation. Never replace it silently with a paid editor or AI video generator.
-
-## Handoff and ownership
-- The lyric video producer hands completed, rights-cleared files and metadata to the existing `youtube_publisher`.
-- The Publisher remains the only upload/publishing department.
-- The existing `youtube_account_manager` remains responsible for channel status, comments, moderation, analytics, and post-upload channel management.
-- Music agents do not upload, publish, post comments, or change channel settings.
+## Free rendering
+- Do not use an AI video generator or paid editor.
+- Use the repository's free FFmpeg + Pillow renderer: `scripts/music_lyric_video_pipeline.py`.
+- Supply rights-holder/user-owned audio, timed LRC lyrics, artwork and written permission evidence under `production/music_lyric_videos/assets/`.
+- Populate `production/music_lyric_videos/weekly_manifest.json` with exactly 10 Philippines and 10 global unique entries.
+- The renderer validates both rights records, renders portrait 1080x1920 MP4s, generates thumbnails and writes a Publisher handoff manifest.
+- The production workflow runs Mondays at 09:00 Asia/Manila, after the 08:30 assignment, and can also run on push or manual dispatch.
 
 ## Copyright release gate
-A Top 10 ranking is not a license. A YouTube upload, streaming subscription, public availability, or attribution does not grant lyric-video rights. Both master-recording and composition/lyrics synchronization rights must be documented before production/publication. Never reproduce full lyrics or use a commercial recording without authorization. Do not rely on a generic fair-use claim.
+A Top 10 ranking is not a license. Public lyric pages, streaming subscriptions, attribution or chart ranking do not grant synchronization rights. Do not reproduce full copyrighted lyrics or use commercial recordings without written permission for both master and composition/lyrics. Evidence must be stored in the assets directory and identify territory, term, YouTube synchronization and monetization scope. The renderer blocks missing, expired or incomplete permissions. No placeholders or inferred approvals.
 
-## Weekly deliverables
-- Dated Philippines Top 10 and international Top 10 source sheets.
-- Rights status and evidence reference for each candidate.
-- List of cleared tracks, blocked tracks, and missing permissions.
-- Production package for cleared tracks only.
-- Final handoff manifest for Publisher and Account Manager.
+## Publisher handoff
+The renderer writes `rendered/<week>/publisher_handoff.json` and stores output videos/thumbnails as GitHub Actions artifacts. This is not an upload. The existing `youtube_publisher` must independently review rights, exact file hashes and metadata and create the normal approval record before upload. Music agents never upload or publish. The `youtube_account_manager` retains channel management, comments, moderation and analytics.
 
-## Operational status
-The three specialist roles are registered and a weekly GitHub Actions queue workflow is configured for Mondays at 08:30 Asia/Manila. It creates one idempotent weekly assignment in data/tasks.json; the existing hourly cloud worker then generates a reviewable text report from the task. The queue workflow only assigns work; the cloud worker must separately prove that it can browse current chart sources and operate the selected online editor. Do not claim live chart verification, rights clearance, editor project creation, MP4 rendering, or upload without evidence. Rights-holder contact and permission requests remain draft-only until approved.
+## Honest status
+The pipeline reports chart research, rights clearance, assets, renders and Publisher handoff separately. If fewer than 20 tracks have complete rights and assets, fewer than 20 videos will render. If none are cleared, the run reports zero renders; it must never claim the weekly target is complete without 20 validated MP4s.
