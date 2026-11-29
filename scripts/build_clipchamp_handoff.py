@@ -1,4 +1,4 @@
-"""Prepare rights-gated Clipchamp edit packages; never render or upload videos."""
+"""Deprecated: Clipchamp handoffs are retired in favor of the FFmpeg renderer."""
 from __future__ import annotations
 import csv
 import json
@@ -85,40 +85,11 @@ Create an original 16:9 thumbnail in Clipchamp using only supplied/licensed artw
             "timeline_rows": len(rows), "exported_mp4": False}
 
 def run() -> int:
-    if not MANIFEST.is_file():
-        raise FileNotFoundError(f"Missing weekly manifest: {MANIFEST}")
-    data = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    if not isinstance(data, dict) or not isinstance(data.get("entries"), list):
-        raise ValueError("Manifest must be an object with an entries list.")
-    week_key = str(data.get("week_key", "")).strip()
-    if not re.fullmatch(r"\d{4}-W\d{2}", week_key):
-        raise ValueError("Manifest week_key must use YYYY-Www format.")
-    OUTPUT.mkdir(parents=True, exist_ok=True)
-    results = [build_package(entry, week_key, OUTPUT) for entry in data["entries"]]
-    ready = [item for item in results if item["status"] == "CLIPCHAMP_PACKAGE_READY_NOT_EXPORTED"]
-    blocked = [item for item in results if item["status"] == "BLOCKED"]
-    index = {"week_key": week_key, "target": {"philippines": 10, "global": 10, "total": 20},
-             "clipchamp_packages_ready": len(ready), "blocked": len(blocked), "rendered_mp4_count": 0,
-             "editor": "Microsoft Clipchamp free online editor", "editor_url": "https://app.clipchamp.com/", "items": results}
-    index_path = OUTPUT / week_key / "handoff_index.json"
-    index_path.parent.mkdir(parents=True, exist_ok=True)
-    index_path.write_text(json.dumps(index, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    lines = ["# Weekly Clipchamp handoff audit", "", f"**Week:** {week_key}",
-             "**Editor:** Microsoft Clipchamp free online editor", "**Target:** 20 (10 Philippines + 10 global)",
-             f"**Clipchamp-ready packages:** {len(ready)}", f"**Blocked entries:** {len(blocked)}",
-             "**MP4s rendered by GitHub Actions:** 0 (no local renderer is used)",
-             "**Editor/export status:** Requires an authorized signed-in Clipchamp browser session; not performed by this workflow.", ""]
-    for item in results:
-        lines.append(f"## {item.get('artist', 'Unknown')} — {item.get('title', 'Unknown')}")
-        lines.append(f"**Status:** {item['status']}")
-        if item.get("package_dir"):
-            lines.append(f"**Package:** {item['package_dir']}")
-        for error in item.get("errors", []):
-            lines.append(f"- BLOCKED: {error}")
-        lines.append("")
-    (BASE / "LATEST_RUN.md").write_text("\n".join(lines), encoding="utf-8")
-    print("\n".join(lines))
-    return 0
+    raise RuntimeError(
+        "Clipchamp handoffs are retired. Use "
+        "python scripts/music_lyric_video_pipeline.py --render instead."
+    )
+
 
 if __name__ == "__main__":
     raise SystemExit(run())
