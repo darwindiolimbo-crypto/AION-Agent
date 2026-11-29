@@ -26,6 +26,14 @@ class GeminiAutonomyInjectionTests(unittest.TestCase):
         self.assertIn("return tasks, policy, autonomy_policy, workflows, issue", source)
         self.assertIn("tasks, policy, autonomy_policy, workflows, issue = collect()", source)
         self.assertIn("MANDATORY AION AUTONOMY STANDARD", source)
+        self.assertIn("Mandatory AION autonomy standard missing or empty", source)
+        self.assertIn("Mandatory KoalaTV operating policy missing or empty", source)
+
+    def test_gemini_attempt_and_success_are_distinguishable_in_logs(self):
+        source = (ROOT / "scripts" / "koalatv_gemini_monitor.py").read_text(encoding="utf-8")
+        self.assertIn("AI_PROVIDER_ATTEMPT provider=Gemini", source)
+        self.assertIn("AI_PROVIDER_SUCCESS provider=Gemini", source)
+        self.assertIn("AI_PROVIDER_FAILURE provider=Gemini", source)
 
     def test_gemini_and_fallback_system_prompts_enforce_autonomy(self):
         source = (ROOT / "scripts" / "koalatv_gemini_monitor.py").read_text(encoding="utf-8")
