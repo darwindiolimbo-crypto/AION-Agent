@@ -8,9 +8,10 @@
   },
   {
     "id": 2,
-    "description": "DAILY KOALATV ANIMATION + PUBLISHING FORMATS — Produce two original child-safe Koala episodes daily using established character memory and all quality/child-safety gates. Episode 1: render a platform-compliant vertical 9:16 Short and publish to YouTube Shorts only. Episode 2: produce and publish BOTH a standard long-form YouTube video rendition and a separately encoded/edited vertical Shorts rendition, with format-appropriate titles, descriptions, thumbnails and metadata. Each upload/rendition needs its own idempotent ledger entry and public-visibility verification. Preserve Made for Kids/child-directed settings, music/artwork rights, reviewer approval and no duplicate upload. Existing Episode 1 currently has three generated clips and the fourth strawberries scene is not yet generated; do not claim completion until all scenes are present and validated.",
+    "description": "P0 IMMEDIATE — EPISODE 2 KOALA ANIMATION PUBLISHING. This is an independent production lane and MUST proceed immediately; do not wait for, depend on, or be blocked by music chart lyric-video copyright/license clearance. Produce Episode 2 from original Koala assets/story: render and validate (1) a standard long-form YouTube video and (2) a separately edited/encoded vertical 9:16 Shorts rendition, with separate titles, descriptions, thumbnails, metadata digests and idempotent upload-ledger entries. Preserve Made for Kids settings, child safety, audio/artwork rights for all assets, four independent hash-bound reviews (SEO Specialist, Story Editor, Audience Growth Agent, Child Safety Reviewer), YouTube OAuth authorization, and public-visibility verification. Publisher uploads both renditions only after all applicable rights/review gates pass. Do not use any uncleared music; use original or properly licensed audio. Do not mark uploaded until YouTube confirms both public URLs. Work on Episode 2 now while music task #4 remains separately BLOCKED_RIGHTS_PENDING_LICENSE. Report render, reviews, each upload and public verification as distinct evidence-backed stages. Owner explicitly requests Episode 2 long-form + Shorts upload as the immediate priority.",
     "status": "pending",
-    "report": "reports/task_2_20261129T011525Z.md"
+    "report": "reports/task_2_20261129T011525Z.md",
+    "priority": "P0"
   },
   {
     "id": 3,
