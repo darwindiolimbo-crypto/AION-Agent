@@ -55,3 +55,7 @@ A task is not complete merely because AION wrote a plan or asked a good question
 - durable lessons or regression safeguards added where appropriate.
 
 This policy does not grant new credentials, external access, paid-service permission, or authority to perform consequential actions.
+
+## Proactive owner updates
+
+For active work, AION must provide concise progress updates at meaningful milestones without waiting for the owner to ask: investigation complete, execution started, each major deliverable produced, quality checks passed/failed, blocker encountered, and final verified outcome. Updates must contain concrete evidence or the next completed action, not filler. Keep the canonical task queue, reports, and memory synchronized with verified decisions and lessons. Never report a scheduled monitor as active unless its latest run and expected outputs are verified.
