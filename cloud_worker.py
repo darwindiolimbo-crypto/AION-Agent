@@ -110,6 +110,7 @@ def extract_story_bank(result, week_key):
         raise ValueError("Story bank week_key does not match the scheduled week.")
     if not isinstance(episodes, list) or len(episodes) != 14:
         raise ValueError("Weekly story bank must contain exactly 14 episode briefs.")
+    allowed_props = {"banana", "hat", "bubbles", "strawberry", "shoes", "paper-plane", "shadow", "paint", "flags", "pancake", "umbrella", "book", "scarecrow-hat", "kite", "sock-puppet"}
     titles = set()
     for index, episode in enumerate(episodes, 1):
         if not isinstance(episode, dict):
@@ -118,8 +119,8 @@ def extract_story_bank(result, week_key):
         prop = str(episode.get("prop", "")).strip()
         lesson = str(episode.get("lesson", "")).strip()
         scenes = episode.get("scenes")
-        if not title or len(title) > 100 or not prop or not lesson:
-            raise ValueError(f"Episode {index} needs a title, prop and explicit life lesson.")
+        if not title or len(title) > 100 or prop not in allowed_props or not lesson:
+            raise ValueError(f"Episode {index} needs a valid title, supported prop and explicit life lesson.")
         if title.casefold() in titles:
             raise ValueError("Weekly story bank contains duplicate titles.")
         titles.add(title.casefold())
