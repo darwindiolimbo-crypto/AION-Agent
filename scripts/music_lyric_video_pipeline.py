@@ -189,7 +189,7 @@ def run(render=False):
         for item in results:
             rendered.append(render_entry(item["entry"], OUTPUT / data["week_key"]))
     elif not blocked:
-        summary.append("Manifest validation passed. Rendering was not requested.")
+        summary.append("Local rendering is disabled. Use the Clipchamp-ready package builder; actual editor/export requires an authorized Clipchamp session.")
     if rendered:
         summary += ["", f"**Rendered videos:** {len(rendered)}", ""]
         handoff = {"week_key": data["week_key"], "target": 20, "videos": rendered}
