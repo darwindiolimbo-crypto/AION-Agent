@@ -1,0 +1,58 @@
+name: KoalaTV Daily Account Manager Growth Cycle
+
+on:
+  schedule:
+    # 08:45 Manila (00:45 UTC); production planning runs earlier at 08:17 Manila.
+    - cron: "45 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: koalatv-account-manager-growth
+  cancel-in-progress: false
+
+jobs:
+  daily-growth-report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout AION
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Queue daily Account Manager task
+        run: python scripts/queue_account_manager_daily.py
+
+      - name: Generate reviewable growth report using free AI routing
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          AION_ALLOW_PAID: "false"
+          AION_OPENROUTER_MODEL: "openrouter/free"
+        run: python cloud_worker.py
+
+      - name: Upload report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: koalatv-account-manager-daily-${{ github.run_number }}
+          path: reports/task_5_*.md
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Commit report and task state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/tasks.json reports/
+          if ! git diff --cached --quiet; then
+            git commit -m "KoalaTV Account Manager daily growth report"
+            git push
+          else
+            echo "No report changes."
+          fi
