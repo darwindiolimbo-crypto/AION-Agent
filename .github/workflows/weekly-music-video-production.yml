@@ -1,0 +1,52 @@
+name: AION Weekly Music Lyric Video Production
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/music_lyric_video_pipeline.py"
+      - "production/music_lyric_videos/**"
+      - "tests/test_music_lyric_video_pipeline.py"
+      - ".github/workflows/weekly-music-video-production.yml"
+  schedule:
+    - cron: "0 1 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aion-weekly-music-video-production
+  cancel-in-progress: false
+
+jobs:
+  audit-and-render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out AION
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install free renderer dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          python -m pip install --upgrade pip
+          python -m pip install Pillow
+      - name: Run music pipeline tests
+        run: python -m unittest tests.test_music_lyric_video_pipeline -v
+      - name: Validate rights and render eligible tracks
+        run: python scripts/music_lyric_video_pipeline.py --render
+      - name: Save rendered videos and production audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: koalatv-weekly-music-${{ github.run_number }}
+          path: |
+            production/music_lyric_videos/LATEST_RUN.md
+            production/music_lyric_videos/rendered/
+          if-no-files-found: warn
+          retention-days: 30
