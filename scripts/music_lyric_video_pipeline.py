@@ -11,6 +11,8 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
 
+from modules.av_sync import inspect_av
+
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "production" / "music_lyric_videos"
@@ -324,6 +326,7 @@ def render_entry(entry, out_dir):
         raise RuntimeError("Rendered lyric video is not 1920x1080.")
     if not audio_stream or abs(rendered_duration - duration) > 0.35:
         raise RuntimeError("Rendered audio/video duration validation failed.")
+    av_sync_report = inspect_av(video, tolerance=0.35)
     if not video.is_file() or video.stat().st_size < 100_000 or not thumbnail.is_file() or thumbnail.stat().st_size < 10_000:
         raise RuntimeError("Rendered video or thumbnail is missing/too small.")
     return {
@@ -334,7 +337,7 @@ def render_entry(entry, out_dir):
         "duration_seconds": round(rendered_duration, 3), "resolution": "1920x1080",
         "lyric_lines": len(rows), "video_sha256": _sha256(video),
         "thumbnail_sha256": _sha256(thumbnail), "rights_validated": True,
-        "independent_reviews": "not_run", "uploaded": False,
+        "av_sync": av_sync_report, "independent_reviews": "not_run", "uploaded": False,
     }
 
 
