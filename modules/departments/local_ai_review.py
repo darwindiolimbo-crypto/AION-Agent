@@ -96,6 +96,12 @@ def _openrouter_free_model_ids(api_key):
 
 def _providers():
     providers = []
+    # Gemini is the designated primary reviewer. Only fall back to other
+    # explicitly configured free providers when Gemini is absent or fails.
+    if os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY"):
+        key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
+        providers.append(("gemini", "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+                          key, os.getenv("GEMINI_REVIEW_MODEL", "gemini-2.5-flash")))
     if os.getenv("OPENROUTER_API_KEY"):
         key = os.environ["OPENROUTER_API_KEY"]
         model_ids = _openrouter_free_model_ids(key)
@@ -108,10 +114,6 @@ def _providers():
     if os.getenv("GROQ_API_KEY"):
         providers.append(("groq", "https://api.groq.com/openai/v1/chat/completions",
                           os.environ["GROQ_API_KEY"], os.getenv("GROQ_REVIEW_MODEL", "llama-3.3-70b-versatile")))
-    if os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY"):
-        key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
-        providers.append(("gemini", "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
-                          key, os.getenv("GEMINI_REVIEW_MODEL", "gemini-2.5-flash")))
     return providers
 
 
