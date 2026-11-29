@@ -63,5 +63,24 @@
     "created": "2026-11-29T00:00:00Z",
     "processed_at": "2026-11-29T01:16:45.979955Z",
     "report": "reports/task_5_20261129T011645Z.md"
+  },
+  {
+    "id": 6,
+    "department": "youtube",
+    "priority": "P1",
+    "status": "pending",
+    "created": "2026-11-29T06:05:00Z",
+    "assigned_agents": [
+      "story_editor",
+      "children_animation",
+      "seo_specialist",
+      "audience_growth_agent",
+      "child_safety_reviewer",
+      "youtube_publisher",
+      "youtube_account_manager"
+    ],
+    "episode_number": 3,
+    "title": "The Honey Heist",
+    "description": "EPISODE 3 — \"The Honey Heist\" (OWNER-SUPPLIED STORY PROMPT). Produce the owner's exact 10–12 second cinematic slapstick koala sequence. Aspect ratio 16:9. Maintain the same fluffy baby koala, eucalyptus branch and wooden bee hive across every shot. Warm golden afternoon light, shallow depth of field, Pixar-like realism, snappy multi-shot editing, hard cuts, whip pans, snap zooms, smooth motion. Attack must be silly and non-scary; bees are tiny offended customers, not a realistic threatening swarm. No text, captions, watermark or logos. Original/licensed music and sound effects only; no uncleared third-party audio.\n\nSHOT TIMING / ACTION:\n1 (0–1s): Extreme low-angle close-up; koala's big round ear twitches at faint buzzing; whip-pan to wide curious eyes.\n2 (1–2s): Fast dolly-in from behind reveals wooden bee hive on next branch, bees drifting lazily.\n3 (2–3s): Dutch angle; koala tiptoes along branch, paws wobble, tongue pokes out in concentration.\n4 (3–4s): Macro hive entrance; tiny paw sneaks in and pulls out dripping golden honeycomb.\n5 (4–5s): Snap zoom on face; koala holds honeycomb like a trophy, cross-eyed.\n6 (5–6s): Fast tracking shot behind koala; neat line of unimpressed bees hover, lead bee raises one tiny finger; swarm turns toward koala.\n7 (6–7s): Extreme close-up huge bite; honey smears nose and cheeks; dark buzzing cloud rises behind like a thundercloud.\n8 (7–8s): Push-in; koala freezes, turns guilty sticky face to camera while chewing; bee lands on nose, koala goes cross-eyed; tiny sniff then glare.\n9 (8–9s): Whip-pan wide; swarm dives in cartoon formation, harmless comic dive-bombs at fuzzy butt, ears and nose with boing effects; koala silently shrieks, drops honeycomb and scrambles in panicked slow motion, paws flailing.\n10 (9–10/12s): Fast tracking; koala sprints up trunk, bees chase in conga line, one bee clings like a rodeo rider; koala leaps into leafy bush with thwump, pops out covered in leaves and honey, one bee on nose, defeated deadpan stare.\n\nAudio: playful sneaky orchestral score switching to frantic chase music; original/licensed boings, thumps and slide whistle. Keep it child-safe and funny. If renderer only supports 10 seconds, merge shots 9 and 10. Target 10–12 seconds; do not stretch the action into unrelated scenes.\n\nPRODUCTION REQUIREMENTS:\n- Create Episode 3 as a new distinct episode; preserve all existing episode IDs, titles and story assignments. If any Episode 3 story/asset/ledger record already exists, renumber that existing episode and every associated filename, metadata marker and ledger key to Episode 4 before assigning this prompt to Episode 3. Never overwrite an existing episode.\n- Check existing story bank, production artifacts and upload ledger before assigning numbering. Preserve idempotency; do not duplicate uploads.\n- Build a true continuous multi-shot animated sequence with consistent character/props and specified camera moves; do not replace this with the current generic four-still-scene template.\n- Render and validate MP4, dimensions, duration, audio/video sync, thumbnail and metadata. Create distinct approved platform renditions only if the channel's current episode format policy requires them.\n- Apply four independent hash-bound reviews (SEO Specialist, Story Editor, Audience Growth Agent, Child Safety Reviewer), rights checks for all audio/assets, Made for Kids settings and YouTube public-visibility verification. Publisher uploads only after every required gate passes.\n- Work independently from music chart copyright clearance. Free-first; no paid services or charges. Report actual render/review/upload evidence and public URLs; never claim publication without proof."
   }
 ]
