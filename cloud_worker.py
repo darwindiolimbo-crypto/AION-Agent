@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parent
 TASKS = ROOT / "data" / "tasks.json"
 REPORTS = ROOT / "reports"
 STORY_BANK = ROOT / "production" / "koalatv" / "story_bank.json"
+STORY_HISTORY = ROOT / "production" / "koalatv" / "story_history.json"
 
 
 def load_tasks():
@@ -134,6 +135,15 @@ def extract_story_bank(result, week_key):
     return bank
 
 
+def _read_story_history():
+    try:
+        data = json.loads(STORY_HISTORY.read_text(encoding="utf-8"))
+        weeks = data.get("weeks", []) if isinstance(data, dict) else []
+        return weeks if isinstance(weeks, list) else []
+    except (OSError, ValueError):
+        return []
+
+
 def save_story_bank(task, result):
     week_key = task.get("week_key")
     if not week_key:
@@ -141,6 +151,22 @@ def save_story_bank(task, result):
     bank = extract_story_bank(result, week_key)
     bank["generated_at"] = iso_utc(utc_now())
     STORY_BANK.parent.mkdir(parents=True, exist_ok=True)
+    previous = {}
+    if STORY_BANK.is_file():
+        try:
+            previous = json.loads(STORY_BANK.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            previous = {}
+    history = _read_story_history()
+    previous_week = previous.get("week_key") if isinstance(previous, dict) else None
+    if previous_week and previous_week != week_key:
+        history.append({
+            "week_key": previous_week,
+            "titles": [str(ep.get("title", "")) for ep in previous.get("episodes", []) if isinstance(ep, dict)],
+            "lessons": [str(ep.get("lesson", "")) for ep in previous.get("episodes", []) if isinstance(ep, dict)],
+        })
+    history = history[-4:]
+    STORY_HISTORY.write_text(json.dumps({"weeks": history}, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
     temp = STORY_BANK.with_suffix(".json.tmp")
     temp.write_text(json.dumps(bank, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     temp.replace(STORY_BANK)
