@@ -462,3 +462,5 @@ if __name__=="__main__":
     except Exception as exc:
         print(f"KOALATV_PIPELINE_BLOCKED: {type(exc).__name__}: {exc}",file=sys.stderr)
         raise
+
+# P0 production dispatch marker: owner-authorized Episode 2 long-form + Shorts run (issue #14).
