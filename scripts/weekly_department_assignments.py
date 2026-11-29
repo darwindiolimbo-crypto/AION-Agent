@@ -115,9 +115,9 @@ For every song, Rights Clearance must verify written authorization for BOTH mast
         "The Scarecrow's Silly Hat", "The Kite That Waited", "Koala's Sock Puppet Surprise",
     ]
     history_note = (
-        "\\n\\nORIGINALITY HISTORY — do not reuse these previous titles or lessons:\\n"
-        + "\\n".join(f"- {title}" for title in (prior_titles + built_in_titles))
-        + "\\nRecent lessons to avoid repeating: "
+        "\n\nORIGINALITY HISTORY — do not reuse these previous titles or lessons:\n"
+        + "\n".join(f"- {title}" for title in (prior_titles + built_in_titles))
+        + "\nRecent lessons to avoid repeating: "
         + "; ".join(prior_lessons[-40:])
     )
     for assignment in assignments:
