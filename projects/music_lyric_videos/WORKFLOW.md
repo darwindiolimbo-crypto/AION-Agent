@@ -1,7 +1,7 @@
 # Weekly Music Lyric Video Department
 
 ## Target and roles
-Produce up to 20 distinct lyric videos per ISO week: 10 Philippines chart entries and 10 international/global chart entries, unique across both lists. Never invent ranks or chart data.
+Produce up to 20 distinct lyric videos per ISO week: 10 Philippines chart entries and 10 international/global chart entries, unique across both lists. Deduplicate recordings across the two lists, replacing overlaps with the next eligible chart-ranked entry. Never invent ranks or chart data.
 1. music_chart_researcher: verifies dated official chart lists and source sheet.
 2. music_rights_clearance: verifies written permission for BOTH master recording and composition/lyrics synchronization, territory, term, monetization and edits.
 3. lyric_video_producer: creates the Clipchamp-ready edit package and performs editing only in Clipchamp.
