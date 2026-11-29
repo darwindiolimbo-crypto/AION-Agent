@@ -119,7 +119,7 @@ def build_episode(day, slot):
     marker=f"[AION_EPISODE_ID:{eid}]"
     desc=f"Join Koala for an original, silly adventure full of harmless surprises! A cheerful animated story for children and families.\n\n{marker}\n#KoalaTV #Koala #KidsAnimation #FunnyAnimals"
     tags=["KoalaTV","koala cartoon","kids animation","funny animals","children stories",prop]
-    script="\n".join(f"{i+1}. {s['setting']}: {s['action']} Narration: {s['narration']}" for i,s in enumerate(scenes))+f"\nLife lesson: {lesson}"
+    script="\n".join(f"{i+1}. {s['setting']}: {s['action']} Narration: {s['narration']}" for i,s in enumerate(scenes)) + f"\nLife lesson: {lesson}"+f"\nLife lesson: {lesson}"
     brief=f"Original bright cartoon thumbnail: mischievous Koala with a huge cheeky grin beside an oversized {prop}; sunny playful colors; readable title '{title}'; no franchise characters."
     return Episode(eid,title,desc,tags,"1",brief,lesson,scenes,script)
 
