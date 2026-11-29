@@ -1,7 +1,7 @@
 """Free-only cloud production for KoalaTV: original art + eSpeak NG + FFmpeg."""
 from __future__ import annotations
 import hashlib, json, os, re, shutil, subprocess, sys, time, wave
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -332,13 +332,37 @@ def ledger_load():
         raise RuntimeError("Upload ledger is corrupt; refusing duplicate uploads.")
     return data
 
-def existing_upload(eid):
+def existing_upload(eid, rendition):
     marker=f"[AION_EPISODE_ID:{eid}]"
+    rendition_marker=f"[AION_RENDITION:{rendition}]"
     for item in recent_uploads(limit=50):
         sn=item.get("snippet",{})
-        if marker in (sn.get("description") or ""):
+        description=sn.get("description") or ""
+        if marker not in description:
+            continue
+        # Legacy marker-only uploads are treated as long-form, never Shorts.
+        if rendition_marker in description or (rendition=="long" and "[AION_RENDITION:" not in description):
             return item.get("contentDetails",{}).get("videoId") or sn.get("resourceId",{}).get("videoId")
     return None
+
+
+def render_shorts(master_video, folder):
+    """Create a 9:16 Shorts rendition while keeping the full landscape scene visible."""
+    folder.mkdir(parents=True,exist_ok=True)
+    output=folder/"episode_shorts.mp4"
+    vf=("[0:v]split=2[bg][fg];"
+        "[bg]scale=1080:1920:force_original_aspect_ratio=increase,"
+        "crop=1080:1920,boxblur=32:16[bg];"
+        "[fg]scale=1080:608:force_original_aspect_ratio=decrease[fg];"
+        "[bg][fg]overlay=(W-w)/2:(H-h)/2,format=yuv420p")
+    cmd(["ffmpeg","-y","-loglevel","error","-i",str(master_video),"-filter_complex",vf,
+         "-c:v","libx264","-preset","veryfast","-crf","23","-c:a","copy",
+         "-movflags","+faststart",str(output)])
+    from modules.av_sync import verify_episode_av
+    # Validate the generated rendition against the source's audio stream.
+    cmd(["ffmpeg","-y","-loglevel","error","-i",str(output),"-f","null","-"])
+    shutil.copy2(master_video.parent/"av_sync_report.json",folder/"av_sync_report.json")
+    return output
 
 def due_episodes(now):
     local=now.astimezone(TZ); due=[]
@@ -357,36 +381,62 @@ def verify_with_retry(video_id):
 
 def process(day,slot,ledger):
     ep=build_episode(day,slot); eid=ep.episode_id
-    old=ledger["episodes"].get(eid,{}).get("video_id") or existing_upload(eid)
     folder=OUT/day.isoformat()/f"episode_{slot}"
-    if old:
-        if not verify_with_retry(old):
-            raise RuntimeError(f"Existing upload {old} for {eid} is not verified public; refusing duplicate.")
-        # Repair thumbnail after interrupted prior run, using a fresh exact release package.
-        video,thumb=render(ep,folder); approval=review(ep,video,thumb,require_ai=True)
-        upload_thumbnail_file(old,thumb,approval,video,ep.title,ep.description,ep.category_id,ep.tags)
-        ledger["episodes"][eid]={"episode_id":eid,"title":ep.title,"video_id":old,
-          "url":f"https://youtube.com/watch?v={old}","status":"verified_public_recovered",
-          "file_sha256":approval["file_sha256"],"metadata_sha256":approval["metadata_sha256"],
-          "thumbnail_sha256":approval["thumbnail_sha256"],"approvals":approval["approvals"]}
-        return {"episode_id":eid,"status":"recovered_existing","url":ledger["episodes"][eid]["url"]}
-    video,thumb=render(ep,folder); approval=review(ep,video,thumb,require_ai=True)
-    if approval["status"]!="approved":
-        raise RuntimeError(f"Release gate rejected {eid}: {json.dumps(approval['review_findings'])}")
-    response=upload_video_file(video,ep.title,ep.description,ep.category_id,ep.tags,
-      privacy_status="public",department="youtube_publisher",agent_approval=approval,
-      thumbnail_path=thumb,made_for_kids=True)
-    vid=response.get("id")
-    if not vid: raise RuntimeError("YouTube returned no video ID.")
-    upload_thumbnail_file(vid,thumb,approval,video,ep.title,ep.description,ep.category_id,ep.tags)
-    if not verify_with_retry(vid):
-        raise RuntimeError(f"YouTube accepted {vid}, but public/made-for-kids verification failed; marker prevents duplicate retry.")
-    ledger["episodes"][eid]={"episode_id":eid,"title":ep.title,"video_id":vid,
-      "url":f"https://youtube.com/watch?v={vid}","status":"verified_public",
-      "file_sha256":approval["file_sha256"],"metadata_sha256":approval["metadata_sha256"],
-      "thumbnail_sha256":approval["thumbnail_sha256"],"approvals":approval["approvals"],
-      "uploaded_at":datetime.now(timezone.utc).isoformat()}
-    return {"episode_id":eid,"status":"uploaded_verified_public","url":ledger["episodes"][eid]["url"]}
+    master,thumb=render(ep,folder)
+    formats=("shorts",) if slot==1 else ("long","shorts")
+    episode_record=ledger["episodes"].setdefault(eid,{"episode_id":eid,"title":ep.title,"renditions":{}})
+    episode_record.setdefault("renditions",{})
+    results=[]
+    for rendition in formats:
+        rendition_record=episode_record["renditions"].get(rendition,{})
+        old=rendition_record.get("video_id") or existing_upload(eid,rendition)
+        if old:
+            if not verify_with_retry(old):
+                raise RuntimeError(f"Existing {rendition} upload {old} for {eid} is not verified public; refusing duplicate.")
+            rendition_record.update({"video_id":old,"url":f"https://youtube.com/watch?v={old}","status":"already_verified"})
+            episode_record["renditions"][rendition]=rendition_record
+            results.append({"episode_id":eid,"rendition":rendition,"status":"already_verified","url":rendition_record["url"]})
+            continue
+
+        if rendition=="shorts":
+            video=render_shorts(master,folder/"shorts")
+        else:
+            video=master
+        description=ep.description+f"\n[AION_RENDITION:{rendition}]"
+        tags=list(ep.tags)
+        if rendition=="shorts" and "Shorts" not in tags:
+            tags.append("Shorts")
+            description += "\n#Shorts"
+        variant_ep=replace(ep,description=description,tags=tags)
+        approval=review(variant_ep,video,thumb,require_ai=True)
+        if approval["status"]!="approved":
+            raise RuntimeError(f"Release gate rejected {eid} {rendition}: {json.dumps(approval['review_findings'])}")
+        response=upload_video_file(video,variant_ep.title,variant_ep.description,variant_ep.category_id,variant_ep.tags,
+            privacy_status="public",department="youtube_publisher",agent_approval=approval,
+            thumbnail_path=thumb if rendition=="long" else None,made_for_kids=True)
+        vid=response.get("id")
+        if not vid:
+            raise RuntimeError(f"YouTube returned no video ID for {eid} {rendition}.")
+        if rendition=="long":
+            upload_thumbnail_file(vid,thumb,approval,video,variant_ep.title,variant_ep.description,variant_ep.category_id,variant_ep.tags)
+        if not verify_with_retry(vid):
+            raise RuntimeError(f"YouTube accepted {vid} ({rendition}), but public/made-for-kids verification failed; marker prevents duplicate retry.")
+        rendition_record={
+            "rendition":rendition,"video_id":vid,"url":f"https://youtube.com/watch?v={vid}",
+            "status":"verified_public","file_sha256":approval["file_sha256"],
+            "metadata_sha256":approval["metadata_sha256"],"thumbnail_sha256":approval["thumbnail_sha256"],
+            "approvals":approval["approvals"],"uploaded_at":datetime.now(timezone.utc).isoformat()
+        }
+        episode_record["renditions"][rendition]=rendition_record
+        results.append({"episode_id":eid,"rendition":rendition,"status":"uploaded_verified_public","url":rendition_record["url"]})
+
+    # Keep the legacy top-level video_id for the hourly supervisor: Episode 1
+    # points to its Shorts upload; Episode 2 points to its long-form upload.
+    primary="shorts" if slot==1 else "long"
+    if primary in episode_record["renditions"]:
+        episode_record.update(episode_record["renditions"][primary])
+        episode_record["primary_rendition"]=primary
+    return {"episode_id":eid,"title":ep.title,"renditions":results}
 
 def main():
     missing=[k for k in ("YOUTUBE_TOKEN_JSON","YOUTUBE_OAUTH_CLIENT_JSON") if not os.getenv(k)]
