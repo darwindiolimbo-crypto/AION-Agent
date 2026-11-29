@@ -279,8 +279,17 @@ def review(ep,video,thumb,require_ai=False):
         findings["seo_specialist"].append("incomplete SEO metadata")
     if not ep.thumbnail_brief or not thumb.is_file() or thumb.stat().st_size<1000:
         findings["seo_specialist"].append("thumbnail evidence missing")
-    if len(ep.scenes)!=4 or len({s["setting"] for s in ep.scenes})<2 or not all(s["action"] and s["narration"] for s in ep.scenes):
-        findings["story_editor"].append("four-scene continuity/structure check failed")
+    if len(ep.scenes)!=4 or len({s["setting"] for s in ep.scenes})<2 or not all(s["action"] and s["narration"] and s.get("sound_cue") for s in ep.scenes) or not ep.lesson.strip():
+        findings["story_editor"].append("four-scene continuity, sound cues or explicit life-lesson check failed")
+    av_report=video.parent/"av_sync_report.json"
+    if not av_report.is_file():
+        findings["story_editor"].append("audio/video synchronization report missing")
+    else:
+        try:
+            if json.loads(av_report.read_text(encoding="utf-8")).get("status")!="passed":
+                findings["story_editor"].append("audio/video synchronization check did not pass")
+        except (OSError, ValueError):
+            findings["story_editor"].append("audio/video synchronization report is invalid")
     if len(set(t.lower() for t in ep.tags))!=len(ep.tags) or any(len(t)>60 for t in ep.tags):
         findings["audience_growth_agent"].append("duplicate or excessive tags")
     if re.search(r"\b(guaranteed|free money|shocking real|subscribe now or else)\b",ep.title+" "+ep.description,re.I):
@@ -302,6 +311,7 @@ def review(ep,video,thumb,require_ai=False):
     record={"status":"approved" if all(v=="approved" for v in approvals.values()) else "rejected",
       "approvals":approvals,"review_findings":findings,"file_sha256":file_digest(video),
       "thumbnail_sha256":thumb_hash,"thumbnail_brief":ep.thumbnail_brief,"life_lesson":ep.lesson,
+      "av_sync_report_sha256":file_digest(av_report),
       "metadata_sha256":metadata_digest(ep.title,ep.description,ep.category_id,ep.tags,thumb_hash,ep.thumbnail_brief),
       "review_method":"four role-isolated local Qwen2.5-0.5B AI review passes plus deterministic hard-safety/metadata checks; zero API credits",
       "ai_reviews":ai_reviews,
