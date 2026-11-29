@@ -42,6 +42,30 @@ class KoalaTVCloudPipelineTests(unittest.TestCase):
                     episode.category_id, episode.tags, thumbnail_path=thumb
                 )
 
+    def test_short_has_distinct_metadata_and_own_hash_bound_approval(self):
+        from datetime import date
+        from koalatv_cloud_pipeline import build_short_episode
+        episode = build_episode(date(2026, 11, 29), 1)
+        short = build_short_episode(episode)
+        self.assertIn("#Shorts", short.title)
+        self.assertIn("[AION_SHORT_ID:2026-11-29-E1-S1]", short.description)
+        self.assertIn("© KoalaTV 2026", short.description)
+        self.assertNotEqual(short.description, episode.description)
+        self.assertNotEqual(short.title, episode.title)
+        with tempfile.TemporaryDirectory() as temp:
+            video = Path(temp) / "short.mp4"
+            video.write_bytes(b"fake vertical short video bytes" * 100)
+            cover = Path(temp) / "short_cover.jpg"
+            Image.new("RGB", (720, 1280), "skyblue").save(cover, "JPEG")
+            (Path(temp) / "av_sync_report.json").write_text(
+                '{"status":"passed","scene_checks":[],"final_video_check":{"status":"passed"}}',
+                encoding="utf-8",
+            )
+            approval = review(short, video, cover)
+            self.assertEqual(approval["status"], "approved")
+            self.assertEqual(set(approval["approvals"].values()), {"approved"})
+            self.assertEqual(approval["file_sha256"], __import__("hashlib").sha256(video.read_bytes()).hexdigest())
+
     def test_due_schedule_catches_up_two_daily_slots(self):
         # 20:00 Manila on Nov 29; both Nov 29 slots and previous-day slots are due.
         due = due_episodes(datetime(2026, 11, 29, 12, 0, tzinfo=timezone.utc))
