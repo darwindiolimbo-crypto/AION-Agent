@@ -51,6 +51,27 @@ class MusicLyricPipelineTests(unittest.TestCase):
             path.write_text("[00:01.20]First line\n[00:03.50]Second line\n", encoding="utf-8")
             self.assertEqual(pipeline.parse_lrc(path), [(1.2, "First line"), (3.5, "Second line")])
 
+    def test_lrc_parser_rejects_duplicate_timestamps(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "duplicate.lrc"
+            path.write_text("[00:01.00]First\n[00:01.00]Second\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Duplicate or non-increasing"):
+                pipeline.parse_lrc(path)
+
+    def test_ass_renderer_includes_timed_lyrics_and_watermark(self):
+        ass = pipeline._build_ass([(1.25, "First lyric"), (3.5, "Second lyric")],
+                                  8.0, "Test Song", "Test Artist")
+        self.assertIn("© KoalaTV 2026", ass)
+        self.assertIn("0:00:01.25,0:00:03.50,Lyrics", ass)
+        self.assertIn("0:00:03.50,0:00:08.00,Lyrics", ass)
+        self.assertIn("Test Song", ass)
+        self.assertIn("PlayResX: 1920", ass)
+
+    def test_ass_escape_protects_format_control_characters(self):
+        escaped = pipeline._ass_escape("{line}\nnext")
+        self.assertIn("\\{line\\}", escaped)
+        self.assertIn("\\N", escaped)
+
 
 if __name__ == "__main__":
     unittest.main()
