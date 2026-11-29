@@ -72,39 +72,67 @@ def call_gemini(prompt):
 
 
 def call_openrouter(prompt):
-    req = urllib.request.Request(
-        "https://openrouter.ai/api/v1/chat/completions",
-        data=json.dumps({
-            "model": "openrouter/free",
-            "messages": [
-                {"role": "system", "content": "You are AION's hourly KoalaTV production supervisor. Analyze only supplied evidence. Never invent facts. Return valid JSON only."},
-                {"role": "user", "content": prompt},
-            ],
-            "temperature": 0.1,
-            "max_tokens": 3500,
-            "response_format": {"type": "json_object"},
-        }).encode(),
-        headers={
-            "Authorization": f"Bearer {OPENROUTER_KEY}",
-            "Content-Type": "application/json",
-            "X-Title": "AION KoalaTV Supervisor",
-        },
-        method="POST",
-    )
-    with urllib.request.urlopen(req, timeout=100) as response:
-        result = json.loads(response.read().decode())
-    choice = (result.get("choices") or [{}])[0]
-    message = choice.get("message") or {}
-    content = message.get("content")
-    if isinstance(content, list):
-        content = "\\n".join(
-            part.get("text", "") for part in content
-            if isinstance(part, dict) and part.get("text")
+    headers = {
+        "Authorization": f"Bearer {OPENROUTER_KEY}",
+        "Content-Type": "application/json",
+        "X-Title": "AION KoalaTV Supervisor",
+    }
+    models = []
+    try:
+        req = urllib.request.Request(
+            "https://openrouter.ai/api/v1/models",
+            headers={"Authorization": f"Bearer {OPENROUTER_KEY}", "X-Title": "AION Free Model Discovery"},
         )
-    if not isinstance(content, str) or not content.strip():
-        detail = result.get("error") or message.get("refusal") or choice.get("finish_reason") or "provider returned empty content"
-        raise RuntimeError(f"OpenRouter free router returned no usable text: {str(detail)[:700]}")
-    return json.loads(content), "OpenRouter/free fallback"
+        with urllib.request.urlopen(req, timeout=25) as response:
+            catalog = json.loads(response.read().decode())
+        for item in catalog.get("data", []):
+            model_id = item.get("id", "")
+            pricing = item.get("pricing") or {}
+            try:
+                free = float(pricing.get("prompt", 1)) == 0 and float(pricing.get("completion", 1)) == 0
+            except (TypeError, ValueError):
+                free = False
+            if model_id.endswith(":free") and free:
+                models.append(model_id)
+    except Exception as exc:
+        print(f"OpenRouter free-model discovery failed: {type(exc).__name__}: {str(exc)[:250]}", flush=True)
+    models = models[:5] + ["openrouter/free"]
+    errors = []
+    for model in models:
+        req = urllib.request.Request(
+            "https://openrouter.ai/api/v1/chat/completions",
+            data=json.dumps({
+                "model": model,
+                "messages": [
+                    {"role": "system", "content": "You are AION's hourly KoalaTV production supervisor. Analyze only supplied evidence. Never invent facts. Return one valid JSON object only."},
+                    {"role": "user", "content": prompt + "\nReturn only a JSON object. No Markdown fences."},
+                ],
+                "temperature": 0.1,
+                "max_tokens": 3500,
+            }).encode(),
+            headers=headers,
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=90) as response:
+                result = json.loads(response.read().decode())
+            choice = (result.get("choices") or [{}])[0]
+            message = choice.get("message") or {}
+            content = message.get("content")
+            if isinstance(content, list):
+                content = "\n".join(
+                    part.get("text", "") for part in content
+                    if isinstance(part, dict) and part.get("text")
+                )
+            if not isinstance(content, str) or not content.strip():
+                raise RuntimeError(
+                    f"empty content; finish_reason={choice.get('finish_reason')}; "
+                    f"message_keys={sorted(message.keys())}; error={result.get('error')}"
+                )
+            return json.loads(content), f"OpenRouter/{model} free fallback"
+        except Exception as exc:
+            errors.append(f"{model}: {type(exc).__name__}: {str(exc)[:250]}")
+    raise RuntimeError("All discovered OpenRouter free models failed: " + " | ".join(errors[-6:]))
 
 
 def model_audit(prompt):
