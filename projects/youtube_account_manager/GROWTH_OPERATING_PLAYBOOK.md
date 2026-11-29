@@ -65,3 +65,14 @@ Never claim an upload succeeded until the YouTube API response and a read-only c
 - YouTube Data API technical issues: use the official YouTube API Issue Tracker with reproducible steps, request/response timestamps, endpoint and sanitized error details. Never include access tokens, refresh tokens, client secrets or private viewer data.
 - Do not invent a public support email address. Do not send bulk email, scrape employee addresses or submit duplicate requests.
 - All support messages, public posts, comments, collaboration messages and account changes remain drafts until a human approves the exact content and destination.
+
+
+## YouTube Shorts publishing
+
+- Every approved full episode should be evaluated for one strong standalone Shorts cut; create one only when the episode contains a clear, safe, understandable highlight.
+- Render a separate vertical 9:16 file. Prefer 15–60 seconds for concise storytelling; hard validation limit is 180 seconds. Do not stretch landscape video. Reframe the character/action for a phone screen.
+- Add a compelling first-second visual hook, concise readable captions within platform safe areas, clean synchronized audio, and the persistent `© KoalaTV 2026` watermark. Keep content child-safe and do not add misleading claims.
+- Treat the Short as a distinct upload: unique title/description, exact-file SHA-256, thumbnail brief, specialist approval record, upload result and video ID. The publisher must use `upload_short_file()`, which requires FFprobe validation of vertical dimensions and duration before invoking the normal resumable uploader.
+- Apply the same SEO, story/continuity, audience-growth and child-safety approvals as the full episode. Set the made-for-kids declaration accurately for each asset.
+- Upload the full episode and Short as separate videos; never relabel or duplicate the full episode as a Short. Verify each video ID and visibility with a read-only channel lookup before promotion.
+- If FFprobe is unavailable, the asset is not vertical, the duration exceeds 180 seconds, or any approval is missing, fail closed and request correction. Do not claim a Short was uploaded until the API response and channel lookup confirm it.
