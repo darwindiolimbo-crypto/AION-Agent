@@ -168,16 +168,48 @@ def create_artwork(output_dir):
     thumb.save(thumb_path, optimize=True)
     return bg_path, thumb_path
 
-def render_video(audio_path, background, srt_path, output_path):
-    subtitle_filter = (f"subtitles=filename={srt_path.as_posix()}:"
-        "force_style='FontName=DejaVu Sans,FontSize=26,PrimaryColour=&H00FFFFFF,"
-        "OutlineColour=&H00101018,BorderStyle=1,Outline=3,Shadow=1,"
-        "Alignment=2,MarginL=90,MarginR=90,MarginV=300'")
+def render_video(audio_path, background, captions, output_path):
+    filters = []
+    caption_files = []
+    font_path = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+    for index, caption in enumerate(captions, 1):
+        text_path = output_path.parent / f"caption_{index:02}.txt"
+        text_path.write_text(caption["text"], encoding="utf-8")
+        caption_files.append(text_path)
+        start, end = float(caption["start"]), float(caption["end"])
+        filters.append(
+            "drawtext=fontfile=" + font_path
+            + ":textfile=" + text_path.as_posix()
+            + ":fontcolor=white:fontsize=48:borderw=4:bordercolor=black"
+            + ":shadowcolor=black:shadowx=2:shadowy=2"
+            + ":x=(w-text_w)/2:y=h*0.72"
+            + ":enable='between(t\\," + f"{start:.3f}" + "\\," + f"{end:.3f}" + ")'"
+        )
+    video_filter = ",".join(filters)
     run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
         "-loop", "1", "-framerate", str(FPS), "-i", str(background), "-i", str(audio_path),
-        "-vf", subtitle_filter, "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
+        "-vf", video_filter, "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
         "-pix_fmt", "yuv420p", "-r", str(FPS), "-c:a", "aac", "-b:a", "192k",
         "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-shortest", "-movflags", "+faststart", str(output_path)])
+
+    # Verify a lyric is actually burned into the rendered frames, not merely
+    # present in an unrendered sidecar subtitle file.
+    first = captions[0]
+    sample_time = (float(first["start"]) + float(first["end"])) / 2
+    sample_path = output_path.parent / "caption_validation.png"
+    run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-ss", f"{sample_time:.3f}",
+        "-i", str(output_path), "-frames:v", "1", str(sample_path)])
+    frame = Image.open(sample_path).convert("RGB")
+    base = Image.open(background).convert("RGB")
+    y0, y1 = int(HEIGHT * 0.68), int(HEIGHT * 0.80)
+    frame_crop = frame.crop((80, y0, WIDTH - 80, y1))
+    base_crop = base.crop((80, y0, WIDTH - 80, y1))
+    from PIL import ImageChops
+    diff = ImageChops.difference(frame_crop, base_crop)
+    changed_pixels = sum(1 for pixel in diff.getdata() if sum(pixel) > 90)
+    if changed_pixels < 250:
+        raise RuntimeError("Burned-in lyric overlay was not detected in the rendered MP4.")
+
     probe = json.loads(run(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(output_path)]))
     video = next((s for s in probe.get("streams", []) if s.get("codec_type") == "video"), None)
     audio = next((s for s in probe.get("streams", []) if s.get("codec_type") == "audio"), None)
@@ -190,7 +222,8 @@ def render_video(audio_path, background, srt_path, output_path):
     return {"video_codec": video.get("codec_name"), "audio_codec": audio.get("codec_name"),
         "width": video.get("width"), "height": video.get("height"),
         "duration_seconds": round(float(probe["format"]["duration"]), 3),
-        "file_size_bytes": output_path.stat().st_size}
+        "file_size_bytes": output_path.stat().st_size,
+        "burned_in_lyric_overlay_pixels_detected": changed_pixels}
 
 def main():
     parser = argparse.ArgumentParser()
@@ -201,9 +234,9 @@ def main():
     audio = out / "AuldLangSyne.ogg"
     mp4 = out / "KoalaTV_Auld_Lang_Syne_Lyric_Video.mp4"
     download_audio(audio)
-    srt, lrc, transcription = transcribe_to_captions(audio, out)
+    srt, lrc, transcription, captions = transcribe_to_captions(audio, out)
     background, thumbnail = create_artwork(out)
-    render = render_video(audio, background, srt, mp4)
+    render = render_video(audio, background, captions, mp4)
     report = {
         "status": "RENDERED_AND_VALIDATED", "title": "Auld Lang Syne — KoalaTV Lyric Video",
         "artist": "Bautsch", "composition": "Traditional Scottish song; public domain",
