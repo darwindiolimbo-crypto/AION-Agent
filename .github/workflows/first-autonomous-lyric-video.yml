@@ -46,7 +46,6 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-          cache: pip
       - name: Install free transcription and artwork dependencies
         run: python -m pip install --upgrade pip faster-whisper Pillow
       - name: Agent discovers source, verifies CC0 checksum, transcribes, and renders
