@@ -318,11 +318,25 @@ def review(ep,video,thumb,require_ai=False):
       "thumbnail_sha256":thumb_hash,"thumbnail_brief":ep.thumbnail_brief,"life_lesson":ep.lesson,
       "av_sync_report_sha256":file_digest(av_report),
       "metadata_sha256":metadata_digest(ep.title,ep.description,ep.category_id,ep.tags,thumb_hash,ep.thumbnail_brief),
-      "review_method":"four role-isolated local Qwen2.5-0.5B AI review passes plus deterministic hard-safety/metadata checks; zero API credits",
+      "review_method":"four role-isolated AI review passes using configured primary and fallback providers, plus deterministic hard-safety/metadata checks",
       "ai_reviews":ai_reviews,
       "reviewed_at":datetime.now(timezone.utc).isoformat()}
     from modules.departments.metadata_workflow import validate_agent_approval
-    validate_agent_approval(record,video,ep.title,ep.description,ep.category_id,ep.tags,thumbnail_path=thumb)
+    if record["status"] != "approved":
+        raise RuntimeError(
+            "EPISODE REVIEW REJECTED; upload blocked. Full review evidence:\\n"
+            + json.dumps({
+                "approvals": record["approvals"],
+                "findings": record["review_findings"],
+                "ai_reviews": record["ai_reviews"],
+                "video": str(video),
+                "thumbnail": str(thumb),
+            }, indent=2, ensure_ascii=False)
+        )
+    validate_agent_approval(
+        record, video, ep.title, ep.description, ep.category_id,
+        ep.tags, thumbnail_path=thumb
+    )
     return record
 
 def ledger_load():
@@ -445,7 +459,8 @@ def main():
     cred=ROOT/"credentials"; cred.mkdir(exist_ok=True)
     for name,env in (("youtube_token.json","YOUTUBE_TOKEN_JSON"),("youtube_oauth.json","YOUTUBE_OAUTH_CLIENT_JSON")):
         path=cred/name; path.write_text(os.environ[env],encoding="utf-8"); path.chmod(0o600)
-    now=datetime.now(timezone.utc).astimezone(TZ); due=due_episodes(now)
+    now=datetime.now(timezone.utc).astimezone(TZ)
+    due=[(now.date(),2)] if os.getenv("AION_FORCE_EPISODE_2")=="1" else due_episodes(now)
     if not due: print("No scheduled episodes due."); return 0
     OUT.mkdir(parents=True,exist_ok=True); ledger=ledger_load(); results=[]
     for day,slot in due:

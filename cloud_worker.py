@@ -1,4 +1,4 @@
-"""AION scheduled cloud worker: handles the pending queue using OpenRouter free router.
+"""AION scheduled cloud worker: handles the pending queue using Gemini primary with configured free fallbacks.
 Writes reviewable reports only; never executes commands or edits source files.
 """
 import json
@@ -173,17 +173,138 @@ def save_story_bank(task, result):
     return len(bank["episodes"])
 
 
+
+def load_episode2_brain_context():
+    """Read canonical project memory from the checked-out repository before any Episode 2 prompt."""
+    required = [
+        ROOT / "memory" / "KOALATV_AUTONOMOUS_OPERATING_POLICY.md",
+        ROOT / "memory" / "AION_AUTONOMOUS_OPERATING_STANDARD.md",
+    ]
+    sections = []
+    for path in required:
+        if not path.is_file():
+            raise RuntimeError(f"MANDATORY BRAIN FILE MISSING; no prompt may be generated: {path.relative_to(ROOT)}")
+        content = path.read_text(encoding="utf-8").strip()
+        if not content:
+            raise RuntimeError(f"MANDATORY BRAIN FILE EMPTY; no prompt may be generated: {path.relative_to(ROOT)}")
+        sections.append(f"\n===== CANONICAL MEMORY: {path.relative_to(ROOT)} =====\n{content}")
+
+    optional = [
+        ROOT / "production" / "koalatv" / "story_bank.json",
+        ROOT / "production" / "koalatv" / "story_history.json",
+        REPORTS / "task_2_20261129T011525Z.md",
+    ]
+    for path in optional:
+        if path.is_file():
+            sections.append(f"\n===== PROJECT HISTORY: {path.relative_to(ROOT)} =====\n{path.read_text(encoding='utf-8').strip()}")
+    return "\n".join(sections)
+
+
+def run_independent_specialists(task_id, description, task):
+    """Invoke each assigned specialist in a separate provider request and preserve every response."""
+    from modules.departments.manager import BOT_INSTRUCTIONS
+    assigned = task.get("assigned_agents", [])
+    if not assigned:
+        raise RuntimeError("Independent-agent task has no assigned_agents list.")
+    # Brain retrieval is a hard prerequisite, not a generic prompt summary.
+    brain_context = load_episode2_brain_context()
+    innovation_directive = """INNOVATION AND CREATIVE OWNERSHIP:
+Do not wait for the owner to invent the story, moral, joke, prop or camera plan.
+Think independently, compare multiple genuinely different concepts internally,
+and choose the strongest original idea using child comprehension, comedic
+surprise, visual clarity, emotional warmth, production feasibility and replay
+value. Do not imitate Episode 3's honey theft/chase, bees, hive, or its punchline.
+Use Episode 3 only as a cinematography-quality reference (dynamic framing,
+precise timing, coherent multi-shot action). Make Episode 2 recognizably part
+of KoalaTV through the canonical koala character and series identity, while
+making its premise, comedic mechanism, prop, escalation and payoff distinct.
+Challenge weak ideas; explain why the selected approach is stronger. Build
+humor from character behavior and visual cause-and-effect, not random chaos.
+The lesson must be demonstrated by the koala's choice and consequence, never
+tacked on as a lecture. Deliver generator-ready detail, not vague advice."""
+    outputs = []
+    for role in assigned:
+        guidance = BOT_INSTRUCTIONS.get(role)
+        if not guidance:
+            print(f"AION: skipping specialist without canonical instruction: {role}")
+            continue
+        prompt = f"""AION INDEPENDENT SPECIALIST — {role}
+TASK #{task_id}: {description}
+
+CANONICAL ROLE INSTRUCTION:
+{guidance}
+
+CANONICAL BRAIN — RETRIEVED FROM THE CHECKED-OUT REPOSITORY BEFORE THIS CALL:
+{brain_context}
+
+MANDATORY CREATIVE STANDARD:
+{innovation_directive}
+
+Episode 2 remediation: create a genuinely new coherent story, not an Episode 3
+copy. Episode 3 reference style may inform cinematography only. Keep character,
+setting, props, lighting and screen direction consistent. Give actionable
+scene-level details, narration and sound cues. No unsafe imitation, copyrighted
+characters/music, or unsupported claims about assets/rendering/review/upload.
+
+Your assignment is ONLY your specialist responsibility. State assumptions,
+specific deliverables, risks, and concrete recommendations. Do not impersonate
+other agents or claim their work is complete.
+"""
+        answer = ask(prompt, provider="auto", history=[])
+        if not answer or not answer.strip():
+            raise RuntimeError(f"{role} returned an empty response.")
+        outputs.append({"agent": role, "output": answer.strip()})
+        print(f"AION: independent specialist completed: {role}", flush=True)
+
+    synthesis_prompt = f"""AION STORY ROOM — INDEPENDENT SYNTHESIS
+You must use the same canonical brain context retrieved before specialist
+execution. Do not overwrite canon; record any proposed memory improvement
+separately for later review. Make a creative decision, do not ask the owner
+to choose between concepts.
+
+CANONICAL BRAIN:
+{brain_context}
+
+INNOVATION STANDARD:
+{innovation_directive}
+
+Combine the actual specialist submissions below into one production-ready
+Episode 2 remediation package. Resolve contradictions explicitly. Preserve
+strong creative ideas; reject unsafe, incoherent, derivative or technically
+unachievable suggestions. Do not invent approvals or claim a render exists.
+
+Requirements: one Episode 2 only, exactly four connected scenes; consistent
+mischievous baby koala; original child-safe funny plot with setup, suspense,
+escalation, ridiculous harmless payoff, expressive reaction and meaningful
+lesson demonstrated by action. Deliver a detailed video-generation master
+prompt, scene-by-scene camera/action/continuity, narration/dialogue, sound
+cues, negative prompt, long-form and separate 9:16 Shorts adaptation notes,
+and a QC checklist. Episode 3's Honey Heist is only a reference for energetic
+multi-shot cinematography, not a story to duplicate.
+
+SPECIALIST SUBMISSIONS (verbatim):
+{json.dumps(outputs, ensure_ascii=False)}
+"""
+    final = ask(synthesis_prompt, provider="auto", history=[])
+    if not final or not final.strip():
+        raise RuntimeError("Independent synthesis returned an empty final package.")
+    return outputs, final.strip()
+
 def main():
-    if not os.getenv("OPENROUTER_API_KEY"):
-        raise RuntimeError("Missing OPENROUTER_API_KEY repository secret.")
+    if not os.getenv("GEMINI_API_KEY") and not os.getenv("OPENROUTER_API_KEY"):
+        raise RuntimeError("Missing Gemini primary and OpenRouter fallback credentials.")
     if not provider_allowed("openrouter"):
         raise RuntimeError("OpenRouter is blocked by AION free-only policy.")
 
     tasks = load_tasks()
     music_pending = [t for t in tasks if t.get("status") == "pending" and t.get("department") == "weekly_music"]
     pending = sorted(
-        (t for t in tasks if t.get("status") == "pending" and t.get("department") != "weekly_music"),
-        key=lambda t: int(t.get("id", 0)),
+        (t for t in tasks
+         if t.get("department") != "weekly_music"
+         and (t.get("status") == "pending"
+              or (t.get("status") == "failed_release" and t.get("priority") == "P0"
+                  and t.get("id") == 2 and t.get("remediation_enabled") is True))),
+        key=lambda t: (0 if t.get("status") == "failed_release" else 1, int(t.get("id", 0))),
     )
     if music_pending:
         print("AION: weekly_music tasks are intentionally excluded from this text-only worker; execute them through the dedicated cloud video-production workflow.")
@@ -200,9 +321,20 @@ def main():
             print(f"AION: skipping task #{task_id}: empty description")
             continue
 
-        print(f"AION: processing task #{task_id} using OpenRouter free router")
+        print(f"AION: processing task #{task_id} using Gemini primary with configured free fallbacks")
         try:
-            result = ask(make_prompt(task_id, description, task), provider="openrouter", history=[])
+            if task.get("status") == "failed_release" and task.get("remediation_enabled") is True:
+                specialist_outputs, result = run_independent_specialists(task_id, description, task)
+                stamp_agents = REPORTS / f"task_{task_id}_{utc_now().strftime('%Y%m%dT%H%M%SZ')}_agents.json"
+                stamp_agents.write_text(json.dumps({
+                    "task_id": task_id,
+                    "generated_at": iso_utc(utc_now()),
+                    "execution_mode": "independent_provider_calls",
+                    "agents": specialist_outputs,
+                    "agent_count": len(specialist_outputs),
+                }, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+            else:
+                result = ask(make_prompt(task_id, description, task), provider="auto", history=[])
             if not result or not result.strip():
                 raise RuntimeError("AI returned an empty deliverable")
             if task.get("assignment_key", "").startswith("koalatv-story-room-"):

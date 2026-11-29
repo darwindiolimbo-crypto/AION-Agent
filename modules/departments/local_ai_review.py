@@ -101,7 +101,7 @@ def _providers():
     if os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY"):
         key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
         providers.append(("gemini", "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
-                          key, os.getenv("GEMINI_REVIEW_MODEL", "gemini-2.5-flash")))
+                          key, os.getenv("GEMINI_REVIEW_MODEL", "gemini-3.5-flash-lite")))
     if os.getenv("OPENROUTER_API_KEY"):
         key = os.environ["OPENROUTER_API_KEY"]
         model_ids = _openrouter_free_model_ids(key)
@@ -113,7 +113,7 @@ def _providers():
         )
     if os.getenv("GROQ_API_KEY"):
         providers.append(("groq", "https://api.groq.com/openai/v1/chat/completions",
-                          os.environ["GROQ_API_KEY"], os.getenv("GROQ_REVIEW_MODEL", "llama-3.3-70b-versatile")))
+                          os.environ["GROQ_API_KEY"], os.getenv("GROQ_REVIEW_MODEL", "openai/gpt-oss-120b")))
     return providers
 
 
@@ -192,7 +192,18 @@ def run_four_reviews(episode, model_path=None):
                     result, model = _request_review(provider, role, prompt, payload)
                     provider_used = (provider[0], model)
                     break
-                except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError,
+                except urllib.error.HTTPError as exc:
+                    errors.append(f"{provider[0]} attempt {attempt + 1}: HTTPError: {str(exc)[:250]}")
+                    if exc.code == 429 and attempt == 0:
+                        retry_after = exc.headers.get("Retry-After") if exc.headers else None
+                        try:
+                            delay = float(retry_after) if retry_after else 30.0
+                        except (TypeError, ValueError):
+                            delay = 30.0
+                        delay = max(5.0, min(delay, 120.0))
+                        print(f"{role}: rate limited by {provider[0]}; waiting {delay:g}s before retry.")
+                        __import__("time").sleep(delay)
+                except (urllib.error.URLError, TimeoutError,
                         ValueError, json.JSONDecodeError) as exc:
                     errors.append(f"{provider[0]} attempt {attempt + 1}: {type(exc).__name__}: {str(exc)[:250]}")
             if result is not None:
