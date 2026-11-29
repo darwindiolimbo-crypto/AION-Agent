@@ -97,12 +97,24 @@ def run_four_reviews(episode, model_path=None):
                     max_tokens=512,
                     response_format={"type": "json_object"},
                 )
-                choice = (response.get("choices") or [{}])[0]
+                choices = response.get("choices") or []
+                if not choices:
+                    raise ValueError("Local reviewer returned no choices.")
+                choice = choices[0]
                 message = choice.get("message") or {}
                 raw = message.get("content") or choice.get("text") or ""
+                if isinstance(raw, list):
+                    raw = "\\n".join(
+                        str(part.get("text", "")) if isinstance(part, dict) else str(part)
+                        for part in raw
+                    )
+                if not isinstance(raw, str) or not raw.strip():
+                    raise ValueError("Local reviewer returned empty content.")
+                if choice.get("finish_reason") == "length":
+                    raise ValueError("Local reviewer output was truncated.")
                 parsed = _extract_json(raw)
                 break
-            except (TypeError, ValueError, IndexError, KeyError) as exc:
+            except Exception as exc:
                 last_error = exc
                 if attempt == 0:
                     messages = messages + [{
