@@ -1,4 +1,6 @@
+import os
 import unittest
+from unittest.mock import patch
 from modules.departments.local_ai_review import ROLE_PROMPTS, _extract_json, run_four_reviews
 
 
@@ -11,21 +13,23 @@ class LocalAIReviewTests(unittest.TestCase):
         self.assertEqual(len(set(ROLE_PROMPTS.values())), 4)
 
     def test_extracts_json_and_rejects_invalid_output(self):
-        result = _extract_json('prefix\n```json\n{"decision":"APPROVE","reasons":[]}\n```')
+        result = _extract_json('prefix\n```json\n{"decision":"APPROVE","reasons":[],"summary":"Looks safe."}\n```')
         self.assertEqual(result["decision"], "APPROVE")
         with self.assertRaises(ValueError):
             _extract_json("not a review")
 
-    def test_extracts_json_with_surrounding_text(self):
-        result = _extract_json('review result: {"decision":"REJECT","reasons":["unsafe"],"summary":"blocked"}')
-        self.assertEqual(result["decision"], "REJECT")
-        self.assertEqual(result["reasons"], ["unsafe"])
+    def test_rejects_approval_with_unresolved_reasons(self):
+        with self.assertRaisesRegex(ValueError, "unresolved reasons"):
+            _extract_json('{"decision":"APPROVE","reasons":["unsafe"],"summary":"Concern remains"}')
 
-    def test_missing_local_model_fails_closed(self):
-        class Episode:
-            episode_id = "test"
-        with self.assertRaisesRegex(RuntimeError, "model is missing"):
-            run_four_reviews(Episode(), model_path="/definitely/not/a/model.gguf")
+    def test_rejects_missing_required_fields(self):
+        with self.assertRaisesRegex(ValueError, "exactly"):
+            _extract_json('{"decision":"APPROVE","reasons":[]}')
+
+    def test_no_configured_free_provider_fails_closed(self):
+        with patch.dict(os.environ, {}, clear=True):
+            with self.assertRaisesRegex(RuntimeError, "No free AI reviewer credentials"):
+                run_four_reviews(object())
 
 
 if __name__ == "__main__":
