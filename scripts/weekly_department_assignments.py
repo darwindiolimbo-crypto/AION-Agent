@@ -53,6 +53,8 @@ Deliver:
 6. SEO title/description/tags/numeric category and thumbnail brief for each episode.
 7. A handoff manifest for production and the four release reviewers.
 
+MACHINE-READABLE OUTPUT IS REQUIRED: finish with exactly one valid JSON object (no Markdown fence) with keys "week_key" and "episodes". "episodes" must contain exactly 14 objects, each with "title", "prop", "lesson", and "scenes". "prop" must be one of: banana, hat, bubbles, strawberry, shoes, paper-plane, shadow, paint, flags, pancake, umbrella, book, scarecrow-hat, kite, sock-puppet. Each "scenes" array must contain exactly four objects, each with non-empty "setting", "action", "narration", and "sound_cue". The renderer consumes this weekly story bank; malformed or incomplete JSON is rejected and retried.
+
 Do not claim scenes rendered, audio synchronized, reviews passed, or uploads completed. This is the weekly creative assignment; the cloud production pipeline separately renders and verifies each episode.""",
         },
         {
