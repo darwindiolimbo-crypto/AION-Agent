@@ -1,40 +1,26 @@
 # Weekly Music Lyric Video Department
 
 ## Target and roles
-Produce up to 20 distinct lyric videos per ISO week: 10 Philippines chart entries and 10 international/global chart entries, unique across both lists. Deduplicate recordings across the two lists, replacing overlaps with the next eligible chart-ranked entry. Never invent ranks or chart data.
-1. music_chart_researcher: verifies dated official chart lists and source sheet.
-2. music_rights_clearance: verifies written permission for BOTH master recording and composition/lyrics synchronization, territory, term, monetization and edits.
-3. lyric_video_producer: creates the Clipchamp-ready edit package and performs editing only in Clipchamp.
-4. youtube_account_manager: coordinates weekly release progress, channel KPIs and approval-gated promotion drafts.
-5. youtube_publisher: independently reviews rights, exact export, watermark, metadata and release approvals; owns upload after all gates pass.
+Produce up to 20 distinct lyric videos per ISO week: 10 Philippines chart entries and 10 international/global chart entries, unique across both lists. Deduplicate recordings and replace overlaps with the next eligible ranked track. Never invent chart data.
+1. music_chart_researcher: verifies dated chart lists and autonomously finds lawful audio/lyric sources.
+2. music_rights_clearance: verifies exact master and composition/lyrics licenses for YouTube synchronization, edits, monetization and territories.
+3. lyric_video_producer: autonomously acquires permitted assets, generates timed lyrics, creates artwork and renders in the cloud.
+4. youtube_account_manager: coordinates release progress, channel KPIs and promotion drafts.
+5. youtube_publisher: independently reviews rights, exact rendered file, watermark, metadata and upload eligibility.
 
-## Schedule
+## Autonomous production
+The agents must discover and retrieve the audio, lyrics/captions and artwork themselves. Never ask the user to upload audio/LRC, sign in to an editor, or perform manual editing. Accept only verified public-domain, CC0, CC BY or CC BY-SA assets when their terms permit the exact intended synchronization, adaptation, commercial monetization and territories. Verify the recording and composition separately. Skip any track with unclear or incompatible rights. Generate timed LRC/SRT from lawful source captions or local ASR/forced alignment and validate transcript quality.
+
+Use GitHub-hosted Actions for free cloud transcription and rendering. Create vertical 1080x1920 lyric videos, original thumbnails and persistent visible © KoalaTV 2026 branding. Validate audio/video streams, dimensions, duration, timing and final files. No Clipchamp, paid API, premium stock or user-device rendering.
+
+## First test
+Auld Lang Syne by Bautsch is the first autonomous pipeline test: CC0 recording, traditional public-domain composition, source checksum verification, local cloud transcription, generated LRC/SRT, original artwork and validated MP4. This is a demo, not a chart entry. See AUTONOMOUS_PRODUCTION.md.
+
+## Schedule and Publisher
 - Monday 08:30 Asia/Manila: weekly task assignment.
-- Monday 09:00 Asia/Manila: Clipchamp-ready handoff package build.
+- Monday 09:00 Asia/Manila: cloud source discovery, transcription, rendering and validation.
 - Account Manager: daily report at 08:45 Asia/Manila and weekly music coordination.
-- Publisher: weekly review after the Clipchamp package build; actual upload only after an authorized human-reviewed release record exists.
-- AION cloud worker checks pending work hourly; scheduled Actions are not an always-on browser session.
-
-## Editor-only rule
-Use **Microsoft Clipchamp free online editor**: https://app.clipchamp.com/
-No FFmpeg, local video editor, AI video generator, paid editor, premium stock or paid export. Use only free editor features and rights-holder/user-supplied assets. Every video and thumbnail must carry visible © KoalaTV 2026.
-
-GitHub Actions only creates a Clipchamp-ready package. It cannot operate a private signed-in Clipchamp session. If no authorized browser session is connected, report EDITOR/EXPORT BLOCKED; do not claim a rendered MP4.
-
-## Inputs and rights
-Use user/rights-holder-supplied audio, timed LRC lyrics, artwork and written permission evidence in production/music_lyric_videos/assets/. A public lyric page, chart position, subscription, credit or attribution does not grant synchronization rights. Never copy or scrape full lyrics from unlicensed sources. Missing/unclear/expired permission blocks the track.
-
-## Commands
-From the repository root:
-```bash
-python scripts/queue_weekly_music.py
-python scripts/build_clipchamp_handoff.py
-python -m unittest tests.test_music_lyric_video_pipeline tests.test_clipchamp_handoff tests.test_weekly_music_scheduler -v
-```
-Open Clipchamp at https://app.clipchamp.com/, create a 9:16 portrait project, import the cleared audio/background assets, place each LRC line at its timestamp, add transitions and title/artist, add visible © KoalaTV 2026, then export using free settings. Upload the exported file and evidence only through the Publisher's normal independent review.
-
-## Publisher handoff
-A Clipchamp-ready package is not an upload-ready MP4. The Publisher must independently inspect actual export, rights evidence, thumbnail, metadata and approval records; reject incomplete packages. Only Publisher may upload after all required gates pass. Account Manager prepares promotion drafts only after a verified upload and obtains human approval before posting.
+- Publisher reviews only actual rendered MP4s. Upload automatically only when rights and quality gates pass and YouTube OAuth/API/channel eligibility are configured. Otherwise preserve the artifact and report the precise blocker.
 
 ## Status discipline
-Report research, rights, edit package, actual export, Publisher review, upload and public visibility separately. Missing rights/assets/browser access means BLOCKED. Never claim a render or upload without evidence.
+Report chart research, rights, source acquisition, transcription, rendering, Publisher review, upload and public visibility separately. Never claim a render or upload without an actual file and verification.

@@ -180,12 +180,15 @@ def main():
         raise RuntimeError("OpenRouter is blocked by AION free-only policy.")
 
     tasks = load_tasks()
+    music_pending = [t for t in tasks if t.get("status") == "pending" and t.get("department") == "weekly_music"]
     pending = sorted(
-        (t for t in tasks if t.get("status") == "pending"),
+        (t for t in tasks if t.get("status") == "pending" and t.get("department") != "weekly_music"),
         key=lambda t: int(t.get("id", 0)),
     )
+    if music_pending:
+        print("AION: weekly_music tasks are intentionally excluded from this text-only worker; execute them through the dedicated cloud video-production workflow.")
     if not pending:
-        print("AION: queue empty; no API request made.")
+        print("AION: no text-only tasks queued; no AI request made.")
         return
 
     REPORTS.mkdir(parents=True, exist_ok=True)

@@ -11,35 +11,24 @@ DESCRIPTION = (
     "Philippines Top 10 and international/global Top 10. Preferred primary sources: "
     "Billboard Philippines Top Philippine Songs or the Official Philippines Chart "
     "(PRM/IFPI); international source: Billboard Global 200. Record chart week/date, "
-    "publisher, rank, artist, title and source URL. Fill each list with ten unique tracks. "
-    "If a track appears in both lists, keep it in its higher-ranked list and replace the "
-    "duplicate in the other list with the next eligible chart-ranked track; never count "
-    "the same recording twice. Preserve source rank and replacement reason. "
-    "Search for lyrics only at official artist, publisher, label or licensed lyric sources; "
-    "record source URLs, but do not copy full copyrighted lyrics into reports or assets. "
-    "A public lyric page is not a synchronization license. Rights Clearance must verify "
-    "written permission for BOTH master recording and composition/lyrics synchronization, "
-    "YouTube territory, term and monetization scope. Credits, streaming subscriptions or "
-    "attribution do not replace permission. Block every uncleared track and move to the "
-    "next unique chart entry; never publish an unauthorized lyric video. "
-    "WEEKLY OUTPUT TARGET: prepare 20 distinct lyric-video projects per ISO week "
-    "(10 Philippines + 10 global), not merely 20 concepts. Use only rights-holder/user-supplied "
-    "audio, timed LRC lyrics, artwork and written evidence stored under "
-    "production/music_lyric_videos/assets/. Use Microsoft Clipchamp free online editor only "
-    "(https://app.clipchamp.com/); never use FFmpeg, a local editor, an AI video generator, "
-    "paid editor features, premium stock or paid exports. Prepare Clipchamp-ready packages "
-    "with a timeline CSV, timed lyric sheet, asset map, edit brief, thumbnail brief and visible "
-    "© KoalaTV 2026 watermark. If an authorized signed-in Clipchamp browser session is not "
-    "available, mark actual editing/export BLOCKED and do not claim an MP4 exists. Populate "
-    "production/music_lyric_videos/weekly_manifest.json with ten ranked unique tracks per chart, "
-    "complete source URLs, asset paths and separate master + composition synchronization "
-    "permission records. Only package entries that pass all rights and asset checks. The "
-    "youtube_account_manager coordinates weekly releases and prepares promotion drafts only "
-    "after Publisher verifies an upload. The youtube_publisher independently reviews rights, "
-    "the actual Clipchamp export, watermark, metadata and approval records; Publisher alone "
-    "may upload after all release gates pass. Music agents and Account Manager never upload. "
-    "Report research, rights, edit package, actual export, Publisher review and upload as "
-    "separate verified stages."
+    "publisher, rank, artist, title and source URL. Deduplicate across lists and replace "
+    "overlaps with the next eligible ranked entry; never invent chart data. "
+    "The music agents—not the user—must discover and retrieve audio, lawful lyrics/captions "
+    "and artwork. Accept only verifiable public-domain, CC0, CC BY or CC BY-SA sources "
+    "whose exact terms permit YouTube synchronization, edits and commercial monetization "
+    "in the target territories. Verify master and composition rights separately, preserve "
+    "source/license URLs and checksums, and skip incompatible tracks. Never treat chart "
+    "position, a public lyric page or streaming access as permission. Generate timed LRC/SRT "
+    "from lawful captions or local ASR/forced alignment. Render vertical 1080x1920 MP4s on "
+    "free GitHub-hosted cloud runners, add visible © KoalaTV 2026 throughout and create "
+    "original thumbnails. Do not use Clipchamp or require the user's device, browser, files "
+    "or manual editing. Validate transcript quality, audio/video streams, dimensions, "
+    "duration, watermark and thumbnail. The first autonomous test is Auld Lang Syne using "
+    "a CC0 recording and public-domain composition; it is a pipeline test, not a chart entry. "
+    "Publisher may upload only after all rights/quality gates pass and YouTube OAuth/API/"
+    "channel eligibility are configured; otherwise report the exact blocker. Account Manager "
+    "coordinates releases and promotion drafts after verified uploads. Report research, "
+    "rights, render, Publisher review, upload and public visibility as separate verified stages."
 )
 
 
@@ -68,7 +57,7 @@ def main():
             "youtube_publisher",
         ],
         "cadence": "weekly",
-        "schedule": "Monday 08:30 Asia/Manila assignment; 09:00 Clipchamp package build; Account Manager and Publisher review via hourly cloud worker.",
+        "schedule": "Monday 08:30 Asia/Manila assignment; 09:00 autonomous cloud source acquisition, transcription, rendering and validation; Publisher review follows the validated MP4.",
         "week_key": week_key,
         "description": DESCRIPTION,
         "status": "pending",
