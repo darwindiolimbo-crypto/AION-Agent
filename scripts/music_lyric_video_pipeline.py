@@ -41,15 +41,24 @@ def _permission_ok(permission, label, today):
         evidence_path = safe_asset(evidence, {".pdf", ".txt", ".md", ".eml"})
     except ValueError as exc:
         return False, f"{label}: {exc}"
-    territory = str(permission.get("territory", "")).strip()
+    territory = str(permission.get("territory", "")).strip().casefold()
+    term_start = str(permission.get("term_start", "")).strip()
     term_end = str(permission.get("term_end", "")).strip()
     if not territory:
         return False, f"{label}: territory missing"
+    if territory not in {"worldwide", "global", "all territories", "philippines", "ph"}:
+        return False, f"{label}: unsupported territory scope"
+    if label and permission.get("source_url") and not str(permission["source_url"]).startswith("https://"):
+        return False, f"{label}: source_url must be HTTPS"
+    if not str(permission.get("license_url", "")).startswith("https://"):
+        return False, f"{label}: license_url must be HTTPS"
     try:
+        if date.fromisoformat(term_start) > today:
+            return False, f"{label}: permission term has not started"
         if date.fromisoformat(term_end) < today:
             return False, f"{label}: permission term expired"
     except ValueError:
-        return False, f"{label}: term_end must be YYYY-MM-DD"
+        return False, f"{label}: term_start and term_end must be YYYY-MM-DD"
     if permission.get("youtube_sync") is not True:
         return False, f"{label}: YouTube synchronization permission not confirmed"
     if permission.get("derivative_edits") is not True:
