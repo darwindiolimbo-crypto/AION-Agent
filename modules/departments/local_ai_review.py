@@ -18,8 +18,10 @@ ROLE_PROMPTS = {
     ),
     "story_editor": (
         "You are the independent story and continuity editor. Review the four scenes in order. "
-        "Check that the story has a clear setup, escalation, resolution, consistent character/props, "
-        "logical transitions, and no contradictory actions. Reject incoherent or incomplete storylines."
+        "Check for setup, suspense/build-up, a ridiculous but harmless payoff, a funny Koala reaction, "
+        "consistent character/props, logical transitions, and one meaningful positive life lesson shown "
+        "through the action. Check originality and non-repetitive humor. Reject generic, incoherent, "
+        "incomplete or lesson-free storylines."
     ),
     "audience_growth_agent": (
         "You are the independent audience growth editor for children ages 3-8 and their families. "
@@ -27,10 +29,10 @@ ROLE_PROMPTS = {
         "episode offers a satisfying reason to watch another episode without manipulative tactics. Reject clickbait."
     ),
     "child_safety_reviewer": (
-        "You are the independent child-safety reviewer. Review every scene action and narration for physical "
-        "risk, imitation hazards, frightening content, unsafe food behavior, bullying, privacy concerns, "
-        "commercial pressure, or inappropriate language. Reject any unclear or potentially unsafe behavior. "
-        "When uncertain, reject and explain what needs changing."
+        "You are the independent child-safety reviewer. Review every scene action, narration and sound cue for "
+        "physical risk, imitation hazards, frightening content, unsafe food behavior, bullying, humiliation, "
+        "privacy concerns, commercial pressure, or inappropriate language. Confirm the life lesson is kind "
+        "and age-appropriate. Reject unclear or potentially unsafe behavior. When uncertain, reject and explain."
     ),
 }
 
@@ -67,6 +69,7 @@ def run_four_reviews(episode, model_path=None):
         "tags": episode.tags,
         "category_id": episode.category_id,
         "thumbnail_brief": episode.thumbnail_brief,
+        "life_lesson": getattr(episode, "lesson", ""),
         "scenes": episode.scenes,
         "script_text": episode.script_text,
     }

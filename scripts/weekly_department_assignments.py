@@ -1,0 +1,150 @@
+"""Idempotently assign a full week of KoalaTV, account-growth, and music work."""
+from __future__ import annotations
+import json
+from datetime import datetime, timedelta
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parents[1]
+TASKS = ROOT / "data" / "tasks.json"
+STORY_HISTORY = ROOT / "production" / "koalatv" / "story_history.json"
+TZ = ZoneInfo("Asia/Manila")
+
+
+def main():
+    now = datetime.now(TZ)
+    monday = now.date() - timedelta(days=now.weekday())
+    week_key = monday.strftime("%G-W%V")
+    tasks = json.loads(TASKS.read_text(encoding="utf-8")) if TASKS.exists() else []
+    existing = {
+        (task.get("assignment_key") or (f"weekly-music-{task.get('week_key')}" if task.get("department") == "weekly_music" else ""))
+        for task in tasks
+    }
+    next_id = max((int(task.get("id", 0)) for task in tasks), default=0) + 1
+    assignments = [
+        {
+            "assignment_key": f"koalatv-story-room-{week_key}",
+            "department": "children_animation",
+            "assigned_agents": [
+                "animation_director", "educational_researcher", "scriptwriter",
+                "character_designer", "storyboard_artist", "voice_music_producer",
+                "scene_producer", "video_editor", "story_editor", "child_safety_reviewer",
+                "seo_specialist", "audience_growth_agent",
+            ],
+            "schedule": "weekly",
+            "title": "KoalaTV weekly original story room",
+            "description": f"""WEEKLY KOALATV STORY ROOM — {week_key}; prepare the next seven days of production (14 distinct episode briefs: two per day).
+
+ALWAYS FOLLOW THE USER'S ESTABLISHED KOALATV CREATIVE MEMORY:
+- Lead character is Koala, a mischievous little koala with a cheeky grin and playful schemes; preserve the established visual and personality continuity.
+- Every episode needs a genuinely original storyline, clear beginning/middle/end, visual comedy, funny reactions, and a meaningful age-appropriate life lesson.
+- Comedy structure: setup → suspense/build-up → ridiculous but harmless payoff → Koala's funny reaction.
+- Make the action understandable even with sound off; add narration, dialogue, sound-effect cues, and music mood/timing notes.
+- Do not recycle the same premise, prop gag, punchline, lesson, or ending from the previous four weeks. Keep a story ledger and explain how each story is distinct.
+- Target children ages 3–8 and families. Avoid imitation hazards, dangerous stunts, bullying, humiliation, frightening imagery, unsafe food handling, privacy risks, and copyrighted characters/music.
+- Keep each episode to four clear scenes, with scene-specific setting, action, camera framing, visual gag, narration/dialogue, sound cue, transition, and estimated duration.
+- Each episode must end with a natural life lesson shown through the story, not a lecture.
+
+Deliver:
+1. Fourteen unique four-scene scripts, numbered by Manila release date and slot (08:00 and 18:00).
+2. Character/prop continuity sheet and a previous-four-week originality comparison.
+3. Voice/narration and sound-effect cue sheet with timestamps or relative scene timing.
+4. Storyboard and free-only scene-generation prompts.
+5. Educational objective, lesson, child-safety risks and mitigations per episode.
+6. SEO title/description/tags/numeric category and thumbnail brief for each episode.
+7. A handoff manifest for production and the four release reviewers.
+
+MACHINE-READABLE OUTPUT IS REQUIRED: finish with exactly one valid JSON object (no Markdown fence) with keys "week_key" and "episodes". "episodes" must contain exactly 14 objects, each with "title", "prop", "lesson", and "scenes". "prop" must be one of: banana, hat, bubbles, strawberry, shoes, paper-plane, shadow, paint, flags, pancake, umbrella, book, scarecrow-hat, kite, sock-puppet. Each "scenes" array must contain exactly four objects, each with non-empty "setting", "action", "narration", and "sound_cue". The renderer consumes this weekly story bank; malformed or incomplete JSON is rejected and retried.
+
+Do not claim scenes rendered, audio synchronized, reviews passed, or uploads completed. This is the weekly creative assignment; the cloud production pipeline separately renders and verifies each episode.""",
+        },
+        {
+            "assignment_key": f"account-manager-weekly-growth-{week_key}",
+            "department": "youtube",
+            "assigned_agents": [
+                "youtube_account_manager", "youtube_analyst", "audience_growth_agent",
+                "seo_specialist", "thumbnail_designer", "content_strategist",
+                "marketing_analyst", "community_manager", "youtube_publisher",
+            ],
+            "schedule": "weekly",
+            "title": "KoalaTV weekly audience growth execution review",
+            "description": f"""WEEKLY ACCOUNT MANAGER ASSIGNMENT — {week_key}.
+
+The Account Manager is the primary owner of KoalaTV channel management and genuine audience growth. This is an execution and measurement task, not a generic strategy essay.
+
+Use the latest verified hourly supervisor report included in task context to establish the actual baseline. If no report or metrics are available, state exactly which authorization/data is missing; never invent subscribers, visitors, viewers, views, retention, watch time, or conversion.
+
+Deliver a 7-day plan and report with:
+- current subscriber count, channel views, public video count, views, watch time, average view duration, subscribers gained/lost, top videos, and traffic sources where available;
+- comparison against previous 7 days and the target pace toward the existing 30-day ambitious goal of 10,000–15,000 genuine net new subscribers (never present as guaranteed);
+- one measurable daily action with owner, due date, output, KPI, and evidence;
+- channel-page, playlist, metadata, thumbnails, retention, Shorts, and release-time improvements;
+- viewer feedback and comment-care priorities; draft next-video suggestion requests after every verified upload;
+- draft-only Community posts and collaboration approaches for exact human approval.
+
+Account Manager owns channel management, comments, moderation recommendations, analytics and growth. Publisher alone uploads. Do not buy/fake engagement, spam, scrape individual viewers, send unsolicited DMs, or publish/comment/change settings without explicit approval. YouTube does not reveal individual visitor identities; report aggregate unique viewers and traffic sources only where Analytics exposes them.
+
+Separate measured results, actions actually completed, proposed actions, and blockers. Every recommendation must have a measurable verification method. The hourly supervisor performs read-only channel checks and safe production retries; this weekly assignment must turn its findings into a practical growth plan.""",
+        },
+        {
+            "assignment_key": f"weekly-music-top10-{week_key}",
+            "department": "weekly_music",
+            "assigned_agents": [
+                "music_chart_researcher", "music_rights_clearance", "lyric_video_producer",
+            ],
+            "schedule": "weekly",
+            "title": "Weekly Philippines and international Top 10 lyric-video research",
+            "description": f"""WEEKLY MUSIC PIPELINE — {week_key}. Research exactly two separate chart lists: the current Philippines Top 10 and current international/global Top 10. Verify every title, artist, rank, chart publisher, chart date/week, and source URL. Never invent chart positions or use stale data as current. Cross-check sources where possible.
+
+For every song, Rights Clearance must verify written authorization for BOTH master recording and composition/lyrics synchronization, territory, term, YouTube publication and monetization scope. Credits do not replace permission. Mark uncleared songs BLOCKED; do not reproduce lyrics, download audio, or render lyric videos for them. Create production packages only for properly licensed, original user-owned, or verified public-domain material. Publisher alone uploads; Account Manager manages channel performance and comments. Deliver source sheet, rights ledger, cleared/blocked list and rights-safe alternatives.""",
+        },
+    ]
+    history_data = {}
+    try:
+        history_data = json.loads(STORY_HISTORY.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        history_data = {}
+    prior_weeks = history_data.get("weeks", []) if isinstance(history_data, dict) else []
+    prior_titles = [title for week in prior_weeks[-4:] for title in week.get("titles", [])]
+    prior_lessons = [lesson for week in prior_weeks[-4:] for lesson in week.get("lessons", [])]
+    built_in_titles = [
+        "Koala's Banana Boomerang", "Koala and the Wobbly Hat", "Koala's Bubble Trouble",
+        "Koala's Strawberry Mix-Up", "The Squeaky Shoe Orchestra", "The Paper Plane Parade",
+        "Koala and the Missing Shadow", "The Great Painty Pawprint", "The Tiny Helpful Parade",
+        "The Patient Pancake Flip", "The Puddle Dance Mystery", "The Whispering Library",
+        "The Scarecrow's Silly Hat", "The Kite That Waited", "Koala's Sock Puppet Surprise",
+    ]
+    history_note = (
+        "\n\nORIGINALITY HISTORY — do not reuse these previous titles or lessons:\n"
+        + "\n".join(f"- {title}" for title in (prior_titles + built_in_titles))
+        + "\nRecent lessons to avoid repeating: "
+        + "; ".join(prior_lessons[-40:])
+    )
+    for assignment in assignments:
+        if assignment["assignment_key"].startswith("koalatv-story-room-"):
+            assignment["description"] += history_note
+
+    created = []
+    for assignment in assignments:
+        if assignment["assignment_key"] in existing:
+            continue
+        task = {
+            "id": next_id,
+            **assignment,
+            "week_key": week_key,
+            "week_start_manila": monday.isoformat(),
+            "status": "pending",
+            "created": now.isoformat(),
+        }
+        tasks.append(task)
+        created.append({"id": next_id, "assignment_key": assignment["assignment_key"], "department": assignment["department"]})
+        next_id += 1
+    if created:
+        temp = TASKS.with_suffix(".json.tmp")
+        temp.write_text(json.dumps(tasks, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        temp.replace(TASKS)
+    print(json.dumps({"week_key": week_key, "created": created, "already_assigned": len(assignments) - len(created)}, indent=2))
+
+
+if __name__ == "__main__":
+    main()

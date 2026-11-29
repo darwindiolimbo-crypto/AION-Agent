@@ -23,6 +23,10 @@ class KoalaTVCloudPipelineTests(unittest.TestCase):
             video.write_bytes(b"fake rendered mp4 bytes" * 100)
             thumb = Path(temp) / "thumbnail.jpg"
             Image.new("RGB", (1280, 720), "skyblue").save(thumb, "JPEG")
+            (Path(temp) / "av_sync_report.json").write_text(
+                '{"status":"passed","scene_checks":[],"final_video_check":{"status":"passed"}}',
+                encoding="utf-8",
+            )
             approval = review(episode, video, thumb)
             self.assertEqual(approval["status"], "approved")
             self.assertEqual(set(approval["approvals"].values()), {"approved"})
