@@ -1,20 +1,17 @@
-"""Rights-gated weekly lyric-video renderer.
+"""Legacy manifest validator and LRC parser.
 
-Only renders tracks with written master + composition/synchronization permission
-and user-supplied licensed audio, timed lyrics and artwork. Never downloads songs
-or lyrics, fabricates permissions, or uploads to YouTube.
+Local rendering is disabled. KoalaTV lyric videos must be edited/exported in
+Microsoft Clipchamp free online editor; see scripts/build_clipchamp_handoff.py.
 """
 from __future__ import annotations
 
 import argparse
 import json
 import re
-import subprocess
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
 
-from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "production" / "music_lyric_videos"
@@ -160,130 +157,13 @@ def parse_lrc(path):
     return rows
 
 
-def _ass_time(seconds):
-    hours = int(seconds // 3600)
-    minutes = int((seconds % 3600) // 60)
-    whole = int(seconds % 60)
-    centis = int(round((seconds - int(seconds)) * 100))
-    if centis == 100:
-        whole += 1
-        centis = 0
-    return f"{hours}:{minutes:02d}:{whole:02d}.{centis:02d}"
-
-
-def _ass_escape(text):
-    return str(text).replace("\\", r"\\").replace("{", r"\\{").replace("}", r"\\}")
-
-
-def make_ass(rows, duration, destination):
-    header = """[Script Info]
-ScriptType: v4.00+
-PlayResX: 1080
-PlayResY: 1920
-ScaledBorderAndShadow: yes
-[V4+ Styles]
-Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Lyrics,DejaVu Sans,62,&H00FFFFFF,&H0000FFFF,&H00101010,&H80000000,1,0,0,0,100,100,0,0,1,4,2,2,90,90,300,1
-[Events]
-Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-"""
-    events = []
-    for index, (start, lyric) in enumerate(rows):
-        end = rows[index + 1][0] if index + 1 < len(rows) else duration
-        end = min(max(end, start + 1.2), duration)
-        if end <= start:
-            continue
-        events.append(f"Dialogue: 0,{_ass_time(start)},{_ass_time(end)},Lyrics,,0,0,0,,{_ass_escape(lyric)}")
-    destination.write_text(header + "\n".join(events) + "\n", encoding="utf-8")
-    return len(events)
-
-
-def _duration(audio):
-    result = subprocess.run(
-        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
-         "-of", "default=noprint_wrappers=1:nokey=1", str(audio)],
-        check=True, capture_output=True, text=True,
-    )
-    duration = float(result.stdout.strip())
-    if duration <= 0:
-        raise ValueError("Audio duration is invalid.")
-    return duration
-
-
-def _font(size):
-    for candidate in ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-                      "/usr/share/fonts/truetype/liberation2/LiberationSans-Bold.ttf"):
-        if Path(candidate).is_file():
-            return ImageFont.truetype(candidate, size)
-    return ImageFont.load_default()
-
-
-def make_thumbnail(background, title, artist, destination):
-    image = Image.open(background).convert("RGB").resize((1280, 720))
-    overlay = Image.new("RGBA", image.size, (0, 0, 0, 110))
-    image = Image.alpha_composite(image.convert("RGBA"), overlay)
-    draw = ImageDraw.Draw(image)
-    draw.text((64, 500), title[:70], font=_font(54), fill="white",
-              stroke_width=3, stroke_fill="#171717")
-    draw.text((66, 585), artist[:70], font=_font(32), fill="white",
-              stroke_width=2, stroke_fill="#171717")
-    draw.text((66, 665), "LYRIC VIDEO • © KoalaTV 2026", font=_font(22), fill="white")
-    image.convert("RGB").save(destination, quality=92)
-
-
 def render_entry(entry, out_dir):
-    audio = safe_asset(entry["audio_file"], AUDIO_EXTS)
-    lyrics = safe_asset(entry["lyrics_file"], {".lrc"})
-    background = safe_asset(entry["background_file"], IMAGE_EXTS)
-    duration = _duration(audio)
-    rows = parse_lrc(lyrics)
-    if rows[0][0] > 5:
-        raise ValueError("First lyric timestamp starts more than five seconds into the audio.")
-    if rows[-1][0] >= duration:
-        raise ValueError("Lyric timestamp exceeds the audio duration.")
-    slug = re.sub(r"[^a-z0-9]+", "-", f"{entry['artist']}-{entry['title']}".lower()).strip("-")[:70]
-    out_dir.mkdir(parents=True, exist_ok=True)
-    ass = out_dir / f"{slug}.ass"
-    video = out_dir / f"{slug}.mp4"
-    thumb = out_dir / f"{slug}.jpg"
-    metadata = out_dir / f"{slug}.json"
-    make_ass(rows, duration, ass)
-    filter_value = f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,subtitles={ass.as_posix()}"
-    subprocess.run([
-        "ffmpeg", "-y", "-loop", "1", "-framerate", "30", "-i", str(background),
-        "-i", str(audio), "-vf", filter_value, "-c:v", "libx264", "-preset", "veryfast",
-        "-tune", "stillimage", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
-        "-shortest", "-movflags", "+faststart", str(video),
-    ], check=True, capture_output=True, text=True)
-    probe = subprocess.run([
-        "ffprobe", "-v", "error", "-show_entries", "stream=codec_type,width,height",
-        "-of", "json", str(video),
-    ], check=True, capture_output=True, text=True)
-    streams = json.loads(probe.stdout).get("streams", [])
-    if not any(x.get("codec_type") == "video" and x.get("width") == 1080 and x.get("height") == 1920 for x in streams):
-        raise ValueError("Rendered file failed portrait video validation.")
-    if not any(x.get("codec_type") == "audio" for x in streams):
-        raise ValueError("Rendered file has no audio stream.")
-    make_thumbnail(background, entry["title"], entry["artist"], thumb)
-    record = {
-        "title": f"{entry['title']} (Official Lyric Video)",
-        "artist": entry["artist"],
-        "territory": entry["territory"],
-        "chart_week": entry["chart_week"],
-        "source_url": entry["source_url"],
-        "video_file": str(video.relative_to(ROOT)),
-        "thumbnail_file": str(thumb.relative_to(ROOT)),
-        "duration_seconds": round(duration, 2),
-        "lyric_lines": len(rows),
-        "rights_review": "written master + composition synchronization evidence checked",
-        "publisher_status": "handoff_ready_pending_independent_publisher_review",
-        "copyright": "© KoalaTV 2026",
-    }
-    metadata.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    return record
+    raise RuntimeError("Local rendering is disabled. Use Microsoft Clipchamp free online editor only.")
 
 
 def run(render=False):
+    if render:
+        raise RuntimeError("Local rendering is disabled. Use scripts/build_clipchamp_handoff.py and Microsoft Clipchamp only.")
     BASE.mkdir(parents=True, exist_ok=True)
     if not MANIFEST.exists():
         template = {"week_key": date.today().strftime("%G-W%V"), "entries": []}
@@ -309,7 +189,7 @@ def run(render=False):
         for item in results:
             rendered.append(render_entry(item["entry"], OUTPUT / data["week_key"]))
     elif not blocked:
-        summary.append("Manifest validation passed. Rendering was not requested.")
+        summary.append("Local rendering is disabled. Use the Clipchamp-ready package builder; actual editor/export requires an authorized Clipchamp session.")
     if rendered:
         summary += ["", f"**Rendered videos:** {len(rendered)}", ""]
         handoff = {"week_key": data["week_key"], "target": 20, "videos": rendered}
@@ -326,6 +206,6 @@ def run(render=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--render", action="store_true", help="Render only after every manifest entry passes rights and asset validation.")
+    parser.add_argument("--render", action="store_true", help="Deprecated and disabled; lyric videos must use Clipchamp.")
     args = parser.parse_args()
     raise SystemExit(run(render=args.render))

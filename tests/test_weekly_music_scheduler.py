@@ -26,6 +26,8 @@ class WeeklyMusicSchedulerTests(unittest.TestCase):
                     "music_chart_researcher",
                     "music_rights_clearance",
                     "lyric_video_producer",
+                    "youtube_account_manager",
+                    "youtube_publisher",
                 ])
 
     def test_does_not_duplicate_same_week(self):
