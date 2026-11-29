@@ -133,6 +133,74 @@ def _episode_id(day, slot):
     return f"{day.isoformat()}-E{slot}"
 
 
+def _expected_renditions(slot):
+    """Owner-mandated platform formats for each daily episode."""
+    if slot == 1:
+        return ("shorts",)
+    if slot == 2:
+        return ("long", "shorts")
+    raise ValueError(f"Unsupported Koala episode slot: {slot}")
+
+
+def _weekly_tasks(tasks, week_key):
+    """Accept the canonical cadence field as well as legacy schedule labels."""
+    return [
+        task for task in tasks
+        if task.get("week_key") == week_key
+        and (
+            str(task.get("cadence", "")).lower() == "weekly"
+            or "weekly" in str(task.get("schedule", "")).lower()
+        )
+    ]
+
+
+def _index_uploads_by_rendition(uploads):
+    """Index marker-tagged uploads separately; legacy marker-only videos are long-form."""
+    indexed = {}
+    for item in uploads:
+        snippet = item.get("snippet", {})
+        description = snippet.get("description") or ""
+        video_id = (
+            item.get("contentDetails", {}).get("videoId")
+            or snippet.get("resourceId", {}).get("videoId")
+        )
+        if not video_id:
+            continue
+        for slot in (1, 2):
+            marker = f"[AION_EPISODE_ID:"
+            # Extract only exact episode markers; avoid guessing from titles.
+            start = description.find(marker)
+            while start >= 0:
+                end = description.find("]", start)
+                if end < 0:
+                    break
+                episode_id = description[start + len(marker):end]
+                if episode_id.endswith(f"-E{slot}"):
+                    if "[AION_RENDITION:shorts]" in description:
+                        rendition = "shorts"
+                    elif "[AION_RENDITION:long]" in description:
+                        rendition = "long"
+                    else:
+                        rendition = "long"
+                    indexed.setdefault(episode_id, {}).setdefault(rendition, video_id)
+                start = description.find(marker, end + 1)
+    return indexed
+
+
+def _resolve_rendition_video_id(entry, rendition, slot, uploaded):
+    """Resolve a rendition ID without mistaking the legacy primary ID for Shorts."""
+    rendition_entry = (entry.get("renditions") or {}).get(rendition) or {}
+    if rendition_entry.get("video_id"):
+        return rendition_entry["video_id"]
+    primary = entry.get("primary_rendition")
+    if primary == rendition:
+        return entry.get("video_id")
+    # Legacy single-video ledger entries are long-form only, never Shorts.
+    if not primary and rendition == "long" and slot == 2:
+        return entry.get("video_id")
+    return (uploaded or {}).get(rendition)
+
+
 def main():
     now = datetime.now(TZ)
     REPORTS.mkdir(parents=True, exist_ok=True)
@@ -150,7 +218,7 @@ def main():
     week_key = f"{now.isocalendar().year}-W{now.isocalendar().week:02d}"
     weekly_tasks = [
         {"id": t.get("id"), "department": t.get("department"), "status": t.get("status"), "assignment_key": t.get("assignment_key")}
-        for t in tasks if t.get("week_key") == week_key and t.get("schedule") == "weekly"
+        for t in _weekly_tasks(tasks, week_key)
     ]
     pending_weekly = [t for t in weekly_tasks if t.get("status") == "pending"]
     lines += ["## Weekly department assignment audit", "",
@@ -191,23 +259,13 @@ def main():
         stats = channel.get("statistics", {})
         snippet = channel.get("snippet", {})
         uploads = recent_uploads("youtube_account_manager", 50)
-        uploads_by_marker = {}
-        for item in uploads:
-            sn = item.get("snippet", {})
-            details = item.get("contentDetails", {})
-            description = sn.get("description") or ""
-            video_id = details.get("videoId") or sn.get("resourceId", {}).get("videoId")
-            for back in range(7):
-                day = now.date() - timedelta(days=back)
-                for slot, hour in ((1, 8), (2, 18)):
-                    eid = _episode_id(day, slot)
-                    if f"[AION_EPISODE_ID:{eid}]" in description and video_id:
-                        uploads_by_marker[eid] = video_id
+        uploads_by_rendition = _index_uploads_by_rendition(uploads)
 
         ledger = _read_json(LEDGER, {"episodes": {}})
         ledger_eps = ledger.get("episodes", {})
         missing = []
         verified = []
+        format_violations = []
         for back in range(7):
             day = now.date() - timedelta(days=back)
             for slot, hour in ((1, 8), (2, 18)):
@@ -215,15 +273,24 @@ def main():
                     continue
                 eid = _episode_id(day, slot)
                 entry = ledger_eps.get(eid, {})
-                video_id = entry.get("video_id") or uploads_by_marker.get(eid)
-                if not video_id:
-                    missing.append(eid)
-                    continue
-                is_public = verify_public_video(video_id, require_made_for_kids=True)
-                if is_public:
-                    verified.append({"episode_id": eid, "video_id": video_id, "url": f"https://youtube.com/watch?v={video_id}"})
-                else:
-                    missing.append(eid)
+                uploaded = uploads_by_rendition.get(eid, {})
+                if slot == 1:
+                    unexpected_long = _resolve_rendition_video_id(entry, "long", slot, uploaded)
+                    if unexpected_long:
+                        format_violations.append(f"{eid}: unexpected long-form upload {unexpected_long}; Episode 1 must be Shorts only")
+                for rendition in _expected_renditions(slot):
+                    video_id = _resolve_rendition_video_id(entry, rendition, slot, uploaded)
+                    if not video_id:
+                        missing.append(f"{eid}:{rendition}")
+                        continue
+                    is_public = verify_public_video(video_id, require_made_for_kids=True)
+                    if is_public:
+                        verified.append({
+                            "episode_id": eid, "rendition": rendition, "video_id": video_id,
+                            "url": f"https://youtube.com/watch?v={video_id}",
+                        })
+                    else:
+                        missing.append(f"{eid}:{rendition} (not public/Made for Kids verified)")
 
         lines += [
             "## Verified channel baseline",
@@ -236,12 +303,13 @@ def main():
             "",
             "## Release schedule audit",
             "",
-            f"- Verified public/made-for-kids episodes: {len(verified)}",
-            f"- Missing or not publicly verifiable due episodes: {', '.join(missing) if missing else 'None'}",
+            f"- Verified public/Made-for-Kids renditions: {len(verified)}",
+            f"- Missing or unverified required renditions: {', '.join(missing) if missing else 'None'}",
+            f"- Episode 1 format violations: {', '.join(format_violations) if format_violations else 'None detected'}",
             "",
         ]
         for item in verified:
-            lines.append(f"- {item['episode_id']}: {item['url']}")
+            lines.append(f"- {item['episode_id']} ({item['rendition']}): {item['url']}")
         # Weekly assignment status is reported even when YouTube authorization is missing.
         analytics = None
         start = (now.date() - timedelta(days=7)).isoformat()
