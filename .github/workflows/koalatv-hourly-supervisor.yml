@@ -1,6 +1,11 @@
 name: KoalaTV Hourly Gemini Supervisor
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/koalatv-hourly-supervisor.yml"
+      - "scripts/koalatv_gemini_monitor.py"
   schedule:
     # GitHub Actions cron uses UTC. This runs at minute 37 of every hour.
     - cron: "37 * * * *"
