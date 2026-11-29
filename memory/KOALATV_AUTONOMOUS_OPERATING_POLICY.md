@@ -108,3 +108,19 @@ Required pre-upload checks, independently for long-form and Shorts:
 9. **Post-upload incident:** if a defect is discovered after upload, mark that rendition FAILED_RELEASE, stop further promotion/reuse, preserve evidence and ledger history, create a remediation task, produce a corrected rendition and run the entire release gate again. Never overwrite history or claim the defective upload passed QC.
 
 The production manifest/report must record per rendition: inspected artifact path/URL, SHA256, reviewer identity and decision, timestamps, QC results, exact technical measurements, defects, remediation, Publisher decision, upload ID and public verification. A missing inspection record is a failed gate.
+
+
+## 10. Audio engineering and encoded-media quality — mandatory
+
+Audio distortion is a P0 release defect. A successful render command or an audio meter alone never proves acceptable sound. Every rendition must be inspected and listened to in its final encoded form.
+
+- Build the mix from separate dialogue/narration, music and sound-effect stems. Preserve clean source masters; do not repeatedly encode lossy audio or stack an already mixed track again.
+- Work at 48 kHz. Keep dialogue intelligible; duck music beneath speech and place effects deliberately. Do not fix masking by indiscriminately increasing master gain.
+- Default final targets: stereo -16 LUFS integrated (mono -19 LUFS), ±1 LU tolerance, true peak <= -1.5 dBTP. These are engineering targets, not a substitute for listening. No clipping, crackle, harsh distortion, dropouts, unintended silence, abrupt cuts or missing sound cues.
+- Use measured loudness analysis. Never invent two-pass loudnorm measurements or apply aggressive compression/denoising/time-stretching without listening.
+- Final encode should normally use AAC 192 kb/s at 48 kHz with H.264/yuv420p and an appropriate CRF. Preserve the task's intended frame rate and aspect ratio; do not stretch imagery or force a frame rate that creates judder.
+- Probe and decode every exact final output, including each Shorts export. Validate the Shorts MP4 itself, not its landscape source. Check streams, codec, dimensions, frame rate, duration, start offset, A/V duration delta <=0.20s, loudness, true peak, clipping, black/frozen frames and visual artifacts.
+- Listen to the complete encoded MP4 on headphones and a phone speaker. Watch the complete file, including cuts, transitions and ending. Story Editor and Child Safety Reviewer must provide actual full-file review evidence.
+- On any audio/video defect, reject the artifact, preserve its hash and diagnostics, fix the stems/source/edit, rerender, recompute all hashes and repeat every affected check and review. Never upload the defective artifact or reuse its approvals.
+
+The exact Termux/FFmpeg diagnostic and encoding commands, expected targets, failure example and code implementation checklist are in `memory/KOALATV_AUDIO_VIDEO_QC_RUNBOOK.md`. All departments and scheduled workflows must read both this policy and the runbook before production/review/publishing. The runbook supplements and does not weaken the fail-closed release gate in Section 9.
