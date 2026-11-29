@@ -9,8 +9,7 @@
   {
     "id": 2,
     "description": "DAILY KOALATV ANIMATION + PUBLISHING FORMATS — Produce two original child-safe Koala episodes daily using established character memory and all quality/child-safety gates. Episode 1: render a platform-compliant vertical 9:16 Short and publish to YouTube Shorts only. Episode 2: produce and publish BOTH a standard long-form YouTube video rendition and a separately encoded/edited vertical Shorts rendition, with format-appropriate titles, descriptions, thumbnails and metadata. Each upload/rendition needs its own idempotent ledger entry and public-visibility verification. Preserve Made for Kids/child-directed settings, music/artwork rights, reviewer approval and no duplicate upload. Existing Episode 1 currently has three generated clips and the fourth strawberries scene is not yet generated; do not claim completion until all scenes are present and validated.",
-    "status": "review_required",
-    "processed_at": "2026-11-29T01:15:25.475305Z",
+    "status": "pending",
     "report": "reports/task_2_20261129T011525Z.md"
   },
   {
