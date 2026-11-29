@@ -9,6 +9,7 @@ import re
 import urllib.parse
 import urllib.request
 import urllib.error
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from modules.departments.metadata_workflow import validate_agent_approval
@@ -29,14 +30,67 @@ def _load_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def _token():
+def _token(force_refresh=False):
     if not TOKEN_FILE.exists():
-        raise RuntimeError("YouTube token missing. Run youtube_connect.py first.")
+        raise RuntimeError("YouTube token missing. Configure YOUTUBE_TOKEN_JSON in GitHub Actions secrets.")
     data = _load_json(TOKEN_FILE)
     token = data.get("access_token")
-    if not token:
-        raise RuntimeError("YouTube access token missing.")
-    return token
+    expiry = data.get("expiry") or data.get("expires_at")
+    expired = not token
+    if expiry:
+        try:
+            parsed = datetime.fromisoformat(str(expiry).replace("Z", "+00:00"))
+            expired = parsed <= datetime.now(timezone.utc) + timedelta(minutes=3)
+        except ValueError:
+            expired = True
+    elif data.get("expires_in") is not None and data.get("issued_at"):
+        try:
+            issued = datetime.fromisoformat(str(data["issued_at"]).replace("Z", "+00:00"))
+            expired = issued + timedelta(seconds=int(data["expires_in"])) <= datetime.now(timezone.utc) + timedelta(minutes=3)
+        except (ValueError, TypeError):
+            expired = True
+    if not force_refresh and not expired:
+        return token
+    refresh_token = data.get("refresh_token")
+    if not refresh_token:
+        if token and not force_refresh:
+            return token
+        raise RuntimeError("YouTube refresh token missing; re-authorize the channel with offline access.")
+    oauth_path = ROOT / "credentials" / "youtube_oauth.json"
+    if not oauth_path.exists():
+        raise RuntimeError("YouTube OAuth client JSON missing.")
+    oauth = _load_json(oauth_path)
+    client = oauth.get("installed") or oauth.get("web") or oauth
+    token_uri = client.get("token_uri", "https://oauth2.googleapis.com/token")
+    payload = urllib.parse.urlencode({
+        "client_id": client["client_id"],
+        "client_secret": client["client_secret"],
+        "refresh_token": refresh_token,
+        "grant_type": "refresh_token",
+    }).encode()
+    req = urllib.request.Request(token_uri, data=payload, method="POST",
+        headers={"Content-Type": "application/x-www-form-urlencoded"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as response:
+            refreshed = json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", errors="replace")[:500]
+        raise RuntimeError(f"YouTube OAuth refresh failed ({exc.code}): {detail}") from exc
+    if not refreshed.get("access_token"):
+        raise RuntimeError("YouTube OAuth refresh returned no access token.")
+    data["access_token"] = refreshed["access_token"]
+    data["token_type"] = refreshed.get("token_type", data.get("token_type", "Bearer"))
+    data["expires_in"] = refreshed.get("expires_in", 3600)
+    data["expiry"] = (datetime.now(timezone.utc) + timedelta(seconds=int(data["expires_in"]))).isoformat().replace("+00:00", "Z")
+    data["refresh_token"] = refreshed.get("refresh_token", refresh_token)
+    tmp = TOKEN_FILE.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(data, indent=2), encoding="utf-8")
+    tmp.replace(TOKEN_FILE)
+    try:
+        TOKEN_FILE.chmod(0o600)
+    except OSError:
+        pass
+    return data["access_token"]
 
 
 def _department_permissions(department):
@@ -52,23 +106,40 @@ def _request(method, endpoint, params=None, body=None):
     if params:
         url += "?" + urllib.parse.urlencode(params, doseq=True)
     payload = None if body is None else json.dumps(body).encode("utf-8")
-    req = urllib.request.Request(
-        url,
-        data=payload,
-        method=method,
-        headers={
-            "Authorization": "Bearer " + _token(),
-            "Accept": "application/json",
-            **({"Content-Type": "application/json"} if payload is not None else {}),
-        },
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=30) as response:
-            raw = response.read()
-            return json.loads(raw) if raw else {}
-    except urllib.error.HTTPError as exc:
-        detail = exc.read().decode("utf-8", errors="replace")[:1200]
-        raise RuntimeError(f"YouTube API {exc.code}: {detail}") from exc
+    for attempt in range(2):
+        req = urllib.request.Request(
+            url, data=payload, method=method,
+            headers={
+                "Authorization": "Bearer " + _token(force_refresh=bool(attempt)),
+                "Accept": "application/json",
+                **({"Content-Type": "application/json"} if payload is not None else {}),
+            },
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=30) as response:
+                raw = response.read()
+                return json.loads(raw) if raw else {}
+        except urllib.error.HTTPError as exc:
+            if exc.code == 401 and attempt == 0:
+                continue
+            detail = exc.read().decode("utf-8", errors="replace")[:1200]
+            raise RuntimeError(f"YouTube API {exc.code}: {detail}") from exc
+    raise RuntimeError("YouTube API authorization failed after token refresh.")
+
+
+def _open_with_refresh(url, data, method, headers, timeout):
+    """Open an OAuth-protected request, refreshing and retrying once on 401."""
+    for attempt in range(2):
+        request_headers = dict(headers)
+        request_headers["Authorization"] = "Bearer " + _token(force_refresh=bool(attempt))
+        req = urllib.request.Request(url, data=data, method=method, headers=request_headers)
+        try:
+            return urllib.request.urlopen(req, timeout=timeout)
+        except urllib.error.HTTPError as exc:
+            if exc.code == 401 and attempt == 0:
+                continue
+            raise
+    raise RuntimeError("YouTube authorization failed after token refresh.")
 
 
 def channel_summary(department="youtube_account_manager"):
@@ -177,7 +248,8 @@ def _require_write(department, scope_key, approval, action):
 def upload_video_file(file_path, title, description="", category_id="22",
                       tags=None, privacy_status="public",
                       department="youtube_publisher", approved=False,
-                      agent_approval=None, chunk_size=DEFAULT_CHUNK_SIZE):
+                      agent_approval=None, chunk_size=DEFAULT_CHUNK_SIZE,
+                      thumbnail_path=None, made_for_kids=False):
     """Upload a local video using YouTube's resumable, chunked upload API.
 
     Uploads may proceed with either explicit human approval (approved=True)
@@ -213,7 +285,8 @@ def upload_video_file(file_path, title, description="", category_id="22",
         raise ValueError("tags must be a list of strings.")
     if agent_approval is not None:
         validate_agent_approval(
-            agent_approval, path, title, description, category_id, tags
+            agent_approval, path, title, description, category_id, tags,
+            thumbnail_path=thumbnail_path
         )
     if not 256 * 1024 <= int(chunk_size) <= 64 * 1024 * 1024:
         raise ValueError("chunk_size must be between 256 KiB and 64 MiB.")
@@ -225,26 +298,24 @@ def upload_video_file(file_path, title, description="", category_id="22",
             "categoryId": category_id,
             **({"tags": tags} if tags else {}),
         },
-        "status": {"privacyStatus": privacy_status},
+        "status": {"privacyStatus": privacy_status,
+                   **({"selfDeclaredMadeForKids": True} if made_for_kids else {})},
     }
     mime_type = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
     initiate_url = UPLOAD_API + "/videos?" + urllib.parse.urlencode({
         "uploadType": "resumable",
         "part": "snippet,status",
     })
-    initiate = urllib.request.Request(
-        initiate_url,
-        data=json.dumps(metadata).encode("utf-8"),
-        method="POST",
-        headers={
-            "Authorization": "Bearer " + _token(),
-            "Content-Type": "application/json; charset=UTF-8",
-            "X-Upload-Content-Type": mime_type,
-            "X-Upload-Content-Length": str(file_size),
-        },
-    )
+    initiate_headers = {
+        "Content-Type": "application/json; charset=UTF-8",
+        "X-Upload-Content-Type": mime_type,
+        "X-Upload-Content-Length": str(file_size),
+    }
     try:
-        with urllib.request.urlopen(initiate, timeout=30) as response:
+        with _open_with_refresh(
+            initiate_url, json.dumps(metadata).encode("utf-8"), "POST",
+            initiate_headers, 30
+        ) as response:
             upload_url = response.headers.get("Location")
     except urllib.error.HTTPError as exc:
         detail = exc.read().decode("utf-8", errors="replace")[:1200]
@@ -334,3 +405,47 @@ def delete_video(video_id, department="youtube_account_manager", approved=False)
     if approved is not True:
         raise YouTubePermissionError("Human approval required before video deletion.")
     return _request("DELETE", "videos", {"id": video_id})
+
+
+def verify_public_video(video_id, require_made_for_kids=False):
+    """Verify the exact video ID is public and, when requested, child-directed."""
+    if not isinstance(video_id, str) or not video_id.strip():
+        return False
+    result = _request("GET", "videos", {"part": "status,snippet", "id": video_id})
+    items = result.get("items", [])
+    if not items or items[0].get("id") != video_id:
+        return False
+    status = items[0].get("status", {})
+    if status.get("privacyStatus") != "public":
+        return False
+    if require_made_for_kids and status.get("selfDeclaredMadeForKids") is not True:
+        return False
+    return True
+
+
+def upload_thumbnail_file(video_id, thumbnail_path, approval, video_path,
+                          title, description, category_id, tags):
+    """Set the hash-approved thumbnail after all four release reviews pass."""
+    perms = _department_permissions("youtube_publisher")
+    if "video_upload" not in perms.get("write", []):
+        raise YouTubePermissionError("Publisher lacks video upload permission for thumbnail.")
+    validate_agent_approval(
+        approval, video_path, title, description, category_id, tags,
+        thumbnail_path=thumbnail_path,
+    )
+    path = Path(thumbnail_path)
+    if not path.is_file() or path.stat().st_size <= 0:
+        raise FileNotFoundError("Approved thumbnail image is missing.")
+    url = UPLOAD_API + "/thumbnails/set?" + urllib.parse.urlencode({"videoId": video_id})
+    headers = {
+        "Content-Type": mimetypes.guess_type(path.name)[0] or "image/jpeg",
+        "Content-Length": str(path.stat().st_size),
+    }
+    try:
+        with _open_with_refresh(url, path.read_bytes(), "POST", headers, 60) as response:
+            raw = response.read()
+            return json.loads(raw) if raw else {}
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", errors="replace")[:1000]
+        raise RuntimeError(f"YouTube thumbnail upload {exc.code}: {detail}") from exc
+

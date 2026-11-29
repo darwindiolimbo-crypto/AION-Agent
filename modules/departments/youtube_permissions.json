@@ -39,11 +39,11 @@
       "requires_human_approval": [
         "publish_existing_video",
         "schedule",
-        "edit_metadata",
-        "set_thumbnail"
+        "edit_metadata"
       ],
       "requires_agent_approval": [
-        "upload"
+        "upload",
+        "set_thumbnail"
       ]
     },
     "youtube_analyst": {
