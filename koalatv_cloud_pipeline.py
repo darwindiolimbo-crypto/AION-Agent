@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parent
 TZ = ZoneInfo("Asia/Manila")
 OUT = ROOT / "production" / "koalatv"
 LEDGER = OUT / "upload_ledger.json"
+STORY_BANK = OUT / "story_bank.json"
 W, H, FPS = 1280, 720, 24
 STORIES = [
  ("Koala's Banana Boomerang","banana","A silly chase teaches that patience beats panic.",[
@@ -113,13 +114,36 @@ def font(size, bold=False):
 
 def build_episode(day, slot):
     eid=f"{day.isoformat()}-E{slot}"
-    story=STORIES[(day.toordinal()*2 + slot - 1) % len(STORIES)]
-    title,prop,lesson,raw=story
-    scenes=[{"setting":a,"action":b,"narration":c,"prop":prop} for a,b,c in raw]
+    week=day.isocalendar()
+    week_key=f"{week.year}-W{week.week:02d}"
+    story=None
+    if STORY_BANK.is_file():
+        try:
+            bank=json.loads(STORY_BANK.read_text(encoding="utf-8"))
+            if bank.get("week_key")==week_key and len(bank.get("episodes",[]))==14:
+                story=bank["episodes"][day.weekday()*2 + slot - 1]
+        except (OSError, ValueError, TypeError, IndexError):
+            story=None
+    if story:
+        title=str(story["title"]).strip()
+        prop=str(story["prop"]).strip()
+        lesson=str(story["lesson"]).strip()
+        scenes=[]
+        for item in story["scenes"]:
+            scenes.append({
+                "setting":str(item["setting"]).strip(),
+                "action":str(item["action"]).strip(),
+                "narration":str(item["narration"]).strip(),
+                "sound_cue":str(item["sound_cue"]).strip(),
+                "prop":prop,
+            })
+    else:
+        title,prop,lesson,raw=STORIES[(day.toordinal()*2 + slot - 1) % len(STORIES)]
+        scenes=[{"setting":a,"action":b,"narration":c,"sound_cue":"light playful music and a gentle comedic accent","prop":prop} for a,b,c in raw]
     marker=f"[AION_EPISODE_ID:{eid}]"
     desc=f"Join Koala for an original, silly adventure full of harmless surprises! A cheerful animated story for children and families.\n\n{marker}\n#KoalaTV #Koala #KidsAnimation #FunnyAnimals"
     tags=["KoalaTV","koala cartoon","kids animation","funny animals","children stories",prop]
-    script="\n".join(f"{i+1}. {s['setting']}: {s['action']} Narration: {s['narration']}" for i,s in enumerate(scenes)) + f"\nLife lesson: {lesson}"
+    script="\n".join(f"{i+1}. {sc['setting']}: {sc['action']} Narration: {sc['narration']} Sound: {sc.get('sound_cue','')}" for i,sc in enumerate(scenes)) + f"\nLife lesson: {lesson}"
     brief=f"Original bright cartoon thumbnail: mischievous Koala with a huge cheeky grin beside an oversized {prop}; sunny playful colors; readable title '{title}'; no franchise characters."
     return Episode(eid,title,desc,tags,"1",brief,lesson,scenes,script)
 
