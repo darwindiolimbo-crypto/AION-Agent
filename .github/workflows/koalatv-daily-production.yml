@@ -1,6 +1,14 @@
 name: KoalaTV Autonomous Production and Publishing
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "koalatv_cloud_pipeline.py"
+      - "modules/departments/local_ai_review.py"
+      - "modules/departments/youtube_ops.py"
+      - "modules/departments/metadata_workflow.py"
+      - ".github/workflows/koalatv-daily-production.yml"
   schedule:
     # 08:05 and 18:05 Manila time. Each run catches up missed slots from yesterday and today.
     - cron: "5 0 * * *"
