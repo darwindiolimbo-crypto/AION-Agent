@@ -1,26 +1,40 @@
 # Weekly Music Lyric Video Department
 
-## Weekly target and research
-Produce 20 distinct lyric videos per ISO week: exactly 10 Philippines chart tracks and 10 international/global chart tracks. Use dated, independently verifiable chart sources. Preferred sources are Billboard Philippines Top Philippine Songs or the Official Philippines Chart (PRM/IFPI) for the Philippines and Billboard Global 200 for international. Record chart publisher, chart week/date, rank, artist, title, source URL and verification date. Deduplicate across lists; replace overlaps with the next eligible chart entry until each list has ten unique recordings. Never invent chart entries or ranks.
+## Target and roles
+Produce up to 20 distinct lyric videos per ISO week: 10 Philippines chart entries and 10 international/global chart entries, unique across both lists. Never invent ranks or chart data.
+1. music_chart_researcher: verifies dated official chart lists and source sheet.
+2. music_rights_clearance: verifies written permission for BOTH master recording and composition/lyrics synchronization, territory, term, monetization and edits.
+3. lyric_video_producer: creates the Clipchamp-ready edit package and performs editing only in Clipchamp.
+4. youtube_account_manager: coordinates weekly release progress, channel KPIs and approval-gated promotion drafts.
+5. youtube_publisher: independently reviews rights, exact export, watermark, metadata and release approvals; owns upload after all gates pass.
 
-## Specialist ownership
-1. `music_chart_researcher` — verifies the two Top 10 lists and creates the source sheet.
-2. `music_rights_clearance` — verifies written authorization for BOTH the sound recording/master and composition/lyrics synchronization, including YouTube territory, term, monetization and edits. Missing/unclear rights means BLOCKED.
-3. `lyric_video_producer` — produces videos only for tracks whose chart details and both rights are verified.
+## Schedule
+- Monday 08:30 Asia/Manila: weekly task assignment.
+- Monday 09:00 Asia/Manila: Clipchamp-ready handoff package build.
+- Account Manager: daily report at 08:45 Asia/Manila and weekly music coordination.
+- Publisher: weekly review after the Clipchamp package build; actual upload only after an authorized human-reviewed release record exists.
+- AION cloud worker checks pending work hourly; scheduled Actions are not an always-on browser session.
 
-## Free rendering
-- Do not use an AI video generator or paid editor.
-- Use the repository's free FFmpeg + Pillow renderer: `scripts/music_lyric_video_pipeline.py`.
-- Supply rights-holder/user-owned audio, timed LRC lyrics, artwork and written permission evidence under `production/music_lyric_videos/assets/`.
-- Populate `production/music_lyric_videos/weekly_manifest.json` with exactly 10 Philippines and 10 global unique entries.
-- The renderer validates both rights records, renders portrait 1080x1920 MP4s, generates thumbnails and writes a Publisher handoff manifest.
-- The production workflow runs Mondays at 09:00 Asia/Manila, after the 08:30 assignment, and can also run on push or manual dispatch.
+## Editor-only rule
+Use **Microsoft Clipchamp free online editor**: https://app.clipchamp.com/
+No FFmpeg, local video editor, AI video generator, paid editor, premium stock or paid export. Use only free editor features and rights-holder/user-supplied assets. Every video and thumbnail must carry visible © KoalaTV 2026.
 
-## Copyright release gate
-A Top 10 ranking is not a license. Public lyric pages, streaming subscriptions, attribution or chart ranking do not grant synchronization rights. Do not reproduce full copyrighted lyrics or use commercial recordings without written permission for both master and composition/lyrics. Evidence must be stored in the assets directory and identify territory, term, YouTube synchronization and monetization scope. The renderer blocks missing, expired or incomplete permissions. No placeholders or inferred approvals.
+GitHub Actions only creates a Clipchamp-ready package. It cannot operate a private signed-in Clipchamp session. If no authorized browser session is connected, report EDITOR/EXPORT BLOCKED; do not claim a rendered MP4.
+
+## Inputs and rights
+Use user/rights-holder-supplied audio, timed LRC lyrics, artwork and written permission evidence in production/music_lyric_videos/assets/. A public lyric page, chart position, subscription, credit or attribution does not grant synchronization rights. Never copy or scrape full lyrics from unlicensed sources. Missing/unclear/expired permission blocks the track.
+
+## Commands
+From the repository root:
+```bash
+python scripts/queue_weekly_music.py
+python scripts/build_clipchamp_handoff.py
+python -m unittest tests.test_music_lyric_video_pipeline tests.test_clipchamp_handoff tests.test_weekly_music_scheduler -v
+```
+Open Clipchamp at https://app.clipchamp.com/, create a 9:16 portrait project, import the cleared audio/background assets, place each LRC line at its timestamp, add transitions and title/artist, add visible © KoalaTV 2026, then export using free settings. Upload the exported file and evidence only through the Publisher's normal independent review.
 
 ## Publisher handoff
-The renderer writes `rendered/<week>/publisher_handoff.json` and stores output videos/thumbnails as GitHub Actions artifacts. This is not an upload. The existing `youtube_publisher` must independently review rights, exact file hashes and metadata and create the normal approval record before upload. Music agents never upload or publish. The `youtube_account_manager` retains channel management, comments, moderation and analytics.
+A Clipchamp-ready package is not an upload-ready MP4. The Publisher must independently inspect actual export, rights evidence, thumbnail, metadata and approval records; reject incomplete packages. Only Publisher may upload after all required gates pass. Account Manager prepares promotion drafts only after a verified upload and obtains human approval before posting.
 
-## Honest status
-The pipeline reports chart research, rights clearance, assets, renders and Publisher handoff separately. If fewer than 20 tracks have complete rights and assets, fewer than 20 videos will render. If none are cleared, the run reports zero renders; it must never claim the weekly target is complete without 20 validated MP4s.
+## Status discipline
+Report research, rights, edit package, actual export, Publisher review, upload and public visibility separately. Missing rights/assets/browser access means BLOCKED. Never claim a render or upload without evidence.
