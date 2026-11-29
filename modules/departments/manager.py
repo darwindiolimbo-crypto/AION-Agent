@@ -1,3 +1,4 @@
+import hashlib
 import json
 from pathlib import Path
 from modules.time_config import iso_utc
@@ -5,6 +6,8 @@ from modules.time_config import iso_utc
 ROOT = Path(__file__).resolve().parents[2]
 TASK_FILE = ROOT / "data" / "tasks.json"
 ASSIGNMENT_FILE = ROOT / "data" / "department_assignments.json"
+AUTONOMY_POLICY_FILE = ROOT / "memory" / "AION_AUTONOMOUS_OPERATING_STANDARD.md"
+KOALATV_POLICY_FILE = ROOT / "memory" / "KOALATV_AUTONOMOUS_OPERATING_POLICY.md"
 
 DEPARTMENTS = {
     "children_animation": {
@@ -267,9 +270,48 @@ def build_work_prompt(task_id):
         bot_id, "Complete the assigned task professionally."
     )
 
+    # Fail closed: every specialist receives the standing autonomy standard.
+    try:
+        autonomy_policy = AUTONOMY_POLICY_FILE.read_text(encoding="utf-8")
+    except OSError as exc:
+        return (
+            "BLOCKED: canonical AION autonomy policy is unavailable; "
+            f"no work prompt was generated ({exc})."
+        )
+
+    memory_sources = [("AION_AUTONOMOUS_OPERATING_STANDARD.md", autonomy_policy)]
+    task_text = (
+        str(task.get("description", "")) + " " +
+        str(task.get("title", "")) + " " +
+        str(task.get("department", ""))
+    ).lower()
+    if "koala" in task_text or "episode" in task_text or "youtube" in task_text:
+        try:
+            koalatv_policy = KOALATV_POLICY_FILE.read_text(encoding="utf-8")
+        except OSError as exc:
+            return (
+                "BLOCKED: canonical KoalaTV memory is unavailable; "
+                f"no KoalaTV work prompt was generated ({exc})."
+            )
+        memory_sources.append(("KOALATV_AUTONOMOUS_OPERATING_POLICY.md", koalatv_policy))
+
+    memory_manifest = "\n".join(
+        f"- {name}: SHA256 {hashlib.sha256(content.encode('utf-8')).hexdigest()}"
+        for name, content in memory_sources
+    )
+    memory_context = "\n\n".join(
+        f"===== CANONICAL MEMORY: {name} =====\n{content}"
+        for name, content in memory_sources
+    )
+
     return f"""
 You are AION's {assignment['bot_name']} in the
 {assignment['department_name']} department.
+
+MANDATORY MEMORY REVISION MANIFEST:
+{memory_manifest}
+
+{memory_context}
 
 SPECIALIST RESPONSIBILITY:
 {instructions}
@@ -277,18 +319,26 @@ SPECIALIST RESPONSIBILITY:
 ASSIGNED TASK #{task_id}:
 {task.get('description', '')}
 
-WORKING RULES:
-- Produce a practical, structured result.
-- Break large work into clear deliverables.
-- Do not claim to have performed actions you cannot perform.
+EXECUTION CONTRACT:
+- Own the outcome, not merely a plan. Inspect evidence, decide, coordinate,
+  execute available work, verify it, repair failures, and record lessons.
+- Make routine creative and technical decisions independently. Never ask
+  the owner to choose details that canon, evidence, or sound judgment can resolve.
+- Invoke only agents/tools that are actually available; record proof of each
+  invocation and never fabricate delegated work or results.
+- Continue safe independent work when one dependency is blocked.
+- Use bounded retries and documented fallbacks; preserve idempotency and history.
+- Do not claim an action or stage succeeded without artifact or external-state evidence.
 - Do not expose credentials, tokens, or private account data.
-- Ask for human approval before public posting, publishing,
-  purchases, account changes, or other consequential actions.
-- For children's content, prioritize age suitability, accuracy,
-  privacy, originality, and safety.
+- Obtain explicit owner authorization for purchases, deletion, consequential
+  account/security changes, or public actions that require approval.
+- Preserve all safety, privacy, copyright, child-protection, review and release gates.
 
-Begin the assigned work now. State your proposed deliverables
-and the first concrete implementation steps.
+Begin execution now. First inspect the relevant state and evidence, then make
+the best justified decisions and carry out the task. Ask the owner only for a
+specific genuinely unavailable fact, credential, access grant, or required
+authorization. Finish with an evidence-based report and durable prevention
+measures for any failure discovered.
 """.strip()
 
 
