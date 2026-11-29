@@ -359,9 +359,8 @@ def render_shorts(master_video, folder):
          "-c:v","libx264","-preset","veryfast","-crf","23","-c:a","copy",
          "-movflags","+faststart",str(output)])
     from modules.av_sync import verify_episode_av
-    # Validate the generated rendition against the source's audio stream.
-    cmd(["ffmpeg","-y","-loglevel","error","-i",str(output),"-f","null","-"])
-    shutil.copy2(master_video.parent/"av_sync_report.json",folder/"av_sync_report.json")
+    # Re-probe the actual vertical rendition, not just the source master.
+    verify_episode_av([master_video],output,folder/"av_sync_report.json")
     return output
 
 def due_episodes(now):
@@ -413,7 +412,7 @@ def process(day,slot,ledger):
             raise RuntimeError(f"Release gate rejected {eid} {rendition}: {json.dumps(approval['review_findings'])}")
         response=upload_video_file(video,variant_ep.title,variant_ep.description,variant_ep.category_id,variant_ep.tags,
             privacy_status="public",department="youtube_publisher",agent_approval=approval,
-            thumbnail_path=thumb if rendition=="long" else None,made_for_kids=True)
+            thumbnail_path=thumb,made_for_kids=True)
         vid=response.get("id")
         if not vid:
             raise RuntimeError(f"YouTube returned no video ID for {eid} {rendition}.")
@@ -451,9 +450,8 @@ def main():
     OUT.mkdir(parents=True,exist_ok=True); ledger=ledger_load(); results=[]
     for day,slot in due:
         eid=f"{day.isoformat()}-E{slot}"
-        existing=ledger["episodes"].get(eid,{}).get("video_id")
-        if existing and verify_with_retry(existing):
-            results.append({"episode_id":eid,"status":"already_verified","video_id":existing}); continue
+        # process() checks each required rendition independently. Do not skip
+        # Episode 2 merely because its first rendition uploaded before a retry.
         results.append(process(day,slot,ledger))
         LEDGER.write_text(json.dumps(ledger,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     print(json.dumps({"checked_at":now.isoformat(),"results":results},indent=2))
