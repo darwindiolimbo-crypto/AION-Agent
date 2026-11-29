@@ -12,6 +12,8 @@ class KoalaTVCloudPipelineTests(unittest.TestCase):
         episode = build_episode(date(2026, 11, 29), 2)
         self.assertEqual(len(episode.scenes), 4)
         self.assertIn("[AION_EPISODE_ID:2026-11-29-E2]", episode.description)
+        self.assertIn("© KoalaTV 2026", episode.description)
+        self.assertIn("All rights reserved", episode.description)
         self.assertEqual(episode.category_id, "1")
         self.assertTrue(all(scene["narration"] for scene in episode.scenes))
 

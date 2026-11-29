@@ -75,12 +75,16 @@ The Account Manager is the primary owner of KoalaTV channel management and genui
 Use the latest verified hourly supervisor report included in task context to establish the actual baseline. If no report or metrics are available, state exactly which authorization/data is missing; never invent subscribers, visitors, viewers, views, retention, watch time, or conversion.
 
 Deliver a 7-day plan and report with:
-- current subscriber count, channel views, public video count, views, watch time, average view duration, subscribers gained/lost, top videos, and traffic sources where available;
-- comparison against previous 7 days and the target pace toward the existing 30-day ambitious goal of 10,000–15,000 genuine net new subscribers (never present as guaranteed);
+- current subscriber count, public video count, views, unique viewers, returning viewers, watch time, average view duration, impressions, impression click-through rate, likes, shares, comments, subscribers gained/lost, top videos, and traffic sources where available;
+- separate subscribed viewers from non-subscribed viewers wherever YouTube Analytics exposes the breakdown; do not call non-viewers "viewers" or invent individual identities;
+- compare the latest 7 complete days with the previous 7 days, track daily/weekly changes, and measure progress toward the existing 30-day ambitious goal of 10,000–15,000 genuine net new subscribers (never present as guaranteed);
+- make the main objective measurable growth in genuine viewers, subscribers, likes, shares, returning viewers and watch time; improve impressions-to-views conversion without clickbait or engagement manipulation;
 - one measurable daily action with owner, due date, output, KPI, and evidence;
 - channel-page, playlist, metadata, thumbnails, retention, Shorts, and release-time improvements;
+- prepare video recommendation strategy for existing/subscribed viewers and new/non-subscribed audiences: relevant topics, strong openings, playlists/end screens, clear titles/thumbnails and audience-specific packaging; never claim we can force YouTube recommendations;
 - viewer feedback and comment-care priorities; draft next-video suggestion requests after every verified upload;
-- draft-only Community posts and collaboration approaches for exact human approval.
+- draft-only Community posts and collaboration approaches for exact human approval;
+- prepare one respectful support request stating KoalaTV is a new/small channel, its verified status and growth objectives, with specific questions about discovery, recommendations and analytics. Use official YouTube Help Community, Send feedback or @TeamYouTube; use Creator Support chat only if eligible. For API-specific technical issues use the YouTube API Issue Tracker. Do not invent a general support email, send bulk email or contact unrelated staff.
 
 Account Manager owns channel management, comments, moderation recommendations, analytics and growth. Publisher alone uploads. Do not buy/fake engagement, spam, scrape individual viewers, send unsolicited DMs, or publish/comment/change settings without explicit approval. YouTube does not reveal individual visitor identities; report aggregate unique viewers and traffic sources only where Analytics exposes them.
 
@@ -94,9 +98,13 @@ Separate measured results, actions actually completed, proposed actions, and blo
             ],
             "schedule": "weekly",
             "title": "Weekly Philippines and international Top 10 lyric-video research",
-            "description": f"""WEEKLY MUSIC PIPELINE — {week_key}. Research exactly two separate chart lists: the current Philippines Top 10 and current international/global Top 10. Verify every title, artist, rank, chart publisher, chart date/week, and source URL. Never invent chart positions or use stale data as current. Cross-check sources where possible.
+            "description": f"""WEEKLY MUSIC LYRIC VIDEO PIPELINE — {week_key}. Research exactly two dated lists: Philippines Top 10 and international/global Top 10. Preferred primary chart sources: Billboard Philippines Top Philippine Songs or the Official Philippines Chart (PRM/IFPI), plus Billboard Global 200 for international. Verify chart publisher, week/date, rank, artist, title and source URL for every track. Each list must contain ten unique recordings. If a track appears in both charts, keep its higher-ranked placement and replace the duplicate in the other list with the next eligible chart-ranked track until both lists contain ten unique entries; preserve source rank and replacement reason.
 
-For every song, Rights Clearance must verify written authorization for BOTH master recording and composition/lyrics synchronization, territory, term, YouTube publication and monetization scope. Credits do not replace permission. Mark uncleared songs BLOCKED; do not reproduce lyrics, download audio, or render lyric videos for them. Create production packages only for properly licensed, original user-owned, or verified public-domain material. Publisher alone uploads; Account Manager manages channel performance and comments. Deliver source sheet, rights ledger, cleared/blocked list and rights-safe alternatives.""",
+Search for lyric sources only from official artists, publishers, labels or licensed lyric providers. Record URLs, but do not copy full copyrighted lyrics into reports or assets. Publicly visible lyrics are not permission. Rights Clearance must verify written permission for BOTH the master recording and composition/lyrics synchronization, YouTube territory, term and monetization scope. Credits, attribution or streaming subscriptions are not licenses. Mark uncleared tracks BLOCKED and move to the next unique chart entry.
+
+NO AI VIDEO GENERATOR. Use a free browser-based editor, preferring Microsoft Clipchamp free tier (https://app.clipchamp.com/); use only free features and user-owned/licensed assets, never premium stock or paid exports. Create a background, lyric timeline, typography, transitions and synchronized music/lyrics only for rights-cleared tracks. If unattended browser operation is unavailable, clearly mark the editor stage blocked and deliver an editable Clipchamp-ready timing/assets package; never claim a video was rendered. Never switch to a paid editor or AI video generator. Verify lyric line/word timing against licensed audio before handoff.
+
+Deliver both dated 10-track chart sheets, duplicate audit, official lyric-source links, rights ledger, cleared/blocked lists, permission evidence, Clipchamp-ready project/timing package, and production manifest. Hand approved assets only to youtube_publisher; youtube_account_manager owns channel management, comments, moderation and analytics. Music agents never upload or publish. Report research, rights permission, editor project, rendered video and upload as separate verified stages."""
         },
     ]
     history_data = {}

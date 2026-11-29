@@ -220,7 +220,7 @@ def analytics_report(department="youtube_analyst", start_date=None, end_date=Non
         "ids": "channel==MINE",
         "startDate": start_date,
         "endDate": end_date,
-        "metrics": "views,estimatedMinutesWatched,averageViewDuration,subscribersGained,subscribersLost",
+        "metrics": "views,estimatedMinutesWatched,averageViewDuration,subscribersGained,subscribersLost,likes,shares,comments",
     })
     req = urllib.request.Request(
         "https://youtubeanalytics.googleapis.com/v2/reports?" + params,

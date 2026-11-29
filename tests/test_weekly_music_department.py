@@ -25,6 +25,9 @@ class WeeklyMusicDepartmentTests(unittest.TestCase):
         self.assertIn("composition", manager.BOT_INSTRUCTIONS["music_rights_clearance"].lower())
         self.assertIn("youtube_publisher", manager.BOT_INSTRUCTIONS["lyric_video_producer"])
         self.assertIn("youtube_account_manager", manager.BOT_INSTRUCTIONS["lyric_video_producer"])
+        self.assertIn("Clipchamp", open("projects/music_lyric_videos/WORKFLOW.md", encoding="utf-8").read())
+        self.assertIn("deduplicate", open("projects/music_lyric_videos/WORKFLOW.md", encoding="utf-8").read().lower())
+        self.assertIn("synchronization", open("scripts/queue_weekly_music.py", encoding="utf-8").read().lower())
 
 
 if __name__ == "__main__":
