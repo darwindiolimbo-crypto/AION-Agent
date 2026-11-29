@@ -196,7 +196,19 @@ Return one JSON object with EXACT keys:
 
 You may place in retry_run_ids ONLY IDs in the supplied workflow runs whose conclusion is failure or cancelled, and only if evidence indicates a transient infrastructure/provider failure likely to succeed on retry. Never retry this supervisor workflow itself. Never retry a run already in recovery history. Do not retry missing credentials, rights denials, invalid approvals, deterministic code/test failures, or user-permission blockers. Maximum one run per workflow per audit. Never claim that a code defect was repaired merely by recommending a change. Keep the release gates intact. Do not request the owner to repeat instructions.
 """
-    audit, provider = model_audit(prompt)
+    try:
+        audit, provider = model_audit(prompt)
+    except Exception as exc:
+        failure_report = (
+            "# KoalaTV Gemini Hourly Supervisor — PROVIDER BLOCKED\n\n"
+            f"- Checked: {now.isoformat()}\n"
+            f"- Error: {type(exc).__name__}: {str(exc)[:1200]}\n"
+            "- No Gemini analysis or automated recovery was performed in this run.\n"
+            "- Configure GEMINI_API_KEY or OPENROUTER_API_KEY as a GitHub Actions secret.\n"
+        )
+        (REPORTS / "koalatv_gemini_hourly_latest.md").write_text(failure_report, encoding="utf-8")
+        print(failure_report)
+        raise
     audit = audit if isinstance(audit, dict) else {}
     audit["provider_used"] = provider
     retried = set(state.get("retried_run_ids", []))
