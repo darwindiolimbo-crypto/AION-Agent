@@ -20,18 +20,26 @@ class WeeklyMusicDepartmentTests(unittest.TestCase):
         self.assertEqual(bots["youtube_publisher"]["department"], "youtube")
         self.assertEqual(bots["youtube_account_manager"]["department"], "youtube")
 
-    def test_music_roles_have_copyright_and_handoff_rules(self):
-        self.assertIn("master", manager.BOT_INSTRUCTIONS["music_rights_clearance"].lower())
-        self.assertIn("composition", manager.BOT_INSTRUCTIONS["music_rights_clearance"].lower())
-        self.assertIn("youtube_publisher", manager.BOT_INSTRUCTIONS["lyric_video_producer"])
-        self.assertIn("youtube_account_manager", manager.BOT_INSTRUCTIONS["lyric_video_producer"])
-        self.assertIn("Clipchamp", open("projects/music_lyric_videos/WORKFLOW.md", encoding="utf-8").read())
-        self.assertIn("20 distinct lyric videos", open("projects/music_lyric_videos/WORKFLOW.md", encoding="utf-8").read())
-        self.assertIn("deduplicate", open("projects/music_lyric_videos/WORKFLOW.md", encoding="utf-8").read().lower())
-        self.assertIn("synchronization", open("scripts/queue_weekly_music.py", encoding="utf-8").read().lower())
-        self.assertIn("Clipchamp", manager.BOT_INSTRUCTIONS["lyric_video_producer"])
-        self.assertIn("youtube_account_manager", manager.BOT_INSTRUCTIONS["lyric_video_producer"])
-        self.assertIn("Clipchamp", manager.BOT_INSTRUCTIONS["youtube_publisher"])
+    def test_music_roles_have_copyright_and_autonomous_cloud_rules(self):
+        rights = manager.BOT_INSTRUCTIONS["music_rights_clearance"].lower()
+        producer = manager.BOT_INSTRUCTIONS["lyric_video_producer"]
+        publisher = manager.BOT_INSTRUCTIONS["youtube_publisher"]
+        workflow = open("projects/music_lyric_videos/WORKFLOW.md", encoding="utf-8").read()
+        queue = open("scripts/queue_weekly_music.py", encoding="utf-8").read()
+        self.assertIn("master", rights)
+        self.assertIn("composition", rights)
+        self.assertIn("youtube synchronization", rights)
+        self.assertIn("youtube_publisher", producer)
+        self.assertIn("youtube_account_manager", producer)
+        self.assertIn("GitHub-hosted Actions", producer)
+        self.assertIn("timed LRC/SRT", producer)
+        self.assertNotIn("Clipchamp", producer)
+        self.assertIn("20 distinct lyric videos", workflow)
+        self.assertIn("deduplicate", workflow.lower())
+        self.assertIn("synchronization", queue.lower())
+        self.assertIn("must discover and retrieve audio", queue)
+        self.assertIn("cloud-rendered MP4", publisher)
+        self.assertNotIn("Clipchamp", publisher)
 
 
 if __name__ == "__main__":
