@@ -166,7 +166,7 @@ def save_story_bank(task, result):
             "lessons": [str(ep.get("lesson", "")) for ep in previous.get("episodes", []) if isinstance(ep, dict)],
         })
     history = history[-4:]
-    STORY_HISTORY.write_text(json.dumps({"weeks": history}, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    STORY_HISTORY.write_text(json.dumps({"weeks": history}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     temp = STORY_BANK.with_suffix(".json.tmp")
     temp.write_text(json.dumps(bank, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     temp.replace(STORY_BANK)
