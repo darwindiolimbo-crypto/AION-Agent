@@ -59,8 +59,13 @@ def call_gemini(prompt):
         headers={"x-goog-api-key": GEMINI_KEY, "Content-Type": "application/json"},
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=100) as response:
-        result = json.loads(response.read().decode())
+    print(f"AI_PROVIDER_ATTEMPT provider=Gemini model={GEMINI_MODEL}", flush=True)
+    try:
+        with urllib.request.urlopen(req, timeout=100) as response:
+            result = json.loads(response.read().decode())
+    except Exception as exc:
+        print(f"AI_PROVIDER_FAILURE provider=Gemini model={GEMINI_MODEL} error={type(exc).__name__}: {str(exc)[:300]}", flush=True)
+        raise
     parts = [
         part.get("text", "")
         for candidate in result.get("candidates", [])
@@ -69,7 +74,9 @@ def call_gemini(prompt):
     ]
     if not parts:
         raise RuntimeError("Gemini returned no text content")
-    return json.loads("\n".join(parts)), f"Gemini/{GEMINI_MODEL}"
+    audit = json.loads("\n".join(parts))
+    print(f"AI_PROVIDER_SUCCESS provider=Gemini model={GEMINI_MODEL}", flush=True)
+    return audit, f"Gemini/{GEMINI_MODEL}"
 
 
 def call_openrouter(prompt):
@@ -177,7 +184,15 @@ def collect():
     policy = policy_path.read_text(encoding="utf-8") if policy_path.exists() else "MISSING: canonical KoalaTV policy"
     autonomy_policy = (AUTONOMY_POLICY_PATH.read_text(encoding="utf-8")
                        if AUTONOMY_POLICY_PATH.exists()
-                       else "MISSING: canonical AION autonomy standard")
+                       else "")
+    if not autonomy_policy.strip():
+        raise RuntimeError(
+            f"Mandatory AION autonomy standard missing or empty: {AUTONOMY_POLICY_PATH}"
+        )
+    if not policy.strip() or policy.startswith("MISSING:"):
+        raise RuntimeError(
+            f"Mandatory KoalaTV operating policy missing or empty: {policy_path}"
+        )
     workflows = {}
     for filename in (
         "koalatv-hourly-supervisor.yml",
