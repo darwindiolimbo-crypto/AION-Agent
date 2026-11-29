@@ -15,26 +15,81 @@ OUT = ROOT / "production" / "koalatv"
 LEDGER = OUT / "upload_ledger.json"
 W, H, FPS = 1280, 720, 24
 STORIES = [
- ("Koala's Banana Boomerang","banana",[
-  ("Sunny garden","Koala spots a bright banana on a picnic blanket and gives it a sneaky grin.","I found the perfect banana. It is going to be my super secret snack!"),
-  ("Picnic blanket","Koala tiptoes over and accidentally nudges the banana with one fluffy paw.","Easy does it... wait. Why is it wiggling?"),
-  ("Soft green lawn","The banana rolls in a silly circle. Koala chases it, turning the chase into a goofy dance.","Come back, banana! I am the snack captain!"),
-  ("Shady tree","The banana rolls gently into a fruit bowl. Koala bows proudly and giggles.","Ta-da! I planned that. Mostly. Hee-hee!")]),
- ("Koala and the Wobbly Hat","hat",[
-  ("Colorful park","Koala finds an oversized sun hat and wears it sideways with a mischievous smile.","Behold! The fanciest koala in the whole park!"),
-  ("Flower patch","The hat slips over Koala's eyes. Koala takes tiny careful steps toward a soft flower cushion.","I can see everything! Well... almost everything."),
-  ("Grassy hill","A gentle breeze lifts the hat. Koala follows it with a silly zigzag hop.","My hat is flying without me! Wait for your owner!"),
-  ("Park bench","The hat lands neatly on a teddy bear. Koala and the bear share a proud bow.","A perfect fit! My new hat buddy!")]),
- ("Koala's Bubble Trouble","bubbles",[
-  ("Bright backyard","Koala discovers a bubble wand and gives it a secret-agent inspection.","Aha! A machine for making tiny floating planets!"),
-  ("Bubble table","Koala blows one enormous bubble that wobbles like jelly in the sunlight.","One bubble... two bubbles... WHOA, BIG BUBBLE!"),
-  ("Garden path","Bubbles float around Koala. Koala tiptoes between them and makes funny cross-eyed faces.","I am the bubble dodging champion! Boop!"),
-  ("Sunny clearing","The bubbles pop into tiny sparkles. Koala makes one last bubble moustache and giggles.","Best bubble beard ever. Very fashionable!")]),
- ("Koala's Strawberry Mix-Up","strawberry",[
-  ("Little fruit stand","Koala sees a giant strawberry and imagines it is a tiny red hat.","That strawberry looks exactly my size. For my head!"),
-  ("Fruit stand","Koala gently balances the strawberry on one ear. It slides down like a silly helmet.","Fashion level: strawberry superstar!"),
-  ("Garden path","The strawberry rolls slowly. Koala waddles after it with exaggerated tiptoe steps.","No rolling away, you delicious little wheel!"),
-  ("Picnic table","The strawberry stops beside a bowl of berries. Koala shares them with friends and grins.","A berry good surprise. Sharing makes it sweeter!")])
+ ("Koala's Banana Boomerang","banana","A silly chase teaches that patience beats panic.",[
+  ("Sunny garden","Mischievous Koala spots a banana on a picnic blanket and gives it a secret-agent grin.","Operation Banana begins. I am extremely sneaky!"),
+  ("Picnic blanket","Koala tiptoes closer; one tiny paw tap makes the banana wobble toward the edge.","Nobody move. Especially you, banana."),
+  ("Soft green lawn","The banana rolls in a slow circle. Koala chases it with an over-the-top spy shuffle and spins in place.","Aha! The banana has learned karate!"),
+  ("Shady tree","The banana stops beside a fruit bowl. Koala bows, then notices everyone saw the whole silly chase.","I meant to do that. Mostly. Next time, slow and steady!")]),
+ ("Koala and the Wobbly Hat","hat","Being yourself matters more than looking perfect.",[
+  ("Colorful park","Koala finds an oversized hat and wears it sideways like a royal crown.","Behold! King Koala of Cool Hats!"),
+  ("Flower patch","The hat slips over Koala's eyes. Koala freezes and makes tiny dramatic detective steps.","I can see everything. Wait... where did everything go?"),
+  ("Grassy path","A gentle breeze lifts the hat and it lands on a teddy bear like a fancy tent.","My hat has promoted itself to bear-sized!"),
+  ("Park bench","Koala and the bear share the hat, then strike a ridiculous matching pose.","The best style is having fun together!")]),
+ ("Koala's Bubble Trouble","bubbles","Small mistakes can become happy discoveries.",[
+  ("Bright backyard","Koala inspects a bubble wand like a secret science machine.","Behold: the bubble-o-matic 3000!"),
+  ("Bubble table","One enormous bubble wobbles like jelly and reflects Koala's surprised face.","That bubble is bigger than my ideas!"),
+  ("Garden path","Bubbles float around Koala, who tiptoes and makes silly cross-eyed faces.","I am a bubble ninja. Boop!"),
+  ("Sunny clearing","The bubbles pop softly. Koala makes a bubble moustache and giggles with a friend.","Oops can turn into fun when we stay gentle!")]),
+ ("Koala's Strawberry Mix-Up","strawberry","Sharing makes a treat more special.",[
+  ("Little fruit stand","Koala sees a giant strawberry and imagines it is a tiny red hat.","A strawberry hat! Fashion is delicious!"),
+  ("Fruit stand","Koala balances it beside one ear; it slides down like a silly helmet.","My ears have become fruit shelves!"),
+  ("Garden path","The strawberry rolls slowly. Koala waddles after it with exaggerated tiptoe steps.","Stop, you tiny red wheel!"),
+  ("Picnic table","The strawberry stops beside a bowl of berries. Koala shares them with friends.","A berry good surprise. Sharing makes it sweeter!")]),
+ ("The Squeaky Shoe Orchestra","shoes","Everyone has a talent; teamwork makes it shine.",[
+  ("Sunny walkway","Koala finds two oversized squeaky shoes and tiptoes into them with a mischievous grin.","These shoes sound like tiny ducks!"),
+  ("Garden gate","Every step squeaks. Koala tries to walk silently, but the shoes play a rhythm.","Shhh... SQUEAK! I said quiet!"),
+  ("Open lawn","Friends tap along and the accidental squeaks become a funny marching beat.","Welcome to my one-koala orchestra!"),
+  ("Picnic blanket","Koala shares the shoes so everyone can make one cheerful rhythm.","Our different sounds make better music together!")]),
+ ("The Paper Plane Parade","paper-plane","Taking turns and sharing ideas makes play better.",[
+  ("Craft table","Koala folds a paper plane and draws a tiny smile on its nose.","Prepare for takeoff, Captain Fluff!"),
+  ("Garden path","The plane glides, then gently loops around a tree and returns.","It came back! My plane misses me!"),
+  ("Sunny lawn","Friends suggest different folds; the planes make a wobbly little parade.","A whole air force of paper noodles!"),
+  ("Picnic table","Koala lets each friend launch one plane in turn.","Taking turns gives everyone a chance to fly!")]),
+ ("Koala and the Missing Shadow","shadow","Curiosity and asking questions help us learn.",[
+  ("Sunny clearing","Koala notices a shadow and tries to sneak away from it.","Who is that quiet koala following me?"),
+  ("Big tree","Koala spins; the shadow spins too. Koala gasps and hides behind a leaf.","Aha! A very flat twin!"),
+  ("Open grass","A cloud covers the sun and the shadow fades. Koala looks puzzled, then watches the cloud move.","My twin went invisible!"),
+  ("Sunny patch","The sun returns and the shadow reappears. Koala waves at it proudly.","Asking why helps us discover how things work!")]),
+ ("The Great Painty Pawprint","paint","Cleaning up after ourselves is part of creativity.",[
+  ("Art corner","Koala finds washable paint and a big sheet of paper, then dips one paw carefully.","I shall create a masterpiece!"),
+  ("Paper table","A pawprint lands sideways and looks like a funny potato.","My art is... a dancing potato?"),
+  ("Garden studio","Koala turns the prints into a silly animal parade with friends.","The potato has brought friends!"),
+  ("Wash station","Koala helps clean the brushes and paws before admiring the picture.","Making art is fun; cleaning up keeps it fun!")]),
+ ("The Tiny Helpful Parade","flags","Small acts of kindness can make someone feel included.",[
+  ("Village path","Koala makes a tiny flag and plans a parade for one very quiet friend.","A parade! With extra wiggles!"),
+  ("Garden corner","Koala practices a trumpet sound, but it comes out as a squeaky raspberry.","Prrrp! That was my trumpet warming up!"),
+  ("Sunny path","Koala invites friends to join and gives everyone a little flag.","More marchers, more wobbly knees!"),
+  ("Park bench","The shy friend leads the parade while Koala happily follows.","Kindness means making room for everyone!")]),
+ ("The Patient Pancake Flip","pancake","Patience and asking for help are better than rushing.",[
+  ("Kitchen play set","Koala watches a grown-up prepare pancakes and offers to count the flips from a safe spot.","I am the official pancake coach!"),
+  ("Kitchen table","Koala counts too fast and loses track, then looks hilariously serious.","One, two, banana, seven!"),
+  ("Breakfast nook","The grown-up shows a slow careful flip; Koala cheers at the gentle landing.","A perfect pancake moon landing!"),
+  ("Table","Koala waits until the food is ready and shares the snack with friends.","Good things take time. Waiting can be worth it!")]),
+ ("The Puddle Dance Mystery","umbrella","Trying again after a small setback can be joyful.",[
+  ("Rainy garden","After the rain, Koala spots a puddle and makes a secret dance plan.","Welcome to the puddle ballroom!"),
+  ("Garden path","Koala's first dance step makes a tiny splash on its own shoes.","My feet clapped without asking!"),
+  ("Covered porch","Koala practices a gentle step with a friend and invents a silly umbrella twirl.","One, two, umbrella-boo!"),
+  ("Dry porch","The friends perform their dance on the dry porch and bow dramatically.","Practice makes progress, and friends make it fun!")]),
+ ("The Whispering Library","book","Respecting shared spaces helps everyone enjoy them.",[
+  ("Library corner","Koala finds a colorful picture book and tries a dramatic announcer voice.","WELCOME TO THE BOOK OF..."),
+  ("Reading rug","Koala notices others reading quietly and switches to an exaggerated whisper.","Welcome to the tiny whisper show!"),
+  ("Book shelf","Koala uses funny silent faces to tell a friend how exciting the pictures are.","My eyebrows are doing all the talking!"),
+  ("Reading rug","The friends take turns sharing their favorite page in quiet voices.","Respecting others helps everyone enjoy the story!")]),
+ ("The Scarecrow's Silly Hat","scarecrow-hat","Courage grows when we learn what is really happening.",[
+  ("Vegetable patch","Koala spots a scarecrow and hides behind a watering can.","That garden person has very long arms!"),
+  ("Garden rows","A breeze wiggles the scarecrow's hat. Koala peeks out with one eye.","It blinked! Or... was that the wind?"),
+  ("Garden path","A gardener explains the scarecrow and lets Koala place a flower nearby.","Aha! A bird helper with fashion problems!"),
+  ("Vegetable patch","Koala gives the scarecrow a friendly wave and a much sillier hat.","Learning the truth can make scary things less scary!")]),
+ ("The Kite That Waited","kite","Asking a trusted grown-up for help is smart and brave.",[
+  ("Open field","Koala flies a small kite with a grown-up nearby and grins at its dancing tail.","Look! My kite is doing the wiggle!"),
+  ("Field edge","The kite rests in a low branch. Koala stops instead of climbing.","I could climb... but I have a better idea!"),
+  ("Open field","Koala asks the grown-up for help; together they safely retrieve the kite.","Teamwork to the rescue. No koala tree-climbing!"),
+  ("Open field","Koala checks the kite string with the grown-up and flies it again.","Being brave includes knowing when to ask for help!")]),
+ ("Koala's Sock Puppet Surprise","sock-puppet","Listening to others can make a game more creative.",[
+  ("Playroom","Koala finds a clean sock and turns it into a puppet with a funny face.","Meet Sir Sockington, royal comedian!"),
+  ("Cushion stage","Koala makes the puppet tell the same joke twice; friends look puzzled.","Tough crowd. Maybe my sock needs new material!"),
+  ("Playroom stage","A friend suggests a silly voice and a new ending; the puppet becomes hilarious.","The sock has upgraded its comedy!"),
+  ("Cushion stage","Koala lets friends take turns performing their own puppet ideas.","Listening makes room for better ideas!")])
 ]
 
 @dataclass
@@ -45,6 +100,7 @@ class Episode:
     tags: list[str]
     category_id: str
     thumbnail_brief: str
+    lesson: str
     scenes: list[dict[str,str]]
     script_text: str
 
@@ -58,14 +114,14 @@ def font(size, bold=False):
 def build_episode(day, slot):
     eid=f"{day.isoformat()}-E{slot}"
     story=STORIES[int.from_bytes(hashlib.sha256(eid.encode()).digest()[:4],"big") % len(STORIES)]
-    title,prop,raw=story
+    title,prop,lesson,raw=story
     scenes=[{"setting":a,"action":b,"narration":c,"prop":prop} for a,b,c in raw]
     marker=f"[AION_EPISODE_ID:{eid}]"
     desc=f"Join Koala for an original, silly adventure full of harmless surprises! A cheerful animated story for children and families.\n\n{marker}\n#KoalaTV #Koala #KidsAnimation #FunnyAnimals"
     tags=["KoalaTV","koala cartoon","kids animation","funny animals","children stories",prop]
     script="\n".join(f"{i+1}. {s['setting']}: {s['action']} Narration: {s['narration']}" for i,s in enumerate(scenes))
     brief=f"Original bright cartoon thumbnail: mischievous Koala with a huge cheeky grin beside an oversized {prop}; sunny playful colors; readable title '{title}'; no franchise characters."
-    return Episode(eid,title,desc,tags,"1",brief,scenes,script)
+    return Episode(eid,title,desc,tags,"1",brief,lesson,scenes,script)
 
 def koala(d,cx,cy):
     # Fixed character design: round grey ears, pale pink centers, large eyes and cheeky grin.
@@ -136,7 +192,7 @@ def render(ep,folder):
     concat.write_text("".join(f"file '{p.name}'\n" for p in clips),encoding="utf-8")
     video=folder/"episode.mp4"
     cmd(["ffmpeg","-y","-loglevel","error","-f","concat","-safe","0","-i",str(concat),"-c","copy","-movflags","+faststart",str(video)])
-    thumb=folder/"thumbnail.jpg"; make_image(thumb,ep,0)
+    from modules.av_sync import verify_episode_av\n    verify_episode_av(clips,video,folder/"av_sync_report.json")\n    thumb=folder/"thumbnail.jpg"; make_image(thumb,ep,0)
     im=Image.open(thumb).convert("RGB"); d=ImageDraw.Draw(im)
     d.rounded_rectangle((620,70,1210,205),radius=28,fill="#FFF6D9",outline="#E8A63A",width=7)
     f=font(42,True)
@@ -173,7 +229,7 @@ def review(ep,video,thumb,require_ai=False):
     approvals={role:("approved" if not errors else "rejected") for role,errors in findings.items()}
     record={"status":"approved" if all(v=="approved" for v in approvals.values()) else "rejected",
       "approvals":approvals,"review_findings":findings,"file_sha256":file_digest(video),
-      "thumbnail_sha256":thumb_hash,"thumbnail_brief":ep.thumbnail_brief,
+      "thumbnail_sha256":thumb_hash,"thumbnail_brief":ep.thumbnail_brief,"life_lesson":ep.lesson,
       "metadata_sha256":metadata_digest(ep.title,ep.description,ep.category_id,ep.tags,thumb_hash,ep.thumbnail_brief),
       "review_method":"four role-isolated local Qwen2.5-0.5B AI review passes plus deterministic hard-safety/metadata checks; zero API credits",
       "ai_reviews":ai_reviews,
