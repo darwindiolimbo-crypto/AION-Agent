@@ -1,6 +1,11 @@
 name: KoalaTV Free FFmpeg Music Lyric Renderer
 
 on:
+  pull_request:
+    paths:
+      - ".github/workflows/koalatv-music-lyric-renderer.yml"
+      - "scripts/music_lyric_video_pipeline.py"
+      - "tests/test_music_lyric_video_pipeline.py"
   schedule:
     # Monday 09:15 Asia/Manila.
     - cron: "15 1 * * 1"
