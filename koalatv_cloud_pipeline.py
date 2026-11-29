@@ -364,12 +364,12 @@ def render_shorts(master_video, folder):
     return output
 
 def due_episodes(now):
-    local=now.astimezone(TZ); due=[]
-    for back in range(6,-1,-1):
-        day=local.date()-timedelta(days=back)
-        for slot,hour in ((1,8),(2,18)):
-            if datetime.combine(day,datetime.min.time(),TZ)+timedelta(hours=hour)<=local:
-                due.append((day,slot))
+    # Produce only today's scheduled slots. Do not mass-upload a week of
+    # stale episodes when a single workflow run recovers from an outage.
+    local=now.astimezone(TZ); day=local.date(); due=[]
+    for slot,hour in ((1,8),(2,18)):
+        if datetime.combine(day,datetime.min.time(),TZ)+timedelta(hours=hour)<=local:
+            due.append((day,slot))
     return due
 
 def verify_with_retry(video_id):
