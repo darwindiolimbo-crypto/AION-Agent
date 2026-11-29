@@ -64,6 +64,11 @@ def transcribe_to_captions(audio_path, output_dir):
     similarity = difflib.SequenceMatcher(None, " ".join(transcript_words), " ".join(expected_words)).ratio()
     if not any(token in transcript_words for token in ("auld", "syne", "acquaintance")):
         raise RuntimeError(f"Audio transcription did not identify the expected song; refusing to render. Transcript: {transcript!r}")
+
+    # The Commons SRT provides the canonical public-domain lyric text, but its
+    # published timestamps run beyond this 42.7-second recording. Use the ASR
+    # word-boundary groups from the actual recording for line timing, while
+    # replacing low-confidence sung-word ASR text with the verified song text.
     groups, current = [], []
     for word in words:
         if current and (word[0] - current[-1][1] > 0.55 or len(current) >= 6):
@@ -72,25 +77,48 @@ def transcribe_to_captions(audio_path, output_dir):
         current.append(word)
     if current:
         groups.append(current)
+    canonical_lines = [
+        "Should old acquaintance be forgot,",
+        "and never brought to mind?",
+        "Should old acquaintance be forgot,",
+        "and auld lang syne?",
+        "For auld lang syne, my dear,",
+        "for auld lang syne,",
+        "we'll take a cup of kindness yet,",
+        "for auld lang syne.",
+    ]
+    if len(groups) != len(canonical_lines):
+        raise RuntimeError(
+            f"Expected {len(canonical_lines)} timed lyric phrases but ASR found {len(groups)}; "
+            "refusing to guess line alignment."
+        )
     srt_path, lrc_path = output_dir / "lyrics.srt", output_dir / "lyrics.lrc"
     duration = float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
         "-of", "default=noprint_wrappers=1:nokey=1", str(audio_path)]))
-    srt_lines, lrc_lines = [], []
-    for index, group in enumerate(groups, 1):
+    srt_lines, lrc_lines, captions = [], [], []
+    for index, (group, lyric) in enumerate(zip(groups, canonical_lines), 1):
         start = max(0.0, group[0][0])
         end = min(duration, max(group[-1][1], start + 0.8))
         if end <= start:
             continue
-        lyric = " ".join(item[2] for item in group).strip()
+        captions.append({"start": start, "end": end, "text": lyric})
         srt_lines.extend([str(index), f"{timestamp_srt(start)} --> {timestamp_srt(end)}", lyric, ""])
         lrc_lines.append(f"{timestamp_lrc(start)}{lyric}")
-    if not srt_lines:
-        raise RuntimeError("No usable timed lyric captions were generated.")
+    if len(captions) != len(canonical_lines):
+        raise RuntimeError("One or more canonical lyric captions could not be timed.")
     srt_path.write_text("\n".join(srt_lines), encoding="utf-8")
     lrc_path.write_text("\n".join(lrc_lines) + "\n", encoding="utf-8")
-    return srt_path, lrc_path, {"transcript": transcript, "transcript_similarity_to_reference": round(similarity, 3),
-        "language": getattr(info, "language", "en"), "caption_lines": len(lrc_lines),
-        "recognized_words": len(words), "audio_duration_seconds": round(duration, 3)}
+    return srt_path, lrc_path, {
+        "asr_transcript": transcript,
+        "asr_similarity_to_reference": round(similarity, 3),
+        "asr_text_used_for_lyrics": False,
+        "lyric_text_source": TIMED_TEXT_PAGE,
+        "timing_method": "word-level ASR boundaries grouped from this audio; canonical public-domain lyric lines substituted for low-confidence sung-word transcription",
+        "language": getattr(info, "language", "en"),
+        "caption_lines": len(captions),
+        "recognized_words": len(words),
+        "audio_duration_seconds": round(duration, 3),
+    }, captions
 
 def font(size, bold=False):
     path = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
