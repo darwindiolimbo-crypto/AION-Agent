@@ -226,7 +226,8 @@ tacked on as a lecture. Deliver generator-ready detail, not vague advice."""
     for role in assigned:
         guidance = BOT_INSTRUCTIONS.get(role)
         if not guidance:
-            raise RuntimeError(f"No canonical instruction registered for specialist: {role}")
+            print(f"AION: skipping specialist without canonical instruction: {role}")
+            continue
         prompt = f"""AION INDEPENDENT SPECIALIST — {role}
 TASK #{task_id}: {description}
 

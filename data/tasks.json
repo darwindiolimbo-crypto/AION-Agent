@@ -8,7 +8,7 @@
   },
   {
     "id": 2,
-    "description": "FAILED RELEASE — Episode 2 long-form and Shorts were published but owner inspection found no coherent storyline, weak/absent humor, and distorted audio/video. Preserve existing upload IDs/ledger/public URLs; do not erase history or create duplicate uploads. Stop promotion/reuse. P0 REMEDIATION: retrieve canonical KoalaTV brain/memory BEFORE every prompt and inject established character, series theme, episode objective/life lesson and story beats. Rebuild a genuinely original, funny, coherent child-safe story with clear setup → suspense/escalation → ridiculous harmless payoff → expressive reaction and meaningful lesson. Produce corrected long-form and separate 9:16 Shorts. Inspect/listen to each actual final encoded MP4 before upload: complete story, comedy, character/theme/continuity, picture distortion/artifacts, sound clipping/distortion/mix, stream decode, resolution/fps/duration, A/V sync and duration alignment <=0.20s, thumbnail/metadata/rights/Made for Kids. Four independent hash-bound reviewers (SEO Specialist, Story Editor, Audience Growth Agent, Child Safety Reviewer) must approve each exact rendition; Story Editor and Child Safety Reviewer must watch full renders. Publisher blocks on any missing/failed/stale/mismatched evidence. Only after all gates pass may corrected replacement uploads proceed with separate idempotent ledger entries; verify actual public URLs. Free-only; no charges. Never claim corrected, approved or published without evidence.",
+    "description": "NEW EPISODE 2 VIDEO PROMPT CREATION — OWNER-DIRECTED REVISION.\n\nAION MUST CREATE A COMPLETELY NEW, ORIGINAL EPISODE 2 VIDEO PROMPT using its own independent AI specialist agents. Do not reuse the previous Episode 2 story or prompt.\n\nREQUIREMENTS:\n- Exactly four connected video parts forming ONE complete episode.\n- The same mischievous baby koala throughout all four parts.\n- Part 1: engaging setup.\n- Part 2: suspense and escalating comedy.\n- Part 3: ridiculous, harmless payoff.\n- Part 4: expressive funny reaction and satisfying conclusion.\n- Maintain continuity of character, setting, props and action.\n- Child-safe, genuinely funny and visually understandable.\n- Demonstrate a meaningful life lesson through the koala's actions, not narration.\n- Episode 3 is a cinematography reference only. Do not copy its story, honey, bees, hive, chase or punchline.\n- Each part must contain its own detailed video-generation prompt.\n- Include camera angles, camera movement, expressions, timing, lighting and sound.\n- All four parts must connect into one coherent episode.\n\nAION must independently develop and compare multiple creative concepts, then select the strongest without asking the owner to choose.\nSave the new specialist submissions and final prompt as a NEW report. Preserve previous reports, production evidence, upload IDs and upload ledger history.\nDo not publish, upload or create replacement videos.\nFREE-ONLY API USAGE. No paid API calls.",
     "status": "failed_release",
     "report": "reports/task_2_20261129T011525Z.md",
     "priority": "P0",
@@ -85,7 +85,7 @@
     "id": 6,
     "department": "youtube",
     "priority": "P1",
-    "status": "pending",
+    "status": "review_required",
     "created": "2026-11-29T06:05:00Z",
     "assigned_agents": [
       "brain_memory",
@@ -176,13 +176,15 @@
       "youtube_account_manager": "Coordinate the handoffs, preserve one episode identity, verify public URL/visibility and report actual evidence.",
       "gemini_monitor": "Check task, parts, artifacts, workflow, approvals, upload ledger and public visibility; flag any four-episode misinterpretation.",
       "aion_developer_repair": "Repair pipeline/code defects needed to render four connected parts as one master; test changes and preserve all safety/release gates."
-    }
+    },
+    "processed_at": "2026-11-29T10:53:59.070824Z",
+    "report": "reports/task_6_20261129T105359Z.md"
   },
   {
     "id": 7,
     "department": "youtube",
     "priority": "P0",
-    "status": "pending",
+    "status": "review_required",
     "created": "2026-11-29T08:55:00Z",
     "assigned_agents": [
       "brain_memory",
@@ -209,333 +211,358 @@
     "title": "Episode 2 — failed-release remediation and pre-upload QC enforcement",
     "description": "Owner-reported failed release: existing Episode 2 long-form and Shorts lack a coherent storyline, are not genuinely funny, and have distorted sound/video. Preserve existing upload/ledger history; mark FAILED_RELEASE, halt promotion/reuse, and create corrected replacement only after full approval. Before every prompt, Brain/Memory must retrieve canonical Koala character, series theme and episode objective/lesson, inject them into every agent prompt, and record memory revision. Rebuild a coherent original child-safe comedy: setup, escalating suspense, ridiculous harmless payoff, expressive reaction, meaningful life lesson; four connected scenes with narration/sound cues unless an owner brief specifies otherwise. Inspect and listen to each actual final encoded rendition before upload. Reject storyline/comedy/continuity/picture/audio defects; probe streams, dimensions, fps, duration, A/V sync and duration alignment <=0.20s; inspect thumbnail, metadata, rights and Made for Kids. Four independent hash-bound reviewers must approve each rendition; Story Editor and Child Safety Reviewer watch full MP4. Publisher blocks on any failed/missing/stale/mismatched check. Rerender and repeat gates after any fix. Free-only, no duplicate uploads, no bypass, verify corrected public URLs.",
     "schedule": "P0 immediate remediation; repeat QC immediately before each upload",
-    "report": "reports/task_7_episode2_failed_release_remediation.md"
+    "report": "reports/task_7_20261129T105406Z.md",
+    "processed_at": "2026-11-29T10:54:06.014198Z"
   },
   {
     "id": 8,
     "description": "P0 Episode 2 failed-release remediation tracked in https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21. Preserve original YouTube upload IDs/ledger/history; stop promotion. Read memory/KOALATV_AUTONOMOUS_OPERATING_POLICY.md and retrieve approved character/theme/objective memory before prompts. Free-only. Do not bypass downstream reviewers or Publisher. Record evidence in a task report; never mark complete without artifacts and verifiable results.\n\nROLE ASSIGNMENT — brain_memory\nBrain/Memory: retrieve the canonical Koala character identity, KoalaTV theme and approved Episode 2 objective/lesson; record memory revision and create a reusable memory injection manifest for every downstream agent. If memory is missing/conflicting, stop prompt generation and report the blocker.",
-    "status": "pending",
+    "status": "review_required",
     "priority": "P0",
     "department": "management",
     "issue": 21,
     "issue_url": "https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21",
-    "report": "reports/episode2_remediation/brain_memory.md",
+    "report": "reports/task_8_20261129T105410Z.md",
     "assigned_agents": [
       "task_coordinator",
       "quality_reviewer",
       "technical_writer"
-    ]
+    ],
+    "processed_at": "2026-11-29T10:54:10.447083Z"
   },
   {
     "id": 9,
     "description": "P0 Episode 2 failed-release remediation tracked in https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21. Preserve original YouTube upload IDs/ledger/history; stop promotion. Read memory/KOALATV_AUTONOMOUS_OPERATING_POLICY.md and retrieve approved character/theme/objective memory before prompts. Free-only. Do not bypass downstream reviewers or Publisher. Record evidence in a task report; never mark complete without artifacts and verifiable results.\n\nROLE ASSIGNMENT — story_editorial\nStorywriter/Story Editor (story development): create a genuinely coherent original child-safe Episode 2 story with setup, escalation/suspense, ridiculous harmless payoff, expressive reaction and demonstrated positive lesson; exactly one episode identity with four connected scenes. Do not use generic disconnected scenes.",
-    "status": "pending",
+    "status": "review_required",
     "priority": "P0",
     "department": "children_animation",
     "issue": 21,
     "issue_url": "https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21",
-    "report": "reports/episode2_remediation/story_editorial.md",
+    "report": "reports/task_9_20261129T105456Z.md",
     "assigned_agents": [
       "scriptwriter",
       "story_editor"
-    ]
+    ],
+    "processed_at": "2026-11-29T10:54:56.695206Z"
   },
   {
     "id": 10,
     "description": "P0 Episode 2 failed-release remediation tracked in https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21. Preserve original YouTube upload IDs/ledger/history; stop promotion. Read memory/KOALATV_AUTONOMOUS_OPERATING_POLICY.md and retrieve approved character/theme/objective memory before prompts. Free-only. Do not bypass downstream reviewers or Publisher. Record evidence in a task report; never mark complete without artifacts and verifiable results.\n\nROLE ASSIGNMENT — character_design\nCharacter Designer: retrieve approved Koala reference and lock Koala, props, setting, lighting, proportions and continuity anchors; create a character/prop continuity sheet without inventing a replacement design.",
-    "status": "pending",
+    "status": "review_required",
     "priority": "P0",
     "department": "children_animation",
     "issue": 21,
     "issue_url": "https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21",
-    "report": "reports/episode2_remediation/character_design.md",
+    "report": "reports/task_10_20261129T105504Z.md",
     "assigned_agents": [
       "character_designer"
-    ]
+    ],
+    "processed_at": "2026-11-29T10:55:04.292714Z"
   },
   {
     "id": 11,
     "description": "P0 Episode 2 failed-release remediation tracked in https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21. Preserve original YouTube upload IDs/ledger/history; stop promotion. Read memory/KOALATV_AUTONOMOUS_OPERATING_POLICY.md and retrieve approved character/theme/objective memory before prompts. Free-only. Do not bypass downstream reviewers or Publisher. Record evidence in a task report; never mark complete without artifacts and verifiable results.\n\nROLE ASSIGNMENT — storyboard\nStoryboard Artist: convert approved Episode 2 story into a four-scene connected shot plan with visible physical comedy, action, expressions, transitions and screen direction; verify each beat serves the story.",
-    "status": "pending",
+    "status": "review_required",
     "priority": "P0",
     "department": "children_animation",
     "issue": 21,
     "issue_url": "https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21",
-    "report": "reports/episode2_remediation/storyboard.md",
+    "report": "reports/task_11_20261129T105514Z.md",
     "assigned_agents": [
       "storyboard_artist"
-    ]
+    ],
+    "processed_at": "2026-11-29T10:55:14.021190Z"
   },
   {
     "id": 12,
     "description": "P0 Episode 2 failed-release remediation tracked in https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21. Preserve original YouTube upload IDs/ledger/history; stop promotion. Read memory/KOALATV_AUTONOMOUS_OPERATING_POLICY.md and retrieve approved character/theme/objective memory before prompts. Free-only. Do not bypass downstream reviewers or Publisher. Record evidence in a task report; never mark complete without artifacts and verifiable results.\n\nROLE ASSIGNMENT — prompt_maker\nPrompt Maker: only after memory + story + character approvals, create shot-specific video prompts and negative constraints; include memory revision, task ID, continuity, motion, comedy, sound and target rendition specs in manifest.",
-    "status": "pending",
+    "status": "review_required",
     "priority": "P0",
     "department": "children_animation",
     "issue": 21,
     "issue_url": "https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21",
-    "report": "reports/episode2_remediation/prompt_maker.md",
+    "report": "reports/task_12_20261129T105521Z.md",
     "assigned_agents": [
       "animation_director",
       "scene_producer"
-    ]
+    ],
+    "processed_at": "2026-11-29T10:55:21.622485Z"
   },
   {
     "id": 13,
     "description": "P0 Episode 2 failed-release remediation tracked in https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21. Preserve original YouTube upload IDs/ledger/history; stop promotion. Read memory/KOALATV_AUTONOMOUS_OPERATING_POLICY.md and retrieve approved character/theme/objective memory before prompts. Free-only. Do not bypass downstream reviewers or Publisher. Record evidence in a task report; never mark complete without artifacts and verifiable results.\n\nROLE ASSIGNMENT — scene_producer\nScene Producer: plan/produce scene assets using only available free authorized providers; verify each scene has actual purposeful subject/prop motion and continuity, not just zoompan over still art. Record provider and evidence.",
-    "status": "pending",
+    "status": "review_required",
     "priority": "P0",
     "department": "children_animation",
     "issue": 21,
     "issue_url": "https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21",
-    "report": "reports/episode2_remediation/scene_producer.md",
+    "report": "reports/task_13_20261129T105527Z.md",
     "assigned_agents": [
       "scene_producer"
-    ]
+    ],
+    "processed_at": "2026-11-29T10:55:27.841198Z"
   },
   {
     "id": 14,
     "description": "P0 Episode 2 failed-release remediation tracked in https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21. Preserve original YouTube upload IDs/ledger/history; stop promotion. Read memory/KOALATV_AUTONOMOUS_OPERATING_POLICY.md and retrieve approved character/theme/objective memory before prompts. Free-only. Do not bypass downstream reviewers or Publisher. Record evidence in a task report; never mark complete without artifacts and verifiable results.\n\nROLE ASSIGNMENT — voice_music\nVoice/Music Producer: create original or properly licensed narration, music and SFX; deliver synchronized stems and a clean balanced mix with measured integrated loudness and true peak; reject distortion/clipping.",
-    "status": "pending",
+    "status": "review_required",
     "priority": "P0",
     "department": "children_animation",
     "issue": 21,
     "issue_url": "https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21",
-    "report": "reports/episode2_remediation/voice_music.md",
+    "report": "reports/task_14_20261129T105638Z.md",
     "assigned_agents": [
       "voice_music_producer"
-    ]
+    ],
+    "processed_at": "2026-11-29T10:56:38.516019Z"
   },
   {
     "id": 15,
     "description": "P0 Episode 2 failed-release remediation tracked in https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21. Preserve original YouTube upload IDs/ledger/history; stop promotion. Read memory/KOALATV_AUTONOMOUS_OPERATING_POLICY.md and retrieve approved character/theme/objective memory before prompts. Free-only. Do not bypass downstream reviewers or Publisher. Record evidence in a task report; never mark complete without artifacts and verifiable results.\n\nROLE ASSIGNMENT — children_animation\nChildren Animation: generate/animate approved four-scene sequence with consistent Koala identity, clear physical comedy and child-safe action; prove motion in decoded frames and do not substitute static slideshow output.",
-    "status": "pending",
+    "status": "review_required",
     "priority": "P0",
     "department": "children_animation",
     "issue": 21,
     "issue_url": "https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21",
-    "report": "reports/episode2_remediation/children_animation.md",
+    "report": "reports/task_15_20261129T105757Z.md",
     "assigned_agents": [
       "animation_director"
-    ]
+    ],
+    "processed_at": "2026-11-29T10:57:57.567910Z"
   },
   {
     "id": 16,
     "description": "P0 Episode 2 failed-release remediation tracked in https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21. Preserve original YouTube upload IDs/ledger/history; stop promotion. Read memory/KOALATV_AUTONOMOUS_OPERATING_POLICY.md and retrieve approved character/theme/objective memory before prompts. Free-only. Do not bypass downstream reviewers or Publisher. Record evidence in a task report; never mark complete without artifacts and verifiable results.\n\nROLE ASSIGNMENT — producer\nProducer: coordinate dependencies and asset handoffs; maintain one Episode 2 identity, four connected scenes, manifest, rights records and per-rendition release checklist; do not dispatch rendering before story/memory signoff.",
-    "status": "pending",
+    "status": "review_required",
     "priority": "P0",
     "department": "management",
     "issue": 21,
     "issue_url": "https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21",
-    "report": "reports/episode2_remediation/producer.md",
+    "report": "reports/task_16_20261129T105803Z.md",
     "assigned_agents": [
       "project_manager"
-    ]
+    ],
+    "processed_at": "2026-11-29T10:58:03.316889Z"
   },
   {
     "id": 17,
     "description": "P0 Episode 2 failed-release remediation tracked in https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21. Preserve original YouTube upload IDs/ledger/history; stop promotion. Read memory/KOALATV_AUTONOMOUS_OPERATING_POLICY.md and retrieve approved character/theme/objective memory before prompts. Free-only. Do not bypass downstream reviewers or Publisher. Record evidence in a task report; never mark complete without artifacts and verifiable results.\n\nROLE ASSIGNMENT — video_editor\nVideo Editor: assemble a landscape master and distinct vertical Shorts from approved moving scenes; normalize stream parameters, re-encode audio, preserve sync, and provide final hashes plus decode/probe reports.",
-    "status": "pending",
+    "status": "review_required",
     "priority": "P0",
     "department": "children_animation",
     "issue": 21,
     "issue_url": "https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21",
-    "report": "reports/episode2_remediation/video_editor.md",
+    "report": "reports/task_17_20261129T105808Z.md",
     "assigned_agents": [
       "video_editor"
-    ]
+    ],
+    "processed_at": "2026-11-29T10:58:08.217474Z"
   },
   {
     "id": 18,
     "description": "P0 Episode 2 failed-release remediation tracked in https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21. Preserve original YouTube upload IDs/ledger/history; stop promotion. Read memory/KOALATV_AUTONOMOUS_OPERATING_POLICY.md and retrieve approved character/theme/objective memory before prompts. Free-only. Do not bypass downstream reviewers or Publisher. Record evidence in a task report; never mark complete without artifacts and verifiable results.\n\nROLE ASSIGNMENT — developer_repair\nAION Developer/Repair: reproduce renderer defects; implement tested fail-closed motion/freeze detection, decode validation, loudness/true-peak/clipping checks, normalized concat and independently encoded Shorts audio. Open/update a PR; never weaken gates.",
-    "status": "pending",
+    "status": "review_required",
     "priority": "P0",
     "department": "software",
     "issue": 21,
     "issue_url": "https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21",
-    "report": "reports/episode2_remediation/developer_repair.md",
+    "report": "reports/task_18_20261129T105842Z.md",
     "assigned_agents": [
       "python_developer",
       "tester",
       "automation_engineer"
-    ]
+    ],
+    "processed_at": "2026-11-29T10:58:42.958023Z"
   },
   {
     "id": 19,
     "description": "P0 Episode 2 failed-release remediation tracked in https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21. Preserve original YouTube upload IDs/ledger/history; stop promotion. Read memory/KOALATV_AUTONOMOUS_OPERATING_POLICY.md and retrieve approved character/theme/objective memory before prompts. Free-only. Do not bypass downstream reviewers or Publisher. Record evidence in a task report; never mark complete without artifacts and verifiable results.\n\nROLE ASSIGNMENT — seo_specialist\nSEO Specialist: prepare separate accurate long-form and Shorts metadata packages, child-directed settings and metadata digests; no misleading claims; bind each review to exact final MP4 and thumbnail hashes.",
-    "status": "pending",
+    "status": "review_required",
     "priority": "P0",
     "department": "marketing",
     "issue": 21,
     "issue_url": "https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21",
-    "report": "reports/episode2_remediation/seo_specialist.md",
+    "report": "reports/task_19_20261129T105850Z.md",
     "assigned_agents": [
       "seo_specialist"
-    ]
+    ],
+    "processed_at": "2026-11-29T10:58:50.241130Z"
   },
   {
     "id": 20,
     "description": "P0 Episode 2 failed-release remediation tracked in https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21. Preserve original YouTube upload IDs/ledger/history; stop promotion. Read memory/KOALATV_AUTONOMOUS_OPERATING_POLICY.md and retrieve approved character/theme/objective memory before prompts. Free-only. Do not bypass downstream reviewers or Publisher. Record evidence in a task report; never mark complete without artifacts and verifiable results.\n\nROLE ASSIGNMENT — story_editor_review\nStory Editor (independent review): watch/listen to each complete final encoded rendition; judge story coherence, comedy, continuity, pacing and satisfying ending; issue explicit approve/reject tied to exact MP4 SHA256, thumbnail SHA256 and metadata digest.",
-    "status": "pending",
+    "status": "review_required",
     "priority": "P0",
     "department": "children_animation",
     "issue": 21,
     "issue_url": "https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21",
-    "report": "reports/episode2_remediation/story_editor_review.md",
+    "report": "reports/task_20_20261129T105857Z.md",
     "assigned_agents": [
       "story_editor"
-    ]
+    ],
+    "processed_at": "2026-11-29T10:58:57.010224Z"
   },
   {
     "id": 21,
     "description": "P0 Episode 2 failed-release remediation tracked in https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21. Preserve original YouTube upload IDs/ledger/history; stop promotion. Read memory/KOALATV_AUTONOMOUS_OPERATING_POLICY.md and retrieve approved character/theme/objective memory before prompts. Free-only. Do not bypass downstream reviewers or Publisher. Record evidence in a task report; never mark complete without artifacts and verifiable results.\n\nROLE ASSIGNMENT — audience_growth\nAudience Growth Agent: independently review each rendition's hook, visual readability, child-safe audience fit and retention potential; stop promotion of failed originals; issue hash-bound approve/reject and evidence.",
-    "status": "pending",
+    "status": "review_required",
     "priority": "P0",
     "department": "marketing",
     "issue": 21,
     "issue_url": "https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21",
-    "report": "reports/episode2_remediation/audience_growth.md",
+    "report": "reports/task_21_20261129T105905Z.md",
     "assigned_agents": [
       "audience_growth_agent"
-    ]
+    ],
+    "processed_at": "2026-11-29T10:59:05.831998Z"
   },
   {
     "id": 22,
     "description": "P0 Episode 2 failed-release remediation tracked in https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21. Preserve original YouTube upload IDs/ledger/history; stop promotion. Read memory/KOALATV_AUTONOMOUS_OPERATING_POLICY.md and retrieve approved character/theme/objective memory before prompts. Free-only. Do not bypass downstream reviewers or Publisher. Record evidence in a task report; never mark complete without artifacts and verifiable results.\n\nROLE ASSIGNMENT — child_safety\nChild Safety Reviewer: inspect/watch/listen to each complete final rendition plus thumbnail/metadata; check child safety, tone, privacy, platform compliance and sound/visual issues; issue hash-bound approve/reject.",
-    "status": "pending",
+    "status": "review_required",
     "priority": "P0",
     "department": "children_animation",
     "issue": 21,
     "issue_url": "https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21",
-    "report": "reports/episode2_remediation/child_safety.md",
+    "report": "reports/task_22_20261129T105909Z.md",
     "assigned_agents": [
       "child_safety_reviewer"
-    ]
+    ],
+    "processed_at": "2026-11-29T10:59:09.860602Z"
   },
   {
     "id": 23,
     "description": "P0 Episode 2 failed-release remediation tracked in https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21. Preserve original YouTube upload IDs/ledger/history; stop promotion. Read memory/KOALATV_AUTONOMOUS_OPERATING_POLICY.md and retrieve approved character/theme/objective memory before prompts. Free-only. Do not bypass downstream reviewers or Publisher. Record evidence in a task report; never mark complete without artifacts and verifiable results.\n\nROLE ASSIGNMENT — thumbnail_designer\nThumbnail Designer: create truthful, child-safe, rendition-appropriate thumbnail assets from the approved story and character reference; provide dimensions and SHA256; no false depiction.",
-    "status": "pending",
+    "status": "review_required",
     "priority": "P0",
     "department": "marketing",
     "issue": 21,
     "issue_url": "https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21",
-    "report": "reports/episode2_remediation/thumbnail_designer.md",
+    "report": "reports/task_23_20261129T105915Z.md",
     "assigned_agents": [
       "thumbnail_designer"
-    ]
+    ],
+    "processed_at": "2026-11-29T10:59:15.930485Z"
   },
   {
     "id": 24,
     "description": "P0 Episode 2 failed-release remediation tracked in https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21. Preserve original YouTube upload IDs/ledger/history; stop promotion. Read memory/KOALATV_AUTONOMOUS_OPERATING_POLICY.md and retrieve approved character/theme/objective memory before prompts. Free-only. Do not bypass downstream reviewers or Publisher. Record evidence in a task report; never mark complete without artifacts and verifiable results.\n\nROLE ASSIGNMENT — youtube_analyst\nYouTube Analyst: capture available baseline/performance evidence for both failed originals and report impact/retention/traffic metrics where authorized; distinguish observed metrics from unavailable data.",
-    "status": "pending",
+    "status": "review_required",
     "priority": "P0",
     "department": "youtube",
     "issue": 21,
     "issue_url": "https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21",
-    "report": "reports/episode2_remediation/youtube_analyst.md",
+    "report": "reports/task_24_20261129T105921Z.md",
     "assigned_agents": [
       "youtube_analyst"
-    ]
+    ],
+    "processed_at": "2026-11-29T10:59:21.403571Z"
   },
   {
     "id": 25,
     "description": "P0 Episode 2 failed-release remediation tracked in https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21. Preserve original YouTube upload IDs/ledger/history; stop promotion. Read memory/KOALATV_AUTONOMOUS_OPERATING_POLICY.md and retrieve approved character/theme/objective memory before prompts. Free-only. Do not bypass downstream reviewers or Publisher. Record evidence in a task report; never mark complete without artifacts and verifiable results.\n\nROLE ASSIGNMENT — content_strategist\nContent Strategist: ensure Episode 2 replacement fits KoalaTV's established series theme and continuity; review episode identity, lesson and relationship to adjacent episodes without renumbering.",
-    "status": "pending",
+    "status": "review_required",
     "priority": "P0",
     "department": "marketing",
     "issue": 21,
     "issue_url": "https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21",
-    "report": "reports/episode2_remediation/content_strategist.md",
+    "report": "reports/task_25_20261129T105933Z.md",
     "assigned_agents": [
       "content_strategist"
-    ]
+    ],
+    "processed_at": "2026-11-29T10:59:33.063727Z"
   },
   {
     "id": 26,
     "description": "P0 Episode 2 failed-release remediation tracked in https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21. Preserve original YouTube upload IDs/ledger/history; stop promotion. Read memory/KOALATV_AUTONOMOUS_OPERATING_POLICY.md and retrieve approved character/theme/objective memory before prompts. Free-only. Do not bypass downstream reviewers or Publisher. Record evidence in a task report; never mark complete without artifacts and verifiable results.\n\nROLE ASSIGNMENT — marketing_analyst\nMarketing Analyst: prepare evidence-based packaging/retention findings and a promotion hold report; do not promote or reuse either failed original; no unsupported growth claims.",
-    "status": "pending",
+    "status": "review_required",
     "priority": "P0",
     "department": "marketing",
     "issue": 21,
     "issue_url": "https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21",
-    "report": "reports/episode2_remediation/marketing_analyst.md",
+    "report": "reports/task_26_20261129T105938Z.md",
     "assigned_agents": [
       "marketing_analyst"
-    ]
+    ],
+    "processed_at": "2026-11-29T10:59:38.026012Z"
   },
   {
     "id": 27,
     "description": "P0 Episode 2 failed-release remediation tracked in https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21. Preserve original YouTube upload IDs/ledger/history; stop promotion. Read memory/KOALATV_AUTONOMOUS_OPERATING_POLICY.md and retrieve approved character/theme/objective memory before prompts. Free-only. Do not bypass downstream reviewers or Publisher. Record evidence in a task report; never mark complete without artifacts and verifiable results.\n\nROLE ASSIGNMENT — community_manager\nCommunity Manager: prepare a child-safe incident/community response recommendation if needed; do not post or message publicly; keep promotion paused until corrected release is verified.",
-    "status": "pending",
+    "status": "review_required",
     "priority": "P0",
     "department": "youtube",
     "issue": 21,
     "issue_url": "https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21",
-    "report": "reports/episode2_remediation/community_manager.md",
+    "report": "reports/task_27_20261129T105944Z.md",
     "assigned_agents": [
       "community_manager"
-    ]
+    ],
+    "processed_at": "2026-11-29T10:59:44.270389Z"
   },
   {
     "id": 28,
     "description": "P0 Episode 2 failed-release remediation tracked in https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21. Preserve original YouTube upload IDs/ledger/history; stop promotion. Read memory/KOALATV_AUTONOMOUS_OPERATING_POLICY.md and retrieve approved character/theme/objective memory before prompts. Free-only. Do not bypass downstream reviewers or Publisher. Record evidence in a task report; never mark complete without artifacts and verifiable results.\n\nROLE ASSIGNMENT — youtube_publisher\nYouTube Publisher: immediately set both defective Episode 2 uploads to Private using authorized YouTube account controls, preserving IDs/history; verify actual visibility. Upload replacements only after every rights, Made for Kids, full-QC and four hash-bound review gates pass.",
-    "status": "pending",
+    "status": "review_required",
     "priority": "P0",
     "department": "youtube",
     "issue": 21,
     "issue_url": "https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21",
-    "report": "reports/episode2_remediation/youtube_publisher.md",
+    "report": "reports/task_28_20261129T105951Z.md",
     "assigned_agents": [
       "youtube_publisher"
-    ]
+    ],
+    "processed_at": "2026-11-29T10:59:51.266339Z"
   },
   {
     "id": 29,
     "description": "P0 Episode 2 failed-release remediation tracked in https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21. Preserve original YouTube upload IDs/ledger/history; stop promotion. Read memory/KOALATV_AUTONOMOUS_OPERATING_POLICY.md and retrieve approved character/theme/objective memory before prompts. Free-only. Do not bypass downstream reviewers or Publisher. Record evidence in a task report; never mark complete without artifacts and verifiable results.\n\nROLE ASSIGNMENT — youtube_account_manager\nYouTube Account Manager: coordinate issue #21, ensure both originals are Private and no promotion/reuse continues, preserve ledger events, track analytics baseline and verify replacement public visibility only after approved Publisher release.",
-    "status": "pending",
+    "status": "review_required",
     "priority": "P0",
     "department": "youtube",
     "issue": 21,
     "issue_url": "https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21",
-    "report": "reports/episode2_remediation/youtube_account_manager.md",
+    "report": "reports/task_29_20261129T105955Z.md",
     "assigned_agents": [
       "youtube_account_manager"
-    ]
+    ],
+    "processed_at": "2026-11-29T10:59:55.982101Z"
   },
   {
     "id": 30,
     "description": "P0 Episode 2 failed-release remediation tracked in https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21. Preserve original YouTube upload IDs/ledger/history; stop promotion. Read memory/KOALATV_AUTONOMOUS_OPERATING_POLICY.md and retrieve approved character/theme/objective memory before prompts. Free-only. Do not bypass downstream reviewers or Publisher. Record evidence in a task report; never mark complete without artifacts and verifiable results.\n\nROLE ASSIGNMENT — gemini_monitor\nGemini Monitor: audit issue #21 and every department task, agent execution, reports, Actions, artifacts, hashes, reviewer decisions, ledger and actual YouTube visibility; report missing/stalled/failed work and never fabricate agent invocation.",
-    "status": "pending",
+    "status": "review_required",
     "priority": "P0",
     "department": "management",
     "issue": 21,
     "issue_url": "https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21",
-    "report": "reports/episode2_remediation/gemini_monitor.md",
+    "report": "reports/task_30_20261129T105959Z.md",
     "assigned_agents": [
       "quality_reviewer"
-    ]
+    ],
+    "processed_at": "2026-11-29T10:59:59.795239Z"
   },
   {
     "id": 31,
     "description": "P0 Episode 2 failed-release remediation tracked in https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21. Preserve original YouTube upload IDs/ledger/history; stop promotion. Read memory/KOALATV_AUTONOMOUS_OPERATING_POLICY.md and retrieve approved character/theme/objective memory before prompts. Free-only. Do not bypass downstream reviewers or Publisher. Record evidence in a task report; never mark complete without artifacts and verifiable results.\n\nROLE ASSIGNMENT — supervisor\nKoalaTV Supervisor: orchestrate the role dependencies in issue #21 and task queue; trigger safe bounded retries for deterministic/transient failures, verify each agent's report/artifact, escalate blockers, and keep release blocked until every gate passes.",
-    "status": "pending",
+    "status": "review_required",
     "priority": "P0",
     "department": "management",
     "issue": 21,
     "issue_url": "https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21",
-    "report": "reports/episode2_remediation/supervisor.md",
+    "report": "reports/task_31_20261129T110004Z.md",
     "assigned_agents": [
       "project_manager",
       "task_coordinator",
       "quality_reviewer"
-    ]
+    ],
+    "processed_at": "2026-11-29T11:00:04.641101Z"
   },
   {
     "id": 32,
     "department": "software",
     "priority": "P0",
-    "status": "pending",
+    "status": "review_required",
     "assigned_agents": [
       "python_developer",
       "automation_engineer",
@@ -543,14 +570,15 @@
     ],
     "issue": 21,
     "issue_url": "https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21",
-    "report": "reports/episode2_remediation/memory_first_dispatch.md",
-    "description": "P0 Episode 2 failed-release incident: https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21. Preserve original IDs and ledger history. Free-only. No publishing or public promotion until every approval gate passes.\n\nAION Developer/Automation Engineer/Tester: repair the cloud worker's prompt construction so every KoalaTV creative task first loads and injects the canonical memory/KOALATV_AUTONOMOUS_OPERATING_POLICY.md and approved character/theme/objective/lesson records, records the exact memory revision in the task prompt/report, and FAILS CLOSED (no prompt request) if the policy or required records are absent/conflicting. Ensure assigned_agents resolves exact modules/departments/manager.py BOT_INSTRUCTIONS for each task. Add unit tests for missing memory, correct injection, revision traceability and role-specific instructions. Preserve free-only, human-review and no-external-action boundaries. Open/update a PR; report tests and evidence."
+    "report": "reports/task_32_20261129T110009Z.md",
+    "description": "P0 Episode 2 failed-release incident: https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21. Preserve original IDs and ledger history. Free-only. No publishing or public promotion until every approval gate passes.\n\nAION Developer/Automation Engineer/Tester: repair the cloud worker's prompt construction so every KoalaTV creative task first loads and injects the canonical memory/KOALATV_AUTONOMOUS_OPERATING_POLICY.md and approved character/theme/objective/lesson records, records the exact memory revision in the task prompt/report, and FAILS CLOSED (no prompt request) if the policy or required records are absent/conflicting. Ensure assigned_agents resolves exact modules/departments/manager.py BOT_INSTRUCTIONS for each task. Add unit tests for missing memory, correct injection, revision traceability and role-specific instructions. Preserve free-only, human-review and no-external-action boundaries. Open/update a PR; report tests and evidence.",
+    "processed_at": "2026-11-29T11:00:09.160569Z"
   },
   {
     "id": 33,
     "department": "software",
     "priority": "P0",
-    "status": "pending",
+    "status": "review_required",
     "assigned_agents": [
       "python_developer",
       "automation_engineer",
@@ -558,7 +586,8 @@
     ],
     "issue": 21,
     "issue_url": "https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21",
-    "report": "reports/episode2_remediation/youtube_private_containment.md",
-    "description": "P0 Episode 2 failed-release incident: https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21. Preserve original IDs and ledger history. Free-only. No publishing or public promotion until every approval gate passes.\n\nAION Developer/Automation Engineer/Tester: implement a narrowly scoped, auditable Episode 2 containment action for the exact original YouTube IDs XbfEg3-5icw (long-form) and ODhq105T-ZA (Shorts). Add an Account Manager permission-checked YouTube videos.update status helper that sets privacyStatus=private (not delete), requires explicit owner authorization evidence linked to issue #21, records before/after visibility and API response without secrets, and verifies both IDs are no longer public. Add an idempotent incident manifest/state so repeated hourly runs do not duplicate changes and never affect other uploads. Wire the Account Manager/Publisher incident task into the existing authorized GitHub Actions supervisor path, with clear blocked reporting for missing/expired OAuth scopes or secrets. Add mocked tests for authorization, exact-ID allowlist, already-private idempotency, API failure and no deletion. Do not claim takedown until a real API response verifies private status."
+    "report": "reports/task_33_20261129T110014Z.md",
+    "description": "P0 Episode 2 failed-release incident: https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21. Preserve original IDs and ledger history. Free-only. No publishing or public promotion until every approval gate passes.\n\nAION Developer/Automation Engineer/Tester: implement a narrowly scoped, auditable Episode 2 containment action for the exact original YouTube IDs XbfEg3-5icw (long-form) and ODhq105T-ZA (Shorts). Add an Account Manager permission-checked YouTube videos.update status helper that sets privacyStatus=private (not delete), requires explicit owner authorization evidence linked to issue #21, records before/after visibility and API response without secrets, and verifies both IDs are no longer public. Add an idempotent incident manifest/state so repeated hourly runs do not duplicate changes and never affect other uploads. Wire the Account Manager/Publisher incident task into the existing authorized GitHub Actions supervisor path, with clear blocked reporting for missing/expired OAuth scopes or secrets. Add mocked tests for authorization, exact-ID allowlist, already-private idempotency, API failure and no deletion. Do not claim takedown until a real API response verifies private status.",
+    "processed_at": "2026-11-29T11:00:14.532539Z"
   }
 ]
