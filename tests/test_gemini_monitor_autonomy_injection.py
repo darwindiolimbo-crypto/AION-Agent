@@ -1,0 +1,40 @@
+"""Regression checks for hourly Gemini autonomy-policy injection."""
+from pathlib import Path
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class GeminiAutonomyInjectionTests(unittest.TestCase):
+    def test_canonical_autonomy_policy_exists_and_has_decision_loop(self):
+        policy = ROOT / "memory" / "AION_AUTONOMOUS_OPERATING_STANDARD.md"
+        self.assertTrue(policy.is_file())
+        content = policy.read_text(encoding="utf-8")
+        for phrase in (
+            "investigate the situation",
+            "decide independently",
+            "Coordinate specialists",
+            "Verify the real outcome",
+            "Repair and learn",
+        ):
+            self.assertIn(phrase.lower(), content.lower())
+
+    def test_hourly_monitor_loads_and_supplies_autonomy_policy(self):
+        source = (ROOT / "scripts" / "koalatv_gemini_monitor.py").read_text(encoding="utf-8")
+        self.assertIn("AUTONOMY_POLICY_PATH", source)
+        self.assertIn("autonomy_policy = (AUTONOMY_POLICY_PATH.read_text", source)
+        self.assertIn("return tasks, policy, autonomy_policy, workflows, issue", source)
+        self.assertIn("tasks, policy, autonomy_policy, workflows, issue = collect()", source)
+        self.assertIn("MANDATORY AION AUTONOMY STANDARD", source)
+
+    def test_gemini_and_fallback_system_prompts_enforce_autonomy(self):
+        source = (ROOT / "scripts" / "koalatv_gemini_monitor.py").read_text(encoding="utf-8")
+        self.assertGreaterEqual(source.count("hourly autonomous KoalaTV supervisor"), 2)
+        self.assertIn("coordinate available agents", source)
+        self.assertIn("verify real outcomes", source)
+        self.assertIn("record lessons", source)
+        self.assertIn("Ask the owner only", source)
+
+
+if __name__ == "__main__":
+    unittest.main()
