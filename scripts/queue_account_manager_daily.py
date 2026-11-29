@@ -18,7 +18,7 @@ def main():
     task["daily_cycle_queued_at"] = datetime.now(timezone.utc).isoformat()
     task.pop("processed_at", None)
     task.pop("report", None)
-    TASKS.write_text(json.dumps(tasks, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    TASKS.write_text(json.dumps(tasks, indent=2, ensure_ascii=False) + chr(10), encoding="utf-8")
     print("Queued recurring Account Manager Task #5 for today's reviewable report.")
 
 if __name__ == "__main__":
