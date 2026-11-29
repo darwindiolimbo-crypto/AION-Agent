@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parent
 TZ = ZoneInfo("Asia/Manila")
 OUT = ROOT / "production" / "koalatv"
 LEDGER = OUT / "upload_ledger.json"
+COPYRIGHT_NOTICE = "© KoalaTV 2026"
 STORY_BANK = OUT / "story_bank.json"
 W, H, FPS = 1280, 720, 24
 STORIES = [
@@ -141,7 +142,7 @@ def build_episode(day, slot):
         title,prop,lesson,raw=STORIES[(day.toordinal()*2 + slot - 1) % len(STORIES)]
         scenes=[{"setting":a,"action":b,"narration":c,"sound_cue":"light playful music and a gentle comedic accent","prop":prop} for a,b,c in raw]
     marker=f"[AION_EPISODE_ID:{eid}]"
-    desc=f"Join Koala for an original, silly adventure full of harmless surprises! A cheerful animated story for children and families.\n\n{marker}\n#KoalaTV #Koala #KidsAnimation #FunnyAnimals"
+    desc=f"Join Koala for an original, silly adventure full of harmless surprises! A cheerful animated story for children and families.\n\n{COPYRIGHT_NOTICE}. All rights reserved.\n\n{marker}\n#KoalaTV #Koala #KidsAnimation #FunnyAnimals"
     tags=["KoalaTV","koala cartoon","kids animation","funny animals","children stories",prop]
     script="\n".join(f"{i+1}. {sc['setting']}: {sc['action']} Narration: {sc['narration']} Sound: {sc.get('sound_cue','')}" for i,sc in enumerate(scenes)) + f"\nLife lesson: {lesson}"
     brief=f"Original bright cartoon thumbnail: mischievous Koala with a huge cheeky grin beside an oversized {prop}; sunny playful colors; readable title '{title}'; no franchise characters."
@@ -246,6 +247,10 @@ def make_image(path,ep,index):
         width=d.textbbox((0,0),line,font=f)[2]
         d.text(((W-width)//2,622+j*30),line,font=f,fill="#26323A")
     d.text((48,35),f"SCENE {index+1} / 4",font=font(22,True),fill="#23485A")
+    watermark_font=font(17,True)
+    watermark_width=d.textbbox((0,0),COPYRIGHT_NOTICE,font=watermark_font)[2]
+    d.rounded_rectangle((W-watermark_width-55,H-42,W-20,H-12),radius=9,fill="#17313D")
+    d.text((W-watermark_width-38,H-39),COPYRIGHT_NOTICE,font=watermark_font,fill="white")
     im.save(path,quality=93)
 
 def render(ep,folder):
