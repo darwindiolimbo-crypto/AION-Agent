@@ -92,12 +92,14 @@ SAFETY:
 
 
 def extract_story_bank(result, week_key):
-    text = re.sub(r"^\\s*```(?:json)?\\s*|\\s*```\\s*$", "", result.strip(), flags=re.I)
+    text = re.sub(r"^\s*```(?:json)?\s*|\s*```\s*$", "", result.strip(), flags=re.I)
     start, end = text.find("{"), text.rfind("}")
     if start < 0 or end <= start:
         raise ValueError("Weekly story room did not return a JSON story bank.")
     bank = json.loads(text[start:end + 1])
-    episodes = bank.get("episodes") if isinstance(bank, dict) else None
+    if not isinstance(bank, dict):
+        raise ValueError("Weekly story bank must be a JSON object.")
+    episodes = bank.get("episodes")
     if bank.get("week_key") not in (None, week_key):
         raise ValueError("Story bank week_key does not match the scheduled week.")
     if not isinstance(episodes, list) or len(episodes) != 14:
@@ -133,7 +135,7 @@ def save_story_bank(task, result):
     bank["generated_at"] = iso_utc(utc_now())
     STORY_BANK.parent.mkdir(parents=True, exist_ok=True)
     temp = STORY_BANK.with_suffix(".json.tmp")
-    temp.write_text(json.dumps(bank, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    temp.write_text(json.dumps(bank, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     temp.replace(STORY_BANK)
     return len(bank["episodes"])
 
