@@ -35,7 +35,7 @@ DESCRIPTION = (
     "asset or permission is missing, mark that track BLOCKED and report the exact count; "
     "never claim 20 renders unless 20 MP4s pass FFprobe. Hand rendered assets only to "
     "youtube_publisher for independent approval; music agents never upload or publish. "
-    "Report research, rights, render and Publisher handoff as separate verified stages."
+    "Report research, rights, Clipchamp package, actual export, Publisher review and upload as separate verified stages."
 )
 
 
