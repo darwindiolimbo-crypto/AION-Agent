@@ -9,6 +9,7 @@ import re
 import urllib.parse
 import urllib.request
 import urllib.error
+import subprocess
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -366,6 +367,69 @@ def upload_video_file(file_path, title, description="", category_id="22",
                     f"YouTube video upload {exc.code} at byte {offset}: {detail}"
                 ) from exc
     raise RuntimeError("YouTube upload ended without a completed video response.")
+
+
+
+def upload_short_file(file_path, title, description="", category_id="22",
+                      tags=None, privacy_status="public",
+                      department="youtube_publisher", approved=False,
+                      agent_approval=None, chunk_size=DEFAULT_CHUNK_SIZE,
+                      thumbnail_path=None, made_for_kids=False):
+    """Validate a vertical short-form video, then upload through the same approval gate.
+
+    The helper requires FFprobe to be installed. It deliberately fails closed
+    when media metadata cannot be inspected or the asset is not vertical.
+    """
+    path = Path(file_path).expanduser()
+    if not path.is_file():
+        raise FileNotFoundError(f"Short video file not found: {path}")
+    try:
+        result = subprocess.run(
+            [
+                "ffprobe", "-v", "error", "-show_entries",
+                "format=duration:stream=codec_type,width,height",
+                "-of", "json", str(path),
+            ],
+            check=True, capture_output=True, text=True, timeout=30,
+        )
+        media = json.loads(result.stdout)
+    except (OSError, subprocess.SubprocessError, json.JSONDecodeError) as exc:
+        raise RuntimeError(
+            "Cannot validate YouTube Short: FFprobe is required and must read the video."
+        ) from exc
+
+    video_streams = [
+        stream for stream in media.get("streams", [])
+        if stream.get("codec_type") == "video"
+    ]
+    if not video_streams:
+        raise ValueError("Short video must contain a video stream.")
+    width = int(video_streams[0].get("width") or 0)
+    height = int(video_streams[0].get("height") or 0)
+    if width <= 0 or height <= 0 or height <= width:
+        raise ValueError(
+            f"YouTube Short must be vertical (height > width); got {width}x{height}."
+        )
+    duration = float(media.get("format", {}).get("duration") or 0)
+    if duration <= 0 or duration > 180:
+        raise ValueError(
+            f"YouTube Short duration must be greater than 0 and no more than 180 seconds; got {duration:.2f}s."
+        )
+
+    return upload_video_file(
+        file_path=path,
+        title=title,
+        description=description,
+        category_id=category_id,
+        tags=tags,
+        privacy_status=privacy_status,
+        department=department,
+        approved=approved,
+        agent_approval=agent_approval,
+        chunk_size=chunk_size,
+        thumbnail_path=thumbnail_path,
+        made_for_kids=made_for_kids,
+    )
 
 
 def update_video_metadata(video_id, title=None, description=None, tags=None,
