@@ -144,7 +144,7 @@ def render(ep,folder):
     d.text((650,105),ep.title,font=f,fill="#30485A"); im.save(thumb,quality=92)
     return video,thumb
 
-def review(ep,video,thumb):
+def review(ep,video,thumb,require_ai=False):
     findings={r:[] for r in REQUIRED_APPROVERS}
     if not 1<=len(ep.title)<=100: findings["seo_specialist"].append("invalid title length")
     if not ep.description.strip() or not ep.tags or len(ep.tags)>15 or not ep.category_id.isdigit():
@@ -162,13 +162,21 @@ def review(ep,video,thumb):
         findings["child_safety_reviewer"].append("unsafe phrase detected")
     if any(len(s["narration"])>240 for s in ep.scenes):
         findings["child_safety_reviewer"].append("narration too long")
+    ai_reviews={}
+    if require_ai:
+        from modules.departments.local_ai_review import run_four_reviews
+        ai_reviews=run_four_reviews(ep)
+        for role, result in ai_reviews.items():
+            if result["status"] != "approved":
+                findings[role].extend(result["reasons"] or ["Local AI reviewer rejected this episode."])
     thumb_hash=file_digest(thumb)
     approvals={role:("approved" if not errors else "rejected") for role,errors in findings.items()}
     record={"status":"approved" if all(v=="approved" for v in approvals.values()) else "rejected",
       "approvals":approvals,"review_findings":findings,"file_sha256":file_digest(video),
       "thumbnail_sha256":thumb_hash,"thumbnail_brief":ep.thumbnail_brief,
       "metadata_sha256":metadata_digest(ep.title,ep.description,ep.category_id,ep.tags,thumb_hash,ep.thumbnail_brief),
-      "review_method":"four separate deterministic local policy reviewers; zero API credits required",
+      "review_method":"four role-isolated local Qwen2.5-0.5B AI review passes plus deterministic hard-safety/metadata checks; zero API credits",
+      "ai_reviews":ai_reviews,
       "reviewed_at":datetime.now(timezone.utc).isoformat()}
     from modules.departments.metadata_workflow import validate_agent_approval
     validate_agent_approval(record,video,ep.title,ep.description,ep.category_id,ep.tags,thumbnail_path=thumb)
@@ -212,14 +220,14 @@ def process(day,slot,ledger):
         if not verify_with_retry(old):
             raise RuntimeError(f"Existing upload {old} for {eid} is not verified public; refusing duplicate.")
         # Repair thumbnail after interrupted prior run, using a fresh exact release package.
-        video,thumb=render(ep,folder); approval=review(ep,video,thumb)
+        video,thumb=render(ep,folder); approval=review(ep,video,thumb,require_ai=True)
         upload_thumbnail_file(old,thumb,approval,video,ep.title,ep.description,ep.category_id,ep.tags)
         ledger["episodes"][eid]={"episode_id":eid,"title":ep.title,"video_id":old,
           "url":f"https://youtube.com/watch?v={old}","status":"verified_public_recovered",
           "file_sha256":approval["file_sha256"],"metadata_sha256":approval["metadata_sha256"],
           "thumbnail_sha256":approval["thumbnail_sha256"],"approvals":approval["approvals"]}
         return {"episode_id":eid,"status":"recovered_existing","url":ledger["episodes"][eid]["url"]}
-    video,thumb=render(ep,folder); approval=review(ep,video,thumb)
+    video,thumb=render(ep,folder); approval=review(ep,video,thumb,require_ai=True)
     if approval["status"]!="approved":
         raise RuntimeError(f"Release gate rejected {eid}: {json.dumps(approval['review_findings'])}")
     response=upload_video_file(video,ep.title,ep.description,ep.category_id,ep.tags,
