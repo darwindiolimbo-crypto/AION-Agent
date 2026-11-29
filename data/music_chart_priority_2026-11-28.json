@@ -1,6 +1,6 @@
 {
   "chart_week": "2026-11-28",
-  "checked_at_utc": "2026-11-29",
+  "checked_at_utc": "2026-11-29T08:10:00Z",
   "immediate_priority": [
     {
       "market": "Local / Philippines",
@@ -13,13 +13,31 @@
         "https://billboardphilippines.com/chart/top-philippine-songs/11-28-2026/",
         "https://billboardphilippines.com/market/chart-beat/shean-ako-ang-bagyo-no-1-billboard-philippines-charts/"
       ],
-      "research_status": "rank_verified",
+      "research_status": "rank_reverified_2026-11-29",
       "master_recording_rights": "not_verified",
       "composition_rights": "not_verified",
       "lyrics_synchronization_rights": "not_verified",
       "artwork_rights": "not_verified",
       "youtube_monetization_permission": "not_verified",
-      "release_status": "BLOCKED_RIGHTS_PENDING_LICENSE"
+      "release_status": "BLOCKED_RIGHTS_PENDING_LICENSE",
+      "rights_research": {
+        "master_credit": "YouTube Topic metadata says Provided to YouTube by Symphonic Distribution; ℗ 2026 SHEAN; release 2026-10-02.",
+        "composition_credit": "YouTube Topic metadata credits Shean Lucena as composer/lyricist.",
+        "conflict": "Apple Music catalog search results also surface a ℗ 2026 FUSE FOUR line for the same single; ownership/distribution metadata must be reconciled directly with SHEAN and/or Symphonic before licensing.",
+        "missing": [
+          "written master-use permission",
+          "composition/synchronization permission",
+          "lyrics reproduction and synchronization permission",
+          "artwork permission",
+          "territory/term/editing/YouTube monetization scope"
+        ],
+        "evidence_urls": [
+          "https://www.youtube.com/watch?v=3dSMi3Xl--E",
+          "https://music.apple.com/us/album/ako-ang-bagyo-single/6838105984",
+          "https://music.apple.com/us/album/ako-ang-bagyo-single/6814552253"
+        ],
+        "status": "BLOCKED_RIGHTS_PENDING_LICENSE"
+      }
     },
     {
       "market": "International / Global",
@@ -31,13 +49,35 @@
       "source_urls": [
         "https://ca.billboard.com/charts/billboard-global-200/2026-11-28"
       ],
-      "research_status": "rank_verified",
+      "research_status": "rank_reverified_2026-11-29",
       "master_recording_rights": "not_verified",
       "composition_rights": "not_verified",
       "lyrics_synchronization_rights": "not_verified",
       "artwork_rights": "not_verified",
       "youtube_monetization_permission": "not_verified",
-      "release_status": "BLOCKED_RIGHTS_PENDING_LICENSE"
+      "release_status": "BLOCKED_RIGHTS_PENDING_LICENSE",
+      "rights_research": {
+        "master_credit": "Official YouTube Topic metadata says ℗ 2026 Bichota Records LLC, under exclusive license to Interscope Records.",
+        "composition_credit": "Apple Music credits six songwriters; third-party copyright catalog lists multiple publishers including Kobalt, EMI Blackwood, Muserk/SGAE, Universal and Sony/ATV. Full splits and territorial administrators need direct confirmation.",
+        "missing": [
+          "master-use permission from the controlling master owner/licensee",
+          "all composition/synchronization permissions from all publishers/splits",
+          "lyrics reproduction and synchronization permission",
+          "artwork permission",
+          "territory/term/editing/YouTube monetization scope"
+        ],
+        "licensing_routes": [
+          "https://www.umgsync.com/licensing-requests/",
+          "https://www.umusicpub.com/licensingInfo.aspx/contact",
+          "https://bichotarecordsllc.com/"
+        ],
+        "evidence_urls": [
+          "https://www.youtube.com/watch?v=ljAH6jNaApU",
+          "https://music.apple.com/us/song/6796864754",
+          "https://www.easysong.com/search/songs/song-copyright-holder-information.aspx?s=2979174"
+        ],
+        "status": "BLOCKED_RIGHTS_PENDING_LICENSE"
+      }
     }
   ],
   "production_spec": {
@@ -46,5 +86,6 @@
     "watermark": "© KoalaTV 2026",
     "upload": "direct to KoalaTV YouTube after rights clearance and all four independent hash-bound reviews"
   },
-  "note": "Chart rank is not a music license. No audio, lyrics, sync, artwork, derivative-edit or monetization rights are inferred from chart placement or streaming availability."
+  "note": "Chart rank is not a music license. No audio, lyrics, sync, artwork, derivative-edit or monetization rights are inferred from chart placement or streaming availability.",
+  "rights_policy_result": "No license or written permission found for either track. Do not download, transcribe lyrics from unauthorized sources for publication, render, or upload either commercial track until all rights are documented."
 }
