@@ -1,0 +1,51 @@
+name: KoalaTV Free FFmpeg Music Lyric Renderer
+
+on:
+  schedule:
+    # Monday 09:15 Asia/Manila.
+    - cron: "15 1 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: koalatv-music-lyric-renderer
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out AION
+        uses: actions/checkout@v4
+
+      - name: Install free FFmpeg renderer and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
+
+      - name: Validate Python
+        run: |
+          python --version
+          python -m py_compile scripts/music_lyric_video_pipeline.py
+
+      - name: Run lyric pipeline tests
+        run: python -m unittest tests.test_music_lyric_video_pipeline -v
+
+      - name: Render only rights-cleared manifest entries
+        run: python scripts/music_lyric_video_pipeline.py --render
+
+      - name: Upload renders and audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: koalatv-music-lyric-renders-${{ github.run_number }}
+          path: |
+            production/music_lyric_videos/rendered/
+            production/music_lyric_videos/LATEST_RUN.md
+          if-no-files-found: warn
+          retention-days: 14
