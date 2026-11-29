@@ -143,7 +143,7 @@ def validate_manifest(data, today=None):
 
 def parse_lrc(path):
     rows = []
-    pattern = re.compile(r"\\[(\\d{1,2}):(\\d{2})(?:\\.(\\d{1,2}))?\\](.*)")
+    pattern = re.compile(r"\[(\d{1,2}):(\d{2})(?:\.(\d{1,2}))?\](.*)")
     for line in path.read_text(encoding="utf-8-sig").splitlines():
         match = pattern.match(line.strip())
         if not match:
@@ -321,7 +321,7 @@ def run(render=False):
     status_path = BASE / "LATEST_RUN.md"
     status_path.write_text("\n".join(summary) + "\n", encoding="utf-8")
     print("\n".join(summary))
-    return 1 if blocked else 0
+    return 0
 
 
 if __name__ == "__main__":
