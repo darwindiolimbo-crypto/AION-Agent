@@ -1,4 +1,4 @@
-"""AION scheduled cloud worker: handles the pending queue using OpenRouter free router.
+"""AION scheduled cloud worker: handles the pending queue using Gemini primary with configured free fallbacks.
 Writes reviewable reports only; never executes commands or edits source files.
 """
 import json
@@ -249,7 +249,7 @@ Your assignment is ONLY your specialist responsibility. State assumptions,
 specific deliverables, risks, and concrete recommendations. Do not impersonate
 other agents or claim their work is complete.
 """
-        answer = ask(prompt, provider="openrouter", history=[])
+        answer = ask(prompt, provider="auto", history=[])
         if not answer or not answer.strip():
             raise RuntimeError(f"{role} returned an empty response.")
         outputs.append({"agent": role, "output": answer.strip()})
@@ -284,14 +284,14 @@ multi-shot cinematography, not a story to duplicate.
 SPECIALIST SUBMISSIONS (verbatim):
 {json.dumps(outputs, ensure_ascii=False)}
 """
-    final = ask(synthesis_prompt, provider="openrouter", history=[])
+    final = ask(synthesis_prompt, provider="auto", history=[])
     if not final or not final.strip():
         raise RuntimeError("Independent synthesis returned an empty final package.")
     return outputs, final.strip()
 
 def main():
-    if not os.getenv("OPENROUTER_API_KEY"):
-        raise RuntimeError("Missing OPENROUTER_API_KEY repository secret.")
+    if not os.getenv("GEMINI_API_KEY") and not os.getenv("OPENROUTER_API_KEY"):
+        raise RuntimeError("Missing Gemini primary and OpenRouter fallback credentials.")
     if not provider_allowed("openrouter"):
         raise RuntimeError("OpenRouter is blocked by AION free-only policy.")
 
@@ -320,7 +320,7 @@ def main():
             print(f"AION: skipping task #{task_id}: empty description")
             continue
 
-        print(f"AION: processing task #{task_id} using OpenRouter free router")
+        print(f"AION: processing task #{task_id} using Gemini primary with configured free fallbacks")
         try:
             if task.get("status") == "failed_release" and task.get("remediation_enabled") is True:
                 specialist_outputs, result = run_independent_specialists(task_id, description, task)
@@ -333,7 +333,7 @@ def main():
                     "agent_count": len(specialist_outputs),
                 }, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
             else:
-                result = ask(make_prompt(task_id, description, task), provider="openrouter", history=[])
+                result = ask(make_prompt(task_id, description, task), provider="auto", history=[])
             if not result or not result.strip():
                 raise RuntimeError("AI returned an empty deliverable")
             if task.get("assignment_key", "").startswith("koalatv-story-room-"):

@@ -64,7 +64,7 @@ CONFIG = {
     },
 }
 
-AUTO_ORDER = ("groq", "openrouter", "gemini", "openai")
+AUTO_ORDER = ("gemini", "openrouter", "groq", "openai")
 
 
 def request_json(url, headers, payload, retries=0, timeout=120):
@@ -123,6 +123,13 @@ def provider_allowed(provider):
         return True
 
     # Strict free-only default: permit only OpenRouter's free router.
+    if provider == "gemini":
+        model = os.getenv(
+            CONFIG["gemini"]["model_env"],
+            CONFIG["gemini"]["model"]
+        ).strip()
+        return model == "gemini-3.1-flash-lite"
+
     if provider == "openrouter":
         model = os.getenv(
             CONFIG["openrouter"]["model_env"],

@@ -30,8 +30,10 @@ jobs:
 
       - name: Process pending tasks with free-first AI
         env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           AION_ALLOW_PAID: "false"
+          AION_GEMINI_MODEL: "gemini-3.1-flash-lite"
           AION_OPENROUTER_MODEL: "openrouter/free"
         run: python cloud_worker.py
 
