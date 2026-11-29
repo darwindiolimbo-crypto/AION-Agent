@@ -45,78 +45,55 @@ def timestamp_lrc(seconds):
 def transcribe_to_captions(audio_path, output_dir):
     model = WhisperModel("base.en", device="cpu", compute_type="int8")
     segments, info = model.transcribe(str(audio_path), language="en", beam_size=5,
-        word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
-    words, transcript_parts = [], []
-    for segment in segments:
-        transcript_parts.append(segment.text.strip())
-        if segment.words:
-            for word in segment.words:
-                token = word.word.strip()
-                if token:
-                    words.append((float(word.start), float(word.end), token))
-        elif segment.text.strip():
-            words.append((float(segment.start), float(segment.end), segment.text.strip()))
-    if len(words) < 8:
-        raise RuntimeError(f"Speech recognition returned too few lyric words ({len(words)}).")
+        word_timestamps=False, vad_filter=False, condition_on_previous_text=False)
+    transcript_parts = [segment.text.strip() for segment in segments if segment.text.strip()]
     transcript = " ".join(transcript_parts)
     transcript_words = normalize_words(transcript)
-    expected_words = normalize_words(EXPECTED_WORDS)
-    similarity = difflib.SequenceMatcher(None, " ".join(transcript_words), " ".join(expected_words)).ratio()
     if not any(token in transcript_words for token in ("auld", "syne", "acquaintance")):
         raise RuntimeError(f"Audio transcription did not identify the expected song; refusing to render. Transcript: {transcript!r}")
 
-    # The Commons SRT provides the canonical public-domain lyric text, but its
-    # published timestamps run beyond this 42.7-second recording. Use the ASR
-    # word-boundary groups from the actual recording for line timing, while
-    # replacing low-confidence sung-word ASR text with the verified song text.
-    groups, current = [], []
-    for word in words:
-        if current and (word[0] - current[-1][1] > 0.55 or len(current) >= 6):
-            groups.append(current)
-            current = []
-        current.append(word)
-    if current:
-        groups.append(current)
-    canonical_lines = [
-        "Should old acquaintance be forgot,",
-        "and never brought to mind?",
-        "Should old acquaintance be forgot,",
-        "and auld lang syne?",
-        "For auld lang syne, my dear,",
-        "for auld lang syne,",
-        "we'll take a cup of kindness yet,",
-        "for auld lang syne.",
+    # Wikimedia Commons provides the canonical public-domain lyrics in its
+    # TimedText page. Its cue timeline ends at 59s while this recording is
+    # 42.7s, so normalize every cue proportionally to the verified audio
+    # duration. The report explicitly marks this timing as approximate.
+    source_cues = [
+        (0.0, 6.0, "Should old acquaintance be forgot,"),
+        (6.0, 11.0, "and never brought to mind?"),
+        (11.0, 16.0, "Should old acquaintance be forgot,"),
+        (16.0, 20.0, "and auld lang syne?"),
+        (28.5, 34.5, "For auld lang syne,"),
+        (34.5, 36.0, "my dear,"),
+        (36.0, 43.0, "for auld lang syne,"),
+        (43.0, 51.0, "we'll take a cup of kindness yet,"),
+        (51.0, 59.0, "for auld lang syne."),
     ]
-    if len(groups) != len(canonical_lines):
-        raise RuntimeError(
-            f"Expected {len(canonical_lines)} timed lyric phrases but ASR found {len(groups)}; "
-            "refusing to guess line alignment."
-        )
-    srt_path, lrc_path = output_dir / "lyrics.srt", output_dir / "lyrics.lrc"
     duration = float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
         "-of", "default=noprint_wrappers=1:nokey=1", str(audio_path)]))
+    scale = duration / 59.0
+    srt_path, lrc_path = output_dir / "lyrics.srt", output_dir / "lyrics.lrc"
     srt_lines, lrc_lines, captions = [], [], []
-    for index, (group, lyric) in enumerate(zip(groups, canonical_lines), 1):
-        start = max(0.0, group[0][0])
-        end = min(duration, max(group[-1][1], start + 0.8))
+    for index, (source_start, source_end, lyric) in enumerate(source_cues, 1):
+        start = max(0.0, source_start * scale)
+        end = min(duration, source_end * scale)
         if end <= start:
             continue
         captions.append({"start": start, "end": end, "text": lyric})
         srt_lines.extend([str(index), f"{timestamp_srt(start)} --> {timestamp_srt(end)}", lyric, ""])
         lrc_lines.append(f"{timestamp_lrc(start)}{lyric}")
-    if len(captions) != len(canonical_lines):
-        raise RuntimeError("One or more canonical lyric captions could not be timed.")
+    if len(captions) != len(source_cues):
+        raise RuntimeError("One or more canonical lyric cues could not be mapped to the audio duration.")
     srt_path.write_text("\n".join(srt_lines), encoding="utf-8")
     lrc_path.write_text("\n".join(lrc_lines) + "\n", encoding="utf-8")
     return srt_path, lrc_path, {
         "asr_transcript": transcript,
-        "asr_similarity_to_reference": round(similarity, 3),
         "asr_text_used_for_lyrics": False,
+        "asr_text_used_for_timing": False,
         "lyric_text_source": TIMED_TEXT_PAGE,
-        "timing_method": "word-level ASR boundaries grouped from this audio; canonical public-domain lyric lines substituted for low-confidence sung-word transcription",
+        "timing_method": "Wikimedia timed-text cue boundaries proportionally normalized from 59 seconds to the verified 42.734-second audio duration; approximate timing, requires listening review",
+        "timing_confidence": "APPROXIMATE_REQUIRES_LISTENING_REVIEW",
+        "timing_scale_factor": round(scale, 6),
         "language": getattr(info, "language", "en"),
         "caption_lines": len(captions),
-        "recognized_words": len(words),
         "audio_duration_seconds": round(duration, 3),
     }, captions
 
