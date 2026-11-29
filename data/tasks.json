@@ -513,5 +513,35 @@
       "task_coordinator",
       "quality_reviewer"
     ]
+  },
+  {
+    "id": 32,
+    "department": "software",
+    "priority": "P0",
+    "status": "pending",
+    "assigned_agents": [
+      "python_developer",
+      "automation_engineer",
+      "tester"
+    ],
+    "issue": 21,
+    "issue_url": "https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21",
+    "report": "reports/episode2_remediation/memory_first_dispatch.md",
+    "description": "P0 Episode 2 failed-release incident: https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21. Preserve original IDs and ledger history. Free-only. No publishing or public promotion until every approval gate passes.\n\nAION Developer/Automation Engineer/Tester: repair the cloud worker's prompt construction so every KoalaTV creative task first loads and injects the canonical memory/KOALATV_AUTONOMOUS_OPERATING_POLICY.md and approved character/theme/objective/lesson records, records the exact memory revision in the task prompt/report, and FAILS CLOSED (no prompt request) if the policy or required records are absent/conflicting. Ensure assigned_agents resolves exact modules/departments/manager.py BOT_INSTRUCTIONS for each task. Add unit tests for missing memory, correct injection, revision traceability and role-specific instructions. Preserve free-only, human-review and no-external-action boundaries. Open/update a PR; report tests and evidence."
+  },
+  {
+    "id": 33,
+    "department": "software",
+    "priority": "P0",
+    "status": "pending",
+    "assigned_agents": [
+      "python_developer",
+      "automation_engineer",
+      "tester"
+    ],
+    "issue": 21,
+    "issue_url": "https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21",
+    "report": "reports/episode2_remediation/youtube_private_containment.md",
+    "description": "P0 Episode 2 failed-release incident: https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21. Preserve original IDs and ledger history. Free-only. No publishing or public promotion until every approval gate passes.\n\nAION Developer/Automation Engineer/Tester: implement a narrowly scoped, auditable Episode 2 containment action for the exact original YouTube IDs XbfEg3-5icw (long-form) and ODhq105T-ZA (Shorts). Add an Account Manager permission-checked YouTube videos.update status helper that sets privacyStatus=private (not delete), requires explicit owner authorization evidence linked to issue #21, records before/after visibility and API response without secrets, and verifies both IDs are no longer public. Add an idempotent incident manifest/state so repeated hourly runs do not duplicate changes and never affect other uploads. Wire the Account Manager/Publisher incident task into the existing authorized GitHub Actions supervisor path, with clear blocked reporting for missing/expired OAuth scopes or secrets. Add mocked tests for authorization, exact-ID allowlist, already-private idempotency, API failure and no deletion. Do not claim takedown until a real API response verifies private status."
   }
 ]
