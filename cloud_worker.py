@@ -46,6 +46,9 @@ def make_prompt(task_id, description, task=None):
                 agent_guidance.append(f"{agent}: {BOT_INSTRUCTIONS[agent]}")
     except Exception:
         agent_guidance = []
+    output_contract = ""
+    if task.get("assignment_key", "").startswith("koalatv-story-room-"):
+        output_contract = """Return exactly one valid JSON object and no Markdown. Keys: week_key, episodes. episodes must contain exactly 14 unique episode objects with title, prop, lesson, scenes. prop must be one of banana, hat, bubbles, strawberry, shoes, paper-plane, shadow, paint, flags, pancake, umbrella, book, scarecrow-hat, kite, sock-puppet. Each scenes array must contain exactly four objects with non-empty setting, action, narration, sound_cue. Any missing field or duplicate title means the task is incomplete."""
     supervisor_context = ""
     if task.get("department") in {"youtube", "children_animation"}:
         report = REPORTS / "koalatv_hourly_supervisor_latest.md"
@@ -64,6 +67,9 @@ LATEST VERIFIED KOALATV SUPERVISOR CONTEXT (when available):
 
 TASK:
 {description}
+
+REQUIRED OUTPUT CONTRACT:
+{output_contract or "Follow the task's requested format exactly."}
 
 ESTABLISHED USER CREATIVE MEMORY — ALWAYS APPLY TO KOALATV WORK:
 - Koala is the lead: a mischievous little koala with a cheeky grin; keep character design/personality consistent.
