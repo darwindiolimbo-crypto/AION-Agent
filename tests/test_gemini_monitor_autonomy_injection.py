@@ -11,7 +11,7 @@ class GeminiAutonomyInjectionTests(unittest.TestCase):
         self.assertTrue(policy.is_file())
         content = policy.read_text(encoding="utf-8")
         for phrase in (
-            "investigate the situation",
+            "inspect before asking",
             "decide independently",
             "Coordinate specialists",
             "Verify the real outcome",
