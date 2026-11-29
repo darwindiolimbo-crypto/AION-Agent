@@ -100,11 +100,8 @@ def prop(d,kind,x,y):
 
 def make_image(path,ep,index):
     im=Image.new("RGB",(W,H),"#9ADCF4")
-    px=im.load()
-    for y in range(H):
-        col=(145-int(30*y/H),220-int(20*y/H),245-int(55*y/H)) if y<470 else (116,175,100)
-        for x in range(W): px[x,y]=col
     d=ImageDraw.Draw(im)
+    d.rectangle((0,470,W,H),fill="#74AF64")
     d.ellipse((980,45,1125,190),fill="#FFE88A")
     for x,y,r in [(150,145,45),(250,115,34),(1040,265,28),(880,105,25)]:
         d.ellipse((x-r,y-r,x+r,y+r),fill="#F6FCFF")
