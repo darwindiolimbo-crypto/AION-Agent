@@ -4,7 +4,10 @@ import csv
 import json
 import re
 from pathlib import Path
-from scripts import music_lyric_video_pipeline as pipeline
+try:
+    from scripts import music_lyric_video_pipeline as pipeline
+except ModuleNotFoundError:
+    import music_lyric_video_pipeline as pipeline
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "production" / "music_lyric_videos"
