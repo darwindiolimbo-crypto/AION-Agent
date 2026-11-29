@@ -67,6 +67,7 @@ def run_four_reviews(episode, model_path=None):
         "tags": episode.tags,
         "category_id": episode.category_id,
         "thumbnail_brief": episode.thumbnail_brief,
+        "life_lesson": getattr(episode, "lesson", ""),
         "scenes": episode.scenes,
         "script_text": episode.script_text,
     }
