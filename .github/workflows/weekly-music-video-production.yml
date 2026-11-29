@@ -1,12 +1,12 @@
-name: AION Weekly Clipchamp Music Handoff
+name: AION Weekly Klaket Editor Music Handoff
 on:
   push:
     branches: [main]
     paths:
-      - "scripts/build_clipchamp_handoff.py"
+      - "scripts/build_klaket_handoff.py"
       - "scripts/music_lyric_video_pipeline.py"
       - "production/music_lyric_videos/**"
-      - "tests/test_clipchamp_handoff.py"
+      - "tests/test_klaket_handoff.py"
       - ".github/workflows/weekly-music-video-production.yml"
   schedule:
     # Monday 09:00 Asia/Manila (01:00 UTC), after the 08:30 assignment.
@@ -15,7 +15,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: aion-weekly-clipchamp-music
+  group: aion-weekly-klaket-music
   cancel-in-progress: false
 jobs:
   prepare-editor-handoff:
@@ -31,16 +31,16 @@ jobs:
       - name: Install manifest validation dependency
         run: python -m pip install Pillow
       - name: Run music manifest safety tests
-        run: python -m unittest tests.test_music_lyric_video_pipeline tests.test_clipchamp_handoff -v
-      - name: Build Clipchamp-ready packages (no local rendering)
-        run: python scripts/build_clipchamp_handoff.py
-      - name: Save Clipchamp handoff and audit
+        run: python -m unittest tests.test_music_lyric_video_pipeline tests.test_klaket_handoff -v
+      - name: Build Klaket Editor-ready packages (no local rendering)
+        run: python scripts/build_klaket_handoff.py
+      - name: Save Klaket Editor handoff and audit
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: koalatv-clipchamp-handoff-${{ github.run_number }}
+          name: koalatv-klaket-handoff-${{ github.run_number }}
           path: |
-            production/music_lyric_videos/clipchamp_handoff/
+            production/music_lyric_videos/klaket_handoff/
             production/music_lyric_videos/LATEST_RUN.md
           if-no-files-found: warn
           retention-days: 30
