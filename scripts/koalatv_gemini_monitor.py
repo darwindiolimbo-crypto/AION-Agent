@@ -1,0 +1,267 @@
+"""Hourly Gemini-first KoalaTV supervisor with bounded, idempotent recovery."""
+from __future__ import annotations
+import json
+import os
+import urllib.request
+import urllib.error
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+REPORTS = ROOT / "reports"
+STATE_PATH = ROOT / "production" / "koalatv" / "gemini_monitor_state.json"
+REPO = os.getenv("GITHUB_REPOSITORY", "")
+TOKEN = os.getenv("GITHUB_TOKEN", "")
+GEMINI_KEY = os.getenv("GEMINI_API_KEY", "")
+OPENROUTER_KEY = os.getenv("OPENROUTER_API_KEY", "")
+GEMINI_MODEL = os.getenv("AION_GEMINI_MODEL", "gemini-3.1-flash-lite")
+ALLOWED_RETRY_WORKFLOWS = {"aion-cloud-worker.yml", "koalatv-daily-production.yml"}
+
+
+def read_json(path, default):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return default
+
+
+def api(method, url, payload=None):
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "Authorization": f"Bearer {TOKEN}",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "AION-KoalaTV-Gemini-Supervisor",
+    }
+    data = None
+    if payload is not None:
+        headers["Content-Type"] = "application/json"
+        data = json.dumps(payload).encode()
+    req = urllib.request.Request(url, data=data, headers=headers, method=method)
+    with urllib.request.urlopen(req, timeout=35) as response:
+        raw = response.read()
+        return json.loads(raw.decode()) if raw else {}
+
+
+def gh(path):
+    return api("GET", f"https://api.github.com/repos/{REPO}/{path}")
+
+
+def call_gemini(prompt):
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
+    req = urllib.request.Request(
+        url,
+        data=json.dumps({
+            "systemInstruction": {"parts": [{"text": "You are AION's hourly KoalaTV production supervisor. Analyze only supplied evidence. Never invent facts. Be strict about rights, child safety, hash-bound reviews and upload authorization. Return JSON only."}]},
+            "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json", "maxOutputTokens": 3500},
+        }).encode(),
+        headers={"x-goog-api-key": GEMINI_KEY, "Content-Type": "application/json"},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=100) as response:
+        result = json.loads(response.read().decode())
+    parts = [
+        part.get("text", "")
+        for candidate in result.get("candidates", [])
+        for part in candidate.get("content", {}).get("parts", [])
+        if part.get("text")
+    ]
+    if not parts:
+        raise RuntimeError("Gemini returned no text content")
+    return json.loads("\n".join(parts)), f"Gemini/{GEMINI_MODEL}"
+
+
+def call_openrouter(prompt):
+    req = urllib.request.Request(
+        "https://openrouter.ai/api/v1/chat/completions",
+        data=json.dumps({
+            "model": "openrouter/free",
+            "messages": [
+                {"role": "system", "content": "You are AION's hourly KoalaTV production supervisor. Analyze only supplied evidence. Never invent facts. Return valid JSON only."},
+                {"role": "user", "content": prompt},
+            ],
+            "temperature": 0.1,
+            "max_tokens": 3500,
+            "response_format": {"type": "json_object"},
+        }).encode(),
+        headers={
+            "Authorization": f"Bearer {OPENROUTER_KEY}",
+            "Content-Type": "application/json",
+            "X-Title": "AION KoalaTV Supervisor",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=100) as response:
+        result = json.loads(response.read().decode())
+    content = result["choices"][0]["message"]["content"]
+    return json.loads(content), "OpenRouter/free fallback"
+
+
+def model_audit(prompt):
+    errors = []
+    if GEMINI_KEY:
+        try:
+            return call_gemini(prompt)
+        except Exception as exc:
+            errors.append(f"Gemini failed: {type(exc).__name__}: {str(exc)[:400]}")
+    else:
+        errors.append("GEMINI_API_KEY is not configured")
+    if OPENROUTER_KEY:
+        try:
+            report, provider = call_openrouter(prompt)
+            report.setdefault("provider_fallback_reason", "; ".join(errors))
+            return report, provider
+        except Exception as exc:
+            errors.append(f"OpenRouter free fallback failed: {type(exc).__name__}: {str(exc)[:400]}")
+    raise RuntimeError("; ".join(errors))
+
+
+def collect():
+    tasks = read_json(ROOT / "data" / "tasks.json", [])
+    policy_path = ROOT / "memory" / "KOALATV_AUTONOMOUS_OPERATING_POLICY.md"
+    policy = policy_path.read_text(encoding="utf-8") if policy_path.exists() else "MISSING: canonical KoalaTV policy"
+    workflows = {}
+    for filename in (
+        "koalatv-hourly-supervisor.yml",
+        "aion-cloud-worker.yml",
+        "koalatv-daily-production.yml",
+    ):
+        try:
+            wf = gh(f"actions/workflows/{filename}")
+            runs = gh(f"actions/workflows/{filename}/runs?per_page=8").get("workflow_runs", [])
+            workflows[filename] = {
+                "workflow_state": wf.get("state"),
+                "runs": [{
+                    "id": r.get("id"),
+                    "name": r.get("name"),
+                    "status": r.get("status"),
+                    "conclusion": r.get("conclusion"),
+                    "created_at": r.get("created_at"),
+                    "html_url": r.get("html_url"),
+                    "run_attempt": r.get("run_attempt"),
+                } for r in runs],
+            }
+        except Exception as exc:
+            workflows[filename] = {"collection_error": f"{type(exc).__name__}: {str(exc)[:300]}"}
+    issue = {}
+    try:
+        issue = gh("issues/11")
+        comments = api("GET", issue.get("comments_url")) if issue.get("comments_url") else []
+        issue["recent_comments"] = [
+            {"created_at": c.get("created_at"), "body": (c.get("body") or "")[:3500]}
+            for c in comments[-5:]
+        ]
+    except Exception as exc:
+        issue = {"collection_error": f"{type(exc).__name__}: {str(exc)[:300]}"}
+    return tasks, policy, workflows, issue
+
+
+def main():
+    if not REPO or not TOKEN:
+        raise RuntimeError("GITHUB_REPOSITORY and GITHUB_TOKEN are required")
+    now = datetime.now(timezone.utc).astimezone()
+    REPORTS.mkdir(parents=True, exist_ok=True)
+    tasks, policy, workflows, issue = collect()
+    state = read_json(STATE_PATH, {"retried_run_ids": []})
+    prompt = f"""
+AUDIT TIME: {now.isoformat()}
+REPOSITORY: {REPO}
+CANONICAL OPERATING POLICY:
+{policy[:14000]}
+
+CURRENT TASK QUEUE (full task objects):
+{json.dumps(tasks, ensure_ascii=False)[:18000]}
+
+GITHUB ACTIONS WORKFLOW STATES AND RECENT RUNS:
+{json.dumps(workflows, ensure_ascii=False)[:14000]}
+
+FIRST CHART VIDEO ISSUE #11, INCLUDING RECENT COMMENTS:
+{json.dumps(issue, ensure_ascii=False)[:10000]}
+
+RECOVERY HISTORY (do not retry IDs already present):
+{json.dumps(state, ensure_ascii=False)[:4000]}
+
+Audit every objective, task, agent assignment, cadence, workflow health, music chart/rights/render/review/publish stage, separate children's animation schedule, and channel-growth reporting. Verify whether this very hourly supervisor workflow has a recent run and whether its schedule is active. Do not infer that Gemini was invoked from a cron alone. Identify missing files, missing evidence, failed runs, schedule mismatches, stale/duplicate tasks and unsafe release attempts.
+
+Return one JSON object with EXACT keys:
+{{
+ "overall_status":"healthy|attention|blocked",
+ "summary":"concise factual summary",
+ "findings":[{{"severity":"critical|high|medium|low","area":"...","evidence":"...","recommended_action":"..."}}],
+ "retry_run_ids":[integer],
+ "blockers":["..."],
+ "provider_status":"Gemini used or exact fallback/unavailable reason",
+ "next_actions":["..."]
+}}
+
+You may place in retry_run_ids ONLY IDs in the supplied workflow runs whose conclusion is failure or cancelled, and only if evidence indicates a transient infrastructure/provider failure likely to succeed on retry. Never retry this supervisor workflow itself. Never retry a run already in recovery history. Do not retry missing credentials, rights denials, invalid approvals, deterministic code/test failures, or user-permission blockers. Maximum one run per workflow per audit. Never claim that a code defect was repaired merely by recommending a change. Keep the release gates intact. Do not request the owner to repeat instructions.
+"""
+    audit, provider = model_audit(prompt)
+    audit = audit if isinstance(audit, dict) else {}
+    audit["provider_used"] = provider
+    retried = set(state.get("retried_run_ids", []))
+    run_index = {}
+    for filename, wf in workflows.items():
+        if filename not in ALLOWED_RETRY_WORKFLOWS:
+            continue
+        for run in wf.get("runs", []):
+            run_index[str(run.get("id"))] = (filename, run)
+    retry_results = []
+    for raw_id in audit.get("retry_run_ids", [])[:3]:
+        run_id = str(raw_id)
+        candidate = run_index.get(run_id)
+        if not candidate or run_id in retried:
+            continue
+        filename, run = candidate
+        if run.get("conclusion") not in {"failure", "cancelled"}:
+            continue
+        try:
+            api("POST", f"https://api.github.com/repos/{REPO}/actions/runs/{run_id}/rerun-failed-jobs", {})
+            retried.add(run_id)
+            retry_results.append({"run_id": run_id, "workflow": filename, "status": "rerun_failed_jobs_requested", "url": run.get("html_url")})
+        except Exception as exc:
+            retry_results.append({"run_id": run_id, "workflow": filename, "status": "retry_failed", "error": f"{type(exc).__name__}: {str(exc)[:300]}"})
+    state["retried_run_ids"] = sorted(retried)[-100:]
+    state["last_checked_at"] = now.isoformat()
+    state["last_provider"] = provider
+    state["last_status"] = audit.get("overall_status", "attention")
+    STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    STATE_PATH.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
+
+    lines = [
+        "# KoalaTV Gemini Hourly Supervisor",
+        "",
+        f"- Checked: {now.isoformat()}",
+        f"- AI supervisor: {provider}",
+        f"- Overall status: {audit.get('overall_status', 'attention')}",
+        f"- Summary: {audit.get('summary', 'No summary returned')}",
+        "",
+        "## Findings",
+    ]
+    for item in audit.get("findings", []):
+        if isinstance(item, dict):
+            lines.append(f"- [{item.get('severity','unknown')}] {item.get('area','')}: {item.get('evidence','')} — Action: {item.get('recommended_action','')}")
+    lines += ["", "## Automatic recovery attempts"]
+    lines += [f"- Run {x['run_id']} ({x['workflow']}): {x['status']} {x.get('url','')} {x.get('error','')}" for x in retry_results] or ["- No safe transient retry was justified."]
+    lines += ["", "## Blockers"]
+    lines += [f"- {x}" for x in audit.get("blockers", [])] or ["- None reported."]
+    lines += ["", "## Next actions"]
+    lines += [f"- {x}" for x in audit.get("next_actions", [])] or ["- Continue next hourly audit."]
+    if audit.get("provider_fallback_reason"):
+        lines += ["", "## Provider fallback detail", "", audit["provider_fallback_reason"]]
+    report = "\n".join(lines) + "\n"
+    report_path = REPORTS / "koalatv_gemini_hourly_latest.md"
+    report_path.write_text(report, encoding="utf-8")
+    print(json.dumps({
+        "checked_at": now.isoformat(),
+        "provider": provider,
+        "overall_status": audit.get("overall_status"),
+        "findings": audit.get("findings", []),
+        "retry_results": retry_results,
+        "blockers": audit.get("blockers", []),
+        "report": str(report_path.relative_to(ROOT)),
+    }, indent=2, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()
