@@ -52,6 +52,8 @@ def _permission_ok(permission, label, today):
         return False, f"{label}: term_end must be YYYY-MM-DD"
     if permission.get("youtube_sync") is not True:
         return False, f"{label}: YouTube synchronization permission not confirmed"
+    if permission.get("derivative_edits") is not True:
+        return False, f"{label}: derivative/editing permission not confirmed"
     if permission.get("monetization") is not True:
         return False, f"{label}: monetization permission not confirmed"
     if not evidence_path.read_bytes().strip():
