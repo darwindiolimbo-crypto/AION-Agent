@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "scripts/music_lyric_video_pipeline.py"
+      - "scripts/queue_weekly_music.py"
+      - "modules/departments/manager.py"
       - "production/music_lyric_videos/**"
       - "tests/test_music_lyric_video_pipeline.py"
       - ".github/workflows/weekly-music-video-production.yml"
