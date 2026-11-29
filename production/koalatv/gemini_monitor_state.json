@@ -1,6 +1,6 @@
 {
   "retried_run_ids": [],
-  "last_checked_at": "2026-11-29T05:30:38.204742+00:00",
-  "last_provider": "OpenRouter/particle-ai/particle-1:free free fallback",
-  "last_status": "blocked"
+  "last_checked_at": "2026-11-29T05:34:41.822292+00:00",
+  "last_provider": "Deterministic local fallback (hosted AI unavailable)",
+  "last_status": "attention"
 }
