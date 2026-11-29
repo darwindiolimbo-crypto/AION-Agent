@@ -31,7 +31,7 @@ DESCRIPTION = (
     "commercial audio or unlicensed lyrics. Populate production/music_lyric_videos/"
     "weekly_manifest.json with exactly 10 ranked unique tracks per chart, complete source "
     "URLs, audio/lyrics/artwork paths and separate master + composition synchronization "
-    "permission records. Run the renderer only for entries that pass all checks. If any "
+    "permission records. Build Clipchamp edit packages only for entries that pass all checks; never render locally. If any "
     "asset or permission is missing, mark that track BLOCKED and report the exact count; "
     "never claim 20 renders unless 20 MP4s pass FFprobe. Hand rendered assets only to "
     "youtube_publisher for independent approval; music agents never upload or publish. "
@@ -60,8 +60,11 @@ def main():
             "music_chart_researcher",
             "music_rights_clearance",
             "lyric_video_producer",
+            "youtube_account_manager",
+            "youtube_publisher",
         ],
         "cadence": "weekly",
+        "schedule": "Monday 08:30 Asia/Manila assignment; 09:00 Clipchamp package build; Account Manager and Publisher review via hourly cloud worker.",
         "week_key": week_key,
         "description": DESCRIPTION,
         "status": "pending",
