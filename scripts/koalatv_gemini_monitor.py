@@ -151,7 +151,23 @@ def model_audit(prompt):
             return report, provider
         except Exception as exc:
             errors.append(f"OpenRouter free fallback failed: {type(exc).__name__}: {str(exc)[:400]}")
-    raise RuntimeError("; ".join(errors))
+    # Continue deterministic hourly checks even when hosted AI providers
+    # cannot return a completion. This is NOT Gemini execution and must be
+    # labeled honestly in the report.
+    return {
+        "overall_status": "attention",
+        "summary": "Hosted AI providers unavailable; deterministic local checks completed. Gemini analysis did not run.",
+        "findings": [{
+            "severity": "high",
+            "area": "AI provider availability",
+            "evidence": "; ".join(errors),
+            "recommended_action": "Configure a valid GEMINI_API_KEY (or GOOGLE_API_KEY) secret and verify the free fallback route. Do not report Gemini as active until a Gemini request succeeds."
+        }],
+        "retry_run_ids": [],
+        "blockers": errors,
+        "provider_fallback_reason": "; ".join(errors),
+        "next_actions": ["Continue collecting workflow, task, rights and release-gate evidence hourly.", "Restore Gemini credentials or a functioning free AI fallback."]
+    }, "Deterministic local fallback (hosted AI unavailable)"
 
 
 def collect():
