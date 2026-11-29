@@ -68,7 +68,7 @@ class MusicLyricPipelineTests(unittest.TestCase):
         self.assertIn("PlayResX: 1920", ass)
 
     def test_ass_escape_protects_format_control_characters(self):
-        escaped = pipeline._ass_escape("{line}\\nnext")
+        escaped = pipeline._ass_escape("{line}\nnext")
         self.assertIn("\\{line\\}", escaped)
         self.assertIn("\\N", escaped)
 
