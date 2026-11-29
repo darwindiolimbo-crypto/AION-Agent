@@ -33,7 +33,7 @@ class GeminiAutonomyInjectionTests(unittest.TestCase):
         self.assertIn("coordinate available agents", source)
         self.assertIn("verify real outcomes", source)
         self.assertIn("record lessons", source)
-        self.assertIn("Ask the owner only", source)
+        self.assertIn("Ask only for genuinely missing information", source)
 
 
 if __name__ == "__main__":
