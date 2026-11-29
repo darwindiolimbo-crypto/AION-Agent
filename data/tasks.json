@@ -26,8 +26,9 @@
       "audience_growth_agent",
       "child_safety_reviewer"
     ],
-    "execution_mode": "independent_specialist_calls_then_synthesis",
-    "last_instruction": "Execute P0 remediation even while status is failed_release; preserve prior release history and require full QC before any replacement upload."
+    "execution_mode": "live_brain_retrieval_then_independent_specialist_calls_then_synthesis",
+    "last_instruction": "P0: Execute failed-release remediation autonomously. Before EVERY specialist call and every revision, read live canonical memory/KOALATV_AUTONOMOUS_OPERATING_POLICY.md and memory/AION_AUTONOMOUS_OPERATING_STANDARD.md from the checked-out repository; inspect available story bank/history and failed-release evidence. If required brain files are missing/unreadable, stop prompt generation and report exact blocker. Do not ask owner to invent creative direction. Independently compare original concepts and select the strongest for child clarity, originality, comedy, visual cause-and-effect, warmth, feasibility and replay value. Episode 3 Honey Heist is cinematography reference only; do not reuse honey theft, bees, hive, chase or gag. Deliver one original Episode 2 with exactly four connected scenes, setup→escalation→surprising harmless payoff→reaction, demonstrated lesson, generator-ready master prompt, scene prompts, narration, sound cues, negative prompt, long-form and distinct 9:16 Shorts adaptation notes. Each specialist submits a role-specific deliverable; synthesis resolves conflicts. Preserve failed upload IDs/history; no replacement upload until actual MP4 inspection and four independent hash-bound reviews pass. Free-only; no charges; never fabricate execution or approvals.",
+    "innovation_standard": "brain_first_originality_led_autonomous_decision"
   },
   {
     "id": 3,
