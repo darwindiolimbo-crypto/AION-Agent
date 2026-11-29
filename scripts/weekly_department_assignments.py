@@ -75,12 +75,16 @@ The Account Manager is the primary owner of KoalaTV channel management and genui
 Use the latest verified hourly supervisor report included in task context to establish the actual baseline. If no report or metrics are available, state exactly which authorization/data is missing; never invent subscribers, visitors, viewers, views, retention, watch time, or conversion.
 
 Deliver a 7-day plan and report with:
-- current subscriber count, channel views, public video count, views, watch time, average view duration, subscribers gained/lost, top videos, and traffic sources where available;
-- comparison against previous 7 days and the target pace toward the existing 30-day ambitious goal of 10,000–15,000 genuine net new subscribers (never present as guaranteed);
+- current subscriber count, public video count, views, unique viewers, returning viewers, watch time, average view duration, impressions, impression click-through rate, likes, shares, comments, subscribers gained/lost, top videos, and traffic sources where available;
+- separate subscribed viewers from non-subscribed viewers wherever YouTube Analytics exposes the breakdown; do not call non-viewers "viewers" or invent individual identities;
+- compare the latest 7 complete days with the previous 7 days, track daily/weekly changes, and measure progress toward the existing 30-day ambitious goal of 10,000–15,000 genuine net new subscribers (never present as guaranteed);
+- make the main objective measurable growth in genuine viewers, subscribers, likes, shares, returning viewers and watch time; improve impressions-to-views conversion without clickbait or engagement manipulation;
 - one measurable daily action with owner, due date, output, KPI, and evidence;
 - channel-page, playlist, metadata, thumbnails, retention, Shorts, and release-time improvements;
+- prepare video recommendation strategy for existing/subscribed viewers and new/non-subscribed audiences: relevant topics, strong openings, playlists/end screens, clear titles/thumbnails and audience-specific packaging; never claim we can force YouTube recommendations;
 - viewer feedback and comment-care priorities; draft next-video suggestion requests after every verified upload;
-- draft-only Community posts and collaboration approaches for exact human approval.
+- draft-only Community posts and collaboration approaches for exact human approval;
+- prepare one respectful support request stating KoalaTV is a new/small channel, its verified status and growth objectives, with specific questions about discovery, recommendations and analytics. Use official YouTube Help Community, Send feedback or @TeamYouTube; use Creator Support chat only if eligible. For API-specific technical issues use the YouTube API Issue Tracker. Do not invent a general support email, send bulk email or contact unrelated staff.
 
 Account Manager owns channel management, comments, moderation recommendations, analytics and growth. Publisher alone uploads. Do not buy/fake engagement, spam, scrape individual viewers, send unsolicited DMs, or publish/comment/change settings without explicit approval. YouTube does not reveal individual visitor identities; report aggregate unique viewers and traffic sources only where Analytics exposes them.
 
