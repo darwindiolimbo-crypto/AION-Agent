@@ -4,6 +4,7 @@ Writes reviewable reports only; never executes commands or edits source files.
 import json
 import os
 from pathlib import Path
+from datetime import timezone, timedelta
 
 from modules.brain.router import ask, provider_allowed
 from modules.time_config import utc_now, iso_utc
@@ -30,15 +31,28 @@ def save_tasks(tasks):
 
 
 def make_prompt(task_id, description):
+    current_utc = utc_now()
+    current_manila = current_utc.astimezone(timezone(timedelta(hours=8)))
+    date_context = f"Current date: {current_manila.strftime('%Y-%m-%d')} Asia/Manila; UTC timestamp: {iso_utc(current_utc)}"
     return f"""AION CLOUD WORKER — TASK #{task_id}
+{date_context}
 
 TASK:
 {description}
 
 CONTEXT:
+{date_context}
 Private AION-Agent repository. You have only the task description and general
 context; do not claim to inspect repository files, edit code, run tests,
-access accounts, upload or publish anything.
+access accounts, upload or publish anything. Never invent subscriber analytics,
+dates, campaign progress, results, or claim a task is executed if only planned.
+For the Account Manager daily growth task, generate a fresh DAILY ACTION BRIEF:
+1. Use the exact date above; do not substitute historical or future dates.
+2. Label analytics baseline UNAVAILABLE until actual account data is supplied.
+3. Give 3-5 prioritized growth actions today, each with supporting agent, deliverable, and measurable verification.
+4. Include content/Shorts ideas and promotional/community drafts, clearly marked NOT POSTED.
+5. Include target pace arithmetic for 10k/15k over 30 days (about 334/500 subscribers per day), not as a forecast.
+6. List blockers and separate planned, completed in this report, and external actions not executed.
 
 DELIVERABLE:
 Create concrete Markdown work. For implementation tasks: prioritized plan,
