@@ -32,12 +32,10 @@
     ],
     "schedule": "Monday 08:30 Asia/Manila assignment; 09:00 Clipchamp handoff package; Account Manager and Publisher review through weekly queue.",
     "description": "WEEKLY MUSIC LYRIC VIDEO PIPELINE — Target 20 distinct videos per ISO week: 10 dated Philippines chart entries and 10 dated global chart entries. Preferred sources: Billboard Philippines Top Philippine Songs or Official Philippines Chart (PRM/IFPI), and Billboard Global 200. Record publisher, chart week/date, rank, artist, title and source URL. Deduplicate and replace overlaps with the next eligible ranked entry; never invent chart data. Search lyrics only at official artist, publisher, label or licensed sources; record URLs, but do not copy full copyrighted lyrics into reports. Public lyric pages are not licenses. Rights Clearance must verify written permission for BOTH master recording and composition/lyrics synchronization, YouTube territory, term and monetization scope. Block uncleared tracks. lyric_video_producer must use Microsoft Clipchamp free online editor only (https://app.clipchamp.com/); no FFmpeg renderer, local video editor, AI video generator, paid editor, premium stock or paid export. Prepare a Clipchamp-ready package from rights-holder/user-supplied audio, timed LRC lyrics, artwork and written permission evidence in production/music_lyric_videos/assets/: timeline CSV, timed lyric sheet, asset map, edit instructions, thumbnail brief and visible © KoalaTV 2026 watermark. If unattended browser control or an authorized signed-in Clipchamp session is unavailable, mark actual editing/export BLOCKED and deliver the ready-to-edit package; never claim an MP4 exists. youtube_account_manager coordinates weekly releases, tracks channel KPIs and prepares approval-gated promotion drafts after Publisher confirms a successful upload. youtube_publisher independently reviews rights evidence, actual Clipchamp export, watermark, exact file, metadata and all required approvals; Publisher alone may upload after all gates pass. Report chart research, rights, edit package, actual export, Publisher review, upload and public visibility as separate verified stages.",
-    "status": "review_required",
+    "status": "pending",
     "cadence": "weekly",
     "created": "2026-11-29T00:00:00Z",
-    "week_key": "2026-W48",
-    "processed_at": "2026-11-29T01:16:26.876345Z",
-    "report": "reports/task_4_20261129T011626Z.md"
+    "week_key": "2026-W48"
   },
   {
     "id": 5,
