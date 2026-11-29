@@ -127,6 +127,21 @@ def _request(method, endpoint, params=None, body=None):
     raise RuntimeError("YouTube API authorization failed after token refresh.")
 
 
+def _open_with_refresh(url, data, method, headers, timeout):
+    """Open an OAuth-protected request, refreshing and retrying once on 401."""
+    for attempt in range(2):
+        request_headers = dict(headers)
+        request_headers["Authorization"] = "Bearer " + _token(force_refresh=bool(attempt))
+        req = urllib.request.Request(url, data=data, method=method, headers=request_headers)
+        try:
+            return urllib.request.urlopen(req, timeout=timeout)
+        except urllib.error.HTTPError as exc:
+            if exc.code == 401 and attempt == 0:
+                continue
+            raise
+    raise RuntimeError("YouTube authorization failed after token refresh.")
+
+
 def channel_summary(department="youtube_account_manager"):
     perms = _department_permissions(department)
     if "channel_read" not in perms.get("read", []):
@@ -291,19 +306,16 @@ def upload_video_file(file_path, title, description="", category_id="22",
         "uploadType": "resumable",
         "part": "snippet,status",
     })
-    initiate = urllib.request.Request(
-        initiate_url,
-        data=json.dumps(metadata).encode("utf-8"),
-        method="POST",
-        headers={
-            "Authorization": "Bearer " + _token(),
-            "Content-Type": "application/json; charset=UTF-8",
-            "X-Upload-Content-Type": mime_type,
-            "X-Upload-Content-Length": str(file_size),
-        },
-    )
+    initiate_headers = {
+        "Content-Type": "application/json; charset=UTF-8",
+        "X-Upload-Content-Type": mime_type,
+        "X-Upload-Content-Length": str(file_size),
+    }
     try:
-        with urllib.request.urlopen(initiate, timeout=30) as response:
+        with _open_with_refresh(
+            initiate_url, json.dumps(metadata).encode("utf-8"), "POST",
+            initiate_headers, 30
+        ) as response:
             upload_url = response.headers.get("Location")
     except urllib.error.HTTPError as exc:
         detail = exc.read().decode("utf-8", errors="replace")[:1200]
@@ -425,18 +437,15 @@ def upload_thumbnail_file(video_id, thumbnail_path, approval, video_path,
     if not path.is_file() or path.stat().st_size <= 0:
         raise FileNotFoundError("Approved thumbnail image is missing.")
     url = UPLOAD_API + "/thumbnails/set?" + urllib.parse.urlencode({"videoId": video_id})
-    req = urllib.request.Request(
-        url, data=path.read_bytes(), method="POST",
-        headers={
-            "Authorization": "Bearer " + _token(),
-            "Content-Type": mimetypes.guess_type(path.name)[0] or "image/jpeg",
-            "Content-Length": str(path.stat().st_size),
-        },
-    )
+    headers = {
+        "Content-Type": mimetypes.guess_type(path.name)[0] or "image/jpeg",
+        "Content-Length": str(path.stat().st_size),
+    }
     try:
-        with urllib.request.urlopen(req, timeout=60) as response:
+        with _open_with_refresh(url, path.read_bytes(), "POST", headers, 60) as response:
             raw = response.read()
             return json.loads(raw) if raw else {}
     except urllib.error.HTTPError as exc:
         detail = exc.read().decode("utf-8", errors="replace")[:1000]
         raise RuntimeError(f"YouTube thumbnail upload {exc.code}: {detail}") from exc
+
