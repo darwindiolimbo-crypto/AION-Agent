@@ -40,6 +40,7 @@ jobs:
       - name: Validate supervisor scripts
         run: |
           python -m py_compile scripts/koalatv_supervisor.py scripts/koalatv_gemini_monitor.py koalatv_cloud_pipeline.py modules/departments/local_ai_review.py
+          python tests/test_gemini_monitor_autonomy_injection.py
 
       - name: Audit releases and account metrics
         id: baseline
