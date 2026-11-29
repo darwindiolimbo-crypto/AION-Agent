@@ -142,12 +142,58 @@ def koala(d,cx,cy):
 def prop(d,kind,x,y):
     if kind=="banana":
         d.arc((x-80,y-55,x+80,y+75),195,345,fill="#F5C842",width=38)
-    elif kind=="hat":
+    elif kind in {"hat","scarecrow-hat"}:
         d.ellipse((x-100,y+10,x+100,y+50),fill="#E66D6D")
         d.pieslice((x-72,y-90,x+72,y+50),180,360,fill="#F3B84A")
+        if kind=="scarecrow-hat":
+            for dx in (-65,-35,35,65):
+                d.line((x+dx,y+25,x+dx*1.35,y+75),fill="#C99A55",width=5)
     elif kind=="bubbles":
         for dx,dy,r in [(-65,0,38),(20,-70,52),(90,35,28),(-5,65,22)]:
             d.ellipse((x+dx-r,y+dy-r,x+dx+r,y+dy+r),fill="#C8F2FF",outline="white",width=6)
+    elif kind in {"shoes"}:
+        for dx in (-55,55):
+            d.ellipse((x+dx-55,y-15,x+dx+55,y+55),fill="#E66D6D",outline="#8D4550",width=5)
+            for n in range(3):
+                d.line((x+dx-18,y+5+n*12,x+dx+18,y+5+n*12),fill="white",width=4)
+    elif kind=="paper-plane":
+        d.polygon([(x-100,y+15),(x+100,y-45),(x+25,y+65),(x+5,y+20)],fill="#F4F4F4",outline="#526A8A")
+        d.line((x-100,y+15,x+5,y+20),fill="#526A8A",width=4)
+    elif kind=="shadow":
+        d.ellipse((x-80,y-35,x+80,y+45),fill="#56616C")
+        d.ellipse((x-75,y-95,x-5,y-25),fill="#56616C")
+        d.ellipse((x+5,y-95,x+75,y-25),fill="#56616C")
+    elif kind=="paint":
+        d.ellipse((x-85,y-65,x+85,y+65),fill="#F5D9A8",outline="#8A7556",width=5)
+        for dx,dy,c in [(-40,-20,"#E85D65"),(5,-35,"#4A9DD6"),(45,0,"#F0C64E"),(-15,25,"#64A86C")]:
+            d.ellipse((x+dx-15,y+dy-15,x+dx+15,y+dy+15),fill=c)
+    elif kind=="flags":
+        for dx,c in [(-65,"#E86A6A"),(0,"#5A9FD6"),(65,"#F0C64E")]:
+            d.line((x+dx,y-85,x+dx,y+80),fill="#806C54",width=5)
+            d.polygon([(x+dx,y-80),(x+dx+55,y-60),(x+dx,y-35)],fill=c)
+    elif kind=="pancake":
+        for dy in (20,-5,-30):
+            d.ellipse((x-90,y+dy-20,x+90,y+dy+25),fill="#E8B96D",outline="#A9783C",width=4)
+        d.arc((x-50,y-50,x+50,y+35),190,330,fill="#A45C37",width=7)
+    elif kind=="umbrella":
+        d.pieslice((x-100,y-100,x+100,y+100),180,360,fill="#E66D6D",outline="#8D4550")
+        d.line((x,y,x,y+110),fill="#806C54",width=7)
+        d.arc((x-20,y+85,x+25,y+130),0,180,fill="#806C54",width=6)
+    elif kind=="book":
+        d.rounded_rectangle((x-105,y-80,x+105,y+80),radius=12,fill="#5A9FD6",outline="#345B7C",width=5)
+        d.line((x,y-75,x,y+75),fill="white",width=6)
+        d.line((x-75,y-35,x-20,y-35),fill="white",width=4)
+        d.line((x+20,y-35,x+75,y-35),fill="white",width=4)
+    elif kind=="kite":
+        d.polygon([(x,y-100),(x+80,y),(x,y+100),(x-80,y)],fill="#F0C64E",outline="#9B7130")
+        d.line((x,y-100,x,y+100),fill="#9B7130",width=4)
+        d.line((x-80,y,x+80,y),fill="#9B7130",width=4)
+        d.line((x,y+100,x+45,y+150,x+5,y+185),fill="#806C54",width=4)
+    elif kind=="sock-puppet":
+        d.rounded_rectangle((x-55,y-95,x+55,y+105),radius=45,fill="#D97AA4",outline="#8E4B6A",width=5)
+        d.ellipse((x-25,y-25,x-10,y-10),fill="#303A42")
+        d.ellipse((x+10,y-25,x+25,y-10),fill="#303A42")
+        d.arc((x-25,y-5,x+25,y+35),0,180,fill="#303A42",width=5)
     else:
         d.ellipse((x-72,y-48,x+72,y+92),fill="#E94F63",outline="#A52E42",width=5)
         d.polygon([(x-42,y-42),(x-15,y-90),(x+2,y-45),(x+40,y-88),(x+38,y-35)],fill="#55A85B")
