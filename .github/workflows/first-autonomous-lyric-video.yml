@@ -47,8 +47,8 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install free transcription and artwork dependencies
-        run: python -m pip install --upgrade pip faster-whisper Pillow
-      - name: Agent discovers source, verifies CC0 checksum, transcribes, and renders
+        run: python -m pip install --upgrade pip Pillow
+      - name: Agent discovers source, verifies CC0 checksum, prepares timed lyrics, and renders
         run: python scripts/produce_first_lyric_video.py --output-dir artifacts/first_music_video
       - name: Upload verified first-video package
         uses: actions/upload-artifact@v4
