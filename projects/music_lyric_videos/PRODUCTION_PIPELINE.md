@@ -9,7 +9,7 @@
 - The hourly AION text worker does not execute music tasks; the dedicated Actions workflow performs the production steps.
 
 ## First autonomous test
-See AUTONOMOUS_PRODUCTION.md. The first test uses the CC0 recording of Auld Lang Syne by Bautsch and its public-domain traditional composition. The agent downloads and checksum-verifies the recording, transcribes it using the free faster-whisper model, creates timed LRC/SRT, generates original artwork, renders a 1080×1920 MP4 in the GitHub-hosted runner, and validates the result. No user-supplied files, Clipchamp session, paid API or local device are needed.
+See AUTONOMOUS_PRODUCTION.md. The first test uses the CC0 recording of Auld Lang Syne by Bautsch and its public-domain traditional composition. The agent downloads and checksum-verifies the recording, uses the Commons timed-text source to create duration-normalized LRC/SRT, generates original artwork, renders a 1080×1920 MP4 in the GitHub-hosted runner, and validates the result. No user-supplied files, Clipchamp session, paid API or local device are needed.
 
 The first test is not a chart entry and does not count toward the weekly 10 Philippines + 10 Global target.
 
