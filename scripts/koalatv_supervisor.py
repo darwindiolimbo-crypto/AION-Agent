@@ -84,6 +84,49 @@ def _dispatch_production(reason, now):
     return {"status": "dispatched", "reason": reason, "at": now.isoformat()}
 
 
+
+def _dispatch_worker(reason, now):
+    repo = os.getenv("GITHUB_REPOSITORY", "")
+    token = os.getenv("GITHUB_TOKEN", "")
+    if not repo or not token:
+        return {"status": "blocked", "reason": "GITHUB_REPOSITORY or GITHUB_TOKEN unavailable"}
+    state = _read_json(STATE, {})
+    last = state.get("last_worker_dispatch")
+    if last:
+        try:
+            previous = datetime.fromisoformat(last)
+            if now - previous < timedelta(hours=3):
+                return {"status": "cooldown", "last_dispatch": last}
+        except ValueError:
+            pass
+    api = f"https://api.github.com/repos/{repo}/actions/workflows/aion-cloud-worker.yml/runs?per_page=10"
+    req = urllib.request.Request(api, headers={
+        "Authorization": f"Bearer {token}",
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+    })
+    with urllib.request.urlopen(req, timeout=30) as response:
+        runs = json.loads(response.read().decode("utf-8")).get("workflow_runs", [])
+    active = [r for r in runs if r.get("status") in {"queued", "in_progress"}]
+    if active:
+        return {"status": "already_running", "run_id": active[0].get("id")}
+    url = f"https://api.github.com/repos/{repo}/actions/workflows/aion-cloud-worker.yml/dispatches"
+    body = json.dumps({"ref": "main"}).encode()
+    dispatch = urllib.request.Request(url, data=body, method="POST", headers={
+        "Authorization": f"Bearer {token}",
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json",
+        "X-GitHub-Api-Version": "2022-11-28",
+    })
+    with urllib.request.urlopen(dispatch, timeout=30) as response:
+        if response.status not in (201, 204):
+            raise RuntimeError(f"AION worker dispatch returned HTTP {response.status}")
+    state["last_worker_dispatch"] = now.isoformat()
+    state["last_worker_reason"] = reason
+    OUT.mkdir(parents=True, exist_ok=True)
+    STATE.write_text(json.dumps(state, indent=2) + "\\n", encoding="utf-8")
+    return {"status": "dispatched", "reason": reason, "at": now.isoformat()}
+
 def _episode_id(day, slot):
     return f"{day.isoformat()}-E{slot}"
 
@@ -172,6 +215,32 @@ def main():
         ]
         for item in verified:
             lines.append(f"- {item['episode_id']}: {item['url']}")
+        # Audit this week's department assignments after the hourly task worker has had time to run.
+        task_file = ROOT / "data" / "tasks.json"
+        tasks = _read_json(task_file, [])
+        week_key = f"{now.isocalendar().year}-W{now.isocalendar().week:02d}"
+        weekly_tasks = [
+            {"id": t.get("id"), "department": t.get("department"), "status": t.get("status"), "assignment_key": t.get("assignment_key")}
+            for t in tasks if t.get("week_key") == week_key and t.get("schedule") == "weekly"
+        ]
+        pending_weekly = [t for t in weekly_tasks if t.get("status") == "pending"]
+        lines += ["", "## Weekly department assignment audit", "",
+                  f"- ISO week: {week_key}",
+                  f"- Assigned tasks: {len(weekly_tasks)}",
+                  f"- Still pending: {len(pending_weekly)}"]
+        for task in weekly_tasks:
+            lines.append(f"- Task #{task.get('id')} ({task.get('department')}): {task.get('status')}")
+        worker_recovery = None
+        if pending_weekly:
+            try:
+                worker_recovery = _dispatch_worker("pending weekly department tasks", now)
+            except Exception as exc:
+                worker_recovery = {"status": "dispatch_failed", "error": f"{type(exc).__name__}: {str(exc)[:500]}"}
+        if pending_weekly:
+            lines.append(f"- Worker recovery: {json.dumps(worker_recovery, ensure_ascii=False)}")
+        else:
+            lines.append("- No pending weekly assignments.")
+
         analytics = None
         start = (now.date() - timedelta(days=7)).isoformat()
         end = (now.date() - timedelta(days=1)).isoformat()
@@ -228,6 +297,8 @@ def main():
             "missing_episodes": missing,
             "analytics_period": [start, end],
             "production_recovery": dispatch,
+            "weekly_assignments": weekly_tasks,
+            "worker_recovery": worker_recovery,
         }
 
     report_path = REPORTS / "koalatv_hourly_supervisor_latest.md"
