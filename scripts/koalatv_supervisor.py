@@ -142,6 +142,29 @@ def main():
         "- Production target: two episodes daily (08:00 and 18:00)",
         "",
     ]
+    tasks = _read_json(ROOT / "data" / "tasks.json", [])
+    week_key = f"{now.isocalendar().year}-W{now.isocalendar().week:02d}"
+    weekly_tasks = [
+        {"id": t.get("id"), "department": t.get("department"), "status": t.get("status"), "assignment_key": t.get("assignment_key")}
+        for t in tasks if t.get("week_key") == week_key and t.get("schedule") == "weekly"
+    ]
+    pending_weekly = [t for t in weekly_tasks if t.get("status") == "pending"]
+    lines += ["## Weekly department assignment audit", "",
+              f"- ISO week: {week_key}",
+              f"- Assigned tasks: {len(weekly_tasks)}",
+              f"- Still pending: {len(pending_weekly)}"]
+    for task in weekly_tasks:
+        lines.append(f"- Task #{task.get('id')} ({task.get('department')}): {task.get('status')}")
+    worker_recovery = None
+    if pending_weekly:
+        try:
+            worker_recovery = _dispatch_worker("pending weekly department tasks", now)
+        except Exception as exc:
+            worker_recovery = {"status": "dispatch_failed", "error": f"{type(exc).__name__}: {str(exc)[:500]}"}
+        lines.append(f"- Worker recovery: {json.dumps(worker_recovery, ensure_ascii=False)}")
+    else:
+        lines.append("- No pending weekly assignments.")
+    lines.append("")
     missing_secrets = _write_credentials()
     if missing_secrets:
         lines += [
@@ -151,7 +174,7 @@ def main():
             "No YouTube API calls or production retry were attempted. Add the secrets privately; never paste them into a chat.",
             "",
         ]
-        result = {"checked_at": now.isoformat(), "status": "blocked_missing_youtube_secrets", "missing_secrets": missing_secrets}
+        result = {"checked_at": now.isoformat(), "status": "blocked_missing_youtube_secrets", "missing_secrets": missing_secrets, "weekly_assignments": weekly_tasks, "worker_recovery": worker_recovery}
     else:
         from modules.departments.youtube_ops import (
             channel_summary, recent_uploads, verify_public_video, analytics_report,
@@ -215,32 +238,7 @@ def main():
         ]
         for item in verified:
             lines.append(f"- {item['episode_id']}: {item['url']}")
-        # Audit this week's department assignments after the hourly task worker has had time to run.
-        task_file = ROOT / "data" / "tasks.json"
-        tasks = _read_json(task_file, [])
-        week_key = f"{now.isocalendar().year}-W{now.isocalendar().week:02d}"
-        weekly_tasks = [
-            {"id": t.get("id"), "department": t.get("department"), "status": t.get("status"), "assignment_key": t.get("assignment_key")}
-            for t in tasks if t.get("week_key") == week_key and t.get("schedule") == "weekly"
-        ]
-        pending_weekly = [t for t in weekly_tasks if t.get("status") == "pending"]
-        lines += ["", "## Weekly department assignment audit", "",
-                  f"- ISO week: {week_key}",
-                  f"- Assigned tasks: {len(weekly_tasks)}",
-                  f"- Still pending: {len(pending_weekly)}"]
-        for task in weekly_tasks:
-            lines.append(f"- Task #{task.get('id')} ({task.get('department')}): {task.get('status')}")
-        worker_recovery = None
-        if pending_weekly:
-            try:
-                worker_recovery = _dispatch_worker("pending weekly department tasks", now)
-            except Exception as exc:
-                worker_recovery = {"status": "dispatch_failed", "error": f"{type(exc).__name__}: {str(exc)[:500]}"}
-        if pending_weekly:
-            lines.append(f"- Worker recovery: {json.dumps(worker_recovery, ensure_ascii=False)}")
-        else:
-            lines.append("- No pending weekly assignments.")
-
+        # Weekly assignment status is reported even when YouTube authorization is missing.
         analytics = None
         start = (now.date() - timedelta(days=7)).isoformat()
         end = (now.date() - timedelta(days=1)).isoformat()
