@@ -1,6 +1,6 @@
 # KoalaTV Hourly Supervisor Audit
 
-- Checked: 2026-11-29T13:25:15.650362+08:00
+- Checked: 2026-11-29T13:26:43.032385+08:00
 - Timezone: Asia/Manila
 - Production target: two episodes daily (08:00 and 18:00)
 - Growth objective: genuine viewers, subscribers, likes, shares, watch time and returning audience
@@ -17,7 +17,7 @@
 
 - Channel: KoalaTV
 - Subscribers: 37
-- Lifetime channel views: 5743
+- Lifetime channel views: 5756
 - Public video count: 21
 - Recent uploads scanned: 24
 
@@ -49,4 +49,4 @@
 
 ## Automatic recovery
 
-- {"status": "dispatched", "reason": "missing scheduled episode(s): 2026-11-29-E1, 2026-11-28-E1, 2026-11-28-E2, 2026-11-27-E1, 2026-11-27-E2, 2026-11-26-E1, 2026-11-26-E2, 2026-11-25-E1, 2026-11-25-E2, 2026-11-24-E1, 2026-11-24-E2, 2026-11-23-E1, 2026-11-23-E2", "at": "2026-11-29T13:25:15.650362+08:00"}
+- {"status": "cooldown", "last_dispatch": "2026-11-29T13:25:15.650362+08:00"}
