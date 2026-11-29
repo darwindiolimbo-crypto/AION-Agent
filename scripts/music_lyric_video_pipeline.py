@@ -7,14 +7,17 @@ import json
 import re
 import shutil
 import subprocess
+import sys
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
 
-from modules.av_sync import inspect_av
-
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from modules.av_sync import inspect_av
 BASE = ROOT / "production" / "music_lyric_videos"
 MANIFEST = BASE / "weekly_manifest.json"
 ASSETS = BASE / "assets"
