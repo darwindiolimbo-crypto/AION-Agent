@@ -174,12 +174,54 @@ def save_story_bank(task, result):
 
 
 
+def load_episode2_brain_context():
+    """Read canonical project memory from the checked-out repository before any Episode 2 prompt."""
+    required = [
+        ROOT / "memory" / "KOALATV_AUTONOMOUS_OPERATING_POLICY.md",
+        ROOT / "memory" / "AION_AUTONOMOUS_OPERATING_STANDARD.md",
+    ]
+    sections = []
+    for path in required:
+        if not path.is_file():
+            raise RuntimeError(f"MANDATORY BRAIN FILE MISSING; no prompt may be generated: {path.relative_to(ROOT)}")
+        content = path.read_text(encoding="utf-8").strip()
+        if not content:
+            raise RuntimeError(f"MANDATORY BRAIN FILE EMPTY; no prompt may be generated: {path.relative_to(ROOT)}")
+        sections.append(f"\n===== CANONICAL MEMORY: {path.relative_to(ROOT)} =====\n{content}")
+
+    optional = [
+        ROOT / "production" / "koalatv" / "story_bank.json",
+        ROOT / "production" / "koalatv" / "story_history.json",
+        REPORTS / "task_2_20261129T011525Z.md",
+    ]
+    for path in optional:
+        if path.is_file():
+            sections.append(f"\n===== PROJECT HISTORY: {path.relative_to(ROOT)} =====\n{path.read_text(encoding='utf-8').strip()}")
+    return "\n".join(sections)
+
+
 def run_independent_specialists(task_id, description, task):
     """Invoke each assigned specialist in a separate provider request and preserve every response."""
     from modules.departments.manager import BOT_INSTRUCTIONS
     assigned = task.get("assigned_agents", [])
     if not assigned:
         raise RuntimeError("Independent-agent task has no assigned_agents list.")
+    # Brain retrieval is a hard prerequisite, not a generic prompt summary.
+    brain_context = load_episode2_brain_context()
+    innovation_directive = """INNOVATION AND CREATIVE OWNERSHIP:
+Do not wait for the owner to invent the story, moral, joke, prop or camera plan.
+Think independently, compare multiple genuinely different concepts internally,
+and choose the strongest original idea using child comprehension, comedic
+surprise, visual clarity, emotional warmth, production feasibility and replay
+value. Do not imitate Episode 3's honey theft/chase, bees, hive, or its punchline.
+Use Episode 3 only as a cinematography-quality reference (dynamic framing,
+precise timing, coherent multi-shot action). Make Episode 2 recognizably part
+of KoalaTV through the canonical koala character and series identity, while
+making its premise, comedic mechanism, prop, escalation and payoff distinct.
+Challenge weak ideas; explain why the selected approach is stronger. Build
+humor from character behavior and visual cause-and-effect, not random chaos.
+The lesson must be demonstrated by the koala's choice and consequence, never
+tacked on as a lecture. Deliver generator-ready detail, not vague advice."""
     outputs = []
     for role in assigned:
         guidance = BOT_INSTRUCTIONS.get(role)
@@ -191,19 +233,17 @@ TASK #{task_id}: {description}
 CANONICAL ROLE INSTRUCTION:
 {guidance}
 
-PROJECT MEMORY:
-Read and follow memory/KOALATV_AUTONOMOUS_OPERATING_POLICY.md and
-memory/AION_AUTONOMOUS_OPERATING_STANDARD.md as injected project requirements:
-consistent mischievous baby koala; original child-safe comedy; clear setup,
-escalation, ridiculous harmless payoff, reaction, and meaningful lesson;
-exactly four connected scenes within one episode. Do not create four episodes.
+CANONICAL BRAIN — RETRIEVED FROM THE CHECKED-OUT REPOSITORY BEFORE THIS CALL:
+{brain_context}
+
+MANDATORY CREATIVE STANDARD:
+{innovation_directive}
 
 Episode 2 remediation: create a genuinely new coherent story, not an Episode 3
-copy. Episode 3 reference style may inform visual continuity and energetic
-cinematography only. Keep character, setting, props, lighting and screen
-direction consistent. Give actionable scene-level details, narration and
-sound cues. No unsafe imitation, copyrighted characters/music, or unsupported
-claims about assets/rendering/review/upload.
+copy. Episode 3 reference style may inform cinematography only. Keep character,
+setting, props, lighting and screen direction consistent. Give actionable
+scene-level details, narration and sound cues. No unsafe imitation, copyrighted
+characters/music, or unsupported claims about assets/rendering/review/upload.
 
 Your assignment is ONLY your specialist responsibility. State assumptions,
 specific deliverables, risks, and concrete recommendations. Do not impersonate
@@ -216,6 +256,17 @@ other agents or claim their work is complete.
         print(f"AION: independent specialist completed: {role}", flush=True)
 
     synthesis_prompt = f"""AION STORY ROOM — INDEPENDENT SYNTHESIS
+You must use the same canonical brain context retrieved before specialist
+execution. Do not overwrite canon; record any proposed memory improvement
+separately for later review. Make a creative decision, do not ask the owner
+to choose between concepts.
+
+CANONICAL BRAIN:
+{brain_context}
+
+INNOVATION STANDARD:
+{innovation_directive}
+
 Combine the actual specialist submissions below into one production-ready
 Episode 2 remediation package. Resolve contradictions explicitly. Preserve
 strong creative ideas; reject unsafe, incoherent, derivative or technically
