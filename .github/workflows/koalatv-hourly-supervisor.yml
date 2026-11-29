@@ -1,0 +1,64 @@
+name: KoalaTV Hourly Supervisor
+
+on:
+  schedule:
+    # Every hour at :17 Manila time (UTC is also :17 because Manila is UTC+8).
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: koalatv-hourly-supervisor
+  cancel-in-progress: false
+
+jobs:
+  audit-and-recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out AION
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Audit KoalaTV releases and Account Manager metrics
+        env:
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          YOUTUBE_OAUTH_CLIENT_JSON: ${{ secrets.YOUTUBE_OAUTH_CLIENT_JSON }}
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python scripts/koalatv_supervisor.py
+
+      - name: Save supervisor report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: koalatv-hourly-supervisor-${{ github.run_number }}
+          path: reports/koalatv_hourly_supervisor_latest.md
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Persist supervisor report and recovery state
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f reports/koalatv_hourly_supervisor_latest.md
+          if [ -f production/koalatv/supervisor_state.json ]; then
+            git add -f production/koalatv/supervisor_state.json
+          fi
+          if ! git diff --cached --quiet; then
+            git commit -m "KoalaTV: save hourly supervisor audit"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          else
+            echo "No supervisor report changes."
+          fi
