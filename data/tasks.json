@@ -2,17 +2,23 @@
   {
     "id": 1,
     "description": "Audit and improve AION persistent memory with safe storage, retrieval, and privacy controls.",
-    "status": "pending"
+    "status": "review_required",
+    "processed_at": "2026-11-29T01:15:18.238026Z",
+    "report": "reports/task_1_20261129T011518Z.md"
   },
   {
     "id": 2,
     "description": "Develop the KoalaTV children's animation department, including production stages, specialist deliverables, and child-safety review. Remember that Episode 1 currently has three generated clips and the fourth strawberries scene is not yet generated.",
-    "status": "pending"
+    "status": "review_required",
+    "processed_at": "2026-11-29T01:15:25.475305Z",
+    "report": "reports/task_2_20261129T011525Z.md"
   },
   {
     "id": 3,
     "description": "Design and implement a safe cloud-backed AION operating system using GitHub Actions, free-first AI routing, independent review, and verified task reporting. Do not claim always-on uptime from scheduled Actions.",
-    "status": "pending"
+    "status": "review_required",
+    "processed_at": "2026-11-29T01:16:16.275083Z",
+    "report": "reports/task_3_20261129T011616Z.md"
   },
   {
     "id": 4,
@@ -24,10 +30,12 @@
     ],
     "schedule": "weekly",
     "description": "WEEKLY MUSIC LYRIC VIDEO PIPELINE — Research the current Philippines Top 10 and Global Top 10 separately. For every song provide chart rank, chart publisher, chart week/date, and a source URL that can be independently verified. Never invent or infer chart entries. If current sources cannot be accessed or verified, mark chart research BLOCKED and list the exact missing source evidence. For each candidate, the music_rights_clearance agent must request/record written authorization for BOTH master recording and composition/lyrics synchronization, YouTube territory, term, and monetization scope. Credits must follow rights-holder instructions but do not replace permission. Mark any uncleared track BLOCKED. The lyric_video_producer may create a timed lyric-video concept, visual prompt, edit plan, captions and thumbnail brief only for rights-cleared tracks or documented original/public-domain material. Do not copy full copyrighted lyrics or use commercial audio without permission. Prepare a rights ledger, source sheet, cleared/blocked list, production packages and handoff manifest. Hand approved assets and metadata to the existing youtube_publisher only; youtube_account_manager retains channel management, comments, moderation and analytics. Music agents must never upload or publish. Report honestly: this worker currently creates reviewable text deliverables only; do not claim rendered MP4s, obtained licenses, or uploads unless evidence exists.",
-    "status": "pending",
+    "status": "review_required",
     "cadence": "weekly",
     "created": "2026-11-29T00:00:00Z",
-    "week_key": "2026-W48"
+    "week_key": "2026-W48",
+    "processed_at": "2026-11-29T01:16:26.876345Z",
+    "report": "reports/task_4_20261129T011626Z.md"
   },
   {
     "id": 5,
@@ -48,7 +56,9 @@
     "goal": "10,000–15,000 genuine net new subscribers in 30 days; grow real viewers, watch time/retention, and likes.",
     "schedule": "daily execution with weekly strategy review",
     "description": "PRIMARY ACCOUNT MANAGER ASSIGNMENT — Own and lead KoalaTV's 30-day audience-growth campaign. First establish a verified baseline (subscriber count, views, watch time, retention, likes, traffic sources, recent upload performance and subscriber conversion where available). Produce a practical 30-day plan with weekly milestones and a daily/weekly KPI report toward 10,000–15,000 genuine net new subscribers. Coordinate the supporting agents listed on this task and the Publisher. Plan and prioritize all legitimate suitable growth routes: content and series strategy informed by analytics; hooks and retention improvements; honest SEO metadata; high-performing accurate thumbnails; Shorts/clips; playlists and channel-home optimization; end screens/cards where available; approved Community posts; owned social cross-promotion; relevant creator collaborations; audience feedback; comment/community care; release-time and creative experiments. For each action state owner, deliverable, deadline, measurement, and review date. Run measurable experiments, compare results, double down on what works, and correct weak performance. Give the user a concise daily status and weekly strategic report including actual numbers, baseline, target pace, gap, best-performing content, actions completed, blockers, and next priorities. Never invent data or claim success without analytics evidence. Never buy or fake engagement, use bots/click farms/engagement exchanges, spam, scrape viewers, mislead audiences, or send unsolicited DMs. Protect child safety and follow YouTube policies. Draft public-facing posts, comments, collaborations, moderation actions, and account changes for exact human approval before execution. Publisher remains solely responsible for uploading/publishing approved videos. Account Manager owns channel management and audience growth; it does not own video production or bypass approval gates. Current cloud worker may only create reviewable text reports, so clearly distinguish plans from executed actions and do not claim external actions unless tools/results verify them.",
-    "status": "pending",
-    "created": "2026-11-29T00:00:00Z"
+    "status": "review_required",
+    "created": "2026-11-29T00:00:00Z",
+    "processed_at": "2026-11-29T01:16:45.979955Z",
+    "report": "reports/task_5_20261129T011645Z.md"
   }
 ]
