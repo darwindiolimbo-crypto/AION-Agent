@@ -6,6 +6,8 @@ on:
     paths:
       - ".github/workflows/koalatv-hourly-supervisor.yml"
       - "scripts/koalatv_gemini_monitor.py"
+      - "koalatv_cloud_pipeline.py"
+      - "modules/departments/local_ai_review.py"
   schedule:
     # GitHub Actions cron uses UTC. This runs at minute 37 of every hour.
     - cron: "37 * * * *"
@@ -37,7 +39,7 @@ jobs:
 
       - name: Validate supervisor scripts
         run: |
-          python -m py_compile scripts/koalatv_supervisor.py scripts/koalatv_gemini_monitor.py
+          python -m py_compile scripts/koalatv_supervisor.py scripts/koalatv_gemini_monitor.py koalatv_cloud_pipeline.py modules/departments/local_ai_review.py
 
       - name: Audit releases and account metrics
         id: baseline
