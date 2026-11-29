@@ -1,18 +1,16 @@
 #!/usr/bin/env python3
 """Autonomously fetch, transcribe, render, and validate KoalaTV's first lyric-video test."""
 from __future__ import annotations
-import argparse, difflib, hashlib, json, re, shutil, subprocess, urllib.request
+import argparse, hashlib, json, re, shutil, subprocess, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
-from faster_whisper import WhisperModel
 
 AUDIO_URL = "https://upload.wikimedia.org/wikipedia/commons/a/a6/AuldLangSyne.ogg"
 AUDIO_SHA1 = "1cf4acdffc1c85e3d3b0ef94be8922cec28c61e2"
 FILE_PAGE = "https://commons.wikimedia.org/wiki/File:AuldLangSyne.ogg"
 TIMED_TEXT_PAGE = "https://commons.wikimedia.org/wiki/TimedText:AuldLangSyne.ogg.en.srt"
 LICENSE_URL = "https://creativecommons.org/publicdomain/zero/1.0/"
-EXPECTED_WORDS = ("should old acquaintance be forgot and never brought to mind should old acquaintance be forgot and auld lang syne for auld lang syne my dear for auld lang syne we'll take a cup of kindness yet for auld lang syne")
 WIDTH, HEIGHT, FPS = 1080, 1920, 30
 
 def run(command):
@@ -42,16 +40,7 @@ def timestamp_lrc(seconds):
     secs, hundredths = divmod(remainder, 100)
     return f"[{minutes:02}:{secs:02}.{hundredths:02}]"
 
-def transcribe_to_captions(audio_path, output_dir):
-    model = WhisperModel("base.en", device="cpu", compute_type="int8")
-    segments, info = model.transcribe(str(audio_path), language="en", beam_size=5,
-        word_timestamps=False, vad_filter=False, condition_on_previous_text=False)
-    transcript_parts = [segment.text.strip() for segment in segments if segment.text.strip()]
-    transcript = " ".join(transcript_parts)
-    transcript_words = normalize_words(transcript)
-    if not any(token in transcript_words for token in ("auld", "syne", "acquaintance")):
-        raise RuntimeError(f"Audio transcription did not identify the expected song; refusing to render. Transcript: {transcript!r}")
-
+def prepare_captions(audio_path, output_dir):
     # Wikimedia Commons provides the canonical public-domain lyrics in its
     # TimedText page. Its cue timeline ends at 59s while this recording is
     # 42.7s, so normalize every cue proportionally to the verified audio
@@ -85,14 +74,11 @@ def transcribe_to_captions(audio_path, output_dir):
     srt_path.write_text("\n".join(srt_lines), encoding="utf-8")
     lrc_path.write_text("\n".join(lrc_lines) + "\n", encoding="utf-8")
     return srt_path, lrc_path, {
-        "asr_transcript": transcript,
-        "asr_text_used_for_lyrics": False,
-        "asr_text_used_for_timing": False,
+        "method": "Wikimedia Commons timed-text source; no ASR model or paid service required",
         "lyric_text_source": TIMED_TEXT_PAGE,
-        "timing_method": "Wikimedia timed-text cue boundaries proportionally normalized from 59 seconds to the verified 42.734-second audio duration; approximate timing, requires listening review",
+        "timing_method": "Source cue boundaries proportionally normalized from the 59-second timed-text timeline to the verified audio duration; approximate timing, requires listening review",
         "timing_confidence": "APPROXIMATE_REQUIRES_LISTENING_REVIEW",
         "timing_scale_factor": round(scale, 6),
-        "language": getattr(info, "language", "en"),
         "caption_lines": len(captions),
         "audio_duration_seconds": round(duration, 3),
     }, captions
@@ -211,7 +197,7 @@ def main():
     audio = out / "AuldLangSyne.ogg"
     mp4 = out / "KoalaTV_Auld_Lang_Syne_Lyric_Video.mp4"
     download_audio(audio)
-    srt, lrc, transcription, captions = transcribe_to_captions(audio, out)
+    srt, lrc, transcription, captions = prepare_captions(audio, out)
     background, thumbnail = create_artwork(out)
     render = render_video(audio, background, captions, mp4)
     report = {
