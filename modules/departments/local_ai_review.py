@@ -85,11 +85,19 @@ def run_four_reviews(episode, model_path=None):
                 )},
                 {"role": "user", "content": json.dumps(payload, ensure_ascii=False)},
             ],
-            temperature=0.05,
+            temperature=0.0,
             max_tokens=220,
+            response_format={"type": "json_object"},
         )
         raw = response["choices"][0]["message"]["content"]
-        parsed = _extract_json(raw)
+        try:
+            parsed = _extract_json(raw)
+        except (TypeError, ValueError) as exc:
+            # Do not turn malformed model output into an approval. Keep the
+            # release fail-closed and identify which role needs a retry/fix.
+            raise ValueError(
+                f"{role} returned malformed structured review JSON; release blocked."
+            ) from exc
         decision = str(parsed.get("decision", "")).upper()
         reasons = parsed.get("reasons", [])
         if decision not in {"APPROVE", "REJECT"} or not isinstance(reasons, list):
