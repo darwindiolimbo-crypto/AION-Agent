@@ -77,13 +77,13 @@ def run_four_reviews(episode, model_path=None):
     # Constrain decoding at token level; JSON-only prompting is not reliable
     # enough for the small CPU model used in GitHub Actions.
     review_grammar = LlamaGrammar.from_string(r"""
-root ::= "{" ws "\\"decision\\"" ws ":" ws decision "," ws "\\"reasons\\"" ws ":" ws array "," ws "\\"summary\\"" ws ":" ws string "}" ws
-decision ::= "\\"APPROVE\\"" | "\\"REJECT\\""
+root ::= "{" ws "\"decision\"" ws ":" ws decision "," ws "\"reasons\"" ws ":" ws array "," ws "\"summary\"" ws ":" ws string "}" ws
+decision ::= "\"APPROVE\"" | "\"REJECT\""
 array ::= "[" ws (string (ws "," ws string)*)? ws "]"
-string ::= "\\"" char* "\\""
-char ::= [^"\\\\\\x7F] | "\\\\" escape
-escape ::= ["\\\\/bfnrt] | "u" [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F]
-ws ::= [ \\t\\n]*
+string ::= "\"" char* "\""
+char ::= [^"\\\x7F] | "\\" escape
+escape ::= ["\\/bfnrt] | "u" [0-9a-fA-F]{4}
+ws ::= [ \t\n]*
 """)
     for role, system_prompt in ROLE_PROMPTS.items():
         messages = [
