@@ -33,7 +33,7 @@ def safe_asset(value: str, extensions: set[str]) -> Path:
     return path
 
 
-def _permission_ok(permission, label, today):
+def _permission_ok(permission, label, today, target_territory=None):
     if not isinstance(permission, dict):
         return False, f"{label}: written permission record missing"
     evidence = permission.get("evidence_file")
@@ -46,8 +46,11 @@ def _permission_ok(permission, label, today):
     term_end = str(permission.get("term_end", "")).strip()
     if not territory:
         return False, f"{label}: territory missing"
-    if territory not in {"worldwide", "global", "all territories", "philippines", "ph"}:
-        return False, f"{label}: unsupported territory scope"
+    worldwide = territory in {"worldwide", "global", "all territories"}
+    if target_territory == "global" and not worldwide:
+        return False, f"{label}: global chart requires worldwide rights"
+    if target_territory == "philippines" and not (worldwide or territory in {"philippines", "ph"}):
+        return False, f"{label}: Philippines chart requires Philippines or worldwide rights"
     if label and permission.get("source_url") and not str(permission["source_url"]).startswith("https://"):
         return False, f"{label}: source_url must be HTTPS"
     if not str(permission.get("license_url", "")).startswith("https://"):
@@ -95,7 +98,7 @@ def validate_entry(entry, today=None):
     for key, label in (("master", "master recording"), ("composition", "composition/lyrics"),
                        ("artwork", "background artwork")):
         ok, reason = _permission_ok(rights.get(key) if isinstance(rights, dict) else None,
-                                    label, today)
+                                    label, today, entry.get("territory"))
         if not ok:
             errors.append(reason)
     try:
