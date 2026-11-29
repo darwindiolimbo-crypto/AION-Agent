@@ -113,6 +113,26 @@ def validate_entry(entry, today=None):
         safe_asset(entry.get("background_file"), IMAGE_EXTS)
     except ValueError as exc:
         errors.append(f"background: {exc}")
+
+    expected_hashes = entry.get("asset_sha256")
+    if not isinstance(expected_hashes, dict):
+        errors.append("asset_sha256 must contain audio, lyrics and background SHA-256 values")
+    else:
+        for key, field, extensions in (
+            ("audio", "audio_file", AUDIO_EXTS),
+            ("lyrics", "lyrics_file", {".lrc"}),
+            ("background", "background_file", IMAGE_EXTS),
+        ):
+            expected = str(expected_hashes.get(key, "")).lower()
+            if not re.fullmatch(r"[0-9a-f]{64}", expected):
+                errors.append(f"asset_sha256.{key} must be a 64-character SHA-256 digest")
+                continue
+            try:
+                actual = hashlib.sha256(safe_asset(entry.get(field), extensions).read_bytes()).hexdigest()
+                if actual != expected:
+                    errors.append(f"asset_sha256.{key} does not match the supplied asset")
+            except ValueError:
+                pass
     return errors
 
 
