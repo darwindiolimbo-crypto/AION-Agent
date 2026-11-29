@@ -71,16 +71,94 @@
     "status": "pending",
     "created": "2026-11-29T06:05:00Z",
     "assigned_agents": [
-      "story_editor",
+      "brain_memory",
+      "animation_director",
+      "scriptwriter",
+      "character_designer",
+      "storyboard_artist",
+      "prompt_maker",
+      "scene_producer",
+      "voice_music_producer",
+      "producer",
+      "video_editor",
       "children_animation",
+      "story_editor",
       "seo_specialist",
       "audience_growth_agent",
       "child_safety_reviewer",
       "youtube_publisher",
-      "youtube_account_manager"
+      "youtube_account_manager",
+      "gemini_monitor",
+      "aion_developer_repair"
     ],
     "episode_number": 3,
-    "title": "The Honey Heist",
-    "description": "EPISODE 3 — \"The Honey Heist\" (OWNER-SUPPLIED STORY PROMPT). Produce the owner's exact 10–12 second cinematic slapstick koala sequence. Aspect ratio 16:9. Maintain the same fluffy baby koala, eucalyptus branch and wooden bee hive across every shot. Warm golden afternoon light, shallow depth of field, Pixar-like realism, snappy multi-shot editing, hard cuts, whip pans, snap zooms, smooth motion. Attack must be silly and non-scary; bees are tiny offended customers, not a realistic threatening swarm. No text, captions, watermark or logos. Original/licensed music and sound effects only; no uncleared third-party audio.\n\nSHOT TIMING / ACTION:\n1 (0–1s): Extreme low-angle close-up; koala's big round ear twitches at faint buzzing; whip-pan to wide curious eyes.\n2 (1–2s): Fast dolly-in from behind reveals wooden bee hive on next branch, bees drifting lazily.\n3 (2–3s): Dutch angle; koala tiptoes along branch, paws wobble, tongue pokes out in concentration.\n4 (3–4s): Macro hive entrance; tiny paw sneaks in and pulls out dripping golden honeycomb.\n5 (4–5s): Snap zoom on face; koala holds honeycomb like a trophy, cross-eyed.\n6 (5–6s): Fast tracking shot behind koala; neat line of unimpressed bees hover, lead bee raises one tiny finger; swarm turns toward koala.\n7 (6–7s): Extreme close-up huge bite; honey smears nose and cheeks; dark buzzing cloud rises behind like a thundercloud.\n8 (7–8s): Push-in; koala freezes, turns guilty sticky face to camera while chewing; bee lands on nose, koala goes cross-eyed; tiny sniff then glare.\n9 (8–9s): Whip-pan wide; swarm dives in cartoon formation, harmless comic dive-bombs at fuzzy butt, ears and nose with boing effects; koala silently shrieks, drops honeycomb and scrambles in panicked slow motion, paws flailing.\n10 (9–10/12s): Fast tracking; koala sprints up trunk, bees chase in conga line, one bee clings like a rodeo rider; koala leaps into leafy bush with thwump, pops out covered in leaves and honey, one bee on nose, defeated deadpan stare.\n\nAudio: playful sneaky orchestral score switching to frantic chase music; original/licensed boings, thumps and slide whistle. Keep it child-safe and funny. If renderer only supports 10 seconds, merge shots 9 and 10. Target 10–12 seconds; do not stretch the action into unrelated scenes.\n\nPRODUCTION REQUIREMENTS:\n- Create Episode 3 as a new distinct episode; preserve all existing episode IDs, titles and story assignments. If any Episode 3 story/asset/ledger record already exists, renumber that existing episode and every associated filename, metadata marker and ledger key to Episode 4 before assigning this prompt to Episode 3. Never overwrite an existing episode.\n- Check existing story bank, production artifacts and upload ledger before assigning numbering. Preserve idempotency; do not duplicate uploads.\n- Build a true continuous multi-shot animated sequence with consistent character/props and specified camera moves; do not replace this with the current generic four-still-scene template.\n- Render and validate MP4, dimensions, duration, audio/video sync, thumbnail and metadata. Create distinct approved platform renditions only if the channel's current episode format policy requires them.\n- Apply four independent hash-bound reviews (SEO Specialist, Story Editor, Audience Growth Agent, Child Safety Reviewer), rights checks for all audio/assets, Made for Kids settings and YouTube public-visibility verification. Publisher uploads only after every required gate passes.\n- Work independently from music chart copyright clearance. Free-first; no paid services or charges. Report actual render/review/upload evidence and public URLs; never claim publication without proof."
+    "title": "Episode 3 — The Honey Heist (one episode, four parts)",
+    "description": "OWNER CORRECTION — EXACT STRUCTURE: THIS IS ONE EPISODE ONLY: EPISODE 3, “THE HONEY HEIST”, DIVIDED INTO EXACTLY FOUR CONNECTED PARTS. Parts 1–4 are not four episodes. Do not create Episodes 4, 5 or 6. Do not assign separate episode IDs or publish each part separately. Assemble one continuous 10–12 second 16:9 Episode 3 master (plus only distinct platform renditions required by channel policy). Preserve one title/story/episode identity and continuity across all four parts.\n\nPART 1 — THE TEMPTATION (shots 1–3; 0–3s): Extreme low-angle close-up; Koala’s ear twitches at faint buzzing, whip-pan to curious eyes. Fast dolly-in reveals the wooden bee hive on the next branch, bees drifting lazily. Dutch-angle tiptoe along the branch, wobbling paws and tongue poking out.\n\nPART 2 — THE HONEY HEIST (shots 4–6; 3–6s): Macro hive entrance; tiny paw steals dripping golden honeycomb. Snap zoom; Koala holds it proudly like a trophy, cross-eyed. Tracking shot reveals an unimpressed line of bees; the lead bee raises one tiny finger and the bees turn toward Koala.\n\nPART 3 — CAUGHT RED-PAWED (shots 7–8; 6–8s): Extreme close-up huge bite; honey smears Koala’s nose and cheeks while a dark, comical buzzing cloud rises behind. Koala freezes, turns guilty sticky face to camera while chewing; a bee lands on the nose, Koala goes cross-eyed, then the bee gives a tiny sniff and glare.\n\nPART 4 — THE GREAT ESCAPE (shots 9–10; 8–10/12s): Whip-pan wide; bees dive in harmless cartoon formation with original/licensed boing effects; Koala drops the honeycomb and scrambles in exaggerated panic. Fast tracking as Koala runs up the trunk, bees follow in a conga line, one bee clings like a rodeo rider; Koala leaps into a leafy bush, pops out covered in leaves and honey, one bee on nose, defeated deadpan stare.\n\nGLOBAL VISUAL/AUDIO RULES: Same fluffy baby Koala, eucalyptus branch, wooden hive, bees, warm golden afternoon light, shallow depth of field and coherent screen direction across all four parts. Cinematic multi-shot action, hard cuts, whip pans, snap zooms and smooth motion. Bees are tiny offended customers, silly and non-threatening, never scary. Playful sneaky orchestral music switches to frantic chase music; original/licensed boings, thumps and slide whistle only. No text, captions, watermark or logos. If the renderer supports only 10 seconds, merge the final chase beats without losing the ending gag. Do not stretch action into unrelated scenes.\n\nAGENT RESPONSIBILITIES: Brain/Memory stores and injects the one-episode/four-part rule into every agent prompt and rejects episode-number drift. Animation Director owns overall visual direction. Scriptwriter preserves the story arc and splits it into exactly four connected parts. Character Designer locks Koala/bee/hive/branch designs. Storyboard Artist maps all ten shots and continuity. Prompt Maker writes generator-ready prompts per part. Scene Producer generates and checks handoffs. Voice/Music Producer supplies original/licensed synchronized audio. Producer coordinates assets and one episode ID. Children Animation executes animation. Video Editor joins all four parts into one continuous master. Story Editor checks story, comedy and continuity. SEO Specialist prepares one accurate Episode 3 metadata package. Audience Growth Agent reviews hook/retention/packaging. Child Safety Reviewer inspects the complete episode. Thumbnail Designer creates one truthful Episode 3 thumbnail. YouTube Analyst measures the single episode. Content Strategist protects series numbering. Marketing Analyst prepares evidence-based packaging insights. Community Manager prepares child-safe handling recommendations. YouTube Publisher uploads only the approved master and policy-required distinct renditions after all gates. YouTube Account Manager coordinates and verifies actual public visibility. Gemini Monitor audits task/artifacts/reviews/uploads. AION Developer/Repair fixes and tests pipeline defects without weakening gates.\n\nRELEASE REQUIREMENTS: Preserve existing episode IDs/story assignments. Check story bank, artifacts and upload ledger before work; no overwrite or duplicate upload. Render one continuous multi-shot episode, not the generic four-still template. Validate MP4, dimensions, 10–12 second duration, audio/video sync, thumbnail and metadata. Require four independent hash-bound reviews (SEO Specialist, Story Editor, Audience Growth Agent, Child Safety Reviewer), asset/audio rights checks, Made for Kids settings and public-visibility verification. Publisher uploads only after every gate passes. This lane is independent of music chart clearance. Free-first; no paid charges. Report actual stage evidence; never claim rendering or publication without proof.",
+    "supporting_agents": [
+      "thumbnail_designer",
+      "youtube_analyst",
+      "content_strategist",
+      "marketing_analyst",
+      "community_manager"
+    ],
+    "production_structure": {
+      "episode_count": 1,
+      "episode_number": 3,
+      "episode_title": "The Honey Heist",
+      "part_count": 4,
+      "parts": [
+        {
+          "part": 1,
+          "title": "The Temptation",
+          "shots": "1–3",
+          "action": "Koala hears buzzing, spots the wooden hive, and tiptoes along the eucalyptus branch."
+        },
+        {
+          "part": 2,
+          "title": "The Honey Heist",
+          "shots": "4–6",
+          "action": "Koala steals the dripping honeycomb and poses proudly as the unimpressed bees notice."
+        },
+        {
+          "part": 3,
+          "title": "Caught Red-Pawed",
+          "shots": "7–8",
+          "action": "Koala takes a huge sticky bite; the bees confront the guilty koala."
+        },
+        {
+          "part": 4,
+          "title": "The Great Escape",
+          "shots": "9–10",
+          "action": "The harmless cartoon chase sends Koala up the trunk and into a bush for the honey-and-leaves punchline."
+        }
+      ],
+      "delivery_rule": "The four parts are segments of ONE Episode 3 master. They are not separate episodes, must not receive Episode 4/5/6 numbering, and must not be separately uploaded as four episodes. Keep one episode ID, one story continuity chain, and one final master; platform-specific renditions may be made only if existing channel policy requires them."
+    },
+    "responsibility_matrix": {
+      "brain_memory": "Store this owner correction as durable canon; retrieve and inject the one-episode/four-part rule into every planning, generation, review, supervisor and publishing prompt. Reject any plan that renumbers the parts as separate episodes.",
+      "animation_director": "Own the single-episode visual direction, shot pacing, transitions and consistency across all four parts.",
+      "scriptwriter": "Shape the supplied Honey Heist story into exactly four connected parts while preserving all ten supplied shot beats and the single episode arc.",
+      "character_designer": "Lock Koala, hive, eucalyptus branch, bees, lighting and props to consistent reference designs.",
+      "storyboard_artist": "Storyboard Parts 1–4 with shot-level timing, camera language, screen direction and continuity notes.",
+      "prompt_maker": "Create detailed generator prompts for each part and shot; specify continuity locks and prevent random scene/character changes.",
+      "scene_producer": "Generate/acquire the four consecutive scene segments and verify that each handoff matches the prior part.",
+      "voice_music_producer": "Create/source only original or properly licensed playful sneaky-to-chase score and sound effects; synchronize audio across the single episode.",
+      "producer": "Coordinate the four-part asset pipeline, track deliverables and maintain one episode identity.",
+      "video_editor": "Join the four parts into one continuous 10–12 second 16:9 master; maintain action timing, audio sync and transitions; do not create four independent episode uploads.",
+      "children_animation": "Coordinate animation execution and consistent character motion across all four parts.",
+      "story_editor": "Check story logic, all ten shot beats, pacing, comedy and continuity across the complete episode.",
+      "seo_specialist": "Prepare accurate metadata for the one Episode 3 master; do not create four episode listings.",
+      "audience_growth_agent": "Review hook, retention, audience fit and packaging for the single complete episode.",
+      "child_safety_reviewer": "Review the entire four-part sequence for ages 3–8, harmless slapstick, non-threatening bees, and safe depiction.",
+      "thumbnail_designer": "Create one truthful thumbnail for Episode 3, not four episode thumbnails.",
+      "youtube_analyst": "Define and later report performance for the single published episode and its policy-required renditions.",
+      "content_strategist": "Ensure this episode fits the KoalaTV series without changing episode numbering.",
+      "marketing_analyst": "Prepare evidence-based packaging insights; no unsupported performance claims.",
+      "community_manager": "Prepare child-safe community handling recommendations; no public actions without required approval.",
+      "youtube_publisher": "Upload only the approved final episode master and any distinct policy-required rendition after rights/review/hash gates; never upload the four parts as separate episodes.",
+      "youtube_account_manager": "Coordinate the handoffs, preserve one episode identity, verify public URL/visibility and report actual evidence.",
+      "gemini_monitor": "Check task, parts, artifacts, workflow, approvals, upload ledger and public visibility; flag any four-episode misinterpretation.",
+      "aion_developer_repair": "Repair pipeline/code defects needed to render four connected parts as one master; test changes and preserve all safety/release gates."
+    }
   }
 ]
