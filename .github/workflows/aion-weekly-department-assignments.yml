@@ -1,0 +1,44 @@
+name: AION Weekly Department Assignments
+
+on:
+  schedule:
+    # Monday 00:05 Asia/Manila
+    - cron: "5 16 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aion-weekly-department-assignments
+  cancel-in-progress: false
+
+jobs:
+  assign-weekly-work:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out AION
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Assign the next seven days of department work
+        run: python scripts/weekly_department_assignments.py
+
+      - name: Persist weekly assignments
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/tasks.json
+          if ! git diff --cached --quiet; then
+            git commit -m "AION: assign weekly KoalaTV, Account Manager and music tasks"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          else
+            echo "Weekly assignments already exist for this week."
+          fi
