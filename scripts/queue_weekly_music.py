@@ -57,7 +57,7 @@ def main():
             "youtube_publisher",
         ],
         "cadence": "weekly",
-        "schedule": "Monday 08:30 Asia/Manila assignment; 09:00 Clipchamp package build; Account Manager and Publisher review via hourly cloud worker.",
+        "schedule": "Monday 08:30 Asia/Manila assignment; 09:00 autonomous cloud source acquisition, transcription, rendering and validation; Publisher review follows the validated MP4.",
         "week_key": week_key,
         "description": DESCRIPTION,
         "status": "pending",
