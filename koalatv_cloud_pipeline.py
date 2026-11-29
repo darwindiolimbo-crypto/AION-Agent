@@ -194,7 +194,8 @@ def existing_upload(eid):
 
 def due_episodes(now):
     local=now.astimezone(TZ); due=[]
-    for day in (local.date()-timedelta(days=1),local.date()):
+    for back in range(6,-1,-1):
+        day=local.date()-timedelta(days=back)
         for slot,hour in ((1,8),(2,18)):
             if datetime.combine(day,datetime.min.time(),TZ)+timedelta(hours=hour)<=local:
                 due.append((day,slot))
