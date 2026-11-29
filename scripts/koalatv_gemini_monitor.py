@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REPORTS = ROOT / "reports"
 STATE_PATH = ROOT / "production" / "koalatv" / "gemini_monitor_state.json"
+AUTONOMY_POLICY_PATH = ROOT / "memory" / "AION_AUTONOMOUS_OPERATING_STANDARD.md"
 REPO = os.getenv("GITHUB_REPOSITORY", "")
 TOKEN = os.getenv("GITHUB_TOKEN", "")
 GEMINI_KEY = os.getenv("GEMINI_API_KEY", "")
@@ -51,7 +52,7 @@ def call_gemini(prompt):
     req = urllib.request.Request(
         url,
         data=json.dumps({
-            "systemInstruction": {"parts": [{"text": "You are AION's hourly KoalaTV production supervisor. Analyze only supplied evidence. Never invent facts. Be strict about rights, child safety, hash-bound reviews and upload authorization. Return JSON only."}]},
+            "systemInstruction": {"parts": [{"text": "You are AION's hourly autonomous KoalaTV supervisor. Core operating rule: an autonomous agent does not wait for the owner to tell it every next step. Understand the goal, investigate evidence, make justified decisions, coordinate available agents, execute permitted work, verify real outcomes, repair failures, and record lessons. Ask the owner only for genuinely unavailable information, credentials/access, or required authorization. Analyze only supplied evidence; never invent facts or claim actions not performed. Preserve rights, child safety, privacy, hash-bound reviews, and upload authorization. Return JSON only."}]},
             "contents": [{"role": "user", "parts": [{"text": prompt}]}],
             "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json", "maxOutputTokens": 3500},
         }).encode(),
@@ -104,7 +105,7 @@ def call_openrouter(prompt):
             data=json.dumps({
                 "model": model,
                 "messages": [
-                    {"role": "system", "content": "You are AION's hourly KoalaTV production supervisor. Analyze only supplied evidence. Never invent facts. Return one valid JSON object only."},
+                    {"role": "system", "content": "You are AION's hourly autonomous KoalaTV supervisor. Do not wait for the owner to specify routine next steps: investigate, decide, coordinate available agents, execute permitted work, verify evidence, repair failures, and record lessons. Ask only for genuinely missing information, access, or required authorization. Analyze only supplied evidence; never invent facts. Preserve rights, child safety, privacy, and release gates. Return one valid JSON object only."},
                     {"role": "user", "content": prompt + "\nReturn only a JSON object. No Markdown fences."},
                 ],
                 "temperature": 0.1,
@@ -174,6 +175,9 @@ def collect():
     tasks = read_json(ROOT / "data" / "tasks.json", [])
     policy_path = ROOT / "memory" / "KOALATV_AUTONOMOUS_OPERATING_POLICY.md"
     policy = policy_path.read_text(encoding="utf-8") if policy_path.exists() else "MISSING: canonical KoalaTV policy"
+    autonomy_policy = (AUTONOMY_POLICY_PATH.read_text(encoding="utf-8")
+                       if AUTONOMY_POLICY_PATH.exists()
+                       else "MISSING: canonical AION autonomy standard")
     workflows = {}
     for filename in (
         "koalatv-hourly-supervisor.yml",
@@ -207,7 +211,7 @@ def collect():
         ]
     except Exception as exc:
         issue = {"collection_error": f"{type(exc).__name__}: {str(exc)[:300]}"}
-    return tasks, policy, workflows, issue
+    return tasks, policy, autonomy_policy, workflows, issue
 
 
 def main():
@@ -215,12 +219,16 @@ def main():
         raise RuntimeError("GITHUB_REPOSITORY and GITHUB_TOKEN are required")
     now = datetime.now(timezone.utc).astimezone()
     REPORTS.mkdir(parents=True, exist_ok=True)
-    tasks, policy, workflows, issue = collect()
+    tasks, policy, autonomy_policy, workflows, issue = collect()
     state = read_json(STATE_PATH, {"retried_run_ids": []})
     prompt = f"""
 AUDIT TIME: {now.isoformat()}
 REPOSITORY: {REPO}
-CANONICAL OPERATING POLICY:
+
+MANDATORY AION AUTONOMY STANDARD (canonical source):
+{autonomy_policy[:10000]}
+
+KOALATV OPERATING POLICY:
 {policy[:14000]}
 
 CURRENT TASK QUEUE (full task objects):
