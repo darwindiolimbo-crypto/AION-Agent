@@ -14,7 +14,7 @@ The agents must discover and retrieve the audio, lyrics/captions and artwork the
 Use GitHub-hosted Actions for free cloud transcription and rendering. Create vertical 1080x1920 lyric videos, original thumbnails and persistent visible © KoalaTV 2026 branding. Validate audio/video streams, dimensions, duration, timing and final files. No Clipchamp, paid API, premium stock or user-device rendering.
 
 ## First test
-Auld Lang Syne by Bautsch is the first autonomous pipeline test: CC0 recording, traditional public-domain composition, source checksum verification, local cloud transcription, generated LRC/SRT, original artwork and validated MP4. This is a demo, not a chart entry. See AUTONOMOUS_PRODUCTION.md.
+Auld Lang Syne by Bautsch is the first autonomous pipeline test: CC0 recording, traditional public-domain composition, source checksum verification, source timed-text cues normalized to audio duration, generated LRC/SRT, original artwork and validated MP4. This is a demo, not a chart entry. See AUTONOMOUS_PRODUCTION.md.
 
 ## Schedule and Publisher
 - Monday 08:30 Asia/Manila: weekly task assignment.
