@@ -193,5 +193,35 @@
     "description": "Owner-reported failed release: existing Episode 2 long-form and Shorts lack a coherent storyline, are not genuinely funny, and have distorted sound/video. Preserve existing upload/ledger history; mark FAILED_RELEASE, halt promotion/reuse, and create corrected replacement only after full approval. Before every prompt, Brain/Memory must retrieve canonical Koala character, series theme and episode objective/lesson, inject them into every agent prompt, and record memory revision. Rebuild a coherent original child-safe comedy: setup, escalating suspense, ridiculous harmless payoff, expressive reaction, meaningful life lesson; four connected scenes with narration/sound cues unless an owner brief specifies otherwise. Inspect and listen to each actual final encoded rendition before upload. Reject storyline/comedy/continuity/picture/audio defects; probe streams, dimensions, fps, duration, A/V sync and duration alignment <=0.20s; inspect thumbnail, metadata, rights and Made for Kids. Four independent hash-bound reviewers must approve each rendition; Story Editor and Child Safety Reviewer watch full MP4. Publisher blocks on any failed/missing/stale/mismatched check. Rerender and repeat gates after any fix. Free-only, no duplicate uploads, no bypass, verify corrected public URLs.",
     "schedule": "P0 immediate remediation; repeat QC immediately before each upload",
     "report": "reports/task_7_episode2_failed_release_remediation.md"
+  },
+  {
+    "id": 8,
+    "department": "production_quality",
+    "priority": "P0",
+    "status": "pending",
+    "created": "2026-11-29T09:03:00Z",
+    "assigned_agents": [
+      "brain_memory",
+      "animation_director",
+      "scriptwriter",
+      "prompt_maker",
+      "scene_producer",
+      "voice_music_producer",
+      "producer",
+      "video_editor",
+      "children_animation",
+      "lyric_video_producer",
+      "story_editor",
+      "child_safety_reviewer",
+      "youtube_publisher",
+      "youtube_account_manager",
+      "gemini_monitor",
+      "aion_developer_repair"
+    ],
+    "title": "Cross-department audio distortion and final encoded video QC enforcement",
+    "description": "P0 GLOBAL TASK — Owner reports distorted sound/audio and video in Episode 2. Read canonical operating policy and memory/KOALATV_AUDIO_VIDEO_QC_RUNBOOK.md before all prompt/render/review/publish work. Audit every AION/KoalaTV production department and workflow, not only Episode 2: animation, Shorts, long-form, music lyric videos, scheduled workflows, retry paths and Publisher. Reproduce and trace distortion from actual source assets and final MP4; do not guess. Implement one shared audio mixer/QC module with separate dialogue/narration, music and SFX stems, 48 kHz processing, speech intelligibility/ducking, measured loudness, clipping/true-peak ceiling, no silence/dropouts/crackle, default final target stereo -16 LUFS or mono -19 LUFS ±1 LU and true peak <= -1.5 dBTP; AAC 192 kb/s 48 kHz. Implement shared final-file validation after final encode: ffprobe, full decode, streams/codecs, dimensions/aspect ratio/fps/duration, audio metrics, clipping/silence, black/frozen-frame diagnostics, A/V start/duration mismatch <=0.20s, SHA256. Validate each exact rendition including actual Shorts output, never the source master instead. Require full human playback/listening evidence by Story Editor and Child Safety Reviewer; automated metrics/AI review alone cannot attest that the file was watched/listened to. Hash-bind all reviews and Publisher approval; invalidate on any rerender or metadata/thumbnail change. Add regression tests for clipped/overshoot audio, silence, missing streams, corrupt video, wrong dimensions/aspect, duration mismatch, and clean sample. Run full tests and real sample render, inspect/listen and attach actual evidence. Episode 2 remains FAILED_RELEASE until corrected story/video/audio passes every gate. Free-only, no paid spend, no upload bypass.",
+    "runbook": "memory/KOALATV_AUDIO_VIDEO_QC_RUNBOOK.md",
+    "issue": 18,
+    "pull_request": 19
   }
 ]
