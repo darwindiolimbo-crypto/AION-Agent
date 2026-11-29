@@ -3,6 +3,7 @@ Writes reviewable reports only; never executes commands or edits source files.
 """
 import json
 import os
+import re
 from pathlib import Path
 from datetime import timezone, timedelta
 
@@ -12,6 +13,7 @@ from modules.time_config import utc_now, iso_utc
 ROOT = Path(__file__).resolve().parent
 TASKS = ROOT / "data" / "tasks.json"
 REPORTS = ROOT / "reports"
+STORY_BANK = ROOT / "production" / "koalatv" / "story_bank.json"
 
 
 def load_tasks():
@@ -89,6 +91,53 @@ SAFETY:
 """
 
 
+def extract_story_bank(result, week_key):
+    text = re.sub(r"^\\s*```(?:json)?\\s*|\\s*```\\s*$", "", result.strip(), flags=re.I)
+    start, end = text.find("{"), text.rfind("}")
+    if start < 0 or end <= start:
+        raise ValueError("Weekly story room did not return a JSON story bank.")
+    bank = json.loads(text[start:end + 1])
+    episodes = bank.get("episodes") if isinstance(bank, dict) else None
+    if bank.get("week_key") not in (None, week_key):
+        raise ValueError("Story bank week_key does not match the scheduled week.")
+    if not isinstance(episodes, list) or len(episodes) != 14:
+        raise ValueError("Weekly story bank must contain exactly 14 episode briefs.")
+    titles = set()
+    for index, episode in enumerate(episodes, 1):
+        if not isinstance(episode, dict):
+            raise ValueError(f"Episode {index} is not an object.")
+        title = str(episode.get("title", "")).strip()
+        prop = str(episode.get("prop", "")).strip()
+        lesson = str(episode.get("lesson", "")).strip()
+        scenes = episode.get("scenes")
+        if not title or len(title) > 100 or not prop or not lesson:
+            raise ValueError(f"Episode {index} needs a title, prop and explicit life lesson.")
+        if title.casefold() in titles:
+            raise ValueError("Weekly story bank contains duplicate titles.")
+        titles.add(title.casefold())
+        if not isinstance(scenes, list) or len(scenes) != 4:
+            raise ValueError(f"Episode {index} must contain exactly four scenes.")
+        for scene_no, scene in enumerate(scenes, 1):
+            if not isinstance(scene, dict) or any(not str(scene.get(k, "")).strip() for k in ("setting", "action", "narration", "sound_cue")):
+                raise ValueError(f"Episode {index}, scene {scene_no} is missing setting/action/narration/sound_cue.")
+    bank["week_key"] = week_key
+    bank["episodes"] = episodes
+    return bank
+
+
+def save_story_bank(task, result):
+    week_key = task.get("week_key")
+    if not week_key:
+        raise ValueError("Weekly story assignment has no ISO week key.")
+    bank = extract_story_bank(result, week_key)
+    bank["generated_at"] = iso_utc(utc_now())
+    STORY_BANK.parent.mkdir(parents=True, exist_ok=True)
+    temp = STORY_BANK.with_suffix(".json.tmp")
+    temp.write_text(json.dumps(bank, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    temp.replace(STORY_BANK)
+    return len(bank["episodes"])
+
+
 def main():
     if not os.getenv("OPENROUTER_API_KEY"):
         raise RuntimeError("Missing OPENROUTER_API_KEY repository secret.")
@@ -118,6 +167,9 @@ def main():
             result = ask(make_prompt(task_id, description, task), provider="openrouter", history=[])
             if not result or not result.strip():
                 raise RuntimeError("AI returned an empty deliverable")
+            if task.get("assignment_key", "").startswith("koalatv-story-room-"):
+                count = save_story_bank(task, result)
+                print(f"AION: validated and saved {count} weekly Koala episode briefs.")
         except Exception as error:
             print(f"AION: task #{task_id} failed; leaving pending for retry: {error}")
             continue
