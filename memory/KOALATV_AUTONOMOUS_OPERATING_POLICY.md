@@ -10,11 +10,11 @@ This file is persistent AION brain/memory. Every worker, planner, reviewer and s
 - Weekly target: 20 distinct chart lyric videos: 10 Philippines chart entries and 10 international/global chart entries.
 - Research dated chart sources, verify ranks and chart week, deduplicate across lists, and record source evidence.
 - Agents—not the owner—must discover lawful recordings, lyrics/captions, artwork and timed lyric data. Never ask the owner to supply audio, LRC, assets, edit, render or upload manually.
-- The immediate first-chart test is tracked separately in GitHub issue #11: current #1 international and current #1 Philippines songs, each rendered as its own landscape 16:9 1920x1080 video (not Shorts), with a 1280x720 thumbnail and visible © KoalaTV 2026. Re-verify current chart ranks before production.
+- Immediate music priority: research the current #1 Local chart entry (Philippines) and current #1 International chart entry, verify dated chart/rank/source evidence, and create one lyric video for each. Render landscape 16:9 1920x1080 with a 1280x720 thumbnail and visible © KoalaTV 2026. Re-verify current ranks immediately before production. Upload directly to KoalaTV's YouTube channel only after master/composition/lyrics-sync/artwork rights are explicitly cleared and the required independent reviews and hash-bound release checks pass. If rights are not granted, mark BLOCKED_RIGHTS; never substitute a claim or upload anyway. Track the first pair in GitHub issue #11.
 - Do not conflate this music program with the children's animation schedule or count the Auld Lang Syne public-domain pipeline test as a chart entry.
 
 ### B. Children's animation and channel growth
-- Existing daily animation objective: two original child-safe Koala episodes per day, using the established Koala character memory and quality/safety gates.
+- Existing daily animation objective: two original child-safe Koala episodes per day, using established character memory and quality/safety gates. Publishing formats: Episode 1 is a YouTube Short only. Episode 2 is published in both standard long-form YouTube format and a separate Shorts rendition. Create platform-appropriate exports and metadata from the approved episode master; do not simply upload an identical file twice. Preserve child-directed/Made for Kids settings, music/asset rights, safety review and idempotent upload verification for each rendition.
 - Account Manager owns channel growth: ambitious target of 10,000–15,000 genuine net new subscribers in 30 days, not a guarantee. Establish measured baseline and report actual subscribers, viewers, watch time/retention, likes, shares, traffic sources and conversion where available.
 - Grow genuine returning viewers and new audiences. Never buy engagement, use bots/click farms, spam, mislead viewers or violate child-safety/platform rules.
 
@@ -67,6 +67,6 @@ Never label planned, queued, rendered, approved, uploaded or public unless evide
 
 ## 6. Release integrity
 - Copyright and license verification precede rendering. A chart rank, streaming subscription or public lyric page is not a license.
-- For issue #11, the four mandatory independent reviewers are SEO Specialist, Story Editor, Audience Growth Agent and Child Safety Reviewer. Their approvals must match exact MP4 SHA256, thumbnail SHA256 and metadata digest.
+- For issue #11, the four mandatory independent reviewers are SEO Specialist, Story Editor, Audience Growth Agent and Child Safety Reviewer. Their approvals must match exact MP4 SHA256, thumbnail SHA256 and metadata digest. Owner's direct-to-YouTube instruction authorizes publication only after these gates pass; it does not waive rights or safety requirements.
 - Missing, stale, rejected or mismatched approvals mean DO NOT UPLOAD.
 - Preserve idempotent upload ledger and verify public visibility from YouTube/API evidence.
