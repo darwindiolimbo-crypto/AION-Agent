@@ -16,6 +16,11 @@ class LocalAIReviewTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             _extract_json("not a review")
 
+    def test_extracts_json_with_surrounding_text(self):
+        result = _extract_json('review result: {"decision":"REJECT","reasons":["unsafe"],"summary":"blocked"}')
+        self.assertEqual(result["decision"], "REJECT")
+        self.assertEqual(result["reasons"], ["unsafe"])
+
     def test_missing_local_model_fails_closed(self):
         class Episode:
             episode_id = "test"
