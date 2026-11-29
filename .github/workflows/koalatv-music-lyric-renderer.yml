@@ -6,6 +6,9 @@ on:
       - ".github/workflows/koalatv-music-lyric-renderer.yml"
       - "scripts/music_lyric_video_pipeline.py"
       - "tests/test_music_lyric_video_pipeline.py"
+      - "tests/test_clipchamp_handoff.py"
+      - "scripts/queue_weekly_music.py"
+      - "scripts/build_clipchamp_handoff.py"
   schedule:
     # Monday 09:15 Asia/Manila.
     - cron: "15 1 * * 1"
@@ -39,7 +42,7 @@ jobs:
           python -m py_compile scripts/music_lyric_video_pipeline.py
 
       - name: Run lyric pipeline tests
-        run: python -m unittest tests.test_music_lyric_video_pipeline -v
+        run: python -m unittest tests.test_music_lyric_video_pipeline tests.test_clipchamp_handoff -v
 
       - name: Render only rights-cleared manifest entries
         run: python scripts/music_lyric_video_pipeline.py --render
