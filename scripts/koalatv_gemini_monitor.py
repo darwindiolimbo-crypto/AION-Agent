@@ -93,7 +93,17 @@ def call_openrouter(prompt):
     )
     with urllib.request.urlopen(req, timeout=100) as response:
         result = json.loads(response.read().decode())
-    content = result["choices"][0]["message"]["content"]
+    choice = (result.get("choices") or [{}])[0]
+    message = choice.get("message") or {}
+    content = message.get("content")
+    if isinstance(content, list):
+        content = "\\n".join(
+            part.get("text", "") for part in content
+            if isinstance(part, dict) and part.get("text")
+        )
+    if not isinstance(content, str) or not content.strip():
+        detail = result.get("error") or message.get("refusal") or choice.get("finish_reason") or "provider returned empty content"
+        raise RuntimeError(f"OpenRouter free router returned no usable text: {str(detail)[:700]}")
     return json.loads(content), "OpenRouter/free fallback"
 
 
