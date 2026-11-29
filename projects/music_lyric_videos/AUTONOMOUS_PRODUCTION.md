@@ -2,7 +2,7 @@
 
 ## First autonomous test
 
-The first test uses Auld Lang Syne, a traditional public-domain composition, and a CC0 recording by Wikimedia Commons contributor Bautsch. The agent fetches the audio itself, verifies its SHA-1 against Wikimedia Commons metadata, transcribes the recording in the GitHub-hosted runner with the free faster-whisper model, generates timed SRT/LRC captions, creates original KoalaTV artwork, renders a 1080×1920 MP4 with FFmpeg on the cloud runner, and validates the output streams and dimensions.
+The first test uses Auld Lang Syne, a traditional public-domain composition, and a CC0 recording by Wikimedia Commons contributor Bautsch. The agent fetches the audio itself, verifies its SHA-1 against Wikimedia Commons metadata, uses the Wikimedia Commons timed-text source to generate duration-normalized SRT/LRC captions, creates original KoalaTV artwork, renders a 1080×1920 MP4 with FFmpeg on the cloud runner, and validates the output streams and dimensions.
 
 No user-supplied audio, LRC, Clipchamp login, paid API, or local phone/computer is required for this test.
 
@@ -18,7 +18,7 @@ The first test is a public-domain/CC0 demonstration, not a current chart entry. 
 
 For future tracks, the music agents must autonomously research chart entries and source recordings/lyrics from official or licensed sources. Accept CC0, public-domain or Creative Commons assets only when the exact license permits the planned YouTube use, including synchronization, edits and monetization. Preserve license page, creator, source URL, territory, attribution obligations and download checksum. Do not infer rights from a chart listing, streaming service, public lyrics page or an unverified uploader claim.
 
-For tracks without a verifiable compatible license, skip to the next unique eligible chart entry. The agent—not the user—must search for and retrieve eligible assets. Use ASR/forced alignment to create timed lyrics from lawfully obtained audio when no timed lyrics are supplied. Validate transcript quality and fail closed if the audio cannot be transcribed reliably.
+For tracks without a verifiable compatible license, skip to the next unique eligible chart entry. The agent—not the user—must search for and retrieve eligible assets. Use lawful source captions when available; otherwise use local ASR/forced alignment and validate transcript quality. The first demo uses source timed-text cues normalized to the audio duration, so its timing is marked approximate and requires listening review.
 
 Use the free cloud renderer in GitHub Actions. Do not require Clipchamp or an interactive browser session. Every video and thumbnail must visibly carry © KoalaTV 2026.
 
