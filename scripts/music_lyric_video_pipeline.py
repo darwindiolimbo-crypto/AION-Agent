@@ -368,10 +368,3 @@ if __name__ == "__main__":
     args = parser.parse_args()
     raise SystemExit(run(render=args.render))
 
-
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--render", action="store_true", help="Deprecated and disabled; lyric videos must use Clipchamp.")
-    args = parser.parse_args()
-    raise SystemExit(run(render=args.render))
