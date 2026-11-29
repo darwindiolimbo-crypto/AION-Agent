@@ -106,23 +106,25 @@ def _request(method, endpoint, params=None, body=None):
     if params:
         url += "?" + urllib.parse.urlencode(params, doseq=True)
     payload = None if body is None else json.dumps(body).encode("utf-8")
-    req = urllib.request.Request(
-        url,
-        data=payload,
-        method=method,
-        headers={
-            "Authorization": "Bearer " + _token(),
-            "Accept": "application/json",
-            **({"Content-Type": "application/json"} if payload is not None else {}),
-        },
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=30) as response:
-            raw = response.read()
-            return json.loads(raw) if raw else {}
-    except urllib.error.HTTPError as exc:
-        detail = exc.read().decode("utf-8", errors="replace")[:1200]
-        raise RuntimeError(f"YouTube API {exc.code}: {detail}") from exc
+    for attempt in range(2):
+        req = urllib.request.Request(
+            url, data=payload, method=method,
+            headers={
+                "Authorization": "Bearer " + _token(force_refresh=bool(attempt)),
+                "Accept": "application/json",
+                **({"Content-Type": "application/json"} if payload is not None else {}),
+            },
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=30) as response:
+                raw = response.read()
+                return json.loads(raw) if raw else {}
+        except urllib.error.HTTPError as exc:
+            if exc.code == 401 and attempt == 0:
+                continue
+            detail = exc.read().decode("utf-8", errors="replace")[:1200]
+            raise RuntimeError(f"YouTube API {exc.code}: {detail}") from exc
+    raise RuntimeError("YouTube API authorization failed after token refresh.")
 
 
 def channel_summary(department="youtube_account_manager"):
