@@ -11,7 +11,23 @@
     "description": "FAILED RELEASE — Episode 2 long-form and Shorts were published but owner inspection found no coherent storyline, weak/absent humor, and distorted audio/video. Preserve existing upload IDs/ledger/public URLs; do not erase history or create duplicate uploads. Stop promotion/reuse. P0 REMEDIATION: retrieve canonical KoalaTV brain/memory BEFORE every prompt and inject established character, series theme, episode objective/life lesson and story beats. Rebuild a genuinely original, funny, coherent child-safe story with clear setup → suspense/escalation → ridiculous harmless payoff → expressive reaction and meaningful lesson. Produce corrected long-form and separate 9:16 Shorts. Inspect/listen to each actual final encoded MP4 before upload: complete story, comedy, character/theme/continuity, picture distortion/artifacts, sound clipping/distortion/mix, stream decode, resolution/fps/duration, A/V sync and duration alignment <=0.20s, thumbnail/metadata/rights/Made for Kids. Four independent hash-bound reviewers (SEO Specialist, Story Editor, Audience Growth Agent, Child Safety Reviewer) must approve each exact rendition; Story Editor and Child Safety Reviewer must watch full renders. Publisher blocks on any missing/failed/stale/mismatched evidence. Only after all gates pass may corrected replacement uploads proceed with separate idempotent ledger entries; verify actual public URLs. Free-only; no charges. Never claim corrected, approved or published without evidence.",
     "status": "failed_release",
     "report": "reports/task_2_20261129T011525Z.md",
-    "priority": "P0"
+    "priority": "P0",
+    "remediation_enabled": true,
+    "assigned_agents": [
+      "animation_director",
+      "scriptwriter",
+      "character_designer",
+      "storyboard_artist",
+      "scene_producer",
+      "voice_music_producer",
+      "video_editor",
+      "story_editor",
+      "seo_specialist",
+      "audience_growth_agent",
+      "child_safety_reviewer"
+    ],
+    "execution_mode": "independent_specialist_calls_then_synthesis",
+    "last_instruction": "Execute P0 remediation even while status is failed_release; preserve prior release history and require full QC before any replacement upload."
   },
   {
     "id": 3,
