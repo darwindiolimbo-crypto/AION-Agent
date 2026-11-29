@@ -2,6 +2,7 @@
 from __future__ import annotations
 import json
 import os
+import sys
 import urllib.request
 import urllib.error
 from datetime import datetime, timedelta
@@ -9,6 +10,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 TZ = ZoneInfo("Asia/Manila")
 OUT = ROOT / "production" / "koalatv"
 LEDGER = OUT / "upload_ledger.json"
