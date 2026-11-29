@@ -297,7 +297,7 @@ def render_short(ep,folder,clips):
     folder.mkdir(parents=True,exist_ok=True)
     concat=folder/"short_concat.txt"
     concat.write_text(
-        "".join(f"file '{p.resolve().as_posix()}'\\n" for p in clips),
+        "".join(f"file '{p.resolve().as_posix()}'\n" for p in clips),
         encoding="utf-8",
     )
     source=folder/"short_source.mp4"
