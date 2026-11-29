@@ -113,7 +113,7 @@ def font(size, bold=False):
 
 def build_episode(day, slot):
     eid=f"{day.isoformat()}-E{slot}"
-    story=STORIES[int.from_bytes(hashlib.sha256(eid.encode()).digest()[:4],"big") % len(STORIES)]
+    story=STORIES[(day.toordinal()*2 + slot - 1) % len(STORIES)]
     title,prop,lesson,raw=story
     scenes=[{"setting":a,"action":b,"narration":c,"prop":prop} for a,b,c in raw]
     marker=f"[AION_EPISODE_ID:{eid}]"
