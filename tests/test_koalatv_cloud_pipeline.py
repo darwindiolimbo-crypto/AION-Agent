@@ -51,3 +51,39 @@ class KoalaTVCloudPipelineTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class KoalaSupervisorAuditTests(unittest.TestCase):
+    def test_episode_rendition_requirements_match_owner_policy(self):
+        from scripts.koalatv_supervisor import _expected_renditions
+        self.assertEqual(_expected_renditions(1), ("shorts",))
+        self.assertEqual(_expected_renditions(2), ("long", "shorts"))
+
+    def test_upload_index_keeps_episode_two_renditions_separate(self):
+        from scripts.koalatv_supervisor import _index_uploads_by_rendition
+        uploads = [
+            {"snippet": {"description": "[AION_EPISODE_ID:2026-11-29-E2]\n[AION_RENDITION:long]", "resourceId": {"videoId": "long-id"}}},
+            {"snippet": {"description": "[AION_EPISODE_ID:2026-11-29-E2]\n[AION_RENDITION:shorts]", "resourceId": {"videoId": "short-id"}}},
+        ]
+        indexed = _index_uploads_by_rendition(uploads)
+        self.assertEqual(indexed["2026-11-29-E2"], {"long": "long-id", "shorts": "short-id"})
+
+    def test_legacy_upload_marker_is_never_mistaken_for_shorts(self):
+        from scripts.koalatv_supervisor import _index_uploads_by_rendition
+        uploads = [{"snippet": {"description": "[AION_EPISODE_ID:2026-11-29-E1]", "resourceId": {"videoId": "legacy-id"}}}]
+        indexed = _index_uploads_by_rendition(uploads)
+        self.assertEqual(indexed["2026-11-29-E1"], {"long": "legacy-id"})
+
+    def test_legacy_primary_id_does_not_satisfy_episode_one_shorts(self):
+        from scripts.koalatv_supervisor import _resolve_rendition_video_id
+        self.assertIsNone(_resolve_rendition_video_id({"video_id": "old-id"}, "shorts", 1, {}))
+        self.assertEqual(_resolve_rendition_video_id({"video_id": "old-id"}, "long", 2, {}), "old-id")
+
+    def test_weekly_cadence_field_is_recognized(self):
+        from scripts.koalatv_supervisor import _weekly_tasks
+        tasks = [
+            {"id": 4, "week_key": "2026-W48", "cadence": "weekly", "schedule": "Monday 08:30 Asia/Manila"},
+            {"id": 5, "week_key": "2026-W48", "schedule": "daily"},
+            {"id": 6, "week_key": "2026-W47", "cadence": "weekly"},
+        ]
+        self.assertEqual([task["id"] for task in _weekly_tasks(tasks, "2026-W48")], [4])
