@@ -1,0 +1,50 @@
+{
+  "chart_week": "2026-11-28",
+  "checked_at_utc": "2026-11-29",
+  "immediate_priority": [
+    {
+      "market": "Local / Philippines",
+      "chart": "Billboard Philippines Top Philippine Songs",
+      "rank": 1,
+      "title": "ako ang bagyo",
+      "artist": "SHEAN",
+      "chart_week": "2026-11-28",
+      "source_urls": [
+        "https://billboardphilippines.com/chart/top-philippine-songs/11-28-2026/",
+        "https://billboardphilippines.com/market/chart-beat/shean-ako-ang-bagyo-no-1-billboard-philippines-charts/"
+      ],
+      "research_status": "rank_verified",
+      "master_recording_rights": "not_verified",
+      "composition_rights": "not_verified",
+      "lyrics_synchronization_rights": "not_verified",
+      "artwork_rights": "not_verified",
+      "youtube_monetization_permission": "not_verified",
+      "release_status": "BLOCKED_RIGHTS_PENDING_LICENSE"
+    },
+    {
+      "market": "International / Global",
+      "chart": "Billboard Global 200",
+      "rank": 1,
+      "title": "BbY WOW",
+      "artist": "KAROL G with Judeline & rusowsky",
+      "chart_week": "2026-11-28",
+      "source_urls": [
+        "https://ca.billboard.com/charts/billboard-global-200/2026-11-28"
+      ],
+      "research_status": "rank_verified",
+      "master_recording_rights": "not_verified",
+      "composition_rights": "not_verified",
+      "lyrics_synchronization_rights": "not_verified",
+      "artwork_rights": "not_verified",
+      "youtube_monetization_permission": "not_verified",
+      "release_status": "BLOCKED_RIGHTS_PENDING_LICENSE"
+    }
+  ],
+  "production_spec": {
+    "video": "1920x1080 landscape 16:9",
+    "thumbnail": "1280x720",
+    "watermark": "© KoalaTV 2026",
+    "upload": "direct to KoalaTV YouTube after rights clearance and all four independent hash-bound reviews"
+  },
+  "note": "Chart rank is not a music license. No audio, lyrics, sync, artwork, derivative-edit or monetization rights are inferred from chart placement or streaming availability."
+}
