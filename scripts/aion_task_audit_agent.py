@@ -63,9 +63,9 @@ def report_is_in_window(task, window_start_local):
     if not path.is_file():
         return False
     content = path.read_text(encoding="utf-8", errors="replace")
-    match = re.search(r"^\\*\\*Generated:\\*\\*\\s*(.+)$", content, flags=re.MULTILINE)
+    match = re.search(r"^\*\*Generated:\*\*\s*(.+)$", content, flags=re.MULTILINE)
     if not match:
-        match = re.search(r"^[-*]\\s*Generated:\\s*(.+)$", content, flags=re.MULTILINE)
+        match = re.search(r"^[-*]\s*Generated:\s*(.+)$", content, flags=re.MULTILINE)
     if not match:
         return False
     try:
@@ -227,7 +227,7 @@ TASKS AND THEIR ACTUAL REPORT/AGENT LOG EVIDENCE:
         lines += [f"- Handoff written for: {', '.join(agents)}"]
     # Persist auditor log pointers into each task so the next responsible specialist
     # can retrieve this audit through build_handoff_context on the next worker cycle.
-    TASKS_PATH.write_text(json.dumps(tasks, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    TASKS_PATH.write_text(json.dumps(tasks, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     lines += ["", "## Cross-task blockers", ""]
     lines += [f"- {x}" for x in audit.get("cross_task_blockers", [])] or ["- None identified."]
     lines += ["", "## Priority order", "", ", ".join(str(x) for x in audit.get("priority_order", []))]
