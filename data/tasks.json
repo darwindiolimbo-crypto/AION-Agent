@@ -42,7 +42,8 @@
     "status": "pending",
     "cadence": "weekly",
     "created": "2026-11-29T00:00:00Z",
-    "week_key": "2026-W48"
+    "week_key": "2026-W48",
+    "priority": "P0"
   },
   {
     "id": 5,
