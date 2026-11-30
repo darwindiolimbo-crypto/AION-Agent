@@ -26,8 +26,13 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Queue daily Account Manager task
+      - name: Queue daily Account Manager and Growth Team tasks
         run: python scripts/queue_growth_team_daily.py
+
+      - name: Validate daily growth inventory and queue script
+        run: |
+          python -m py_compile scripts/queue_growth_team_daily.py
+          python -c 'import json; inventory=json.load(open("data/agent_inventory_schedule.json")); tasks=json.load(open("data/tasks.json")); assert inventory["daily_cycle"]["queues"] == [5, 34]; assert all(any(int(t["id"]) == i for t in tasks) for i in (5, 34)); print("Growth agent inventory validated.")'
 
       - name: Generate reviewable growth report using free AI routing
         env:
@@ -41,7 +46,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: koalatv-account-manager-daily-${{ github.run_number }}
-          path: reports/task_5_*.md
+          path: |
+            reports/task_5_*.md
+            reports/task_34_*.md
           if-no-files-found: ignore
           retention-days: 30
 
