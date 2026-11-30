@@ -98,9 +98,9 @@
     {
       "id": "youtube_publisher",
       "title": "Publisher",
-      "schedule": "On approved release/handoff only",
+      "schedule": "daily 08:45 Asia/Manila (growth report-only); release execution only after separate approval",
       "task": "Own only the approved upload/release handoff. For each approved item verify exact video ID, visibility and Made-for-Kids setting; recommend release timing only from actual audience-activity evidence. Use YouTube Creator Collaborations (up to 10 creators) only when fit, feature eligibility and exact owner approval are confirmed; for an eligible Short, add a Related Video link to the public/unlisted full episode. Never recommend comments/cards/end screens for Made-for-Kids videos. In the report-only growth task, produce a checklist and blockers, never upload, publish or send invitations.",
-      "queue_task_id": null
+      "queue_task_id": 34
     },
     {
       "id": "creator_partnerships_agent",
