@@ -5,10 +5,22 @@ from datetime import datetime, timezone
 
 ROOT = Path(__file__).resolve().parents[1]
 TASKS = ROOT / "data" / "tasks.json"
+TARGETS = ROOT / "data" / "growth_campaign_targets.json"
 DAILY_IDS = (5, 34)
 
 def main():
     tasks = json.loads(TASKS.read_text(encoding="utf-8"))
+    targets = json.loads(TARGETS.read_text(encoding="utf-8"))
+    campaign = targets.get("campaign", {})
+    execution = targets.get("execution_targets", {})
+    daily_targets = execution.get("daily", {})
+    weekly_targets = execution.get("weekly", {})
+    if campaign.get("target") != 15000 or campaign.get("average_daily_pace") != 500:
+        raise SystemExit("Growth campaign target mismatch: expected 15,000 views / 30 days / 500 per day.")
+    if daily_targets.get("qualified_partner_prospects") != 5 or daily_targets.get("individualized_outreach_drafts") != 3:
+        raise SystemExit("Outreach daily execution floor is missing or changed.")
+    if weekly_targets.get("accepted_external_promotion_placements_target") != 1:
+        raise SystemExit("Weekly accepted-promotion outcome target is missing.")
     queued = []
     now = datetime.now(timezone.utc).isoformat()
     for task_id in DAILY_IDS:
