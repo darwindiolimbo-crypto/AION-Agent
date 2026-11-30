@@ -1209,7 +1209,7 @@ def main():
     if excluded_task_ids is not None:
         print("AION: task exclusion active: " + ", ".join(str(i) for i in sorted(excluded_task_ids)))
     if music_pending:
-        print("AION: weekly_music tasks are intentionally excluded from this text-only worker; execute them through the dedicated cloud video-production workflow.")
+        print("AION: weekly_music tasks are intentionally excluded from this text-only worker. No dedicated media-render workflow is registered in this repository; Task #4 remains pending until a real production workflow is available. Do not claim a render, review or upload from text-only output.")
     if not pending:
         print("AION: no text-only tasks queued; no AI request made.")
         return
