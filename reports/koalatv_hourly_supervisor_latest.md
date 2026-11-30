@@ -1,6 +1,6 @@
 # KoalaTV Hourly Supervisor Audit
 
-- Checked: 2026-12-01T03:05:44.229606+08:00
+- Checked: 2026-12-01T07:41:08.914828+08:00
 - Timezone: Asia/Manila
 - Animation: legacy daily slot production retired; Episode 5 is the only active animation task.
 - Growth objective: genuine viewers, subscribers, likes, shares, watch time and returning audience
@@ -22,6 +22,8 @@
 - Search warning: original family animation: NameError: name 'search_public_channels' is not defined
 - Search warning: independent children's animation: NameError: name 'search_public_channels' is not defined
 - Search warning: family friendly cartoon creator: NameError: name 'search_public_channels' is not defined
+- Promotion catalog: Wsx29GcDWBQ could not be verified (URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1029)>).
+- Promotion catalog: l-97evB72cs could not be verified (URLError: <urlopen error [Errno 104] Connection reset by peer>).
 
 ## 30-day genuine views campaign
 
@@ -44,17 +46,17 @@
 ## Promotion-ready public video catalog
 
 - Channel-level Made-for-Kids: UNAVAILABLE
-- Public videos verified for promotion: 18
-- The Missing Cookie! 🍪 Koko & Bubu's Great Detective Mystery | Episode 4 | https://www.youtube.com/watch?v=m3AfI71SmEI | Made-for-Kids: True | Views: 1
-- 🐨 MEET MY NEW BEST FRIEND! ❤️ | KoalaTV Episode 3 | The New Friend | https://www.youtube.com/watch?v=Wsx29GcDWBQ | Made-for-Kids: True | Views: 1
-- Koala in the bush | https://www.youtube.com/watch?v=l-97evB72cs | Made-for-Kids: True | Views: 0
-- 🐨 WHO STOLE MY FACE?! 😂 | KoalaTV Episode 2 | Funny Baby Koala Adventure | https://www.youtube.com/watch?v=2nBJm0Od0Ug | Made-for-Kids: True | Views: 6
+- Public videos verified for promotion: 16
+- The Missing Cookie! 🍪 Koko & Bubu's Great Detective Mystery | Episode 4 | https://www.youtube.com/watch?v=m3AfI71SmEI | Made-for-Kids: True | Views: 2
+- 🐨 WHO STOLE MY FACE?! 😂 | KoalaTV Episode 2 | Funny Baby Koala Adventure | https://www.youtube.com/watch?v=2nBJm0Od0Ug | Made-for-Kids: True | Views: 5
 - The Kite That Waited | https://www.youtube.com/watch?v=oQ_psVl0j28 | Made-for-Kids: True | Views: 1
 - Koala and the Banana | https://www.youtube.com/watch?v=F-5MiIcw9Ho | Made-for-Kids: True | Views: 1
 - Mobile Legends: Bang Bang | https://www.youtube.com/watch?v=njOqR_kR5I0 | Made-for-Kids: False | Views: 6
 - Badass moment in ONE PIECE | https://www.youtube.com/watch?v=PxA9KqVHh58 | Made-for-Kids: False | Views: 5
 - ConvergeICT wifi no power! no problem! | https://www.youtube.com/watch?v=zjm716Vm4ew | Made-for-Kids: False | Views: 227
 - one Piece: film red | https://www.youtube.com/watch?v=gA9gSpXRX24 | Made-for-Kids: False | Views: 0
+- polar blue laying eggs | https://www.youtube.com/watch?v=1nY3QKpOX_M | Made-for-Kids: False | Views: 10
+- Yamato  ot Kaido Live Stream | https://www.youtube.com/watch?v=-tZhuIJRujo | Made-for-Kids: False | Views: 0
 
 ## Animation queue policy
 
@@ -67,30 +69,33 @@
 - Period: 2026-11-24 to 2026-11-30
 
 ### Period summary
-- views: 20, estimatedMinutesWatched: 15, averageViewDuration: 185, averageViewPercentage: 154.24, subscribersGained: 0, subscribersLost: 0, likes: 0, shares: 0, comments: 0
+- views: 39, estimatedMinutesWatched: 18, averageViewDuration: 87, averageViewPercentage: 125.84, subscribersGained: 0, subscribersLost: 0, likes: 1, shares: 0, comments: 0
 
 ### Daily unique viewers (do not sum these rows)
 - No rows returned or metric unavailable for this period.
 
 ### Subscribed vs unsubscribed activity
-- subscribedStatus: UNSUBSCRIBED, views: 20, estimatedMinutesWatched: 15, averageViewDuration: 185, averageViewPercentage: 154.24
+- subscribedStatus: UNSUBSCRIBED, views: 39, estimatedMinutesWatched: 18, averageViewDuration: 87, averageViewPercentage: 125.84
 
 ### Traffic sources
-- insightTrafficSourceType: YT_SEARCH, views: 20, estimatedMinutesWatched: 15
+- insightTrafficSourceType: YT_SEARCH, views: 36, estimatedMinutesWatched: 17
+- insightTrafficSourceType: YT_CHANNEL, views: 2, estimatedMinutesWatched: 1
+- insightTrafficSourceType: SHORTS, views: 1, estimatedMinutesWatched: 0
+- insightTrafficSourceType: NO_LINK_OTHER, views: 0, estimatedMinutesWatched: 0
 - insightTrafficSourceType: YT_OTHER_PAGE, views: 0, estimatedMinutesWatched: 0
 
 ### External partner / website referrers
 - No rows returned or metric unavailable for this period.
 
 ### Shorts vs long-form vs other content types
-- creatorContentType: shorts, views: 19, engagedViews: 4, estimatedMinutesWatched: 1, averageViewDuration: 13
-- creatorContentType: videoOnDemand, views: 1, engagedViews: 1, estimatedMinutesWatched: 14, averageViewDuration: 870
+- creatorContentType: shorts, views: 36, engagedViews: 9, estimatedMinutesWatched: 2, averageViewDuration: 12
+- creatorContentType: videoOnDemand, views: 3, engagedViews: 3, estimatedMinutesWatched: 15, averageViewDuration: 312
 
 ### Analytics arithmetic sanity check
 - Status: inconsistent
-- Views: 20.0
-- Reported watch minutes: 15.0
-- Watch minutes implied by views × average duration: 61.67
+- Views: 39.0
+- Reported watch minutes: 18.0
+- Watch minutes implied by views × average duration: 56.55
 - Check: Reported watch time differs from views × average view duration by more than 25%; flag this period for verification before using it to rank experiments.
 
 ### Metric caveats
