@@ -150,7 +150,7 @@ def chat_compatible(provider, message, history):
     payload = {
         "model": os.getenv(cfg["model_env"], cfg["model"]),
         "messages": messages,
-        "max_tokens": 1500,
+        "max_tokens": max(512, min(int(os.getenv("AION_MAX_OUTPUT_TOKENS", "2500")), 8192)),
     }
 
     headers = {
