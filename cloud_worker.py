@@ -79,6 +79,19 @@ def save_tasks(tasks):
     temp.replace(TASKS)
 
 
+def persist_agent_activity(task):
+    """Persist live specialist states so Workplace can display active agents mid-run."""
+    task_id = str(task.get("id", ""))
+    tasks = load_tasks()
+    for stored in tasks:
+        if str(stored.get("id", "")) == task_id:
+            stored["agent_statuses"] = task.get("agent_statuses", {})
+            stored["agent_cycle_complete"] = task.get("agent_cycle_complete", False)
+            stored["agent_activity_updated_at"] = iso_utc(utc_now())
+            break
+    save_tasks(tasks)
+
+
 def load_supervisor_context(task):
     """Attach verified channel context to every YouTube/growth role, with freshness marked."""
     agents = set(task.get("assigned_agents", []))
@@ -693,6 +706,7 @@ def process_growth_team_task(task):
         role_memory = memory_context(agent_id + " " + str(task.get("description", "")), limit=4)
         growth_prompts[agent_id] = prompt + "\n\nRETRIEVED MEMORY:\n" + (role_memory or "No matching memory.")
         record_agent_event(task, agent_id, "in_progress", reason="Growth specialist dispatched; Gemini request is active.")
+    persist_agent_activity(task)
     growth_parallel_limit = min(3, max(1, len(selected)))
     growth_executor = ThreadPoolExecutor(max_workers=growth_parallel_limit)
     growth_futures = {
@@ -777,6 +791,7 @@ def process_growth_team_task(task):
                     f"## {agent_id}\n\n**Run status:** FAILED\n\nReason: {failure_text}"
                 )
             print(f"AION: specialist run blocked: {agent_id}: {failure_text}", flush=True)
+        persist_agent_activity(task)
     growth_executor.shutdown(wait=True)
     completed = all(
         statuses.get(agent_id, {}).get("status") in {"successful", "passed"}
@@ -1016,6 +1031,7 @@ def process_independent_task_team(task, description, growth_team_context=""):
             + "messaging, purchases, account changes or shell execution."
         )
         record_agent_event(task, agent_id, "in_progress", reason="Specialist dispatched; Gemini request is active.")
+    persist_agent_activity(task)
     # Weekly music preserves the owner-required one-specialist-at-a-time handoff order.
     parallel_limit = 1 if task.get("department") == "weekly_music" else min(3, max(1, len(selected)))
     executor = ThreadPoolExecutor(max_workers=parallel_limit)
@@ -1068,6 +1084,7 @@ def process_independent_task_team(task, description, growth_team_context=""):
                 )
                 record_event(task.get("id"), agent_id, None, None, "failed", failure_text[:1200])
 
+        persist_agent_activity(task)
     executor.shutdown(wait=True)
     latest = latest_agent_outputs(task, assigned)
     completed = all(statuses.get(name, {}).get("status") in {"successful", "passed"} for name in assigned)
