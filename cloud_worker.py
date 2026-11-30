@@ -46,7 +46,7 @@ def acquire_worker_lock():
         return None
     handle.seek(0)
     handle.truncate()
-    handle.write(f"pid={os.getpid()} started={iso_utc(utc_now())}\\n")
+    handle.write(f"pid={os.getpid()} started={iso_utc(utc_now())}\n")
     handle.flush()
     return handle
 
