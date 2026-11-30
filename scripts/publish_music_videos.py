@@ -114,16 +114,21 @@ def run(queue_path=DEFAULT_QUEUE):
     for release in releases:
         key = release_key(release)
         prior = next((event for event in events if event.get("idempotency_key") == key), None)
-        if prior:
+        if prior and prior.get("status") != "blocked":
+            prior_status = prior.get("status")
             outcomes.append({
                 "idempotency_key": key,
-                "status": "SKIPPED_ALREADY_RECORDED",
+                "status": (
+                    "SKIPPED_ALREADY_RECORDED"
+                    if prior_status in {"published", "uploaded_private", "uploaded_unlisted"}
+                    else "SKIPPED_REQUIRES_MANUAL_RECONCILIATION"
+                ),
                 "video_id": prior.get("video_id"),
-                "ledger_status": prior.get("status"),
+                "ledger_status": prior_status,
             })
             continue
 
-        event = {
+        event = prior if prior else {
             "idempotency_key": key,
             "chart_week": release.get("chart_week"),
             "territory": release.get("territory"),
@@ -133,7 +138,10 @@ def run(queue_path=DEFAULT_QUEUE):
             "status": "preflight",
             "checked_at": utc_now(),
         }
-        events.append(event)
+        if prior is None:
+            events.append(event)
+        else:
+            event.update({"status": "preflight", "error": None, "checked_at": utc_now()})
         try:
             if release.get("release_authorized") is not True:
                 raise ValueError("release_authorized must be true after all required gates pass.")
@@ -218,7 +226,8 @@ def run(queue_path=DEFAULT_QUEUE):
             })
         except Exception as exc:
             event["status"] = (
-                "upload_uncertain" if event.get("status") == "uploading"
+                "video_uploaded_thumbnail_pending" if event.get("video_id")
+                else "upload_uncertain" if event.get("status") == "uploading"
                 else "blocked"
             )
             event["error"] = f"{type(exc).__name__}: {str(exc)[:1200]}"
