@@ -1,0 +1,52 @@
+import unittest
+from unittest.mock import patch
+
+import cloud_worker
+
+
+class GrowthTeamWorkerTests(unittest.TestCase):
+    def test_task_filter_accepts_and_rejects_ids(self):
+        self.assertEqual(cloud_worker.parse_task_id_filter("5,34"), {5, 34})
+        with self.assertRaises(ValueError):
+            cloud_worker.parse_task_id_filter("5,nope")
+        with self.assertRaises(ValueError):
+            cloud_worker.parse_task_id_filter("5,5")
+
+    def test_role_prompt_is_tied_to_views_and_safe_outreach(self):
+        prompt = cloud_worker.build_growth_role_prompt(
+            {"description": "Daily growth task"},
+            "creator_partnerships_agent",
+            "Supervisor report freshness: FRESH",
+        )
+        self.assertIn("15,000 genuine YouTube views in 30 days", prompt)
+        self.assertIn("publicly listed business contact", prompt)
+        self.assertIn("Never send", prompt)
+        self.assertIn("Made-for-Kids", prompt)
+
+    def test_each_role_runs_independently_then_brain_synthesizes(self):
+        task = {
+            "id": 34,
+            "department": "marketing",
+            "assigned_agents": ["seo_specialist", "creator_partnerships_agent"],
+            "description": "Daily viewer acquisition work",
+        }
+        with patch.object(cloud_worker, "load_supervisor_context", return_value="Verified analytics snapshot"), \
+             patch.object(cloud_worker, "ask", side_effect=[
+                 "SEO deliverable",
+                 "Creator email draft",
+                 "Ranked brain actions",
+             ]) as ask:
+            report = cloud_worker.process_growth_team_task(task)
+
+        self.assertEqual(ask.call_count, 3)
+        self.assertIn("## seo_specialist", report)
+        self.assertIn("SEO deliverable", report)
+        self.assertIn("## creator_partnerships_agent", report)
+        self.assertIn("Creator email draft", report)
+        self.assertIn("Ranked brain actions", report)
+        self.assertIn("No email was sent", report)
+        self.assertIn("15,000 genuine views in 30 days", report)
+
+
+if __name__ == "__main__":
+    unittest.main()
