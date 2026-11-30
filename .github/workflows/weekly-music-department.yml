@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   queue-weekly-music:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, ARM64]
     timeout-minutes: 5
     steps:
       - name: Check out AION
