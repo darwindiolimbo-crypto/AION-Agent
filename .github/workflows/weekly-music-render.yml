@@ -5,6 +5,12 @@ on:
   schedule:
     - cron: "30 1 * * 1"
   workflow_dispatch:
+  push:
+    branches: [fix/weekly-music-render-pipeline]
+    paths:
+      - "scripts/music_lyric_video_pipeline.py"
+      - "tests/test_music_lyric_video_pipeline.py"
+      - ".github/workflows/weekly-music-render.yml"
   pull_request:
     paths:
       - "scripts/music_lyric_video_pipeline.py"
