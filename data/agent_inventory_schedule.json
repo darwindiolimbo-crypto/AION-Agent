@@ -2,9 +2,9 @@
   "inventory_version": "1.0",
   "brain": {
     "mode": "free-only",
-    "provider": "Gemini / Groq",
-    "model": "configured free-tier API model",
-    "purpose": "Reason over verified channel data, coordinate role outputs, reconcile conflicting suggestions, choose the next measurable experiment",
+    "provider": "Gemini",
+    "model": "configured Gemini API model",
+    "purpose": "Sole reasoning brain for AION and its specialist agents; specialists direct Gemini for reasoning and remain accountable for their own deliverables",
     "paid_calls_allowed": false,
     "memory_first": true
   },
@@ -124,6 +124,30 @@
       "queue_task_id": 34
     },
     {
+      "id": "music_chart_researcher",
+      "title": "Local and International Music Chart Researcher",
+      "schedule": "Monday 08:30 Asia/Manila",
+      "task": "Verify current local and international chart entries, dates, ranks and source URLs for Task #4.",
+      "deliverable": "Source-verified 10 Philippines and 10 global chart entries",
+      "queue_task_id": 4
+    },
+    {
+      "id": "music_rights_clearance",
+      "title": "Music Copyright and Licensing Reviewer",
+      "schedule": "Monday 08:45 Asia/Manila",
+      "task": "Verify master recording, composition, lyrics/synchronization, territory, term and monetization rights before production.",
+      "deliverable": "Rights evidence or BLOCKED_RIGHTS decision for each candidate",
+      "queue_task_id": 4
+    },
+    {
+      "id": "lyric_video_producer",
+      "title": "Lyric Video Creative Producer",
+      "schedule": "Monday 09:00 Asia/Manila",
+      "task": "Own production; direct Gemini as the reasoning brain; create and validate 1920x1080 landscape lyric videos and hand exact-file evidence to Publisher.",
+      "deliverable": "Validated MP4, thumbnail, timed lyrics, provenance and SHA-256 evidence",
+      "queue_task_id": 4
+    },
+    {
       "id": "aion_schedule_monitor",
       "title": "AION Schedule Monitor",
       "schedule": "hourly; rolling 24-hour lookback and 24-hour lookahead",
@@ -171,18 +195,19 @@
     "agent_id": "aion_schedule_monitor",
     "workflow": ".github/workflows/aion-cloud-worker.yml",
     "window_hours": 24,
-    "window_mode": "schedule lookahead from current time through the next 24 hours; GitHub workflow history and failures from the previous 24 hours",
+    "window_mode": "missed registered schedule occurrences and GitHub workflow history from the previous 24 hours; upcoming schedule events for the next 24 hours",
     "checks": [
+      "scheduled agent/workflow events missed in previous 24 hours",
       "scheduled agent/workflow events due in next 24 hours",
       "tasks still pending, failed, blocked or in progress",
-      "GitHub Actions runs created in the previous 24 hours"
+      "GitHub Actions runs created in previous 24 hours"
     ],
     "reports": [
       "reports/aion_schedule_monitor_latest.md",
       "reports/aion_schedule_monitor_latest.json",
       "reports/agent_execution_ledger.jsonl"
     ],
-    "provider_policy": "free-first Gemini then Groq through modules.brain.router; deterministic evidence scan remains available when no free provider is configured",
+    "provider_policy": "Gemini only through modules.brain.router; no Groq or alternate-provider fallback; deterministic evidence scan remains available when Gemini is unavailable",
     "guardrail": "monitor reports and assigns responsibility; it does not rerun workflows or mutate task state"
   }
 }
