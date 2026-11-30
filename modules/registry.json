@@ -142,15 +142,20 @@
         "approval_gated_smtp_sender",
         "accepted_placement_tracking",
         "external_referrer_attribution",
-        "shorts_to_full_episode_handoff"
+        "shorts_to_full_episode_handoff",
+        "youtube_public_channel_discovery",
+        "studio_collaboration_handoffs",
+        "partner_outcome_recording",
+        "smtp_send_receipt_tracking",
+        "seven_day_referral_view_review"
       ],
       "schedule": "daily 08:45 Asia/Manila",
       "status": "scheduled",
       "free_only": true,
       "human_approval_required_for_external_actions": true,
-      "workflow": "Task #34: independent specialist runs, 5 qualified prospect target, 3 individualized emails drafted, source-verified queue; Task #5 same-cycle synthesis. Manual approval workflow may send only exact selected draft IDs.",
+      "workflow": "Task #34: independent specialist runs, source-verified email prospect/draft queue, cached YouTube channel discovery and exact Studio handoffs; Task #5 same-cycle synthesis consumes saved send/reply/acceptance/placement outcomes. Manual workflows handle exact approved email sends and owner-reported Studio outcomes.",
       "feature_constraints": "Made-for-Kids restrictions must be checked before recommending comments, posts, cards, end screens or title/thumbnail A/B tests.",
-      "outcome_targets": "15,000 genuine views/30 days; 500/day; 3,500/week; target 1 accepted public promotion placement/week; measure referring-domain views."
+      "outcome_targets": "15,000 genuine views/30 days; 500/day; 3,500/week; daily target 5 prospects, 3 individualized email drafts, 3 Studio handoffs; weekly target 10 approved sends, 1 accepted external placement and 1 accepted collaboration. Actual outcomes require receipts/live URLs."
     }
   }
 }
