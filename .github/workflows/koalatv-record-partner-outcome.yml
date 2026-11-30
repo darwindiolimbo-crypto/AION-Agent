@@ -57,12 +57,12 @@ jobs:
 
       - name: Validate and record actual partner outcome
         env:
-          AION_OUTCOME_RECORD_TYPE: \${{ inputs.record_type }}
-          AION_OUTCOME_RECORD_ID: \${{ inputs.record_id }}
-          AION_PARTNER_EVENT: \${{ inputs.event }}
-          AION_EVIDENCE_URL: \${{ inputs.evidence_url }}
-          AION_EVIDENCE_NOTE: \${{ inputs.evidence_note }}
-          AION_EVENT_BY: \${{ github.actor }}
+          AION_OUTCOME_RECORD_TYPE: ${{ inputs.record_type }}
+          AION_OUTCOME_RECORD_ID: ${{ inputs.record_id }}
+          AION_PARTNER_EVENT: ${{ inputs.event }}
+          AION_EVIDENCE_URL: ${{ inputs.evidence_url }}
+          AION_EVIDENCE_NOTE: ${{ inputs.evidence_note }}
+          AION_EVENT_BY: ${{ github.actor }}
         run: |
           python -m py_compile scripts/record_partner_outcome.py
           python scripts/record_partner_outcome.py
