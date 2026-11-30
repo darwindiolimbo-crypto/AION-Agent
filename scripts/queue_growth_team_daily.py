@@ -24,7 +24,7 @@ def main():
         task.pop("processed_at", None)
         task.pop("report", None)
         queued.append(task_id)
-    TASKS.write_text(json.dumps(tasks, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    TASKS.write_text(json.dumps(tasks, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print("Queued daily AION brain growth cycle: " + ", ".join(f"#{i}" for i in queued))
 
 if __name__ == "__main__":
