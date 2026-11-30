@@ -11,6 +11,12 @@ The growth team has been upgraded around the correct KPI: **views**, not subscri
 
 This is an orchestration and reporting upgrade, not proof of channel growth. No current view baseline, new views, live creator response, email send, public post, upload, or publication is claimed by this audit.
 
+## Latest available channel evidence before the upgraded run
+
+The newest supervisor snapshot currently committed is dated **2026-11-29 13:34:40 Asia/Manila**. It recorded **5,756 lifetime channel views**, **37 subscribers**, and **21 public videos**. Its last-seven-complete-days row showed **15 views**, **15 estimated watch minutes**, and **442 seconds average view duration**. Those three values do not reconcile arithmetically: 15 views × 442 seconds is approximately **110.5 watch minutes**, not 15. The new consistency check will flag this mismatch; the old report must not be used as a trusted watch-time baseline until re-queried and reconciled. The same snapshot reported zero scheduled due episodes as publicly verified. Treat release readiness and current-video availability as blockers to be checked before promotion.
+
+No Task #34 specialist report exists yet. The existing Task #5 report from 2026-11-29 was written against the old 10,000–15,000 net-subscriber objective and contains engagement tactics that need the new Made-for-Kids eligibility checks; it is historical, not a valid output for the revised campaign.
+
 ## Initial gaps found
 
 1. The shared worker prompt used a 10,000–15,000 subscriber objective even though the campaign task required 15,000 views.
