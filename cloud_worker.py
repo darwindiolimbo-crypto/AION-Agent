@@ -188,7 +188,7 @@ def save_creator_outreach_queue(agent_output):
     if not match_payload:
         return {
             "status": "blocked",
-            "prospects_verified": 0,
+            "prospects_with_verified_contact_route": 0,
             "drafts_queued": 0,
             "reason": "Creator Partnerships Agent omitted its required structured outreach payload.",
         }
@@ -250,9 +250,35 @@ def save_creator_outreach_queue(agent_output):
         prospect_by_id[prospect_id] = prospect
         valid_prospects.append(prospect)
 
-    queue = _read_json_file(OUTREACH_QUEUE, {"version": 1, "drafts": []})
+    queue = _read_json_file(OUTREACH_QUEUE, {"version": 1, "prospects": [], "drafts": []})
     if not isinstance(queue, dict) or not isinstance(queue.get("drafts"), list):
-        queue = {"version": 1, "drafts": []}
+        queue = {"version": 1, "prospects": [], "drafts": []}
+    if not isinstance(queue.get("prospects"), list):
+        queue["prospects"] = []
+    existing_prospect_ids = {
+        item.get("prospect_id") for item in queue["prospects"] if isinstance(item, dict)
+    }
+    for prospect in valid_prospects:
+        prospect_id = str(prospect.get("id", "")).strip()
+        if not prospect_id or prospect_id in existing_prospect_ids:
+            continue
+        queue["prospects"].append({
+            "prospect_id": prospect_id,
+            "name": prospect.get("name"),
+            "type": prospect.get("type"),
+            "fit_reason": prospect.get("fit_reason"),
+            "official_source_url": prospect.get("official_source_url"),
+            "contact_method": prospect.get("contact_method"),
+            "public_business_email": prospect.get("public_business_email") or None,
+            "contact_source_url": prospect.get("contact_source_url"),
+            "evidence_excerpt": prospect.get("evidence_excerpt"),
+            "source_verification": prospect.get("source_verification"),
+            "source_verified_at": prospect.get("source_verified_at"),
+            "stage": "source_verified_uncontacted",
+            "response_status": "not_contacted",
+            "placement_status": "none",
+        })
+        existing_prospect_ids.add(prospect_id)
     existing_ids = {item.get("draft_id") for item in queue["drafts"] if isinstance(item, dict)}
     existing_sent = {
         str(item.get("to", "")).strip().lower()
@@ -330,7 +356,7 @@ def save_creator_outreach_queue(agent_output):
     status = "ready" if len(valid_prospects) >= 5 and accepted >= 3 else "partial"
     return {
         "status": status,
-        "prospects_verified": len(valid_prospects),
+        "prospects_with_verified_contact_route": len(valid_prospects),
         "drafts_queued": accepted,
         "rejected_drafts": rejected,
         "reason": (
