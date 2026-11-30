@@ -1,0 +1,92 @@
+{
+  "version": "1.0",
+  "campaign": {
+    "name": "KoalaTV 15K genuine views / 30 days",
+    "primary_metric": "verified_campaign_views",
+    "target": 15000,
+    "duration_days": 30,
+    "average_daily_pace": 500,
+    "average_weekly_pace": 3500,
+    "stretch_goal": true,
+    "no_guarantee": true
+  },
+  "execution_targets": {
+    "daily": {
+      "qualified_partner_prospects": 5,
+      "individualized_outreach_drafts": 3,
+      "adult_audience_promo_assets": 3,
+      "eligible_short_to_full_episode_links": 1,
+      "review_and_update_partner_pipeline": true
+    },
+    "weekly": {
+      "qualified_partner_prospects": 25,
+      "individualized_outreach_drafts": 15,
+      "approved_emails_sent_target": 10,
+      "accepted_external_promotion_placements_target": 1,
+      "public_collaboration_invitations_target": 3,
+      "weekly_views_target": 3500
+    }
+  },
+  "outcome_metrics": [
+    "campaign_views",
+    "daily_views",
+    "weekly_views",
+    "unique_viewers",
+    "external_views_by_referring_domain",
+    "views_from_shorts",
+    "follow_on_views",
+    "accepted_promotion_placements",
+    "partner_email_reply_rate",
+    "collaboration_acceptance_rate",
+    "watch_time",
+    "average_view_duration",
+    "retention"
+  ],
+  "funnel_required_fields": [
+    "prospect_name",
+    "official_source_url",
+    "adult_audience_fit",
+    "public_contact_method",
+    "contact_source_url",
+    "draft_id",
+    "approval_status",
+    "sent_at",
+    "reply_status",
+    "placement_status",
+    "placement_url",
+    "placement_date",
+    "referral_views_7d"
+  ],
+  "weekly_escalation": {
+    "if_accepted_placements_is_zero": "Do not repeat the same outreach. Re-rank the partner segment, rewrite the value proposition, test a new asset/format, and report the specific reason and next experiment.",
+    "if_views_below_70_percent_of_pace": "Change one major acquisition lever using traffic-source evidence and assign a 7-day follow-up.",
+    "if_no_verified_contacts": "Mark outreach BLOCKED and provide the official partnership form/contact route; never invent email addresses."
+  },
+  "approval_and_sending": {
+    "draft_generation": "automatic",
+    "sending": "manual workflow dispatch only after each exact email is approved",
+    "maximum_sends_per_dispatch": 3,
+    "maximum_sends_per_day": 3,
+    "duplicate_recipient_cooldown_days": 30,
+    "requires_public_business_contact_source": true,
+    "never_send_bulk_or_unsolicited_mass_mail": true
+  },
+  "made_for_kids_rules": {
+    "never_market_directly_to_children": true,
+    "video_comments_cards_end_screens_notifications_autoplay_miniplayer_save_to_playlist": "do_not_rely_on_these_features_when_video_is_made_for_kids",
+    "channel_posts_and_comments": "do_not_rely_on_these_features_when_channel_is_made_for_kids",
+    "allowed_routes": [
+      "adult_creator_collaborations",
+      "adult_parent_and_educator_outreach",
+      "owned_adult_facing_social_and_newsletters",
+      "shorts_related_video_when_eligible",
+      "external_websites_that_choose_to_link_or_embed",
+      "youtube_search_and_recommendations_through_content_quality"
+    ]
+  },
+  "definitions": {
+    "qualified_partner": "An active, relevant adult-facing creator, family publisher, educator organization, library or parent resource with an official public contact route and a specific reason KoalaTV's actual video fits its audience.",
+    "accepted_placement": "A partner explicitly agrees to feature, embed, link, co-publish or share the specific KoalaTV video and supplies a public URL or verifiable confirmation.",
+    "campaign_views": "Views recorded after the verified campaign baseline; never substitute lifetime channel views."
+  }
+}
