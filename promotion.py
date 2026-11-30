@@ -70,7 +70,22 @@ KoalaTV Team
     }
 
 
-def build_promotion_pack(video_id, title, description=""):
+def build_partner_campaign_link(video_id, partner_slug):
+    """Create a partner-specific URL tag; use YouTube external-referrer domain data for actual view attribution."""
+    video_id = str(video_id or "").strip()
+    partner_slug = str(partner_slug or "").strip().lower()
+    if not re.fullmatch(r"[A-Za-z0-9_-]{6,20}", video_id):
+        raise ValueError("Provide a valid YouTube video ID.")
+    if not re.fullmatch(r"[a-z0-9_-]{2,40}", partner_slug):
+        raise ValueError("partner_slug must be a simple lowercase identifier.")
+    return (
+        f"https://www.youtube.com/watch?v={video_id}"
+        f"&utm_source=koalatv&utm_medium=partner"
+        f"&utm_campaign=15000_views_30d&utm_content={partner_slug}"
+    )
+
+
+def build_promotion_pack(video_id, title, description="", partner_slug="general"):
     video_id = str(video_id or "").strip()
     title = str(title or "").strip()
     if not re.fullmatch(r"[A-Za-z0-9_-]{6,20}", video_id):
@@ -78,68 +93,86 @@ def build_promotion_pack(video_id, title, description=""):
     if not title or len(title) > 100:
         raise ValueError("Provide a video title between 1 and 100 characters.")
 
-    url = f"https://www.youtube.com/watch?v={video_id}"
+    url = build_partner_campaign_link(video_id, partner_slug)
     safe_title = title.replace("\n", " ").strip()
-    summary = description.strip() or "A funny, family-friendly KoalaTV adventure."
-
-    return f"""# KoalaTV Promotion Pack
+    summary = description.strip() or "An original, family-friendly animated Koala story."
+    return f"""# KoalaTV Promotion Pack — distribution assets
 
 **Video:** {safe_title}
-**Video ID:** {video_id}
 **Watch:** {url}
+**Campaign objective:** 15,000 genuine views in 30 days (500/day average)
+**Intended promotion audience:** adults who curate family content — parents, guardians, educators, librarians and relevant creators
 
-## Audience Growth Agent — distribution plan
+## 1. Parent / guardian share copy
+Looking for a short, original cartoon to watch together? KoalaTV's **{safe_title}** is a family-friendly animated story with a silly problem, a playful payoff and a positive takeaway.
 
-### 1. Previous viewers and returning audience
-- Ask the Account Manager to review aggregate YouTube Analytics (returning viewers, traffic sources, watch time and audience retention where available).
-- Prepare a Community post for existing subscribers and returning viewers. Publish only after human approval.
-- Add the video to the most relevant public playlist and use an accurate end screen or card where eligible.
-- Never claim to know the identities of viewers; YouTube does not expose a list of individual viewers.
+Watch: {url}
 
-### 2. Channel visitors
-- Feature the video or its playlist on the KoalaTV channel home page where appropriate.
-- Check the title, thumbnail, description and playlist context for clarity.
-- Use a pinned comment or Community post only after human approval.
-- Review channel-level aggregate traffic and returning-viewer trends; do not attempt to identify visitors.
+Would you consider sharing it with another parent or guardian who enjoys original family animation?
 
-### 3. Viewers of similar channels
-- Identify relevant public creator communities and potential collaboration partners by topic, not by scraping or profiling individual viewers.
-- Prepare a respectful collaboration invitation for creators; send only after the channel owner approves the recipient and message.
-- Participate in relevant public discussions only when genuinely useful, following each community's rules. Do not paste repetitive links, mass-comment, spam, or impersonate viewers.
-- Never scrape other channels' commenters/subscribers or send unsolicited mass DMs.
+## 2. Educator / librarian / family-resource listing
+**Suggested listing title:** {safe_title} — short family-friendly animated story
 
-## Ready-to-review drafts
+**Suggested listing copy:** KoalaTV presents an original animated story featuring a mischievous little Koala. The episode uses visual storytelling and gentle humor to explore a positive everyday lesson. Preview the video and decide whether it fits your family's or learning resource's standards.
 
-### Community post for adult audience (ONLY if the channel-level audience setting allows posts)
-🐨🍌 A new KoalaTV adventure is here! Watch **{safe_title}**: {url}
+**Resource link:** {url}
 
-Parents and educators: what family-friendly story theme would you like to see next? Comments may be unavailable for Made-for-Kids videos.
+**Specific ask:** Would you consider including this video in a family-resource roundup, library digital-resource page, educator newsletter or storytime link collection?
 
-### Short social share
-New KoalaTV cartoon! 🐨🍌 **{safe_title}** — watch here: {url}
+## 3. Creator / publisher collaboration request
+**Suggested subject:** KoalaTV × [Partner] — optional family-animation feature
 
-{summary}
+Hello [Name],
 
-### Creator collaboration invitation (draft only; adult business contact required)
-Subject: KoalaTV x [Creator/Organization] — family animation collaboration idea
+We create original, family-friendly KoalaTV animation. We thought **{safe_title}** may fit your adult parent, educator or family-content audience because [specific verified reason].
 
-Hello [Name], we make original, family-friendly Koala cartoons. We noticed [specific, verified audience-fit reason] and wondered whether you would consider a voluntary one-time feature/share for your adult parent, educator or family audience, or a YouTube Creator Collaboration invitation where available. There is no obligation to participate. We can provide the exact video, synopsis, rights and child-safety details for review.
+Video: {url}
 
-Before using this draft, verify the business email on the recipient's official website/channel and record that source URL. Never guess an address or send in bulk.
+Would you consider a voluntary one-time feature, link, embed or share in a relevant adult-facing roundup? We are also open to a YouTube Creator Collaboration invitation where your channel and this video are eligible. There is no obligation, and it is completely fine to decline.
 
-## Shorts-to-full-episode pathway
-- For a public eligible Short, add its most relevant full episode as the Related Video so viewers have a direct route to the long-form story. Verify advanced-feature eligibility and the final public link.
-- Do not rely on comments, cards or end screens for Made-for-Kids videos.
+Thank you for considering it,
+KoalaTV Team
 
-## Approval and measurement checklist
-- [ ] Account Manager reviews aggregate analytics and audience response.
-- [ ] Human approves each public post, comment, collaboration recipient and message.
-- [ ] Publisher/Account Manager verifies the video is public and the link works.
-- [ ] Record clicks/views, traffic sources, watch time, returning-viewer trends and subscriber changes after 7 days.
-- [ ] Compare results with the previous comparable upload; report evidence, not guesses.
+## 4. Placement requests — make the ask specific
+- Family/parent newsletter: ask for one optional listing with a short description and link
+- Educator/library page: ask for a resource link or embed where their policies allow it
+- Relevant animation creator: ask for a one-time feature or an eligible YouTube Creator Collaboration
+- Owned adult-facing social account: publish one tailored parent, educator or creator version, not the same repeated link everywhere
 
-**Safety:** This pack contains drafts only. No content was posted or email sent. Verify business-contact source URLs and obtain approval for each exact recipient/message before any send. No individual viewer identities were accessed.
+## 5. Shorts-to-full-episode path
+For an eligible public Short, set the full episode as its YouTube Related Video in Studio. Advanced-feature access is required; the full video must be public or unlisted. Verify the saved link in Studio. Do not rely on comments, cards or end screens for Made-for-Kids videos.
+
+## 6. Promotion tracking — required
+Record one row per partner placement:
+- Partner ID and partner name
+- Exact destination URL and placement date
+- Link/UTM partner slug used
+- Date accepted and proof (live URL or written confirmation)
+- YouTube Analytics external referrer domain and resulting views after 7 days
+- Watch time / average duration from that source when available
+- Whether the referral generated follow-on views (only when Analytics exposes it)
+
+**Attribution note:** UTM values may help separate link campaigns in tools that support them, but YouTube's source-level attribution should be read from the External sites/apps and traffic-source detail reports. Do not claim an individual partner caused a specific number of views unless the source evidence supports it.
+
+## 7. Made-for-Kids guardrails
+- No child-directed promotional CTA.
+- Do not propose video comments, notification bells, cards, end screens, miniplayer or save-to-playlist controls where Made-for-Kids restrictions disable them.
+- If the channel itself is set Made for Kids, do not propose channel Posts or comments.
+- Use adult-facing websites, newsletters, creator business contacts, approved owned accounts and eligible Shorts Related Video links.
+
+## 8. Approval and result checklist
+- [ ] Publisher verified the video is public and its exact link is correct.
+- [ ] Partner's official contact route and adult-audience fit were checked.
+- [ ] Owner approved the exact recipient and exact email/message.
+- [ ] If email was sent, store the send receipt/message ID.
+- [ ] If a partner accepted, store the live placement URL or written confirmation.
+- [ ] Seven days after placement, read external referrer views and watch-time evidence.
+- [ ] Compare the result with the 500-view/day campaign pace and decide whether to repeat, revise or stop.
+
+**Status:** This is an asset pack, not evidence that a message was sent or a placement accepted. No external action occurs from this function.
 """
+
+
 
 
 def save_promotion_pack(video_id, title, description=""):
