@@ -115,11 +115,16 @@ def run(queue_path=DEFAULT_QUEUE):
         key = release_key(release)
         prior = next((event for event in events if event.get("idempotency_key") == key), None)
         if prior and prior.get("status") != "blocked":
+            prior_status = prior.get("status")
             outcomes.append({
                 "idempotency_key": key,
-                "status": "SKIPPED_ALREADY_RECORDED",
+                "status": (
+                    "SKIPPED_ALREADY_RECORDED"
+                    if prior_status in {"published", "uploaded_private", "uploaded_unlisted"}
+                    else "SKIPPED_REQUIRES_MANUAL_RECONCILIATION"
+                ),
                 "video_id": prior.get("video_id"),
-                "ledger_status": prior.get("status"),
+                "ledger_status": prior_status,
             })
             continue
 
@@ -221,7 +226,8 @@ def run(queue_path=DEFAULT_QUEUE):
             })
         except Exception as exc:
             event["status"] = (
-                "upload_uncertain" if event.get("status") == "uploading"
+                "video_uploaded_thumbnail_pending" if event.get("video_id")
+                else "upload_uncertain" if event.get("status") == "uploading"
                 else "blocked"
             )
             event["error"] = f"{type(exc).__name__}: {str(exc)[:1200]}"
