@@ -1,4 +1,4 @@
-"""Hourly KoalaTV supervisor: verify releases, report real channel metrics, and safely retry missed production."""
+"""Hourly KoalaTV supervisor: report channel metrics and audit the current Episode 5 task queue."""
 from __future__ import annotations
 import json
 import os
@@ -165,8 +165,6 @@ def _refresh_creator_candidates(now):
     return result
 
 
-def _episode_id(day, slot):
-    return f"{day.isoformat()}-E{slot}"
 
 
 def main():
@@ -177,7 +175,7 @@ def main():
         "",
         f"- Checked: {now.isoformat()}",
         "- Timezone: Asia/Manila",
-        "- Production target: two episodes daily (08:00 and 18:00)",
+        "- Animation: legacy daily slot production retired; Episode 5 is the only active animation task.",
         "- Growth objective: genuine viewers, subscribers, likes, shares, watch time and returning audience",
         "- Audience segments: subscribed viewers and new/non-subscribed viewers where Analytics exposes them",
         "",
