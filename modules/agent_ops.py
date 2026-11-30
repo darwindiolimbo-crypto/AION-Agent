@@ -102,7 +102,7 @@ def latest_agent_outputs(task, agent_ids=None):
     if not isinstance(task, dict):
         return {}
     statuses = task.get("agent_statuses", {})
-    wanted = set(str(x) for x in agent_ids) if agent_ids is not None else set(statuses)
+    wanted = [str(x) for x in agent_ids] if agent_ids is not None else list(statuses)
     result = {}
     for agent_id in wanted:
         state = statuses.get(agent_id, {})
