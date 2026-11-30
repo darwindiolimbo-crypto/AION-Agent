@@ -1046,7 +1046,7 @@ def process_independent_task_team(task, description, growth_team_context=""):
             repaired = False
             try:
                 if configured("gemini"):
-                    repair = _repair_agent_once(task, agent_id, specialist_prompt, failure_text)
+                    repair = _repair_agent_once(task, agent_id, specialist_prompts[agent_id], failure_text)
                     repaired_output = str(repair.get("text", "")).strip()
                     if repaired_output and _agent_result_status(agent_id, repaired_output) != "failed":
                         repaired_status = _agent_result_status(agent_id, repaired_output)
