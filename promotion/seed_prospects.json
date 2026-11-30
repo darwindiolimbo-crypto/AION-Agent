@@ -1,7 +1,7 @@
 {
   "research_date": "2026-11-30",
   "status": "source_researched_candidate_pool_uncontacted",
-  "note": "Official pages/channel descriptions show a public collaboration/business route. Prospects remain uncontacted; no placement is promised. Daily task must re-fetch the exact source URL, verify current email/contact wording and audience fit, then draft one-to-one outreach. Prioritize independent reciprocal-fit creators and small studios; major studios/networks remain low-probability stretch leads.",
+  "note": "Official pages/channel descriptions show a public collaboration/business route. Prospects remain uncontacted; no placement is promised. Daily task must re-fetch the exact source URL, verify current email/contact wording and audience fit, then draft one-to-one outreach. Prioritize independent reciprocal-fit creators and small studios; major studios/networks remain low-probability stretch leads. Duplicate aliases and repeated email contacts have been removed so one partner cannot inflate the daily prospect count.",
   "prospects": [
     {
       "id": "thinkplay_media",
@@ -53,19 +53,6 @@
       "evidence_excerpt": "The creator's official video description states the channel makes safety-education songs and explicitly lists info@hoppysmile.com for business inquiries; it invites collaborations with creators sharing its child-safety mission.",
       "fit_reason": "Strong family/animation audience and an explicit creator-collaboration invitation. Pitch only a KoalaTV episode with a compatible positive safety or everyday-life lesson; avoid generic promotion.",
       "priority_score": 93,
-      "status": "uncontacted"
-    },
-    {
-      "id": "happytalestime",
-      "name": "HappyTalesTime — Solly & Whooly",
-      "type": "independent_preschool_animation_channel",
-      "official_source_url": "https://www.youtube.com/channel/UC1vUNxBbR6WszQiPtLkjHhA",
-      "public_business_email": "hello@happytalesstudio.com",
-      "contact_method": "public_business_email",
-      "contact_source_url": "https://www.youtube.com/channel/UC1vUNxBbR6WszQiPtLkjHhA",
-      "evidence_excerpt": "The official YouTube channel description identifies original preschool stories featuring Solly & Whooly and explicitly lists hello@happytalesstudio.com for business enquiries; it also lists a separate sponsorship inquiry address.",
-      "fit_reason": "Very close preschool story audience and a single independent creator; strong creative-format overlap, but ask for an optional adult-facing collaboration rather than assuming a free sponsored placement.",
-      "priority_score": 91,
       "status": "uncontacted"
     },
     {
