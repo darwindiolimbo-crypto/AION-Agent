@@ -824,9 +824,10 @@ def task_queue_priority(task):
     """Run today's Growth Team before the Account Manager synthesis; keep other tasks stable."""
     task_id = int(task.get("id", 0))
     return (
-        0 if task_id == 34 else
-        1 if task_id == 5 else
-        2,
+        0 if task_id == 4 else
+        1 if task_id == 34 else
+        2 if task_id == 5 else
+        3,
         task_id,
     )
 
