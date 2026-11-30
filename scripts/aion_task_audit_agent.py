@@ -125,7 +125,7 @@ def main():
             "description": str(task.get("description", ""))[:1800],
         })
 
-    prompt = GLOBAL_AGENT_OPERATING_RULES + "\\n\\n" + f"""
+    prompt = GLOBAL_AGENT_OPERATING_RULES + "\n\n" + f"""
 You are AION's independent Task Completion Auditor. Audit evidence from
 {window_start_local.isoformat()} through {now_local.isoformat()} (Asia/Manila).
 The input includes all tasks created/updated in that window AND every task still
