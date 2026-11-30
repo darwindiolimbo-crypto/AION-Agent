@@ -210,5 +210,18 @@
     ],
     "provider_policy": "Gemini only through modules.brain.router; no Groq or alternate-provider fallback; deterministic evidence scan remains available when Gemini is unavailable",
     "guardrail": "monitor reports and assigns responsibility; it does not rerun workflows or mutate task state"
+  },
+  "agent_operating_contract": {
+    "scope": "All AION agents, every department and every task",
+    "brain": "Gemini free-only reasoning brain; use peer specialist agents through explicit saved handoffs and cross-review.",
+    "rules": [
+      "Inspect canonical memory, pending/failed/stale tasks, prior handoffs, workflow logs and real artifacts before acting.",
+      "Never abandon pending or failed work: identify owner and next action, retry transient faults with bounded retries, ask Gemini for help, consult peer agents, repair root cause where authorized, rerun and verify.",
+      "Dispatch every assigned specialist; use up to three concurrent independent specialists, while weekly_music remains sequential to preserve its required handoff order.",
+      "When one item is blocked, record evidence and continue the next eligible item or independent stage; revisit unresolved blockers in later recovery cycles.",
+      "Always pursue the task through available safe, lawful and authorized methods; never fabricate completion or bypass rights, safety, privacy, child-protection, approval, account-permission or release gates.",
+      "Persist status, logs, evidence, repair attempts, verification, unresolved blocker and exact next action in task state and memory."
+    ],
+    "recovery_owner": "Responsible specialist plus AION Developer/Repair; Gemini Monitor supervises and coordinates peer handoffs."
   }
 }
