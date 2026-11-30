@@ -3,6 +3,7 @@ Writes reviewable reports only; never executes commands or edits source files.
 """
 import json
 import os
+import fcntl
 import re
 import hashlib
 import ipaddress
@@ -29,6 +30,35 @@ SEED_PROSPECTS = ROOT / "promotion" / "seed_prospects.json"
 VERIFIED_PROMO_VIDEOS = ROOT / "promotion" / "verified_public_videos.json"
 COLLAB_CANDIDATES = ROOT / "promotion" / "youtube_collab_candidates.json"
 OUTREACH_QUEUE = ROOT / "promotion" / "outreach_queue.json"
+
+WORKER_LOCK_DEFAULT = ROOT / ".aion_worker.lock"
+
+
+def acquire_worker_lock():
+    """Acquire one cross-process lock shared by Workplace and the ARM64 runner."""
+    lock_path = Path(os.getenv("AION_WORKER_LOCK_PATH", str(WORKER_LOCK_DEFAULT))).expanduser()
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
+    handle = lock_path.open("a+", encoding="utf-8")
+    try:
+        fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        handle.close()
+        return None
+    handle.seek(0)
+    handle.truncate()
+    handle.write(f"pid={os.getpid()} started={iso_utc(utc_now())}\\n")
+    handle.flush()
+    return handle
+
+
+def release_worker_lock(handle):
+    if handle is None:
+        return
+    try:
+        fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+    finally:
+        handle.close()
+
 
 
 def load_tasks():
@@ -1156,7 +1186,7 @@ def save_story_bank(task, result):
     return len(bank["episodes"])
 
 
-def main():
+def _main_without_worker_lock():
     if not configured("gemini"):
         reason = "Gemini is not configured. Add GEMINI_API_KEY; other providers are disabled."
         tasks = load_tasks()
@@ -1299,6 +1329,17 @@ def main():
 
     print(f"AION: batch finished. {processed}/{len(pending)} tasks generated reports.")
     print("AION: none marked complete; human review remains required.")
+
+
+def main():
+    lock_handle = acquire_worker_lock()
+    if lock_handle is None:
+        print("AION: another worker process is active; this run will not start a second agent.")
+        return 0
+    try:
+        return _main_without_worker_lock()
+    finally:
+        release_worker_lock(lock_handle)
 
 
 if __name__ == "__main__":
