@@ -302,7 +302,7 @@ def dispatch_failed_workflow_repair(snapshot):
     task = {"id": "workflow_failure_repair"}
     failure_context = json.dumps(failed[:3], ensure_ascii=False)[:18000]
     prompt = (
-        GLOBAL_AGENT_OPERATING_RULES + "\\n\\n"
+        GLOBAL_AGENT_OPERATING_RULES + "\n\n"
         + "AION DEVELOPER / REPAIR SPECIALIST — FAILED WORKFLOW HANDOFF\n"
         + BOT_INSTRUCTIONS.get("aion_developer_repair", "Diagnose failed AION workflow logs and propose a tested repair.")
         + "\n\nROLLING 24-HOUR TASK/SCHEDULE SNAPSHOT:\n"
@@ -388,7 +388,7 @@ def main():
     provider_error = None
     if configured("gemini"):
         prompt = (
-            GLOBAL_AGENT_OPERATING_RULES + "\\n\\n"
+            GLOBAL_AGENT_OPERATING_RULES + "\n\n"
             + "AION SCHEDULE MONITOR — HOURLY DUTY\\n"
             + BOT_INSTRUCTIONS.get("aion_schedule_monitor", "Audit the rolling 24-hour schedule and task state.")
             + "\n\nReview this evidence for the next 24 hours and inspect workflow history from the previous 24 hours. "
