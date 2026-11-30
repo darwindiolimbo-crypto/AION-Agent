@@ -819,7 +819,7 @@ def process_independent_task_team(task, description, growth_team_context=""):
     max_agents = max(1, min(int(os.getenv("AION_MAX_SPECIALISTS_PER_TASK", "3")), 5))
     selected = assigned[:max_agents]
     skipped = assigned[max_agents:]
-    if len(selected) < 2:
+    if len(selected) < 2 or str(task.get("assignment_key", "")).startswith("koalatv-story-room-"):
         receipt = ask_with_metadata(
             make_prompt(int(task.get("id", 0)), description, task, growth_team_context),
             provider="auto", history=[],
@@ -965,6 +965,10 @@ def main():
         ),
         key=task_queue_priority,
     )
+    max_tasks = max(1, min(int(os.getenv("AION_MAX_TASKS_PER_RUN", "2")), 10))
+    if len(pending) > max_tasks:
+        print(f"AION: run cap active; processing {max_tasks} of {len(pending)} pending tasks. Remaining tasks stay pending.")
+        pending = pending[:max_tasks]
     if task_filter is not None:
         print("AION: task filter active: " + ", ".join(str(i) for i in sorted(task_filter)))
     if excluded_task_ids is not None:
