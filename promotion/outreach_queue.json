@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "updated_at": null,
+  "last_agent_prospect_count": 0,
+  "last_agent_draft_count": 0,
+  "last_accepted_draft_count": 0,
+  "last_rejected_draft_count": 0,
+  "drafts": []
+}
