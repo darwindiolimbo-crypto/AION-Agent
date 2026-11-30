@@ -17,8 +17,8 @@ def load_local_env():
     root = Path(__file__).resolve().parents[2]
     runtime_dir = Path(os.getenv("AION_RUNTIME_DIR", "/home/runner/aion-runtime"))
     candidates = [
-        root / ".env",
         Path(os.getenv("AION_PROVIDER_ENV_FILE", str(runtime_dir / "provider.env"))),
+        root / ".env",
     ]
     for env_file in candidates:
         try:
