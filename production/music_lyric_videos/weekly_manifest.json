@@ -1,4 +1,43 @@
 {
-  "week_key": "2026-W48",
-  "entries": []
+  "week_key": "2026-W49",
+  "entries": [
+    {
+      "territory": "philippines",
+      "rank": 1,
+      "artist": "SHEAN",
+      "title": "ako ang bagyo",
+      "chart_week": "2026-11-28",
+      "source_url": "https://billboardphilippines.com/chart/top-philippine-songs/11-28-2026/",
+      "rights": {
+        "master": {
+          "status": "BLOCKED_RIGHTS_PENDING_LICENSE"
+        },
+        "composition": {
+          "status": "BLOCKED_RIGHTS_PENDING_LICENSE"
+        }
+      },
+      "audio_file": "",
+      "lyrics_file": "",
+      "background_file": ""
+    },
+    {
+      "territory": "global",
+      "rank": 1,
+      "artist": "Karol G With Judeline & rusowsky",
+      "title": "BbY WOW",
+      "chart_week": "2026-11-28",
+      "source_url": "https://ca.billboard.com/charts/billboard-global-200/2026-11-28",
+      "rights": {
+        "master": {
+          "status": "BLOCKED_RIGHTS_PENDING_LICENSE"
+        },
+        "composition": {
+          "status": "BLOCKED_RIGHTS_PENDING_LICENSE"
+        }
+      },
+      "audio_file": "",
+      "lyrics_file": "",
+      "background_file": ""
+    }
+  ]
 }
