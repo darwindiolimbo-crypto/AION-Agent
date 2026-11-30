@@ -49,7 +49,7 @@ For children's content, prioritize age suitability,
 privacy, factual accuracy, and copyright safety.
 """
 
-PROVIDERS = ("auto", "gemini", "groq", "openai")
+PROVIDERS = ("auto", "gemini")
 CONFIG = {
     "groq": {
         "url": "https://api.groq.com/openai/v1/chat/completions",
@@ -70,7 +70,7 @@ CONFIG = {
         "model_env": "AION_OPENAI_MODEL",
     },
 }
-AUTO_ORDER = ("groq", "gemini", "openai")
+AUTO_ORDER = ("gemini",)
 RETRYABLE_STATUS = (408, 425, 429, 500, 502, 503, 504)
 HEALTH_FILE = Path(__file__).resolve().parents[2] / "assets" / "memory" / "provider_health.json"
 
@@ -189,12 +189,8 @@ def request_json(url, headers, payload, retries=2, timeout=120):
 
 
 def provider_allowed(provider):
-    """Allow configured providers; require explicit opt-in before paid OpenAI calls."""
-    if provider not in CONFIG:
-        return False
-    if provider == "openai":
-        return os.getenv("AION_ALLOW_PAID", "false").strip().lower() in ("1", "true", "yes", "on")
-    return True
+    """This AION deployment uses Gemini as its only AI brain."""
+    return provider == "gemini"
 
 
 def configured(provider):
@@ -305,8 +301,7 @@ def call_provider_with_metadata(provider, message, history=None, system_prompt=N
         raise ValueError("Unknown provider")
     if not provider_allowed(provider):
         raise RuntimeError(
-            f"{provider} is disabled. OpenAI requires AION_ALLOW_PAID=true; "
-            "Groq and Gemini are enabled when their API keys are present."
+            f"{provider} is disabled; this AION deployment is configured for Gemini only."
         )
     started = time.monotonic()
     model = _model(provider)
@@ -368,8 +363,7 @@ def ask_with_metadata(message, provider="auto", history=None, system_prompt=None
                 errors.append(f"{name}: {type(error).__name__}: {str(error)[:350]}")
         if not errors:
             raise RuntimeError(
-                "No AI provider is ready. Add GEMINI_API_KEY and/or GROQ_API_KEY. "
-                "OpenAI additionally requires OPENAI_API_KEY and AION_ALLOW_PAID=true."
+                "Gemini is not configured. Add GEMINI_API_KEY to the environment."
             )
         raise RuntimeError("All configured providers failed:\n" + "\n".join(errors))
     if provider not in CONFIG and provider != "auto":
