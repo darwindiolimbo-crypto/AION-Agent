@@ -15,6 +15,7 @@ from modules.departments.youtube_ops import (
     moderate_comment,
     draft_video_suggestion_comment,
     _token,
+    verify_upload_channel,
 )
 
 
@@ -104,6 +105,19 @@ class YouTubeOpsPermissionTests(unittest.TestCase):
             self.assertTrue((root / "credentials" / "youtube_oauth.json").is_file())
             self.assertEqual(json.loads(token_path.read_text())["access_token"], "test-access-token")
 
+    def test_upload_channel_must_match_configured_channel(self):
+        with patch.dict(os.environ, {"YOUTUBE_CHANNEL_ID": "UC_EXPECTED"}), \
+             patch("modules.departments.youtube_ops._request", return_value={
+                 "items": [{"id": "UC_OTHER", "snippet": {"title": "Other Channel"}}]
+             }):
+            with self.assertRaisesRegex(RuntimeError, "does not match"):
+                verify_upload_channel()
+
+    def test_upload_channel_id_is_required(self):
+        with patch.dict(os.environ, {}, clear=True):
+            with self.assertRaisesRegex(RuntimeError, "YOUTUBE_CHANNEL_ID"):
+                verify_upload_channel()
+
     def test_resumable_upload_sends_chunks_and_public_metadata(self):
         with tempfile.TemporaryDirectory() as directory:
             video_path = Path(directory) / "sample.mp4"
@@ -123,14 +137,20 @@ class YouTubeOpsPermissionTests(unittest.TestCase):
                 status=200,
             )
 
-            with patch("modules.departments.youtube_ops._token", return_value="test-token"), \
+            with patch.dict(os.environ, {"YOUTUBE_CHANNEL_ID": "UC_TEST_CHANNEL"}), \
+                 patch("modules.departments.youtube_ops._request", return_value={
+                     "items": [{"id": "UC_TEST_CHANNEL", "snippet": {"title": "My Channel"}}]
+                 }), \
+                 patch("modules.departments.youtube_ops._token", return_value="test-token"), \
                  patch("modules.departments.youtube_ops.urllib.request.urlopen",
                        side_effect=[initiated, resume_error, final]) as mocked:
                 result = upload_video_file(
-                    video_path, "Approved test", approved=True, chunk_size=256 * 1024
+                    video_path, "Approved test", approved=True,
+                    privacy_status="public", chunk_size=256 * 1024
                 )
 
             self.assertEqual(result["id"], "video123")
+            self.assertEqual(result["verified_channel"]["channel_id"], "UC_TEST_CHANNEL")
             self.assertEqual(mocked.call_count, 3)
             first_chunk = mocked.call_args_list[1].args[0]
             second_chunk = mocked.call_args_list[2].args[0]
