@@ -4,6 +4,7 @@ Writes reviewable reports only; never executes commands or edits source files.
 import json
 import os
 import re
+import hashlib
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
 
@@ -15,6 +16,10 @@ TASKS = ROOT / "data" / "tasks.json"
 REPORTS = ROOT / "reports"
 STORY_BANK = ROOT / "production" / "koalatv" / "story_bank.json"
 STORY_HISTORY = ROOT / "production" / "koalatv" / "story_history.json"
+GROWTH_TARGETS = ROOT / "data" / "growth_campaign_targets.json"
+SEED_PROSPECTS = ROOT / "promotion" / "seed_prospects.json"
+VERIFIED_PROMO_VIDEOS = ROOT / "promotion" / "verified_public_videos.json"
+OUTREACH_QUEUE = ROOT / "promotion" / "outreach_queue.json"
 
 
 def load_tasks():
@@ -67,6 +72,187 @@ def load_supervisor_context(task):
     return f"Supervisor report freshness: {freshness}. Use dates shown in the report.\n\n" + content[-6000:]
 
 
+def _read_json_file(path, default):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return default
+
+
+def _approval_digest(to, subject, body, contact_source_url, video_url):
+    payload = json.dumps(
+        {
+            "to": to.strip().lower(),
+            "subject": subject.strip(),
+            "body": body.strip(),
+            "contact_source_url": contact_source_url.strip(),
+            "video_url": video_url.strip(),
+        },
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
+    )
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def save_creator_outreach_queue(agent_output):
+    """Validate source-backed, personalized email drafts; queue them for exact human approval."""
+    match = re.search(
+        r"AION_OUTREACH_JSON_BEGIN\s*(\{.*?\})\s*AION_OUTREACH_JSON_END",
+        agent_output,
+        flags=re.DOTALL,
+    )
+    if not match:
+        return {
+            "status": "blocked",
+            "prospects_verified": 0,
+            "drafts_queued": 0,
+            "reason": "Creator Partnerships Agent omitted its required structured outreach payload.",
+        }
+
+    try:
+        payload = json.loads(match.group(1))
+    except json.JSONDecodeError as exc:
+        return {
+            "status": "blocked",
+            "prospects_verified": 0,
+            "drafts_queued": 0,
+            "reason": f"Outreach JSON invalid: {exc}",
+        }
+
+    prospects = payload.get("prospects", [])
+    email_drafts = payload.get("email_drafts", [])
+    if not isinstance(prospects, list) or not isinstance(email_drafts, list):
+        return {
+            "status": "blocked",
+            "prospects_verified": 0,
+            "drafts_queued": 0,
+            "reason": "Prospects and email_drafts must both be JSON arrays.",
+        }
+
+    verified_video_data = _read_json_file(VERIFIED_PROMO_VIDEOS, {})
+    verified_videos = {
+        item.get("url"): item
+        for item in verified_video_data.get("videos", [])
+        if item.get("privacy_status") == "public" and item.get("url")
+    }
+    prospect_by_id = {}
+    valid_prospects = []
+    for prospect in prospects:
+        if not isinstance(prospect, dict):
+            continue
+        prospect_id = str(prospect.get("id", "")).strip()
+        name = str(prospect.get("name", "")).strip()
+        source = str(prospect.get("official_source_url", "")).strip()
+        contact_source = str(prospect.get("contact_source_url", "")).strip()
+        method = str(prospect.get("contact_method", "")).strip()
+        fit = str(prospect.get("fit_reason", "")).strip()
+        evidence = str(prospect.get("evidence_excerpt", "")).strip()
+        email = str(prospect.get("public_business_email", "")).strip()
+        if not all((prospect_id, name, fit, evidence)):
+            continue
+        if not source.startswith("https://") or not contact_source.startswith("https://"):
+            continue
+        if method not in {"public_business_email", "official_contact_form"}:
+            continue
+        if method == "public_business_email" and not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
+            continue
+        if method == "official_contact_form" and email:
+            continue
+        prospect_by_id[prospect_id] = prospect
+        valid_prospects.append(prospect)
+
+    queue = _read_json_file(OUTREACH_QUEUE, {"version": 1, "drafts": []})
+    if not isinstance(queue, dict) or not isinstance(queue.get("drafts"), list):
+        queue = {"version": 1, "drafts": []}
+    existing_ids = {item.get("draft_id") for item in queue["drafts"] if isinstance(item, dict)}
+    existing_sent = {
+        str(item.get("to", "")).strip().lower()
+        for item in queue["drafts"]
+        if isinstance(item, dict) and item.get("status") == "sent"
+    }
+    accepted = 0
+    rejected = 0
+    for draft in email_drafts:
+        if not isinstance(draft, dict):
+            rejected += 1
+            continue
+        prospect_id = str(draft.get("prospect_id", "")).strip()
+        prospect = prospect_by_id.get(prospect_id)
+        to = str(draft.get("to", "")).strip()
+        subject = str(draft.get("subject", "")).strip()
+        body = str(draft.get("body", "")).strip()
+        contact_source = str(draft.get("contact_source_url", "")).strip()
+        video_url = str(draft.get("video_url", "")).strip()
+        video_title = str(draft.get("video_title", "")).strip()
+        if not prospect or prospect.get("contact_method") != "public_business_email":
+            rejected += 1
+            continue
+        if to.lower() != str(prospect.get("public_business_email", "")).strip().lower():
+            rejected += 1
+            continue
+        if contact_source != prospect.get("contact_source_url"):
+            rejected += 1
+            continue
+        if not subject or not body or not video_title or video_url not in verified_videos:
+            rejected += 1
+            continue
+        if to.lower() in existing_sent:
+            rejected += 1
+            continue
+        digest = _approval_digest(to, subject, body, contact_source, video_url)
+        draft_id = hashlib.sha256(
+            (prospect_id + "|" + digest).encode("utf-8")
+        ).hexdigest()[:16]
+        if draft_id in existing_ids:
+            continue
+        queue["drafts"].append({
+            "draft_id": draft_id,
+            "prospect_id": prospect_id,
+            "prospect_name": prospect.get("name"),
+            "to": to,
+            "subject": subject,
+            "body": body,
+            "official_source_url": prospect.get("official_source_url"),
+            "contact_source_url": contact_source,
+            "evidence_excerpt": prospect.get("evidence_excerpt"),
+            "video_title": video_title,
+            "video_url": video_url,
+            "created_at": iso_utc(utc_now()),
+            "status": "pending_approval",
+            "approved_by": None,
+            "approved_at": None,
+            "approval_hash": digest,
+            "sent_at": None,
+            "message_id": None,
+        })
+        existing_ids.add(draft_id)
+        accepted += 1
+
+    queue["updated_at"] = iso_utc(utc_now())
+    queue["last_agent_prospect_count"] = len(valid_prospects)
+    queue["last_agent_draft_count"] = len(email_drafts)
+    queue["last_accepted_draft_count"] = accepted
+    queue["last_rejected_draft_count"] = rejected
+    OUTREACH_QUEUE.parent.mkdir(parents=True, exist_ok=True)
+    temp = OUTREACH_QUEUE.with_suffix(".json.tmp")
+    temp.write_text(json.dumps(queue, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    temp.replace(OUTREACH_QUEUE)
+
+    status = "ready" if len(valid_prospects) >= 5 and accepted >= 3 else "partial"
+    return {
+        "status": status,
+        "prospects_verified": len(valid_prospects),
+        "drafts_queued": accepted,
+        "rejected_drafts": rejected,
+        "reason": (
+            "Daily floor met."
+            if status == "ready"
+            else "Daily floor not met: require at least 5 source-backed prospects and 3 valid drafts linked to verified public videos."
+        ),
+    }
+
+
 def build_growth_role_prompt(task, agent_id, supervisor_context):
     """Build one isolated specialist assignment; each call creates its own evidence-backed section."""
     from modules.departments.manager import BOT_INSTRUCTIONS
@@ -84,6 +270,12 @@ VERIFIED CHANNEL CONTEXT
 YOUR SPECIALIST INSTRUCTIONS
 {instructions}
 
+CAMPAIGN EXECUTION TARGETS
+- 15,000 verified campaign views / 30 days = 500/day average and 3,500/week average.
+- Daily floor: 5 source-backed adult-facing partner prospects, 3 individualized promotion emails ready for approval, and 3 usable adult-facing promotional assets.
+- Weekly outcome target: 10 approved emails sent and 1 accepted public placement. These are targets, not guarantees. Record sends, replies, acceptances and resulting referral views.
+- Never report "promotion completed" without a live placement URL or verifiable confirmation.
+
 SHARED TASK #34
 {task.get('description', '')}
 
@@ -97,6 +289,7 @@ Return only your role's work. Use these headings:
 6. Risks and dependencies: include Made-for-Kids feature restrictions and rights/quality gates when relevant
 7. What was actually completed in this run versus what remains a draft
 
+{#if_placeholder}
 HARD RULES
 - Use only the verified facts above; never invent analytics, view counts, partner names, contact emails, or search results.
 - No bought/fake engagement, bots, click farms, engagement exchanges, spam, scraped viewer identities, deceptive metadata or unsolicited mass outreach.
@@ -104,6 +297,9 @@ HARD RULES
 - Draft emails and promotional requests only. Never send, post, publish, upload, moderate, or alter an account.
 - Do not recommend YouTube Community posts/comments, cards, end screens, or native thumbnail/title A/B tests for Made-for-Kids content when the platform disables those features. Mark channel-level feature eligibility as needing verification.
 - Prefer useful viewer value, clear story hooks, playlist/Shorts pathways, and genuine creator collaboration over generic SEO filler.
+- For Creator Partnerships Agent, produce a final structured JSON block exactly between AION_OUTREACH_JSON_BEGIN and AION_OUTREACH_JSON_END. JSON object keys: prospects, email_drafts. Aim for at least 5 qualified prospects and 3 individualized drafts. Each prospect: id, name, type, fit_reason, official_source_url, contact_method (public_business_email or official_contact_form), public_business_email (empty for forms), contact_source_url, evidence_excerpt. Each email_draft: prospect_id, to, subject, body, contact_source_url, video_title, video_url. Use only the seed prospects and live verified public videos supplied in context plus additional prospects with official source evidence. Every email must ask an adult partner for a voluntary feature/share or collaboration for that exact video, explain fit, provide a no-pressure decline, and be individually personalized. The code will reject guessed email addresses, non-HTTPS sources, recipients that do not match the prospect, contact-form prospects used as email recipients, and videos not in the verified public-video catalog. If the daily floor cannot honestly be met, return the smaller genuine count and mark PARTIAL/BLOCKED; never fill the quota with invented leads.
+- For all other roles, end with at least one action that can be completed in the next 24 hours, and state the owner, asset, destination, due time, KPI, evidence source and success/stop threshold.
+
 - Free-only; never claim an external action occurred.
 """
 
@@ -112,7 +308,14 @@ def process_growth_team_task(task):
     """Run each assigned growth role separately, then ask the brain to synthesize evidence."""
     context = load_supervisor_context(task)
     agent_outputs = []
+    role_results = {}
     successful = 0
+    outreach_status = {
+        "status": "not_run",
+        "prospects_verified": 0,
+        "drafts_queued": 0,
+        "reason": "Creator Partnerships Agent not assigned.",
+    }
     for agent_id in task.get("assigned_agents", []):
         prompt = build_growth_role_prompt(task, agent_id, context)
         print(f"AION: independent specialist run started: {agent_id}", flush=True)
@@ -120,6 +323,9 @@ def process_growth_team_task(task):
             result = ask(prompt, provider="openrouter", history=[])
             if not result or not result.strip():
                 raise RuntimeError("empty specialist deliverable")
+            role_results[agent_id] = result.strip()
+            if agent_id == "creator_partnerships_agent":
+                outreach_status = save_creator_outreach_queue(result.strip())
             agent_outputs.append(f"## {agent_id}\n\n**Run status:** completed\n\n{result.strip()}")
             successful += 1
             print(f"AION: specialist deliverable received: {agent_id}", flush=True)
@@ -168,7 +374,8 @@ No public post, upload, publication, moderation, account change or email may be 
         "# Independent Growth Team Report — Task #34\n\n"
         f"**Specialist calls completed:** {successful}/{len(agent_outputs)}\n\n"
         f"**Brain synthesis status:** {synthesis_status}\n\n"
-        f"**Primary objective:** 15,000 genuine views in 30 days\n\n"
+        f"**Primary objective:** 15,000 genuine views in 30 days (500/day average)\n\n"
+        f"**Outreach queue:** {json.dumps(outreach_status, ensure_ascii=False)}\n\n"
         "## Specialist outputs\n\n" + team_evidence +
         "\n\n---\n\n## Account Manager Brain Synthesis\n\n" + synthesis.strip() +
         "\n\n**Execution status:** AI analysis and drafts only. No email was sent and no public action was executed.\n"
