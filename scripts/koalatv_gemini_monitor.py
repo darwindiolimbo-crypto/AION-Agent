@@ -4,6 +4,7 @@ import json
 import os
 import urllib.request
 import urllib.error
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -57,8 +58,24 @@ def call_gemini(prompt):
         headers={"x-goog-api-key": GEMINI_KEY, "Content-Type": "application/json"},
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=100) as response:
-        result = json.loads(response.read().decode())
+    # Retry only transient provider failures. Respect Retry-After when supplied;
+    # never silently downgrade to deterministic output and call it an AI audit.
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=100) as response:
+                result = json.loads(response.read().decode())
+            break
+        except urllib.error.HTTPError as exc:
+            if exc.code not in {408, 425, 429, 500, 502, 503, 504} or attempt == 2:
+                raise
+            retry_after = exc.headers.get("Retry-After")
+            try:
+                delay = float(retry_after) if retry_after else (2 ** attempt) * 3
+            except ValueError:
+                delay = (2 ** attempt) * 3
+            delay = max(1, min(delay, 20))
+            print(f"Gemini transient HTTP {exc.code}; retry {attempt + 1}/2 in {delay:.0f}s", flush=True)
+            time.sleep(delay)
     parts = [
         part.get("text", "")
         for candidate in result.get("candidates", [])

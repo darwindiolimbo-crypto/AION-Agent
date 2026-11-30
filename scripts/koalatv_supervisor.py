@@ -134,6 +134,8 @@ COLLAB_CANDIDATES = ROOT / "promotion" / "youtube_collab_candidates.json"
 
 def _refresh_creator_candidates(now):
     """Search a capped daily sample of public channels; never send invitations."""
+    # The import inside main() is local to main; import here so this helper can resolve it.
+    from modules.departments.youtube_ops import search_public_channels
     state = _read_json(STATE, {})
     previous = state.get("last_creator_candidate_search")
     if previous:

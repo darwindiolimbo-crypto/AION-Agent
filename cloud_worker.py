@@ -1166,6 +1166,30 @@ def main():
     music_pending = [t for t in tasks if t.get("status") == "pending" and t.get("department") == "weekly_music"]
     task_filter = parse_task_id_filter(os.getenv("AION_TASK_IDS", ""))
     excluded_task_ids = parse_task_id_filter(os.getenv("AION_EXCLUDE_TASK_IDS", ""))
+    # Recover abandoned in_progress tasks after a bounded lease. A killed PRoot/runner
+    # must not strand work forever. Fresh in-progress work is left untouched.
+    now = utc_now()
+    stale_after = timedelta(hours=max(1, int(os.getenv("AION_STALE_TASK_HOURS", "2"))))
+    for task in tasks:
+        if task.get("status") != "in_progress":
+            continue
+        stamp = task.get("started_at") or task.get("updated") or task.get("last_attempt_at")
+        try:
+            started = datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
+            if started.tzinfo is None:
+                started = started.replace(tzinfo=timezone.utc)
+            age = now - started.astimezone(timezone.utc)
+        except (TypeError, ValueError):
+            continue
+        if age >= stale_after:
+            task["status"] = "pending"
+            task["recovered_from_stale_in_progress_at"] = iso_utc(now)
+            task["last_error"] = (
+                f"Recovered stale in_progress lease after {age.total_seconds() / 3600:.1f} hours; "
+                "responsible agents must review previous handoff logs before continuing."
+            )
+    save_tasks(tasks)
+
     pending = sorted(
         (
             t for t in tasks

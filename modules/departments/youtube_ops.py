@@ -404,9 +404,12 @@ def growth_analytics_bundle(department="youtube_analyst", start_date=None, end_d
             "likes,shares,comments"
         ),
     )
-    daily_uniques = analytics_report(
+    # YouTube Analytics API does not expose a queryable unique-viewers metric.
+    # Keep daily views, and explicitly mark unique viewers unavailable rather than failing
+    # the entire analytics bundle with the unsupported "uniques" metric.
+    daily_views = analytics_report(
         department, start_date, end_date,
-        dimensions="day", metrics="uniques,views",
+        dimensions="day", metrics="views",
     )
     audience_split = analytics_report(
         department, start_date, end_date,
@@ -435,7 +438,11 @@ def growth_analytics_bundle(department="youtube_analyst", start_date=None, end_d
     return {
         "period_summary": period_summary,
         "consistency_check": analytics_consistency_check(period_summary),
-        "daily_unique_viewers": daily_uniques,
+        "daily_views": daily_views,
+        "daily_unique_viewers": {
+            "status": "unavailable_via_youtube_analytics_api",
+            "reason": "Unique viewers is shown in YouTube Studio but is not a supported reports.query metric. Do not substitute daily views.",
+        },
         "subscribed_status": audience_split,
         "traffic_sources": traffic_sources,
         "external_referrers": external_referrers,
@@ -443,7 +450,7 @@ def growth_analytics_bundle(department="youtube_analyst", start_date=None, end_d
         "channel_reach": channel_reach_report(department, start_date, end_date),
         "metric_notes": {
             "unique_viewers": (
-                "These are daily uniques. Do not sum them into period-wide unique viewers."
+                "Unavailable from the YouTube Analytics reports.query metrics used here; retrieve from YouTube Studio and do not infer from daily views."
             ),
             "impressions_ctr": (
                 "Read from channel_reach_basic_a1 only when an existing YouTube Reporting API job "
