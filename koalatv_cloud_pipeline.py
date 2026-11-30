@@ -364,7 +364,7 @@ def render_shorts(master_video, folder):
     return output
 
 def due_episodes(now):
-    """Legacy daily E1/E2 slots are retired; production is task-queue driven now."""
+    """Legacy daily slot schedule is retired; production is task-queue driven now."""
     return []
 
 def verify_with_retry(video_id):
