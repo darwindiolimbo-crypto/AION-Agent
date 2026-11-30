@@ -210,7 +210,7 @@ def main():
                     }
                     state["campaign_30d"] = campaign_state
                     OUT.mkdir(parents=True, exist_ok=True)
-                    STATE.write_text(json.dumps(state, indent=2) + "\\n", encoding="utf-8")
+                    STATE.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
                 baseline_lifetime = int(campaign_state.get("baseline_lifetime_views"))
                 started_at = datetime.fromisoformat(campaign_state["started_at"])
                 elapsed_days = max(0, (now.date() - started_at.astimezone(TZ).date()).days)
