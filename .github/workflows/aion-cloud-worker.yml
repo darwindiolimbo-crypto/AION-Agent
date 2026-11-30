@@ -33,6 +33,8 @@ jobs:
           AION_ALLOW_PAID: "false"
           AION_EXCLUDE_TASK_IDS: "5,34"
           AION_MAX_OUTPUT_TOKENS: "2500"
+          AION_MAX_TASKS_PER_RUN: "2"
+          AION_MAX_SPECIALISTS_PER_TASK: "3"
         run: python cloud_worker.py
 
       - name: Save task report artifact
