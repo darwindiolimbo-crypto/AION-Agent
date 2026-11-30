@@ -40,7 +40,8 @@
     "daily_actions": {
       "qualified_partner_prospects": 5,
       "individualized_outreach_drafts": 3,
-      "adult_promotion_assets": 3
+      "adult_promotion_assets": 3,
+      "youtube_collaboration_handoffs": 3
     },
     "weekly_outcomes": {
       "views_target": 3500,
@@ -139,7 +140,9 @@
     ],
     "status": "independent specialist runs, source-verified partner pipeline, exact-email approval queue and Account Manager synthesis; send only through manual approved-outreach workflow",
     "outreach_queue": "promotion/outreach_queue.json",
-    "send_workflow": ".github/workflows/koalatv-approved-outreach.yml"
+    "send_workflow": ".github/workflows/koalatv-approved-outreach.yml",
+    "collaboration_candidate_cache": "promotion/youtube_collab_candidates.json",
+    "collaboration_handoff_queue": "promotion/outreach_queue.json#collaboration_invites"
   },
   "weekly_review": {
     "day": "Monday",
