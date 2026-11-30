@@ -244,8 +244,8 @@ def dispatch_failed_workflow_repair(snapshot):
         + "setting required; never request or print secret values. Do not claim code was changed or a repair passed. "
         + "No automatic commit, rerun, publishing or external action."
     )
-    if not any(configured(name) for name in ("gemini", "groq", "openai")):
-        reason = "No configured AI provider is available; failed workflow logs are saved for repair, but AI diagnosis could not run."
+    if not configured("gemini"):
+        reason = "Gemini is not configured; failed workflow logs are saved for repair, but AI diagnosis could not run."
         record_agent_event(task, "aion_developer_repair", "pending",
                            error=reason, reason="Failure log received; waiting for a free AI provider.")
         return reason
@@ -311,7 +311,7 @@ def main():
     ai_provider = None
     ai_output = ""
     provider_error = None
-    if any(configured(name) for name in ("gemini", "groq", "openai")):
+    if configured("gemini"):
         prompt = (
             "AION SCHEDULE MONITOR — HOURLY DUTY\n"
             + BOT_INSTRUCTIONS.get("aion_schedule_monitor", "Audit the rolling 24-hour schedule and task state.")
