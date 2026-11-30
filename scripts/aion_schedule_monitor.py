@@ -73,6 +73,79 @@ def next_weekday_occurrence(weekday_name, local_time, timezone_name, now_utc):
     return candidate.astimezone(timezone.utc)
 
 
+
+
+def previous_daily_occurrence(local_time, timezone_name, now_utc):
+    """Return the most recent scheduled local daily time at or before now."""
+    hour, minute = (int(part) for part in local_time.split(":"))
+    local_now = now_utc.astimezone(ZoneInfo(timezone_name))
+    candidate = local_now.replace(hour=hour, minute=minute, second=0, microsecond=0)
+    if candidate > local_now:
+        candidate -= timedelta(days=1)
+    return candidate.astimezone(timezone.utc)
+
+
+def previous_weekday_occurrence(weekday_name, local_time, timezone_name, now_utc):
+    """Return the most recent scheduled weekday/time at or before now."""
+    names = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+    target = names.index(weekday_name.lower())
+    hour, minute = (int(part) for part in local_time.split(":"))
+    local_now = now_utc.astimezone(ZoneInfo(timezone_name))
+    days = (local_now.weekday() - target) % 7
+    candidate = (local_now - timedelta(days=days)).replace(hour=hour, minute=minute, second=0, microsecond=0)
+    if candidate > local_now:
+        candidate -= timedelta(days=7)
+    return candidate.astimezone(timezone.utc)
+
+
+def collect_overdue_scheduled_events(inventory, now_utc, tasks=None):
+    """Return scheduled occurrences missed in the rolling 24-hour lookback."""
+    start = now_utc - timedelta(hours=WINDOW_HOURS)
+    events = []
+
+    def add_if_overdue(name, due, timezone_name, **extra):
+        if start < due <= now_utc:
+            events.append({
+                "name": name,
+                "due_at": due.isoformat(),
+                "timezone": timezone_name,
+                "schedule_status": "overdue",
+                **extra,
+            })
+
+    cycle = inventory.get("daily_cycle", {})
+    cycle_tz = cycle.get("timezone", "UTC")
+    if cycle.get("local_time"):
+        add_if_overdue(
+            "AION daily department cycle",
+            previous_daily_occurrence(cycle["local_time"], cycle_tz, now_utc),
+            cycle_tz,
+        )
+
+    for agent in inventory.get("agents", []):
+        schedule = str(agent.get("schedule", ""))
+        daily = re.search(r"daily\s+(\d{1,2}:\d{2})\s+([A-Za-z_]+/[A-Za-z_]+)", schedule, re.I)
+        weekly = re.search(r"(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\s+(\d{1,2}:\d{2})\s+([A-Za-z_]+/[A-Za-z_]+)", schedule, re.I)
+        if daily:
+            tz = daily.group(2)
+            add_if_overdue(agent.get("title", agent.get("id")), previous_daily_occurrence(daily.group(1), tz, now_utc), tz, agent_id=agent.get("id"))
+        if weekly:
+            tz = weekly.group(3)
+            add_if_overdue(agent.get("title", agent.get("id")), previous_weekday_occurrence(weekly.group(1), weekly.group(2), tz, now_utc), tz, agent_id=agent.get("id"))
+
+    for task in tasks or []:
+        schedule = str(task.get("schedule", ""))
+        timezone_match = re.search(r"([A-Za-z_]+/[A-Za-z_]+)", schedule)
+        tz = timezone_match.group(1) if timezone_match else "Asia/Manila"
+        for daily in re.finditer(r"daily\s+(\d{1,2}:\d{2})", schedule, re.I):
+            add_if_overdue(f"Task #{task.get('id')} scheduled work", previous_daily_occurrence(daily.group(1), tz, now_utc), tz, task_id=task.get("id"))
+        for weekly in re.finditer(r"(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\s+(\d{1,2}:\d{2})", schedule, re.I):
+            add_if_overdue(f"Task #{task.get('id')} scheduled work", previous_weekday_occurrence(weekly.group(1), weekly.group(2), tz, now_utc), tz, task_id=task.get("id"))
+
+    events.sort(key=lambda item: item["due_at"])
+    return events
+
+
 def collect_scheduled_events(inventory, now_utc, tasks=None):
     end = now_utc + timedelta(hours=WINDOW_HOURS)
     events = []
@@ -295,6 +368,7 @@ def build_snapshot(now_utc):
         "workflow_history_start": (now_utc - timedelta(hours=WINDOW_HOURS)).isoformat(),
         "window_hours": WINDOW_HOURS,
         "schedule_events_next_24h": collect_scheduled_events(inventory, now_utc, tasks if isinstance(tasks, list) else []),
+        "missed_schedules_last_24h": collect_overdue_scheduled_events(inventory, now_utc, tasks if isinstance(tasks, list) else []),
         "pending_or_failed_tasks": active_tasks,
         "workflow_runs_last_24h": collect_workflow_runs(now_utc),
         "inventory_daily_cycle": inventory.get("daily_cycle", {}),
@@ -316,7 +390,7 @@ def main():
             "AION SCHEDULE MONITOR — HOURLY DUTY\n"
             + BOT_INSTRUCTIONS.get("aion_schedule_monitor", "Audit the rolling 24-hour schedule and task state.")
             + "\n\nReview this evidence for the next 24 hours and inspect workflow history from the previous 24 hours. "
-            "Identify every due schedule, missed/overdue schedule, pending or failed task, and failed or "
+            "Identify every due schedule, missed/overdue schedule in the previous 24 hours, pending or failed task, and failed or "
             "in-progress GitHub Actions run. Group each issue under its responsible assigned agent. Recommend "
             "the smallest safe next action. Do not claim a task is repaired, passed, or completed without evidence. "
             "Do not retry jobs, mutate task states, publish, send messages, or alter schedules.\n\n"
@@ -347,8 +421,14 @@ def main():
         f"- Schedule Monitor AI status: {ai_status}",
         f"- AI provider: {ai_provider or 'unavailable'}",
         "",
-        "## Schedules due in the next 24 hours",
+        "## Missed scheduled events in the previous 24 hours",
     ]
+    for item in snapshot.get("missed_schedules_last_24h", []):
+        owner = item.get("agent_id") or (f"Task #{item.get('task_id')}" if item.get("task_id") is not None else "workflow")
+        lines.append(f"- OVERDUE: {item.get('due_at')} — {item.get('name')} ({item.get('timezone', 'UTC')}); owner={owner}")
+    if not snapshot.get("missed_schedules_last_24h"):
+        lines.append("- No registered schedule occurrence was missed in the previous 24 hours.")
+    lines += ["", "## Schedules due in the next 24 hours"]
     for item in snapshot["schedule_events_next_24h"]:
         lines.append(f"- {item.get('due_at')} — {item.get('name')} ({item.get('timezone', 'UTC')})")
     if not snapshot["schedule_events_next_24h"]:
