@@ -13,9 +13,9 @@ class WorkplaceApprovalRoutingTests(unittest.TestCase):
         def write_json(path, value):
             writes.append((str(path), value))
 
-        with patch("web.workplace.tasks_snapshot", return_value=tasks), \\
-             patch("web.workplace.read_json", return_value=decisions), \\
-             patch("web.workplace.write_json", side_effect=write_json), \\
+        with patch("web.workplace.tasks_snapshot", return_value=tasks), \
+             patch("web.workplace.read_json", return_value=decisions), \
+             patch("web.workplace.write_json", side_effect=write_json), \
              patch("web.workplace.now", return_value="2026-12-01T00:00:00+00:00"):
             result = decide_approval(
                 28, ApprovalDecision(decision="approved", note="Proceed"),
@@ -32,9 +32,9 @@ class WorkplaceApprovalRoutingTests(unittest.TestCase):
         tasks = [{"id": 29, "status": "review_required"}]
         decisions = []
 
-        with patch("web.workplace.tasks_snapshot", return_value=tasks), \\
-             patch("web.workplace.read_json", return_value=decisions), \\
-             patch("web.workplace.write_json"), \\
+        with patch("web.workplace.tasks_snapshot", return_value=tasks), \
+             patch("web.workplace.read_json", return_value=decisions), \
+             patch("web.workplace.write_json"), \
              patch("web.workplace.now", return_value="2026-12-01T00:00:00+00:00"):
             result = decide_approval(
                 29, ApprovalDecision(decision="rejected", note="Stop"),
