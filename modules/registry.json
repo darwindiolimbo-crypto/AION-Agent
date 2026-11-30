@@ -135,14 +135,22 @@
         "traffic_source_analysis",
         "retention_curve_analysis",
         "campaign_pace_tracking",
-        "publisher_release_checklist"
+        "publisher_release_checklist",
+        "daily_acquisition_scorecard",
+        "source_verified_partner_pipeline",
+        "personalized_outreach_drafts",
+        "approval_gated_smtp_sender",
+        "accepted_placement_tracking",
+        "external_referrer_attribution",
+        "shorts_to_full_episode_handoff"
       ],
       "schedule": "daily 08:45 Asia/Manila",
       "status": "scheduled",
       "free_only": true,
       "human_approval_required_for_external_actions": true,
-      "workflow": "Task #34: one independent AI run per assigned role, followed by Account Manager brain synthesis; reports are drafts only.",
-      "feature_constraints": "Made-for-Kids restrictions must be checked before recommending comments, posts, cards, end screens or title/thumbnail A/B tests."
+      "workflow": "Task #34: independent specialist runs, 5 qualified prospect target, 3 individualized emails drafted, source-verified queue; Task #5 same-cycle synthesis. Manual approval workflow may send only exact selected draft IDs.",
+      "feature_constraints": "Made-for-Kids restrictions must be checked before recommending comments, posts, cards, end screens or title/thumbnail A/B tests.",
+      "outcome_targets": "15,000 genuine views/30 days; 500/day; 3,500/week; target 1 accepted public promotion placement/week; measure referring-domain views."
     }
   }
 }
