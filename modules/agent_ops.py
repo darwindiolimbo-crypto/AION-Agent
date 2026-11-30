@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REPORTS = ROOT / "reports"
 RUNS_DIR = REPORTS / "agent_runs"
 LEDGER_PATH = REPORTS / "agent_execution_ledger.jsonl"
-VALID_STATUSES = {"pending", "failed", "successful", "passed"}
+VALID_STATUSES = {"pending", "in_progress", "failed", "successful", "passed"}
 
 
 def utc_stamp():
