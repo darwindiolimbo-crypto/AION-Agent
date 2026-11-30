@@ -6,11 +6,16 @@ Microsoft Clipchamp free online editor; see scripts/build_clipchamp_handoff.py.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
+import subprocess
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
+
+from PIL import Image, ImageDraw, ImageFont
+from modules.av_sync import inspect_av
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -157,8 +162,116 @@ def parse_lrc(path):
     return rows
 
 
+def _sha256(path):
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _run(command):
+    return subprocess.run(command, check=True, text=True, capture_output=True).stdout.strip()
+
+
+def _font(size, bold=False):
+    name = "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"
+    return ImageFont.truetype("/usr/share/fonts/truetype/dejavu/" + name, size)
+
+
 def render_entry(entry, out_dir):
-    raise RuntimeError("Local rendering is disabled. Use Microsoft Clipchamp free online editor only.")
+    """Render one fully validated chart entry as a 16:9 landscape lyric video."""
+    audio = safe_asset(entry["audio_file"], AUDIO_EXTS)
+    lyrics = safe_asset(entry["lyrics_file"], {".lrc"})
+    source_background = safe_asset(entry["background_file"], IMAGE_EXTS)
+    rows = parse_lrc(lyrics)
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    image = Image.open(source_background).convert("RGB")
+    scale = max(1920 / image.width, 1080 / image.height)
+    image = image.resize((int(image.width * scale), int(image.height * scale)), Image.Resampling.LANCZOS)
+    left, top = (image.width - 1920) // 2, (image.height - 1080) // 2
+    image = image.crop((left, top, left + 1920, top + 1080))
+    draw = ImageDraw.Draw(image, "RGBA")
+    draw.rectangle((0, 0, 1920, 92), fill=(0, 0, 0, 105))
+    draw.text((70, 28), "KOALATV MUSIC", font=_font(30, True), fill=(255, 235, 200, 255))
+    background = out_dir / "background_1920x1080.png"
+    image.save(background, optimize=True)
+
+    thumb = image.resize((1280, 720), Image.Resampling.LANCZOS)
+    td = ImageDraw.Draw(thumb, "RGBA")
+    td.rectangle((0, 440, 1280, 720), fill=(0, 0, 0, 145))
+    td.text((55, 470), str(entry["title"])[:44], font=_font(48, True), fill=(255, 255, 255, 255))
+    td.text((58, 535), str(entry["artist"])[:60], font=_font(28), fill=(235, 230, 230, 255))
+    td.text((58, 665), "© KoalaTV 2026", font=_font(22, True), fill=(255, 230, 190, 255))
+    thumbnail = out_dir / "thumbnail.jpg"
+    thumb.save(thumbnail, quality=94, optimize=True)
+
+    duration = float(_run([
+        "ffprobe", "-v", "error", "-show_entries", "format=duration",
+        "-of", "default=noprint_wrappers=1:nokey=1", str(audio)
+    ]))
+    filters = [
+        "scale=1920:1080:force_original_aspect_ratio=increase",
+        "crop=1920:1080",
+        "zoompan=z='min(zoom+0.00035,1.06)':d=1:s=1920x1080:fps=30",
+    ]
+    font_path = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+    for index, (start, lyric) in enumerate(rows, 1):
+        if start >= duration:
+            raise ValueError(f"Lyric cue {index} starts after the audio ends.")
+        end = rows[index][0] if index < len(rows) else min(duration, start + 5.0)
+        end = min(float(end), duration)
+        if end <= start:
+            continue
+        text_file = out_dir / f"lyric_{index:03}.txt"
+        text_file.write_text(lyric, encoding="utf-8")
+        filters.append(
+            f"drawtext=fontfile={font_path}:textfile={text_file.as_posix()}:"
+            "fontcolor=white:fontsize=54:borderw=4:bordercolor=black:"
+            "shadowcolor=black:shadowx=2:shadowy=2:x=(w-text_w)/2:y=h*0.72:"
+            f"enable='between(t\\,{start:.3f}\\,{end:.3f})'"
+        )
+    filters.append(
+        "drawtext=fontfile=" + font_path + ":text='© KoalaTV 2026':"
+        "fontcolor=white@0.9:fontsize=28:borderw=2:bordercolor=black:"
+        "x=w-tw-42:y=h-th-34"
+    )
+    slug = re.sub(r"[^A-Za-z0-9_-]+", "_", f"{entry['territory']}_{entry['rank']}_{entry['artist']}_{entry['title']}")
+    video = out_dir / (slug[:100] + ".mp4")
+    _run([
+        "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+        "-loop", "1", "-framerate", "30", "-i", str(background), "-i", str(audio),
+        "-vf", ",".join(filters), "-t", f"{duration:.3f}",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+        "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-b:a", "256k",
+        "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-shortest",
+        "-movflags", "+faststart", str(video)
+    ])
+    av_report = inspect_av(video, tolerance=0.20)
+    probe = json.loads(_run([
+        "ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(video)
+    ]))
+    video_stream = next(s for s in probe["streams"] if s.get("codec_type") == "video")
+    if (int(video_stream.get("width", 0)), int(video_stream.get("height", 0))) != (1920, 1080):
+        raise RuntimeError("Rendered MP4 is not 1920x1080 landscape.")
+    _run(["ffmpeg", "-v", "error", "-i", str(video), "-f", "null", "-"])
+    return {
+        "status": "RENDERED_QA_PASSED_PENDING_INDEPENDENT_REVIEW",
+        "artist": entry["artist"], "title": entry["title"],
+        "territory": entry["territory"], "rank": entry["rank"],
+        "video": str(video.relative_to(ROOT)), "thumbnail": str(thumbnail.relative_to(ROOT)),
+        "background": str(background.relative_to(ROOT)),
+        "video_sha256": _sha256(video), "thumbnail_sha256": _sha256(thumbnail),
+        "audio_sha256": _sha256(audio), "lyrics_sha256": _sha256(lyrics),
+        "width": 1920, "height": 1080, "fps": 30,
+        "duration_seconds": round(float(probe["format"]["duration"]), 3),
+        "av_sync": av_report, "lyric_cues": len(rows),
+        "visual_method": "original licensed artwork with subtle FFmpeg zoom animation",
+        "watermark": "© KoalaTV 2026",
+        "publisher_approval": "NOT_CREATED: independent hash-bound reviews are still required",
+    }
 
 
 def run(render=False):
@@ -189,7 +302,7 @@ def run(render=False):
         for item in results:
             rendered.append(render_entry(item["entry"], OUTPUT / data["week_key"]))
     elif not blocked:
-        summary.append("Local rendering is disabled. Use the Clipchamp-ready package builder; actual editor/export requires an authorized Clipchamp session.")
+        summary.append("Render was not requested; validated manifest only. Run with --render to create cloud MP4s using FFmpeg.")
     if rendered:
         summary += ["", f"**Rendered videos:** {len(rendered)}", ""]
         handoff = {"week_key": data["week_key"], "target": 20, "videos": rendered}
@@ -206,6 +319,6 @@ def run(render=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--render", action="store_true", help="Deprecated and disabled; lyric videos must use Clipchamp.")
+    parser.add_argument("--render", action="store_true", help="Render validated entries as 1920x1080 landscape MP4s using FFmpeg.")
     args = parser.parse_args()
     raise SystemExit(run(render=args.render))
