@@ -1,20 +1,20 @@
 {
   "gemini": {
     "status": "success",
-    "last_request_at": "2026-11-30T19:20:23+00:00",
-    "last_success_at": "2026-11-30T19:20:23+00:00",
+    "last_request_at": "2026-11-30T19:38:19+00:00",
+    "last_success_at": "2026-11-30T19:38:19+00:00",
     "model": "gemini-3.5-flash-lite",
-    "latency_ms": 5439,
+    "latency_ms": 6777,
     "request_id": null,
     "http_status": 200,
     "usage": {
-      "promptTokenCount": 2429,
-      "candidatesTokenCount": 1518,
-      "totalTokenCount": 3947,
+      "promptTokenCount": 18182,
+      "candidatesTokenCount": 1889,
+      "totalTokenCount": 20071,
       "promptTokensDetails": [
         {
           "modality": "TEXT",
-          "tokenCount": 2429
+          "tokenCount": 18182
         }
       ],
       "serviceTier": "standard"
