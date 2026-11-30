@@ -118,7 +118,8 @@
         "audience_growth_agent",
         "community_manager",
         "youtube_analyst",
-        "creator_partnerships_agent"
+        "creator_partnerships_agent",
+        "youtube_publisher"
       ],
       "capabilities": [
         "daily_brain_dispatch",
@@ -133,7 +134,8 @@
         "subscribed_audience_split",
         "traffic_source_analysis",
         "retention_curve_analysis",
-        "campaign_pace_tracking"
+        "campaign_pace_tracking",
+        "publisher_release_checklist"
       ],
       "schedule": "daily 08:45 Asia/Manila",
       "status": "scheduled",
