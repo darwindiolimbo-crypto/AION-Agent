@@ -307,9 +307,10 @@ def start_worker(_: str = Depends(require_auth)):
             409,
             "No eligible pending tasks. Tasks 5 and 34 remain reserved for their dedicated dispatch.",
         )
-    # Workplace always starts one worker, one task, and one specialist at a time.
+    # One queue worker owns one task batch; specialist calls are dispatched in bounded parallel groups.
+    # Weekly music remains sequential to preserve its explicit specialist handoff order.
     os.environ["AION_MAX_TASKS_PER_RUN"] = "1"
-    os.environ["AION_MAX_SPECIALISTS_PER_TASK"] = "1"
+    os.environ.pop("AION_MAX_SPECIALISTS_PER_TASK", None)
     os.environ["AION_WORKER_LOCK_PATH"] = str(ROOT / ".aion_worker.lock")
     with WORKER_STATE_LOCK:
         if WORKER_THREAD is not None and WORKER_THREAD.is_alive():
