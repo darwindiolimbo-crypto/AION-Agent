@@ -329,6 +329,7 @@ def save_creator_outreach_queue(agent_output):
             "body": body,
             "official_source_url": prospect.get("official_source_url"),
             "contact_source_url": contact_source,
+            "source_verified_at": prospect.get("source_verified_at"),
             "evidence_excerpt": prospect.get("evidence_excerpt"),
             "video_title": video_title,
             "video_url": video_url,
