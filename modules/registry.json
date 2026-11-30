@@ -117,7 +117,8 @@
         "marketing_analyst",
         "audience_growth_agent",
         "community_manager",
-        "youtube_analyst"
+        "youtube_analyst",
+        "creator_partnerships_agent"
       ],
       "capabilities": [
         "daily_brain_dispatch",
@@ -125,12 +126,21 @@
         "metadata_drafts",
         "thumbnail_briefs",
         "analytics_review",
-        "experiment_tracking"
+        "experiment_tracking",
+        "independent_specialist_runs",
+        "viewer_acquisition_experiments",
+        "creator_outreach_drafts",
+        "subscribed_audience_split",
+        "traffic_source_analysis",
+        "retention_curve_analysis",
+        "campaign_pace_tracking"
       ],
       "schedule": "daily 08:45 Asia/Manila",
       "status": "scheduled",
       "free_only": true,
-      "human_approval_required_for_external_actions": true
+      "human_approval_required_for_external_actions": true,
+      "workflow": "Task #34: one independent AI run per assigned role, followed by Account Manager brain synthesis; reports are drafts only.",
+      "feature_constraints": "Made-for-Kids restrictions must be checked before recommending comments, posts, cards, end screens or title/thumbnail A/B tests."
     }
   }
 }
