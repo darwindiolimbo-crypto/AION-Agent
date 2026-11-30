@@ -32,6 +32,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
           AION_GEMINI_MODEL: gemini-3.8-flash
+          AION_MAX_OUTPUT_TOKENS: "7000"
         run: python scripts/aion_task_audit_agent.py
 
       - name: Process pending tasks with Gemini
