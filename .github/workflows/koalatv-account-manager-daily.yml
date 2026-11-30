@@ -27,7 +27,7 @@ jobs:
           python-version: "3.11"
 
       - name: Queue daily Account Manager task
-        run: python scripts/queue_account_manager_daily.py
+        run: python scripts/queue_growth_team_daily.py
 
       - name: Generate reviewable growth report using free AI routing
         env:
