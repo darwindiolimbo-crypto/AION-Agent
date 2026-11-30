@@ -333,6 +333,27 @@ def main():
                 f"- Retention: {notes.get('retention', 'UNAVAILABLE')}",
             ]
 
+            reach = analytics.get("channel_reach", {})
+            lines += [
+                "",
+                "### Thumbnail reach and CTR (YouTube Reporting API)",
+                f"- Status: {reach.get('status', 'unavailable')}",
+            ]
+            if reach.get("rows"):
+                for row in reach["rows"][:30]:
+                    lines.append(
+                        "- " + ", ".join(
+                            f"{key}: {row.get(key)}"
+                            for key in (
+                                "date", "video_id", "video_thumbnail_impressions",
+                                "video_thumbnail_impressions_ctr"
+                            )
+                            if row.get(key) not in (None, "")
+                        )
+                    )
+            else:
+                lines.append(f"- {reach.get('message', 'No reach rows available; CTR remains unavailable.')}")
+
             lines += ["", "### Recent individual-video retention"]
             retention_candidates = [
                 item.get("contentDetails", {}).get("videoId")
