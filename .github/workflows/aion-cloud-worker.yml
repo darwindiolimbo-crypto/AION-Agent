@@ -2,7 +2,7 @@ name: AION Cloud Worker
 
 on:
   schedule:
-    # Run hourly; a single run safely processes the pending queue.
+    # Run hourly; each run processes exactly one task and one specialist.
     - cron: "17 * * * *"
   workflow_dispatch:
   push:
