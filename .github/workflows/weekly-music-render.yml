@@ -36,31 +36,29 @@ concurrency:
 
 jobs:
   render-weekly-chart-videos:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, ARM64]
     timeout-minutes: 120
     steps:
       - name: Check out AION
         uses: actions/checkout@v4
       - name: Install free cloud renderer
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-dejavu-core
-          python -m pip install --upgrade pip
-          python -m pip install Pillow
+          apt-get update
+          apt-get install -y ffmpeg fonts-dejavu-core python3-pil
       - name: Compile renderer and run manifest validation tests
         run: |
-          python -m py_compile scripts/music_lyric_video_pipeline.py scripts/publish_music_videos.py
-          python -m unittest tests.test_music_lyric_video_pipeline tests.test_publish_music_videos -v
+          python3 -m py_compile scripts/music_lyric_video_pipeline.py scripts/publish_music_videos.py
+          python3 -m unittest tests.test_music_lyric_video_pipeline tests.test_publish_music_videos -v
       - name: Render every independently rights-cleared manifest entry
         if: github.event_name != 'pull_request'
-        run: python scripts/music_lyric_video_pipeline.py --render
+        run: python3 scripts/music_lyric_video_pipeline.py --render
       - name: Direct YouTube Publisher (only rights-cleared, four-review hash-bound releases)
         if: github.event_name != 'pull_request'
         env:
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
           YOUTUBE_OAUTH_CLIENT_JSON: ${{ secrets.YOUTUBE_OAUTH_CLIENT_JSON }}
           YOUTUBE_CHANNEL_ID: ${{ secrets.YOUTUBE_CHANNEL_ID }}
-        run: python scripts/publish_music_videos.py --queue production/music_lyric_videos/release_queue.json
+        run: python3 scripts/publish_music_videos.py --queue production/music_lyric_videos/release_queue.json
       - name: Publish workflow summary
         if: always() && github.event_name != 'pull_request'
         run: |
