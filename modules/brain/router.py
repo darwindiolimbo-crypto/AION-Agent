@@ -52,7 +52,7 @@ CONFIG = {
     "gemini": {
         "url": "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
         "key": "GEMINI_API_KEY",
-        "model": "gemini-2.5-flash",
+        "model": "gemini-3.8-flash",
         "model_env": "AION_GEMINI_MODEL",
     },
     "openai": {
@@ -73,7 +73,11 @@ def _now():
 
 def _model(provider):
     cfg = CONFIG[provider]
-    return os.getenv(cfg["model_env"], cfg["model"])
+    configured_model = os.getenv(cfg["model_env"], cfg["model"]).strip()
+    # Ignore the retired Gemini model even if an old local .env overrides it.
+    if provider == "gemini" and configured_model in ("gemini-2.5-flash", "models/gemini-2.5-flash"):
+        return "gemini-3.8-flash"
+    return configured_model
 
 
 def _write_health(provider, receipt):
