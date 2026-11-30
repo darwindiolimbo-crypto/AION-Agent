@@ -1,6 +1,6 @@
 # KoalaTV Hourly Supervisor Audit
 
-- Checked: 2026-11-30T19:24:08.686634+08:00
+- Checked: 2026-11-30T20:48:41.382027+08:00
 - Timezone: Asia/Manila
 - Production target: two episodes daily (08:00 and 18:00)
 - Growth objective: genuine viewers, subscribers, likes, shares, watch time and returning audience
@@ -22,6 +22,7 @@
 - Search warning: original family animation: NameError: name 'search_public_channels' is not defined
 - Search warning: independent children's animation: NameError: name 'search_public_channels' is not defined
 - Search warning: family friendly cartoon creator: NameError: name 'search_public_channels' is not defined
+- Promotion catalog: Kr-DMQNElW8 could not be verified (BrokenPipeError: [Errno 32] Broken pipe).
 
 ## 30-day genuine views campaign
 
@@ -93,4 +94,4 @@
 
 ## Automatic recovery
 
-- {"status": "dispatched", "reason": "missing scheduled episode(s): 2026-11-30-E1, 2026-11-30-E2, 2026-11-29-E2, 2026-11-28-E1, 2026-11-28-E2, 2026-11-27-E1, 2026-11-27-E2, 2026-11-26-E1, 2026-11-26-E2, 2026-11-25-E1, 2026-11-25-E2, 2026-11-24-E1, 2026-11-24-E2", "at": "2026-11-30T19:24:08.686634+08:00"}
+- {"status": "cooldown", "last_dispatch": "2026-11-30T19:24:08.686634+08:00"}
