@@ -4,6 +4,9 @@ Token files are local-only. OAuth scope union is shared by Google; this module
 adds role-based guards and explicit human approval for consequential actions.
 """
 import json
+import csv
+import gzip
+import io
 import mimetypes
 import re
 import urllib.parse
@@ -279,13 +282,14 @@ def growth_analytics_bundle(department="youtube_analyst", start_date=None, end_d
         "daily_unique_viewers": daily_uniques,
         "subscribed_status": audience_split,
         "traffic_sources": traffic_sources,
+        "channel_reach": channel_reach_report(department, start_date, end_date),
         "metric_notes": {
             "unique_viewers": (
                 "These are daily uniques. Do not sum them into period-wide unique viewers."
             ),
             "impressions_ctr": (
-                "Unavailable through Analytics reports.query here. Reach reporting "
-                "requires YouTube Reporting API channel_reach_basic_a1 or a verified Studio export."
+                "Read from channel_reach_basic_a1 only when an existing YouTube Reporting API job "
+                "returns report rows; otherwise mark unavailable."
             ),
             "retention": (
                 "Use video_retention_report per video; average view duration is not a retention curve."
@@ -319,6 +323,97 @@ def video_retention_report(video_id, department="youtube_analyst",
     except urllib.error.HTTPError as exc:
         detail = exc.read().decode("utf-8", errors="replace")[:1200]
         raise RuntimeError(f"YouTube retention API {exc.code}: {detail}") from exc
+
+
+
+def channel_reach_report(department="youtube_analyst", start_date=None, end_date=None):
+    """Read an existing YouTube Reporting API Reach job; never creates or deletes jobs."""
+    perms = _department_permissions(department)
+    if "analytics_read" not in perms.get("read", []):
+        raise YouTubePermissionError("This department is not allowed to read analytics.")
+    if not start_date or not end_date:
+        raise ValueError("Provide start_date and end_date (YYYY-MM-DD).")
+
+    base = "https://youtubereporting.googleapis.com/v1"
+    auth = {"Authorization": "Bearer " + _token(), "Accept": "application/json"}
+
+    def get_json(url):
+        req = urllib.request.Request(url, headers=auth)
+        with urllib.request.urlopen(req, timeout=45) as response:
+            return json.loads(response.read().decode("utf-8"))
+
+    try:
+        jobs = get_json(base + "/jobs?pageSize=100").get("jobs", [])
+        reach_jobs = [
+            job for job in jobs
+            if job.get("reportTypeId") == "channel_reach_basic_a1"
+        ]
+        if not reach_jobs:
+            return {
+                "status": "job_not_configured",
+                "report_type_id": "channel_reach_basic_a1",
+                "rows": [],
+                "message": (
+                    "Create the channel_reach_basic_a1 reporting job in YouTube Studio/API "
+                    "once; this worker will only read existing jobs and reports."
+                ),
+            }
+
+        start_at = datetime.strptime(start_date, "%Y-%m-%d").replace(
+            tzinfo=timezone.utc
+        ).isoformat().replace("+00:00", "Z")
+        end_at = (
+            datetime.strptime(end_date, "%Y-%m-%d") + timedelta(days=1)
+        ).replace(tzinfo=timezone.utc).isoformat().replace("+00:00", "Z")
+
+        rows = []
+        report_meta = []
+        for job in reach_jobs:
+            query = urllib.parse.urlencode({
+                "pageSize": 100,
+                "startTimeAtOrAfter": start_at,
+                "startTimeBefore": end_at,
+            })
+            url = base + "/jobs/" + urllib.parse.quote(job["id"], safe="") + "/reports?" + query
+            reports = get_json(url).get("reports", [])
+            for report in reports:
+                download_url = report.get("downloadUrl")
+                if not download_url:
+                    continue
+                request = urllib.request.Request(
+                    download_url,
+                    headers={
+                        "Authorization": "Bearer " + _token(),
+                        "Accept-Encoding": "gzip",
+                    },
+                )
+                with urllib.request.urlopen(request, timeout=90) as response:
+                    raw = response.read()
+                if raw.startswith(b"\x1f\x8b"):
+                    raw = gzip.decompress(raw)
+                reader = csv.DictReader(io.StringIO(raw.decode("utf-8-sig")))
+                rows.extend(list(reader))
+                report_meta.append({
+                    "job_id": job.get("id"),
+                    "report_id": report.get("id"),
+                    "start_time": report.get("startTime"),
+                    "end_time": report.get("endTime"),
+                })
+
+        return {
+            "status": "ready" if rows else "waiting_for_data",
+            "report_type_id": "channel_reach_basic_a1",
+            "reports": report_meta,
+            "rows": rows,
+        }
+    except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError,
+            json.JSONDecodeError, OSError, KeyError, ValueError) as exc:
+        return {
+            "status": "blocked",
+            "report_type_id": "channel_reach_basic_a1",
+            "rows": [],
+            "message": f"{type(exc).__name__}: {str(exc)[:500]}",
+        }
 
 
 def _require_write(department, scope_key, approval, action):
