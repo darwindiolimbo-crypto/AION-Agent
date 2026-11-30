@@ -562,6 +562,37 @@ def assess_growth_role_output(agent_id, result):
     return "READY", []
 
 
+def summarize_partner_pipeline():
+    """Return actual stored send/reply/collaboration/placement receipts without inferring success."""
+    queue = _read_json_file(OUTREACH_QUEUE, {})
+    drafts = queue.get("drafts", []) if isinstance(queue, dict) else []
+    invites = queue.get("collaboration_invites", []) if isinstance(queue, dict) else []
+    prospects = queue.get("prospects", []) if isinstance(queue, dict) else []
+    live_placements = []
+    for item in prospects + drafts + invites:
+        if item.get("placement_status") == "live" and item.get("placement_url"):
+            live_placements.append({
+                "partner": item.get("prospect_name") or item.get("name") or item.get("channel_name"),
+                "url": item.get("placement_url"),
+                "date": item.get("placement_date"),
+                "referral_views_7d": item.get("referral_views_7d", "UNAVAILABLE"),
+            })
+    return {
+        "prospects_in_pipeline": len(prospects),
+        "email_drafts_pending_approval": sum(item.get("status") == "pending_approval" for item in drafts),
+        "emails_approved": sum(item.get("status") == "approved" for item in drafts),
+        "emails_sent_receipts": sum(item.get("status") == "sent" and bool(item.get("message_id")) for item in drafts),
+        "positive_email_replies_owner_reported": sum(item.get("reply_status") == "positive" for item in drafts),
+        "negative_email_replies_owner_reported": sum(item.get("reply_status") == "negative" for item in drafts),
+        "studio_handoffs_pending_approval": sum(item.get("status") == "pending_studio_approval" for item in invites),
+        "studio_invitations_sent_owner_reported": sum(item.get("status") in {"invited", "accepted"} for item in invites),
+        "collaborations_accepted_owner_reported": sum(item.get("status") == "accepted" for item in invites),
+        "live_placements": live_placements,
+        "last_updated": queue.get("updated_at") if isinstance(queue, dict) else None,
+        "note": "Email sends require SMTP message receipts. Studio invite/acceptance status is owner-reported unless an external platform receipt is supplied. Drafts and handoffs do not count as placements.",
+    }
+
+
 def process_growth_team_task(task):
     """Run each assigned growth role separately, then ask the brain to synthesize evidence."""
     context = load_supervisor_context(task)
@@ -891,6 +922,10 @@ def main():
                         growth_report_path = ROOT / growth_report
                         if growth_report_path.is_file():
                             growth_team_context = growth_report_path.read_text(encoding="utf-8")[-18000:]
+                    growth_team_context += (
+                        "\\n\\nCURRENT STORED PARTNER FUNNEL (actual queue receipts):\\n"
+                        + json.dumps(summarize_partner_pipeline(), ensure_ascii=False)
+                    )
                 result = ask(
                     make_prompt(task_id, description, task, growth_team_context),
                     provider="openrouter",
