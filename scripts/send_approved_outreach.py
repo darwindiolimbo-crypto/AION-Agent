@@ -207,6 +207,14 @@ def main():
                 item["sent_at"] = now.isoformat()
                 item["message_id"] = message["Message-ID"]
                 item["send_error"] = None
+                item["reply_status"] = "awaiting_reply"
+                item["prospect_stage"] = "contacted"
+                for prospect in queue.get("prospects", []):
+                    if prospect.get("prospect_id") == item.get("prospect_id"):
+                        prospect["stage"] = "contacted"
+                        prospect["response_status"] = "awaiting_reply"
+                        prospect["last_contacted_at"] = now.isoformat()
+                        prospect["last_draft_id"] = item.get("draft_id")
                 sent += 1
                 print(f"SENT {item.get('draft_id')} to approved recipient; message id recorded.")
                 recent_recipients.add(str(item["to"]).strip().lower())
