@@ -711,7 +711,7 @@ def process_growth_team_task(task):
             record_agent_event(task, agent_id, "failed", error=failure_text, reason="Initial growth specialist call failed.")
             repaired = False
             try:
-                if any(configured(name) for name in ("gemini", "groq", "openai")):
+                if configured("gemini"):
                     repair = _repair_agent_once(task, agent_id, prompt, failure_text)
                     repaired_output = str(repair.get("text", "")).strip()
                     if repaired_output and _agent_result_status(agent_id, repaired_output) != "failed":
@@ -981,7 +981,7 @@ def process_independent_task_team(task, description, growth_team_context=""):
                                reason="Initial specialist call/output failed.")
             repaired = False
             try:
-                if any(configured(name) for name in ("gemini", "groq", "openai")):
+                if configured("gemini"):
                     repair = _repair_agent_once(task, agent_id, specialist_prompt, failure_text)
                     repaired_output = str(repair.get("text", "")).strip()
                     if repaired_output and _agent_result_status(agent_id, repaired_output) != "failed":
@@ -1145,11 +1145,8 @@ def save_story_bank(task, result):
 
 
 def main():
-    if not any(configured(name) for name in ("gemini", "groq", "openai")):
-        reason = (
-            "No AI provider is configured. Add GEMINI_API_KEY and/or GROQ_API_KEY; "
-            "OpenAI also requires OPENAI_API_KEY and AION_ALLOW_PAID=true."
-        )
+    if not configured("gemini"):
+        reason = "Gemini is not configured. Add GEMINI_API_KEY; other providers are disabled."
         tasks = load_tasks()
         preflight_pending_agent_logs(tasks, reason)
         save_tasks(tasks)
