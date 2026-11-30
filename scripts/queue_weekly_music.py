@@ -21,15 +21,19 @@ DESCRIPTION = (
     "streaming access are not permission. Find lawful audio, lyrics/captions and artwork "
     "without asking the user to supply them. Generate timed LRC/SRT from lawful captions "
     "or local ASR/forced alignment; review transcript and timing quality. "
-    "IMPORTANT CURRENT IMPLEMENTATION LIMIT: this scheduled workflow only queues this "
-    "assignment. The separate weekly 09:00 UTC+8 Actions workflow currently renders the "
-    "Auld Lang Syne CC0 smoke test only; it does NOT research or render the 20 chart videos. "
-    "Do not mark chart research, rights clearance, rendering or publishing complete until "
-    "each stage has verifiable output. A future chart-production workflow must render "
-    "vertical 1080x1920 MP4s, create original thumbnails, apply visible © KoalaTV 2026, "
-    "validate streams/dimensions/duration/transcript/watermark, and preserve provenance. "
-    "Publisher may upload only after all rights and quality gates pass and YouTube OAuth, "
-    "API eligibility and channel permissions are configured. Report every stage separately."
+    "The dedicated GitHub Actions renderer is .github/workflows/weekly-music-render.yml; "
+    "it runs scripts/music_lyric_video_pipeline.py --render with FFmpeg on a free cloud runner. "
+    "The producer must discover and retrieve audio, lawful lyrics/captions and artwork, "
+    "then place verified assets and exact checksums under production/music_lyric_videos/assets "
+    "and update production/music_lyric_videos/weekly_manifest.json. The manifest validator "
+    "requires written master and composition/lyrics permission evidence, YouTube sync, "
+    "derivative edits, monetization, territory and unexpired term. The renderer creates "
+    "landscape 1920x1080 MP4s, 1280x720 thumbnails, animated FFmpeg backgrounds, visible "
+    "© KoalaTV 2026, FFprobe/FFmpeg QA and SHA-256 evidence. The workflow never uploads. "
+    "The existing Publisher may act only after all four independent hash-bound approvals "
+    "and YouTube OAuth/API/channel eligibility pass. Keep Task #4 pending until real chart "
+    "entries, rights evidence, source assets, MP4s and Publisher release receipts exist. "
+    "Report each stage and blocker separately."
 )
 
 
@@ -60,8 +64,8 @@ def main():
         "cadence": "weekly",
         "schedule": (
             "Monday 08:30 Asia/Manila (UTC+8): queue the assignment. "
-            "Monday 09:00 Asia/Manila (UTC+8): run the CC0 Auld Lang Syne smoke test. "
-            "This is not yet the automated Top 10 chart-production schedule."
+            "Monday 09:30 Asia/Manila (UTC+8): run the dedicated FFmpeg chart renderer. "
+            "The renderer processes only entries that pass independent rights and asset validation."
         ),
         "week_key": week_key,
         "description": DESCRIPTION,

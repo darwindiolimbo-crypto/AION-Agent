@@ -51,6 +51,36 @@ class MusicLyricPipelineTests(unittest.TestCase):
             path.write_text("[00:01.20]First line\n[00:03.50]Second line\n", encoding="utf-8")
             self.assertEqual(pipeline.parse_lrc(path), [(1.2, "First line"), (3.5, "Second line")])
 
+    def test_permission_requires_derivative_edit_rights(self):
+        import tempfile
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            assets = root / "production" / "music_lyric_videos" / "assets"
+            assets.mkdir(parents=True)
+            for name, content in (("master.txt", "license"), ("composition.txt", "license"),
+                                  ("audio.mp3", "audio"), ("lyrics.lrc", "[00:01.00]line"),
+                                  ("background.png", "image")):
+                (assets / name).write_text(content, encoding="utf-8")
+            permission = {
+                "evidence_file": "production/music_lyric_videos/assets/master.txt",
+                "territory": "Worldwide", "term_end": "2099-12-31",
+                "youtube_sync": True, "monetization": True, "derivative_edits": False,
+            }
+            entry = {
+                "territory": "philippines", "rank": 1, "artist": "Artist", "title": "Track",
+                "chart_week": "2026-11-23", "source_url": "https://example.com/chart",
+                "rights": {"master": permission, "composition": dict(permission,
+                    evidence_file="production/music_lyric_videos/assets/composition.txt")},
+                "audio_file": "production/music_lyric_videos/assets/audio.mp3",
+                "lyrics_file": "production/music_lyric_videos/assets/lyrics.lrc",
+                "background_file": "production/music_lyric_videos/assets/background.png",
+            }
+            with patch.object(pipeline, "ROOT", root), patch.object(pipeline, "ASSETS", assets):
+                errors = pipeline.validate_entry(entry, today=date(2026, 11, 29))
+            self.assertTrue(any("derivative-edit permission not confirmed" in x for x in errors))
+
 
 if __name__ == "__main__":
     unittest.main()
