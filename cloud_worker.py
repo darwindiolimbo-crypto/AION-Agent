@@ -5,6 +5,12 @@ import json
 import os
 import re
 import hashlib
+import ipaddress
+import socket
+import urllib.request
+import urllib.parse
+from urllib.error import HTTPError, URLError
+from urllib.request import HTTPRedirectHandler
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
 
@@ -77,6 +83,80 @@ def _read_json_file(path, default):
         return json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return default
+
+
+def _is_public_https_url(url):
+    try:
+        parsed = urllib.parse.urlsplit(str(url))
+        if parsed.scheme != "https" or not parsed.hostname:
+            return False
+        host = parsed.hostname.lower().rstrip(".")
+        if host in {"localhost", "localhost.localdomain"} or host.endswith(".localhost") or host.endswith(".local"):
+            return False
+        try:
+            addresses = {ipaddress.ip_address(host)}
+        except ValueError:
+            addresses = {
+                ipaddress.ip_address(item[4][0])
+                for item in socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM)
+            }
+        return bool(addresses) and all(address.is_global for address in addresses)
+    except (ValueError, OSError):
+        return False
+
+
+class _SafePublicRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not _is_public_https_url(newurl):
+            raise ValueError("Contact page redirected to a non-public or non-HTTPS address.")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def verify_partner_contact_source(prospect):
+    """Fetch the claimed official HTTPS contact page and verify the published contact route."""
+    official_url = str(prospect.get("official_source_url", "")).strip()
+    contact_url = str(prospect.get("contact_source_url", "")).strip()
+    method = prospect.get("contact_method")
+    email = str(prospect.get("public_business_email", "")).strip().lower()
+    if not _is_public_https_url(official_url) or not _is_public_https_url(contact_url):
+        return False, "official/contact source must resolve to a public HTTPS host"
+    official_host = urllib.parse.urlsplit(official_url).hostname.lower().rstrip(".")
+    contact_host = urllib.parse.urlsplit(contact_url).hostname.lower().rstrip(".")
+    if not (
+        official_host == contact_host
+        or official_host.endswith("." + contact_host)
+        or contact_host.endswith("." + official_host)
+    ):
+        return False, "contact page host does not match the supplied official site"
+
+    opener = urllib.request.build_opener(_SafePublicRedirect())
+    request = urllib.request.Request(
+        contact_url,
+        headers={"User-Agent": "AION-KoalaTV-OutreachVerifier/1.0", "Accept": "text/html"},
+    )
+    try:
+        with opener.open(request, timeout=12) as response:
+            final_url = response.geturl()
+            if not _is_public_https_url(final_url):
+                return False, "contact page resolved to a non-public or non-HTTPS address"
+            raw = response.read(1024 * 1024)
+            page = raw.decode("utf-8", errors="ignore").lower()
+    except (HTTPError, URLError, TimeoutError, OSError, ValueError) as exc:
+        return False, f"contact page could not be verified: {type(exc).__name__}: {str(exc)[:180]}"
+
+    if method == "public_business_email":
+        if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
+            return False, "public business email format invalid"
+        if email not in page:
+            return False, "email address not found on the supplied official contact page"
+    elif method == "official_contact_form":
+        if email:
+            return False, "contact-form prospect must not include an email address"
+        if not any(term in page for term in ("contact", "partner", "collab", "inquiry", "enquiry")):
+            return False, "official page does not expose a recognizable contact/partnership route"
+    else:
+        return False, "unsupported contact method"
+    return True, "official public contact route fetched and matched"
 
 
 def _approval_digest(to, subject, body, contact_source_url, video_url):
@@ -162,6 +242,11 @@ def save_creator_outreach_queue(agent_output):
             continue
         if method == "official_contact_form" and email:
             continue
+        source_ok, source_reason = verify_partner_contact_source(prospect)
+        if not source_ok:
+            continue
+        prospect["source_verification"] = source_reason
+        prospect["source_verified_at"] = iso_utc(utc_now())
         prospect_by_id[prospect_id] = prospect
         valid_prospects.append(prospect)
 
