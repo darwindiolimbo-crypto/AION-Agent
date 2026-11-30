@@ -21,10 +21,8 @@ jobs:
       - name: Checkout AION
         uses: actions/checkout@v4
 
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
+      - name: Use runner-provided Python
+        run: python --version
 
       - name: Queue daily Account Manager and Growth Team tasks
         run: python scripts/queue_growth_team_daily.py

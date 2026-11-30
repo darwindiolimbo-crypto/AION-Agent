@@ -22,10 +22,8 @@ jobs:
         with:
           persist-credentials: true
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
+      - name: Use runner-provided Python
+        run: python --version
 
       - name: Assign the next seven days of department work
         run: python scripts/weekly_department_assignments.py

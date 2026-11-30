@@ -23,10 +23,8 @@ jobs:
         with:
           persist-credentials: true
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
+      - name: Use runner-provided Python
+        run: python --version
 
       - name: Process pending tasks with free-first AI
         env:

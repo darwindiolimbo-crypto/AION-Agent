@@ -21,10 +21,8 @@ jobs:
       - name: Check out AION
         uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
+      - name: Use runner-provided Python
+        run: python --version
 
       - name: Queue weekly music assignment
         run: python scripts/queue_weekly_music.py
