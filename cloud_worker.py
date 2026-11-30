@@ -207,14 +207,19 @@ def save_creator_outreach_queue(agent_output):
     prospects = payload.get("prospects", [])
     email_drafts = payload.get("email_drafts", [])
     collaboration_invites = payload.get("collaboration_invites", [])
-    if not isinstance(prospects, list) or not isinstance(email_drafts, list) or not isinstance(collaboration_invites, list):
+    if not all(isinstance(items, list) for items in (prospects, email_drafts, collaboration_invites)):
         return {
             "status": "blocked",
-            "prospects_verified": 0,
+            "prospects_with_verified_contact_route": 0,
             "drafts_queued": 0,
-            "reason": "Prospects and email_drafts must both be JSON arrays.",
+            "collaboration_invites_queued": 0,
+            "reason": "Prospects, email_drafts and collaboration_invites must all be JSON arrays.",
         }
-
+    ignored_over_limit = {
+        "prospects": max(0, len(prospects) - 5),
+        "email_drafts": max(0, len(email_drafts) - 3),
+        "collaboration_invites": max(0, len(collaboration_invites) - 3),
+    }
     verified_video_data = _read_json_file(VERIFIED_PROMO_VIDEOS, {})
     verified_videos = {
         item.get("url"): item
@@ -223,7 +228,7 @@ def save_creator_outreach_queue(agent_output):
     }
     prospect_by_id = {}
     valid_prospects = []
-    for prospect in prospects:
+    for prospect in prospects[:5]:
         if not isinstance(prospect, dict):
             continue
         prospect_id = str(prospect.get("id", "")).strip()
@@ -296,7 +301,7 @@ def save_creator_outreach_queue(agent_output):
     }
     accepted = 0
     rejected = 0
-    for draft in email_drafts:
+    for draft in email_drafts[:3]:
         if not isinstance(draft, dict):
             rejected += 1
             continue
@@ -375,7 +380,7 @@ def save_creator_outreach_queue(agent_output):
     }
     collabs_added = 0
     collabs_rejected = 0
-    for invite in collaboration_invites:
+    for invite in collaboration_invites[:3]:
         if not isinstance(invite, dict):
             collabs_rejected += 1
             continue
@@ -429,6 +434,7 @@ def save_creator_outreach_queue(agent_output):
 
     queue["updated_at"] = iso_utc(utc_now())
     queue["last_agent_prospect_count"] = len(valid_prospects)
+    queue["last_ignored_over_limit"] = ignored_over_limit
     queue["last_agent_draft_count"] = len(email_drafts)
     queue["last_accepted_draft_count"] = accepted
     queue["last_rejected_draft_count"] = rejected
@@ -448,6 +454,7 @@ def save_creator_outreach_queue(agent_output):
         "rejected_drafts": rejected,
         "collaboration_invites_queued": collabs_added,
         "collaboration_invites_rejected": collabs_rejected,
+        "ignored_over_limit": ignored_over_limit,
         "reason": (
             "Daily floor met."
             if status == "ready"
