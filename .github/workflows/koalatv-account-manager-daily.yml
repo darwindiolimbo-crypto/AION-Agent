@@ -31,7 +31,7 @@ jobs:
 
       - name: Validate daily growth inventory and queue script
         run: |
-          python -m py_compile scripts/queue_growth_team_daily.py
+          python -m py_compile scripts/queue_growth_team_daily.py cloud_worker.py scripts/send_approved_outreach.py
           python -c 'import json; inventory=json.load(open("data/agent_inventory_schedule.json")); tasks=json.load(open("data/tasks.json")); assert inventory["daily_cycle"]["queues"] == [5, 34]; assert all(any(int(t["id"]) == wanted for t in tasks) for wanted in (5, 34)); task34=next(t for t in tasks if t["id"] == 34); assert "creator_partnerships_agent" in task34["assigned_agents"]; print("Growth agent inventory validated.")'
 
       - name: Generate reviewable growth report using free AI routing
@@ -51,6 +51,8 @@ jobs:
           path: |
             reports/task_5_*.md
             reports/task_34_*.md
+            promotion/outreach_queue.json
+            promotion/seed_prospects.json
           if-no-files-found: ignore
           retention-days: 30
 
@@ -58,7 +60,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f data/tasks.json reports/
+          git add -f data/tasks.json reports/ promotion/outreach_queue.json
           if ! git diff --cached --quiet; then
             git commit -m "KoalaTV Account Manager daily growth report"
             git push
