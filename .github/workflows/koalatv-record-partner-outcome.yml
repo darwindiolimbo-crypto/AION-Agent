@@ -1,0 +1,82 @@
+name: KoalaTV Record Partner Outreach Outcome
+
+on:
+  workflow_dispatch:
+    inputs:
+      record_type:
+        description: "Record being updated"
+        required: true
+        type: choice
+        options:
+          - email
+          - collaboration
+      record_id:
+        description: "Exact draft_id or invite_id from promotion/outreach_queue.json"
+        required: true
+        type: string
+      event:
+        description: "Actual event to record"
+        required: true
+        type: choice
+        options:
+          - email_reply_positive
+          - email_reply_negative
+          - collaboration_invited
+          - collaboration_accepted
+          - collaboration_declined
+          - placement_live
+          - placement_removed
+      evidence_url:
+        description: "Public HTTPS URL for a live placement or evidence page (required for placement_live)"
+        required: false
+        type: string
+      evidence_note:
+        description: "What happened; include who confirmed it and any useful date/context"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: koalatv-partner-outcomes
+  cancel-in-progress: false
+
+jobs:
+  record-outcome:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out AION
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate and record actual partner outcome
+        env:
+          AION_OUTCOME_RECORD_TYPE: \${{ inputs.record_type }}
+          AION_OUTCOME_RECORD_ID: \${{ inputs.record_id }}
+          AION_PARTNER_EVENT: \${{ inputs.event }}
+          AION_EVIDENCE_URL: \${{ inputs.evidence_url }}
+          AION_EVIDENCE_NOTE: \${{ inputs.evidence_note }}
+          AION_EVENT_BY: \${{ github.actor }}
+        run: |
+          python -m py_compile scripts/record_partner_outcome.py
+          python scripts/record_partner_outcome.py
+
+      - name: Persist partner outcome ledger
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f promotion/outreach_queue.json
+          if ! git diff --cached --quiet; then
+            git commit -m "KoalaTV: record partner outreach outcome"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          else
+            echo "No partner outcome state changed."
+          fi
