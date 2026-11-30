@@ -49,7 +49,7 @@ def load_supervisor_context(task):
     if not report.exists():
         return "No verified hourly supervisor report is available. Analytics baseline is UNAVAILABLE."
     content = report.read_text(encoding="utf-8")
-    match = re.search(r"^\\s*-\\s*Checked:\\s*(.+)$", content, flags=re.MULTILINE)
+    match = re.search(r"^\s*-\s*Checked:\s*(.+)$", content, flags=re.MULTILINE)
     freshness = "timestamp not parsed; treat as historical context only"
     if match:
         try:
@@ -64,7 +64,7 @@ def load_supervisor_context(task):
             )
         except ValueError:
             pass
-    return f"Supervisor report freshness: {freshness}. Use dates shown in the report.\\n\\n" + content[-6000:]
+    return f"Supervisor report freshness: {freshness}. Use dates shown in the report.\n\n" + content[-6000:]
 
 
 def build_growth_role_prompt(task, agent_id, supervisor_context):
@@ -120,19 +120,19 @@ def process_growth_team_task(task):
             result = ask(prompt, provider="openrouter", history=[])
             if not result or not result.strip():
                 raise RuntimeError("empty specialist deliverable")
-            agent_outputs.append(f"## {agent_id}\\n\\n**Run status:** completed\\n\\n{result.strip()}")
+            agent_outputs.append(f"## {agent_id}\n\n**Run status:** completed\n\n{result.strip()}")
             successful += 1
             print(f"AION: specialist deliverable received: {agent_id}", flush=True)
         except Exception as error:
             agent_outputs.append(
-                f"## {agent_id}\\n\\n**Run status:** BLOCKED\\n\\n"
+                f"## {agent_id}\n\n**Run status:** BLOCKED\n\n"
                 f"Reason: {type(error).__name__}: {str(error)[:500]}"
             )
             print(f"AION: specialist run blocked: {agent_id}: {error}", flush=True)
     if successful == 0:
         raise RuntimeError("All independent growth specialist calls failed; task remains pending.")
 
-    team_evidence = "\\n\\n---\\n\\n".join(agent_outputs)
+    team_evidence = "\n\n---\n\n".join(agent_outputs)
     synthesis_prompt = f"""AION ACCOUNT MANAGER — GROWTH BRAIN SYNTHESIS
 Primary objective: 15,000 genuine YouTube views in 30 days, not subscribers.
 Use the verified report context and the independent role outputs below. Do not invent missing data.
@@ -156,12 +156,12 @@ No public post, upload, publication, moderation, account change or email may be 
 """
     synthesis = ask(synthesis_prompt, provider="openrouter", history=[])
     return (
-        "# Independent Growth Team Report — Task #34\\n\\n"
-        f"**Specialist calls completed:** {successful}/{len(agent_outputs)}\\n\\n"
-        f"**Primary objective:** 15,000 genuine views in 30 days\\n\\n"
-        "## Specialist outputs\\n\\n" + team_evidence +
-        "\\n\\n---\\n\\n## Account Manager Brain Synthesis\\n\\n" + synthesis.strip() +
-        "\\n\\n**Execution status:** AI analysis and drafts only. No email was sent and no public action was executed.\\n"
+        "# Independent Growth Team Report — Task #34\n\n"
+        f"**Specialist calls completed:** {successful}/{len(agent_outputs)}\n\n"
+        f"**Primary objective:** 15,000 genuine views in 30 days\n\n"
+        "## Specialist outputs\n\n" + team_evidence +
+        "\n\n---\n\n## Account Manager Brain Synthesis\n\n" + synthesis.strip() +
+        "\n\n**Execution status:** AI analysis and drafts only. No email was sent and no public action was executed.\n"
     )
 
 
