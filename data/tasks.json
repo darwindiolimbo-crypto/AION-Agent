@@ -2,9 +2,16 @@
   {
     "id": 1,
     "description": "Audit and improve AION persistent memory with safe storage, retrieval, and privacy controls.",
-    "status": "review_required",
+    "status": "approved",
     "processed_at": "2026-11-29T01:15:18.238026Z",
-    "report": "reports/task_1_20261129T011518Z.md"
+    "report": "reports/task_1_20261129T011518Z.md",
+    "human_review": {
+      "task_id": 1,
+      "decision": "approved",
+      "note": "Reviewed in AION Workplace",
+      "reviewed_by": "kupal",
+      "reviewed_at": "2026-11-30T06:13:45+00:00"
+    }
   },
   {
     "id": 2,
@@ -16,9 +23,16 @@
   {
     "id": 3,
     "description": "Design and implement a safe cloud-backed AION operating system using GitHub Actions, free-first AI routing, independent review, and verified task reporting. Do not claim always-on uptime from scheduled Actions.",
-    "status": "review_required",
+    "status": "approved",
     "processed_at": "2026-11-29T01:16:16.275083Z",
-    "report": "reports/task_3_20261129T011616Z.md"
+    "report": "reports/task_3_20261129T011616Z.md",
+    "human_review": {
+      "task_id": 3,
+      "decision": "approved",
+      "note": "Reviewed in AION Workplace",
+      "reviewed_by": "kupal",
+      "reviewed_at": "2026-11-30T06:13:47+00:00"
+    }
   },
   {
     "id": 4,
@@ -394,7 +408,7 @@
   {
     "id": 23,
     "description": "P0 Episode 2 failed-release remediation tracked in https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21. Preserve original YouTube upload IDs/ledger/history; stop promotion. Read memory/KOALATV_AUTONOMOUS_OPERATING_POLICY.md and retrieve approved character/theme/objective memory before prompts. Free-only. Do not bypass downstream reviewers or Publisher. Record evidence in a task report; never mark complete without artifacts and verifiable results.\n\nROLE ASSIGNMENT — thumbnail_designer\nThumbnail Designer: create truthful, child-safe, rendition-appropriate thumbnail assets from the approved story and character reference; provide dimensions and SHA256; no false depiction.",
-    "status": "pending",
+    "status": "in_progress",
     "priority": "P0",
     "department": "marketing",
     "issue": 21,
@@ -402,7 +416,8 @@
     "report": "reports/episode2_remediation/thumbnail_designer.md",
     "assigned_agents": [
       "thumbnail_designer"
-    ]
+    ],
+    "updated": "2026-11-30T06:27:40+00:00"
   },
   {
     "id": 24,
