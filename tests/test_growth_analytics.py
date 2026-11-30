@@ -11,17 +11,22 @@ class GrowthAnalyticsTests(unittest.TestCase):
             {"columnHeaders": [], "rows": [[1, 10], [2, 12]]},
             {"columnHeaders": [], "rows": []},
             {"columnHeaders": [], "rows": []},
+            {"columnHeaders": [], "rows": []},
+            {"columnHeaders": [], "rows": []},
         ]
         with patch.object(youtube_ops, "analytics_report", side_effect=responses) as query:
             bundle = youtube_ops.growth_analytics_bundle(
                 "youtube_analyst", "2026-11-01", "2026-11-07"
             )
 
-        self.assertEqual(query.call_count, 4)
+        self.assertEqual(query.call_count, 6)
         self.assertEqual(query.call_args_list[1].kwargs["dimensions"], "day")
         self.assertEqual(query.call_args_list[1].kwargs["metrics"], "uniques,views")
         self.assertEqual(query.call_args_list[2].kwargs["dimensions"], "subscribedStatus")
         self.assertEqual(query.call_args_list[3].kwargs["dimensions"], "insightTrafficSourceType")
+        self.assertEqual(query.call_args_list[4].kwargs["dimensions"], "insightTrafficSourceDetail")
+        self.assertEqual(query.call_args_list[4].kwargs["filters"], "insightTrafficSourceType==EXT_URL")
+        self.assertEqual(query.call_args_list[5].kwargs["dimensions"], "creatorContentType")
         self.assertIn("Do not sum", bundle["metric_notes"]["unique_viewers"])
         self.assertIn("channel_reach_basic_a1", bundle["metric_notes"]["impressions_ctr"])
 
