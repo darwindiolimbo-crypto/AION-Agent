@@ -323,17 +323,21 @@ def main():
     tasks = load_tasks()
     music_pending = [t for t in tasks if t.get("status") == "pending" and t.get("department") == "weekly_music"]
     task_filter = parse_task_id_filter(os.getenv("AION_TASK_IDS", ""))
+    excluded_task_ids = parse_task_id_filter(os.getenv("AION_EXCLUDE_TASK_IDS", ""))
     pending = sorted(
         (
             t for t in tasks
             if t.get("status") == "pending"
             and t.get("department") != "weekly_music"
             and (task_filter is None or int(t.get("id", 0)) in task_filter)
+            and (excluded_task_ids is None or int(t.get("id", 0)) not in excluded_task_ids)
         ),
         key=lambda t: int(t.get("id", 0)),
     )
     if task_filter is not None:
         print("AION: task filter active: " + ", ".join(str(i) for i in sorted(task_filter)))
+    if excluded_task_ids is not None:
+        print("AION: task exclusion active: " + ", ".join(str(i) for i in sorted(excluded_task_ids)))
     if music_pending:
         print("AION: weekly_music tasks are intentionally excluded from this text-only worker; execute them through the dedicated cloud video-production workflow.")
     if not pending:
