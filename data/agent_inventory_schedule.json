@@ -25,7 +25,16 @@
       "traffic_sources",
       "subscriber_conversion"
     ],
-    "separate_views_and_unique_viewers": true
+    "separate_views_and_unique_viewers": true,
+    "start_date": null,
+    "baseline_status": "pending_first_verified_supervisor_snapshot",
+    "baseline_rule": "The 30-day campaign starts at the first verified supervisor snapshot after this campaign setting is deployed; lifetime views are captured once as the starting counter and never reported as campaign views.",
+    "metric_caveats": {
+      "daily_unique_viewers": "Per-day unique estimates are not additive; use a YouTube Studio period total for distinct viewers.",
+      "impressions_ctr": "Requires YouTube Reporting API channel_reach_basic_a1 report or a verified Studio export; do not invent from Analytics reports.query.",
+      "retention": "Use video-level audienceWatchRatio / relativeRetentionPerformance over elapsedVideoTimeRatio; AVD is not a retention curve.",
+      "made_for_kids": "Comments, cards, end screens and native title/thumbnail A/B tests are unavailable for Made-for-Kids videos; channel-level Made-for-Kids setting can also disable posts/comments."
+    }
   },
   "agents": [
     {
@@ -91,6 +100,14 @@
       "schedule": "On approved release/handoff only",
       "task": "Publish only exact renditions after all existing approval/rights/child-safety gates pass; verify actual visibility and report video ID.",
       "queue_task_id": null
+    },
+    {
+      "id": "creator_partnerships_agent",
+      "title": "Creator Partnerships and Outreach Agent",
+      "schedule": "daily 08:45 Asia/Manila",
+      "task": "Find a small number of relevant adult-facing creators, parent/educator newsletters, libraries and learning organizations; verify official public business contacts and source URLs; draft individualized no-pressure requests for a voluntary share or YouTube Creator Collaboration on the next Publisher-verified video. Never guess email addresses or send.",
+      "deliverable": "Verified prospect fit sheet and approval-ready individual email drafts",
+      "queue_task_id": 34
     }
   ],
   "daily_cycle": {
@@ -107,7 +124,7 @@
       "reports/task_5_*.md",
       "reports/task_34_*.md"
     ],
-    "status": "report-only/drafts; external actions require approval"
+    "status": "independent specialist calls plus Account Manager synthesis; report-only/drafts; external actions require approval"
   },
   "weekly_review": {
     "day": "Monday",
