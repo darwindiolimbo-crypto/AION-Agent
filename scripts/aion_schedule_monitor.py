@@ -1,0 +1,265 @@
+"""Hourly AION schedule and task supervisor with a rolling 24-hour window."""
+from __future__ import annotations
+
+import json
+import os
+import re
+import urllib.error
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from modules.agent_ops import record_agent_event
+from modules.brain.router import ask_with_metadata, configured
+from modules.departments.manager import BOT_INSTRUCTIONS
+from modules.brain.memory import context_for as memory_context
+
+ROOT = Path(__file__).resolve().parents[1]
+TASKS_PATH = ROOT / "data" / "tasks.json"
+INVENTORY_PATH = ROOT / "data" / "agent_inventory_schedule.json"
+WORKFLOWS_DIR = ROOT / ".github" / "workflows"
+REPORTS = ROOT / "reports"
+REPORT_PATH = REPORTS / "aion_schedule_monitor_latest.md"
+JSON_PATH = REPORTS / "aion_schedule_monitor_latest.json"
+WINDOW_HOURS = 24
+REPO = os.getenv("GITHUB_REPOSITORY", "")
+TOKEN = os.getenv("GITHUB_TOKEN", "")
+
+
+def read_json(path, default):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return default
+
+
+def github_get(path):
+    if not TOKEN or not REPO:
+        raise RuntimeError("GITHUB_TOKEN or GITHUB_REPOSITORY is unavailable")
+    url = f"https://api.github.com/repos/{REPO}/{path}"
+    request = urllib.request.Request(url, headers={
+        "Accept": "application/vnd.github+json",
+        "Authorization": f"Bearer {TOKEN}",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "AION-24h-Schedule-Monitor",
+    })
+    with urllib.request.urlopen(request, timeout=25) as response:
+        return json.loads(response.read().decode("utf-8"))
+
+
+def next_daily_occurrence(local_time, timezone_name, now_utc):
+    hour, minute = (int(part) for part in local_time.split(":"))
+    zone = ZoneInfo(timezone_name)
+    local_now = now_utc.astimezone(zone)
+    candidate = local_now.replace(hour=hour, minute=minute, second=0, microsecond=0)
+    if candidate <= local_now:
+        candidate += timedelta(days=1)
+    return candidate.astimezone(timezone.utc)
+
+
+def next_weekday_occurrence(weekday_name, local_time, timezone_name, now_utc):
+    names = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+    target = names.index(weekday_name.lower())
+    hour, minute = (int(part) for part in local_time.split(":"))
+    zone = ZoneInfo(timezone_name)
+    local_now = now_utc.astimezone(zone)
+    days = (target - local_now.weekday()) % 7
+    candidate = (local_now + timedelta(days=days)).replace(hour=hour, minute=minute, second=0, microsecond=0)
+    if candidate <= local_now:
+        candidate += timedelta(days=7)
+    return candidate.astimezone(timezone.utc)
+
+
+def collect_scheduled_events(inventory, now_utc):
+    end = now_utc + timedelta(hours=WINDOW_HOURS)
+    events = []
+    cycle = inventory.get("daily_cycle", {})
+    timezone_name = cycle.get("timezone", "UTC")
+    local_time = cycle.get("local_time")
+    if local_time:
+        due = next_daily_occurrence(local_time, timezone_name, now_utc)
+        if now_utc <= due <= end:
+            events.append({"name": "AION daily department cycle", "due_at": due.isoformat(), "timezone": timezone_name})
+
+    for agent in inventory.get("agents", []):
+        schedule = str(agent.get("schedule", ""))
+        daily = re.search(r"daily\s+(\d{1,2}:\d{2})\s+([A-Za-z_]+/[A-Za-z_]+)", schedule, re.I)
+        if daily:
+            due = next_daily_occurrence(daily.group(1), daily.group(2), now_utc)
+            if now_utc <= due <= end:
+                events.append({"name": agent.get("title", agent.get("id")), "agent_id": agent.get("id"), "due_at": due.isoformat(), "timezone": daily.group(2)})
+        weekly = re.search(r"(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\s+(\d{1,2}:\d{2})\s+([A-Za-z_]+/[A-Za-z_]+)", schedule, re.I)
+        if weekly:
+            due = next_weekday_occurrence(weekly.group(1), weekly.group(2), weekly.group(3), now_utc)
+            if now_utc <= due <= end:
+                events.append({"name": agent.get("title", agent.get("id")), "agent_id": agent.get("id"), "due_at": due.isoformat(), "timezone": weekly.group(3)})
+
+    for path in sorted(WORKFLOWS_DIR.glob("*.yml")):
+        try:
+            content = path.read_text(encoding="utf-8")
+        except OSError:
+            continue
+        for cron in re.findall(r'cron:\s*["\']([^"\']+)["\']', content):
+            # Compute the next occurrence for simple hourly/minute schedules used by this repository.
+            match = re.fullmatch(r"(\d{1,2}) \* \* \* \*", cron.strip())
+            if match:
+                minute = int(match.group(1))
+                due = now_utc.replace(minute=minute, second=0, microsecond=0)
+                if due <= now_utc:
+                    due += timedelta(hours=1)
+                if due <= end:
+                    events.append({"name": path.name, "cron": cron, "due_at": due.isoformat(), "timezone": "UTC"})
+            elif cron.strip() == "0 0 * * 1":
+                due = next_weekday_occurrence("Monday", "00:00", "UTC", now_utc)
+                if due <= end:
+                    events.append({"name": path.name, "cron": cron, "due_at": due.isoformat(), "timezone": "UTC"})
+    events.sort(key=lambda item: item["due_at"])
+    return events
+
+
+def collect_workflow_runs(now_utc):
+    start = (now_utc - timedelta(hours=WINDOW_HOURS)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    try:
+        payload = github_get(f"actions/runs?per_page=50&created=>={start}")
+        runs = payload.get("workflow_runs", [])
+        return [{
+            "id": item.get("id"),
+            "name": item.get("name"),
+            "path": item.get("path"),
+            "status": item.get("status"),
+            "conclusion": item.get("conclusion"),
+            "created_at": item.get("created_at"),
+            "updated_at": item.get("updated_at"),
+            "url": item.get("html_url"),
+        } for item in runs]
+    except Exception as error:
+        return {"collection_error": f"{type(error).__name__}: {str(error)[:400]}"}
+
+
+def build_snapshot(now_utc):
+    tasks = read_json(TASKS_PATH, [])
+    inventory = read_json(INVENTORY_PATH, {})
+    active_tasks = []
+    for task in tasks if isinstance(tasks, list) else []:
+        status = str(task.get("status", "")).lower()
+        if status in {"pending", "failed", "in_progress", "blocked"}:
+            active_tasks.append({
+                "id": task.get("id"),
+                "title": task.get("title"),
+                "department": task.get("department"),
+                "status": status,
+                "priority": task.get("priority"),
+                "schedule": task.get("schedule"),
+                "cadence": task.get("cadence"),
+                "assigned_agents": task.get("assigned_agents", []),
+                "last_error": task.get("last_error"),
+                "last_attempt_at": task.get("last_attempt_at"),
+                "started_at": task.get("started_at"),
+            })
+    return {
+        "checked_at": now_utc.isoformat(),
+        "window_start": (now_utc - timedelta(hours=WINDOW_HOURS)).isoformat(),
+        "window_end": (now_utc + timedelta(hours=WINDOW_HOURS)).isoformat(),
+        "window_hours": WINDOW_HOURS,
+        "schedule_events_next_24h": collect_scheduled_events(inventory, now_utc),
+        "pending_or_failed_tasks": active_tasks,
+        "workflow_runs_last_24h": collect_workflow_runs(now_utc),
+        "inventory_daily_cycle": inventory.get("daily_cycle", {}),
+    }
+
+
+def main():
+    REPORTS.mkdir(parents=True, exist_ok=True)
+    now = datetime.now(timezone.utc)
+    snapshot = build_snapshot(now)
+    role_memory = memory_context("aion_schedule_monitor hourly schedule pending failed tasks 24-hour window", limit=5)
+    ai_status = "blocked"
+    ai_provider = None
+    ai_output = ""
+    provider_error = None
+    if any(configured(name) for name in ("gemini", "groq")):
+        prompt = (
+            "AION SCHEDULE MONITOR — HOURLY DUTY\n"
+            "You are the one designated schedule-monitor agent. Review this evidence for the rolling 24-hour "
+            "window. Identify every due schedule, missed/overdue schedule, pending or failed task, and failed or "
+            "in-progress GitHub Actions run. Group each issue under its responsible assigned agent. Recommend "
+            "the smallest safe next action. Do not claim a task is repaired, passed, or completed without evidence. "
+            "Do not retry jobs, mutate task states, publish, send messages, or alter schedules.\n\n"
+            "RETRIEVED MEMORY:\n" + (role_memory or "No matching memory.") +
+            "\n\nEVIDENCE JSON:\n" + json.dumps(snapshot, ensure_ascii=False) +
+            "\n\nReturn a concise report with sections: 24-HOUR WINDOW; SCHEDULES DUE; PENDING TASKS; FAILED TASKS; "
+            "FAILED/RUNNING WORKFLOWS; RESPONSIBLE AGENT; NEXT ACTIONS; EVIDENCE GAPS."
+        )
+        try:
+            receipt = ask_with_metadata(prompt, provider="auto", history=[])
+            ai_output = receipt["text"].strip()
+            ai_provider = receipt.get("provider")
+            ai_status = "successful" if ai_output else "failed"
+            if not ai_output:
+                provider_error = "Schedule Monitor returned an empty response"
+        except Exception as error:
+            provider_error = f"{type(error).__name__}: {str(error)[:1000]}"
+            ai_status = "failed"
+    else:
+        provider_error = "No free-tier AI provider configured; deterministic schedule/task scan only."
+    lines = [
+        "# AION Hourly Schedule Monitor",
+        "",
+        f"- Checked: {snapshot['checked_at']}",
+        f"- Rolling window: {snapshot['window_start']} to {snapshot['window_end']} (24 hours backward and 24 hours forward)",
+        f"- Schedule Monitor AI status: {ai_status}",
+        f"- AI provider: {ai_provider or 'unavailable'}",
+        "",
+        "## Schedules due in the next 24 hours",
+    ]
+    for item in snapshot["schedule_events_next_24h"]:
+        lines.append(f"- {item.get('due_at')} — {item.get('name')} ({item.get('timezone', 'UTC')})")
+    if not snapshot["schedule_events_next_24h"]:
+        lines.append("- No structured schedule events were found in the next 24 hours.")
+    lines += ["", "## Pending or failed tasks"]
+    for item in snapshot["pending_or_failed_tasks"]:
+        lines.append(
+            f"- Task #{item.get('id')} [{item.get('status')}] priority={item.get('priority') or 'unspecified'} "
+            f"agents={', '.join(item.get('assigned_agents') or []) or 'unassigned'} "
+            f"schedule={item.get('schedule') or item.get('cadence') or 'not specified'}"
+        )
+        if item.get("last_error"):
+            lines.append(f"  - Last error: {item['last_error']}")
+    if not snapshot["pending_or_failed_tasks"]:
+        lines.append("- No pending/failed/in-progress tasks in the task queue.")
+    lines += ["", "## GitHub Actions runs from the last 24 hours"]
+    runs = snapshot["workflow_runs_last_24h"]
+    if isinstance(runs, list):
+        for item in runs:
+            lines.append(
+                f"- Run {item.get('id')} — {item.get('name')}: {item.get('status')} / "
+                f"{item.get('conclusion') or 'not concluded'} — {item.get('url')}"
+            )
+    else:
+        lines.append(f"- Workflow run scan unavailable: {runs.get('collection_error')}")
+    if provider_error:
+        lines += ["", "## AI provider / analysis blocker", "", provider_error]
+    if ai_output:
+        lines += ["", "## Schedule Monitor agent analysis", "", ai_output]
+    report = "\n".join(lines) + "\n"
+    REPORT_PATH.write_text(report, encoding="utf-8")
+    JSON_PATH.write_text(json.dumps({
+        **snapshot,
+        "ai_status": ai_status,
+        "ai_provider": ai_provider,
+        "ai_error": provider_error,
+        "ai_output": ai_output,
+    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    pseudo_task = {"id": "hourly_schedule_monitor"}
+    record_agent_event(
+        pseudo_task, "aion_schedule_monitor",
+        "successful" if ai_status == "successful" else "failed",
+        output=report, error=provider_error, provider=ai_provider,
+        reason="Dedicated hourly schedule audit; rolling 24-hour history and lookahead.",
+    )
+    print(report)
+
+
+if __name__ == "__main__":
+    main()
