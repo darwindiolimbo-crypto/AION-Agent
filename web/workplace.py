@@ -27,7 +27,7 @@ LOG_FILE = ROOT / "logs" / "agent.log"
 APPROVAL_FILE = ROOT / "data" / "web_approval_decisions.json"
 INDEX_FILE = Path(__file__).with_name("index.html")
 LOCK = threading.RLock()
-WORKER_STATE_LOCK = threading.Lock()
+WORKER_STATE_LOCK = threading.RLock()
 WORKER_THREAD = None
 WORKER_STATE = {
     "status": "idle",
