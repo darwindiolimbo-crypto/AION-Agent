@@ -6,5 +6,6 @@
   "last_accepted_draft_count": 0,
   "last_rejected_draft_count": 0,
   "drafts": [],
-  "prospects": []
+  "prospects": [],
+  "collaboration_invites": []
 }
