@@ -20,7 +20,11 @@ on:
   pull_request:
     paths:
       - "scripts/music_lyric_video_pipeline.py"
+      - "scripts/publish_music_videos.py"
       - "tests/test_music_lyric_video_pipeline.py"
+      - "tests/test_publish_music_videos.py"
+      - "modules/departments/youtube_ops.py"
+      - "modules/departments/metadata_workflow.py"
       - ".github/workflows/weekly-music-render.yml"
 
 permissions:
@@ -45,7 +49,7 @@ jobs:
           python -m pip install Pillow
       - name: Compile renderer and run manifest validation tests
         run: |
-          python -m py_compile scripts/music_lyric_video_pipeline.py
+          python -m py_compile scripts/music_lyric_video_pipeline.py scripts/publish_music_videos.py
           python -m unittest tests.test_music_lyric_video_pipeline tests.test_publish_music_videos -v
       - name: Render every independently rights-cleared manifest entry
         if: github.event_name != 'pull_request'
@@ -73,6 +77,8 @@ jobs:
           path: |
             production/music_lyric_videos/LATEST_RUN.md
             production/music_lyric_videos/rendered/
+            production/music_lyric_videos/LATEST_PUBLISHER_RUN.json
+            production/music_lyric_videos/upload_ledger.json
           if-no-files-found: warn
           retention-days: 30
       - name: Commit verified Publisher ledger and report
@@ -80,7 +86,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f production/music_lyric_videos/upload_ledger.json production/music_lyric_videos/LATEST_PUBLISHER_RUN.json
+          if [ -f production/music_lyric_videos/upload_ledger.json ]; then git add -f production/music_lyric_videos/upload_ledger.json; fi
+          if [ -f production/music_lyric_videos/LATEST_PUBLISHER_RUN.json ]; then git add -f production/music_lyric_videos/LATEST_PUBLISHER_RUN.json; fi
           if ! git diff --cached --quiet; then
             git commit -m "Save verified YouTube music upload receipts"
             git pull --rebase origin main
