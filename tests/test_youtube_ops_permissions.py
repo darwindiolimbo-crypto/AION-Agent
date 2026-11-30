@@ -94,8 +94,8 @@ class YouTubeOpsPermissionTests(unittest.TestCase):
                     "token_uri": "https://oauth2.googleapis.com/token",
                 }
             })
-            with patch("modules.departments.youtube_ops.ROOT", root), \\
-                 patch("modules.departments.youtube_ops.TOKEN_FILE", token_path), \\
+            with patch("modules.departments.youtube_ops.ROOT", root), \
+                 patch("modules.departments.youtube_ops.TOKEN_FILE", token_path), \
                  patch.dict(os.environ, {
                      "YOUTUBE_TOKEN_JSON": token_json,
                      "YOUTUBE_OAUTH_CLIENT_JSON": oauth_json,
