@@ -33,11 +33,11 @@ jobs:
           persist-credentials: true
 
       - name: Use runner-provided Python
-        run: python --version
+        run: python3 --version
 
       - name: Validate supervisor scripts
         run: |
-          python -m py_compile scripts/koalatv_supervisor.py scripts/koalatv_gemini_monitor.py koalatv_cloud_pipeline.py modules/departments/local_ai_review.py
+          python3 -m py_compile scripts/koalatv_supervisor.py scripts/koalatv_gemini_monitor.py koalatv_cloud_pipeline.py modules/departments/local_ai_review.py
 
       - name: Audit releases and account metrics
         id: baseline
@@ -47,7 +47,7 @@ jobs:
           YOUTUBE_OAUTH_CLIENT_JSON: ${{ secrets.YOUTUBE_OAUTH_CLIENT_JSON }}
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-        run: python scripts/koalatv_supervisor.py
+        run: python3 scripts/koalatv_supervisor.py
 
       - name: Gemini-first full objective, task, agent and schedule audit with safe recovery
         if: always()
