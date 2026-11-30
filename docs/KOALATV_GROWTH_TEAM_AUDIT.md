@@ -94,7 +94,7 @@ Never direct promotional messages or engagement CTAs at children. Creator/partne
 
 \`promotion.build_creator_outreach_email(...)\` generates an individual email draft and returns status \`DRAFT_ONLY_NOT_SENT\`. It requires a publicly listed business email, the URL where that address is listed, an actual public/unlisted YouTube video URL and an audience-fit reason.
 
-The function checks that the supplied fields look valid; it does **not** independently crawl or verify the contact page. The Creator Partnerships Agent must cite its official source URL and the owner must review the exact recipient and exact message. There is no mail transport or Gmail OAuth configured in this repository, so no email can be sent by the current worker.
+The helper checks that the supplied fields look valid. Before a draft is queued, the cloud worker also fetches the supplied official HTTPS contact page, rejects private/localhost hosts and unsafe redirects, confirms the email is actually published there, and binds the draft to a verified public KoalaTV video URL. The owner must still review the exact recipient and exact message. A separate SMTP sender and manual workflow now exist; sending is blocked until SMTP secrets are configured and the owner dispatches the workflow with the exact approved draft IDs. The daily growth worker itself never sends email.
 
 ## Daily processing order
 
@@ -105,6 +105,35 @@ The function checks that the supplied fields look valid; it does **not** indepen
 - General hourly text worker explicitly excludes Tasks #5 and #34, so it cannot steal the daily campaign queue.
 - Every report remains \`review_required\`; the worker cannot send, publish, upload, moderate or change accounts.
 
+## Concrete acquisition and promotion execution added after the initial audit
+
+### Fixed daily and weekly targets
+
+- **Primary view objective:** 15,000 genuine views in 30 days; arithmetic pace 500/day and 3,500/week.
+- **Daily execution floor:** five unique qualified adult-facing partner prospects; three individualized email drafts; three usable parent/educator/creator promotional assets; and up to three YouTube Studio collaboration handoffs from the cached public-channel search.
+- **Weekly outcome targets:** ten individually approved email sends (maximum three per day), fifteen drafts, fifteen collaboration handoffs, one accepted public external promotion placement, and one accepted creator collaboration. These are campaign targets, not guaranteed outcomes.
+- Every email or Studio handoff is separately tracked as pending, approved, sent/invited, replied, accepted/declined, live placement, and resulting referral views. Drafts and invitations are not counted as accepted placements.
+- The sender blocks bulk sending, limits sends to three per dispatch/day, re-checks public contact pages, blocks changed-after-approval content hashes, and imposes a 30-day same-recipient cooldown.
+- A separate manual GitHub Actions workflow records owner-reported replies, invitation sent/accepted state, and live placement URLs. The Account Manager receives the current queue scoreboard on its next run.
+
+### Live YouTube creator discovery
+
+The hourly supervisor now searches the authenticated YouTube Data API for a small daily sample of public family-animation channels (three focused searches, capped at ten results each). It caches channel URL, title/description, subscriber/video counts and channel-level Made-for-Kids status. The Creator Partnerships Agent can prepare up to three exact Studio invitation handoffs using only those cached channel IDs and a verified public KoalaTV video URL.
+
+The channel search is read-only. It does not send collaboration invitations. A human must inspect the partner's recent uploads for quality/safety and issue the invitation in YouTube Studio; only a later owner-reported or platform-evidenced status can count as invited/accepted.
+
+### Real partner starting pool
+
+The source-backed pool now has 12 unique candidates after duplicate removal. Examples include ThinkPlay Media (Ko & Roo), Animated Works Studio, Oddbeatz/Pip & Suu, Hoppy Smile and Toonjoy Animation Studio. Their official pages show direct family-animation, preschool/educator or independent-animation relevance and a public collaboration/contact route. Large commercial studios and networks such as Zinkia and Omens are retained as lower-probability strategic prospects rather than the first unpaid-promotion bets. Candidates remain uncontacted; no placement is claimed.
+
+### Outcome recording
+
+- `promotion/outreach_queue.json` tracks both email drafts and Studio handoffs.
+- `scripts/send_approved_outreach.py` records SMTP message IDs and advances prospects to contacted only after a successful send.
+- `scripts/record_partner_outcome.py` records replies, actual Studio invitation/acceptance, and live placements, with the dispatching owner and evidence link/note.
+- The Account Manager reads this outcome funnel before choosing its next daily experiment.
+- External referral domains and Shorts-vs-long-form views are included in the YouTube Analytics bundle so partner placements can be reviewed against resulting view traffic.
+
 ## Remaining prerequisites and verification blockers
 
 - The repository's GitHub Actions CI jobs are currently failing before a runner is assigned: the latest job reports a runner ID of 0 and an empty step list. A retry also failed before any steps appeared. This is **not evidence that the Python tests passed or failed**; code verification is still blocked by runner allocation.
@@ -112,8 +141,8 @@ The function checks that the supplied fields look valid; it does **not** indepen
 - YouTube OAuth must authorize the channel and YouTube Analytics/Reporting APIs before channel metrics, retention and CTR can be verified.
 - The YouTube Reporting API Reach job must exist and have generated reports before CTR can be populated.
 - Channel/video Made-for-Kids settings and advanced-feature eligibility must be checked in Studio.
-- Creator prospects and official public business contacts still need to be researched by the live Creator Partnerships run. No contacts or outreach are claimed here.
-- Email, public social promotion, Creator Collaboration invitations and uploads remain approval-gated and are not executed by Task #34.
+- The seed pool contains 12 source-backed prospect candidates, and the live YouTube channel search is wired into the supervisor. The search and queue have not yet been run successfully after these changes; no contacts were contacted and no invitations were sent.
+- The daily growth worker prepares email drafts and Studio handoffs only. Email sending requires SMTP secrets and a manual exact-draft-ID dispatch. Studio invitations are manually issued after review; neither action is automated by Task #34.
 
 ## Files upgraded
 
