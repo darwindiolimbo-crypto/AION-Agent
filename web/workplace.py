@@ -180,17 +180,17 @@ def run_worker_batch():
     try:
         LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
         with LOG_FILE.open("a", encoding="utf-8") as log:
-            log.write(f"\\n[{started}] AION local worker batch started.\\n")
+            log.write(f"\n[{started}] AION local worker batch started.\n")
             log.flush()
             with redirect_stdout(log), redirect_stderr(log):
                 from cloud_worker import main as cloud_worker_main
                 cloud_worker_main()
-            log.write(f"\\n[{now()}] AION local worker batch finished.\\n")
+            log.write(f"\n[{now()}] AION local worker batch finished.\n")
     except Exception as error:
         message = f"{type(error).__name__}: {str(error)[:700]}"
         try:
             with LOG_FILE.open("a", encoding="utf-8") as log:
-                log.write(f"\\n[{now()}] WORKER ERROR: {message}\\n")
+                log.write(f"\n[{now()}] WORKER ERROR: {message}\n")
         except OSError:
             pass
         with WORKER_STATE_LOCK:
