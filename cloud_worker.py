@@ -630,6 +630,17 @@ def process_growth_team_task(task):
     """Run each assigned growth role separately, then ask the brain to synthesize evidence."""
     context = load_supervisor_context(task)
     campaign_targets = _read_json_file(GROWTH_TARGETS, {})
+    assigned = list(task.get("assigned_agents", []))
+    statuses = task.setdefault("agent_statuses", {})
+    for agent_id in assigned:
+        if statuses.get(agent_id, {}).get("status") not in {"successful", "passed"}:
+            record_agent_event(task, agent_id, "pending", reason="Waiting for a bounded growth-team dispatch slot.")
+    max_agents = max(1, min(int(os.getenv("AION_MAX_SPECIALISTS_PER_TASK", "3")), 5))
+    selected = [
+        name for name in assigned
+        if statuses.get(name, {}).get("status") not in {"successful", "passed"}
+    ][:max_agents]
+    prior_outputs = latest_agent_outputs(task, assigned)
     agent_outputs = []
     role_results = {}
     role_scorecard = []
@@ -640,9 +651,17 @@ def process_growth_team_task(task):
         "status": "not_run",
         "prospects_with_verified_contact_route": 0,
         "drafts_queued": 0,
-        "reason": "Creator Partnerships Agent not assigned.",
+        "reason": "Creator Partnerships Agent not dispatched in this cycle.",
     }
-    for agent_id in task.get("assigned_agents", []):
+    for agent_id in assigned:
+        if agent_id not in selected:
+            previous = prior_outputs.get(agent_id)
+            if previous:
+                agent_outputs.append(
+                    f"## {agent_id}\\n\\n**Run status:** {previous['status'].upper()}\\n"
+                    f"**Log:** {previous['log_path']}\\n\\n{previous['output']}"
+                )
+            continue
         prompt = build_growth_role_prompt(task, agent_id, context)
         handoff = build_handoff_context(task, agent_id)
         prompt += "\\n\\nINTER-AGENT HANDOFF — review earlier specialist output, state what you accept/correct/dispute, and build on it:\\n" + handoff
@@ -716,10 +735,29 @@ def process_growth_team_task(task):
                     f"## {agent_id}\\n\\n**Run status:** FAILED\\n\\nReason: {failure_text}"
                 )
             print(f"AION: specialist run blocked: {agent_id}: {failure_text}", flush=True)
-    if successful == 0:
+    completed = all(
+        statuses.get(agent_id, {}).get("status") in {"successful", "passed"}
+        for agent_id in assigned
+    )
+    task["agent_cycle_complete"] = completed
+    if not completed:
+        pending_agents = [
+            agent_id for agent_id in assigned
+            if statuses.get(agent_id, {}).get("status") not in {"successful", "passed"}
+        ]
+        return (
+            "# Independent Growth Team Progress — Task #34\\n\\n"
+            f"**Completed specialist outputs:** {len(assigned) - len(pending_agents)}/{len(assigned)}\\n"
+            f"**Dispatched this cycle:** {', '.join(selected) or 'none'}\\n"
+            f"**Still pending/failed:** {', '.join(pending_agents)}\\n\\n"
+            + "\\n\\n---\\n\\n".join(agent_outputs)
+            + "\\n\\nNo final synthesis yet. Remaining specialists will receive saved handoff logs on the next hourly cycle.\\n"
+        )
+
+    if successful == 0 and not prior_outputs:
         raise RuntimeError("All independent growth specialist calls failed; task remains pending.")
 
-    team_evidence = "\n\n---\n\n".join(agent_outputs)
+    team_evidence = "\\n\\n---\\n\\n".join(agent_outputs)
     synthesis_prompt = f"""AION ACCOUNT MANAGER — GROWTH BRAIN SYNTHESIS
 Authoritative campaign targets:
 {json.dumps(campaign_targets, ensure_ascii=False)}
@@ -753,6 +791,7 @@ No public post, upload, publication, moderation, account change or email may be 
         synthesis = synthesis_receipt["text"]
         record_event(task.get("id"), "growth_team_supervisor", synthesis_receipt["provider"], synthesis_receipt["model"], "completed", synthesis[:1200])
         synthesis_status = "completed"
+        task["agent_cycle_complete"] = True
     except Exception as error:
         synthesis = (
             "BRAIN SYNTHESIS BLOCKED: "
@@ -760,6 +799,9 @@ No public post, upload, publication, moderation, account change or email may be 
             "The individual specialist outputs above are preserved for human review."
         )
         synthesis_status = "blocked"
+        task["agent_cycle_complete"] = False
+        record_agent_event(task, "growth_team_supervisor", "failed", error=synthesis,
+                           reason="Growth-team synthesis could not be completed.")
     return (
         "# Independent Growth Team Report — Task #34\n\n"
         f"**Specialist calls completed:** {successful}/{len(agent_outputs)}; READY: {ready_roles}; PARTIAL: {partial_roles}\n\n"
