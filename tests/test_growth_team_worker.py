@@ -12,6 +12,27 @@ class GrowthTeamWorkerTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             cloud_worker.parse_task_id_filter("5,5")
 
+    def test_growth_team_runs_before_account_manager(self):
+        self.assertLess(
+            cloud_worker.task_queue_priority({"id": 34}),
+            cloud_worker.task_queue_priority({"id": 5}),
+        )
+        self.assertLess(
+            cloud_worker.task_queue_priority({"id": 5}),
+            cloud_worker.task_queue_priority({"id": 7}),
+        )
+
+    def test_account_manager_prompt_can_receive_same_cycle_team_report(self):
+        with patch.object(cloud_worker, "load_supervisor_context", return_value="Verified channel baseline"):
+            prompt = cloud_worker.make_prompt(
+                5,
+                "Account Manager daily task",
+                {"department": "youtube", "assigned_agents": ["youtube_account_manager"]},
+                "Task #34: nine role reports completed",
+            )
+        self.assertIn("LATEST SAME-CYCLE GROWTH TEAM OUTPUTS", prompt)
+        self.assertIn("nine role reports completed", prompt)
+
     def test_role_prompt_is_tied_to_views_and_safe_outreach(self):
         prompt = cloud_worker.build_growth_role_prompt(
             {"description": "Daily growth task"},
