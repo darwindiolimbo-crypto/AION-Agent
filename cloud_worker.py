@@ -18,6 +18,7 @@ from datetime import datetime, timezone, timedelta
 
 from modules.brain.router import ask, ask_with_metadata, configured
 from modules.brain.memory import context_for as memory_context, record_event
+from modules.departments.manager import GLOBAL_AGENT_OPERATING_RULES
 from modules.agent_ops import record_agent_event, latest_agent_outputs, build_handoff_context, preflight_pending_agent_logs
 from modules.time_config import utc_now, iso_utc
 
@@ -1263,9 +1264,9 @@ def _main_without_worker_lock():
         ),
         key=task_queue_priority,
     )
-    max_tasks = 1
+    max_tasks = max(1, min(int(os.getenv("AION_MAX_TASKS_PER_RUN", "1")), 3))
     if len(pending) > max_tasks:
-        print(f"AION: SINGLE-WORKER MODE — processing one task and one specialist this run; {len(pending) - max_tasks} remain queued.")
+        print(f"AION: bounded queue batch — processing {max_tasks} task(s), with all assigned specialists dispatched; {len(pending) - max_tasks} tasks remain queued.")
         pending = pending[:max_tasks]
     if task_filter is not None:
         print("AION: task filter active: " + ", ".join(str(i) for i in sorted(task_filter)))
