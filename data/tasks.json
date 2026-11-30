@@ -541,5 +541,22 @@
     "issue_url": "https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21",
     "report": "reports/episode2_remediation/youtube_private_containment.md",
     "description": "P0 Episode 2 failed-release incident: https://github.com/darwindiolimbo-crypto/AION-Agent/issues/21. Preserve original IDs and ledger history. Free-only. No publishing or public promotion until every approval gate passes.\n\nAION Developer/Automation Engineer/Tester: implement a narrowly scoped, auditable Episode 2 containment action for the exact original YouTube IDs XbfEg3-5icw (long-form) and ODhq105T-ZA (Shorts). Add an Account Manager permission-checked YouTube videos.update status helper that sets privacyStatus=private (not delete), requires explicit owner authorization evidence linked to issue #21, records before/after visibility and API response without secrets, and verifies both IDs are no longer public. Add an idempotent incident manifest/state so repeated hourly runs do not duplicate changes and never affect other uploads. Wire the Account Manager/Publisher incident task into the existing authorized GitHub Actions supervisor path, with clear blocked reporting for missing/expired OAuth scopes or secrets. Add mocked tests for authorization, exact-ID allowlist, already-private idempotency, API failure and no deletion. Do not claim takedown until a real API response verifies private status."
+  },
+  {
+    "id": 34,
+    "department": "marketing",
+    "priority": "P1",
+    "status": "pending",
+    "assigned_agents": [
+      "seo_specialist",
+      "thumbnail_designer",
+      "content_strategist",
+      "marketing_analyst",
+      "audience_growth_agent",
+      "community_manager",
+      "youtube_analyst"
+    ],
+    "report": "reports/task_34_growth_team_daily.md",
+    "description": "DAILY GROWTH TEAM BRAIN DISPATCH — KoalaTV 30-day campaign, target 15,000 genuine YouTube views. Each assigned role must produce its own clearly labeled section in a single coordinated report: SEO Specialist (accurate searchable title/description/tag ideas for next videos, no misleading metadata); Thumbnail Designer (one truthful thumbnail concept with composition/contrast/readability and rationale); Content Strategist (next-video/series idea and hook/retention beats based on available evidence); Marketing Analyst (metrics and trend interpretation, explicitly state unavailable data); Audience Growth Agent (3 ranked organic growth actions with audience, owner, measurable KPI, deadline and experiment); Community Manager (safe engagement/feedback plan and draft only, no posting); YouTube Analyst (baseline and metrics, identify data unavailable). Account Manager is lead, reconcile recommendations, avoid duplicate initiatives, select one experiment for today, define measurement and follow-up. Target 15,000 views within 30 days; views vs unique viewers separate; subscribers are secondary and no subscriber numeric target. Free-only; do not use paid APIs/services. No fake traffic, bots, purchased engagement, spam, unsolicited messages or deceptive tactics. No account modifications, uploads, public posts, comment moderation or publishing: report proposals only. Use verified channel data if authorized; otherwise mark baseline unavailable and never fabricate. Provide a concise action table and blockers. All actions remain draft/recommendation until human approval."
   }
 ]
