@@ -4,6 +4,7 @@ Token files are local-only. OAuth scope union is shared by Google; this module
 adds role-based guards and explicit human approval for consequential actions.
 """
 import json
+import os
 import csv
 import gzip
 import io
@@ -33,7 +34,42 @@ def _load_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def _write_secret_json_from_env(env_name, path):
+    """Materialize a GitHub Actions/local environment JSON secret with private permissions."""
+    raw = os.getenv(env_name, "").strip()
+    if not raw:
+        return False
+    try:
+        value = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        raise RuntimeError(f"{env_name} must contain valid JSON.") from exc
+    if not isinstance(value, dict):
+        raise RuntimeError(f"{env_name} must contain a JSON object.")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temp = path.with_suffix(path.suffix + ".tmp")
+    temp.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    try:
+        temp.chmod(0o600)
+    except OSError:
+        pass
+    temp.replace(path)
+    try:
+        path.chmod(0o600)
+    except OSError:
+        pass
+    return True
+
+
+def _materialize_youtube_credentials():
+    """Bridge the workflow's documented JSON secrets to the token files used by the API client."""
+    _write_secret_json_from_env("YOUTUBE_TOKEN_JSON", TOKEN_FILE)
+    _write_secret_json_from_env(
+        "YOUTUBE_OAUTH_CLIENT_JSON", ROOT / "credentials" / "youtube_oauth.json"
+    )
+
+
 def _token(force_refresh=False):
+    _materialize_youtube_credentials()
     if not TOKEN_FILE.exists():
         raise RuntimeError("YouTube token missing. Configure YOUTUBE_TOKEN_JSON in GitHub Actions secrets.")
     data = _load_json(TOKEN_FILE)
@@ -600,6 +636,35 @@ def _require_write(department, scope_key, approval, action):
         )
 
 
+def verify_upload_channel():
+    """Fail closed unless OAuth is bound to the explicitly configured target channel."""
+    expected_channel_id = os.getenv("YOUTUBE_CHANNEL_ID", "").strip()
+    if not expected_channel_id:
+        raise RuntimeError(
+            "YOUTUBE_CHANNEL_ID is missing. Set it as a GitHub Actions secret so AION "
+            "can verify the authorized OAuth account is your intended channel before upload."
+        )
+    result = _request("GET", "channels", {
+        "part": "id,snippet",
+        "mine": "true",
+    })
+    items = result.get("items", [])
+    match = next(
+        (item for item in items if item.get("id") == expected_channel_id),
+        None,
+    )
+    if match is None:
+        actual = [str(item.get("id", "")) for item in items if item.get("id")]
+        raise RuntimeError(
+            "YouTube OAuth account does not match YOUTUBE_CHANNEL_ID. "
+            f"Expected {expected_channel_id}; authorized channel IDs: {actual or 'none'}."
+        )
+    return {
+        "channel_id": expected_channel_id,
+        "channel_title": match.get("snippet", {}).get("title", ""),
+    }
+
+
 def upload_video_file(file_path, title, description="", category_id="22",
                       tags=None, privacy_status="public",
                       department="youtube_publisher", approved=False,
@@ -646,6 +711,7 @@ def upload_video_file(file_path, title, description="", category_id="22",
     if not 256 * 1024 <= int(chunk_size) <= 64 * 1024 * 1024:
         raise ValueError("chunk_size must be between 256 KiB and 64 MiB.")
 
+    verified_channel = verify_upload_channel()
     metadata = {
         "snippet": {
             "title": title.strip(),
@@ -700,7 +766,10 @@ def upload_video_file(file_path, title, description="", category_id="22",
                 with urllib.request.urlopen(req, timeout=120) as response:
                     raw = response.read()
                     if response.status in (200, 201):
-                        return json.loads(raw) if raw else {}
+                        result = json.loads(raw) if raw else {}
+                        if isinstance(result, dict):
+                            result["verified_channel"] = verified_channel
+                        return result
                     raise RuntimeError(
                         f"Unexpected YouTube upload response: HTTP {response.status}."
                     )

@@ -168,7 +168,6 @@ def api_status(_: str = Depends(require_auth)):
     eligible_pending = [
         task for task in tasks
         if task.get("status") == "pending"
-        and task.get("department") != "weekly_music"
         and str(task.get("id", "")) not in worker_excluded
     ]
     deferred_pending = [task for task in tasks if task.get("status") == "pending" and task not in eligible_pending]
@@ -272,21 +271,16 @@ def start_worker(_: str = Depends(require_auth)):
     eligible = [
         task for task in tasks
         if task.get("status") == "pending"
-        and task.get("department") != "weekly_music"
         and str(task.get("id", "")) not in {"5", "34"}
     ]
     if not eligible:
         raise HTTPException(
             409,
-            "No eligible pending tasks. weekly_music uses its dedicated workflow; tasks 5 and 34 are reserved for their dedicated dispatch.",
+            "No eligible pending tasks. Tasks 5 and 34 remain reserved for their dedicated dispatch.",
         )
-    config = read_json(CONFIG_FILE, {})
-    configured_batch = config.get("max_tasks", 5) if isinstance(config, dict) else 5
-    try:
-        configured_batch = max(1, min(int(configured_batch), 10))
-    except (TypeError, ValueError):
-        configured_batch = 5
-    os.environ["AION_MAX_TASKS_PER_RUN"] = str(configured_batch)
+    # Workplace always starts one worker, one task, and one specialist at a time.
+    os.environ["AION_MAX_TASKS_PER_RUN"] = "1"
+    os.environ["AION_MAX_SPECIALISTS_PER_TASK"] = "1"
     with WORKER_STATE_LOCK:
         if WORKER_THREAD is not None and WORKER_THREAD.is_alive():
             return {"started": False, "worker": dict(WORKER_STATE)}
@@ -379,15 +373,16 @@ def api_logs(_: str = Depends(require_auth)):
 def api_approvals(_: str = Depends(require_auth)):
     tasks = tasks_snapshot()
     decisions = read_json(APPROVAL_FILE, [])
-    decided_ids = {item.get("task_id") for item in decisions}
     return {
         "pending": [
             task for task in tasks
             if task.get("status") == "review_required"
-            and task.get("id") not in decided_ids
         ],
         "decisions": decisions[-50:],
-        "notice": "A decision records human review only; it does not publish or execute work.",
+        "notice": (
+            "Approving queues the task for AION's worker. It does not bypass "
+            "Publisher-specific rights, QC, reviewer, OAuth or exact-file checks."
+        ),
     }
 
 
@@ -405,23 +400,33 @@ def decide_approval(
         if task.get("status") != "review_required":
             raise HTTPException(409, "Only review_required tasks can be decided.")
         decisions = read_json(APPROVAL_FILE, [])
-        if any(item.get("task_id") == task_id for item in decisions):
-            raise HTTPException(409, "A decision is already recorded.")
         record = {
             "task_id": task_id,
             "decision": payload.decision,
             "note": payload.note.strip(),
             "reviewed_by": username,
             "reviewed_at": now(),
+            "execution_status": (
+                "queued_for_worker" if payload.decision == "approved" else "rejected"
+            ),
         }
         decisions.append(record)
         write_json(APPROVAL_FILE, decisions)
-        task["status"] = payload.decision
+        # An approval releases the task back to the pending queue. The worker
+        # still has to execute it, and external actions retain their own gates.
+        task["status"] = "pending" if payload.decision == "approved" else "rejected"
         task["human_review"] = record
+        task["updated"] = now()
         write_json(TASK_FILE, tasks)
     return {
         "decision": record,
-        "notice": "Recorded only. This endpoint does not trigger external actions.",
+        "notice": (
+            "Approved and returned to AION's pending queue. Start the worker to process it; "
+            "YouTube uploads still require the Publisher's rights, QC, four hash-bound reviews "
+            "and valid OAuth credentials."
+            if payload.decision == "approved"
+            else "Rejected. The task will not be dispatched."
+        ),
     }
 
 

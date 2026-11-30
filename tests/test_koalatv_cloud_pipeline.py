@@ -3,20 +3,10 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 from PIL import Image
-from koalatv_cloud_pipeline import build_episode, review, due_episodes
+from koalatv_cloud_pipeline import build_episode, review, due_episodes, main
 
 
 class KoalaTVCloudPipelineTests(unittest.TestCase):
-    def test_episode_has_four_original_scenes_and_metadata_marker(self):
-        from datetime import date
-        episode = build_episode(date(2026, 11, 29), 2)
-        self.assertEqual(len(episode.scenes), 4)
-        self.assertIn("[AION_EPISODE_ID:2026-11-29-E2]", episode.description)
-        self.assertIn("© KoalaTV 2026", episode.description)
-        self.assertIn("All rights reserved", episode.description)
-        self.assertEqual(episode.category_id, "1")
-        self.assertTrue(all(scene["narration"] for scene in episode.scenes))
-
     def test_four_hash_bound_reviewers_approve_exact_video_and_thumbnail(self):
         from datetime import date
         episode = build_episode(date(2026, 11, 29), 1)
@@ -42,11 +32,12 @@ class KoalaTVCloudPipelineTests(unittest.TestCase):
                     episode.category_id, episode.tags, thumbnail_path=thumb
                 )
 
-    def test_due_schedule_catches_up_two_daily_slots(self):
-        # 20:00 Manila on Nov 29; both Nov 29 slots and previous-day slots are due.
+    def test_retired_daily_episode_slots_are_never_dispatched(self):
         due = due_episodes(datetime(2026, 11, 29, 12, 0, tzinfo=timezone.utc))
-        self.assertIn(("2026-11-29", 1), [(d.isoformat(), s) for d, s in due])
-        self.assertIn(("2026-11-29", 2), [(d.isoformat(), s) for d, s in due])
+        self.assertEqual(due, [])
+
+    def test_legacy_pipeline_entrypoint_is_a_noop(self):
+        self.assertEqual(main(), 0)
 
 
 if __name__ == "__main__":

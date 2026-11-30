@@ -364,13 +364,8 @@ def render_shorts(master_video, folder):
     return output
 
 def due_episodes(now):
-    # Produce only today's scheduled slots. Do not mass-upload a week of
-    # stale episodes when a single workflow run recovers from an outage.
-    local=now.astimezone(TZ); day=local.date(); due=[]
-    for slot,hour in ((1,8),(2,18)):
-        if datetime.combine(day,datetime.min.time(),TZ)+timedelta(hours=hour)<=local:
-            due.append((day,slot))
-    return due
+    """Legacy daily slot schedule is retired; production is task-queue driven now."""
+    return []
 
 def verify_with_retry(video_id):
     for _ in range(6):
@@ -429,8 +424,7 @@ def process(day,slot,ledger):
         episode_record["renditions"][rendition]=rendition_record
         results.append({"episode_id":eid,"rendition":rendition,"status":"uploaded_verified_public","url":rendition_record["url"]})
 
-    # Keep the legacy top-level video_id for the hourly supervisor: Episode 1
-    # points to its Shorts upload; Episode 2 points to its long-form upload.
+    # Keep a legacy primary rendition field for historical ledger compatibility: slot one uses Shorts, slot two uses long-form.
     primary="shorts" if slot==1 else "long"
     if primary in episode_record["renditions"]:
         episode_record.update(episode_record["renditions"][primary])
@@ -438,23 +432,7 @@ def process(day,slot,ledger):
     return {"episode_id":eid,"title":ep.title,"renditions":results}
 
 def main():
-    missing=[k for k in ("YOUTUBE_TOKEN_JSON","YOUTUBE_OAUTH_CLIENT_JSON") if not os.getenv(k)]
-    if missing: raise RuntimeError("Missing required GitHub Actions secrets: "+", ".join(missing))
-    if not shutil.which("ffmpeg") or not shutil.which("espeak-ng"):
-        raise RuntimeError("Free renderer requires ffmpeg and espeak-ng.")
-    cred=ROOT/"credentials"; cred.mkdir(exist_ok=True)
-    for name,env in (("youtube_token.json","YOUTUBE_TOKEN_JSON"),("youtube_oauth.json","YOUTUBE_OAUTH_CLIENT_JSON")):
-        path=cred/name; path.write_text(os.environ[env],encoding="utf-8"); path.chmod(0o600)
-    now=datetime.now(timezone.utc).astimezone(TZ); due=due_episodes(now)
-    if not due: print("No scheduled episodes due."); return 0
-    OUT.mkdir(parents=True,exist_ok=True); ledger=ledger_load(); results=[]
-    for day,slot in due:
-        eid=f"{day.isoformat()}-E{slot}"
-        # process() checks each required rendition independently. Do not skip
-        # Episode 2 merely because its first rendition uploaded before a retry.
-        results.append(process(day,slot,ledger))
-        LEDGER.write_text(json.dumps(ledger,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
-    print(json.dumps({"checked_at":now.isoformat(),"results":results},indent=2))
+    print("Legacy daily episode-slot production is retired; Episode 5 is managed only through the active AION task queue.")
     return 0
 
 if __name__=="__main__":
@@ -463,4 +441,3 @@ if __name__=="__main__":
         print(f"KOALATV_PIPELINE_BLOCKED: {type(exc).__name__}: {exc}",file=sys.stderr)
         raise
 
-# P0 production dispatch marker: owner-authorized Episode 2 long-form + Shorts run (issue #14).

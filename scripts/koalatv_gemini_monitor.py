@@ -15,7 +15,7 @@ REPO = os.getenv("GITHUB_REPOSITORY", "")
 TOKEN = os.getenv("GITHUB_TOKEN", "")
 GEMINI_KEY = os.getenv("GEMINI_API_KEY", "")
 GEMINI_MODEL = os.getenv("AION_GEMINI_MODEL", "gemini-3.1-flash-lite")
-ALLOWED_RETRY_WORKFLOWS = {"aion-cloud-worker.yml", "koalatv-daily-production.yml"}
+ALLOWED_RETRY_WORKFLOWS = {"aion-cloud-worker.yml"}
 
 
 def read_json(path, default):
@@ -118,7 +118,6 @@ def collect():
     for filename in (
         "koalatv-hourly-supervisor.yml",
         "aion-cloud-worker.yml",
-        "koalatv-daily-production.yml",
     ):
         try:
             wf = gh(f"actions/workflows/{filename}")
@@ -175,7 +174,7 @@ FIRST CHART VIDEO ISSUE #11, INCLUDING RECENT COMMENTS:
 RECOVERY HISTORY (do not retry IDs already present):
 {json.dumps(state, ensure_ascii=False)[:4000]}
 
-Audit every objective, task, agent assignment, cadence, workflow health, music chart/rights/render/review/publish stage, separate children's animation schedule, and channel-growth reporting. Verify whether this very hourly supervisor workflow has a recent run and whether its schedule is active. Do not infer that Gemini was invoked from a cron alone. Identify missing files, missing evidence, failed runs, schedule mismatches, stale/duplicate tasks and unsafe release attempts.
+Audit every objective, task, agent assignment, cadence, workflow health, music chart/rights/render/review/publish stage, Episode 5 task queue (legacy daily episode-slot automation is retired), and channel-growth reporting. Verify whether this very hourly supervisor workflow has a recent run and whether its schedule is active. Do not infer that Gemini was invoked from a cron alone. Identify missing files, missing evidence, failed runs, schedule mismatches, stale/duplicate tasks and unsafe release attempts.
 
 Return one JSON object with EXACT keys:
 {{

@@ -636,7 +636,7 @@ def process_growth_team_task(task):
     for agent_id in assigned:
         if statuses.get(agent_id, {}).get("status") not in {"successful", "passed"}:
             record_agent_event(task, agent_id, "pending", reason="Waiting for a bounded growth-team dispatch slot.")
-    max_agents = max(1, min(int(os.getenv("AION_MAX_SPECIALISTS_PER_TASK", "3")), 5))
+    max_agents = 1
     selected = [
         name for name in assigned
         if statuses.get(name, {}).get("status") not in {"successful", "passed"}
@@ -945,7 +945,7 @@ def process_independent_task_team(task, description, growth_team_context=""):
             record_agent_event(task, agent_id, "pending",
                                reason="Assigned specialist is waiting for its bounded dispatch slot.")
 
-    max_agents = max(1, min(int(os.getenv("AION_MAX_SPECIALISTS_PER_TASK", "3")), 5))
+    max_agents = 1
     selected = [
         name for name in assigned
         if statuses.get(name, {}).get("status") not in {"successful", "passed"}
@@ -1210,9 +1210,9 @@ def main():
         ),
         key=task_queue_priority,
     )
-    max_tasks = max(1, min(int(os.getenv("AION_MAX_TASKS_PER_RUN", "2")), 10))
+    max_tasks = 1
     if len(pending) > max_tasks:
-        print(f"AION: run cap active; processing {max_tasks} of {len(pending)} pending tasks. Remaining tasks stay pending.")
+        print(f"AION: SINGLE-WORKER MODE — processing one task and one specialist this run; {len(pending) - max_tasks} remain queued.")
         pending = pending[:max_tasks]
     if task_filter is not None:
         print("AION: task filter active: " + ", ".join(str(i) for i in sorted(task_filter)))
@@ -1233,7 +1233,7 @@ def main():
             print(f"AION: skipping task #{task_id}: empty description")
             continue
 
-        print(f"AION: processing task #{task_id} using the configured free-first provider router")
+        print(f"AION: SINGLE-WORKER MODE — task #{task_id}; one Gemini specialist at a time using the free-first provider router")
         task["status"] = "in_progress"
         task["started_at"] = iso_utc(utc_now())
         task.pop("last_error", None)

@@ -50,3 +50,17 @@ The smoke-test workflow renders and validates an artifact; it does not upload to
 ## Weekly target
 
 The intended target remains 20 unique videos each ISO week: 10 Philippines chart tracks and 10 Global chart tracks. The demo song above is not counted as a chart entry. A chart candidate is eligible only when the chart entry is verifiable and the master recording plus composition/lyrics rights permit the exact planned YouTube synchronization and monetization.
+
+
+## Direct YouTube Publisher authorization
+
+The Publisher uses the resumable YouTube Data API upload path in `modules/departments/youtube_ops.py`. Before starting an upload, it must verify that the OAuth account's `channels.list(mine=true)` result contains the exact `YOUTUBE_CHANNEL_ID`; a mismatch or missing ID blocks the upload.
+
+Configure these repository Actions secrets (never commit their values):
+- `YOUTUBE_TOKEN_JSON`: OAuth token JSON containing an access token and a refresh token with YouTube upload and channel-read scopes.
+- `YOUTUBE_OAUTH_CLIENT_JSON`: Google OAuth Desktop/Web client JSON matching the token.
+- `YOUTUBE_CHANNEL_ID`: the exact target channel ID to which AION is authorized to upload.
+
+The upload module returns the verified channel ID with the YouTube upload receipt. A successful render is not an upload; an upload receipt is not proof of public visibility. The Publisher must still use the exact hash-bound approval record, Made for Kids setting and release gates, then verify the returned video ID and actual channel visibility.
+
+The weekly render workflow invokes `scripts/publish_music_videos.py` after rendering. It reads only `production/music_lyric_videos/release_queue.json`. Each release record must match an exact manifest row with verifiable master/composition/lyrics/artwork rights and assets, set `release_authorized: true`, explicitly set Made-for-Kids and privacy status, and contain the four-role approval record bound to the exact MP4, thumbnail and metadata hashes. The workflow receives the three YouTube secrets only in the Publisher step, never in Gemini's text-worker step. An empty release queue means no upload is attempted. The Publisher writes an idempotent upload ledger and verifies the target channel and resulting visibility. Ambiguous upload attempts are not automatically repeated.

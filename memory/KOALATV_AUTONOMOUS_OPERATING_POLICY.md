@@ -14,7 +14,7 @@ This file is persistent AION brain/memory. Every worker, planner, reviewer and s
 - Do not conflate this music program with the children's animation schedule or count the Auld Lang Syne public-domain pipeline test as a chart entry.
 
 ### B. Children's animation and channel growth
-- Existing daily animation objective: two original child-safe Koala episodes per day, using established character memory and quality/safety gates. Publishing formats: Episode 1 is a YouTube Short only. Episode 2 is published in both standard long-form YouTube format and a separate Shorts rendition. Create platform-appropriate exports and metadata from the approved episode master; do not simply upload an identical file twice. Preserve child-directed/Made for Kids settings, music/asset rights, safety review and idempotent upload verification for each rendition.
+- Active animation production follows only the current owner-approved episode task. Create platform-appropriate exports and metadata from the approved episode master; do not upload identical files as separate renditions. Preserve child-directed/Made for Kids settings, music/asset rights, safety review and idempotent upload verification.
 - Account Manager owns channel growth: ambitious target of 10,000–15,000 genuine net new subscribers in 30 days, not a guarantee. Establish measured baseline and report actual subscribers, viewers, watch time/retention, likes, shares, traffic sources and conversion where available.
 - Grow genuine returning viewers and new audiences. Never buy engagement, use bots/click farms, spam, mislead viewers or violate child-safety/platform rules.
 
@@ -72,15 +72,6 @@ Never label planned, queued, rendered, approved, uploaded or public unless evide
 - Preserve idempotent upload ledger and verify public visibility from YouTube/API evidence.
 
 
-## 7. Episode 3 owner correction — one episode, four parts
-
-Episode 3, “The Honey Heist”, is ONE episode divided into exactly four connected production parts. The four parts are not four episodes and must never be renumbered as Episodes 3–6, given separate episode identities, or published as four separate episodes. The parts are: (1) The Temptation — shots 1–3; (2) The Honey Heist — shots 4–6; (3) Caught Red-Pawed — shots 7–8; (4) The Great Escape — shots 9–10. Preserve one episode number (3), one story identity, one continuity chain and one final master. Make only distinct platform renditions required by existing channel policy.
-
-The Brain/Memory role is the keeper of this correction: persist it, retrieve it for every relevant agent prompt and workflow, and flag/reject any plan that treats the four parts as four episodes. Animation Director owns overall visual direction; Scriptwriter owns the four-part connected story; Character Designer locks character/prop appearance; Storyboard Artist maps all ten shots; Prompt Maker writes generation prompts; Scene Producer creates and continuity-checks segments; Voice/Music Producer supplies original/licensed synchronized audio; Producer coordinates the pipeline and single episode identity; Children Animation executes the animation; Video Editor joins the four parts into one master; Story Editor checks narrative and continuity; SEO Specialist prepares one episode metadata package; Audience Growth Agent reviews packaging and retention; Child Safety Reviewer checks the complete sequence; Thumbnail Designer creates one episode thumbnail; YouTube Analyst measures the episode; Content Strategist protects series continuity; Marketing Analyst prepares evidence-based packaging insights; Community Manager prepares child-safe community recommendations; YouTube Publisher alone uploads approved master/renditions after all release gates; YouTube Account Manager coordinates and verifies public visibility; Gemini Monitor audits the queue, assets, reviews and publication; AION Developer/Repair fixes and tests pipeline defects without weakening release gates.
-
-All four parts must share consistent Koala, hive, branch, bee designs, setting, lighting and screen direction. The final master is 10–12 seconds, 16:9, with the supplied ten-shot sequence, child-safe slapstick, original/licensed audio, and all existing rights, review, hash-binding, Made for Kids and public-verification requirements intact. No paid services without explicit owner authorization.
-
-
 ## 8. KoalaTV creative bible — mandatory before every prompt
 
 This section is a hard prerequisite, not optional background. Before writing, rewriting, expanding or sending ANY story, storyboard, shot list, image/video-generation prompt, narration, sound-design brief or scene prompt, every agent and workflow must first retrieve and read this persistent brain/memory policy and the current approved character/theme/objective records. The Prompt Maker must inject the retrieved values into the prompt package and record which memory revision was used. If memory retrieval fails, the character/theme/objective is missing, or two sources conflict, STOP prompt generation and report the missing/conflicting record; never invent a replacement.
@@ -126,13 +117,8 @@ Audio distortion is a P0 release defect. A successful render command or an audio
 The exact Termux/FFmpeg diagnostic and encoding commands, expected targets, failure example and code implementation checklist are in `memory/KOALATV_AUDIO_VIDEO_QC_RUNBOOK.md`. All departments and scheduled workflows must read both this policy and the runbook before production/review/publishing. The runbook supplements and does not weaken the fail-closed release gate in Section 9.
 
 
-## 8. Owner episode-number reset — 2026-12-01 (supersedes conflicting Episode 3 restriction)
 
-The owner's latest explicit direction establishes **Episode 4 as the current active KoalaTV production**. The next story titled **“Koala and Bees” is Episode 5**. Continue sequentially from Episode 5 thereafter. This section supersedes any older instruction in this file or task records that says not to create Episodes 4, 5 or 6, or that incorrectly treats the current production position as Episode 3. The four parts of the former Episode 3 “The Honey Heist” remain one historical episode; they are not episodes 1–4.
 
-- Active dispatch: Episode 4 only, using the existing Episode 4 brief and assets. Brain/Memory must recover and cite that exact brief before prompts; do not invent or overwrite it if missing.
-- Next queue: Episode 5 — “Koala and Bees”. Preserve it as a separate episode identity and do not start it as Episode 4.
-- Clear obsolete Episode 1–4 production work from active dispatch only when it is complete or superseded; preserve all historical task records, manifests, upload IDs, reports and hashes. Do not delete or rewrite release history.
-- **Exception: Episode 2 failed-release remediation remains an open P0 incident.** Do not clear, close, or suppress it merely as part of episode renumbering. Preserve original defective upload IDs and evidence, stop promotion, and continue its remediation/release gates independently.
-- Do not mark any episode complete or released without actual artifacts, full encoded playback/listening, QC, independent hash-bound approvals and verified YouTube visibility. Publisher gates remain mandatory.
-- Gemini remains the sole reasoning brain; specialist agents own their deliverables and must use memory-first handoffs. Free-first; no paid provider charges.
+## 11. Current animation queue reset — 2026-12-01
+
+The owner has retired all previous KoalaTV episode production and remediation assignments. Do not restore, recreate, dispatch, promote or publish any retired episode task or reuse its old task-specific production state. The only active animation assignment is the separately defined Episode 5 — “Koala and Bees” task. Apply the creative bible and all global rights, child-safety, encoded-media QC, independent-review and Publisher gates to that task. Do not invent missing briefs or claim progress without artifacts and verifiable results.
