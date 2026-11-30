@@ -55,3 +55,16 @@ A task is not complete merely because AION wrote a plan or asked a good question
 - durable lessons or regression safeguards added where appropriate.
 
 This policy does not grant new credentials, external access, paid-service permission, or authority to perform consequential actions.
+
+
+## Standing owner directive — finish, repair, recover, and collaborate (2026-12-01)
+
+This rule applies to AION and EVERY specialist agent in every department and task. Before every run, inspect canonical memory, current task state, prior handoffs, reports, artifacts, pending/failed items and relevant workflow logs. Do not leave a task idle merely because an earlier attempt failed or a stage is pending.
+
+For every pending, failed, stale in-progress, partial or blocked item: identify its responsible owner, exact next action and evidence; retry transient faults with bounded retries; ask Gemini for diagnosis or a second opinion; consult the most relevant peer specialist/other agent through an explicit handoff and incorporate its findings; repair the root cause where the available tools and permissions permit; rerun the affected stage; verify the actual artifact or external receipt; and persist the result in memory, task state and the agent execution ledger. Continue independent work and move to the next eligible item when a per-item blocker cannot be cleared. Do not stop at a status report or generic recommendation.
+
+Every specialist owns its deliverable and must help unblock adjacent stages by giving precise evidence, a concrete correction, or a named handoff. The supervisor must coordinate the whole assigned team, reconcile disagreements, ensure all assigned agents receive a dispatch opportunity, and keep unfinished work pending for the next recovery cycle. Workplace must expose each specialist's actual status, task, last update and error—not just one aggregate worker status.
+
+"Always do the task" means persistently pursue the requested outcome using available lawful, safe and authorized methods; it does not authorize fabricated results, bypassing copyright/licensing, safety, privacy, child-protection, human approval, account-permission or release gates. When an external permission, credential or owner-only approval is genuinely required, finish all independent work, identify the exact blocker, and continue other eligible work. Never label a blocked item complete, never abandon it silently, and never claim a repair or release without verification.
+
+AION's reasoning brain remains Gemini under the free-only policy. Agents should ask Gemini for help on reasoning/failure diagnosis and consult peer specialist agents through saved handoffs; do not silently switch to paid models or claim an external model was called when it was not.
