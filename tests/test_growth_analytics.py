@@ -32,6 +32,28 @@ class GrowthAnalyticsTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             youtube_ops.video_retention_report("F-5MiIcw9Ho", start_date=None, end_date=None)
 
+    def test_reach_report_does_not_create_job_when_not_configured(self):
+        class Response:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def read(self):
+                return b'{"jobs": []}'
+
+        with patch.object(youtube_ops, "_department_permissions", return_value={"read": ["analytics_read"]}), \
+             patch.object(youtube_ops, "_token", return_value="token"), \
+             patch.object(youtube_ops.urllib.request, "urlopen", return_value=Response()) as open_url:
+            result = youtube_ops.channel_reach_report(
+                "youtube_analyst", "2026-11-01", "2026-11-07"
+            )
+
+        self.assertEqual(result["status"], "job_not_configured")
+        self.assertEqual(result["report_type_id"], "channel_reach_basic_a1")
+        self.assertEqual(open_url.call_count, 1)
+
 
 if __name__ == "__main__":
     unittest.main()
