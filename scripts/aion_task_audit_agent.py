@@ -78,8 +78,8 @@ def report_is_in_window(task, window_start_local):
 
 
 def main():
-    if not configured("gemini"):
-        raise RuntimeError("Task completion audit blocked: GEMINI_API_KEY is not configured.")
+    if not any(configured(name) for name in ("gemini", "groq", "openai")):
+        raise RuntimeError("Task completion audit blocked: no configured AI provider is available.")
     now_local = datetime.now(TZ)
     window_start_local = (now_local - timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
     tasks = read_json(TASKS_PATH, [])
