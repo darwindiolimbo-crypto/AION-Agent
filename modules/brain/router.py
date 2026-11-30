@@ -261,7 +261,7 @@ def gemini_chat(message, history, system_prompt=None):
         item.strip()
         for item in os.getenv(
             "AION_GEMINI_FALLBACK_MODELS",
-            "gemini-3.1-flash-lite,gemini-3.8-flash",
+            "gemini-3.1-flash-lite",
         ).split(",")
         if item.strip()
     ]
@@ -269,12 +269,14 @@ def gemini_chat(message, history, system_prompt=None):
     last_error = None
     for index, candidate_model in enumerate(model_candidates):
         try:
+            request_timeout = max(15, min(int(os.getenv("AION_GEMINI_TIMEOUT_SECONDS", "60")), 180))
+            request_retries = max(0, min(int(os.getenv("AION_GEMINI_RETRIES", "0")), 2))
             result, meta = request_json(
                 cfg["url"].format(model=candidate_model),
                 {"x-goog-api-key": key, "Content-Type": "application/json"},
                 payload,
-                retries=2,
-                timeout=150,
+                retries=request_retries,
+                timeout=request_timeout,
             )
             meta["model"] = candidate_model
             break
