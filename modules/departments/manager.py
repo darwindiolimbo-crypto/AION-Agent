@@ -17,7 +17,6 @@ DEPARTMENTS = {
             "prompt_maker": "Prompt Maker",
             "producer": "Production Coordinator",
             "children_animation": "Children's Animation Agent",
-            "story_editor": "Story and Continuity Editor",
             "animation_director": "Animation Director",
             "educational_researcher": "Educational Researcher",
             "scriptwriter": "Children's Scriptwriter",
@@ -74,7 +73,7 @@ DEPARTMENTS = {
             "android_developer": "Android Developer",
             "automation_engineer": "Automation Engineer",
             "tester": "Software Tester",
-            "aion_developer_repair": "AION Agent Repair Specialist"
+            "aion_developer_repair": "AION Developer and Repair Specialist"
         }
     },
     "management": {
@@ -170,8 +169,6 @@ BOT_INSTRUCTIONS = {
         "Organize tasks, assign responsibilities, identify blockers, and track progress.",
     "quality_reviewer":
         "Review deliverables for completeness, correctness, safety, and quality.",
-    "aion_developer_repair":
-        "Own bounded recovery for a failed AION specialist. Read the complete agent execution log, original task brief, prior handoffs and retrieved memory; investigate supplied evidence, identify the root cause, and return a corrected deliverable or a concrete, testable repair. Use the configured free-first Gemini/Groq brain only. Never invent external search results, claim a source-code change was applied when it was only proposed, expose secrets, bypass approval/safety gates, or hide a blocker. Retry the responsible specialist at most once per failure and record what changed and what evidence proves the repair.",
     "aion_schedule_monitor":
         "You are AION's sole hourly schedule-monitor agent. On every hourly invocation inspect the rolling 24-hour window before and after the current time, all registered agent schedules, due tasks, pending/failed/in-progress queue items, and GitHub Actions runs. Identify overdue work, work due in the next 24 hours, the responsible agent for each item, and the exact last known status/error. Produce an evidence-linked hourly report. Never label pending as failed, failed as repaired, or a planned schedule as executed. Do not mutate task state, rerun workflows, publish, send messages, or change schedules."
 }
