@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import json
+import io
+import zipfile
 import os
 import re
 import urllib.request
@@ -134,24 +136,133 @@ def collect_scheduled_events(inventory, now_utc, tasks=None):
     return events
 
 
+def download_job_log(job_id):
+    """Download one failed job's Actions log archive and return a bounded text excerpt."""
+    url = f"https://api.github.com/repos/{REPO}/actions/jobs/{job_id}/logs"
+    request = urllib.request.Request(url, headers={
+        "Accept": "application/vnd.github+json",
+        "Authorization": f"Bearer {TOKEN}",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "AION-24h-Schedule-Monitor",
+    })
+    with urllib.request.urlopen(request, timeout=40) as response:
+        raw = response.read()
+    try:
+        with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+            parts = []
+            for name in archive.namelist()[:5]:
+                parts.append(archive.read(name).decode("utf-8", errors="replace"))
+            return "\n\n".join(parts)[-7000:]
+    except zipfile.BadZipFile:
+        return raw.decode("utf-8", errors="replace")[-7000:]
+
+
 def collect_workflow_runs(now_utc):
     start = (now_utc - timedelta(hours=WINDOW_HOURS)).strftime("%Y-%m-%dT%H:%M:%SZ")
     try:
         query = urlencode({"per_page": 50, "created": f">={start}"})
         payload = github_get(f"actions/runs?{query}")
         runs = payload.get("workflow_runs", [])
-        return [{
-            "id": item.get("id"),
-            "name": item.get("name"),
-            "path": item.get("path"),
-            "status": item.get("status"),
-            "conclusion": item.get("conclusion"),
-            "created_at": item.get("created_at"),
-            "updated_at": item.get("updated_at"),
-            "url": item.get("html_url"),
-        } for item in runs]
+        result = []
+        failure_logs_collected = 0
+        for item in runs:
+            record = {
+                "id": item.get("id"),
+                "name": item.get("name"),
+                "path": item.get("path"),
+                "status": item.get("status"),
+                "conclusion": item.get("conclusion"),
+                "created_at": item.get("created_at"),
+                "updated_at": item.get("updated_at"),
+                "url": item.get("html_url"),
+            }
+            if item.get("conclusion") in {"failure", "cancelled"} and failure_logs_collected < 3:
+                try:
+                    job_payload = github_get(f"actions/runs/{item.get('id')}/jobs?per_page=100")
+                    failed_jobs = [
+                        job for job in job_payload.get("jobs", [])
+                        if job.get("conclusion") in {"failure", "cancelled"}
+                    ]
+                    evidence = []
+                    for job in failed_jobs[:2]:
+                        failed_steps = [
+                            step for step in job.get("steps", [])
+                            if step.get("conclusion") in {"failure", "cancelled"}
+                        ]
+                        try:
+                            excerpt = download_job_log(job.get("id"))
+                        except Exception as log_error:
+                            excerpt = f"Job log download failed: {type(log_error).__name__}: {str(log_error)[:400]}"
+                        evidence.append({
+                            "job_id": job.get("id"),
+                            "job_name": job.get("name"),
+                            "failed_steps": [
+                                {"name": step.get("name"), "conclusion": step.get("conclusion")}
+                                for step in failed_steps
+                            ],
+                            "log_excerpt": excerpt,
+                        })
+                    record["failure_evidence"] = evidence
+                    failure_logs_collected += 1
+                except Exception as job_error:
+                    record["failure_evidence"] = [{
+                        "collection_error": f"{type(job_error).__name__}: {str(job_error)[:400]}"
+                    }]
+            result.append(record)
+        return result
     except Exception as error:
         return {"collection_error": f"{type(error).__name__}: {str(error)[:400]}"}
+
+
+def dispatch_failed_workflow_repair(snapshot):
+    """Route failed Actions job logs to the registered AION Developer/Repair agent."""
+    runs = snapshot.get("workflow_runs_last_24h", [])
+    failed = [
+        run for run in runs
+        if isinstance(run, dict) and run.get("conclusion") in {"failure", "cancelled"}
+    ] if isinstance(runs, list) else []
+    if not failed:
+        return "No failed/cancelled workflow run in the previous 24 hours; no repair dispatch needed."
+    task = {"id": "workflow_failure_repair"}
+    failure_context = json.dumps(failed[:3], ensure_ascii=False)[:18000]
+    prompt = (
+        "AION DEVELOPER / REPAIR SPECIALIST — FAILED WORKFLOW HANDOFF\n"
+        + BOT_INSTRUCTIONS.get("aion_developer_repair", "Diagnose failed AION workflow logs and propose a tested repair.")
+        + "\n\nROLLING 24-HOUR TASK/SCHEDULE SNAPSHOT:\n"
+        + json.dumps({
+            "pending_or_failed_tasks": snapshot.get("pending_or_failed_tasks", []),
+            "workflow_history_start": snapshot.get("workflow_history_start"),
+            "checked_at": snapshot.get("checked_at"),
+        }, ensure_ascii=False)[:5000]
+        + "\n\nFAILED WORKFLOW JOBS AND LOG EXCERPTS:\n" + failure_context
+        + "\n\nStudy the exact failed step and log. Search the checked-out repository evidence available in this run "
+        + "(workflow YAML, Python source and task state), identify the root cause, and return the smallest safe "
+        + "repair with a test/verification plan. If the issue is missing credentials or permissions, name the exact "
+        + "setting required; never request or print secret values. Do not claim code was changed or a repair passed. "
+        + "No automatic commit, rerun, publishing or external action."
+    )
+    if not any(configured(name) for name in ("gemini", "groq")):
+        reason = "No free-tier Gemini/Groq provider configured; failed workflow logs are saved for repair, but AI diagnosis could not run."
+        record_agent_event(task, "aion_developer_repair", "pending",
+                           error=reason, reason="Failure log received; waiting for a free AI provider.")
+        return reason
+    try:
+        receipt = ask_with_metadata(prompt, provider="auto", history=[])
+        output = str(receipt.get("text", "")).strip()
+        if not output:
+            raise RuntimeError("Developer/Repair agent returned an empty diagnosis")
+        record_agent_event(
+            task, "aion_developer_repair", "successful", output=output,
+            provider=receipt.get("provider"), model=receipt.get("model"),
+            reason="Failed workflow logs were studied; diagnosis and verification plan produced, no code was changed.",
+        )
+        return output
+    except Exception as error:
+        reason = f"{type(error).__name__}: {str(error)[:900]}"
+        record_agent_event(task, "aion_developer_repair", "failed", error=reason,
+                           reason="Could not analyze failed workflow logs.")
+        return "Developer/Repair AI diagnosis failed: " + reason
+
 
 
 def build_snapshot(now_utc):
@@ -191,6 +302,7 @@ def main():
     REPORTS.mkdir(parents=True, exist_ok=True)
     now = datetime.now(timezone.utc)
     snapshot = build_snapshot(now)
+    repair_analysis = dispatch_failed_workflow_repair(snapshot)
     role_memory = memory_context("aion_schedule_monitor hourly schedule pending failed tasks 24-hour window", limit=5)
     ai_status = "blocked"
     ai_provider = None
@@ -206,6 +318,7 @@ def main():
             "the smallest safe next action. Do not claim a task is repaired, passed, or completed without evidence. "
             "Do not retry jobs, mutate task states, publish, send messages, or alter schedules.\n\n"
             "RETRIEVED MEMORY:\n" + (role_memory or "No matching memory.") +
+            "\n\nFAILED-WORKFLOW REPAIR AGENT ANALYSIS:\n" + repair_analysis +
             "\n\nEVIDENCE JSON:\n" + json.dumps(snapshot, ensure_ascii=False) +
             "\n\nReturn a concise report with sections: 24-HOUR WINDOW; SCHEDULES DUE; PENDING TASKS; FAILED TASKS; "
             "FAILED/RUNNING WORKFLOWS; RESPONSIBLE AGENT; NEXT ACTIONS; EVIDENCE GAPS."
@@ -260,6 +373,7 @@ def main():
         lines.append(f"- Workflow run scan unavailable: {runs.get('collection_error')}")
     if provider_error:
         lines += ["", "## AI provider / analysis blocker", "", provider_error]
+    lines += ["", "## Developer/Repair agent analysis", "", repair_analysis]
     if ai_output:
         lines += ["", "## Schedule Monitor agent analysis", "", ai_output]
     report = "\n".join(lines) + "\n"
@@ -270,6 +384,7 @@ def main():
         "ai_provider": ai_provider,
         "ai_error": provider_error,
         "ai_output": ai_output,
+        "repair_analysis": repair_analysis,
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     pseudo_task = {"id": "hourly_schedule_monitor"}
     record_agent_event(
