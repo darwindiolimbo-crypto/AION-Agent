@@ -162,7 +162,10 @@ def collect_workflow_runs(now_utc):
     try:
         query = urlencode({"per_page": 50, "created": f">={start}"})
         payload = github_get(f"actions/runs?{query}")
-        runs = payload.get("workflow_runs", [])
+        runs = [
+            item for item in payload.get("workflow_runs", [])
+            if str(item.get("id")) != os.getenv("GITHUB_RUN_ID", "")
+        ]
         result = []
         failure_logs_collected = 0
         for item in runs:
@@ -369,6 +372,17 @@ def main():
                 f"- Run {item.get('id')} — {item.get('name')}: {item.get('status')} / "
                 f"{item.get('conclusion') or 'not concluded'} — {item.get('url')}"
             )
+            for evidence in item.get("failure_evidence", []):
+                if evidence.get("collection_error"):
+                    lines.append("  - Failure log collection: " + evidence["collection_error"])
+                else:
+                    failed_steps = ", ".join(
+                        step.get("name", "unnamed step") for step in evidence.get("failed_steps", [])
+                    ) or "failed job; no failed step metadata"
+                    lines.append(f"  - Failed job: {evidence.get('job_name')}; failed steps: {failed_steps}")
+                    excerpt = str(evidence.get("log_excerpt", "")).strip()
+                    if excerpt:
+                        lines.append("  - Log excerpt: " + excerpt[-1200:].replace("\n", " ") )
     else:
         lines.append(f"- Workflow run scan unavailable: {runs.get('collection_error')}")
     if provider_error:
