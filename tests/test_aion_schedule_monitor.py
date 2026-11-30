@@ -5,7 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from scripts.aion_schedule_monitor import collect_scheduled_events, next_daily_occurrence, next_weekday_occurrence
+from scripts.aion_schedule_monitor import collect_scheduled_events, collect_workflow_runs, next_daily_occurrence, next_weekday_occurrence
 
 
 class AionScheduleMonitorTests(unittest.TestCase):
@@ -33,6 +33,28 @@ class AionScheduleMonitorTests(unittest.TestCase):
             (datetime.fromisoformat(task_events[0]["due_at"]) - now).total_seconds(),
             24 * 3600,
         )
+
+    def test_failed_workflow_collects_failed_step_and_log_excerpt(self):
+        now = datetime(2026, 11, 30, 16, 0, tzinfo=timezone.utc)
+        run_payload = {
+            "workflow_runs": [{
+                "id": 123, "name": "AION CI", "path": ".github/workflows/aion-ci.yml",
+                "status": "completed", "conclusion": "failure",
+                "created_at": "2026-11-30T15:00:00Z", "updated_at": "2026-11-30T15:05:00Z",
+                "html_url": "https://github.com/example/repo/actions/runs/123",
+            }]
+        }
+        jobs_payload = {
+            "jobs": [{
+                "id": 456, "name": "syntax-and-tests", "conclusion": "failure",
+                "steps": [{"name": "Run unit tests", "conclusion": "failure"}],
+            }]
+        }
+        with patch("scripts.aion_schedule_monitor.github_get", side_effect=[run_payload, jobs_payload]), \
+             patch("scripts.aion_schedule_monitor.download_job_log", return_value="AssertionError: failed test"):
+            runs = collect_workflow_runs(now)
+        self.assertEqual(runs[0]["failure_evidence"][0]["failed_steps"][0]["name"], "Run unit tests")
+        self.assertIn("AssertionError", runs[0]["failure_evidence"][0]["log_excerpt"])
 
     def test_hourly_workflow_cron_lists_all_occurrences_in_window(self):
         now = datetime(2026, 11, 30, 16, 0, tzinfo=timezone.utc)
