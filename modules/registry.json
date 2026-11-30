@@ -19,9 +19,14 @@
         "upload",
         "share",
         "comment_moderation",
-        "comment_reply"
+        "comment_reply",
+        "growth_campaign_ownership",
+        "daily_brain_dispatch",
+        "analytics_report",
+        "organic_growth_experiments"
       ],
-      "status": "planned"
+      "status": "scheduled",
+      "schedule": "daily 08:45 Asia/Manila"
     },
     "prompt_maker": {
       "enabled": true,
@@ -102,6 +107,30 @@
       },
       "rights_gate": "Do not produce or publish a lyric video unless both master recording and composition/lyrics synchronization rights are documented.",
       "status": "initialized"
+    },
+    "growth_team": {
+      "enabled": true,
+      "roles": [
+        "seo_specialist",
+        "thumbnail_designer",
+        "content_strategist",
+        "marketing_analyst",
+        "audience_growth_agent",
+        "community_manager",
+        "youtube_analyst"
+      ],
+      "capabilities": [
+        "daily_brain_dispatch",
+        "organic_growth_strategy",
+        "metadata_drafts",
+        "thumbnail_briefs",
+        "analytics_review",
+        "experiment_tracking"
+      ],
+      "schedule": "daily 08:45 Asia/Manila",
+      "status": "scheduled",
+      "free_only": true,
+      "human_approval_required_for_external_actions": true
     }
   }
 }
