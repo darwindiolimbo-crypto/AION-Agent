@@ -25,6 +25,7 @@ STORY_HISTORY = ROOT / "production" / "koalatv" / "story_history.json"
 GROWTH_TARGETS = ROOT / "data" / "growth_campaign_targets.json"
 SEED_PROSPECTS = ROOT / "promotion" / "seed_prospects.json"
 VERIFIED_PROMO_VIDEOS = ROOT / "promotion" / "verified_public_videos.json"
+COLLAB_CANDIDATES = ROOT / "promotion" / "youtube_collab_candidates.json"
 OUTREACH_QUEUE = ROOT / "promotion" / "outreach_queue.json"
 
 
@@ -205,7 +206,8 @@ def save_creator_outreach_queue(agent_output):
 
     prospects = payload.get("prospects", [])
     email_drafts = payload.get("email_drafts", [])
-    if not isinstance(prospects, list) or not isinstance(email_drafts, list):
+    collaboration_invites = payload.get("collaboration_invites", [])
+    if not isinstance(prospects, list) or not isinstance(email_drafts, list) or not isinstance(collaboration_invites, list):
         return {
             "status": "blocked",
             "prospects_verified": 0,
@@ -250,11 +252,18 @@ def save_creator_outreach_queue(agent_output):
         prospect_by_id[prospect_id] = prospect
         valid_prospects.append(prospect)
 
-    queue = _read_json_file(OUTREACH_QUEUE, {"version": 1, "prospects": [], "drafts": []})
+    queue = _read_json_file(OUTREACH_QUEUE, {"version": 1, "prospects": [], "drafts": [], "collaboration_invites": []})
     if not isinstance(queue, dict) or not isinstance(queue.get("drafts"), list):
-        queue = {"version": 1, "prospects": [], "drafts": []}
+        queue = {"version": 1, "prospects": [], "drafts": [], "collaboration_invites": []}
     if not isinstance(queue.get("prospects"), list):
         queue["prospects"] = []
+    if not isinstance(queue.get("collaboration_invites"), list):
+        queue["collaboration_invites"] = []
+    active_recipients = {
+        str(item.get("to", "")).strip().lower()
+        for item in queue["drafts"]
+        if isinstance(item, dict) and item.get("status") in {"pending_approval", "approved", "sent"}
+    }
     existing_prospect_ids = {
         item.get("prospect_id") for item in queue["prospects"] if isinstance(item, dict)
     }
@@ -311,7 +320,7 @@ def save_creator_outreach_queue(agent_output):
         if not subject or not body or not video_title or video_url not in verified_videos:
             rejected += 1
             continue
-        if to.lower() in existing_sent:
+        if to.lower() in existing_sent or to.lower() in active_recipients:
             rejected += 1
             continue
         digest = _approval_digest(to, subject, body, contact_source, video_url)
@@ -342,13 +351,90 @@ def save_creator_outreach_queue(agent_output):
             "message_id": None,
         })
         existing_ids.add(draft_id)
+        active_recipients.add(to.lower())
         accepted += 1
+
+    # Prepare Studio-only collaboration invitations; no invitation is sent here.
+    candidate_data = _read_json_file(COLLAB_CANDIDATES, {"candidates": []})
+    candidate_by_id = {
+        str(item.get("channel_id")): item
+        for item in candidate_data.get("candidates", [])
+        if item.get("channel_id")
+    }
+    active_channel_ids = {
+        item.get("channel_id")
+        for item in queue["collaboration_invites"]
+        if isinstance(item, dict) and item.get("status") in {
+            "pending_studio_approval", "approved_for_studio", "invited", "accepted"
+        }
+    }
+    existing_invite_ids = {
+        item.get("invite_id")
+        for item in queue["collaboration_invites"]
+        if isinstance(item, dict)
+    }
+    collabs_added = 0
+    collabs_rejected = 0
+    for invite in collaboration_invites:
+        if not isinstance(invite, dict):
+            collabs_rejected += 1
+            continue
+        channel_id = str(invite.get("channel_id", "")).strip()
+        video_url = str(invite.get("video_url", "")).strip()
+        fit_reason = str(invite.get("fit_reason", "")).strip()
+        invite_note = str(invite.get("invite_note", "")).strip()
+        candidate = candidate_by_id.get(channel_id)
+        if not candidate or not fit_reason or not invite_note:
+            collabs_rejected += 1
+            continue
+        if candidate.get("channel_made_for_kids") is None:
+            collabs_rejected += 1
+            continue
+        if candidate.get("candidate_status") != "uncontacted_not_invited":
+            collabs_rejected += 1
+            continue
+        if video_url not in verified_videos:
+            collabs_rejected += 1
+            continue
+        if channel_id in active_channel_ids:
+            collabs_rejected += 1
+            continue
+        invite_id = hashlib.sha256(
+            f"{channel_id}|{video_url}|{fit_reason}".encode("utf-8")
+        ).hexdigest()[:16]
+        if invite_id in existing_invite_ids:
+            continue
+        queue["collaboration_invites"].append({
+            "invite_id": invite_id,
+            "channel_id": channel_id,
+            "channel_name": candidate.get("title"),
+            "channel_url": candidate.get("url"),
+            "candidate_channel_made_for_kids": candidate.get("channel_made_for_kids"),
+            "candidate_subscriber_count": candidate.get("subscriber_count"),
+            "candidate_source": candidate.get("source"),
+            "video_url": video_url,
+            "video_title": verified_videos[video_url].get("title"),
+            "fit_reason": fit_reason,
+            "invite_note": invite_note,
+            "created_at": iso_utc(utc_now()),
+            "status": "pending_studio_approval",
+            "approved_by": None,
+            "approved_at": None,
+            "invited_at": None,
+            "accepted_at": None,
+        })
+        active_channel_ids.add(channel_id)
+        existing_invite_ids.add(invite_id)
+        collabs_added += 1
 
     queue["updated_at"] = iso_utc(utc_now())
     queue["last_agent_prospect_count"] = len(valid_prospects)
     queue["last_agent_draft_count"] = len(email_drafts)
     queue["last_accepted_draft_count"] = accepted
     queue["last_rejected_draft_count"] = rejected
+    queue["last_collaboration_invite_drafts"] = len(collaboration_invites)
+    queue["last_collaboration_invites_queued"] = collabs_added
+    queue["last_collaboration_invites_rejected"] = collabs_rejected
     OUTREACH_QUEUE.parent.mkdir(parents=True, exist_ok=True)
     temp = OUTREACH_QUEUE.with_suffix(".json.tmp")
     temp.write_text(json.dumps(queue, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -360,6 +446,8 @@ def save_creator_outreach_queue(agent_output):
         "prospects_with_verified_contact_route": len(valid_prospects),
         "drafts_queued": accepted,
         "rejected_drafts": rejected,
+        "collaboration_invites_queued": collabs_added,
+        "collaboration_invites_rejected": collabs_rejected,
         "reason": (
             "Daily floor met."
             if status == "ready"
@@ -377,11 +465,14 @@ def build_growth_role_prompt(task, agent_id, supervisor_context):
     if agent_id == "creator_partnerships_agent":
         seed_data = _read_json_file(SEED_PROSPECTS, {"prospects": []})
         video_data = _read_json_file(VERIFIED_PROMO_VIDEOS, {"videos": []})
+        collab_data = _read_json_file(COLLAB_CANDIDATES, {"candidates": []})
         creator_research_context = (
             "SOURCE-BACKED STARTER PROSPECTS (candidates only; not contacted):\\n"
             + json.dumps(seed_data.get("prospects", []), ensure_ascii=False)
             + "\\n\\nVERIFIED PUBLIC KOALATV VIDEOS (use one exact URL only):\\n"
             + json.dumps(video_data.get("videos", []), ensure_ascii=False)
+            + "\\n\\nCURRENT PUBLIC YOUTUBE CREATOR CANDIDATES (not contacted/invited):\\n"
+            + json.dumps(collab_data.get("candidates", [])[:30], ensure_ascii=False)
         )
     return f"""AION GROWTH TEAM — INDEPENDENT SPECIALIST RUN
 ROLE ID: {agent_id}
