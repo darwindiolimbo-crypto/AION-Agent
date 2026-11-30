@@ -27,10 +27,9 @@ jobs:
       - name: Use runner-provided Python
         run: python --version
 
-      - name: Process pending tasks with free-first AI
+      - name: Process pending tasks with Gemini
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           AION_ALLOW_PAID: "false"
           AION_EXCLUDE_TASK_IDS: "5,34"
           AION_MAX_OUTPUT_TOKENS: "2500"
@@ -42,7 +41,6 @@ jobs:
         if: always()
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           AION_ALLOW_PAID: "false"
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
