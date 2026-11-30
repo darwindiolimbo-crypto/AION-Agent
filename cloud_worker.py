@@ -601,12 +601,13 @@ def summarize_partner_pipeline():
 
 
 def _agent_result_status(agent_id, output):
-    """Classify an agent's recorded result without confusing execution with review."""
+    """Separate successful execution from an independent QA pass."""
     lowered = str(output or "").lower()
     if re.search(r"(?im)^\s*(?:\*\*)?status\s*:\s*(?:blocked|failed|revisions required)", lowered):
         return "failed"
-    if re.search(r"(?im)^\s*(?:\*\*)?status\s*:\s*(?:pass|passed|ready|approved)", lowered):
-        return "passed"
+    if agent_id in {"quality_reviewer", "tester", "child_safety_reviewer", "music_rights_clearance"}:
+        if re.search(r"(?im)^\s*(?:\*\*)?status\s*:\s*(?:pass|passed|approved)", lowered):
+            return "passed"
     return "successful" if str(output or "").strip() else "failed"
 
 
