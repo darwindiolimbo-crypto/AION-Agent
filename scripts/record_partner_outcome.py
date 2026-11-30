@@ -88,12 +88,25 @@ def main():
         "verification": "owner_reported",
     }
 
+    related_prospect = next(
+        (
+            prospect for prospect in data["prospects"]
+            if prospect.get("prospect_id") == record.get("prospect_id")
+        ),
+        None,
+    )
     if event == "email_reply_positive":
         record["reply_status"] = "positive"
         record["replied_at"] = now
+        if related_prospect:
+            related_prospect["response_status"] = "positive"
+            related_prospect["last_replied_at"] = now
     elif event == "email_reply_negative":
         record["reply_status"] = "negative"
         record["replied_at"] = now
+        if related_prospect:
+            related_prospect["response_status"] = "negative"
+            related_prospect["last_replied_at"] = now
     elif event == "collaboration_invited":
         if record.get("status") not in {"pending_studio_approval", "approved_for_studio", "invited"}:
             raise SystemExit("OUTCOME UPDATE BLOCKED: collaboration is not in a sendable/approved stage.")
@@ -120,6 +133,11 @@ def main():
         record["placement_date"] = now
         record["placement_recorded_by"] = actor
         record["placement_verification"] = "public_url_owner_submitted"
+        if related_prospect:
+            related_prospect["placement_status"] = "live"
+            related_prospect["placement_url"] = evidence_url
+            related_prospect["placement_date"] = now
+            related_prospect["referral_views_7d"] = "PENDING_SEVEN_DAY_ANALYTICS"
     elif event == "placement_removed":
         record["placement_status"] = "removed"
         record["placement_removed_at"] = now
