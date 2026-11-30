@@ -16,7 +16,22 @@ class OutreachPipelineTests(unittest.TestCase):
             queue_path = root / "outreach_queue.json"
             video_url = "https://www.youtube.com/watch?v=F-5MiIcw9Ho"
             catalog.write_text(json.dumps({
-                "videos": [{"url": video_url, "privacy_status": "public"}]
+                "videos": [{"url": video_url, "privacy_status": "public", "title": "Koala's Honey Heist"}]
+            }), encoding="utf-8")
+            candidate_cache = root / "youtube_collab_candidates.json"
+            candidate_cache.write_text(json.dumps({
+                "candidates": [
+                    {
+                        "channel_id": f"UC000000000000000000000{index}",
+                        "title": f"Family Animation Channel {index}",
+                        "url": f"https://www.youtube.com/channel/UC000000000000000000000{index}",
+                        "channel_made_for_kids": True,
+                        "subscriber_count": 1200 + index,
+                        "candidate_status": "uncontacted_not_invited",
+                        "source": "YouTube Data API search.list + channels.list",
+                    }
+                    for index in range(3)
+                ]
             }), encoding="utf-8")
 
             prospects = []
@@ -46,12 +61,26 @@ class OutreachPipelineTests(unittest.TestCase):
                         "video_url": video_url,
                     })
 
+            collab_invites = [
+                {
+                    "channel_id": f"UC000000000000000000000{index}",
+                    "video_url": video_url,
+                    "fit_reason": "The candidate publishes original family cartoons for the same adult-curated family audience.",
+                    "invite_note": "Would you consider collaborating on this original Koala story? No obligation.",
+                }
+                for index in range(3)
+            ]
             payload = (
                 "AION_OUTREACH_JSON_BEGIN\n"
-                + json.dumps({"prospects": prospects, "email_drafts": drafts})
+                + json.dumps({
+                    "prospects": prospects,
+                    "email_drafts": drafts,
+                    "collaboration_invites": collab_invites,
+                })
                 + "\nAION_OUTREACH_JSON_END"
             )
             with patch.object(cloud_worker, "VERIFIED_PROMO_VIDEOS", catalog), \
+                 patch.object(cloud_worker, "COLLAB_CANDIDATES", candidate_cache), \
                  patch.object(cloud_worker, "OUTREACH_QUEUE", queue_path), \
                  patch.object(cloud_worker, "verify_partner_contact_source", return_value=(True, "official source verified")):
                 status = cloud_worker.save_creator_outreach_queue(payload)
@@ -64,6 +93,10 @@ class OutreachPipelineTests(unittest.TestCase):
             self.assertTrue(all(item["status"] == "pending_approval" for item in queue["drafts"]))
             self.assertTrue(all(item["approval_hash"] for item in queue["drafts"]))
             self.assertFalse(any(item.get("sent_at") for item in queue["drafts"]))
+            self.assertEqual(status["collaboration_invites_queued"], 3)
+            self.assertEqual(len(queue["collaboration_invites"]), 3)
+            self.assertTrue(all(item["status"] == "pending_studio_approval" for item in queue["collaboration_invites"]))
+            self.assertTrue(all(item["invited_at"] is None for item in queue["collaboration_invites"]))
 
     def test_draft_for_nonpublic_or_unknown_video_is_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
