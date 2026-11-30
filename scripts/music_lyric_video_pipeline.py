@@ -60,6 +60,8 @@ def _permission_ok(permission, label, today):
         return False, f"{label}: YouTube synchronization permission not confirmed"
     if permission.get("monetization") is not True:
         return False, f"{label}: monetization permission not confirmed"
+    if permission.get("derivative_edits") is not True:
+        return False, f"{label}: derivative-edit permission not confirmed"
     if not evidence_path.read_bytes().strip():
         return False, f"{label}: permission evidence file is empty"
     return True, ""
@@ -275,42 +277,72 @@ def render_entry(entry, out_dir):
 
 
 def run(render=False):
-    if render:
-        raise RuntimeError("Local rendering is disabled. Use scripts/build_clipchamp_handoff.py and Microsoft Clipchamp only.")
     BASE.mkdir(parents=True, exist_ok=True)
     if not MANIFEST.exists():
         template = {"week_key": date.today().strftime("%G-W%V"), "entries": []}
         MANIFEST.write_text(json.dumps(template, indent=2) + "\n", encoding="utf-8")
     data = json.loads(MANIFEST.read_text(encoding="utf-8"))
     results = validate_manifest(data)
-    blocked = [item for item in results if item["errors"]]
+    entry_results = [item for item in results if item["index"] != 0]
+    manifest_errors = [error for item in results if item["index"] == 0 for error in item["errors"]]
+    output_dir = OUTPUT / str(data.get("week_key", date.today().strftime("%G-W%V")))
+    rendered, blocked = [], []
+
+    for item in entry_results:
+        entry = item["entry"]
+        label = f"{entry.get('artist', 'Unknown')} — {entry.get('title', 'Unknown')}"
+        if item["errors"]:
+            blocked.append({"track": label, "errors": item["errors"]})
+            continue
+        if not render:
+            continue
+        try:
+            rendered.append(render_entry(entry, output_dir))
+        except Exception as exc:
+            blocked.append({"track": label, "errors": [f"render/QA: {type(exc).__name__}: {exc}"]})
+
+    if manifest_errors:
+        blocked.append({"track": "manifest target", "errors": manifest_errors})
     summary = [
-        "# Weekly lyric-video production run",
-        "",
+        "# Weekly lyric-video production run", "",
         f"**Week:** {data.get('week_key', 'missing')}",
-        f"**Target:** 20 videos (10 Philippines + 10 global)",
+        "**Target:** 20 distinct videos (10 Philippines + 10 global)",
         f"**Manifest entries:** {len(data.get('entries', []))}",
-        f"**Blocked validation records:** {len(blocked)}",
-        "",
+        f"**Rendered and QA-passed:** {len(rendered)}",
+        f"**Blocked records:** {len(blocked)}",
+        "**Format:** 1920x1080 landscape, 16:9",
+        "**Publishing:** Not performed; Publisher approvals remain mandatory.", "",
     ]
     for item in blocked:
-        name = f"Entry {item['index']}" if item["index"] else str(item["entry"].get("territory", "Manifest"))
-        summary.append(f"## {name}")
+        summary.append(f"## {item['track']}")
         summary.extend(f"- BLOCKED: {reason}" for reason in item["errors"])
-    rendered = []
-    if not blocked and render:
-        for item in results:
-            rendered.append(render_entry(item["entry"], OUTPUT / data["week_key"]))
-    elif not blocked:
-        summary.append("Render was not requested; validated manifest only. Run with --render to create cloud MP4s using FFmpeg.")
+    if not render:
+        summary.append("Render was not requested; run with --render to create cloud MP4s using FFmpeg.")
     if rendered:
-        summary += ["", f"**Rendered videos:** {len(rendered)}", ""]
-        handoff = {"week_key": data["week_key"], "target": 20, "videos": rendered}
-        (OUTPUT / data["week_key"] / "publisher_handoff.json").write_text(
+        output_dir.mkdir(parents=True, exist_ok=True)
+        handoff = {
+            "week_key": data.get("week_key"),
+            "target": {"philippines": 10, "global": 10, "total": 20},
+            "rendered_count": len(rendered),
+            "publisher_approval": "PENDING: four independent hash-bound approvals required",
+            "videos": rendered,
+        }
+        (output_dir / "publisher_handoff.json").write_text(
             json.dumps(handoff, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
         )
-    else:
-        summary += ["", "**Rendered videos:** 0", "**Publishing:** Not performed."]
+    report = {
+        "week_key": data.get("week_key"),
+        "status": "RENDERED_PENDING_INDEPENDENT_REVIEW" if rendered and not blocked else (
+            "PARTIALLY_RENDERED_WITH_BLOCKERS" if rendered else "BLOCKED_NO_VALID_RENDERS"
+        ),
+        "rendered_count": len(rendered),
+        "blocked": blocked,
+        "videos": rendered,
+    }
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "render_report.json").write_text(
+        json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
     status_path = BASE / "LATEST_RUN.md"
     status_path.write_text("\n".join(summary) + "\n", encoding="utf-8")
     print("\n".join(summary))
