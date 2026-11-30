@@ -407,7 +407,7 @@ def channel_reach_report(department="youtube_analyst", start_date=None, end_date
             "rows": rows,
         }
     except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError,
-            json.JSONDecodeError, OSError, KeyError, ValueError) as exc:
+            json.JSONDecodeError, OSError, KeyError, ValueError, RuntimeError) as exc:
         return {
             "status": "blocked",
             "report_type_id": "channel_reach_basic_a1",
