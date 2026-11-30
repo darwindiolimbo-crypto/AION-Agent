@@ -112,7 +112,7 @@ The function checks that the supplied fields look valid; it does **not** indepen
 ## Files upgraded
 
 - \`cloud_worker.py\` — isolated specialists, evidence-aware prompts, same-cycle synthesis, task filtering and queue order.
-- \`modules/departments/manager.py\` — corrected role registry and stronger growth/PubIisher/creator instructions.
+- \`modules/departments/manager.py\` — corrected role registry and stronger growth/Publisher/creator instructions.
 - \`modules/departments/youtube_ops.py\` — segmented Analytics, retention, Reporting API Reach and consistency checks.
 - \`scripts/koalatv_supervisor.py\` — 30-day baseline/pace, Reach and retention reporting, Made-for-Kids-safe actions.
 - \`promotion.py\` — approval-gated creator email draft helper and Shorts pathway guidance.
