@@ -286,7 +286,7 @@ def start_worker(_: str = Depends(require_auth)):
         configured_batch = max(1, min(int(configured_batch), 10))
     except (TypeError, ValueError):
         configured_batch = 5
-    os.environ.setdefault("AION_MAX_TASKS_PER_RUN", str(configured_batch))
+    os.environ["AION_MAX_TASKS_PER_RUN"] = str(configured_batch)
     with WORKER_STATE_LOCK:
         if WORKER_THREAD is not None and WORKER_THREAD.is_alive():
             return {"started": False, "worker": dict(WORKER_STATE)}
