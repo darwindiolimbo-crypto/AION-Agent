@@ -94,6 +94,34 @@ def tasks_snapshot():
     return tasks
 
 
+
+
+def agent_activity_snapshot(tasks):
+    """Summarize the latest real per-agent execution state across all tasks."""
+    latest = {}
+    for task in tasks:
+        for agent_id, state in (task.get("agent_statuses") or {}).items():
+            if not isinstance(state, dict):
+                continue
+            candidate = dict(state)
+            candidate["agent_id"] = str(agent_id)
+            candidate["task_id"] = task.get("id")
+            candidate["task_status"] = task.get("status")
+            candidate["department"] = task.get("department", "unspecified")
+            previous = latest.get(str(agent_id))
+            if previous is None or str(candidate.get("updated_at", "")) >= str(previous.get("updated_at", "")):
+                latest[str(agent_id)] = candidate
+    counts = {"running": 0, "pending": 0, "failed": 0, "completed": 0}
+    for state in latest.values():
+        status_value = state.get("status")
+        bucket = (
+            "running" if status_value == "in_progress" else
+            "completed" if status_value in {"successful", "passed"} else
+            "failed" if status_value == "failed" else "pending"
+        )
+        counts[bucket] += 1
+    return {"counts": counts, "agents": list(latest.values())}
+
 def now():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
@@ -185,6 +213,7 @@ def api_status(_: str = Depends(require_auth)):
             "deferred_reasons": {"weekly_music": sum(1 for t in deferred_pending if t.get("department") == "weekly_music"), "reserved_tasks_5_34": sum(1 for t in deferred_pending if str(t.get("id", "")) in worker_excluded)},
         },
         "providers": providers,
+        "agent_activity": agent_activity_snapshot(tasks),
         "free_only_mode": os.getenv("AION_ALLOW_PAID", "false").lower()
             not in ("1", "true", "yes", "on"),
         "worker": worker_snapshot(),
@@ -359,6 +388,36 @@ def api_departments(_: str = Depends(require_auth)):
         }
         for key, value in DEPARTMENTS.items()
     ]
+
+
+@app.get("/api/agents")
+def api_agents(_: str = Depends(require_auth)):
+    tasks = tasks_snapshot()
+    activity = agent_activity_snapshot(tasks)
+    catalog = {}
+    for department_id, department in DEPARTMENTS.items():
+        for agent_id, agent_name in department.get("bots", {}).items():
+            catalog[agent_id] = {
+                "agent_id": agent_id,
+                "name": agent_name,
+                "department": department.get("name", department_id),
+                "status": "idle",
+            }
+    for state in activity["agents"]:
+        agent_id = state["agent_id"]
+        entry = catalog.setdefault(agent_id, {
+            "agent_id": agent_id,
+            "name": agent_id.replace("_", " ").title(),
+            "department": state.get("department", "Task-assigned specialists"),
+        })
+        entry.update({
+            "status": state.get("status", "pending"),
+            "task_id": state.get("task_id"),
+            "updated_at": state.get("updated_at"),
+            "log_path": state.get("log_path"),
+            "error": state.get("error"),
+        })
+    return {"counts": activity["counts"], "agents": sorted(catalog.values(), key=lambda item: (item["department"], item["name"]))}
 
 
 @app.get("/api/logs")
