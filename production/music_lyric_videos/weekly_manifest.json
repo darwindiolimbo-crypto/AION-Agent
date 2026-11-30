@@ -2,12 +2,13 @@
   "week_key": "2026-W49",
   "entries": [
     {
-      "territory": "philippines",
+      "territory": "global",
+      "chart": "Billboard Global 200",
       "rank": 1,
-      "artist": "SHEAN",
-      "title": "ako ang bagyo",
+      "artist": "Karol G With Judeline & rusowsky",
+      "title": "BbY WOW",
       "chart_week": "2026-11-28",
-      "source_url": "https://billboardphilippines.com/chart/top-philippine-songs/11-28-2026/",
+      "source_url": "https://ca.billboard.com/charts/billboard-global-200/2026-11-28",
       "rights": {
         "master": {
           "status": "BLOCKED_RIGHTS_PENDING_LICENSE"
@@ -22,11 +23,132 @@
     },
     {
       "territory": "global",
-      "rank": 1,
-      "artist": "Karol G With Judeline & rusowsky",
-      "title": "BbY WOW",
+      "chart": "Billboard Global 200",
+      "rank": 2,
+      "artist": "Ashe",
+      "title": "Stop The Wedding!",
       "chart_week": "2026-11-28",
       "source_url": "https://ca.billboard.com/charts/billboard-global-200/2026-11-28",
+      "rights": {
+        "master": {
+          "status": "BLOCKED_RIGHTS_PENDING_LICENSE"
+        },
+        "composition": {
+          "status": "BLOCKED_RIGHTS_PENDING_LICENSE"
+        }
+      },
+      "audio_file": "",
+      "lyrics_file": "",
+      "background_file": ""
+    },
+    {
+      "territory": "global",
+      "chart": "Billboard Global 200",
+      "rank": 3,
+      "artist": "Tate McRae",
+      "title": "Housewife",
+      "chart_week": "2026-11-28",
+      "source_url": "https://ca.billboard.com/charts/billboard-global-200/2026-11-28",
+      "rights": {
+        "master": {
+          "status": "BLOCKED_RIGHTS_PENDING_LICENSE"
+        },
+        "composition": {
+          "status": "BLOCKED_RIGHTS_PENDING_LICENSE"
+        }
+      },
+      "audio_file": "",
+      "lyrics_file": "",
+      "background_file": ""
+    },
+    {
+      "territory": "global",
+      "chart": "Billboard Global 200",
+      "rank": 4,
+      "artist": "Wham!",
+      "title": "Last Christmas",
+      "chart_week": "2026-11-28",
+      "source_url": "https://ca.billboard.com/charts/billboard-global-200/2026-11-28",
+      "rights": {
+        "master": {
+          "status": "BLOCKED_RIGHTS_PENDING_LICENSE"
+        },
+        "composition": {
+          "status": "BLOCKED_RIGHTS_PENDING_LICENSE"
+        }
+      },
+      "audio_file": "",
+      "lyrics_file": "",
+      "background_file": ""
+    },
+    {
+      "territory": "philippines",
+      "chart": "Billboard Philippines Hot 100",
+      "rank": 1,
+      "artist": "SHEAN",
+      "title": "ako ang bagyo",
+      "chart_week": "2026-11-28",
+      "source_url": "https://billboardphilippines.com/chart/philippines-hot-100/11-28-2026/",
+      "rights": {
+        "master": {
+          "status": "BLOCKED_RIGHTS_PENDING_LICENSE"
+        },
+        "composition": {
+          "status": "BLOCKED_RIGHTS_PENDING_LICENSE"
+        }
+      },
+      "audio_file": "",
+      "lyrics_file": "",
+      "background_file": ""
+    },
+    {
+      "territory": "philippines",
+      "chart": "Billboard Philippines Hot 100",
+      "rank": 2,
+      "artist": "Mariah Deborah",
+      "title": "Na Para Bang",
+      "chart_week": "2026-11-28",
+      "source_url": "https://billboardphilippines.com/chart/philippines-hot-100/11-28-2026/",
+      "rights": {
+        "master": {
+          "status": "BLOCKED_RIGHTS_PENDING_LICENSE"
+        },
+        "composition": {
+          "status": "BLOCKED_RIGHTS_PENDING_LICENSE"
+        }
+      },
+      "audio_file": "",
+      "lyrics_file": "",
+      "background_file": ""
+    },
+    {
+      "territory": "philippines",
+      "chart": "Billboard Philippines Hot 100",
+      "rank": 3,
+      "artist": "GEHLEE",
+      "title": "Closer",
+      "chart_week": "2026-11-28",
+      "source_url": "https://billboardphilippines.com/chart/philippines-hot-100/11-28-2026/",
+      "rights": {
+        "master": {
+          "status": "BLOCKED_RIGHTS_PENDING_LICENSE"
+        },
+        "composition": {
+          "status": "BLOCKED_RIGHTS_PENDING_LICENSE"
+        }
+      },
+      "audio_file": "",
+      "lyrics_file": "",
+      "background_file": ""
+    },
+    {
+      "territory": "philippines",
+      "chart": "Billboard Philippines Hot 100",
+      "rank": 4,
+      "artist": "RAPROJECT SIX & MADAM SAUCE",
+      "title": "Baby 123",
+      "chart_week": "2026-11-28",
+      "source_url": "https://billboardphilippines.com/chart/philippines-hot-100/11-28-2026/",
       "rights": {
         "master": {
           "status": "BLOCKED_RIGHTS_PENDING_LICENSE"

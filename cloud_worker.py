@@ -861,6 +861,15 @@ def make_prompt(task_id, description, task=None, growth_team_context=''):
     output_contract = ""
     if task.get("assignment_key", "").startswith("koalatv-story-room-"):
         output_contract = """Return exactly one valid JSON object and no Markdown. Keys: week_key, episodes. episodes must contain exactly 14 unique episode objects with title, prop, lesson, scenes. prop must be one of banana, hat, bubbles, strawberry, shoes, paper-plane, shadow, paint, flags, pancake, umbrella, book, scarecrow-hat, kite, sock-puppet. Each scenes array must contain exactly four objects with non-empty setting, action, narration, sound_cue. Any missing field or duplicate title means the task is incomplete."""
+    music_boundary = ""
+    if task.get("department") == "weekly_music":
+        music_boundary = """WEEKLY MUSIC EXECUTION BOUNDARY:
+- This is a text-only Gemini specialist cycle. Use only chart facts and license/asset evidence explicitly present in the task, manifest, or retrieved durable memory.
+- Do not claim you browsed the web, contacted rights holders, acquired audio/lyrics/artwork, verified a license, rendered a video, reviewed a final MP4, or uploaded anything.
+- For each track, list the exact evidence required for master recording, composition, lyrics/synchronization, artwork, derivative edits, territory, term and monetization. Missing or unverifiable evidence = BLOCKED_RIGHTS_PENDING_LICENSE.
+- Return a concrete handoff for the dedicated renderer, with no fabricated file paths, hashes, approvals or upload IDs. Do not change a blocked rights status to cleared.
+- The dedicated renderer is separate; Publisher alone may upload after all gates pass.
+"""
     supervisor_context = load_supervisor_context(task)
     retrieved_memory = memory_context(str(task_id) + " " + str(task.get("department", "")) + " " + description + " " + " ".join(agents), limit=8)
     return f"""AION CLOUD WORKER — TASK #{task_id}
@@ -882,6 +891,8 @@ LATEST SAME-CYCLE GROWTH TEAM OUTPUTS (Account Manager only):
 
 TASK:
 {description}
+
+{music_boundary}
 
 REQUIRED OUTPUT CONTRACT:
 {output_contract or "Follow the task's requested format exactly."}
@@ -1194,7 +1205,6 @@ def main():
         (
             t for t in tasks
             if t.get("status") == "pending"
-            and t.get("department") != "weekly_music"
             and (task_filter is None or int(t.get("id", 0)) in task_filter)
             and (excluded_task_ids is None or int(t.get("id", 0)) not in excluded_task_ids)
         ),
@@ -1209,7 +1219,7 @@ def main():
     if excluded_task_ids is not None:
         print("AION: task exclusion active: " + ", ".join(str(i) for i in sorted(excluded_task_ids)))
     if music_pending:
-        print("AION: weekly_music tasks remain excluded from this text-only worker. The dedicated renderer is .github/workflows/weekly-music-render.yml and uses scripts/music_lyric_video_pipeline.py --render after rights-cleared entries are added to production/music_lyric_videos/weekly_manifest.json. This text worker cannot fetch/render media; Task #4 remains pending until actual MP4s, independent approvals and Publisher receipts exist. Do not claim a render, review or upload from text-only output.")
+        print("AION: dispatching weekly_music specialists for chart research, rights-evidence assessment and creative/production planning. This text worker cannot acquire media, verify external licenses, render or upload. Missing master/composition/synchronization/artwork permissions must remain BLOCKED_RIGHTS. Actual rendering remains isolated in .github/workflows/weekly-music-render.yml and scripts/music_lyric_video_pipeline.py --render; Publisher release gates remain mandatory.")
     if not pending:
         print("AION: no text-only tasks queued; no AI request made.")
         return

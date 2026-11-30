@@ -124,3 +124,15 @@ Audio distortion is a P0 release defect. A successful render command or an audio
 - On any audio/video defect, reject the artifact, preserve its hash and diagnostics, fix the stems/source/edit, rerender, recompute all hashes and repeat every affected check and review. Never upload the defective artifact or reuse its approvals.
 
 The exact Termux/FFmpeg diagnostic and encoding commands, expected targets, failure example and code implementation checklist are in `memory/KOALATV_AUDIO_VIDEO_QC_RUNBOOK.md`. All departments and scheduled workflows must read both this policy and the runbook before production/review/publishing. The runbook supplements and does not weaken the fail-closed release gate in Section 9.
+
+
+## 8. Owner episode-number reset — 2026-12-01 (supersedes conflicting Episode 3 restriction)
+
+The owner's latest explicit direction establishes **Episode 4 as the current active KoalaTV production**. The next story titled **“Koala and Bees” is Episode 5**. Continue sequentially from Episode 5 thereafter. This section supersedes any older instruction in this file or task records that says not to create Episodes 4, 5 or 6, or that incorrectly treats the current production position as Episode 3. The four parts of the former Episode 3 “The Honey Heist” remain one historical episode; they are not episodes 1–4.
+
+- Active dispatch: Episode 4 only, using the existing Episode 4 brief and assets. Brain/Memory must recover and cite that exact brief before prompts; do not invent or overwrite it if missing.
+- Next queue: Episode 5 — “Koala and Bees”. Preserve it as a separate episode identity and do not start it as Episode 4.
+- Clear obsolete Episode 1–4 production work from active dispatch only when it is complete or superseded; preserve all historical task records, manifests, upload IDs, reports and hashes. Do not delete or rewrite release history.
+- **Exception: Episode 2 failed-release remediation remains an open P0 incident.** Do not clear, close, or suppress it merely as part of episode renumbering. Preserve original defective upload IDs and evidence, stop promotion, and continue its remediation/release gates independently.
+- Do not mark any episode complete or released without actual artifacts, full encoded playback/listening, QC, independent hash-bound approvals and verified YouTube visibility. Publisher gates remain mandatory.
+- Gemini remains the sole reasoning brain; specialist agents own their deliverables and must use memory-first handoffs. Free-first; no paid provider charges.
