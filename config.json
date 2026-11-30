@@ -4,5 +4,6 @@
   "heartbeat_seconds": 30,
   "max_tasks": 5,
   "auto_restart": true,
-  "require_approval_for_shell": true
+  "require_approval_for_shell": true,
+  "aion_local_worker_enabled": true
 }
