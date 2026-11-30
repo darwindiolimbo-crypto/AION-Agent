@@ -475,7 +475,7 @@ def process_growth_team_task(task):
     partial_roles = 0
     outreach_status = {
         "status": "not_run",
-        "prospects_verified": 0,
+        "prospects_with_verified_contact_route": 0,
         "drafts_queued": 0,
         "reason": "Creator Partnerships Agent not assigned.",
     }
@@ -503,10 +503,10 @@ def process_growth_team_task(task):
                 "missing_requirements": missing_requirements,
             })
             missing_text = (
-                "\\n\\n**Missing output requirements:** " + "; ".join(missing_requirements)
+                "\n\n**Missing output requirements:** " + "; ".join(missing_requirements)
                 if missing_requirements else ""
             )
-            agent_outputs.append(f"## {agent_id}\\n\\n**Run status:** {role_status}{missing_text}\\n\\n{result.strip()}")
+            agent_outputs.append(f"## {agent_id}\n\n**Run status:** {role_status}{missing_text}\n\n{result.strip()}")
             successful += 1
             print(f"AION: specialist deliverable received: {agent_id}", flush=True)
         except Exception as error:
@@ -559,13 +559,13 @@ No public post, upload, publication, moderation, account change or email may be 
         "# Independent Growth Team Report — Task #34\n\n"
         f"**Specialist calls completed:** {successful}/{len(agent_outputs)}; READY: {ready_roles}; PARTIAL: {partial_roles}\n\n"
         f"**Brain synthesis status:** {synthesis_status}\n\n"
-        "**Role acceptance scorecard:**\\n"
-        + "\\n".join(
+        "**Role acceptance scorecard:**\n"
+        + "\n".join(
             f"- {entry['agent']}: {entry['status']}"
             + (f" — missing: {', '.join(entry['missing_requirements'])}" if entry["missing_requirements"] else "")
             for entry in role_scorecard
         )
-        + "\\n\\n"
+        + "\n\n"
         f"**Primary objective:** 15,000 genuine views in 30 days (500/day average)\n\n"
         f"**Outreach queue:** {json.dumps(outreach_status, ensure_ascii=False)}\n\n"
         "## Specialist outputs\n\n" + team_evidence +
