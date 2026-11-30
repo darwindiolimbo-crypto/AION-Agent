@@ -18,7 +18,7 @@ from fastapi.security import HTTPBasic, HTTPBasicCredentials
 from pydantic import BaseModel, Field
 
 from modules.brain import router as brain
-from modules.brain.memory import load as memory_load, save as memory_save
+from modules.brain.memory import (load as memory_load, save as memory_save, remember as memory_remember, recall as memory_recall, context_for as memory_context)
 from modules.departments.manager import DEPARTMENTS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -111,6 +111,11 @@ class ChatRequest(BaseModel):
     provider: str = Field(default="auto", pattern="^(auto|groq|gemini|openai)$")
 
 
+class MemoryCreate(BaseModel):
+    content: str = Field(min_length=3, max_length=2000)
+    category: str = Field(default="general", max_length=80)
+
+
 class ApprovalDecision(BaseModel):
     decision: str = Field(pattern="^(approved|rejected)$")
     note: str = Field(default="", max_length=2000)
@@ -145,10 +150,7 @@ def api_status(_: str = Depends(require_auth)):
     for task in tasks:
         key = str(task.get("status", "unknown"))
         counts[key] = counts.get(key, 0) + 1
-    providers = {
-        name: {"configured": brain.configured(name)}
-        for name in brain.PROVIDERS if name != "auto"
-    }
+    providers = brain.provider_status()
     return {
         "agent": "AION",
         "workplace": "online",
@@ -361,13 +363,36 @@ def api_chat(payload: ChatRequest, _: str = Depends(require_auth)):
     history = memory_load(12)
     memory_save("user", payload.message, provider)
     try:
-        response = brain.ask(payload.message, provider=provider, history=history)
+        recalled = memory_context(payload.message, limit=6)
+        prompt = (recalled + "\n\n" if recalled else "") + "CURRENT USER MESSAGE:\n" + payload.message
+        result = brain.ask_with_metadata(prompt, provider=provider, history=history)
+        response = result["text"]
         if not response:
             raise RuntimeError("The AI provider returned an empty response.")
-        memory_save("assistant", response, provider)
-        return {"provider": provider, "response": response}
+        memory_save("assistant", response, result["provider"])
+        return {
+            "provider": result["provider"],
+            "model": result["model"],
+            "request_id": result.get("request_id"),
+            "latency_ms": result.get("latency_ms"),
+            "response": response,
+        }
     except Exception as error:
         raise HTTPException(502, f"AION could not complete the AI request: {error}")
+
+
+@app.get("/api/memory")
+def api_memory(query: str = "", _: str = Depends(require_auth)):
+    return {"items": memory_recall(query, limit=20)}
+
+
+@app.post("/api/memory", status_code=201)
+def create_memory(payload: MemoryCreate, _: str = Depends(require_auth)):
+    try:
+        item = memory_remember(payload.content, source="workplace_user_approved", category=payload.category)
+    except ValueError as error:
+        raise HTTPException(400, str(error))
+    return {"saved": True, "memory": item}
 
 
 @app.get("/api/health")
