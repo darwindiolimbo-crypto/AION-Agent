@@ -1,7 +1,7 @@
 {
   "research_date": "2026-11-30",
   "status": "source_researched_candidate_pool_uncontacted",
-  "note": "Candidates are sourced from official creator/studio sites or official YouTube channel/video descriptions. None have been contacted and no placement is promised. The daily worker must fetch and verify each contact source again before queueing a draft. Prioritize smaller reciprocal-fit creators before commercial studios.",
+  "note": "Official pages/channel descriptions show a public collaboration/business route. Prospects remain uncontacted; no placement is promised. Daily task must re-fetch the exact source URL, verify current email/contact wording and audience fit, then draft one-to-one outreach. Prioritize independent reciprocal-fit creators and small studios; major studios/networks remain low-probability stretch leads.",
   "prospects": [
     {
       "id": "thinkplay_media",
@@ -17,6 +17,19 @@
       "status": "uncontacted"
     },
     {
+      "id": "happytales_time",
+      "name": "HappyTalesTime — Solly & Whooly",
+      "type": "independent_preschool_animation_channel",
+      "official_source_url": "https://www.youtube.com/channel/UC1vUNxBbR6WszQiPtLkjHhA",
+      "public_business_email": "hello@happytalesstudio.com",
+      "contact_method": "public_business_email",
+      "contact_source_url": "https://www.youtube.com/channel/UC1vUNxBbR6WszQiPtLkjHhA",
+      "evidence_excerpt": "Official YouTube channel description identifies original preschool stories starring Solly & Whooly and explicitly lists hello@happytalesstudio.com for business enquiries.",
+      "fit_reason": "Very close preschool-story audience with an independent creator; a reciprocal creator feature or Shorts collaboration is a practical test, subject to exact story fit.",
+      "priority_score": 95,
+      "status": "uncontacted"
+    },
+    {
       "id": "animated_works_studio",
       "name": "Animated Works Studio",
       "type": "small_children_family_animation_studio",
@@ -27,6 +40,19 @@
       "evidence_excerpt": "The official site describes the studio as small, started in 2025, making gentle animation and playful learning for children and grown-ups, and explicitly invites collaborations at hello@animatedworksstudio.com.",
       "fit_reason": "Very close format and family audience; a reciprocal one-time creator feature or Shorts swap is a realistic, low-friction ask to test.",
       "priority_score": 94,
+      "status": "uncontacted"
+    },
+    {
+      "id": "hoppy_smile",
+      "name": "Hoppy Smile",
+      "type": "family_safety_education_animation_channel",
+      "official_source_url": "https://www.youtube.com/@hoppysmile",
+      "public_business_email": "info@hoppysmile.com",
+      "contact_method": "public_business_email",
+      "contact_source_url": "https://www.youtube.com/watch?v=uiTZxXS10nM",
+      "evidence_excerpt": "The creator's official video description states the channel makes safety-education songs and explicitly lists info@hoppysmile.com for business inquiries; it invites collaborations with creators sharing its child-safety mission.",
+      "fit_reason": "Strong family/animation audience and an explicit creator-collaboration invitation. Pitch only a KoalaTV episode with a compatible positive safety or everyday-life lesson; avoid generic promotion.",
+      "priority_score": 93,
       "status": "uncontacted"
     },
     {
@@ -83,6 +109,19 @@
       "evidence_excerpt": "The creator's official video description explicitly labels eLLcartoonsBusiness@gmail.com for business inquiries only; the creator makes original animated storytime content and publicly discusses parenting.",
       "fit_reason": "Potential adult parent and animation-fan crossover; use a parent-facing angle and be transparent that KoalaTV is Made for Kids. Lower direct preschool fit than animation-first prospects.",
       "priority_score": 72,
+      "status": "uncontacted"
+    },
+    {
+      "id": "zinkia_network",
+      "name": "Zinkia Network",
+      "type": "children_animation_youtube_distribution_network",
+      "official_source_url": "https://www.zinkia.com/en/projects/zinkia-network",
+      "public_business_email": "ddigital@zinkia.com",
+      "contact_method": "public_business_email",
+      "contact_source_url": "https://www.zinkia.com/en/projects/zinkia-network",
+      "evidence_excerpt": "The official Zinkia Network page says it partners with channels/content owners and offers YouTube audience-growth strategy, distribution, channel optimization and digital rights management; it publishes ddigital@zinkia.com.",
+      "fit_reason": "A potential distribution/network route rather than a simple free share. Ask whether a small channel can enter a no-cost discovery or content-owner discussion; classify as low-probability strategic, not guaranteed placement.",
+      "priority_score": 58,
       "status": "uncontacted"
     },
     {
