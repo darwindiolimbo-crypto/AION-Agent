@@ -114,7 +114,7 @@ def run(queue_path=DEFAULT_QUEUE):
     for release in releases:
         key = release_key(release)
         prior = next((event for event in events if event.get("idempotency_key") == key), None)
-        if prior:
+        if prior and prior.get("status") != "blocked":
             outcomes.append({
                 "idempotency_key": key,
                 "status": "SKIPPED_ALREADY_RECORDED",
@@ -123,7 +123,7 @@ def run(queue_path=DEFAULT_QUEUE):
             })
             continue
 
-        event = {
+        event = prior if prior else {
             "idempotency_key": key,
             "chart_week": release.get("chart_week"),
             "territory": release.get("territory"),
@@ -133,7 +133,10 @@ def run(queue_path=DEFAULT_QUEUE):
             "status": "preflight",
             "checked_at": utc_now(),
         }
-        events.append(event)
+        if prior is None:
+            events.append(event)
+        else:
+            event.update({"status": "preflight", "error": None, "checked_at": utc_now()})
         try:
             if release.get("release_authorized") is not True:
                 raise ValueError("release_authorized must be true after all required gates pass.")
