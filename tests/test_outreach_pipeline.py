@@ -97,6 +97,20 @@ class OutreachPipelineTests(unittest.TestCase):
             self.assertEqual(len(queue["collaboration_invites"]), 3)
             self.assertTrue(all(item["status"] == "pending_studio_approval" for item in queue["collaboration_invites"]))
             self.assertTrue(all(item["invited_at"] is None for item in queue["collaboration_invites"]))
+            self.assertEqual(status["new_unique_prospects_added"], 5)
+
+            with patch.object(cloud_worker, "VERIFIED_PROMO_VIDEOS", catalog), \
+                 patch.object(cloud_worker, "COLLAB_CANDIDATES", candidate_cache), \
+                 patch.object(cloud_worker, "OUTREACH_QUEUE", queue_path), \
+                 patch.object(cloud_worker, "verify_partner_contact_source", return_value=(True, "official source verified")):
+                repeat_status = cloud_worker.save_creator_outreach_queue(payload)
+            repeated_queue = json.loads(queue_path.read_text(encoding="utf-8"))
+            self.assertEqual(repeat_status["new_unique_prospects_added"], 0)
+            self.assertEqual(repeat_status["drafts_queued"], 0)
+            self.assertEqual(repeat_status["collaboration_invites_queued"], 0)
+            self.assertEqual(len(repeated_queue["prospects"]), 5)
+            self.assertEqual(len(repeated_queue["drafts"]), 3)
+            self.assertEqual(len(repeated_queue["collaboration_invites"]), 3)
 
     def test_draft_for_nonpublic_or_unknown_video_is_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
