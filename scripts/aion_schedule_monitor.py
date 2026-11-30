@@ -10,6 +10,11 @@ import urllib.request
 from urllib.parse import urlencode
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from zoneinfo import ZoneInfo
 
 from modules.agent_ops import record_agent_event
