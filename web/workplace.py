@@ -7,6 +7,7 @@ import hmac
 import json
 import os
 import threading
+from contextlib import redirect_stdout, redirect_stderr
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
@@ -26,6 +27,14 @@ LOG_FILE = ROOT / "logs" / "agent.log"
 APPROVAL_FILE = ROOT / "data" / "web_approval_decisions.json"
 INDEX_FILE = Path(__file__).with_name("index.html")
 LOCK = threading.RLock()
+WORKER_STATE_LOCK = threading.Lock()
+WORKER_THREAD = None
+WORKER_STATE = {
+    "status": "idle",
+    "started_at": None,
+    "finished_at": None,
+    "error": None,
+}
 
 app = FastAPI(
     title="AION Workplace API",
@@ -99,7 +108,7 @@ class TaskStatus(BaseModel):
 
 class ChatRequest(BaseModel):
     message: str = Field(min_length=1, max_length=12000)
-    provider: str = Field(default="auto", pattern="^(auto|groq|openrouter|gemini|openai)$")
+    provider: str = Field(default="auto", pattern="^(auto|groq|gemini|openai)$")
 
 
 class ApprovalDecision(BaseModel):
@@ -149,7 +158,84 @@ def api_status(_: str = Depends(require_auth)):
         "providers": providers,
         "free_only_mode": os.getenv("AION_ALLOW_PAID", "false").lower()
             not in ("1", "true", "yes", "on"),
+        "worker": worker_snapshot(),
     }
+
+
+def worker_snapshot():
+    with WORKER_STATE_LOCK:
+        return dict(WORKER_STATE)
+
+
+def run_worker_batch():
+    global WORKER_STATE
+    started = now()
+    with WORKER_STATE_LOCK:
+        WORKER_STATE.update({
+            "status": "running",
+            "started_at": started,
+            "finished_at": None,
+            "error": None,
+        })
+    try:
+        LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
+        with LOG_FILE.open("a", encoding="utf-8") as log:
+            log.write(f"\\n[{started}] AION local worker batch started.\\n")
+            log.flush()
+            with redirect_stdout(log), redirect_stderr(log):
+                from cloud_worker import main as cloud_worker_main
+                cloud_worker_main()
+            log.write(f"\\n[{now()}] AION local worker batch finished.\\n")
+    except Exception as error:
+        message = f"{type(error).__name__}: {str(error)[:700]}"
+        try:
+            with LOG_FILE.open("a", encoding="utf-8") as log:
+                log.write(f"\\n[{now()}] WORKER ERROR: {message}\\n")
+        except OSError:
+            pass
+        with WORKER_STATE_LOCK:
+            WORKER_STATE["status"] = "error"
+            WORKER_STATE["error"] = message
+    else:
+        with WORKER_STATE_LOCK:
+            WORKER_STATE["status"] = "idle"
+    finally:
+        with WORKER_STATE_LOCK:
+            WORKER_STATE["finished_at"] = now()
+
+
+@app.get("/api/worker")
+def api_worker(_: str = Depends(require_auth)):
+    return worker_snapshot()
+
+
+@app.post("/api/worker/start", status_code=202)
+def start_worker(_: str = Depends(require_auth)):
+    global WORKER_THREAD
+    if not any(brain.configured(name) for name in ("groq", "gemini")):
+        raise HTTPException(
+            503,
+            "No free AI provider is configured. Configure Groq or Gemini before starting workers.",
+        )
+    with WORKER_STATE_LOCK:
+        if WORKER_THREAD is not None and WORKER_THREAD.is_alive():
+            return {"started": False, "worker": dict(WORKER_STATE)}
+        os.environ["AION_ALLOW_PAID"] = "false"
+        os.environ.pop("AION_TASK_IDS", None)
+        os.environ["AION_EXCLUDE_TASK_IDS"] = "5,34"
+        WORKER_STATE.update({
+            "status": "running",
+            "started_at": now(),
+            "finished_at": None,
+            "error": None,
+        })
+        WORKER_THREAD = threading.Thread(
+            target=run_worker_batch,
+            name="aion-local-worker",
+            daemon=True,
+        )
+        WORKER_THREAD.start()
+    return {"started": True, "worker": worker_snapshot()}
 
 
 @app.get("/api/tasks")
