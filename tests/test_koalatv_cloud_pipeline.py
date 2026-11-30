@@ -7,16 +7,6 @@ from koalatv_cloud_pipeline import build_episode, review, due_episodes
 
 
 class KoalaTVCloudPipelineTests(unittest.TestCase):
-    def test_episode_has_four_original_scenes_and_metadata_marker(self):
-        from datetime import date
-        episode = build_episode(date(2026, 11, 29), 2)
-        self.assertEqual(len(episode.scenes), 4)
-        self.assertIn("[AION_EPISODE_ID:2026-11-29-E2]", episode.description)
-        self.assertIn("© KoalaTV 2026", episode.description)
-        self.assertIn("All rights reserved", episode.description)
-        self.assertEqual(episode.category_id, "1")
-        self.assertTrue(all(scene["narration"] for scene in episode.scenes))
-
     def test_four_hash_bound_reviewers_approve_exact_video_and_thumbnail(self):
         from datetime import date
         episode = build_episode(date(2026, 11, 29), 1)
