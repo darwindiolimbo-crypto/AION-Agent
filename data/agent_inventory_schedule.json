@@ -122,6 +122,14 @@
       "task": "Daily: verify 5 adult-facing partner prospects, prepare 3 individualized email drafts and up to 3 YouTube Studio collaboration handoffs from the current public-channel candidate cache; use only verified public KoalaTV videos. Log drafts as pending_approval or pending_studio_approval; report actual sends, acceptances and referral views separately.",
       "deliverable": "Source-verified prospect pool, 3 approval-ready emails, up to 3 Studio collaboration handoffs, and funnel/status counts",
       "queue_task_id": 34
+    },
+    {
+      "id": "aion_schedule_monitor",
+      "title": "AION Schedule Monitor",
+      "schedule": "hourly; rolling 24-hour lookback and 24-hour lookahead",
+      "task": "Check every registered schedule, identify tasks that remain pending or failed, inspect GitHub Actions run states, assign each finding to its responsible agent, and publish an evidence-based hourly report.",
+      "deliverable": "reports/aion_schedule_monitor_latest.md and reports/aion_schedule_monitor_latest.json",
+      "queue_task_id": null
     }
   ],
   "daily_cycle": {
@@ -157,5 +165,24 @@
     "Do not fabricate analytics; report data access blockers clearly",
     "Views are not unique viewers; keep metrics separate",
     "Publisher and content quality/child safety gates remain mandatory"
-  ]
+  ],
+  "supervision": {
+    "cadence": "hourly",
+    "agent_id": "aion_schedule_monitor",
+    "workflow": ".github/workflows/aion-cloud-worker.yml",
+    "window_hours": 24,
+    "window_mode": "rolling lookback of 24 hours plus lookahead of the next 24 hours",
+    "checks": [
+      "scheduled agent/workflow events due in next 24 hours",
+      "tasks still pending, failed, blocked or in progress",
+      "GitHub Actions runs created in the previous 24 hours"
+    ],
+    "reports": [
+      "reports/aion_schedule_monitor_latest.md",
+      "reports/aion_schedule_monitor_latest.json",
+      "reports/agent_execution_ledger.jsonl"
+    ],
+    "provider_policy": "free-first Gemini then Groq through modules.brain.router; deterministic evidence scan remains available when no free provider is configured",
+    "guardrail": "monitor reports and assigns responsibility; it does not rerun workflows or mutate task state"
+  }
 }
