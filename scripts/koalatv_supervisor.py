@@ -183,7 +183,6 @@ def main():
         from modules.departments.youtube_ops import (
             channel_summary, recent_uploads, verify_public_video,
             growth_analytics_bundle, video_retention_report,
-            draft_video_suggestion_comment, list_video_comments,
         )
         channel_items = channel_summary("youtube_account_manager")
         if not channel_items:
@@ -363,25 +362,14 @@ def main():
             "## Account Manager actions",
             "",
             "- Completed by this audit: read channel statistics, scan recent uploads, verify due releases, and retrieve analytics where authorized.",
-            "- Main objective: increase genuine unique viewers, returning viewers, subscribers, likes, shares and watch time; measure actual results, never promise a guaranteed growth rate.",
-            "- Segment content strategy for existing/subscribed viewers and new/non-subscribed audiences using available Analytics, search intent, retention and traffic-source evidence. We cannot force YouTube to recommend a video.",
-            "- Track views, watch time, average view duration, subscriber gains/losses, likes, shares, comments and traffic sources; report missing metrics instead of inventing them.",
-            "- Draft next-video suggestion requests for each verified upload. Draft-only Community posts, support requests and collaboration messages; public comments and outreach are not sent automatically.",
-            "- Support route: new/small channels should use YouTube Help Community, Send feedback or @TeamYouTube; Creator Support chat is eligibility-limited. Use the YouTube API Issue Tracker only for API-specific technical issues. No unsolicited mass email or invented support address.",
+            "- Primary objective: 15,000 genuine YouTube views in 30 days; views are the target, and unique viewers/subscribers/watch time/retention are separate supporting metrics.",
+            "- Use the saved 30-day campaign counter delta and pace calculation above. Do not use lifetime views as campaign views or promise a growth rate.",
+            "- Segment discovery by verified traffic sources and subscribedStatus; identify one acquisition opportunity and one retention issue from measured evidence.",
+            "- Made-for-Kids restrictions apply: do not rely on video comments, cards, end screens or channel posts when the channel/video audience setting disables them.",
+            "- Draft next-video requests and collaboration pitches for adult parents, educators and creators through verified public business contacts; drafts only, no messages sent.",
+            "- Use the Creator Collaborations feature for up to 10 eligible collaborators when the channel/video and owner approval permit it. Use Shorts Related Video links to route a teaser to the public full episode where eligible.",
+            "- Support requests must use official Help Community/Send feedback routes; do not invent a support email or send unsolicited mass email.",
         ]
-        for item in verified:
-            lines.append(f"- Suggestion draft for {item['episode_id']}: {draft_video_suggestion_comment(item['episode_id'])}")
-        if uploads:
-            lines += ["", "## Comment-care audit", ""]
-            for item in uploads[:3]:
-                video_id = item.get("contentDetails", {}).get("videoId")
-                if not video_id:
-                    continue
-                try:
-                    comments = list_video_comments(video_id, "youtube_account_manager", 30)
-                    lines.append(f"- {video_id}: read {len(comments)} recent top-level comments; no moderation action taken.")
-                except Exception as exc:
-                    lines.append(f"- {video_id}: comment read unavailable ({type(exc).__name__}).")
 
         dispatch = None
         if missing:
