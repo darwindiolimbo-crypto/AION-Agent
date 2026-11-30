@@ -7,6 +7,7 @@ work complete; it writes evidence-based findings to each task's handoff log.
 from __future__ import annotations
 
 import json
+import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -54,6 +55,28 @@ def evidence_for_task(task):
     return "\n\n---\n\n".join(pieces)[:10000]
 
 
+def report_is_in_window(task, window_start_local):
+    report = task.get("report")
+    if not report:
+        return False
+    path = ROOT / str(report)
+    if not path.is_file():
+        return False
+    content = path.read_text(encoding="utf-8", errors="replace")
+    match = re.search(r"^\\*\\*Generated:\\*\\*\\s*(.+)$", content, flags=re.MULTILINE)
+    if not match:
+        match = re.search(r"^[-*]\\s*Generated:\\s*(.+)$", content, flags=re.MULTILINE)
+    if not match:
+        return False
+    try:
+        stamp = datetime.fromisoformat(match.group(1).strip().replace("Z", "+00:00"))
+        if stamp.tzinfo is None:
+            stamp = stamp.replace(tzinfo=timezone.utc)
+        return stamp.astimezone(TZ) >= window_start_local
+    except ValueError:
+        return False
+
+
 def main():
     if not configured("gemini"):
         raise RuntimeError("Task completion audit blocked: GEMINI_API_KEY is not configured.")
@@ -76,7 +99,8 @@ def main():
                 in_window = parsed.astimezone(TZ) >= window_start_local
             except ValueError:
                 pass
-        if in_window or task.get("status") in {"pending", "in_progress", "failed", "review_required"}:
+        if (in_window or report_is_in_window(task, window_start_local)
+                or task.get("status") in {"pending", "in_progress", "failed", "failed_release", "review_required"}):
             selected.append(task)
 
     payload = []
@@ -96,8 +120,8 @@ def main():
             "agent_cycle_complete": task.get("agent_cycle_complete"),
             "last_error": task.get("last_error"),
             "report": task.get("report"),
-            "evidence": evidence_for_task(task),
-            "description": str(task.get("description", ""))[:4500],
+            "evidence": evidence_for_task(task)[:3000],
+            "description": str(task.get("description", ""))[:1800],
         })
 
     prompt = f"""
@@ -135,7 +159,7 @@ Prioritize P0 tasks and safety/release blockers. Do not claim public actions, up
 publishing, account changes, or approvals without explicit evidence.
 
 TASKS AND THEIR ACTUAL REPORT/AGENT LOG EVIDENCE:
-{json.dumps(payload, ensure_ascii=False)[:42000]}
+{json.dumps(payload, ensure_ascii=False)[:120000]}
 """
     receipt = ask_with_metadata(prompt, provider="auto", history=[])
     raw = str(receipt.get("text", "")).strip()
@@ -201,6 +225,9 @@ TASKS AND THEIR ACTUAL REPORT/AGENT LOG EVIDENCE:
             reason="Independent evidence audit handed directly to responsible task agents.",
         )
         lines += [f"- Handoff written for: {', '.join(agents)}"]
+    # Persist auditor log pointers into each task so the next responsible specialist
+    # can retrieve this audit through build_handoff_context on the next worker cycle.
+    TASKS_PATH.write_text(json.dumps(tasks, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
     lines += ["", "## Cross-task blockers", ""]
     lines += [f"- {x}" for x in audit.get("cross_task_blockers", [])] or ["- None identified."]
     lines += ["", "## Priority order", "", ", ".join(str(x) for x in audit.get("priority_order", []))]
