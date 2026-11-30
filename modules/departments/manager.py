@@ -82,7 +82,8 @@ DEPARTMENTS = {
             "project_manager": "Project Manager",
             "task_coordinator": "Task Coordinator",
             "quality_reviewer": "Quality Reviewer",
-            "aion_schedule_monitor": "AION Schedule Monitor"
+            "aion_schedule_monitor": "AION Schedule Monitor",
+            "gemini_monitor": "Gemini Workflow Monitor"
         }
     }
 }
