@@ -388,7 +388,8 @@ def main():
     provider_error = None
     if configured("gemini"):
         prompt = (
-            "AION SCHEDULE MONITOR — HOURLY DUTY\n"
+            GLOBAL_AGENT_OPERATING_RULES + "\\n\\n"
+            + "AION SCHEDULE MONITOR — HOURLY DUTY\\n"
             + BOT_INSTRUCTIONS.get("aion_schedule_monitor", "Audit the rolling 24-hour schedule and task state.")
             + "\n\nReview this evidence for the next 24 hours and inspect workflow history from the previous 24 hours. "
             "Identify every due schedule, missed/overdue schedule in the previous 24 hours, pending or failed task, and failed or "
