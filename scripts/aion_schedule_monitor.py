@@ -6,6 +6,7 @@ import os
 import re
 import urllib.error
 import urllib.request
+from urllib.parse import urlencode
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -71,7 +72,7 @@ def next_weekday_occurrence(weekday_name, local_time, timezone_name, now_utc):
     return candidate.astimezone(timezone.utc)
 
 
-def collect_scheduled_events(inventory, now_utc):
+def collect_scheduled_events(inventory, now_utc, tasks=None):
     end = now_utc + timedelta(hours=WINDOW_HOURS)
     events = []
     cycle = inventory.get("daily_cycle", {})
@@ -94,6 +95,21 @@ def collect_scheduled_events(inventory, now_utc):
             due = next_weekday_occurrence(weekly.group(1), weekly.group(2), weekly.group(3), now_utc)
             if now_utc <= due <= end:
                 events.append({"name": agent.get("title", agent.get("id")), "agent_id": agent.get("id"), "due_at": due.isoformat(), "timezone": weekly.group(3)})
+
+    for task in tasks or []:
+        schedule = str(task.get("schedule", ""))
+        timezone_match = re.search(r"([A-Za-z_]+/[A-Za-z_]+)", schedule)
+        timezone_name = timezone_match.group(1) if timezone_match else "Asia/Manila"
+        daily = re.search(r"daily\\s+(\\d{1,2}:\\d{2})", schedule, re.I)
+        weekly = re.search(r"(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\\s+(\\d{1,2}:\\d{2})", schedule, re.I)
+        if daily:
+            due = next_daily_occurrence(daily.group(1), timezone_name, now_utc)
+            if now_utc <= due <= end:
+                events.append({"name": f"Task #{task.get('id')} scheduled work", "task_id": task.get("id"), "due_at": due.isoformat(), "timezone": timezone_name})
+        elif weekly:
+            due = next_weekday_occurrence(weekly.group(1), weekly.group(2), timezone_name, now_utc)
+            if now_utc <= due <= end:
+                events.append({"name": f"Task #{task.get('id')} scheduled work", "task_id": task.get("id"), "due_at": due.isoformat(), "timezone": timezone_name})
 
     for path in sorted(WORKFLOWS_DIR.glob("*.yml")):
         try:
@@ -122,7 +138,8 @@ def collect_scheduled_events(inventory, now_utc):
 def collect_workflow_runs(now_utc):
     start = (now_utc - timedelta(hours=WINDOW_HOURS)).strftime("%Y-%m-%dT%H:%M:%SZ")
     try:
-        payload = github_get(f"actions/runs?per_page=50&created=>={start}")
+        query = urlencode({"per_page": 50, "created": f">={start}"})
+        payload = github_get(f"actions/runs?{query}")
         runs = payload.get("workflow_runs", [])
         return [{
             "id": item.get("id"),
@@ -164,7 +181,7 @@ def build_snapshot(now_utc):
         "window_end": (now_utc + timedelta(hours=WINDOW_HOURS)).isoformat(),
         "workflow_history_start": (now_utc - timedelta(hours=WINDOW_HOURS)).isoformat(),
         "window_hours": WINDOW_HOURS,
-        "schedule_events_next_24h": collect_scheduled_events(inventory, now_utc),
+        "schedule_events_next_24h": collect_scheduled_events(inventory, now_utc, tasks if isinstance(tasks, list) else []),
         "pending_or_failed_tasks": active_tasks,
         "workflow_runs_last_24h": collect_workflow_runs(now_utc),
         "inventory_daily_cycle": inventory.get("daily_cycle", {}),
