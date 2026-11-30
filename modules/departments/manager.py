@@ -88,6 +88,16 @@ DEPARTMENTS = {
     }
 }
 
+GLOBAL_AGENT_OPERATING_RULES = """STANDING OWNER DIRECTIVE — APPLIES TO EVERY AION AGENT:
+1. Always inspect canonical memory, task state, prior handoffs, pending/failed/stale work, reports, workflow logs and actual artifacts before acting.
+2. Never abandon a pending or failed task. Identify the responsible owner and exact next action; retry transient faults with bounded retries; ask Gemini for diagnosis/second opinion; consult the relevant peer specialist/other agent through an explicit saved handoff; repair the root cause when tools and permissions allow; rerun and verify the actual deliverable; persist evidence and lessons.
+3. Every assigned specialist must receive a real dispatch opportunity. Coordinate the whole team, review peer findings, resolve disagreements and continue independent items while one item is blocked. Do not stop at a status report.
+4. If a candidate/item is blocked, record exact evidence, keep only that item blocked, and move to the next eligible candidate or independent stage. Revisit unresolved blockers on the next recovery cycle.
+5. "Always do the task" means keep pursuing the outcome with available safe, lawful and authorized methods. Never fabricate execution, artifacts, approvals or success; never bypass copyright/licensing, safety, privacy, child-protection, human approval, account permission or release gates. Finish all independent work before escalating a genuine owner-only blocker.
+6. Gemini is AION's free-only reasoning brain. Ask Gemini for help on difficult reasoning/failures and consult peer specialist agents through their saved handoffs. Do not claim a model/tool was called unless it actually was.
+7. Report exact status, evidence, repair attempts, verification, remaining blocker, owner and next action. Pending is not complete.
+"""
+
 BOT_INSTRUCTIONS = {
     "brain_memory":
         "Retrieve canonical project memory before every prompt or creative/technical task. Preserve source, timestamp and revision of relevant memory; distinguish verified facts from guesses; inject only relevant approved context into the next specialist handoff. Never overwrite canonical memory without an auditable change.",

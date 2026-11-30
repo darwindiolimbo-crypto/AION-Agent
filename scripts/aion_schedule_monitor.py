@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo
 
 from modules.agent_ops import record_agent_event
 from modules.brain.router import ask_with_metadata, configured
-from modules.departments.manager import BOT_INSTRUCTIONS
+from modules.departments.manager import BOT_INSTRUCTIONS, GLOBAL_AGENT_OPERATING_RULES
 from modules.brain.memory import context_for as memory_context
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -302,7 +302,8 @@ def dispatch_failed_workflow_repair(snapshot):
     task = {"id": "workflow_failure_repair"}
     failure_context = json.dumps(failed[:3], ensure_ascii=False)[:18000]
     prompt = (
-        "AION DEVELOPER / REPAIR SPECIALIST — FAILED WORKFLOW HANDOFF\n"
+        GLOBAL_AGENT_OPERATING_RULES + "\n\n"
+        + "AION DEVELOPER / REPAIR SPECIALIST — FAILED WORKFLOW HANDOFF\n"
         + BOT_INSTRUCTIONS.get("aion_developer_repair", "Diagnose failed AION workflow logs and propose a tested repair.")
         + "\n\nROLLING 24-HOUR TASK/SCHEDULE SNAPSHOT:\n"
         + json.dumps({
@@ -387,7 +388,8 @@ def main():
     provider_error = None
     if configured("gemini"):
         prompt = (
-            "AION SCHEDULE MONITOR — HOURLY DUTY\n"
+            GLOBAL_AGENT_OPERATING_RULES + "\n\n"
+            + "AION SCHEDULE MONITOR — HOURLY DUTY\\n"
             + BOT_INSTRUCTIONS.get("aion_schedule_monitor", "Audit the rolling 24-hour schedule and task state.")
             + "\n\nReview this evidence for the next 24 hours and inspect workflow history from the previous 24 hours. "
             "Identify every due schedule, missed/overdue schedule in the previous 24 hours, pending or failed task, and failed or "
