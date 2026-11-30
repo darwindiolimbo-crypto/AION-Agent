@@ -42,11 +42,9 @@ class KoalaTVCloudPipelineTests(unittest.TestCase):
                     episode.category_id, episode.tags, thumbnail_path=thumb
                 )
 
-    def test_due_schedule_catches_up_two_daily_slots(self):
-        # 20:00 Manila on Nov 29; both Nov 29 slots and previous-day slots are due.
+    def test_retired_daily_episode_slots_are_never_dispatched(self):
         due = due_episodes(datetime(2026, 11, 29, 12, 0, tzinfo=timezone.utc))
-        self.assertIn(("2026-11-29", 1), [(d.isoformat(), s) for d, s in due])
-        self.assertIn(("2026-11-29", 2), [(d.isoformat(), s) for d, s in due])
+        self.assertEqual(due, [])
 
 
 if __name__ == "__main__":
