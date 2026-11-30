@@ -104,6 +104,32 @@ def main():
         if video.get("privacy_status") == "public" and video.get("url")
     }
     now = utc_now()
+    approval_ids = {
+        item.strip()
+        for item in os.getenv("AION_APPROVED_DRAFT_IDS", "").split(",")
+        if item.strip()
+    }
+    if not approval_ids:
+        raise SystemExit("SEND BLOCKED: provide exact approved draft IDs in the manual workflow dispatch.")
+    drafts_by_id = {
+        item.get("draft_id"): item
+        for item in queue["drafts"]
+        if isinstance(item, dict) and item.get("draft_id")
+    }
+    missing_ids = approval_ids - set(drafts_by_id)
+    if missing_ids:
+        raise SystemExit("SEND BLOCKED: unknown or changed draft IDs: " + ", ".join(sorted(missing_ids)))
+    approved_by = os.getenv("AION_APPROVED_BY", "").strip()
+    if not approved_by:
+        raise SystemExit("SEND BLOCKED: workflow actor approval identity is missing.")
+    for draft_id in approval_ids:
+        item = drafts_by_id[draft_id]
+        if item.get("status") == "pending_approval":
+            item["status"] = "approved"
+            item["approved_by"] = approved_by
+            item["approved_at"] = now.isoformat()
+            item["approval_hash"] = approval_digest(item)
+
     sent_last_24h = [
         item for item in queue["drafts"]
         if item.get("status") == "sent"
@@ -121,7 +147,10 @@ def main():
     }
     remaining_daily = HARD_MAX_PER_24H - len(sent_last_24h)
     send_limit = min(HARD_MAX_PER_RUN, remaining_daily)
-    approved_items = [item for item in queue["drafts"] if item.get("status") == "approved"]
+    approved_items = [
+        item for item in queue["drafts"]
+        if item.get("status") == "approved" and item.get("draft_id") in approval_ids
+    ]
 
     eligible = []
     for item in approved_items:
