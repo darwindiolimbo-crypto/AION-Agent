@@ -26,6 +26,7 @@ TASK_FILE = ROOT / "data" / "tasks.json"
 LOG_FILE = ROOT / "logs" / "agent.log"
 APPROVAL_FILE = ROOT / "data" / "web_approval_decisions.json"
 INDEX_FILE = Path(__file__).with_name("index.html")
+CONFIG_FILE = ROOT / "config.json"
 LOCK = threading.RLock()
 WORKER_STATE_LOCK = threading.RLock()
 WORKER_THREAD = None
@@ -108,7 +109,7 @@ class TaskStatus(BaseModel):
 
 class ChatRequest(BaseModel):
     message: str = Field(min_length=1, max_length=12000)
-    provider: str = Field(default="auto", pattern="^(auto|gemini)$")
+    provider: str = Field(default="gemini", pattern="^gemini$")
 
 
 class MemoryCreate(BaseModel):
@@ -159,19 +160,30 @@ def api_status(_: str = Depends(require_auth)):
     for task in tasks:
         key = str(task.get("status", "unknown"))
         counts[key] = counts.get(key, 0) + 1
-    providers = brain.provider_status()
+    providers = {"gemini": brain.provider_status().get("gemini", {})}
+    local_enabled = local_worker_enabled()
     return {
         "agent": "AION",
         "workplace": "online",
         "time": now(),
         "task_counts": counts,
         "task_total": len(tasks),
-        "task_execution_owner": "GitHub Actions on main (local worker disabled by default)",
+        "task_execution_owner": ("AION local worker (enabled; manually started from Workplace)" if local_enabled else "GitHub Actions on main"),
+        "local_worker_enabled": local_enabled,
         "providers": providers,
         "free_only_mode": os.getenv("AION_ALLOW_PAID", "false").lower()
             not in ("1", "true", "yes", "on"),
         "worker": worker_snapshot(),
     }
+
+
+def local_worker_enabled():
+    """Read the committed config flag; an explicit environment value can override it."""
+    env_value = os.getenv("AION_LOCAL_WORKER_ENABLED")
+    if env_value is not None:
+        return env_value.strip().lower() in ("1", "true", "yes", "on")
+    config = read_json(CONFIG_FILE, {})
+    return isinstance(config, dict) and config.get("aion_local_worker_enabled") is True
 
 
 def worker_snapshot():
@@ -224,10 +236,10 @@ def api_worker(_: str = Depends(require_auth)):
 @app.post("/api/worker/start", status_code=202)
 def start_worker(_: str = Depends(require_auth)):
     global WORKER_THREAD
-    if os.getenv("AION_LOCAL_WORKER_ENABLED", "false").strip().lower() not in ("1", "true", "yes", "on"):
+    if not local_worker_enabled():
         raise HTTPException(
             409,
-            "Local task execution is disabled to protect GitHub main as the source of truth. Run the AION Cloud Worker workflow on GitHub; local worker can be enabled explicitly with AION_LOCAL_WORKER_ENABLED=true.",
+            "Local worker is disabled. Set aion_local_worker_enabled=true in config.json or AION_LOCAL_WORKER_ENABLED=true.",
         )
     if not brain.configured("gemini"):
         raise HTTPException(
@@ -374,7 +386,7 @@ def decide_approval(
 
 @app.post("/api/chat")
 def api_chat(payload: ChatRequest, _: str = Depends(require_auth)):
-    provider = payload.provider
+    provider = "gemini"
     history = memory_load(12)
     memory_save("user", payload.message, provider)
     try:
