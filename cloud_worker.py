@@ -188,7 +188,7 @@ def parse_task_id_filter(raw):
     return ids
 
 
-def make_prompt(task_id, description, task=None):
+def make_prompt(task_id, description, task=None, growth_team_context=''):
     task = task or {}
     current_utc = utc_now()
     current_manila = current_utc.astimezone(timezone(timedelta(hours=8)))
@@ -216,6 +216,9 @@ ROLE INSTRUCTIONS:
 
 LATEST VERIFIED KOALATV SUPERVISOR CONTEXT (when available):
 {supervisor_context or "No verified hourly supervisor report is available. State this as a blocker; do not invent channel metrics."}
+
+LATEST SAME-CYCLE GROWTH TEAM OUTPUTS (Account Manager only):
+{growth_team_context or "No same-cycle Task #34 specialist report is available. Mark specialist evidence unavailable; do not rely on an older report."}
 
 TASK:
 {description}
@@ -342,7 +345,12 @@ def main():
             and (task_filter is None or int(t.get("id", 0)) in task_filter)
             and (excluded_task_ids is None or int(t.get("id", 0)) not in excluded_task_ids)
         ),
-        key=lambda t: int(t.get("id", 0)),
+        key=lambda t: (
+            0 if int(t.get("id", 0)) == 34 else
+            1 if int(t.get("id", 0)) == 5 else
+            2,
+            int(t.get("id", 0)),
+        ),
     )
     if task_filter is not None:
         print("AION: task filter active: " + ", ".join(str(i) for i in sorted(task_filter)))
@@ -368,7 +376,19 @@ def main():
             if task_id == 34 and task.get("department") == "marketing":
                 result = process_growth_team_task(task)
             else:
-                result = ask(make_prompt(task_id, description, task), provider="openrouter", history=[])
+                growth_team_context = ""
+                if task_id == 5:
+                    growth_task = next((item for item in tasks if int(item.get("id", -1)) == 34), None)
+                    growth_report = growth_task.get("report") if growth_task else None
+                    if growth_report:
+                        growth_report_path = ROOT / growth_report
+                        if growth_report_path.is_file():
+                            growth_team_context = growth_report_path.read_text(encoding="utf-8")[-18000:]
+                result = ask(
+                    make_prompt(task_id, description, task, growth_team_context),
+                    provider="openrouter",
+                    history=[],
+                )
             if not result or not result.strip():
                 raise RuntimeError("AI returned an empty deliverable")
             if task.get("assignment_key", "").startswith("koalatv-story-room-"):
