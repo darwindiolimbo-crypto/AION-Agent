@@ -35,7 +35,19 @@
       "retention": "Use video-level audienceWatchRatio / relativeRetentionPerformance over elapsedVideoTimeRatio; AVD is not a retention curve.",
       "made_for_kids": "Comments, cards, end screens and native title/thumbnail A/B tests are unavailable for Made-for-Kids videos; channel-level Made-for-Kids setting can also disable posts/comments."
     },
-    "baseline_note": "The lifetime-counter delta is a practical campaign estimate, not a native YouTube Studio campaign report. Do not backdate or mix in lifetime totals."
+    "baseline_note": "The lifetime-counter delta is a practical campaign estimate, not a native YouTube Studio campaign report. Do not backdate or mix in lifetime totals.",
+    "execution_targets_file": "data/growth_campaign_targets.json",
+    "daily_actions": {
+      "qualified_partner_prospects": 5,
+      "individualized_outreach_drafts": 3,
+      "adult_promotion_assets": 3
+    },
+    "weekly_outcomes": {
+      "views_target": 3500,
+      "approved_email_sends_target": 10,
+      "accepted_public_promotion_placements_target": 1,
+      "collaboration_invitations_target": 3
+    }
   },
   "agents": [
     {
@@ -125,7 +137,9 @@
       "reports/task_5_*.md",
       "reports/task_34_*.md"
     ],
-    "status": "independent specialist calls plus Account Manager synthesis; report-only/drafts; external actions require approval"
+    "status": "independent specialist runs, source-verified partner pipeline, exact-email approval queue and Account Manager synthesis; send only through manual approved-outreach workflow",
+    "outreach_queue": "promotion/outreach_queue.json",
+    "send_workflow": ".github/workflows/koalatv-approved-outreach.yml"
   },
   "weekly_review": {
     "day": "Monday",
