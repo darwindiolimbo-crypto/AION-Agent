@@ -705,14 +705,6 @@ def process_growth_team_task(task):
         prompt += "\n\nINTER-AGENT HANDOFF — review earlier specialist output, state what you accept/correct/dispute, and build on it:\n" + handoff
         role_memory = memory_context(agent_id + " " + str(task.get("description", "")), limit=4)
         growth_prompts[agent_id] = prompt + "\n\nRETRIEVED MEMORY:\n" + (role_memory or "No matching memory.")
-        record_agent_event(task, agent_id, "in_progress", reason="Growth specialist dispatched; Gemini request is active.")
-    persist_agent_activity(task)
-    growth_parallel_limit = min(3, max(1, len(selected)))
-    growth_executor = ThreadPoolExecutor(max_workers=growth_parallel_limit)
-    growth_futures = {
-        agent_id: growth_executor.submit(ask_with_metadata, growth_prompts[agent_id], provider="auto", history=[])
-        for agent_id in selected
-    }
     for agent_id in assigned:
         if agent_id not in selected:
             previous = prior_outputs.get(agent_id)
@@ -721,78 +713,90 @@ def process_growth_team_task(task):
                     f"## {agent_id}\n\n**Run status:** {previous['status'].upper()}\n"
                     f"**Log:** {previous['log_path']}\n\n{previous['output']}"
                 )
-            continue
-        prompt = growth_prompts[agent_id]
-        print(f"AION: independent specialist run started: {agent_id}", flush=True)
-        try:
-            receipt = growth_futures[agent_id].result()
-            result = receipt["text"]
-            record_event(task.get("id"), agent_id, receipt["provider"], receipt["model"], "completed", result[:1200])
-            if not result or not result.strip():
-                raise RuntimeError("empty specialist deliverable")
-            role_results[agent_id] = result.strip()
-            role_status, missing_requirements = assess_growth_role_output(agent_id, result)
-            if agent_id == "creator_partnerships_agent":
-                outreach_status = save_creator_outreach_queue(result.strip())
-                if outreach_status.get("status") != "ready":
-                    role_status = "PARTIAL"
-                    missing_requirements.append("daily acquisition floor not met (prospects/emails/Studio handoffs): " + outreach_status.get("reason", "see outreach queue"))
-            run_status = "passed" if role_status == "READY" else "successful"
-            record_agent_event(
-                task, agent_id, run_status, output=result.strip(),
-                provider=receipt.get("provider"), model=receipt.get("model"),
-                reason="Growth output validator: " + role_status + (
-                    "; missing: " + "; ".join(missing_requirements) if missing_requirements else ""
-                ),
-            )
-            if role_status == "READY":
-                ready_roles += 1
-            else:
-                partial_roles += 1
-            role_scorecard.append({
-                "agent": agent_id,
-                "status": role_status,
-                "missing_requirements": missing_requirements,
-            })
-            missing_text = (
-                "\n\n**Missing output requirements:** " + "; ".join(missing_requirements)
-                if missing_requirements else ""
-            )
-            agent_outputs.append(f"## {agent_id}\n\n**Run status:** {role_status}{missing_text}\n\n{result.strip()}")
-            successful += 1
-            print(f"AION: specialist deliverable received: {agent_id}", flush=True)
-        except Exception as error:
-            failure_text = f"{type(error).__name__}: {str(error)[:1000]}"
-            record_agent_event(task, agent_id, "failed", error=failure_text, reason="Initial growth specialist call failed.")
-            repaired = False
-            try:
-                if configured("gemini"):
-                    repair = _repair_agent_once(task, agent_id, prompt, failure_text)
-                    repaired_output = str(repair.get("text", "")).strip()
-                    if repaired_output and _agent_result_status(agent_id, repaired_output) != "failed":
-                        repaired_status = _agent_result_status(agent_id, repaired_output)
-                        record_agent_event(
-                            task, agent_id, repaired_status, output=repaired_output,
-                            provider=repair.get("provider"), model=repair.get("model"),
-                            repair_attempt=1, reason="Responsible specialist repaired its failed call.",
-                        )
-                        agent_outputs.append(
-                            f"## {agent_id}\n\n**Run status:** {repaired_status.upper()} after repair\n\n{repaired_output}"
-                        )
-                        repaired = True
-            except Exception as repair_error:
-                failure_text += f"\nRepair attempt failed: {type(repair_error).__name__}: {str(repair_error)[:500]}"
-            if not repaired:
-                record_agent_event(
-                    task, agent_id, "failed", error=failure_text,
-                    repair_attempt=1, reason="Responsible-agent repair was unavailable or unsuccessful.",
-                )
-                agent_outputs.append(
-                    f"## {agent_id}\n\n**Run status:** FAILED\n\nReason: {failure_text}"
-                )
-            print(f"AION: specialist run blocked: {agent_id}: {failure_text}", flush=True)
+    growth_parallel_limit = min(3, max(1, len(selected)))
+    for batch_start in range(0, len(selected), growth_parallel_limit):
+        batch = selected[batch_start:batch_start + growth_parallel_limit]
+        for agent_id in batch:
+            record_agent_event(task, agent_id, "in_progress", reason="Growth specialist dispatched; Gemini request is active.")
         persist_agent_activity(task)
-    growth_executor.shutdown(wait=True)
+        growth_executor = ThreadPoolExecutor(max_workers=len(batch))
+        growth_futures = {
+            agent_id: growth_executor.submit(ask_with_metadata, growth_prompts[agent_id], provider="auto", history=[])
+            for agent_id in batch
+        }
+        for agent_id in batch:
+            prompt = growth_prompts[agent_id]
+            print(f"AION: independent specialist run started: {agent_id}", flush=True)
+            try:
+                receipt = growth_futures[agent_id].result()
+                result = receipt["text"]
+                record_event(task.get("id"), agent_id, receipt["provider"], receipt["model"], "completed", result[:1200])
+                if not result or not result.strip():
+                    raise RuntimeError("empty specialist deliverable")
+                role_results[agent_id] = result.strip()
+                role_status, missing_requirements = assess_growth_role_output(agent_id, result)
+                if agent_id == "creator_partnerships_agent":
+                    outreach_status = save_creator_outreach_queue(result.strip())
+                    if outreach_status.get("status") != "ready":
+                        role_status = "PARTIAL"
+                        missing_requirements.append("daily acquisition floor not met (prospects/emails/Studio handoffs): " + outreach_status.get("reason", "see outreach queue"))
+                run_status = "passed" if role_status == "READY" else "successful"
+                record_agent_event(
+                    task, agent_id, run_status, output=result.strip(),
+                    provider=receipt.get("provider"), model=receipt.get("model"),
+                    reason="Growth output validator: " + role_status + (
+                        "; missing: " + "; ".join(missing_requirements) if missing_requirements else ""
+                    ),
+                )
+                if role_status == "READY":
+                    ready_roles += 1
+                else:
+                    partial_roles += 1
+                role_scorecard.append({
+                    "agent": agent_id,
+                    "status": role_status,
+                    "missing_requirements": missing_requirements,
+                })
+                missing_text = (
+                    "\n\n**Missing output requirements:** " + "; ".join(missing_requirements)
+                    if missing_requirements else ""
+                )
+                agent_outputs.append(f"## {agent_id}\n\n**Run status:** {role_status}{missing_text}\n\n{result.strip()}")
+                successful += 1
+                print(f"AION: specialist deliverable received: {agent_id}", flush=True)
+            except Exception as error:
+                failure_text = f"{type(error).__name__}: {str(error)[:1000]}"
+                record_agent_event(task, agent_id, "failed", error=failure_text, reason="Initial growth specialist call failed.")
+                repaired = False
+                try:
+                    if configured("gemini"):
+                        repair = _repair_agent_once(task, agent_id, prompt, failure_text)
+                        repaired_output = str(repair.get("text", "")).strip()
+                        if repaired_output and _agent_result_status(agent_id, repaired_output) != "failed":
+                            repaired_status = _agent_result_status(agent_id, repaired_output)
+                            record_agent_event(
+                                task, agent_id, repaired_status, output=repaired_output,
+                                provider=repair.get("provider"), model=repair.get("model"),
+                                repair_attempt=1, reason="Responsible specialist repaired its failed call.",
+                            )
+                            agent_outputs.append(
+                                f"## {agent_id}\n\n**Run status:** {repaired_status.upper()} after repair\n\n{repaired_output}"
+                            )
+                            repaired = True
+                except Exception as repair_error:
+                    failure_text += f"\nRepair attempt failed: {type(repair_error).__name__}: {str(repair_error)[:500]}"
+                if not repaired:
+                    record_agent_event(
+                        task, agent_id, "failed", error=failure_text,
+                        repair_attempt=1, reason="Responsible-agent repair was unavailable or unsuccessful.",
+                    )
+                    agent_outputs.append(
+                        f"## {agent_id}\n\n**Run status:** FAILED\n\nReason: {failure_text}"
+                    )
+                print(f"AION: specialist run blocked: {agent_id}: {failure_text}", flush=True)
+            persist_agent_activity(task)
+
+        growth_executor.shutdown(wait=True)
     completed = all(
         statuses.get(agent_id, {}).get("status") in {"successful", "passed"}
         for agent_id in assigned
@@ -1030,62 +1034,67 @@ def process_independent_task_team(task, description, growth_team_context=""):
             + "and distinguish completed analysis from external actions not performed. Free-tier models only; no publishing, "
             + "messaging, purchases, account changes or shell execution."
         )
-        record_agent_event(task, agent_id, "in_progress", reason="Specialist dispatched; Gemini request is active.")
     persist_agent_activity(task)
-    # Weekly music preserves the owner-required one-specialist-at-a-time handoff order.
+    # Run three independent roles concurrently; weekly music keeps its one-agent handoff sequence.
     parallel_limit = 1 if task.get("department") == "weekly_music" else min(3, max(1, len(selected)))
-    executor = ThreadPoolExecutor(max_workers=parallel_limit)
-    future_by_id = {
-        agent_id: executor.submit(ask_with_metadata, specialist_prompts[agent_id], provider="auto", history=[])
-        for agent_id in selected
-    }
-    for agent_id in selected:
-        try:
-            receipt = future_by_id[agent_id].result()
-            output = str(receipt.get("text", "")).strip()
-            if not output:
-                raise RuntimeError(agent_id + " returned an empty specialist result")
-            run_status = _agent_result_status(agent_id, output)
-            if run_status == "failed":
-                raise RuntimeError("specialist output explicitly reported BLOCKED/FAILED; repair requested")
-            record_agent_event(
-                task, agent_id, run_status, output=output,
-                provider=receipt.get("provider"), model=receipt.get("model"),
-                reason="Output saved; subsequent specialists receive this as a handoff.",
-            )
-            record_event(task.get("id"), agent_id, receipt.get("provider"), receipt.get("model"),
-                         "completed", output[:1200])
-        except Exception as error:
-            failure_text = f"{type(error).__name__}: {str(error)[:1000]}"
-            record_agent_event(task, agent_id, "failed", error=failure_text,
-                               reason="Initial specialist call/output failed.")
-            repaired = False
-            try:
-                if configured("gemini"):
-                    repair = _repair_agent_once(task, agent_id, specialist_prompts[agent_id], failure_text)
-                    repaired_output = str(repair.get("text", "")).strip()
-                    if repaired_output and _agent_result_status(agent_id, repaired_output) != "failed":
-                        repaired_status = _agent_result_status(agent_id, repaired_output)
-                        record_agent_event(
-                            task, agent_id, repaired_status, output=repaired_output,
-                            provider=repair.get("provider"), model=repair.get("model"),
-                            repair_attempt=1,
-                            reason="Responsible specialist returned a corrected output after receiving its failure log.",
-                        )
-                        record_event(task.get("id"), agent_id, repair.get("provider"), repair.get("model"),
-                                     "repaired", repaired_output[:1200])
-                        repaired = True
-            except Exception as repair_error:
-                failure_text += f"\nResponsible-agent repair failed: {type(repair_error).__name__}: {str(repair_error)[:700]}"
-            if not repaired:
-                record_agent_event(
-                    task, agent_id, "failed", error=failure_text, repair_attempt=1,
-                    reason="Responsible-agent repair was unavailable or unsuccessful.",
-                )
-                record_event(task.get("id"), agent_id, None, None, "failed", failure_text[:1200])
-
+    for batch_start in range(0, len(selected), parallel_limit):
+        batch = selected[batch_start:batch_start + parallel_limit]
+        for agent_id in batch:
+            record_agent_event(task, agent_id, "in_progress", reason="Specialist dispatched; Gemini request is active.")
         persist_agent_activity(task)
-    executor.shutdown(wait=True)
+        executor = ThreadPoolExecutor(max_workers=len(batch))
+        future_by_id = {
+            agent_id: executor.submit(ask_with_metadata, specialist_prompts[agent_id], provider="auto", history=[])
+            for agent_id in batch
+        }
+        for agent_id in batch:
+            try:
+                receipt = future_by_id[agent_id].result()
+                output = str(receipt.get("text", "")).strip()
+                if not output:
+                    raise RuntimeError(agent_id + " returned an empty specialist result")
+                run_status = _agent_result_status(agent_id, output)
+                if run_status == "failed":
+                    raise RuntimeError("specialist output explicitly reported BLOCKED/FAILED; repair requested")
+                record_agent_event(
+                    task, agent_id, run_status, output=output,
+                    provider=receipt.get("provider"), model=receipt.get("model"),
+                    reason="Output saved; subsequent specialists receive this as a handoff.",
+                )
+                record_event(task.get("id"), agent_id, receipt.get("provider"), receipt.get("model"),
+                             "completed", output[:1200])
+            except Exception as error:
+                failure_text = f"{type(error).__name__}: {str(error)[:1000]}"
+                record_agent_event(task, agent_id, "failed", error=failure_text,
+                                   reason="Initial specialist call/output failed.")
+                repaired = False
+                try:
+                    if configured("gemini"):
+                        repair = _repair_agent_once(task, agent_id, specialist_prompts[agent_id], failure_text)
+                        repaired_output = str(repair.get("text", "")).strip()
+                        if repaired_output and _agent_result_status(agent_id, repaired_output) != "failed":
+                            repaired_status = _agent_result_status(agent_id, repaired_output)
+                            record_agent_event(
+                                task, agent_id, repaired_status, output=repaired_output,
+                                provider=repair.get("provider"), model=repair.get("model"),
+                                repair_attempt=1,
+                                reason="Responsible specialist returned a corrected output after receiving its failure log.",
+                            )
+                            record_event(task.get("id"), agent_id, repair.get("provider"), repair.get("model"),
+                                         "repaired", repaired_output[:1200])
+                            repaired = True
+                except Exception as repair_error:
+                    failure_text += f"\nResponsible-agent repair failed: {type(repair_error).__name__}: {str(repair_error)[:700]}"
+                if not repaired:
+                    record_agent_event(
+                        task, agent_id, "failed", error=failure_text, repair_attempt=1,
+                        reason="Responsible-agent repair was unavailable or unsuccessful.",
+                    )
+                    record_event(task.get("id"), agent_id, None, None, "failed", failure_text[:1200])
+
+            persist_agent_activity(task)
+
+        executor.shutdown(wait=True)
     latest = latest_agent_outputs(task, assigned)
     completed = all(statuses.get(name, {}).get("status") in {"successful", "passed"} for name in assigned)
     task["agent_cycle_complete"] = completed
