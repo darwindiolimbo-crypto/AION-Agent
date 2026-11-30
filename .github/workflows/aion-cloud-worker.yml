@@ -49,7 +49,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f data/tasks.json reports/
-          for memory_file in assets/memory/facts.jsonl assets/memory/episodes.jsonl; do
+          for memory_file in assets/memory/facts.jsonl assets/memory/episodes.jsonl assets/memory/provider_health.json; do
             if [ -f "$memory_file" ]; then git add -f "$memory_file"; fi
           done
           if ! git diff --cached --quiet; then
