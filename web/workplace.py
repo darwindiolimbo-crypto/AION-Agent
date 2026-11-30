@@ -155,6 +155,8 @@ def workplace_home(_: str = Depends(require_auth)):
 
 @app.get("/api/status")
 def api_status(_: str = Depends(require_auth)):
+    # The Workplace process may have started before provider.env was created or updated.
+    brain.load_local_env()
     tasks = tasks_snapshot()
     counts = {}
     for task in tasks:
@@ -162,6 +164,14 @@ def api_status(_: str = Depends(require_auth)):
         counts[key] = counts.get(key, 0) + 1
     providers = {"gemini": brain.provider_status().get("gemini", {})}
     local_enabled = local_worker_enabled()
+    worker_excluded = {"5", "34"}
+    eligible_pending = [
+        task for task in tasks
+        if task.get("status") == "pending"
+        and task.get("department") != "weekly_music"
+        and str(task.get("id", "")) not in worker_excluded
+    ]
+    deferred_pending = [task for task in tasks if task.get("status") == "pending" and task not in eligible_pending]
     return {
         "agent": "AION",
         "workplace": "online",
@@ -170,6 +180,11 @@ def api_status(_: str = Depends(require_auth)):
         "task_total": len(tasks),
         "task_execution_owner": ("AION local worker (enabled; manually started from Workplace)" if local_enabled else "GitHub Actions on main"),
         "local_worker_enabled": local_enabled,
+        "worker_queue": {
+            "eligible_pending": len(eligible_pending),
+            "deferred_pending": len(deferred_pending),
+            "deferred_reasons": {"weekly_music": sum(1 for t in deferred_pending if t.get("department") == "weekly_music"), "reserved_tasks_5_34": sum(1 for t in deferred_pending if str(t.get("id", "")) in worker_excluded)},
+        },
         "providers": providers,
         "free_only_mode": os.getenv("AION_ALLOW_PAID", "false").lower()
             not in ("1", "true", "yes", "on"),
@@ -186,11 +201,18 @@ def local_worker_enabled():
 
 def worker_snapshot():
     with WORKER_STATE_LOCK:
-        return dict(WORKER_STATE)
+        snapshot = dict(WORKER_STATE)
+    try:
+        snapshot["recent_output"] = "\\n".join(LOG_FILE.read_text(encoding="utf-8", errors="replace").splitlines()[-8:])
+    except OSError:
+        snapshot["recent_output"] = ""
+    return snapshot
 
 
 def run_worker_batch():
     global WORKER_STATE
+    # Reload credentials in the long-lived Workplace process immediately before dispatch.
+    brain.load_local_env()
     started = now()
     with WORKER_STATE_LOCK:
         WORKER_STATE.update({
@@ -234,6 +256,8 @@ def api_worker(_: str = Depends(require_auth)):
 @app.post("/api/worker/start", status_code=202)
 def start_worker(_: str = Depends(require_auth)):
     global WORKER_THREAD
+    # Pick up provider.env changes without requiring a Workplace restart.
+    brain.load_local_env()
     if not local_worker_enabled():
         raise HTTPException(
             409,
@@ -242,8 +266,27 @@ def start_worker(_: str = Depends(require_auth)):
     if not brain.configured("gemini"):
         raise HTTPException(
             503,
-            "Gemini is not configured. Add GEMINI_API_KEY before starting workers.",
+            "Gemini is not configured. Workplace reloaded provider.env but GEMINI_API_KEY is still unavailable.",
         )
+    tasks = tasks_snapshot()
+    eligible = [
+        task for task in tasks
+        if task.get("status") == "pending"
+        and task.get("department") != "weekly_music"
+        and str(task.get("id", "")) not in {"5", "34"}
+    ]
+    if not eligible:
+        raise HTTPException(
+            409,
+            "No eligible pending tasks. weekly_music uses its dedicated workflow; tasks 5 and 34 are reserved for their dedicated dispatch.",
+        )
+    config = read_json(CONFIG_FILE, {})
+    configured_batch = config.get("max_tasks", 5) if isinstance(config, dict) else 5
+    try:
+        configured_batch = max(1, min(int(configured_batch), 10))
+    except (TypeError, ValueError):
+        configured_batch = 5
+    os.environ.setdefault("AION_MAX_TASKS_PER_RUN", str(configured_batch))
     with WORKER_STATE_LOCK:
         if WORKER_THREAD is not None and WORKER_THREAD.is_alive():
             return {"started": False, "worker": dict(WORKER_STATE)}
