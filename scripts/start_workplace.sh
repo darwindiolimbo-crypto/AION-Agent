@@ -20,6 +20,12 @@ if [ -f "$AUTH_ENV" ]; then
     set +a
 fi
 
+# Fail closed instead of serving Workplace without usable authentication.
+if [ -z "${AION_WEB_USERNAME:-}" ] || [ -z "${AION_WEB_PASSWORD:-}" ]; then
+    echo "Workplace authentication is not configured. Create $AUTH_ENV with AION_WEB_USERNAME and AION_WEB_PASSWORD." >&2
+    exit 1
+fi
+
 mkdir -p "$RUNTIME_DIR" "$LOG_DIR"
 
 # Keep Python dependencies outside the GitHub Actions workspace so git clean
@@ -65,7 +71,7 @@ if [ -f "$PID_FILE" ]; then
 fi
 
 cd "$ROOT"
-nohup "$VENV/bin/python" -m uvicorn web.workplace:app --host "$HOST" --port "$PORT" \
+nohup "$VENV/bin/python" -m uvicorn web.workplace:app --host "$HOST" --port "$PORT" --workers 1 \
     >> "$LOG_FILE" 2>&1 < /dev/null &
 PID=$!
 printf '%s\n' "$PID" > "$PID_FILE"
