@@ -170,6 +170,38 @@ def recent_uploads(department="youtube_account_manager", limit=10):
 
 
 
+
+def video_release_details(video_id, department="youtube_account_manager"):
+    """Read public release status and Made-for-Kids designation for one known video."""
+    perms = _department_permissions(department)
+    if "channel_read" not in perms.get("read", []):
+        raise YouTubePermissionError("This department is not allowed to read video release details.")
+    if not isinstance(video_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]{6,20}", video_id):
+        raise ValueError("A valid YouTube video ID is required.")
+    result = _request("GET", "videos", {
+        "part": "snippet,status,statistics",
+        "id": video_id,
+    })
+    items = result.get("items", [])
+    if not items:
+        return None
+    item = items[0]
+    snippet = item.get("snippet", {})
+    status = item.get("status", {})
+    statistics = item.get("statistics", {})
+    return {
+        "video_id": item.get("id"),
+        "title": snippet.get("title"),
+        "description": snippet.get("description", ""),
+        "published_at": snippet.get("publishedAt"),
+        "privacy_status": status.get("privacyStatus"),
+        "made_for_kids": status.get("madeForKids"),
+        "self_declared_made_for_kids": status.get("selfDeclaredMadeForKids"),
+        "view_count": statistics.get("viewCount"),
+        "url": "https://www.youtube.com/watch?v=" + item.get("id", ""),
+    }
+
+
 def list_video_comments(video_id, department="youtube_account_manager", limit=100):
     """Read top-level comments for a video; no comments are changed."""
     perms = _department_permissions(department)
