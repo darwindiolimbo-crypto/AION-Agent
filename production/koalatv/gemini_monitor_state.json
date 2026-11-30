@@ -1,4 +1,6 @@
 {
   "retried_run_ids": [],
-  "last_status": "retired episode workflow retries cleared"
+  "last_status": "attention",
+  "last_checked_at": "2026-12-01T03:07:05.261359+08:00",
+  "last_provider": "Deterministic local fallback (Gemini unavailable)"
 }

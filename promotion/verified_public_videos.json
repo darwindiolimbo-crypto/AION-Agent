@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-30T21:43:47.322962+08:00",
+  "checked_at": "2026-12-01T03:05:44.229606+08:00",
   "channel_title": "KoalaTV",
   "channel_made_for_kids": null,
   "videos": [
@@ -11,7 +11,7 @@
       "privacy_status": "public",
       "made_for_kids": true,
       "self_declared_made_for_kids": null,
-      "view_count": "0",
+      "view_count": "1",
       "url": "https://www.youtube.com/watch?v=m3AfI71SmEI"
     },
     {
@@ -99,7 +99,7 @@
       "privacy_status": "public",
       "made_for_kids": false,
       "self_declared_made_for_kids": null,
-      "view_count": "220",
+      "view_count": "227",
       "url": "https://www.youtube.com/watch?v=zjm716Vm4ew"
     },
     {

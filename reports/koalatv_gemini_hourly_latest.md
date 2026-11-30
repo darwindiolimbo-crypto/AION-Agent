@@ -1,6 +1,6 @@
 # KoalaTV Gemini Hourly Supervisor
 
-- Checked: 2026-11-30T21:44:24.154988+08:00
+- Checked: 2026-12-01T03:07:05.261359+08:00
 - AI supervisor: Deterministic local fallback (Gemini unavailable)
 - Overall status: attention
 - Summary: Gemini unavailable; deterministic local checks completed. No hosted AI analysis ran.

@@ -1,8 +1,8 @@
 # KoalaTV Hourly Supervisor Audit
 
-- Checked: 2026-11-30T21:43:47.322962+08:00
+- Checked: 2026-12-01T03:05:44.229606+08:00
 - Timezone: Asia/Manila
-- Production target: two episodes daily (08:00 and 18:00)
+- Animation: legacy daily slot production retired; Episode 5 is the only active animation task.
 - Growth objective: genuine viewers, subscribers, likes, shares, watch time and returning audience
 - Audience segments: subscribed viewers and new/non-subscribed viewers where Analytics exposes them
 
@@ -27,17 +27,17 @@
 
 - Campaign start: 2026-11-30T19:24:08.686634+08:00
 - Baseline lifetime view counter: 5767
-- Current lifetime view counter: 5767
-- Estimated campaign views from counter delta: 0
+- Current lifetime view counter: 5773
+- Estimated campaign views from counter delta: 6
 - Target: 15,000 genuine views
-- Elapsed days: 0; remaining days: 30
-- Remaining daily pace required: 500.0 views/day
+- Elapsed days: 1; remaining days: 29
+- Remaining daily pace required: 517.0 views/day
 - Note: campaign views are the change in the channel lifetime counter since the saved baseline; this is not a Studio campaign metric and can be affected by counter adjustments.
 ## Verified channel baseline
 
 - Channel: KoalaTV
 - Subscribers: 37
-- Lifetime channel views: 5767
+- Lifetime channel views: 5773
 - Public video count: 26
 - Recent uploads scanned: 30
 
@@ -45,7 +45,7 @@
 
 - Channel-level Made-for-Kids: UNAVAILABLE
 - Public videos verified for promotion: 18
-- The Missing Cookie! 🍪 Koko & Bubu's Great Detective Mystery | Episode 4 | https://www.youtube.com/watch?v=m3AfI71SmEI | Made-for-Kids: True | Views: 0
+- The Missing Cookie! 🍪 Koko & Bubu's Great Detective Mystery | Episode 4 | https://www.youtube.com/watch?v=m3AfI71SmEI | Made-for-Kids: True | Views: 1
 - 🐨 MEET MY NEW BEST FRIEND! ❤️ | KoalaTV Episode 3 | The New Friend | https://www.youtube.com/watch?v=Wsx29GcDWBQ | Made-for-Kids: True | Views: 1
 - Koala in the bush | https://www.youtube.com/watch?v=l-97evB72cs | Made-for-Kids: True | Views: 0
 - 🐨 WHO STOLE MY FACE?! 😂 | KoalaTV Episode 2 | Funny Baby Koala Adventure | https://www.youtube.com/watch?v=2nBJm0Od0Ug | Made-for-Kids: True | Views: 6
@@ -53,19 +53,18 @@
 - Koala and the Banana | https://www.youtube.com/watch?v=F-5MiIcw9Ho | Made-for-Kids: True | Views: 1
 - Mobile Legends: Bang Bang | https://www.youtube.com/watch?v=njOqR_kR5I0 | Made-for-Kids: False | Views: 6
 - Badass moment in ONE PIECE | https://www.youtube.com/watch?v=PxA9KqVHh58 | Made-for-Kids: False | Views: 5
-- ConvergeICT wifi no power! no problem! | https://www.youtube.com/watch?v=zjm716Vm4ew | Made-for-Kids: False | Views: 220
+- ConvergeICT wifi no power! no problem! | https://www.youtube.com/watch?v=zjm716Vm4ew | Made-for-Kids: False | Views: 227
 - one Piece: film red | https://www.youtube.com/watch?v=gA9gSpXRX24 | Made-for-Kids: False | Views: 0
 
-## Release schedule audit
+## Animation queue policy
 
-- Verified public/made-for-kids episodes: 1
-- Missing or not publicly verifiable due episodes: 2026-11-30-E1, 2026-11-30-E2, 2026-11-29-E2, 2026-11-28-E1, 2026-11-28-E2, 2026-11-27-E1, 2026-11-27-E2, 2026-11-26-E1, 2026-11-26-E2, 2026-11-25-E1, 2026-11-25-E2, 2026-11-24-E1, 2026-11-24-E2
+- Legacy daily episode-slot schedule: RETIRED by owner.
+- Only the separately queued Episode 5 assignment remains active.
 
-- 2026-11-29-E1: https://youtube.com/watch?v=oQ_psVl0j28
 
 ## Last 7 complete days of YouTube Analytics
 
-- Period: 2026-11-23 to 2026-11-29
+- Period: 2026-11-24 to 2026-11-30
 
 ### Period summary
 - views: 20, estimatedMinutesWatched: 15, averageViewDuration: 185, averageViewPercentage: 154.24, subscribersGained: 0, subscribersLost: 0, likes: 0, shares: 0, comments: 0
@@ -101,7 +100,7 @@
 
 ### Thumbnail reach and CTR (YouTube Reporting API)
 - Status: blocked
-- HTTPError: HTTP Error 403: Forbidden
+- HTTPError: HTTP Error 401: Unauthorized
 
 ### Recent individual-video retention
 - m3AfI71SmEI: No retention rows returned.
@@ -121,4 +120,4 @@
 
 ## Automatic recovery
 
-- {"status": "cooldown", "last_dispatch": "2026-11-30T19:24:08.686634+08:00"}
+- Legacy daily episode production is disabled; no episode workflow was dispatched.
