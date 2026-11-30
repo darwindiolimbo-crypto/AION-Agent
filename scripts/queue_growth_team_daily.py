@@ -19,6 +19,8 @@ def main():
         raise SystemExit("Growth campaign target mismatch: expected 15,000 views / 30 days / 500 per day.")
     if daily_targets.get("qualified_partner_prospects") != 5 or daily_targets.get("individualized_outreach_drafts") != 3:
         raise SystemExit("Outreach daily execution floor is missing or changed.")
+    if daily_targets.get("youtube_collaboration_handoffs") != 3:
+        raise SystemExit("Daily YouTube Studio collaboration handoff target is missing.")
     if weekly_targets.get("accepted_external_promotion_placements_target") != 1:
         raise SystemExit("Weekly accepted-promotion outcome target is missing.")
     queued = []
