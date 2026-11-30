@@ -79,8 +79,8 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "AION cloud worker: save task and agent reports"
             WORKER_COMMIT="$(git rev-parse HEAD)"
-            if git fetch origin main && git rebase origin/main; then
-              git push origin HEAD:main
+            if git fetch origin main && git rebase origin/main && git push origin HEAD:main; then
+              echo "Task state and specialist reports committed."
             else
               echo "Concurrent main update conflicted. Preserve latest main task state and save this run's reports only."
               git rebase --abort || true
