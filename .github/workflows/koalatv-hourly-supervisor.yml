@@ -79,6 +79,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           [ ! -f reports/koalatv_hourly_supervisor_latest.md ] || git add -f reports/koalatv_hourly_supervisor_latest.md
+          [ ! -f promotion/verified_public_videos.json ] || git add -f promotion/verified_public_videos.json
           [ ! -f reports/koalatv_gemini_hourly_latest.md ] || git add -f reports/koalatv_gemini_hourly_latest.md
           if [ -f production/koalatv/supervisor_state.json ]; then git add -f production/koalatv/supervisor_state.json; fi
           if [ -f production/koalatv/gemini_monitor_state.json ]; then git add -f production/koalatv/gemini_monitor_state.json; fi
