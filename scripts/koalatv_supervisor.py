@@ -129,6 +129,76 @@ def _dispatch_worker(reason, now):
     STATE.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
     return {"status": "dispatched", "reason": reason, "at": now.isoformat()}
 
+COLLAB_CANDIDATES = ROOT / "promotion" / "youtube_collab_candidates.json"
+
+
+def _refresh_creator_candidates(now):
+    """Search a capped daily sample of public channels; never send invitations."""
+    state = _read_json(STATE, {})
+    previous = state.get("last_creator_candidate_search")
+    if previous:
+        try:
+            last = datetime.fromisoformat(str(previous).replace("Z", "+00:00"))
+            if last.tzinfo is None:
+                last = last.replace(tzinfo=TZ)
+            if now - last.astimezone(TZ) < timedelta(hours=20):
+                return _read_json(COLLAB_CANDIDATES, {
+                    "status": "not_yet_refreshed",
+                    "candidate_count": 0,
+                    "candidates": [],
+                })
+        except ValueError:
+            pass
+
+    queries = (
+        "original family animation",
+        "independent children's animation",
+        "family friendly cartoon creator",
+    )
+    candidates = []
+    seen = set()
+    errors = []
+    for query in queries:
+        try:
+            response = search_public_channels(
+                query, department="youtube_account_manager", limit=10
+            )
+            for item in response.get("candidates", []):
+                channel_id = item.get("channel_id")
+                if not channel_id or channel_id in seen:
+                    continue
+                seen.add(channel_id)
+                item["retrieved_at"] = now.isoformat()
+                item["candidate_status"] = "uncontacted_not_invited"
+                candidates.append(item)
+        except Exception as exc:
+            errors.append(f"{query}: {type(exc).__name__}: {str(exc)[:250]}")
+
+    result = {
+        "checked_at": now.isoformat(),
+        "queries": list(queries),
+        "status": "ready" if candidates else "blocked" if errors else "no_results",
+        "candidate_count": len(candidates),
+        "candidates": candidates,
+        "errors": errors,
+        "note": (
+            "Public YouTube channels are discovery candidates only. No invitations or messages were sent. "
+            "The Growth Agent must check content quality, adult-audience fit, Made-for-Kids designation, "
+            "recent activity, and a public business contact before preparing an invitation."
+        ),
+    }
+    COLLAB_CANDIDATES.parent.mkdir(parents=True, exist_ok=True)
+    COLLAB_CANDIDATES.write_text(
+        json.dumps(result, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    # Persist the attempt timestamp even if zero candidates were returned, limiting quota use to once/day.
+    state["last_creator_candidate_search"] = now.isoformat()
+    OUT.mkdir(parents=True, exist_ok=True)
+    STATE.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
+    return result
+
+
 def _episode_id(day, slot):
     return f"{day.isoformat()}-E{slot}"
 
@@ -183,6 +253,7 @@ def main():
         from modules.departments.youtube_ops import (
             channel_summary, recent_uploads, verify_public_video,
             growth_analytics_bundle, video_retention_report, video_release_details,
+            search_public_channels,
         )
         channel_items = channel_summary("youtube_account_manager")
         if not channel_items:
@@ -190,6 +261,24 @@ def main():
         channel = channel_items[0]
         stats = channel.get("statistics", {})
         snippet = channel.get("snippet", {})
+        creator_candidates = _refresh_creator_candidates(now)
+        lines += [
+            "",
+            "## Public Creator Collaboration Candidate Search",
+            "",
+            f"- Status: {creator_candidates.get('status', 'unavailable')}",
+            f"- Candidate channels found: {creator_candidates.get('candidate_count', 0)}",
+            "- Source: authenticated YouTube Data API; no invitations or messages sent.",
+        ]
+        for candidate in creator_candidates.get("candidates", [])[:15]:
+            lines.append(
+                f"- {candidate.get('title')} | {candidate.get('url')} | "
+                f"Subscribers: {candidate.get('subscriber_count', 'hidden/unavailable')} | "
+                f"Made for Kids: {candidate.get('channel_made_for_kids', 'UNAVAILABLE')} | "
+                f"Videos: {candidate.get('video_count', 'UNAVAILABLE')}"
+            )
+        for error in creator_candidates.get("errors", []):
+            lines.append(f"- Search warning: {error}")
 
         # Start the 30-day view campaign at the first verified channel snapshot.
         # Use a lifetime-view counter delta only after preserving its starting value.
