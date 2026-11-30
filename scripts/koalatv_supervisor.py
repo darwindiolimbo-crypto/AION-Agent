@@ -354,6 +354,8 @@ def main():
                 ("daily_unique_viewers", "Daily unique viewers (do not sum these rows)"),
                 ("subscribed_status", "Subscribed vs unsubscribed activity"),
                 ("traffic_sources", "Traffic sources"),
+                ("external_referrers", "External partner / website referrers"),
+                ("content_type_split", "Shorts vs long-form vs other content types"),
             ):
                 report = analytics.get(section, {})
                 lines += ["", f"### {heading}"]
