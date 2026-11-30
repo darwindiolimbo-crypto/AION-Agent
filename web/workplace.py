@@ -123,10 +123,19 @@ class ApprovalDecision(BaseModel):
 
 @app.get("/", response_class=HTMLResponse)
 def workplace_home(_: str = Depends(require_auth)):
+    # Prefer the editable static asset in a source checkout. Some deployment
+    # bundles omit non-Python files, so fall back to the packaged UI module.
     try:
         html = INDEX_FILE.read_text(encoding="utf-8")
     except OSError:
-        raise HTTPException(500, "Workplace frontend is missing.")
+        try:
+            from .frontend import INDEX_HTML
+            html = INDEX_HTML
+        except (ImportError, AttributeError):
+            raise HTTPException(
+                500,
+                "Workplace UI bundle is unavailable. Deploy the web/frontend.py module.",
+            )
     return HTMLResponse(
         html,
         headers={
