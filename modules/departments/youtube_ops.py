@@ -150,8 +150,8 @@ def search_public_channels(query, department="youtube_analyst", limit=10, region
     """Discover public YouTube channel candidates for human-reviewed creator collaborations.
 
     Uses the authenticated channel_read permission. It never sends invitations,
-    comments or messages. Search.list costs 100 quota units per query, so callers
-    should keep the daily search count small.
+    comments or messages. The search.list method has a 100-call daily bucket and each call costs 1 quota unit;
+    callers should keep the daily search count small.
     """
     perms = _department_permissions(department)
     if "channel_read" not in perms.get("read", []):
