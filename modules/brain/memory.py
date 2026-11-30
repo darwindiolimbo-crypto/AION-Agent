@@ -84,14 +84,16 @@ def remember(content, source="user_explicit", category="general", confidence=1.0
     confidence = max(0.0, min(float(confidence), 1.0))
     facts = _read(FACTS_FILE, 2000)
     normalized = text.casefold()
+    saved = None
     for item in facts:
         if item.get("content", "").casefold() == normalized:
             item.update({"updated_at": _now(), "source": str(source)[:120],
                          "category": str(category)[:80], "confidence": confidence,
                          "approved": True})
+            saved = item
             break
     else:
-        facts.append({
+        saved = {
             "id": f"fact-{int(datetime.now(timezone.utc).timestamp() * 1000)}",
             "content": text,
             "created_at": _now(),
@@ -100,14 +102,15 @@ def remember(content, source="user_explicit", category="general", confidence=1.0
             "category": str(category)[:80],
             "confidence": confidence,
             "approved": True,
-        })
+        }
+        facts.append(saved)
     MEMORY_DIR.mkdir(parents=True, exist_ok=True)
     temp = FACTS_FILE.with_suffix(".tmp")
     with _LOCK:
         temp.write_text("".join(json.dumps(item, ensure_ascii=False) + "\n" for item in facts),
                         encoding="utf-8")
         temp.replace(FACTS_FILE)
-    return facts[-1]
+    return saved
 
 
 def recall(query="", limit=8):
