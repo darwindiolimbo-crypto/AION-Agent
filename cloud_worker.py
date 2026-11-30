@@ -1362,9 +1362,23 @@ def _main_without_worker_lock():
         task["processed_at"] = iso_utc(now)
         task["report"] = str(report_path.relative_to(ROOT))
         if task.get("agent_cycle_complete", True):
-            task["status"] = "review_required"
-            task.pop("last_error", None)
-            print(f"AION: report saved for task #{task_id}; status=review_required")
+            if task.get("department") == "weekly_music" and not task.get("weekly_release_quota_complete", False):
+                task["status"] = "pending"
+                task["last_error"] = (
+                    "Weekly music remains open until the release quota has verified unique YouTube upload IDs "
+                    "and public visibility. Revisit prior blockers only if new evidence exists; continue the next "
+                    "unreviewed chart ranks and lawful standalone fallback work."
+                )
+                for agent_id in task.get("assigned_agents", []):
+                    record_agent_event(
+                        task, agent_id, "pending",
+                        reason="No verified weekly release quota yet; continue next unreviewed candidates and recover blockers."
+                    )
+                print(f"AION: report saved for weekly music task #{task_id}; status=pending; continuing until verified release quota.")
+            else:
+                task["status"] = "review_required"
+                task.pop("last_error", None)
+                print(f"AION: report saved for task #{task_id}; status=review_required")
         else:
             task["status"] = "pending"
             pending_agents = [
