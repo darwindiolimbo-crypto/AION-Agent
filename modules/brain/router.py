@@ -41,7 +41,7 @@ For children's content, prioritize age suitability,
 privacy, factual accuracy, and copyright safety.
 """
 
-PROVIDERS = ("auto", "groq", "gemini", "openai")
+PROVIDERS = ("auto", "gemini")
 CONFIG = {
     "groq": {
         "url": "https://api.groq.com/openai/v1/chat/completions",
@@ -355,7 +355,7 @@ def ask_with_metadata(message, provider="auto", history=None, system_prompt=None
             raise RuntimeError("Gemini is not configured. Add GEMINI_API_KEY to the environment.")
         raise RuntimeError("All configured providers failed:\n" + "\n".join(errors))
     if provider not in CONFIG and provider != "auto":
-        raise ValueError("Choose auto, groq, gemini or openai")
+        raise ValueError("Choose auto or gemini")
     return call_provider_with_metadata(provider, message, history or [], system_prompt)
 
 
