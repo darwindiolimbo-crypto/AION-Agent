@@ -27,14 +27,11 @@ concurrency:
 jobs:
   static-check:
     if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, ARM64]
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
       - name: Check Python syntax
-        run: python -m py_compile scripts/produce_first_lyric_video.py
+        run: python3 -m py_compile scripts/produce_first_lyric_video.py
 
   discover-transcribe-render:
     if: github.event_name != 'pull_request'
@@ -45,16 +42,10 @@ jobs:
         uses: actions/checkout@v4
       - name: Install cloud rendering tools
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-dejavu-core
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - name: Install free transcription and artwork dependencies
-        run: python -m pip install --upgrade pip Pillow
+          apt-get update
+          apt-get install -y ffmpeg fonts-dejavu-core python3-pil
       - name: Fetch CC0 demo, prepare timed lyrics, render and validate
-        run: python scripts/produce_first_lyric_video.py --output-dir artifacts/first_music_video
+        run: python3 scripts/produce_first_lyric_video.py --output-dir artifacts/first_music_video
       - name: Upload verified first-video package
         uses: actions/upload-artifact@v4
         with:
