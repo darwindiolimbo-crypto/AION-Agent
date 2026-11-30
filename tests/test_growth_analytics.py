@@ -25,6 +25,19 @@ class GrowthAnalyticsTests(unittest.TestCase):
         self.assertIn("Do not sum", bundle["metric_notes"]["unique_viewers"])
         self.assertIn("channel_reach_basic_a1", bundle["metric_notes"]["impressions_ctr"])
 
+    def test_consistency_check_flags_impossible_watch_time_math(self):
+        report = {
+            "columnHeaders": [
+                {"name": "views"},
+                {"name": "estimatedMinutesWatched"},
+                {"name": "averageViewDuration"},
+            ],
+            "rows": [[15, 15, 442]],
+        }
+        result = youtube_ops.analytics_consistency_check(report)
+        self.assertEqual(result["status"], "inconsistent")
+        self.assertGreater(result["relative_variance"], 0.25)
+
     def test_retention_report_requires_video_and_dates(self):
         with self.assertRaises(ValueError):
             youtube_ops.video_retention_report("")
