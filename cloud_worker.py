@@ -371,6 +371,7 @@ def build_growth_role_prompt(task, agent_id, supervisor_context):
     """Build one isolated specialist assignment; each call creates its own evidence-backed section."""
     from modules.departments.manager import BOT_INSTRUCTIONS
     instructions = BOT_INSTRUCTIONS.get(agent_id, "Complete only your assigned specialist role.")
+    campaign_targets = _read_json_file(GROWTH_TARGETS, {})
     creator_research_context = ""
     if agent_id == "creator_partnerships_agent":
         seed_data = _read_json_file(SEED_PROSPECTS, {"prospects": []})
@@ -397,8 +398,9 @@ CREATOR RESEARCH STARTER DATA
 YOUR SPECIALIST INSTRUCTIONS
 {instructions}
 
-CAMPAIGN EXECUTION TARGETS
-- 15,000 verified campaign views / 30 days = 500/day average and 3,500/week average.
+CAMPAIGN EXECUTION TARGETS (authoritative data/growth_campaign_targets.json)
+{json.dumps(campaign_targets, ensure_ascii=False)}
+
 - Daily floor: 5 source-backed adult-facing partner prospects, 3 individualized promotion emails ready for approval, and 3 usable adult-facing promotional assets.
 - Weekly outcome target: 10 approved emails sent and 1 accepted public placement. These are targets, not guarantees. Record sends, replies, acceptances and resulting referral views.
 - Never report "promotion completed" without a live placement URL or verifiable confirmation.
@@ -433,6 +435,7 @@ HARD RULES
 def process_growth_team_task(task):
     """Run each assigned growth role separately, then ask the brain to synthesize evidence."""
     context = load_supervisor_context(task)
+    campaign_targets = _read_json_file(GROWTH_TARGETS, {})
     agent_outputs = []
     role_results = {}
     successful = 0
@@ -469,8 +472,10 @@ def process_growth_team_task(task):
 
     team_evidence = "\n\n---\n\n".join(agent_outputs)
     synthesis_prompt = f"""AION ACCOUNT MANAGER — GROWTH BRAIN SYNTHESIS
+Authoritative campaign targets:
+{json.dumps(campaign_targets, ensure_ascii=False)}
 Primary objective: 15,000 genuine YouTube views in 30 days, not subscribers.
-Use the verified report context and the independent role outputs below. Do not invent missing data.
+Use the verified report context, outreach queue result, and independent role outputs below. Do not invent missing data.
 
 VERIFIED CHANNEL CONTEXT
 {context or "UNAVAILABLE"}
