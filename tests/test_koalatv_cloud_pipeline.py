@@ -3,7 +3,7 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 from PIL import Image
-from koalatv_cloud_pipeline import build_episode, review, due_episodes
+from koalatv_cloud_pipeline import build_episode, review, due_episodes, main
 
 
 class KoalaTVCloudPipelineTests(unittest.TestCase):
@@ -35,6 +35,9 @@ class KoalaTVCloudPipelineTests(unittest.TestCase):
     def test_retired_daily_episode_slots_are_never_dispatched(self):
         due = due_episodes(datetime(2026, 11, 29, 12, 0, tzinfo=timezone.utc))
         self.assertEqual(due, [])
+
+    def test_legacy_pipeline_entrypoint_is_a_noop(self):
+        self.assertEqual(main(), 0)
 
 
 if __name__ == "__main__":
