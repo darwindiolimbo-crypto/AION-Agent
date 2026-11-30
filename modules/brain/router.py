@@ -175,11 +175,7 @@ def request_json(url, headers, payload, retries=2, timeout=120):
 
 
 def provider_allowed(provider):
-    if provider not in CONFIG:
-        return False
-    allow_paid = os.getenv("AION_ALLOW_PAID", "false").strip().lower()
-    if allow_paid in ("1", "true", "yes", "on"):
-        return True
+    """This deployment is intentionally locked to Gemini only."""
     return provider == "gemini"
 
 
@@ -291,8 +287,7 @@ def call_provider_with_metadata(provider, message, history=None, system_prompt=N
         raise ValueError("Unknown provider")
     if not provider_allowed(provider):
         raise RuntimeError(
-            f"{provider} is blocked by AION free-only safety mode. "
-            "Paid access requires explicit authorization."
+            f"{provider} is disabled; this AION deployment is configured for Gemini only."
         )
     started = time.monotonic()
     model = _model(provider)
