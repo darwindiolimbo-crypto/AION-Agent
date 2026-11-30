@@ -10,6 +10,7 @@ on:
     paths:
       - "scripts/music_lyric_video_pipeline.py"
       - "scripts/publish_music_videos.py"
+      - "data/tasks.json"
       - "tests/test_music_lyric_video_pipeline.py"
       - "tests/test_publish_music_videos.py"
       - "modules/departments/youtube_ops.py"
@@ -36,7 +37,7 @@ concurrency:
 
 jobs:
   render-weekly-chart-videos:
-    runs-on: [self-hosted, Linux, ARM64]
+    runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
       - name: Check out AION
