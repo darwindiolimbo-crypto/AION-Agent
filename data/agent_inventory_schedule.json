@@ -13,7 +13,7 @@
     "duration_days": 30,
     "target_metric": "views",
     "target": 15000,
-    "baseline": "must be measured from authorized YouTube Analytics at campaign start",
+    "baseline": "At first verified supervisor snapshot: lifetime view counter and timestamp for Day 0; use authorized YouTube Analytics period reports for supporting metrics.",
     "metrics": [
       "views",
       "unique_viewers",
@@ -34,7 +34,8 @@
       "impressions_ctr": "Requires YouTube Reporting API channel_reach_basic_a1 report or a verified Studio export; do not invent from Analytics reports.query.",
       "retention": "Use video-level audienceWatchRatio / relativeRetentionPerformance over elapsedVideoTimeRatio; AVD is not a retention curve.",
       "made_for_kids": "Comments, cards, end screens and native title/thumbnail A/B tests are unavailable for Made-for-Kids videos; channel-level Made-for-Kids setting can also disable posts/comments."
-    }
+    },
+    "baseline_note": "The lifetime-counter delta is a practical campaign estimate, not a native YouTube Studio campaign report. Do not backdate or mix in lifetime totals."
   },
   "agents": [
     {
