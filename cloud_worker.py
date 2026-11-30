@@ -432,13 +432,47 @@ HARD RULES
 """
 
 
+def assess_growth_role_output(agent_id, result):
+    """Fail the role report as PARTIAL when it contains no usable asset or measurable action."""
+    text = str(result or "").lower()
+    required = {
+        "seo_specialist": ["title", "description", "playlist"],
+        "thumbnail_designer": ["thumbnail", "focal", "composition"],
+        "content_strategist": ["hook", "payoff", "retention"],
+        "marketing_analyst": ["baseline", "kpi", "review"],
+        "audience_growth_agent": ["experiment", "audience", "success", "stop"],
+        "community_manager": ["parent", "educator", "draft", "cta"],
+        "youtube_analyst": ["views", "unique", "traffic", "watch time"],
+        "youtube_publisher": ["release", "public", "blocker"],
+        "creator_partnerships_agent": [
+            "aion_outreach_json_begin", "aion_outreach_json_end",
+            "prospects", "email_drafts",
+        ],
+    }.get(agent_id, ["action", "kpi"])
+    missing = [term for term in required if term not in text]
+    if len(str(result or "").strip()) < 500:
+        missing.append("substantive deliverable (500+ characters)")
+    if "status:" not in text:
+        missing.append("explicit Status: READY / PARTIAL / BLOCKED")
+    if "owner" not in text:
+        missing.append("named action owner")
+    if "deadline" not in text and "due" not in text:
+        missing.append("action deadline")
+    if missing:
+        return "PARTIAL", missing
+    return "READY", []
+
+
 def process_growth_team_task(task):
     """Run each assigned growth role separately, then ask the brain to synthesize evidence."""
     context = load_supervisor_context(task)
     campaign_targets = _read_json_file(GROWTH_TARGETS, {})
     agent_outputs = []
     role_results = {}
+    role_scorecard = []
     successful = 0
+    ready_roles = 0
+    partial_roles = 0
     outreach_status = {
         "status": "not_run",
         "prospects_verified": 0,
@@ -453,12 +487,26 @@ def process_growth_team_task(task):
             if not result or not result.strip():
                 raise RuntimeError("empty specialist deliverable")
             role_results[agent_id] = result.strip()
-            role_status = "completed"
+            role_status, missing_requirements = assess_growth_role_output(agent_id, result)
             if agent_id == "creator_partnerships_agent":
                 outreach_status = save_creator_outreach_queue(result.strip())
                 if outreach_status.get("status") != "ready":
-                    role_status = "PARTIAL — outreach target floor not met"
-            agent_outputs.append(f"## {agent_id}\n\n**Run status:** {role_status}\n\n{result.strip()}")
+                    role_status = "PARTIAL"
+                    missing_requirements.append("daily prospect/email draft floor not met: " + outreach_status.get("reason", "see outreach queue"))
+            if role_status == "READY":
+                ready_roles += 1
+            else:
+                partial_roles += 1
+            role_scorecard.append({
+                "agent": agent_id,
+                "status": role_status,
+                "missing_requirements": missing_requirements,
+            })
+            missing_text = (
+                "\\n\\n**Missing output requirements:** " + "; ".join(missing_requirements)
+                if missing_requirements else ""
+            )
+            agent_outputs.append(f"## {agent_id}\\n\\n**Run status:** {role_status}{missing_text}\\n\\n{result.strip()}")
             successful += 1
             print(f"AION: specialist deliverable received: {agent_id}", flush=True)
         except Exception as error:
@@ -509,8 +557,15 @@ No public post, upload, publication, moderation, account change or email may be 
         synthesis_status = "blocked"
     return (
         "# Independent Growth Team Report — Task #34\n\n"
-        f"**Specialist calls completed:** {successful}/{len(agent_outputs)}\n\n"
+        f"**Specialist calls completed:** {successful}/{len(agent_outputs)}; READY: {ready_roles}; PARTIAL: {partial_roles}\n\n"
         f"**Brain synthesis status:** {synthesis_status}\n\n"
+        "**Role acceptance scorecard:**\\n"
+        + "\\n".join(
+            f"- {entry['agent']}: {entry['status']}"
+            + (f" — missing: {', '.join(entry['missing_requirements'])}" if entry["missing_requirements"] else "")
+            for entry in role_scorecard
+        )
+        + "\\n\\n"
         f"**Primary objective:** 15,000 genuine views in 30 days (500/day average)\n\n"
         f"**Outreach queue:** {json.dumps(outreach_status, ensure_ascii=False)}\n\n"
         "## Specialist outputs\n\n" + team_evidence +
