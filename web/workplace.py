@@ -281,6 +281,7 @@ def start_worker(_: str = Depends(require_auth)):
     # Workplace always starts one worker, one task, and one specialist at a time.
     os.environ["AION_MAX_TASKS_PER_RUN"] = "1"
     os.environ["AION_MAX_SPECIALISTS_PER_TASK"] = "1"
+    os.environ["AION_WORKER_LOCK_PATH"] = str(ROOT / ".aion_worker.lock")
     with WORKER_STATE_LOCK:
         if WORKER_THREAD is not None and WORKER_THREAD.is_alive():
             return {"started": False, "worker": dict(WORKER_STATE)}
