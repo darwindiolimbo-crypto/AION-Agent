@@ -31,14 +31,14 @@ jobs:
           persist-credentials: true
 
       - name: Use runner-provided Python
-        run: python --version
+        run: python3 --version
 
       - name: Run independent task completion auditor and write specialist handoffs
         continue-on-error: true
         env:
           AION_GEMINI_MODEL: gemini-3.8-flash
           AION_MAX_OUTPUT_TOKENS: "7000"
-        run: python scripts/aion_task_audit_agent.py
+        run: python3 scripts/aion_task_audit_agent.py
 
       - name: Process pending tasks with Gemini
         env:
@@ -46,7 +46,7 @@ jobs:
           AION_MAX_OUTPUT_TOKENS: "2500"
           AION_MAX_TASKS_PER_RUN: "1"
           AION_MAX_SPECIALISTS_PER_TASK: "1"
-        run: python cloud_worker.py
+        run: python3 cloud_worker.py
 
       - name: Hourly AION schedule monitor (next 24 hours)
         if: always()
@@ -55,7 +55,7 @@ jobs:
           AION_ALLOW_PAID: "false"
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-        run: python scripts/aion_schedule_monitor.py
+        run: python3 scripts/aion_schedule_monitor.py
 
       - name: Save task report artifact
         if: always()
