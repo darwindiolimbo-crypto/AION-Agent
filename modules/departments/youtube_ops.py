@@ -248,6 +248,42 @@ def analytics_report(department="youtube_analyst", start_date=None, end_date=Non
         raise RuntimeError(f"YouTube Analytics API {exc.code}: {detail}") from exc
 
 
+
+def analytics_consistency_check(report):
+    """Flag major arithmetic disagreement between views, watch time and average duration."""
+    headers = [item.get("name") for item in report.get("columnHeaders", [])]
+    rows = report.get("rows") or []
+    if not rows:
+        return {"status": "unavailable", "reason": "No period-summary row."}
+    values = dict(zip(headers, rows[0]))
+    try:
+        views = float(values["views"])
+        watch_minutes = float(values["estimatedMinutesWatched"])
+        average_seconds = float(values["averageViewDuration"])
+    except (KeyError, TypeError, ValueError):
+        return {
+            "status": "unavailable",
+            "reason": "The report omitted views, estimatedMinutesWatched or averageViewDuration.",
+        }
+    if views <= 0 or average_seconds <= 0:
+        return {"status": "not_applicable", "views": views}
+    expected_minutes = views * average_seconds / 60.0
+    variance = abs(watch_minutes - expected_minutes) / max(expected_minutes, 0.001)
+    return {
+        "status": "consistent" if variance <= 0.25 else "inconsistent",
+        "views": views,
+        "reported_watch_minutes": watch_minutes,
+        "expected_watch_minutes_from_average_duration": round(expected_minutes, 2),
+        "relative_variance": round(variance, 4),
+        "reason": (
+            "Reported watch time differs from views × average view duration by more than 25%; "
+            "flag this period for verification before using it to rank experiments."
+            if variance > 0.25 else
+            "Views, average duration and watch time are within a 25% arithmetic tolerance."
+        ),
+    }
+
+
 def growth_analytics_bundle(department="youtube_analyst", start_date=None, end_date=None):
     """Return separate summary, daily uniques, subscription split and traffic reports.
 
@@ -279,6 +315,7 @@ def growth_analytics_bundle(department="youtube_analyst", start_date=None, end_d
     )
     return {
         "period_summary": period_summary,
+        "consistency_check": analytics_consistency_check(period_summary),
         "daily_unique_viewers": daily_uniques,
         "subscribed_status": audience_split,
         "traffic_sources": traffic_sources,
