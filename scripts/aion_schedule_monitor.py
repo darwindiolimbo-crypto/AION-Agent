@@ -4,7 +4,6 @@ from __future__ import annotations
 import json
 import os
 import re
-import urllib.error
 import urllib.request
 from urllib.parse import urlencode
 from datetime import datetime, timedelta, timezone
@@ -100,8 +99,8 @@ def collect_scheduled_events(inventory, now_utc, tasks=None):
         schedule = str(task.get("schedule", ""))
         timezone_match = re.search(r"([A-Za-z_]+/[A-Za-z_]+)", schedule)
         timezone_name = timezone_match.group(1) if timezone_match else "Asia/Manila"
-        daily = re.search(r"daily\\s+(\\d{1,2}:\\d{2})", schedule, re.I)
-        weekly = re.search(r"(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\\s+(\\d{1,2}:\\d{2})", schedule, re.I)
+        daily = re.search(r"daily\s+(\d{1,2}:\d{2})", schedule, re.I)
+        weekly = re.search(r"(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\s+(\d{1,2}:\d{2})", schedule, re.I)
         if daily:
             due = next_daily_occurrence(daily.group(1), timezone_name, now_utc)
             if now_utc <= due <= end:
