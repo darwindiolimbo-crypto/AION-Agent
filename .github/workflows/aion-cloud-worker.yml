@@ -46,6 +46,7 @@ jobs:
           AION_MAX_OUTPUT_TOKENS: "2500"
           AION_MAX_TASKS_PER_RUN: "1"
           AION_MAX_SPECIALISTS_PER_TASK: "1"
+          AION_WORKER_LOCK_PATH: /workspace/AI-Agent/.aion_worker.lock
         run: python3 cloud_worker.py
 
       - name: Hourly AION schedule monitor (next 24 hours)
