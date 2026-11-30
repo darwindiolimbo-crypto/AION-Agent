@@ -372,7 +372,15 @@ def channel_reach_report(department="youtube_analyst", start_date=None, end_date
         raise ValueError("Provide start_date and end_date (YYYY-MM-DD).")
 
     base = "https://youtubereporting.googleapis.com/v1"
-    auth = {"Authorization": "Bearer " + _token(), "Accept": "application/json"}
+    try:
+        auth = {"Authorization": "Bearer " + _token(), "Accept": "application/json"}
+    except Exception as exc:
+        return {
+            "status": "blocked",
+            "report_type_id": "channel_reach_basic_a1",
+            "rows": [],
+            "message": f"{type(exc).__name__}: {str(exc)[:500]}",
+        }
 
     def get_json(url):
         req = urllib.request.Request(url, headers=auth)
