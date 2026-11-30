@@ -175,6 +175,17 @@ No public post, upload, publication, moderation, account change or email may be 
     )
 
 
+def task_queue_priority(task):
+    """Run today's Growth Team before the Account Manager synthesis; keep other tasks stable."""
+    task_id = int(task.get("id", 0))
+    return (
+        0 if task_id == 34 else
+        1 if task_id == 5 else
+        2,
+        task_id,
+    )
+
+
 def parse_task_id_filter(raw):
     """Return None for no filter, otherwise a validated set of positive integer task IDs."""
     if not raw or not raw.strip():
@@ -345,12 +356,7 @@ def main():
             and (task_filter is None or int(t.get("id", 0)) in task_filter)
             and (excluded_task_ids is None or int(t.get("id", 0)) not in excluded_task_ids)
         ),
-        key=lambda t: (
-            0 if int(t.get("id", 0)) == 34 else
-            1 if int(t.get("id", 0)) == 5 else
-            2,
-            int(t.get("id", 0)),
-        ),
+        key=task_queue_priority,
     )
     if task_filter is not None:
         print("AION: task filter active: " + ", ".join(str(i) for i in sorted(task_filter)))
