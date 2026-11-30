@@ -97,10 +97,13 @@ def _approval_digest(to, subject, body, contact_source_url, video_url):
 
 def save_creator_outreach_queue(agent_output):
     """Validate source-backed, personalized email drafts; queue them for exact human approval."""
-    match = re.search(
-        r"AION_OUTREACH_JSON_BEGIN\s*(\{.*?\})\s*AION_OUTREACH_JSON_END",
-        agent_output,
-        flags=re.DOTALL,
+    start_marker = "AION_OUTREACH_JSON_BEGIN"
+    end_marker = "AION_OUTREACH_JSON_END"
+    start_at = agent_output.find(start_marker)
+    end_at = agent_output.find(end_marker, start_at + len(start_marker)) if start_at >= 0 else -1
+    match_payload = (
+        agent_output[start_at + len(start_marker):end_at].strip()
+        if start_at >= 0 and end_at > start_at else ""
     )
     if not match:
         return {
@@ -111,7 +114,7 @@ def save_creator_outreach_queue(agent_output):
         }
 
     try:
-        payload = json.loads(match.group(1))
+        payload = json.loads(match_payload)
     except json.JSONDecodeError as exc:
         return {
             "status": "blocked",
@@ -257,6 +260,16 @@ def build_growth_role_prompt(task, agent_id, supervisor_context):
     """Build one isolated specialist assignment; each call creates its own evidence-backed section."""
     from modules.departments.manager import BOT_INSTRUCTIONS
     instructions = BOT_INSTRUCTIONS.get(agent_id, "Complete only your assigned specialist role.")
+    creator_research_context = ""
+    if agent_id == "creator_partnerships_agent":
+        seed_data = _read_json_file(SEED_PROSPECTS, {"prospects": []})
+        video_data = _read_json_file(VERIFIED_PROMO_VIDEOS, {"videos": []})
+        creator_research_context = (
+            "SOURCE-BACKED STARTER PROSPECTS (candidates only; not contacted):\\n"
+            + json.dumps(seed_data.get("prospects", []), ensure_ascii=False)
+            + "\\n\\nVERIFIED PUBLIC KOALATV VIDEOS (use one exact URL only):\\n"
+            + json.dumps(video_data.get("videos", []), ensure_ascii=False)
+        )
     return f"""AION GROWTH TEAM — INDEPENDENT SPECIALIST RUN
 ROLE ID: {agent_id}
 ROLE: {agent_id.replace('_', ' ').title()}
@@ -266,6 +279,9 @@ KoalaTV target: 15,000 genuine YouTube views within 30 days. Do not change this 
 
 VERIFIED CHANNEL CONTEXT
 {supervisor_context or "No verified channel analytics supplied. Mark every unprovided metric UNAVAILABLE."}
+
+CREATOR RESEARCH STARTER DATA
+{creator_research_context or "Not applicable to this role."}
 
 YOUR SPECIALIST INSTRUCTIONS
 {instructions}
@@ -289,7 +305,6 @@ Return only your role's work. Use these headings:
 6. Risks and dependencies: include Made-for-Kids feature restrictions and rights/quality gates when relevant
 7. What was actually completed in this run versus what remains a draft
 
-{#if_placeholder}
 HARD RULES
 - Use only the verified facts above; never invent analytics, view counts, partner names, contact emails, or search results.
 - No bought/fake engagement, bots, click farms, engagement exchanges, spam, scraped viewer identities, deceptive metadata or unsolicited mass outreach.
@@ -324,9 +339,12 @@ def process_growth_team_task(task):
             if not result or not result.strip():
                 raise RuntimeError("empty specialist deliverable")
             role_results[agent_id] = result.strip()
+            role_status = "completed"
             if agent_id == "creator_partnerships_agent":
                 outreach_status = save_creator_outreach_queue(result.strip())
-            agent_outputs.append(f"## {agent_id}\n\n**Run status:** completed\n\n{result.strip()}")
+                if outreach_status.get("status") != "ready":
+                    role_status = "PARTIAL — outreach target floor not met"
+            agent_outputs.append(f"## {agent_id}\n\n**Run status:** {role_status}\n\n{result.strip()}")
             successful += 1
             print(f"AION: specialist deliverable received: {agent_id}", flush=True)
         except Exception as error:
@@ -345,6 +363,9 @@ Use the verified report context and the independent role outputs below. Do not i
 
 VERIFIED CHANNEL CONTEXT
 {context or "UNAVAILABLE"}
+
+STRUCTURED OUTREACH QUEUE RESULT
+{json.dumps(outreach_status, ensure_ascii=False)}
 
 INDEPENDENT SPECIALIST OUTPUTS
 {team_evidence}
