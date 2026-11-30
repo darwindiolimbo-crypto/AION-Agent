@@ -16,7 +16,8 @@
       "individualized_outreach_drafts": 3,
       "adult_audience_promo_assets": 3,
       "eligible_short_to_full_episode_links": 1,
-      "review_and_update_partner_pipeline": true
+      "review_and_update_partner_pipeline": true,
+      "youtube_collaboration_handoffs": 3
     },
     "weekly": {
       "qualified_partner_prospects": 25,
@@ -24,7 +25,9 @@
       "approved_emails_sent_target": 10,
       "accepted_external_promotion_placements_target": 1,
       "public_collaboration_invitations_target": 3,
-      "weekly_views_target": 3500
+      "weekly_views_target": 3500,
+      "collaboration_handoffs": 15,
+      "accepted_collaborations_target": 1
     }
   },
   "outcome_metrics": [
@@ -60,7 +63,8 @@
   "weekly_escalation": {
     "if_accepted_placements_is_zero": "Do not repeat the same outreach. Re-rank the partner segment, rewrite the value proposition, test a new asset/format, and report the specific reason and next experiment.",
     "if_views_below_70_percent_of_pace": "Change one major acquisition lever using traffic-source evidence and assign a 7-day follow-up.",
-    "if_no_verified_contacts": "Mark outreach BLOCKED and provide the official partnership form/contact route; never invent email addresses."
+    "if_no_verified_contacts": "Mark outreach BLOCKED and provide the official partnership form/contact route; never invent email addresses.",
+    "if_accepted_collaborations_is_zero": "If no YouTube Creator Collaboration is accepted in a week, re-rank the channel candidates by direct format/audience fit, remove stale/low-quality channels, and prepare a different exact Studio handoff. Never count an invitation draft as accepted."
   },
   "approval_and_sending": {
     "draft_generation": "automatic",
