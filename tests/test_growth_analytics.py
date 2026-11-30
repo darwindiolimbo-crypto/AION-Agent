@@ -30,6 +30,40 @@ class GrowthAnalyticsTests(unittest.TestCase):
         self.assertIn("Do not sum", bundle["metric_notes"]["unique_viewers"])
         self.assertIn("channel_reach_basic_a1", bundle["metric_notes"]["impressions_ctr"])
 
+    def test_search_public_channels_returns_made_for_kids_and_public_channel_data(self):
+        search_response = {
+            "items": [{
+                "id": {"channelId": "UC1234567890123456789012"},
+                "snippet": {"title": "Family Animation"}
+            }]
+        }
+        channel_response = {
+            "items": [{
+                "id": "UC1234567890123456789012",
+                "snippet": {
+                    "title": "Family Animation",
+                    "description": "Original family cartoons",
+                    "customUrl": "@familyanimation",
+                },
+                "statistics": {"subscriberCount": "1200", "videoCount": "42"},
+                "status": {"madeForKids": True},
+            }]
+        }
+        with patch.object(youtube_ops, "_department_permissions", return_value={"read": ["channel_read"]}), \
+             patch.object(youtube_ops, "_request", side_effect=[search_response, channel_response]) as request:
+            result = youtube_ops.search_public_channels(
+                "family animation", department="youtube_analyst", limit=10
+            )
+        self.assertEqual(request.call_count, 2)
+        self.assertEqual(result["candidates"][0]["channel_made_for_kids"], True)
+        self.assertEqual(result["candidates"][0]["subscriber_count"], "1200")
+        self.assertEqual(result["candidates"][0]["url"], "https://www.youtube.com/@familyanimation")
+
+    def test_search_public_channels_requires_channel_read_permission(self):
+        with patch.object(youtube_ops, "_department_permissions", return_value={"read": []}):
+            with self.assertRaises(youtube_ops.YouTubePermissionError):
+                youtube_ops.search_public_channels("family animation")
+
     def test_consistency_check_flags_impossible_watch_time_math(self):
         report = {
             "columnHeaders": [
