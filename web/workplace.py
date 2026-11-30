@@ -108,7 +108,7 @@ class TaskStatus(BaseModel):
 
 class ChatRequest(BaseModel):
     message: str = Field(min_length=1, max_length=12000)
-    provider: str = Field(default="auto", pattern="^(auto|gemini)$")
+    provider: str = Field(default="auto", pattern="^(auto|groq|gemini|openai)$")
 
 
 class MemoryCreate(BaseModel):
@@ -229,10 +229,11 @@ def start_worker(_: str = Depends(require_auth)):
             409,
             "Local task execution is disabled to protect GitHub main as the source of truth. Run the AION Cloud Worker workflow on GitHub; local worker can be enabled explicitly with AION_LOCAL_WORKER_ENABLED=true.",
         )
-    if not brain.configured("gemini"):
+    if not any(brain.configured(name) for name in ("gemini", "groq", "openai")):
         raise HTTPException(
             503,
-            "Gemini is not configured. Add GEMINI_API_KEY before starting workers.",
+            "No AI provider is ready. Configure GEMINI_API_KEY or GROQ_API_KEY. "
+            "OpenAI also requires OPENAI_API_KEY and AION_ALLOW_PAID=true.",
         )
     with WORKER_STATE_LOCK:
         if WORKER_THREAD is not None and WORKER_THREAD.is_alive():
