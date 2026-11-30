@@ -105,7 +105,7 @@ def save_creator_outreach_queue(agent_output):
         agent_output[start_at + len(start_marker):end_at].strip()
         if start_at >= 0 and end_at > start_at else ""
     )
-    if not match:
+    if not match_payload:
         return {
             "status": "blocked",
             "prospects_verified": 0,
