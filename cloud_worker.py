@@ -13,6 +13,7 @@ import urllib.parse
 from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler
 from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone, timedelta
 
 from modules.brain.router import ask, ask_with_metadata, configured
@@ -502,8 +503,8 @@ def save_creator_outreach_queue(agent_output):
 
 def build_growth_role_prompt(task, agent_id, supervisor_context):
     """Build one isolated specialist assignment; each call creates its own evidence-backed section."""
-    from modules.departments.manager import BOT_INSTRUCTIONS
-    instructions = BOT_INSTRUCTIONS.get(agent_id, "Complete only your assigned specialist role.")
+    from modules.departments.manager import BOT_INSTRUCTIONS, GLOBAL_AGENT_OPERATING_RULES
+    instructions = GLOBAL_AGENT_OPERATING_RULES + "\n\n" + BOT_INSTRUCTIONS.get(agent_id, "Complete only your assigned specialist role.")
     campaign_targets = _read_json_file(GROWTH_TARGETS, {})
     creator_research_context = ""
     if agent_id == "creator_partnerships_agent":
@@ -644,7 +645,7 @@ def _agent_result_status(agent_id, output):
 def _repair_agent_once(task, agent_id, original_prompt, failure_text):
     """Send the failure log back to its responsible specialist for one bounded repair."""
     repair_prompt = (
-        "AION RESPONSIBLE-AGENT REPAIR HANDOFF\n"
+        GLOBAL_AGENT_OPERATING_RULES + "\nAION RESPONSIBLE-AGENT REPAIR HANDOFF\n"
         + "TASK ID: " + str(task.get("id")) + "\n"
         + "RESPONSIBLE AGENT: " + agent_id + "\n\n"
         + "ORIGINAL ASSIGNMENT:\n" + original_prompt[:10000] + "\n\n"
@@ -904,6 +905,7 @@ def make_prompt(task_id, description, task=None, growth_team_context=''):
     supervisor_context = load_supervisor_context(task)
     retrieved_memory = memory_context(str(task_id) + " " + str(task.get("department", "")) + " " + description + " " + " ".join(agents), limit=8)
     return f"""AION CLOUD WORKER — TASK #{task_id}
+{GLOBAL_AGENT_OPERATING_RULES}
 {date_context}
 
 DEPARTMENT: {task.get("department", "unspecified")}
