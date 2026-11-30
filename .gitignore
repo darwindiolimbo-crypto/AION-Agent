@@ -28,3 +28,4 @@ data/
 *.wav
 *.mp3
 *.log
+.aion_worker.lock
