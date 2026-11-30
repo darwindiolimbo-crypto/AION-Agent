@@ -345,12 +345,27 @@ def growth_analytics_bundle(department="youtube_analyst", start_date=None, end_d
         metrics="views,estimatedMinutesWatched",
         sort="-views", max_results=25,
     )
+    external_referrers = analytics_report(
+        department, start_date, end_date,
+        dimensions="insightTrafficSourceDetail",
+        metrics="views,estimatedMinutesWatched",
+        filters="insightTrafficSourceType==EXT_URL",
+        sort="-views", max_results=25,
+    )
+    content_type_split = analytics_report(
+        department, start_date, end_date,
+        dimensions="creatorContentType",
+        metrics="views,engagedViews,estimatedMinutesWatched,averageViewDuration",
+        sort="-views", max_results=25,
+    )
     return {
         "period_summary": period_summary,
         "consistency_check": analytics_consistency_check(period_summary),
         "daily_unique_viewers": daily_uniques,
         "subscribed_status": audience_split,
         "traffic_sources": traffic_sources,
+        "external_referrers": external_referrers,
+        "content_type_split": content_type_split,
         "channel_reach": channel_reach_report(department, start_date, end_date),
         "metric_notes": {
             "unique_viewers": (
