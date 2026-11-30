@@ -9,6 +9,16 @@ LOG_FILE="${LOG_DIR}/workplace.log"
 PID_FILE="${RUNTIME_DIR}/workplace.pid"
 HOST="${AION_WORKPLACE_HOST:-127.0.0.1}"
 PORT="${AION_WORKPLACE_PORT:-8765}"
+AUTH_ENV="${RUNTIME_DIR}/workplace-auth.env"
+RESTART="${1:-}"
+
+# Reuse the user-configured Workplace login without printing credentials.
+if [ -f "$AUTH_ENV" ]; then
+    set -a
+    # shellcheck disable=SC1090
+    . "$AUTH_ENV"
+    set +a
+fi
 
 mkdir -p "$RUNTIME_DIR" "$LOG_DIR"
 
@@ -19,12 +29,24 @@ if [ ! -x "$VENV/bin/python" ]; then
 fi
 "$VENV/bin/python" -m pip install --disable-pip-version-check -r "$ROOT/requirements-web.txt"
 
-# Avoid duplicate Workplace instances.
+# Avoid duplicate Workplace instances; --restart replaces the PID-file-managed process.
 if [ -f "$PID_FILE" ]; then
     OLD_PID="$(cat "$PID_FILE" 2>/dev/null || true)"
     if [ -n "$OLD_PID" ] && kill -0 "$OLD_PID" 2>/dev/null; then
-        echo "Workplace already running (PID $OLD_PID)."
-        exit 0
+        OLD_ARGS="$(ps -p "$OLD_PID" -o args= 2>/dev/null || true)"
+        if printf '%s' "$OLD_ARGS" | grep -q '[u]vicorn web.workplace:app'; then
+            if [ "$RESTART" = "--restart" ]; then
+                kill "$OLD_PID" 2>/dev/null || true
+                for _ in $(seq 1 20); do
+                    kill -0 "$OLD_PID" 2>/dev/null || break
+                    sleep 0.25
+                done
+                kill -0 "$OLD_PID" 2>/dev/null && kill -9 "$OLD_PID" 2>/dev/null || true
+            else
+                echo "Workplace already running (PID $OLD_PID). Use --restart to reload source."
+                exit 0
+            fi
+        fi
     fi
     rm -f "$PID_FILE"
 fi
