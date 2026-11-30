@@ -42,47 +42,11 @@ def _write_credentials():
 
 
 def _dispatch_production(reason, now):
-    repo = os.getenv("GITHUB_REPOSITORY", "")
-    token = os.getenv("GITHUB_TOKEN", "")
-    if not repo or not token:
-        return {"status": "blocked", "reason": "GITHUB_REPOSITORY or GITHUB_TOKEN unavailable"}
-    state = _read_json(STATE, {})
-    last = state.get("last_dispatch")
-    if last:
-        try:
-            previous = datetime.fromisoformat(last)
-            if now - previous < timedelta(hours=3):
-                return {"status": "cooldown", "last_dispatch": last}
-        except ValueError:
-            pass
-    api = f"https://api.github.com/repos/{repo}/actions/workflows/koalatv-daily-production.yml/runs?per_page=10"
-    req = urllib.request.Request(api, headers={
-        "Authorization": f"Bearer {token}",
-        "Accept": "application/vnd.github+json",
-        "X-GitHub-Api-Version": "2022-11-28",
-    })
-    with urllib.request.urlopen(req, timeout=30) as response:
-        runs = json.loads(response.read().decode("utf-8")).get("workflow_runs", [])
-    active = [r for r in runs if r.get("status") in {"queued", "in_progress"}]
-    if active:
-        return {"status": "already_running", "run_id": active[0].get("id")}
-    url = f"https://api.github.com/repos/{repo}/actions/workflows/koalatv-daily-production.yml/dispatches"
-    body = json.dumps({"ref": "main"}).encode()
-    dispatch = urllib.request.Request(url, data=body, method="POST", headers={
-        "Authorization": f"Bearer {token}",
-        "Accept": "application/vnd.github+json",
-        "Content-Type": "application/json",
-        "X-GitHub-Api-Version": "2022-11-28",
-    })
-    with urllib.request.urlopen(dispatch, timeout=30) as response:
-        if response.status not in (201, 204):
-            raise RuntimeError(f"Production workflow dispatch returned HTTP {response.status}")
-    state["last_dispatch"] = now.isoformat()
-    state["last_reason"] = reason
-    OUT.mkdir(parents=True, exist_ok=True)
-    STATE.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
-    return {"status": "dispatched", "reason": reason, "at": now.isoformat()}
-
+    """Retired legacy daily episode-slot publishing; only the owner-approved Episode 5 task remains."""
+    return {
+        "status": "disabled_by_owner",
+        "reason": "Legacy daily E1/E2 slot production and publishing have been retired.",
+    }
 
 
 def _dispatch_worker(reason, now):
@@ -350,39 +314,10 @@ def main():
             }, indent=2, ensure_ascii=False) + "\\n",
             encoding="utf-8",
         )
-        uploads_by_marker = {}
-        for item in uploads:
-            sn = item.get("snippet", {})
-            details = item.get("contentDetails", {})
-            description = sn.get("description") or ""
-            video_id = details.get("videoId") or sn.get("resourceId", {}).get("videoId")
-            for back in range(7):
-                day = now.date() - timedelta(days=back)
-                for slot, hour in ((1, 8), (2, 18)):
-                    eid = _episode_id(day, slot)
-                    if f"[AION_EPISODE_ID:{eid}]" in description and video_id:
-                        uploads_by_marker[eid] = video_id
-
-        ledger = _read_json(LEDGER, {"episodes": {}})
-        ledger_eps = ledger.get("episodes", {})
+        # Do not reconstruct or dispatch retired daily episode-slot IDs.
+        # The owner has explicitly retired all prior episode production/remediation work.
         missing = []
         verified = []
-        for back in range(7):
-            day = now.date() - timedelta(days=back)
-            for slot, hour in ((1, 8), (2, 18)):
-                if now < datetime(day.year, day.month, day.day, hour, 0, tzinfo=TZ):
-                    continue
-                eid = _episode_id(day, slot)
-                entry = ledger_eps.get(eid, {})
-                video_id = entry.get("video_id") or uploads_by_marker.get(eid)
-                if not video_id:
-                    missing.append(eid)
-                    continue
-                is_public = verify_public_video(video_id, require_made_for_kids=True)
-                if is_public:
-                    verified.append({"episode_id": eid, "video_id": video_id, "url": f"https://youtube.com/watch?v={video_id}"})
-                else:
-                    missing.append(eid)
 
         lines += [
             "",
@@ -424,10 +359,10 @@ def main():
             )
         lines += [
             "",
-            "## Release schedule audit",
+            "## Animation queue policy",
             "",
-            f"- Verified public/made-for-kids episodes: {len(verified)}",
-            f"- Missing or not publicly verifiable due episodes: {', '.join(missing) if missing else 'None'}",
+            "- Legacy daily episode-slot schedule: RETIRED by owner.",
+            "- Only the separately queued Episode 5 assignment remains active.",
             "",
         ]
         for item in verified:
@@ -545,7 +480,7 @@ def main():
                 dispatch = {"status": "dispatch_failed", "error": f"{type(exc).__name__}: {str(exc)[:500]}"}
             lines += ["", "## Automatic recovery", "", f"- {json.dumps(dispatch, ensure_ascii=False)}"]
         else:
-            lines += ["", "## Automatic recovery", "", "- No missing scheduled episodes; no retry was dispatched."]
+            lines += ["", "## Automatic recovery", "", "- Legacy daily episode production is disabled; no episode workflow was dispatched."]
 
         result = {
             "checked_at": now.isoformat(),
