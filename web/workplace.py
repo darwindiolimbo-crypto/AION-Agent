@@ -178,12 +178,10 @@ def api_status(_: str = Depends(require_auth)):
 
 
 def local_worker_enabled():
-    """Read the committed config flag; an explicit environment value can override it."""
-    env_value = os.getenv("AION_LOCAL_WORKER_ENABLED")
-    if env_value is not None:
-        return env_value.strip().lower() in ("1", "true", "yes", "on")
+    """Use the repository config as the source of truth for local worker enablement."""
     config = read_json(CONFIG_FILE, {})
-    return isinstance(config, dict) and config.get("aion_local_worker_enabled") is True
+    value = config.get("aion_local_worker_enabled", False) if isinstance(config, dict) else False
+    return value is True or (isinstance(value, str) and value.strip().lower() in ("1", "true", "yes", "on"))
 
 
 def worker_snapshot():
