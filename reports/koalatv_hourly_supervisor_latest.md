@@ -1,6 +1,6 @@
 # KoalaTV Hourly Supervisor Audit
 
-- Checked: 2026-11-29T13:34:40.381407+08:00
+- Checked: 2026-11-30T19:24:08.686634+08:00
 - Timezone: Asia/Manila
 - Production target: two episodes daily (08:00 and 18:00)
 - Growth objective: genuine viewers, subscribers, likes, shares, watch time and returning audience
@@ -8,45 +8,89 @@
 
 ## Weekly department assignment audit
 
-- ISO week: 2026-W48
+- ISO week: 2026-W49
 - Assigned tasks: 0
 - Still pending: 0
 - No pending weekly assignments.
 
+
+## Public Creator Collaboration Candidate Search
+
+- Status: blocked
+- Candidate channels found: 0
+- Source: authenticated YouTube Data API; no invitations or messages sent.
+- Search warning: original family animation: NameError: name 'search_public_channels' is not defined
+- Search warning: independent children's animation: NameError: name 'search_public_channels' is not defined
+- Search warning: family friendly cartoon creator: NameError: name 'search_public_channels' is not defined
+
+## 30-day genuine views campaign
+
+- Campaign start: 2026-11-30T19:24:08.686634+08:00
+- Baseline lifetime view counter: 5767
+- Current lifetime view counter: 5767
+- Estimated campaign views from counter delta: 0
+- Target: 15,000 genuine views
+- Elapsed days: 0; remaining days: 30
+- Remaining daily pace required: 500.0 views/day
+- Note: campaign views are the change in the channel lifetime counter since the saved baseline; this is not a Studio campaign metric and can be affected by counter adjustments.
 ## Verified channel baseline
 
 - Channel: KoalaTV
 - Subscribers: 37
-- Lifetime channel views: 5756
-- Public video count: 21
-- Recent uploads scanned: 24
+- Lifetime channel views: 5767
+- Public video count: 26
+- Recent uploads scanned: 30
+
+## Promotion-ready public video catalog
+
+- Channel-level Made-for-Kids: UNAVAILABLE
+- Public videos verified for promotion: 18
+- The Missing Cookie! 🍪 Koko & Bubu's Great Detective Mystery | Episode 4 | https://www.youtube.com/watch?v=m3AfI71SmEI | Made-for-Kids: True | Views: 0
+- 🐨 MEET MY NEW BEST FRIEND! ❤️ | KoalaTV Episode 3 | The New Friend | https://www.youtube.com/watch?v=Wsx29GcDWBQ | Made-for-Kids: True | Views: 1
+- Koala in the bush | https://www.youtube.com/watch?v=l-97evB72cs | Made-for-Kids: True | Views: 0
+- 🐨 WHO STOLE MY FACE?! 😂 | KoalaTV Episode 2 | Funny Baby Koala Adventure | https://www.youtube.com/watch?v=2nBJm0Od0Ug | Made-for-Kids: True | Views: 6
+- The Kite That Waited | https://www.youtube.com/watch?v=oQ_psVl0j28 | Made-for-Kids: True | Views: 1
+- Koala and the Banana | https://www.youtube.com/watch?v=F-5MiIcw9Ho | Made-for-Kids: True | Views: 1
+- Mobile Legends: Bang Bang | https://www.youtube.com/watch?v=njOqR_kR5I0 | Made-for-Kids: False | Views: 6
+- Badass moment in ONE PIECE | https://www.youtube.com/watch?v=PxA9KqVHh58 | Made-for-Kids: False | Views: 5
+- ConvergeICT wifi no power! no problem! | https://www.youtube.com/watch?v=zjm716Vm4ew | Made-for-Kids: False | Views: 220
+- one Piece: film red | https://www.youtube.com/watch?v=gA9gSpXRX24 | Made-for-Kids: False | Views: 0
 
 ## Release schedule audit
 
-- Verified public/made-for-kids episodes: 0
-- Missing or not publicly verifiable due episodes: 2026-11-29-E1, 2026-11-28-E1, 2026-11-28-E2, 2026-11-27-E1, 2026-11-27-E2, 2026-11-26-E1, 2026-11-26-E2, 2026-11-25-E1, 2026-11-25-E2, 2026-11-24-E1, 2026-11-24-E2, 2026-11-23-E1, 2026-11-23-E2
+- Verified public/made-for-kids episodes: 1
+- Missing or not publicly verifiable due episodes: 2026-11-30-E1, 2026-11-30-E2, 2026-11-29-E2, 2026-11-28-E1, 2026-11-28-E2, 2026-11-27-E1, 2026-11-27-E2, 2026-11-26-E1, 2026-11-26-E2, 2026-11-25-E1, 2026-11-25-E2, 2026-11-24-E1, 2026-11-24-E2
 
+- 2026-11-29-E1: https://youtube.com/watch?v=oQ_psVl0j28
 
-## Last 7 complete days of YouTube Analytics
+## Analytics access blocker
 
-- Period: 2026-11-22 to 2026-11-28
-- views: 15, estimatedMinutesWatched: 15, averageViewDuration: 442, subscribersGained: 0, subscribersLost: 0, likes: 0, shares: 0, comments: 0
+- RuntimeError: YouTube Analytics API 400: {
+  "error": {
+    "code": 400,
+    "message": "Unknown identifier (uniques) given in field parameters.metrics.",
+    "errors": [
+      {
+        "message": "Unknown identifier (uniques) given in field parameters.metrics.",
+        "domain": "global",
+        "reason": "invalid"
+      }
+    ]
+  }
+}
+
 
 ## Account Manager actions
 
 - Completed by this audit: read channel statistics, scan recent uploads, verify due releases, and retrieve analytics where authorized.
-- Main objective: increase genuine unique viewers, returning viewers, subscribers, likes, shares and watch time; measure actual results, never promise a guaranteed growth rate.
-- Segment content strategy for existing/subscribed viewers and new/non-subscribed audiences using available Analytics, search intent, retention and traffic-source evidence. We cannot force YouTube to recommend a video.
-- Track views, watch time, average view duration, subscriber gains/losses, likes, shares, comments and traffic sources; report missing metrics instead of inventing them.
-- Draft next-video suggestion requests for each verified upload. Draft-only Community posts, support requests and collaboration messages; public comments and outreach are not sent automatically.
-- Support route: new/small channels should use YouTube Help Community, Send feedback or @TeamYouTube; Creator Support chat is eligibility-limited. Use the YouTube API Issue Tracker only for API-specific technical issues. No unsolicited mass email or invented support address.
-
-## Comment-care audit
-
-- F-5MiIcw9Ho: comment read unavailable (RuntimeError).
-- njOqR_kR5I0: read 0 recent top-level comments; no moderation action taken.
-- PxA9KqVHh58: read 0 recent top-level comments; no moderation action taken.
+- Primary objective: 15,000 genuine YouTube views in 30 days; views are the target, and unique viewers/subscribers/watch time/retention are separate supporting metrics.
+- Use the saved 30-day campaign counter delta and pace calculation above. Do not use lifetime views as campaign views or promise a growth rate.
+- Segment discovery by verified traffic sources and subscribedStatus; identify one acquisition opportunity and one retention issue from measured evidence.
+- Made-for-Kids restrictions apply: do not rely on video comments, cards, end screens or channel posts when the channel/video audience setting disables them.
+- Draft next-video requests and collaboration pitches for adult parents, educators and creators through verified public business contacts; drafts only, no messages sent.
+- Use the Creator Collaborations feature for up to 10 eligible collaborators when the channel/video and owner approval permit it. Use Shorts Related Video links to route a teaser to the public full episode where eligible.
+- Support requests must use official Help Community/Send feedback routes; do not invent a support email or send unsolicited mass email.
 
 ## Automatic recovery
 
-- {"status": "cooldown", "last_dispatch": "2026-11-29T13:25:15.650362+08:00"}
+- {"status": "dispatched", "reason": "missing scheduled episode(s): 2026-11-30-E1, 2026-11-30-E2, 2026-11-29-E2, 2026-11-28-E1, 2026-11-28-E2, 2026-11-27-E1, 2026-11-27-E2, 2026-11-26-E1, 2026-11-26-E2, 2026-11-25-E1, 2026-11-25-E2, 2026-11-24-E1, 2026-11-24-E2", "at": "2026-11-30T19:24:08.686634+08:00"}

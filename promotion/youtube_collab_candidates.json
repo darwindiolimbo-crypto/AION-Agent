@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-11-30T19:24:08.686634+08:00",
+  "queries": [
+    "original family animation",
+    "independent children's animation",
+    "family friendly cartoon creator"
+  ],
+  "status": "blocked",
+  "candidate_count": 0,
+  "candidates": [],
+  "errors": [
+    "original family animation: NameError: name 'search_public_channels' is not defined",
+    "independent children's animation: NameError: name 'search_public_channels' is not defined",
+    "family friendly cartoon creator: NameError: name 'search_public_channels' is not defined"
+  ],
+  "note": "Public YouTube channels are discovery candidates only. No invitations or messages were sent. The Growth Agent must check content quality, adult-audience fit, Made-for-Kids designation, recent activity, and a public business contact before preparing an invitation."
+}
