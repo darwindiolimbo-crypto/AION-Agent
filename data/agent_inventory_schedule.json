@@ -142,10 +142,11 @@
     {
       "id": "lyric_video_producer",
       "title": "Lyric Video Creative Producer",
-      "schedule": "Monday 09:00 Asia/Manila",
+      "schedule": "Monday 09:30 Asia/Manila; workflow .github/workflows/weekly-music-render.yml",
       "task": "Own production; direct Gemini as the reasoning brain; create and validate 1920x1080 landscape lyric videos and hand exact-file evidence to Publisher.",
-      "deliverable": "Validated MP4, thumbnail, timed lyrics, provenance and SHA-256 evidence",
-      "queue_task_id": 4
+      "deliverable": "1920x1080 landscape MP4, 1280x720 thumbnail, timed LRC, source/license evidence, FFprobe/FFmpeg QA report and SHA-256 handoff; Publisher reviews separately",
+      "queue_task_id": 4,
+      "workflow": ".github/workflows/weekly-music-render.yml"
     },
     {
       "id": "aion_schedule_monitor",
