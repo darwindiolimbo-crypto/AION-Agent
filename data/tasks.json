@@ -45,7 +45,77 @@
     "cadence": "weekly",
     "created": "2026-11-29T00:00:00Z",
     "week_key": "2026-W49",
-    "priority": "P0"
+    "priority": "P0",
+    "started_at": "2026-11-30T19:20:18.399311Z",
+    "agent_statuses": {
+      "music_chart_researcher": {
+        "status": "successful",
+        "updated_at": "2026-11-30T19:20:23+00:00",
+        "log_path": "reports/agent_runs/task_4/20261130T192023912965Z_music_chart_researcher_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "music_rights_clearance": {
+        "status": "pending",
+        "updated_at": "2026-11-30T19:20:18+00:00",
+        "log_path": "reports/agent_runs/task_4/20261130T192018434671Z_music_rights_clearance_pending.md",
+        "provider": null,
+        "model": null,
+        "repair_attempt": 0,
+        "error": null
+      },
+      "lyric_video_producer": {
+        "status": "pending",
+        "updated_at": "2026-11-30T19:20:18+00:00",
+        "log_path": "reports/agent_runs/task_4/20261130T192018437074Z_lyric_video_producer_pending.md",
+        "provider": null,
+        "model": null,
+        "repair_attempt": 0,
+        "error": null
+      },
+      "youtube_account_manager": {
+        "status": "pending",
+        "updated_at": "2026-11-30T19:20:18+00:00",
+        "log_path": "reports/agent_runs/task_4/20261130T192018439486Z_youtube_account_manager_pending.md",
+        "provider": null,
+        "model": null,
+        "repair_attempt": 0,
+        "error": null
+      },
+      "youtube_publisher": {
+        "status": "pending",
+        "updated_at": "2026-11-30T19:20:18+00:00",
+        "log_path": "reports/agent_runs/task_4/20261130T192018441783Z_youtube_publisher_pending.md",
+        "provider": null,
+        "model": null,
+        "repair_attempt": 0,
+        "error": null
+      },
+      "gemini_monitor": {
+        "status": "pending",
+        "updated_at": "2026-11-30T19:20:18+00:00",
+        "log_path": "reports/agent_runs/task_4/20261130T192018444598Z_gemini_monitor_pending.md",
+        "provider": null,
+        "model": null,
+        "repair_attempt": 0,
+        "error": null
+      },
+      "aion_developer_repair": {
+        "status": "pending",
+        "updated_at": "2026-11-30T19:20:18+00:00",
+        "log_path": "reports/agent_runs/task_4/20261130T192018447825Z_aion_developer_repair_pending.md",
+        "provider": null,
+        "model": null,
+        "repair_attempt": 0,
+        "error": null
+      }
+    },
+    "agent_cycle_complete": false,
+    "processed_at": "2026-11-30T19:20:23.939184Z",
+    "report": "reports/task_4_20261130T192023Z.md",
+    "last_error": "Agent handoff cycle incomplete; waiting for: music_rights_clearance, lyric_video_producer, youtube_account_manager, youtube_publisher, gemini_monitor, aion_developer_repair"
   },
   {
     "id": 5,
