@@ -32,6 +32,8 @@ jobs:
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           AION_ALLOW_PAID: "false"
+          AION_EXCLUDE_TASK_IDS: "5,34"
+          AION_MAX_OUTPUT_TOKENS: "2500"
           AION_OPENROUTER_MODEL: "openrouter/free"
         run: python cloud_worker.py
 
