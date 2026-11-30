@@ -157,6 +157,7 @@ def api_status(_: str = Depends(require_auth)):
         "time": now(),
         "task_counts": counts,
         "task_total": len(tasks),
+        "task_execution_owner": "GitHub Actions on main (local worker disabled by default)",
         "providers": providers,
         "free_only_mode": os.getenv("AION_ALLOW_PAID", "false").lower()
             not in ("1", "true", "yes", "on"),
@@ -214,6 +215,11 @@ def api_worker(_: str = Depends(require_auth)):
 @app.post("/api/worker/start", status_code=202)
 def start_worker(_: str = Depends(require_auth)):
     global WORKER_THREAD
+    if os.getenv("AION_LOCAL_WORKER_ENABLED", "false").strip().lower() not in ("1", "true", "yes", "on"):
+        raise HTTPException(
+            409,
+            "Local task execution is disabled to protect GitHub main as the source of truth. Run the AION Cloud Worker workflow on GitHub; local worker can be enabled explicitly with AION_LOCAL_WORKER_ENABLED=true.",
+        )
     if not any(brain.configured(name) for name in ("groq", "gemini")):
         raise HTTPException(
             503,
