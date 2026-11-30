@@ -1,14 +1,21 @@
+"""Central free-first provider router with request receipts and health reporting."""
 import json
 import os
-import urllib.request
+import random
+import time
 import urllib.error
+import urllib.request
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
+from pathlib import Path
 
 from pathlib import Path
+
 
 def load_local_env():
     env_file = Path(__file__).resolve().parents[2] / ".env"
     try:
-        for line in env_file.read_text().splitlines():
+        for line in env_file.read_text(encoding="utf-8").splitlines():
             line = line.strip()
             if not line or line.startswith("#") or "=" not in line:
                 continue
@@ -19,9 +26,8 @@ def load_local_env():
     except OSError:
         pass
 
+
 load_local_env()
-import time
-import random
 
 SYSTEM_PROMPT = """
 You are AION, a modular AI assistant and coordinator.
@@ -36,7 +42,6 @@ privacy, factual accuracy, and copyright safety.
 """
 
 PROVIDERS = ("auto", "groq", "gemini", "openai")
-
 CONFIG = {
     "groq": {
         "url": "https://api.groq.com/openai/v1/chat/completions",
@@ -47,7 +52,7 @@ CONFIG = {
     "gemini": {
         "url": "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
         "key": "GEMINI_API_KEY",
-        "model": "gemini-3.1-flash-lite",
+        "model": "gemini-2.5-flash",
         "model_env": "AION_GEMINI_MODEL",
     },
     "openai": {
@@ -57,71 +62,141 @@ CONFIG = {
         "model_env": "AION_OPENAI_MODEL",
     },
 }
-
 AUTO_ORDER = ("groq", "gemini", "openai")
+RETRYABLE_STATUS = (408, 425, 429, 500, 502, 503, 504)
+HEALTH_FILE = Path(__file__).resolve().parents[2] / "assets" / "memory" / "provider_health.json"
 
 
-def request_json(url, headers, payload, retries=0, timeout=120):
+def _now():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def _model(provider):
+    cfg = CONFIG[provider]
+    return os.getenv(cfg["model_env"], cfg["model"])
+
+
+def _write_health(provider, receipt):
+    """Persist sanitized provider receipts; API keys and request bodies are never stored."""
+    try:
+        HEALTH_FILE.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            data = json.loads(HEALTH_FILE.read_text(encoding="utf-8"))
+            if not isinstance(data, dict):
+                data = {}
+        except (OSError, json.JSONDecodeError):
+            data = {}
+        data[provider] = receipt
+        temp = HEALTH_FILE.with_suffix(".tmp")
+        temp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        temp.replace(HEALTH_FILE)
+    except OSError:
+        pass
+
+
+def provider_status():
+    """Return configured state plus last real request receipt for each provider."""
+    try:
+        data = json.loads(HEALTH_FILE.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            data = {}
+    except (OSError, json.JSONDecodeError):
+        data = {}
+    result = {}
+    for name in CONFIG:
+        last = data.get(name, {})
+        result[name] = {
+            "configured": configured(name),
+            "model": _model(name),
+            "last_request_at": last.get("last_request_at"),
+            "last_success_at": last.get("last_success_at"),
+            "last_status": last.get("status", "not_called"),
+            "last_error": last.get("error"),
+            "latency_ms": last.get("latency_ms"),
+            "request_id": last.get("request_id"),
+        }
+    return result
+
+
+def request_json(url, headers, payload, retries=2, timeout=120):
+    """POST JSON with bounded transient retries and Retry-After support."""
     data = json.dumps(payload).encode("utf-8")
-    headers = dict(headers)
-    headers["User-Agent"] = "AION/1.0 (Python; Android)"
-    req = urllib.request.Request(
-        url, data=data, headers=headers, method="POST"
-    )
-
-    retryable_statuses = (429, 500, 502, 503, 504)
-
-    for attempt in range(retries + 1):
+    request_headers = dict(headers)
+    request_headers["User-Agent"] = "AION/1.1 (Python)"
+    retryable = RETRYABLE_STATUS
+    for attempt in range(max(0, retries) + 1):
+        req = urllib.request.Request(url, data=data, headers=request_headers, method="POST")
         try:
             with urllib.request.urlopen(req, timeout=timeout) as response:
-                return json.loads(response.read().decode("utf-8"))
-
+                body = response.read().decode("utf-8")
+                result = json.loads(body)
+                return result, {
+                    "request_id": response.headers.get("x-request-id")
+                    or response.headers.get("request-id")
+                    or response.headers.get("x-goog-request-id"),
+                    "http_status": getattr(response, "status", 200),
+                    "usage": result.get("usageMetadata") or result.get("usage"),
+                }
         except urllib.error.HTTPError as error:
             detail = error.read().decode("utf-8", errors="replace")
-
-            if error.code not in retryable_statuses or attempt >= retries:
-                raise RuntimeError(
-                    f"HTTP {error.code}: {detail[:1000]}"
-                ) from error
-
-            reason = f"HTTP {error.code}"
-
+            if error.code not in retryable or attempt >= retries:
+                labels = {
+                    401: "authentication failed; check the API key",
+                    403: "access denied; check API permissions, project and quota",
+                    404: "model or endpoint not found; check the configured model name",
+                    429: "rate limit or free-tier quota reached",
+                }
+                hint = labels.get(error.code, "provider request failed")
+                raise RuntimeError(f"{hint} (HTTP {error.code}): {detail[:700]}") from error
+            retry_after = error.headers.get("Retry-After")
+            delay = None
+            if retry_after:
+                try:
+                    delay = float(retry_after)
+                except ValueError:
+                    try:
+                        delay = max(0.0, (parsedate_to_datetime(retry_after) -
+                                          datetime.now(timezone.utc)).total_seconds())
+                    except (TypeError, ValueError, OverflowError):
+                        delay = None
+            if delay is None:
+                delay = min((2 ** attempt) + random.uniform(0.2, 0.9), 12)
+            delay = min(max(delay, 0.2), 30)
+            print(f"AION provider retry {attempt + 1}/{retries}: HTTP {error.code}; waiting {delay:.1f}s", flush=True)
+            time.sleep(delay)
         except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as error:
             if attempt >= retries:
-                if isinstance(error, urllib.error.URLError):
-                    reason = error.reason
-                else:
-                    reason = error
-
-                raise RuntimeError(
-                    f"Network error after {attempt + 1} attempt(s): {reason}"
-                ) from error
-
-            reason = str(error)
-
-        delay = min(2 ** attempt + random.uniform(0.1, 0.8), 8)
-        print(
-            f"Gemini/network retry {attempt + 1}/{retries}: "
-            f"{reason}. Waiting {delay:.1f}s...",
-            flush=True,
-        )
-        time.sleep(delay)
-
-    raise RuntimeError("Request failed unexpectedly")
+                reason = error.reason if isinstance(error, urllib.error.URLError) else error
+                raise RuntimeError(f"Network error after {attempt + 1} attempt(s): {reason}") from error
+            delay = min((2 ** attempt) + random.uniform(0.2, 0.9), 12)
+            print(f"AION network retry {attempt + 1}/{retries}; waiting {delay:.1f}s", flush=True)
+            time.sleep(delay)
+    raise RuntimeError("Provider request failed unexpectedly")
 
 
 def provider_allowed(provider):
-    # Paid providers/models are blocked unless explicitly authorized.
+    if provider not in CONFIG:
+        return False
     allow_paid = os.getenv("AION_ALLOW_PAID", "false").strip().lower()
     if allow_paid in ("1", "true", "yes", "on"):
         return True
-
-    # Free-tier Gemini and Groq are allowed; OpenAI requires explicit paid authorization.
     return provider in ("groq", "gemini")
 
 
 def configured(provider):
-    return bool(os.getenv(CONFIG[provider]["key"])) and provider_allowed(provider)
+    return provider in CONFIG and bool(os.getenv(CONFIG[provider]["key"])) and provider_allowed(provider)
+
+
+def _messages(message, history):
+    messages = [{"role": "system", "content": SYSTEM_PROMPT}]
+    for item in history or []:
+        if not isinstance(item, dict) or item.get("role") not in ("user", "assistant"):
+            continue
+        content = item.get("content")
+        if isinstance(content, str) and content:
+            messages.append({"role": item["role"], "content": content})
+    messages.append({"role": "user", "content": str(message)})
+    return messages
 
 
 def chat_compatible(provider, message, history):
@@ -129,36 +204,27 @@ def chat_compatible(provider, message, history):
     key = os.getenv(cfg["key"])
     if not key:
         raise RuntimeError(f"{cfg['key']} is not configured")
-
-    messages = [{"role": "system", "content": SYSTEM_PROMPT}]
-    messages.extend(history or [])
-    messages.append({"role": "user", "content": message})
-
-    payload = {
-        "model": os.getenv(cfg["model_env"], cfg["model"]),
-        "messages": messages,
-        "max_tokens": max(512, min(int(os.getenv("AION_MAX_OUTPUT_TOKENS", "2500")), 8192)),
-    }
-
-    headers = {
-        "Authorization": f"Bearer {key}",
-        "Content-Type": "application/json",
-    }
-
-    result = request_json(cfg["url"], headers, payload)
-    choices = result.get("choices", [])
+    model = _model(provider)
+    token_limit = max(256, min(int(os.getenv("AION_MAX_OUTPUT_TOKENS", "2500")), 8192))
+    payload = {"model": model, "messages": _messages(message, history)}
+    # Groq's GPT-OSS models use max_completion_tokens; older chat models use max_tokens.
+    if provider == "groq" and model.startswith("openai/"):
+        payload["max_completion_tokens"] = token_limit
+    else:
+        payload["max_tokens"] = token_limit
+    result, meta = request_json(
+        cfg["url"],
+        {"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+        payload,
+        retries=2,
+    )
+    choices = result.get("choices") or []
     if not choices:
         raise RuntimeError("Provider returned no choices")
-
-    content = choices[0].get("message", {}).get("content", "")
+    content = (choices[0].get("message") or {}).get("content", "")
     if isinstance(content, list):
-        content = "\n".join(
-            part.get("text", "")
-            for part in content
-            if isinstance(part, dict)
-        )
-
-    return str(content).strip()
+        content = "\n".join(part.get("text", "") for part in content if isinstance(part, dict))
+    return str(content).strip(), meta
 
 
 def gemini_chat(message, history):
@@ -166,48 +232,36 @@ def gemini_chat(message, history):
     key = os.getenv(cfg["key"])
     if not key:
         raise RuntimeError("GEMINI_API_KEY is not configured")
-
-    model = os.getenv(cfg["model_env"], cfg["model"])
-    url = cfg["url"].format(model=model)
-
+    model = _model("gemini")
     contents = []
     for item in history or []:
-        role = "model" if item["role"] == "assistant" else "user"
-        contents.append({
-            "role": role,
-            "parts": [{"text": item["content"]}],
-        })
-
-    contents.append({
-        "role": "user",
-        "parts": [{"text": message}],
-    })
-
+        if not isinstance(item, dict) or item.get("role") not in ("user", "assistant"):
+            continue
+        text = item.get("content")
+        if isinstance(text, str) and text:
+            contents.append({"role": "model" if item["role"] == "assistant" else "user",
+                             "parts": [{"text": text}]})
+    contents.append({"role": "user", "parts": [{"text": str(message)}]})
     payload = {
-        "systemInstruction": {
-            "parts": [{"text": SYSTEM_PROMPT}],
-        },
+        "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
         "contents": contents,
-        "generationConfig": {"maxOutputTokens": 1500},
+        "generationConfig": {"maxOutputTokens": max(256, min(int(os.getenv("AION_MAX_OUTPUT_TOKENS", "2500")), 8192))},
     }
-
-    result = request_json(
-        url,
-        {
-            "x-goog-api-key": key,
-            "Content-Type": "application/json",
-        },
+    result, meta = request_json(
+        cfg["url"].format(model=model),
+        {"x-goog-api-key": key, "Content-Type": "application/json"},
         payload,
         retries=2,
         timeout=150,
     )
-
-    return "\n".join(
-        part.get("text", "")
-        for candidate in result.get("candidates", [])
-        for part in candidate.get("content", {}).get("parts", [])
-        if "text" in part
-    ).strip()
+    candidates = result.get("candidates") or []
+    text = "\n".join(part.get("text", "") for candidate in candidates
+                      for part in (candidate.get("content") or {}).get("parts", [])
+                      if isinstance(part, dict) and "text" in part).strip()
+    if not text:
+        feedback = result.get("promptFeedback") or {}
+        raise RuntimeError(f"Gemini returned no text (finishReason={((candidates[0].get('finishReason')) if candidates else 'no_candidate')}; feedback={feedback})")
+    return text, meta
 
 
 def openai_chat(message, history):
@@ -215,81 +269,97 @@ def openai_chat(message, history):
     key = os.getenv(cfg["key"])
     if not key:
         raise RuntimeError("OPENAI_API_KEY is not configured")
-
     payload = {
-        "model": os.getenv(cfg["model_env"], cfg["model"]),
+        "model": _model("openai"),
         "instructions": SYSTEM_PROMPT,
-        "input": (history or []) + [
-            {"role": "user", "content": message}
-        ],
+        "input": (history or []) + [{"role": "user", "content": str(message)}],
         "max_output_tokens": 1500,
     }
-
-    result = request_json(
+    result, meta = request_json(
         cfg["url"],
-        {
-            "Authorization": f"Bearer {key}",
-            "Content-Type": "application/json",
-        },
+        {"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
         payload,
+        retries=1,
     )
-
-    parts = []
-    for item in result.get("output", []):
-        for content in item.get("content", []):
-            if content.get("type") == "output_text":
-                parts.append(content.get("text", ""))
-
-    return "\n".join(parts).strip()
+    parts = [content.get("text", "") for item in result.get("output", [])
+             for content in item.get("content", []) if content.get("type") == "output_text"]
+    return "\n".join(parts).strip(), meta
 
 
-def call_provider(provider, message, history):
+def call_provider_with_metadata(provider, message, history=None):
     if provider not in CONFIG:
         raise ValueError("Unknown provider")
-
     if not provider_allowed(provider):
         raise RuntimeError(
             f"{provider} is blocked by AION free-only safety mode. "
-            "Check account billing and explicitly authorize paid access "
-            "before enabling it."
+            "Paid access requires explicit authorization."
         )
+    started = time.monotonic()
+    model = _model(provider)
+    try:
+        if provider in ("groq", "gemini"):
+            answer, meta = (chat_compatible(provider, message, history or [])
+                            if provider == "groq" else gemini_chat(message, history or []))
+        else:
+            answer, meta = openai_chat(message, history or [])
+        if not answer:
+            raise RuntimeError(f"{provider} returned an empty response")
+        receipt = {
+            "status": "success",
+            "last_request_at": _now(),
+            "last_success_at": _now(),
+            "model": model,
+            "latency_ms": round((time.monotonic() - started) * 1000),
+            "request_id": meta.get("request_id"),
+            "http_status": meta.get("http_status"),
+            "usage": meta.get("usage"),
+            "error": None,
+        }
+        _write_health(provider, receipt)
+        return {
+            "text": answer,
+            "provider": provider,
+            "model": model,
+            "usage": meta.get("usage"),
+            "request_id": meta.get("request_id"),
+            "latency_ms": receipt["latency_ms"],
+            "status": "success",
+        }
+    except Exception as error:
+        receipt = {
+            "status": "error",
+            "last_request_at": _now(),
+            "last_success_at": provider_status().get(provider, {}).get("last_success_at"),
+            "model": model,
+            "latency_ms": round((time.monotonic() - started) * 1000),
+            "request_id": None,
+            "http_status": None,
+            "usage": None,
+            "error": f"{type(error).__name__}: {str(error)[:500]}",
+        }
+        _write_health(provider, receipt)
+        raise
 
-    if provider == "groq":
-        return chat_compatible(provider, message, history)
-    if provider == "gemini":
-        return gemini_chat(message, history)
-    if provider == "openai":
-        return openai_chat(message, history)
-    raise ValueError("Unknown provider")
 
-
-def ask(message, provider="auto", history=None):
-    provider = provider.lower()
-
+def ask_with_metadata(message, provider="auto", history=None):
+    provider = str(provider).lower()
     if provider == "auto":
         errors = []
         for name in AUTO_ORDER:
             if not configured(name):
                 continue
             try:
-                answer = call_provider(name, message, history or [])
-                if answer:
-                    return answer
-                errors.append(f"{name}: empty response")
+                return call_provider_with_metadata(name, message, history or [])
             except Exception as error:
-                errors.append(f"{name}: {error}")
-
+                errors.append(f"{name}: {type(error).__name__}: {str(error)[:350]}")
         if not errors:
-            raise RuntimeError(
-                "No AI provider configured. Add at least one API key."
-            )
-        raise RuntimeError("All configured providers failed:\n" +
-                           "\n".join(errors))
-
-    if provider not in PROVIDERS or provider == "auto":
+            raise RuntimeError("No free AI provider configured. Add GROQ_API_KEY or GEMINI_API_KEY.")
+        raise RuntimeError("All configured providers failed:\n" + "\n".join(errors))
+    if provider not in CONFIG and provider != "auto":
         raise ValueError("Choose auto, groq, gemini or openai")
+    return call_provider_with_metadata(provider, message, history or [])
 
-    answer = call_provider(provider, message, history or [])
-    if not answer:
-        raise RuntimeError(f"{provider} returned an empty response")
-    return answer
+
+def ask(message, provider="auto", history=None):
+    """Backward-compatible text-only API used by existing AION modules."""
+    return ask_with_metadata(message, provider=provider, history=history)["text"]
