@@ -5,6 +5,12 @@ on:
     # Run hourly; a single run safely processes the pending queue.
     - cron: "17 * * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "data/tasks.json"
+      - "cloud_worker.py"
+      - ".github/workflows/aion-cloud-worker.yml"
 
 permissions:
   contents: write
@@ -38,8 +44,8 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
           AION_MAX_OUTPUT_TOKENS: "2500"
-          AION_MAX_TASKS_PER_RUN: "3"
-          AION_MAX_SPECIALISTS_PER_TASK: "3"
+          AION_MAX_TASKS_PER_RUN: "1"
+          AION_MAX_SPECIALISTS_PER_TASK: "1"
         run: python cloud_worker.py
 
       - name: Hourly AION schedule monitor (next 24 hours)
