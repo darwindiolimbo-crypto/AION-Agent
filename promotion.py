@@ -10,6 +10,66 @@ ROOT = Path(__file__).resolve().parent
 OUTPUT_DIR = ROOT / "promotion" / "drafts"
 
 
+
+def build_creator_outreach_email(
+    creator_name,
+    creator_channel,
+    fit_reason,
+    video_title,
+    video_url,
+    contact_email,
+    contact_source_url,
+    collaboration_type="one-time feature or share",
+):
+    """Build one adult-to-adult partnership email; never sends it.
+
+    The caller must supply a publicly listed business email and its source URL.
+    This function validates the evidence fields syntactically, not externally.
+    """
+    values = {
+        "creator_name": str(creator_name or "").strip(),
+        "creator_channel": str(creator_channel or "").strip(),
+        "fit_reason": str(fit_reason or "").strip(),
+        "video_title": str(video_title or "").strip(),
+        "video_url": str(video_url or "").strip(),
+        "contact_email": str(contact_email or "").strip(),
+        "contact_source_url": str(contact_source_url or "").strip(),
+        "collaboration_type": str(collaboration_type or "").strip(),
+    }
+    if not values["creator_name"] or not values["creator_channel"] or not values["fit_reason"]:
+        raise ValueError("Creator name, channel and specific audience-fit reason are required.")
+    if not values["video_title"] or len(values["video_title"]) > 100:
+        raise ValueError("Provide the actual video title.")
+    if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", values["contact_email"]):
+        raise ValueError("Provide a publicly listed business email; never guess an address.")
+    if not values["contact_source_url"].startswith("https://"):
+        raise ValueError("Provide the HTTPS source URL where the business email is publicly listed.")
+    if not re.fullmatch(r"https://(?:www\.)?(?:youtube\.com/watch\?v=|youtu\.be/)[A-Za-z0-9_-]{6,20}(?:[&?][^\s]*)?", values["video_url"]):
+        raise ValueError("Provide a verified public YouTube video URL.")
+    subject = f"KoalaTV x {values['creator_channel']} — family animation collaboration idea"
+    body = f"""Hello {values['creator_name']},
+
+I’m reaching out from KoalaTV because {values['fit_reason']}
+
+We have a new original, family-friendly animation called “{values['video_title']}”:
+{values['video_url']}
+
+Would you be open to considering a voluntary {values['collaboration_type']} for your adult parent, educator or family audience? We can also explore YouTube’s Creator Collaboration invitation if that feature is available and you feel the video is a good fit. There is no obligation, and it is completely fine to decline.
+
+We will not ask you to promote anything that does not meet your audience standards. I’m happy to send a short synopsis and the content-safety/rights details for review.
+
+Thank you for considering it,
+KoalaTV Team
+"""
+    return {
+        "to": values["contact_email"],
+        "subject": subject,
+        "body": body,
+        "contact_source_url": values["contact_source_url"],
+        "status": "DRAFT_ONLY_NOT_SENT",
+    }
+
+
 def build_promotion_pack(video_id, title, description=""):
     video_id = str(video_id or "").strip()
     title = str(title or "").strip()
@@ -50,18 +110,26 @@ def build_promotion_pack(video_id, title, description=""):
 
 ## Ready-to-review drafts
 
-### Community post for existing KoalaTV audience
+### Community post for adult audience (ONLY if the channel-level audience setting allows posts)
 🐨🍌 A new KoalaTV adventure is here! Watch **{safe_title}**: {url}
 
-What should Koala try next? Share your family-friendly ideas below!
+Parents and educators: what family-friendly story theme would you like to see next? Comments may be unavailable for Made-for-Kids videos.
 
 ### Short social share
 New KoalaTV cartoon! 🐨🍌 **{safe_title}** — watch here: {url}
 
 {summary}
 
-### Creator collaboration invitation
-Hello! We make original, family-friendly Koala cartoons on KoalaTV. We enjoyed your work in the children's animation space and would love to explore a suitable collaboration or cross-promotion. If you're interested, we'd be happy to share a short concept. No pressure either way.
+### Creator collaboration invitation (draft only; adult business contact required)
+Subject: KoalaTV x [Creator/Organization] — family animation collaboration idea
+
+Hello [Name], we make original, family-friendly Koala cartoons. We noticed [specific, verified audience-fit reason] and wondered whether you would consider a voluntary one-time feature/share for your adult parent, educator or family audience, or a YouTube Creator Collaboration invitation where available. There is no obligation to participate. We can provide the exact video, synopsis, rights and child-safety details for review.
+
+Before using this draft, verify the business email on the recipient's official website/channel and record that source URL. Never guess an address or send in bulk.
+
+## Shorts-to-full-episode pathway
+- For a public eligible Short, add its most relevant full episode as the Related Video so viewers have a direct route to the long-form story. Verify advanced-feature eligibility and the final public link.
+- Do not rely on comments, cards or end screens for Made-for-Kids videos.
 
 ## Approval and measurement checklist
 - [ ] Account Manager reviews aggregate analytics and audience response.
@@ -70,7 +138,7 @@ Hello! We make original, family-friendly Koala cartoons on KoalaTV. We enjoyed y
 - [ ] Record clicks/views, traffic sources, watch time, returning-viewer trends and subscriber changes after 7 days.
 - [ ] Compare results with the previous comparable upload; report evidence, not guesses.
 
-**Safety:** This pack contains drafts only. No content was posted or sent. No individual viewer identities were accessed.
+**Safety:** This pack contains drafts only. No content was posted or email sent. Verify business-contact source URLs and obtain approval for each exact recipient/message before any send. No individual viewer identities were accessed.
 """
 
 
