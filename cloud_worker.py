@@ -620,7 +620,7 @@ def _repair_agent_once(task, agent_id, original_prompt, failure_text):
         + "ORIGINAL ASSIGNMENT:\n" + original_prompt[:10000] + "\n\n"
         + "FAILURE LOG / PREVIOUS OUTPUT:\n" + str(failure_text)[:9000] + "\n\n"
         + "Study the assignment, retrieved memory and failure log. Investigate the stated cause using available "
-        + "evidence and your configured Gemini/Groq brain. Return a corrected complete deliverable. If a missing "
+        + "evidence and your configured Gemini brain. Return a corrected complete deliverable. If a missing "
         + "credential, permission, external fact or unsafe condition prevents repair, say BLOCKED and identify it. "
         + "Do not invent a fix or claim external work."
     )
@@ -711,7 +711,7 @@ def process_growth_team_task(task):
             record_agent_event(task, agent_id, "failed", error=failure_text, reason="Initial growth specialist call failed.")
             repaired = False
             try:
-                if any(configured(name) for name in ("gemini", "groq")):
+                if configured("gemini"):
                     repair = _repair_agent_once(task, agent_id, prompt, failure_text)
                     repaired_output = str(repair.get("text", "")).strip()
                     if repaired_output and _agent_result_status(agent_id, repaired_output) != "failed":
@@ -981,7 +981,7 @@ def process_independent_task_team(task, description, growth_team_context=""):
                                reason="Initial specialist call/output failed.")
             repaired = False
             try:
-                if any(configured(name) for name in ("gemini", "groq")):
+                if configured("gemini"):
                     repair = _repair_agent_once(task, agent_id, specialist_prompt, failure_text)
                     repaired_output = str(repair.get("text", "")).strip()
                     if repaired_output and _agent_result_status(agent_id, repaired_output) != "failed":
@@ -1145,8 +1145,8 @@ def save_story_bank(task, result):
 
 
 def main():
-    if not any(configured(name) for name in ("gemini", "groq")):
-        reason = "No free-tier AI provider configured. Add GEMINI_API_KEY or GROQ_API_KEY; paid OpenAI is disabled."
+    if not configured("gemini"):
+        reason = "Gemini is not configured. Add GEMINI_API_KEY; other providers are disabled."
         tasks = load_tasks()
         preflight_pending_agent_logs(tasks, reason)
         save_tasks(tasks)
@@ -1156,7 +1156,7 @@ def main():
             + "- Status: PENDING (no agent call was made)\n"
             + "- Reason: " + reason + "\n"
             + "- Per-agent pending logs were written under reports/agent_runs/.\n"
-            + "- No agent output is claimed; no repair attempt can run until Gemini or Groq is configured.\n",
+            + "- No agent output is claimed; no repair attempt can run until Gemini is configured.\n",
             encoding="utf-8",
         )
         print(reason, flush=True)
