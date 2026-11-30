@@ -5,7 +5,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import cloud_worker
-from scripts import send_approved_outreach
+from scripts import send_approved_outreach, record_partner_outcome
 
 
 class OutreachPipelineTests(unittest.TestCase):
@@ -158,6 +158,71 @@ class OutreachPipelineTests(unittest.TestCase):
         with patch.dict("os.environ", {"AION_SEND_APPROVED_OUTREACH": "false"}):
             with self.assertRaises(SystemExit):
                 send_approved_outreach.main()
+
+    def test_owner_reports_collaboration_accepted_and_live_placement(self):
+        with tempfile.TemporaryDirectory() as directory:
+            queue_path = Path(directory) / "outreach_queue.json"
+            queue_path.write_text(json.dumps({
+                "prospects": [],
+                "drafts": [],
+                "collaboration_invites": [{
+                    "invite_id": "invite123",
+                    "channel_id": "UC1234567890123456789012",
+                    "channel_name": "Family Animation",
+                    "status": "invited",
+                    "invited_at": "2026-11-30T00:00:00+00:00",
+                }],
+                "events": [],
+            }), encoding="utf-8")
+            with patch.object(record_partner_outcome, "QUEUE", queue_path), \
+                 patch.dict("os.environ", {
+                     "AION_OUTCOME_RECORD_TYPE": "collaboration",
+                     "AION_OUTCOME_RECORD_ID": "invite123",
+                     "AION_PARTNER_EVENT": "collaboration_accepted",
+                     "AION_EVENT_BY": "channel-owner",
+                     "AION_EVIDENCE_NOTE": "Partner accepted in Studio; owner checked the invitation.",
+                     "AION_EVIDENCE_URL": "",
+                 }):
+                record_partner_outcome.main()
+            with patch.object(record_partner_outcome, "QUEUE", queue_path), \
+                 patch.dict("os.environ", {
+                     "AION_OUTCOME_RECORD_TYPE": "collaboration",
+                     "AION_OUTCOME_RECORD_ID": "invite123",
+                     "AION_PARTNER_EVENT": "placement_live",
+                     "AION_EVENT_BY": "channel-owner",
+                     "AION_EVIDENCE_NOTE": "Partner feature is live.",
+                     "AION_EVIDENCE_URL": "https://example.com/koalatv-feature",
+                 }):
+                record_partner_outcome.main()
+            queue = json.loads(queue_path.read_text(encoding="utf-8"))
+            invite = queue["collaboration_invites"][0]
+            self.assertEqual(invite["status"], "accepted")
+            self.assertEqual(invite["placement_status"], "live")
+            self.assertEqual(invite["placement_url"], "https://example.com/koalatv-feature")
+            self.assertEqual(queue["outcome_scorecard"]["collaborations_accepted"], 1)
+            self.assertEqual(queue["outcome_scorecard"]["live_placements"], 1)
+            self.assertEqual(len(queue["events"]), 2)
+
+    def test_owner_cannot_record_collaboration_accepted_before_invited(self):
+        with tempfile.TemporaryDirectory() as directory:
+            queue_path = Path(directory) / "outreach_queue.json"
+            queue_path.write_text(json.dumps({
+                "prospects": [],
+                "drafts": [],
+                "collaboration_invites": [{"invite_id": "invite123", "status": "pending_studio_approval"}],
+                "events": [],
+            }), encoding="utf-8")
+            with patch.object(record_partner_outcome, "QUEUE", queue_path), \
+                 patch.dict("os.environ", {
+                     "AION_OUTCOME_RECORD_TYPE": "collaboration",
+                     "AION_OUTCOME_RECORD_ID": "invite123",
+                     "AION_PARTNER_EVENT": "collaboration_accepted",
+                     "AION_EVENT_BY": "channel-owner",
+                     "AION_EVIDENCE_NOTE": "Claimed acceptance.",
+                 }):
+                with self.assertRaises(SystemExit):
+                    record_partner_outcome.main()
+
 
 
 if __name__ == "__main__":
