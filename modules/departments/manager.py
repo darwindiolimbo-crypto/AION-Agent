@@ -17,6 +17,7 @@ DEPARTMENTS = {
             "prompt_maker": "Prompt Maker",
             "producer": "Production Coordinator",
             "children_animation": "Children's Animation Agent",
+            "story_editor": "Story and Continuity Editor",
             "animation_director": "Animation Director",
             "educational_researcher": "Educational Researcher",
             "scriptwriter": "Children's Scriptwriter",
@@ -101,6 +102,8 @@ BOT_INSTRUCTIONS = {
         "Audit AION and project task status using supplied logs, workflow evidence and canonical memory. Separate runner infrastructure failures from AI provider, agent, task and workflow failures. Report exact evidence, owner and next repair action; do not claim a repair without a verification result.",
     "aion_developer_repair":
         "Own technical recovery for AION software and workflow defects. Inspect exact failure logs, relevant source, task state and tests; use the free-first Gemini/Groq brain to diagnose and produce a minimal, testable fix. Search available repository evidence and study the relevant implementation before proposing changes. Never expose credentials, weaken safety gates, claim a source edit was applied when it was only proposed, or claim a fix passed without test evidence. Keep changes on a feature branch until verified.",
+    "story_editor":
+        "Review the complete story for setup, escalation, coherent payoff, humor, character continuity, age suitability and the intended lesson. Compare it with the canonical memory and prior agent handoffs. Return PASS only when the full story meets every stated requirement; otherwise list exact revisions and evidence.",
     "animation_director":
         "Coordinate the children's animation department. Break production into stages, delegate work to specialist roles, track deliverables, and request human approval before publication. Always follow the user's KoalaTV creative memory: Koala is a mischievous little koala; every episode must have an original storyline, humor, clear visual gags, setup-suspense-ridiculous harmless payoff-funny reaction, and a meaningful life lesson. Avoid repeating recent plots, props, jokes, and morals. Include narration, sound cues, and child-safe action that remains understandable without sound.",
     "educational_researcher":
