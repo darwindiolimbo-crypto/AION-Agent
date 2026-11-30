@@ -182,7 +182,7 @@ def main():
     else:
         from modules.departments.youtube_ops import (
             channel_summary, recent_uploads, verify_public_video,
-            growth_analytics_bundle, video_retention_report,
+            growth_analytics_bundle, video_retention_report, video_release_details,
         )
         channel_items = channel_summary("youtube_account_manager")
         if not channel_items:
@@ -231,6 +231,34 @@ def main():
             except (TypeError, ValueError, KeyError):
                 campaign_progress = None
         uploads = recent_uploads("youtube_account_manager", 50)
+        # Only pitch videos whose public visibility is verified from YouTube.
+        public_promo_videos = []
+        seen_promo_ids = set()
+        for upload in uploads[:20]:
+            video_id = upload.get("contentDetails", {}).get("videoId")
+            if not video_id or video_id in seen_promo_ids:
+                continue
+            seen_promo_ids.add(video_id)
+            try:
+                details = video_release_details(video_id, "youtube_account_manager")
+                if details and details.get("privacy_status") == "public":
+                    public_promo_videos.append(details)
+            except Exception as exc:
+                lines.append(
+                    f"- Promotion catalog: {video_id} could not be verified "
+                    f"({type(exc).__name__}: {str(exc)[:180]})."
+                )
+        promotion_catalog = ROOT / "promotion" / "verified_public_videos.json"
+        promotion_catalog.parent.mkdir(parents=True, exist_ok=True)
+        promotion_catalog.write_text(
+            json.dumps({
+                "checked_at": now.isoformat(),
+                "channel_title": snippet.get("title"),
+                "channel_made_for_kids": channel.get("status", {}).get("madeForKids"),
+                "videos": public_promo_videos,
+            }, indent=2, ensure_ascii=False) + "\\n",
+            encoding="utf-8",
+        )
         uploads_by_marker = {}
         for item in uploads:
             sn = item.get("snippet", {})
@@ -291,6 +319,19 @@ def main():
             f"- Lifetime channel views: {stats.get('viewCount', 'unavailable')}",
             f"- Public video count: {stats.get('videoCount', 'unavailable')}",
             f"- Recent uploads scanned: {len(uploads)}",
+            "",
+            "## Promotion-ready public video catalog",
+            "",
+            f"- Channel-level Made-for-Kids: {channel.get('status', {}).get('madeForKids', 'UNAVAILABLE')}",
+            f"- Public videos verified for promotion: {len(public_promo_videos)}",
+        ]
+        for video in public_promo_videos[:10]:
+            lines.append(
+                f"- {video.get('title')} | {video.get('url')} | "
+                f"Made-for-Kids: {video.get('made_for_kids', 'UNAVAILABLE')} | "
+                f"Views: {video.get('view_count', 'UNAVAILABLE')}"
+            )
+        lines += [
             "",
             "## Release schedule audit",
             "",
