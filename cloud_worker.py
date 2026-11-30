@@ -894,7 +894,7 @@ def make_prompt(task_id, description, task=None, growth_team_context=''):
     agents = task.get("assigned_agents", [])
     agent_guidance = []
     try:
-        from modules.departments.manager import BOT_INSTRUCTIONS
+        from modules.departments.manager import BOT_INSTRUCTIONS, GLOBAL_AGENT_OPERATING_RULES
         for agent in agents:
             if agent in BOT_INSTRUCTIONS:
                 agent_guidance.append(f"{agent}: {BOT_INSTRUCTIONS[agent]}")
@@ -969,7 +969,7 @@ SAFETY:
 
 def process_independent_task_team(task, description, growth_team_context=""):
     """Run specialists as a bounded conversation, persist logs, and repair failures once."""
-    from modules.departments.manager import BOT_INSTRUCTIONS
+    from modules.departments.manager import BOT_INSTRUCTIONS, GLOBAL_AGENT_OPERATING_RULES
 
     assigned = list(task.get("assigned_agents", []))
     statuses = task.setdefault("agent_statuses", {})
