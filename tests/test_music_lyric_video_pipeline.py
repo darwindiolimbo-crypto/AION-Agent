@@ -8,11 +8,21 @@ from scripts import music_lyric_video_pipeline as pipeline
 
 
 class MusicLyricPipelineTests(unittest.TestCase):
-    def test_manifest_requires_ten_tracks_per_chart(self):
+    def test_manifest_accepts_partial_catchup_slate(self):
         result = pipeline.validate_manifest({"week_key": "2026-W48", "entries": []}, today=date(2026, 11, 29))
-        errors = [error for item in result for error in item["errors"]]
-        self.assertTrue(any("expected exactly 10 philippines" in x for x in errors))
-        self.assertTrue(any("expected exactly 10 global" in x for x in errors))
+        manifest_errors = [error for item in result if item["index"] == 0 for error in item["errors"]]
+        self.assertEqual(manifest_errors, [])
+
+    def test_manifest_rejects_more_than_ten_tracks_per_chart(self):
+        entries = [
+            {"territory": "philippines", "rank": (index % 10) + 1,
+             "artist": f"Artist {index}", "title": f"Track {index}",
+             "chart_week": "2026-11-23", "source_url": "https://example.com/chart"}
+            for index in range(11)
+        ]
+        result = pipeline.validate_manifest({"entries": entries}, today=date(2026, 11, 29))
+        errors = [error for item in result if item["index"] == 0 for error in item["errors"]]
+        self.assertTrue(any("maximum 10 philippines tracks allowed" in x for x in errors))
 
     def test_manifest_detects_duplicate_recording(self):
         base = {
