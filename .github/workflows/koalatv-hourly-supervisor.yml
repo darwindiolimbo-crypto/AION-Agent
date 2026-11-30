@@ -24,7 +24,7 @@ concurrency:
 
 jobs:
   audit-and-recover:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, ARM64]
     timeout-minutes: 15
     steps:
       - name: Check out AION
