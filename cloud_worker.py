@@ -1351,11 +1351,16 @@ def _main_without_worker_lock():
         now = utc_now()
         stamp = now.strftime("%Y%m%dT%H%M%SZ")
         report_path = REPORTS / f"task_{task_id}_{stamp}.md"
+        report_status = (
+            "Pending — weekly music release quota has not been verified."
+            if task.get("department") == "weekly_music" and not task.get("weekly_release_quota_complete", False)
+            else "Review required — AI-generated deliverable, not execution proof."
+        )
         report_path.write_text(
             f"# AION Task #{task_id}\n\n"
             f"**Task:** {description}\n\n"
             f"**Generated:** {iso_utc(now)}\n\n"
-            f"**Status:** Review required — AI-generated deliverable, not execution proof.\n\n"
+            f"**Status:** {report_status}\n\n"
             f"---\n\n{result.strip()}\n",
             encoding="utf-8",
         )
@@ -1391,7 +1396,7 @@ def _main_without_worker_lock():
         processed += 1
 
     print(f"AION: batch finished. {processed}/{len(pending)} tasks generated reports.")
-    print("AION: none marked complete; human review remains required.")
+    print("AION: no task marked complete without verified deliverables, required approvals and release receipts.")
 
 
 def main():
