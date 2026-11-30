@@ -1,0 +1,43 @@
+{
+  "research_date": "2026-11-30",
+  "status": "candidate_pool_uncontacted",
+  "note": "These are publicly sourced starting candidates, not endorsements or confirmed partners. No one has been contacted and no promotional placement is secured. Re-check each page immediately before outreach.",
+  "prospects": [
+    {
+      "id": "oddbeatz_pip_suu",
+      "name": "Oddbeatz / Pip & Suu",
+      "type": "independent_animation_creator",
+      "official_source_url": "https://oddbeatz.com/about",
+      "public_business_email": "contact@oddbeatz.com",
+      "contact_source_url": "https://oddbeatz.com/about",
+      "evidence": "The official About page describes creator Yuki Sueyoshi, animation characters Pip & Suu, and explicitly lists contact@oddbeatz.com for collaboration/media requests; it says English and Japanese are welcome.",
+      "fit": "Strong animation-format fit and possible creator-to-creator collaboration; confirm the current channel/audience overlap and whether child-directed content is appropriate before pitching.",
+      "priority": "1",
+      "status": "uncontacted"
+    },
+    {
+      "id": "omens_studios",
+      "name": "Omens Studios",
+      "type": "kids_family_animation_studio_and_publisher",
+      "official_source_url": "https://www.omens-studios.com/youtube/",
+      "public_business_email": "business@omens-studios.com",
+      "contact_source_url": "https://www.omens-studios.com/youtube/",
+      "evidence": "The official YouTube & Digital page explicitly invites collaboration, sponsorship or advertising enquiries at business@omens-studios.com and describes family/preschool animation channels.",
+      "fit": "Very strong genre relevance and an explicit collaboration route, but a large commercial studio; an unpaid cross-promotion is lower-probability and must not be presented as likely.",
+      "priority": "2",
+      "status": "uncontacted"
+    },
+    {
+      "id": "tuk_tuk_adventures",
+      "name": "Tuk Tuk Adventures",
+      "type": "preschool_animation_ip_and_partnership_program",
+      "official_source_url": "https://tuktukadventures.org/partner",
+      "public_business_email": null,
+      "contact_source_url": "https://tuktukadventures.org/partner",
+      "evidence": "The official Partner page invites broadcasters, studios, publishers, brands and investors to discuss partnerships around its preschool story property.",
+      "fit": "Potential cross-promotion or joint story opportunity; this is an organization-facing partnership route, not a verified free-promotion offer.",
+      "priority": "3",
+      "status": "uncontacted"
+    }
+  ]
+}
