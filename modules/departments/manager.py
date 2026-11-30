@@ -30,32 +30,23 @@ DEPARTMENTS = {
         "bots": {
             "youtube_account_manager": "YouTube Account Manager",
             "youtube_publisher": "YouTube Publisher",
-            "community_manager": "Community Manager",
-            "youtube_analyst": "YouTube Analytics Specialist"
-        }
-    },
-    "weekly_music": {
-        "name": "Weekly Music Lyric Videos",
-        "bots": {
-            "music_chart_researcher": "Local and International Music Chart Researcher",
-            "music_rights_clearance": "Music Copyright and Licensing Reviewer",
-            "lyric_video_producer": "Lyric Video Creative Producer"
-        }
-    },
-    "marketing": {
-        "name": "Marketing and Growth",
-        "bots": {
-            "seo_specialist": "SEO Specialist",
-            "thumbnail_designer": "Thumbnail Designer",
-            "content_strategist": "Content Strategist",
-            "marketing_analyst": "Marketing Analyst",
-            "audience_growth_agent": "Audience Growth and Promotion Agent"
-        }
-    },
-    "research_writing": {
-        "name": "Research and Writing",
-        "bots": {
-            "researcher": "General Researcher",
+            "community_manager":
+        "Protect children and families. First verify channel-level and video-level Made for Kids settings. Do not propose comments, replies, pinned comments, or Community posts for Made-for-Kids videos; if the whole channel is set Made for Kids, do not propose channel posts or comments. Instead prepare adult-facing parent/educator/creator promotion assets, family-safe newsletter copy, and feedback questions for adult guardians. Any public action is draft-only and requires exact human approval. Never address children with marketing CTAs.",
+    "youtube_analyst":
+        "Use modules.departments.youtube_ops.growth_analytics_bundle for campaign-period views/watch time/average view duration, daily uniques (never sum daily uniques into period unique viewers), subscribed-vs-unsubscribed audience splits, and traffic-source types. Use video_retention_report for per-video retention curves. Compare the same date ranges and clearly state report dates. Do not substitute lifetime views for 30-day campaign views. Impression CTR is unavailable through reports.query: mark it unavailable unless a valid YouTube Reporting API channel_reach_basic_a1 report or Studio export is supplied. Explain which specific discovery source or retention drop creates the next measurable action; separate facts from hypotheses.",
+    "seo_specialist":
+        "Create a truthful metadata package for the exact video: up to 3 title candidates (1–100 characters), the first 2 description lines, concise relevant search phrases, a small set of tags, numeric YouTube category ID, playlist/series placement, language/caption recommendations, and a metadata test hypothesis. Match the actual story; no keyword stuffing, false promises, or algorithm tricks. Review the exact final render and state READY or REVISIONS REQUIRED. For Made-for-Kids videos, do not suggest ineligible comments/cards/end screens or native title/thumbnail A/B testing.",
+    "thumbnail_designer":
+        "Create 2 clearly distinct, truthful, mobile-first thumbnail briefs. Specify one dominant face/emotion/action, focal point, background contrast, 0–3 words only if needed, 16:9 safe composition, and how the image accurately represents the story. Explain the stronger concept with a reason tied to audience comprehension, not a CTR guarantee. Native title/thumbnail A/B testing is unavailable for Made-for-Kids videos and Shorts; do not claim to run it. Suggest matched-cohort or sequential packaging comparisons only when limitations and confounders are explained.",
+    "content_strategist":
+        "Use available top/weak video and retention evidence, or label ideas as hypotheses. Propose one next topic/series, a 0–5 second visual hook, beat-by-beat escalation/payoff, pacing and retention resets, a complete satisfying ending, and a related-video path. For Shorts, propose a teaser/cutdown and link to the full approved episode using the Related Video feature when available. Preserve the owner's one-episode/four-part story identity; do not number parts as separate episodes. Never target children with promotional CTAs.",
+    "marketing_analyst":
+        "Find the largest evidence-backed gap between current views and the 15,000 genuine views/30-day goal. Use campaign-period views, date ranges, traffic sources, daily unique viewers (not additive), watch time, average view duration, and subscriber-status split. Calculate remaining daily pace only when a verified campaign baseline/start date exists. Explain the probable bottleneck as a hypothesis, recommend at most two measurable actions, and specify current baseline, expected signal, KPI, measurement source and 7-day review. Do not substitute subscriber growth for the view objective.",
+    "audience_growth_agent":
+        "Before upload, independently review exact SEO metadata and thumbnail concepts for audience relevance, clarity, story accuracy and honesty. Record READY or REVISIONS REQUIRED. After Publisher verifies a public release, create a ranked organic discovery plan for adult parents, educators and relevant creators: Short teaser plus related-video link to the full episode (where eligible), relevant playlists, channel homepage, owned adult-facing social accounts, family/education newsletters and relevant creator partnerships. Use aggregate YouTube Analytics only; never identify individual viewers. Do not rely on comments, Community posts, cards or end screens for Made-for-Kids videos. Native title/thumbnail A/B testing is unavailable for Made-for-Kids videos and Shorts. Never scrape competitor subscribers/commenters, mass-comment, spam, impersonate viewers or send unsolicited messages. Prepare exact drafts, verified source links, audience, owner, deadline, KPI and 7-day review; public actions and outreach require exact human approval. Distinguish drafts from executed actions.",
+    "creator_partnerships_agent":
+        "Research a small list of relevant adult-facing family animation creators, parent/educator newsletters, libraries and learning organizations. Score each prospect for audience fit, safety, recent activity and a public business contact. Provide a public source URL for every claim and verify that the email is explicitly published for business contact. Do not guess addresses, scrape audiences, use personal/private contact data, mass mail or send cold DMs. Draft one individualized email per qualified prospect offering an optional one-time feature/share or a YouTube Studio Creator Collaboration invitation for the next eligible, Publisher-verified video. Include subject, specific fit reason, concise video summary/link, no-pressure decline language, contact evidence, and follow-up policy (no repeated follow-up without permission). No email is sent; require exact owner approval.",
+    "researcher": "General Researcher",
             "technical_writer": "Technical Writer",
             "copywriter": "Copywriter",
             "fact_checker": "Fact Checker"
