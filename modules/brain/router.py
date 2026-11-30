@@ -62,7 +62,7 @@ CONFIG = {
         "model_env": "AION_OPENAI_MODEL",
     },
 }
-AUTO_ORDER = ("groq", "gemini", "openai")
+AUTO_ORDER = ("gemini",)
 RETRYABLE_STATUS = (408, 425, 429, 500, 502, 503, 504)
 HEALTH_FILE = Path(__file__).resolve().parents[2] / "assets" / "memory" / "provider_health.json"
 
@@ -175,12 +175,8 @@ def request_json(url, headers, payload, retries=2, timeout=120):
 
 
 def provider_allowed(provider):
-    if provider not in CONFIG:
-        return False
-    allow_paid = os.getenv("AION_ALLOW_PAID", "false").strip().lower()
-    if allow_paid in ("1", "true", "yes", "on"):
-        return True
-    return provider in ("groq", "gemini")
+    """This deployment is intentionally locked to Gemini only."""
+    return provider == "gemini"
 
 
 def configured(provider):
@@ -291,8 +287,7 @@ def call_provider_with_metadata(provider, message, history=None, system_prompt=N
         raise ValueError("Unknown provider")
     if not provider_allowed(provider):
         raise RuntimeError(
-            f"{provider} is blocked by AION free-only safety mode. "
-            "Paid access requires explicit authorization."
+            f"{provider} is disabled; this AION deployment is configured for Gemini only."
         )
     started = time.monotonic()
     model = _model(provider)
@@ -353,7 +348,7 @@ def ask_with_metadata(message, provider="auto", history=None, system_prompt=None
             except Exception as error:
                 errors.append(f"{name}: {type(error).__name__}: {str(error)[:350]}")
         if not errors:
-            raise RuntimeError("No free AI provider configured. Add GROQ_API_KEY or GEMINI_API_KEY.")
+            raise RuntimeError("Gemini is not configured. Add GEMINI_API_KEY to the environment.")
         raise RuntimeError("All configured providers failed:\n" + "\n".join(errors))
     if provider not in CONFIG and provider != "auto":
         raise ValueError("Choose auto, groq, gemini or openai")

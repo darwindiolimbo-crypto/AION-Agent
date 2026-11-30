@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: aion-cloud-worker
@@ -26,10 +27,9 @@ jobs:
       - name: Use runner-provided Python
         run: python --version
 
-      - name: Process pending tasks with free-first AI
+      - name: Process pending tasks with Gemini
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           AION_ALLOW_PAID: "false"
           AION_EXCLUDE_TASK_IDS: "5,34"
           AION_MAX_OUTPUT_TOKENS: "2500"
@@ -37,16 +37,27 @@ jobs:
           AION_MAX_SPECIALISTS_PER_TASK: "3"
         run: python cloud_worker.py
 
+      - name: Hourly AION schedule monitor (next 24 hours)
+        if: always()
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
+          AION_ALLOW_PAID: "false"
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python scripts/aion_schedule_monitor.py
+
       - name: Save task report artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: aion-task-reports-${{ github.run_number }}
-          path: reports/
+          path: |
+            reports/
           if-no-files-found: ignore
           retention-days: 14
 
-      - name: Commit task state and report
+      - name: Commit task state, agent logs and hourly report
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -55,8 +66,9 @@ jobs:
             if [ -f "$memory_file" ]; then git add -f "$memory_file"; fi
           done
           if ! git diff --cached --quiet; then
-            git commit -m "AION cloud worker: save task report"
-            git push
+            git commit -m "AION cloud worker: save task and agent reports"
+            git pull --rebase origin main
+            git push origin HEAD:main
           else
             echo "No task state or report changes to commit."
           fi
