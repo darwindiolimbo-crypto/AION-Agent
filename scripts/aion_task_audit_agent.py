@@ -14,6 +14,7 @@ from zoneinfo import ZoneInfo
 
 from modules.brain.router import ask_with_metadata, configured
 from modules.agent_ops import record_agent_event
+from modules.departments.manager import GLOBAL_AGENT_OPERATING_RULES
 from modules.time_config import utc_now, iso_utc
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -124,7 +125,7 @@ def main():
             "description": str(task.get("description", ""))[:1800],
         })
 
-    prompt = f"""
+    prompt = GLOBAL_AGENT_OPERATING_RULES + "\\n\\n" + f"""
 You are AION's independent Task Completion Auditor. Audit evidence from
 {window_start_local.isoformat()} through {now_local.isoformat()} (Asia/Manila).
 The input includes all tasks created/updated in that window AND every task still
