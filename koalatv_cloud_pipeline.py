@@ -364,13 +364,8 @@ def render_shorts(master_video, folder):
     return output
 
 def due_episodes(now):
-    # Produce only today's scheduled slots. Do not mass-upload a week of
-    # stale episodes when a single workflow run recovers from an outage.
-    local=now.astimezone(TZ); day=local.date(); due=[]
-    for slot,hour in ((1,8),(2,18)):
-        if datetime.combine(day,datetime.min.time(),TZ)+timedelta(hours=hour)<=local:
-            due.append((day,slot))
-    return due
+    """Legacy daily E1/E2 slots are retired; production is task-queue driven now."""
+    return []
 
 def verify_with_retry(video_id):
     for _ in range(6):
@@ -446,7 +441,7 @@ def main():
     for name,env in (("youtube_token.json","YOUTUBE_TOKEN_JSON"),("youtube_oauth.json","YOUTUBE_OAUTH_CLIENT_JSON")):
         path=cred/name; path.write_text(os.environ[env],encoding="utf-8"); path.chmod(0o600)
     now=datetime.now(timezone.utc).astimezone(TZ); due=due_episodes(now)
-    if not due: print("No scheduled episodes due."); return 0
+    if not due: print("Legacy daily episode-slot production is retired; no episode upload attempted."); return 0
     OUT.mkdir(parents=True,exist_ok=True); ledger=ledger_load(); results=[]
     for day,slot in due:
         eid=f"{day.isoformat()}-E{slot}"
