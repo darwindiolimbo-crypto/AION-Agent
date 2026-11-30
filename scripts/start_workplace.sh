@@ -29,6 +29,19 @@ if [ ! -x "$VENV/bin/python" ]; then
 fi
 "$VENV/bin/python" -m pip install --disable-pip-version-check -r "$ROOT/requirements-web.txt"
 
+# --restart also finds a manually launched Workplace instance without a PID file.
+if [ "$RESTART" = "--restart" ]; then
+    ACTIVE_PIDS="$(ps -eo pid=,args= | awk -v port="--port $PORT" '$0 ~ /uvicorn web.workplace:app/ && index($0, port) && $0 !~ /awk/ {print $1}')"
+    for ACTIVE_PID in $ACTIVE_PIDS; do
+        kill "$ACTIVE_PID" 2>/dev/null || true
+        for _ in $(seq 1 20); do
+            kill -0 "$ACTIVE_PID" 2>/dev/null || break
+            sleep 0.25
+        done
+        kill -0 "$ACTIVE_PID" 2>/dev/null && kill -9 "$ACTIVE_PID" 2>/dev/null || true
+    done
+fi
+
 # Avoid duplicate Workplace instances; --restart replaces the PID-file-managed process.
 if [ -f "$PID_FILE" ]; then
     OLD_PID="$(cat "$PID_FILE" 2>/dev/null || true)"
