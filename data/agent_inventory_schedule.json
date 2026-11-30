@@ -119,8 +119,8 @@
       "id": "creator_partnerships_agent",
       "title": "Creator Partnerships and Outreach Agent",
       "schedule": "daily 08:45 Asia/Manila",
-      "task": "Find a small number of relevant adult-facing creators, parent/educator newsletters, libraries and learning organizations; verify official public business contacts and source URLs; draft individualized no-pressure requests for a voluntary share or YouTube Creator Collaboration on the next Publisher-verified video. Never guess email addresses or send.",
-      "deliverable": "Verified prospect fit sheet and approval-ready individual email drafts",
+      "task": "Daily: verify 5 adult-facing partner prospects, prepare 3 individualized email drafts and up to 3 YouTube Studio collaboration handoffs from the current public-channel candidate cache; use only verified public KoalaTV videos. Log drafts as pending_approval or pending_studio_approval; report actual sends, acceptances and referral views separately.",
+      "deliverable": "Source-verified prospect pool, 3 approval-ready emails, up to 3 Studio collaboration handoffs, and funnel/status counts",
       "queue_task_id": 34
     }
   ],
