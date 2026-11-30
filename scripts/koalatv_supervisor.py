@@ -324,6 +324,17 @@ def main():
                 else:
                     lines.append("- No rows returned or metric unavailable for this period.")
 
+            consistency = analytics.get("consistency_check", {})
+            lines += [
+                "",
+                "### Analytics arithmetic sanity check",
+                f"- Status: {consistency.get('status', 'unavailable')}",
+                f"- Views: {consistency.get('views', 'UNAVAILABLE')}",
+                f"- Reported watch minutes: {consistency.get('reported_watch_minutes', 'UNAVAILABLE')}",
+                f"- Watch minutes implied by views × average duration: {consistency.get('expected_watch_minutes_from_average_duration', 'UNAVAILABLE')}",
+                f"- Check: {consistency.get('reason', 'UNAVAILABLE')}",
+            ]
+
             notes = analytics.get("metric_notes", {})
             lines += [
                 "",
