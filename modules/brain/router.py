@@ -13,18 +13,26 @@ from pathlib import Path
 
 
 def load_local_env():
-    env_file = Path(__file__).resolve().parents[2] / ".env"
-    try:
-        for line in env_file.read_text(encoding="utf-8").splitlines():
-            line = line.strip()
-            if not line or line.startswith("#") or "=" not in line:
-                continue
-            name, value = line.split("=", 1)
-            name = name.strip()
-            if name and name not in os.environ:
-                os.environ[name] = value.strip()
-    except OSError:
-        pass
+    """Load repo-local and persistent runner credentials without overwriting process env."""
+    root = Path(__file__).resolve().parents[2]
+    runtime_dir = Path(os.getenv("AION_RUNTIME_DIR", "/home/runner/aion-runtime"))
+    candidates = [
+        root / ".env",
+        Path(os.getenv("AION_PROVIDER_ENV_FILE", str(runtime_dir / "provider.env"))),
+    ]
+    for env_file in candidates:
+        try:
+            for line in env_file.read_text(encoding="utf-8").splitlines():
+                line = line.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                name, value = line.split("=", 1)
+                name = name.strip()
+                value = value.strip()
+                if name and name not in os.environ:
+                    os.environ[name] = value
+        except OSError:
+            continue
 
 
 load_local_env()
@@ -41,7 +49,7 @@ For children's content, prioritize age suitability,
 privacy, factual accuracy, and copyright safety.
 """
 
-PROVIDERS = ("auto", "gemini")
+PROVIDERS = ("auto", "gemini", "groq", "openai")
 CONFIG = {
     "groq": {
         "url": "https://api.groq.com/openai/v1/chat/completions",
@@ -62,7 +70,7 @@ CONFIG = {
         "model_env": "AION_OPENAI_MODEL",
     },
 }
-AUTO_ORDER = ("gemini",)
+AUTO_ORDER = ("gemini", "groq", "openai")
 RETRYABLE_STATUS = (408, 425, 429, 500, 502, 503, 504)
 HEALTH_FILE = Path(__file__).resolve().parents[2] / "assets" / "memory" / "provider_health.json"
 
@@ -111,6 +119,8 @@ def provider_status():
         last = data.get(name, {})
         result[name] = {
             "configured": configured(name),
+            "key_present": bool(os.getenv(CONFIG[name]["key"])),
+            "enabled": provider_allowed(name),
             "model": _model(name),
             "last_request_at": last.get("last_request_at"),
             "last_success_at": last.get("last_success_at"),
@@ -179,8 +189,12 @@ def request_json(url, headers, payload, retries=2, timeout=120):
 
 
 def provider_allowed(provider):
-    """This deployment is intentionally locked to Gemini only."""
-    return provider == "gemini"
+    """Allow configured providers; require explicit opt-in before paid OpenAI calls."""
+    if provider not in CONFIG:
+        return False
+    if provider == "openai":
+        return os.getenv("AION_ALLOW_PAID", "false").strip().lower() in ("1", "true", "yes", "on")
+    return True
 
 
 def configured(provider):
@@ -291,7 +305,8 @@ def call_provider_with_metadata(provider, message, history=None, system_prompt=N
         raise ValueError("Unknown provider")
     if not provider_allowed(provider):
         raise RuntimeError(
-            f"{provider} is disabled; this AION deployment is configured for Gemini only."
+            f"{provider} is disabled. OpenAI requires AION_ALLOW_PAID=true; "
+            "Groq and Gemini are enabled when their API keys are present."
         )
     started = time.monotonic()
     model = _model(provider)
@@ -352,7 +367,10 @@ def ask_with_metadata(message, provider="auto", history=None, system_prompt=None
             except Exception as error:
                 errors.append(f"{name}: {type(error).__name__}: {str(error)[:350]}")
         if not errors:
-            raise RuntimeError("Gemini is not configured. Add GEMINI_API_KEY to the environment.")
+            raise RuntimeError(
+                "No AI provider is ready. Add GEMINI_API_KEY and/or GROQ_API_KEY. "
+                "OpenAI additionally requires OPENAI_API_KEY and AION_ALLOW_PAID=true."
+            )
         raise RuntimeError("All configured providers failed:\n" + "\n".join(errors))
     if provider not in CONFIG and provider != "auto":
         raise ValueError("Choose auto or gemini")
