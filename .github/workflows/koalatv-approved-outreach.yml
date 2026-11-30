@@ -4,10 +4,14 @@ on:
   workflow_dispatch:
     inputs:
       confirm_send:
-        description: "Send only individually approved drafts whose exact message hash still matches"
+        description: "Confirm sending only the exact draft IDs listed below"
         required: true
         type: boolean
         default: false
+      approved_draft_ids:
+        description: "Comma-separated exact draft IDs reviewed and approved for sending (maximum 3)"
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -18,7 +22,7 @@ concurrency:
 
 jobs:
   send-approved-emails:
-    if: \${{ inputs.confirm_send == true }}
+    if: ${{ inputs.confirm_send == true }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -37,12 +41,14 @@ jobs:
 
       - name: Send only exact approved, source-backed drafts
         env:
-          AION_SEND_APPROVED_OUTREACH: \${{ inputs.confirm_send }}
-          AION_SMTP_HOST: \${{ secrets.AION_SMTP_HOST }}
-          AION_SMTP_PORT: \${{ secrets.AION_SMTP_PORT }}
-          AION_SMTP_USERNAME: \${{ secrets.AION_SMTP_USERNAME }}
-          AION_SMTP_PASSWORD: \${{ secrets.AION_SMTP_PASSWORD }}
-          AION_SMTP_FROM: \${{ secrets.AION_SMTP_FROM }}
+          AION_SEND_APPROVED_OUTREACH: ${{ inputs.confirm_send }}
+          AION_APPROVED_DRAFT_IDS: ${{ inputs.approved_draft_ids }}
+          AION_APPROVED_BY: ${{ github.actor }}
+          AION_SMTP_HOST: ${{ secrets.AION_SMTP_HOST }}
+          AION_SMTP_PORT: ${{ secrets.AION_SMTP_PORT }}
+          AION_SMTP_USERNAME: ${{ secrets.AION_SMTP_USERNAME }}
+          AION_SMTP_PASSWORD: ${{ secrets.AION_SMTP_PASSWORD }}
+          AION_SMTP_FROM: ${{ secrets.AION_SMTP_FROM }}
         run: python scripts/send_approved_outreach.py
 
       - name: Persist send receipts
