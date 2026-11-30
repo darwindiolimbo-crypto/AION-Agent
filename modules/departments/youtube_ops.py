@@ -210,28 +210,115 @@ def draft_video_suggestion_comment(video_title):
         "future adventure!"
     )
 
-def analytics_report(department="youtube_analyst", start_date=None, end_date=None):
+def analytics_report(department="youtube_analyst", start_date=None, end_date=None,
+                     dimensions=None, metrics=None, filters=None, sort=None,
+                     max_results=None):
+    """Query YouTube Analytics with optional dimensions, filters and token refresh."""
     perms = _department_permissions(department)
     if "analytics_read" not in perms.get("read", []):
         raise YouTubePermissionError("This department is not allowed to read analytics.")
     if not start_date or not end_date:
         raise ValueError("Provide start_date and end_date (YYYY-MM-DD).")
-    params = urllib.parse.urlencode({
+    params = {
         "ids": "channel==MINE",
         "startDate": start_date,
         "endDate": end_date,
-        "metrics": "views,estimatedMinutesWatched,averageViewDuration,subscribersGained,subscribersLost,likes,shares,comments",
-    })
-    req = urllib.request.Request(
-        "https://youtubeanalytics.googleapis.com/v2/reports?" + params,
-        headers={"Authorization": "Bearer " + _token(), "Accept": "application/json"},
-    )
+        "metrics": metrics or (
+            "views,estimatedMinutesWatched,averageViewDuration,"
+            "subscribersGained,subscribersLost,likes,shares,comments"
+        ),
+    }
+    if dimensions:
+        params["dimensions"] = dimensions
+    if filters:
+        params["filters"] = filters
+    if sort:
+        params["sort"] = sort
+    if max_results is not None:
+        params["maxResults"] = int(max_results)
+    url = "https://youtubeanalytics.googleapis.com/v2/reports?" + urllib.parse.urlencode(params)
     try:
-        with urllib.request.urlopen(req, timeout=30) as response:
-            return json.loads(response.read())
+        with _open_with_refresh(url, None, "GET", {"Accept": "application/json"}, 30) as response:
+            return json.loads(response.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
         detail = exc.read().decode("utf-8", errors="replace")[:1200]
         raise RuntimeError(f"YouTube Analytics API {exc.code}: {detail}") from exc
+
+
+def growth_analytics_bundle(department="youtube_analyst", start_date=None, end_date=None):
+    """Return separate summary, daily uniques, subscription split and traffic reports.
+
+    Daily uniques are per-day estimates. Do not add these rows to approximate
+    a period-wide distinct-viewer total. Use Studio's period figure when available.
+    """
+    period_summary = analytics_report(
+        department, start_date, end_date,
+        metrics=(
+            "views,estimatedMinutesWatched,averageViewDuration,"
+            "averageViewPercentage,subscribersGained,subscribersLost,"
+            "likes,shares,comments"
+        ),
+    )
+    daily_uniques = analytics_report(
+        department, start_date, end_date,
+        dimensions="day", metrics="uniques,views",
+    )
+    audience_split = analytics_report(
+        department, start_date, end_date,
+        dimensions="subscribedStatus",
+        metrics="views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage",
+    )
+    traffic_sources = analytics_report(
+        department, start_date, end_date,
+        dimensions="insightTrafficSourceType",
+        metrics="views,estimatedMinutesWatched",
+        sort="-views", max_results=25,
+    )
+    return {
+        "period_summary": period_summary,
+        "daily_unique_viewers": daily_uniques,
+        "subscribed_status": audience_split,
+        "traffic_sources": traffic_sources,
+        "metric_notes": {
+            "unique_viewers": (
+                "These are daily uniques. Do not sum them into period-wide unique viewers."
+            ),
+            "impressions_ctr": (
+                "Unavailable through Analytics reports.query here. Reach reporting "
+                "requires YouTube Reporting API channel_reach_basic_a1 or a verified Studio export."
+            ),
+            "retention": (
+                "Use video_retention_report per video; average view duration is not a retention curve."
+            ),
+        },
+    }
+
+
+def video_retention_report(video_id, department="youtube_analyst",
+                           start_date=None, end_date=None):
+    """Retrieve audience-retention points for one video."""
+    if not isinstance(video_id, str) or not video_id.strip():
+        raise ValueError("A valid video_id is required.")
+    if not start_date or not end_date:
+        raise ValueError("Provide start_date and end_date (YYYY-MM-DD).")
+    perms = _department_permissions(department)
+    if "analytics_read" not in perms.get("read", []):
+        raise YouTubePermissionError("This department is not allowed to read analytics.")
+    params = {
+        "ids": "channel==MINE",
+        "startDate": start_date,
+        "endDate": end_date,
+        "dimensions": "elapsedVideoTimeRatio",
+        "metrics": "audienceWatchRatio,relativeRetentionPerformance",
+        "filters": "video==" + video_id,
+    }
+    url = "https://youtubeanalytics.googleapis.com/v2/reports?" + urllib.parse.urlencode(params)
+    try:
+        with _open_with_refresh(url, None, "GET", {"Accept": "application/json"}, 30) as response:
+            return json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", errors="replace")[:1200]
+        raise RuntimeError(f"YouTube retention API {exc.code}: {detail}") from exc
 
 
 def _require_write(department, scope_key, approval, action):
