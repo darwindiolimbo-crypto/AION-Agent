@@ -1,0 +1,126 @@
+{
+  "inventory_version": "1.0",
+  "brain": {
+    "mode": "free-only",
+    "provider": "OpenRouter",
+    "model": "openrouter/free",
+    "purpose": "Reason over verified channel data, coordinate role outputs, reconcile conflicting suggestions, choose the next measurable experiment",
+    "paid_calls_allowed": false,
+    "memory_first": true
+  },
+  "campaign": {
+    "project": "KoalaTV",
+    "duration_days": 30,
+    "target_metric": "views",
+    "target": 15000,
+    "baseline": "must be measured from authorized YouTube Analytics at campaign start",
+    "metrics": [
+      "views",
+      "unique_viewers",
+      "watch_time_hours",
+      "average_view_duration",
+      "retention",
+      "subscribers",
+      "likes",
+      "traffic_sources",
+      "subscriber_conversion"
+    ],
+    "separate_views_and_unique_viewers": true
+  },
+  "agents": [
+    {
+      "id": "youtube_account_manager",
+      "title": "Account Manager / Lead",
+      "schedule": "daily 08:45 Asia/Manila",
+      "task": "Establish analytics baseline; own the 30-day growth plan; coordinate agents; select and measure one experiment/day; issue concise daily and weekly progress reports; keep metric definitions honest.",
+      "deliverable": "reports/task_5_*.md",
+      "queue_task_id": 5
+    },
+    {
+      "id": "seo_specialist",
+      "title": "SEO Specialist",
+      "schedule": "daily 08:45 Asia/Manila",
+      "task": "Prepare accurate searchable titles, descriptions, tags, playlist placement, and metadata tests for the next relevant video.",
+      "queue_task_id": 34
+    },
+    {
+      "id": "thumbnail_designer",
+      "title": "Thumbnail Designer",
+      "schedule": "daily 08:45 Asia/Manila",
+      "task": "Prepare a truthful, visually clear thumbnail concept with composition, contrast, readable text and mobile-size reasoning.",
+      "queue_task_id": 34
+    },
+    {
+      "id": "content_strategist",
+      "title": "Content Strategist",
+      "schedule": "daily 08:45 Asia/Manila",
+      "task": "Propose next episode/series ideas and improve opening hooks, story pacing, retention and repeat-viewing opportunities using actual performance evidence when available.",
+      "queue_task_id": 34
+    },
+    {
+      "id": "marketing_analyst",
+      "title": "Marketing Analyst",
+      "schedule": "daily 08:45 Asia/Manila",
+      "task": "Analyze current metrics, traffic sources, progress toward target pace, strongest/weakest content and measurement limitations.",
+      "queue_task_id": 34
+    },
+    {
+      "id": "audience_growth_agent",
+      "title": "Audience Growth Agent",
+      "schedule": "daily 08:45 Asia/Manila",
+      "task": "Rank three organic, platform-safe growth actions with audience, owner, KPI, deadline and test method; drafts only.",
+      "queue_task_id": 34
+    },
+    {
+      "id": "community_manager",
+      "title": "Community Manager",
+      "schedule": "daily 08:45 Asia/Manila",
+      "task": "Prepare respectful child-safe community/feedback response drafts and engagement recommendations; no public posting.",
+      "queue_task_id": 34
+    },
+    {
+      "id": "youtube_analyst",
+      "title": "YouTube Analyst",
+      "schedule": "daily 08:45 Asia/Manila",
+      "task": "Report verified baseline and daily/weekly metrics, trends, retention and traffic-source findings; label unavailable metrics.",
+      "queue_task_id": 34
+    },
+    {
+      "id": "publisher",
+      "title": "Publisher",
+      "schedule": "On approved release/handoff only",
+      "task": "Publish only exact renditions after all existing approval/rights/child-safety gates pass; verify actual visibility and report video ID.",
+      "queue_task_id": null
+    }
+  ],
+  "daily_cycle": {
+    "timezone": "Asia/Manila",
+    "local_time": "08:45",
+    "workflow": ".github/workflows/koalatv-account-manager-daily.yml",
+    "queues": [
+      5,
+      34
+    ],
+    "brain_worker": "cloud_worker.py",
+    "worker_schedule": "Hourly (UTC cron 17 past each hour)",
+    "reports": [
+      "reports/task_5_*.md",
+      "reports/task_34_*.md"
+    ],
+    "status": "report-only/drafts; external actions require approval"
+  },
+  "weekly_review": {
+    "day": "Monday",
+    "deliverables": "weekly KPI comparison, experiment results, 7-day priorities and 30-day pace adjustment",
+    "account_manager_owns": true
+  },
+  "guardrails": [
+    "No paid AI/API or paid growth services",
+    "No bought/fake views, likes, subscribers, bots, click farms or engagement exchanges",
+    "No spam, deceptive titles/thumbnails or unsolicited DMs",
+    "No public posting, uploads, publishing, moderation or account changes without exact approval",
+    "Do not fabricate analytics; report data access blockers clearly",
+    "Views are not unique viewers; keep metrics separate",
+    "Publisher and content quality/child safety gates remain mandatory"
+  ]
+}
