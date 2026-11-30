@@ -271,7 +271,6 @@ def start_worker(_: str = Depends(require_auth)):
     eligible = [
         task for task in tasks
         if task.get("status") == "pending"
-        and task.get("department") != "weekly_music"
         and str(task.get("id", "")) not in {"5", "34"}
     ]
     if not eligible:
