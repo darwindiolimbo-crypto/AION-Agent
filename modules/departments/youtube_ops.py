@@ -145,6 +145,80 @@ def _open_with_refresh(url, data, method, headers, timeout):
     raise RuntimeError("YouTube authorization failed after token refresh.")
 
 
+
+def search_public_channels(query, department="youtube_analyst", limit=10, region_code=None):
+    """Discover public YouTube channel candidates for human-reviewed creator collaborations.
+
+    Uses the authenticated channel_read permission. It never sends invitations,
+    comments or messages. Search.list costs 100 quota units per query, so callers
+    should keep the daily search count small.
+    """
+    perms = _department_permissions(department)
+    if "channel_read" not in perms.get("read", []):
+        raise YouTubePermissionError("This department is not allowed to discover YouTube channels.")
+    query = str(query or "").strip()
+    if not query or len(query) > 100:
+        raise ValueError("query must contain 1–100 characters.")
+    limit = max(1, min(int(limit), 25))
+    if region_code and not re.fullmatch(r"[A-Z]{2}", str(region_code)):
+        raise ValueError("region_code must be a two-letter uppercase country code.")
+
+    params = {
+        "part": "snippet",
+        "type": "channel",
+        "q": query,
+        "order": "relevance",
+        "maxResults": limit,
+    }
+    if region_code:
+        params["regionCode"] = region_code
+    search = _request("GET", "search", params)
+    items = search.get("items", [])
+    channel_ids = list(dict.fromkeys(
+        item.get("id", {}).get("channelId")
+        for item in items
+        if item.get("id", {}).get("channelId")
+    ))
+    if not channel_ids:
+        return {"query": query, "candidates": []}
+
+    details = _request("GET", "channels", {
+        "part": "snippet,statistics,status",
+        "id": channel_ids,
+    })
+    by_id = {item.get("id"): item for item in details.get("items", [])}
+    candidates = []
+    for item in items:
+        snippet = item.get("snippet", {})
+        channel_id = item.get("id", {}).get("channelId")
+        channel = by_id.get(channel_id, {})
+        channel_snippet = channel.get("snippet", snippet)
+        stats = channel.get("statistics", {})
+        status = channel.get("status", {})
+        custom_url = channel_snippet.get("customUrl")
+        candidates.append({
+            "channel_id": channel_id,
+            "title": channel_snippet.get("title") or snippet.get("title"),
+            "description": channel_snippet.get("description") or snippet.get("description"),
+            "custom_url": custom_url,
+            "url": (
+                "https://www.youtube.com/" + custom_url
+                if custom_url else "https://www.youtube.com/channel/" + str(channel_id)
+            ),
+            "country": channel_snippet.get("country"),
+            "published_at": channel_snippet.get("publishedAt"),
+            "subscriber_count": stats.get("subscriberCount"),
+            "hidden_subscriber_count": stats.get("hiddenSubscriberCount"),
+            "view_count": stats.get("viewCount"),
+            "video_count": stats.get("videoCount"),
+            "channel_made_for_kids": status.get("madeForKids"),
+            "search_query": query,
+            "source": "YouTube Data API search.list + channels.list",
+        })
+    return {"query": query, "candidates": candidates}
+
+
+
 def channel_summary(department="youtube_account_manager"):
     perms = _department_permissions(department)
     if "channel_read" not in perms.get("read", []):
