@@ -440,7 +440,7 @@ def save_creator_outreach_queue(agent_output):
     temp.write_text(json.dumps(queue, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     temp.replace(OUTREACH_QUEUE)
 
-    status = "ready" if len(valid_prospects) >= 5 and accepted >= 3 else "partial"
+    status = "ready" if len(valid_prospects) >= 5 and accepted >= 3 and collabs_added >= 3 else "partial"
     return {
         "status": status,
         "prospects_with_verified_contact_route": len(valid_prospects),
@@ -451,7 +451,7 @@ def save_creator_outreach_queue(agent_output):
         "reason": (
             "Daily floor met."
             if status == "ready"
-            else "Daily floor not met: require at least 5 source-backed prospects and 3 valid drafts linked to verified public videos."
+            else "Daily floor not met: require 5 source-backed prospects, 3 valid emails linked to verified public videos, and 3 eligible Studio collaboration handoffs from the live candidate cache."
         ),
     }
 
@@ -538,7 +538,7 @@ def assess_growth_role_output(agent_id, result):
         "youtube_publisher": ["release", "public", "blocker"],
         "creator_partnerships_agent": [
             "aion_outreach_json_begin", "aion_outreach_json_end",
-            "prospects", "email_drafts",
+            "prospects", "email_drafts", "collaboration_invites",
         ],
     }.get(agent_id, ["action", "kpi"])
     missing = [term for term in required if term not in text]
@@ -584,7 +584,7 @@ def process_growth_team_task(task):
                 outreach_status = save_creator_outreach_queue(result.strip())
                 if outreach_status.get("status") != "ready":
                     role_status = "PARTIAL"
-                    missing_requirements.append("daily prospect/email draft floor not met: " + outreach_status.get("reason", "see outreach queue"))
+                    missing_requirements.append("daily acquisition floor not met (prospects/emails/Studio handoffs): " + outreach_status.get("reason", "see outreach queue"))
             if role_status == "READY":
                 ready_roles += 1
             else:
