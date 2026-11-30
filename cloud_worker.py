@@ -154,10 +154,20 @@ SYNTHESIS DELIVERABLE
 
 No public post, upload, publication, moderation, account change or email may be executed. No email may be sent. Free-only. For a Made-for-Kids channel/video, do not suggest disabled YouTube engagement features.
 """
-    synthesis = ask(synthesis_prompt, provider="openrouter", history=[])
+    try:
+        synthesis = ask(synthesis_prompt, provider="openrouter", history=[])
+        synthesis_status = "completed"
+    except Exception as error:
+        synthesis = (
+            "BRAIN SYNTHESIS BLOCKED: "
+            f"{type(error).__name__}: {str(error)[:500]}. "
+            "The individual specialist outputs above are preserved for human review."
+        )
+        synthesis_status = "blocked"
     return (
         "# Independent Growth Team Report — Task #34\n\n"
         f"**Specialist calls completed:** {successful}/{len(agent_outputs)}\n\n"
+        f"**Brain synthesis status:** {synthesis_status}\n\n"
         f"**Primary objective:** 15,000 genuine views in 30 days\n\n"
         "## Specialist outputs\n\n" + team_evidence +
         "\n\n---\n\n## Account Manager Brain Synthesis\n\n" + synthesis.strip() +
