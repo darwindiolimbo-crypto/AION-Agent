@@ -1,8 +1,4 @@
-"""Legacy manifest validator and LRC parser.
-
-Local rendering is disabled. KoalaTV lyric videos must be edited/exported in
-Microsoft Clipchamp free online editor; see scripts/build_clipchamp_handoff.py.
-"""
+"""Weekly rights-gated manifest validator and native FFmpeg lyric-video renderer."""
 from __future__ import annotations
 
 import argparse
