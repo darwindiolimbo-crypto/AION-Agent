@@ -13,7 +13,6 @@ STATE_PATH = ROOT / "production" / "koalatv" / "gemini_monitor_state.json"
 REPO = os.getenv("GITHUB_REPOSITORY", "")
 TOKEN = os.getenv("GITHUB_TOKEN", "")
 GEMINI_KEY = os.getenv("GEMINI_API_KEY", "")
-OPENROUTER_KEY = os.getenv("OPENROUTER_API_KEY", "")
 GEMINI_MODEL = os.getenv("AION_GEMINI_MODEL", "gemini-3.1-flash-lite")
 ALLOWED_RETRY_WORKFLOWS = {"aion-cloud-worker.yml", "koalatv-daily-production.yml"}
 
@@ -71,104 +70,28 @@ def call_gemini(prompt):
     return json.loads("\n".join(parts)), f"Gemini/{GEMINI_MODEL}"
 
 
-def call_openrouter(prompt):
-    headers = {
-        "Authorization": f"Bearer {OPENROUTER_KEY}",
-        "Content-Type": "application/json",
-        "X-Title": "AION KoalaTV Supervisor",
-    }
-    models = []
-    try:
-        req = urllib.request.Request(
-            "https://openrouter.ai/api/v1/models",
-            headers={"Authorization": f"Bearer {OPENROUTER_KEY}", "X-Title": "AION Free Model Discovery"},
-        )
-        with urllib.request.urlopen(req, timeout=25) as response:
-            catalog = json.loads(response.read().decode())
-        for item in catalog.get("data", []):
-            model_id = item.get("id", "")
-            pricing = item.get("pricing") or {}
-            try:
-                free = float(pricing.get("prompt", 1)) == 0 and float(pricing.get("completion", 1)) == 0
-            except (TypeError, ValueError):
-                free = False
-            if model_id.endswith(":free") and free:
-                models.append(model_id)
-    except Exception as exc:
-        print(f"OpenRouter free-model discovery failed: {type(exc).__name__}: {str(exc)[:250]}", flush=True)
-    models = models[:5] + ["openrouter/free"]
-    errors = []
-    for model in models:
-        req = urllib.request.Request(
-            "https://openrouter.ai/api/v1/chat/completions",
-            data=json.dumps({
-                "model": model,
-                "messages": [
-                    {"role": "system", "content": "You are AION's hourly KoalaTV production supervisor. Analyze only supplied evidence. Never invent facts. Return one valid JSON object only."},
-                    {"role": "user", "content": prompt + "\nReturn only a JSON object. No Markdown fences."},
-                ],
-                "temperature": 0.1,
-                "max_tokens": 3500,
-            }).encode(),
-            headers=headers,
-            method="POST",
-        )
-        try:
-            with urllib.request.urlopen(req, timeout=90) as response:
-                result = json.loads(response.read().decode())
-            choice = (result.get("choices") or [{}])[0]
-            message = choice.get("message") or {}
-            content = message.get("content")
-            if isinstance(content, list):
-                content = "\n".join(
-                    part.get("text", "") for part in content
-                    if isinstance(part, dict) and part.get("text")
-                )
-            if not isinstance(content, str) or not content.strip():
-                raise RuntimeError(
-                    f"empty content; finish_reason={choice.get('finish_reason')}; "
-                    f"message_keys={sorted(message.keys())}; error={result.get('error')}"
-                )
-            return json.loads(content), f"OpenRouter/{model} free fallback"
-        except Exception as exc:
-            errors.append(f"{model}: {type(exc).__name__}: {str(exc)[:250]}")
-    raise RuntimeError("All discovered OpenRouter free models failed: " + " | ".join(errors[-6:]))
-
-
 def model_audit(prompt):
-    errors = []
     if GEMINI_KEY:
         try:
             return call_gemini(prompt)
         except Exception as exc:
-            errors.append(f"Gemini failed: {type(exc).__name__}: {str(exc)[:400]}")
+            error = f"Gemini failed: {type(exc).__name__}: {str(exc)[:400]}"
     else:
-        errors.append("GEMINI_API_KEY is not configured")
-    if OPENROUTER_KEY:
-        try:
-            report, provider = call_openrouter(prompt)
-            report.setdefault("provider_fallback_reason", "; ".join(errors))
-            return report, provider
-        except Exception as exc:
-            errors.append(f"OpenRouter free fallback failed: {type(exc).__name__}: {str(exc)[:400]}")
-    # Continue deterministic hourly checks even when hosted AI providers
-    # cannot return a completion. This is NOT Gemini execution and must be
-    # labeled honestly in the report.
+        error = "GEMINI_API_KEY is not configured"
     return {
         "overall_status": "attention",
-        "summary": "Hosted AI providers unavailable; deterministic local checks completed. Gemini analysis did not run.",
+        "summary": "Gemini unavailable; deterministic local checks completed. No hosted AI analysis ran.",
         "findings": [{
             "severity": "high",
             "area": "AI provider availability",
-            "evidence": "; ".join(errors),
-            "recommended_action": "Configure a valid GEMINI_API_KEY (or GOOGLE_API_KEY) secret and verify the free fallback route. Do not report Gemini as active until a Gemini request succeeds."
+            "evidence": error,
+            "recommended_action": "Configure a valid Gemini API key in GitHub Actions secrets."
         }],
         "retry_run_ids": [],
-        "blockers": errors,
-        "provider_fallback_reason": "; ".join(errors),
-        "next_actions": ["Continue collecting workflow, task, rights and release-gate evidence hourly.", "Restore Gemini credentials or a functioning free AI fallback."]
-    }, "Deterministic local fallback (hosted AI unavailable)"
-
+        "blockers": [error],
+        "provider_fallback_reason": error,
+        "next_actions": ["Continue collecting workflow, task, rights and release-gate evidence hourly.", "Restore Gemini access before claiming AI supervision."]
+    }, "Deterministic local fallback (Gemini unavailable)"
 
 def collect():
     tasks = read_json(ROOT / "data" / "tasks.json", [])
@@ -258,7 +181,7 @@ You may place in retry_run_ids ONLY IDs in the supplied workflow runs whose conc
             f"- Checked: {now.isoformat()}\n"
             f"- Error: {type(exc).__name__}: {str(exc)[:1200]}\n"
             "- No Gemini analysis or automated recovery was performed in this run.\n"
-            "- Configure GEMINI_API_KEY or OPENROUTER_API_KEY as a GitHub Actions secret.\n"
+            "- Configure GEMINI_API_KEY as a GitHub Actions secret.\n"
         )
         (REPORTS / "koalatv_gemini_hourly_latest.md").write_text(failure_report, encoding="utf-8")
         print(failure_report)

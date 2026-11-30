@@ -2,8 +2,8 @@
   "inventory_version": "1.0",
   "brain": {
     "mode": "free-only",
-    "provider": "OpenRouter",
-    "model": "openrouter/free",
+    "provider": "Gemini / Groq",
+    "model": "configured free-tier API model",
     "purpose": "Reason over verified channel data, coordinate role outputs, reconcile conflicting suggestions, choose the next measurable experiment",
     "paid_calls_allowed": false,
     "memory_first": true

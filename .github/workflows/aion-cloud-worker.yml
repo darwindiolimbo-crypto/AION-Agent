@@ -28,11 +28,11 @@ jobs:
 
       - name: Process pending tasks with free-first AI
         env:
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           AION_ALLOW_PAID: "false"
           AION_EXCLUDE_TASK_IDS: "5,34"
           AION_MAX_OUTPUT_TOKENS: "2500"
-          AION_OPENROUTER_MODEL: "openrouter/free"
         run: python cloud_worker.py
 
       - name: Save task report artifact

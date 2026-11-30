@@ -34,11 +34,11 @@ jobs:
 
       - name: Generate reviewable growth report using free AI routing
         env:
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           AION_TASK_IDS: "5,34"
           AION_MAX_OUTPUT_TOKENS: "2500"
           AION_ALLOW_PAID: "false"
-          AION_OPENROUTER_MODEL: "openrouter/free"
         run: python cloud_worker.py
 
       - name: Upload report artifact

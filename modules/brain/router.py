@@ -35,7 +35,7 @@ For children's content, prioritize age suitability,
 privacy, factual accuracy, and copyright safety.
 """
 
-PROVIDERS = ("auto", "groq", "openrouter", "gemini", "openai")
+PROVIDERS = ("auto", "groq", "gemini", "openai")
 
 CONFIG = {
     "groq": {
@@ -43,12 +43,6 @@ CONFIG = {
         "key": "GROQ_API_KEY",
         "model": "openai/gpt-oss-120b",
         "model_env": "AION_GROQ_MODEL",
-    },
-    "openrouter": {
-        "url": "https://openrouter.ai/api/v1/chat/completions",
-        "key": "OPENROUTER_API_KEY",
-        "model": "openrouter/free",
-        "model_env": "AION_OPENROUTER_MODEL",
     },
     "gemini": {
         "url": "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
@@ -64,7 +58,7 @@ CONFIG = {
     },
 }
 
-AUTO_ORDER = ("groq", "openrouter", "gemini", "openai")
+AUTO_ORDER = ("groq", "gemini", "openai")
 
 
 def request_json(url, headers, payload, retries=0, timeout=120):
@@ -122,15 +116,8 @@ def provider_allowed(provider):
     if allow_paid in ("1", "true", "yes", "on"):
         return True
 
-    # Strict free-only default: permit only OpenRouter's free router.
-    if provider == "openrouter":
-        model = os.getenv(
-            CONFIG["openrouter"]["model_env"],
-            CONFIG["openrouter"]["model"]
-        ).strip()
-        return model == "openrouter/free"
-
-    return False
+    # Free-tier Gemini and Groq are allowed; OpenAI requires explicit paid authorization.
+    return provider in ("groq", "gemini")
 
 
 def configured(provider):
@@ -157,9 +144,6 @@ def chat_compatible(provider, message, history):
         "Authorization": f"Bearer {key}",
         "Content-Type": "application/json",
     }
-
-    if provider == "openrouter":
-        headers["X-Title"] = "AION AI Assistant"
 
     result = request_json(cfg["url"], headers, payload)
     choices = result.get("choices", [])
@@ -270,7 +254,7 @@ def call_provider(provider, message, history):
             "before enabling it."
         )
 
-    if provider in ("groq", "openrouter"):
+    if provider == "groq":
         return chat_compatible(provider, message, history)
     if provider == "gemini":
         return gemini_chat(message, history)
@@ -303,7 +287,7 @@ def ask(message, provider="auto", history=None):
                            "\n".join(errors))
 
     if provider not in PROVIDERS or provider == "auto":
-        raise ValueError("Choose auto, groq, openrouter, gemini or openai")
+        raise ValueError("Choose auto, groq, gemini or openai")
 
     answer = call_provider(provider, message, history or [])
     if not answer:

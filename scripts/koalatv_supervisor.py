@@ -90,8 +90,8 @@ def _dispatch_worker(reason, now):
     token = os.getenv("GITHUB_TOKEN", "")
     if not repo or not token:
         return {"status": "blocked", "reason": "GITHUB_REPOSITORY or GITHUB_TOKEN unavailable"}
-    if not os.getenv("OPENROUTER_API_KEY"):
-        return {"status": "blocked_missing_free_worker_key", "reason": "OPENROUTER_API_KEY is not configured; no paid fallback is allowed"}
+    if not (os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or os.getenv("GROQ_API_KEY")):
+        return {"status": "blocked_missing_free_worker_key", "reason": "GEMINI_API_KEY or GROQ_API_KEY is not configured; paid fallback is disabled"}
     state = _read_json(STATE, {})
     last = state.get("last_worker_dispatch")
     if last:

@@ -1,4 +1,4 @@
-"""AION scheduled cloud worker: handles the pending queue using OpenRouter free router.
+"""AION scheduled cloud worker: handles the pending queue using configured free-tier AI providers.
 Writes reviewable reports only; never executes commands or edits source files.
 """
 import json
@@ -14,7 +14,7 @@ from urllib.request import HTTPRedirectHandler
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
 
-from modules.brain.router import ask, provider_allowed
+from modules.brain.router import ask, configured
 from modules.time_config import utc_now, iso_utc
 
 ROOT = Path(__file__).resolve().parent
@@ -618,7 +618,7 @@ def process_growth_team_task(task):
         prompt = build_growth_role_prompt(task, agent_id, context)
         print(f"AION: independent specialist run started: {agent_id}", flush=True)
         try:
-            result = ask(prompt, provider="openrouter", history=[])
+            result = ask(prompt, provider="auto", history=[])
             if not result or not result.strip():
                 raise RuntimeError("empty specialist deliverable")
             role_results[agent_id] = result.strip()
@@ -683,7 +683,7 @@ SYNTHESIS DELIVERABLE
 No public post, upload, publication, moderation, account change or email may be executed. No email may be sent. Free-only. For a Made-for-Kids channel/video, do not suggest disabled YouTube engagement features.
 """
     try:
-        synthesis = ask(synthesis_prompt, provider="openrouter", history=[])
+        synthesis = ask(synthesis_prompt, provider="auto", history=[])
         synthesis_status = "completed"
     except Exception as error:
         synthesis = (
@@ -876,10 +876,8 @@ def save_story_bank(task, result):
 
 
 def main():
-    if not os.getenv("OPENROUTER_API_KEY"):
-        raise RuntimeError("Missing OPENROUTER_API_KEY repository secret.")
-    if not provider_allowed("openrouter"):
-        raise RuntimeError("OpenRouter is blocked by AION free-only policy.")
+    if not any(configured(name) for name in ("gemini", "groq")):
+        raise RuntimeError("No free-tier AI provider configured. Add GEMINI_API_KEY or GROQ_API_KEY; paid OpenAI is disabled.")
 
     tasks = load_tasks()
     music_pending = [t for t in tasks if t.get("status") == "pending" and t.get("department") == "weekly_music"]
@@ -933,7 +931,7 @@ def main():
                     )
                 result = ask(
                     make_prompt(task_id, description, task, growth_team_context),
-                    provider="openrouter",
+                    provider="auto",
                     history=[],
                 )
             if not result or not result.strip():

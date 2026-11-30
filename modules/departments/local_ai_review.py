@@ -59,63 +59,16 @@ def _extract_json(raw: str) -> dict:
     return {"decision": decision, "reasons": value["reasons"], "summary": value["summary"]}
 
 
-def _openrouter_free_model_ids(api_key):
-    """Discover actually free OpenRouter text models; never select paid models."""
-    endpoint = "https://openrouter.ai/api/v1/models"
-    request = urllib.request.Request(
-        endpoint,
-        headers={"Authorization": f"Bearer {api_key}", "HTTP-Referer": "https://github.com/darwindiolimbo-crypto/AION-Agent",
-                 "X-Title": "AION KoalaTV Free Model Discovery"},
-    )
-    try:
-        with urllib.request.urlopen(request, timeout=25) as response:
-            catalog = json.loads(response.read().decode("utf-8"))
-        free_ids = []
-        for item in catalog.get("data", []):
-            model_id = item.get("id", "")
-            pricing = item.get("pricing") or {}
-            try:
-                prompt_cost = float(pricing.get("prompt", 1))
-                completion_cost = float(pricing.get("completion", 1))
-            except (TypeError, ValueError):
-                continue
-            if model_id.endswith(":free") and prompt_cost == 0 and completion_cost == 0:
-                free_ids.append(model_id)
-        # Prefer compact instruction-following models. Reasoning-heavy models
-        # frequently spend the entire small output budget on hidden reasoning,
-        # returning finish_reason=length with content=null.
-        blocked = ("nemotron", "deepseek-r1", "qwq", "reasoner", "thinking", "reasoning")
-        free_ids = [model_id for model_id in free_ids if not any(tag in model_id.lower() for tag in blocked)]
-        preferred = ("llama", "gemma", "mistral", "qwen")
-        free_ids.sort(key=lambda model_id: (not any(tag in model_id.lower() for tag in preferred), model_id))
-        return free_ids[:8]
-    except Exception as exc:
-        print(f"OpenRouter free-model discovery unavailable: {type(exc).__name__}: {str(exc)[:200]}", flush=True)
-        return []
-
-
 def _providers():
     providers = []
-    # Gemini is the designated primary reviewer. Only fall back to other
-    # explicitly configured free providers when Gemini is absent or fails.
     if os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY"):
         key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
         providers.append(("gemini", "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
                           key, os.getenv("GEMINI_REVIEW_MODEL", "gemini-2.5-flash")))
-    if os.getenv("OPENROUTER_API_KEY"):
-        key = os.environ["OPENROUTER_API_KEY"]
-        model_ids = _openrouter_free_model_ids(key)
-        # The router alias is a last resort; it may choose an empty/unavailable provider.
-        model_ids.append("openrouter/free")
-        providers.extend(
-            ("openrouter", "https://openrouter.ai/api/v1/chat/completions", key, model_id)
-            for model_id in model_ids
-        )
     if os.getenv("GROQ_API_KEY"):
         providers.append(("groq", "https://api.groq.com/openai/v1/chat/completions",
                           os.environ["GROQ_API_KEY"], os.getenv("GROQ_REVIEW_MODEL", "llama-3.3-70b-versatile")))
     return providers
-
 
 def _request_review(provider, role, prompt, payload):
     name, endpoint, api_key, model = provider
@@ -167,8 +120,7 @@ def run_four_reviews(episode, model_path=None):
     providers = _providers()
     if not providers:
         raise RuntimeError(
-            "No free AI reviewer credentials configured. Add OPENROUTER_API_KEY; "
-            "optional fallbacks: GROQ_API_KEY and GEMINI_API_KEY."
+            "No free-tier AI reviewer credentials configured. Add GEMINI_API_KEY or GROQ_API_KEY; paid providers remain disabled."
         )
     payload = {
         "episode_id": episode.episode_id,
