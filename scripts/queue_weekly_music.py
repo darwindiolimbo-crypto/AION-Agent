@@ -7,28 +7,29 @@ ROOT = Path(__file__).resolve().parents[1]
 TASKS = ROOT / "data" / "tasks.json"
 
 DESCRIPTION = (
-    "WEEKLY MUSIC LYRIC VIDEO PIPELINE — Research exactly two dated chart lists: "
+    "WEEKLY MUSIC DEPARTMENT ASSIGNMENT — Research exactly two dated chart lists: "
     "Philippines Top 10 and international/global Top 10. Preferred primary sources: "
     "Billboard Philippines Top Philippine Songs or the Official Philippines Chart "
     "(PRM/IFPI); international source: Billboard Global 200. Record chart week/date, "
-    "publisher, rank, artist, title and source URL. Deduplicate across lists and replace "
-    "overlaps with the next eligible ranked entry; never invent chart data. "
-    "The music agents—not the user—must discover and retrieve audio, lawful lyrics/captions "
-    "and artwork. Accept only verifiable public-domain, CC0, CC BY or CC BY-SA sources "
-    "whose exact terms permit YouTube synchronization, edits and commercial monetization "
-    "in the target territories. Verify master and composition rights separately, preserve "
-    "source/license URLs and checksums, and skip incompatible tracks. Never treat chart "
-    "position, a public lyric page or streaming access as permission. Generate timed LRC/SRT "
-    "from lawful captions or local ASR/forced alignment. Render vertical 1080x1920 MP4s on "
-    "free GitHub-hosted cloud runners, add visible © KoalaTV 2026 throughout and create "
-    "original thumbnails. Do not use Clipchamp or require the user's device, browser, files "
-    "or manual editing. Validate transcript quality, audio/video streams, dimensions, "
-    "duration, watermark and thumbnail. The first autonomous test is Auld Lang Syne using "
-    "a CC0 recording and public-domain composition; it is a pipeline test, not a chart entry. "
-    "Publisher may upload only after all rights/quality gates pass and YouTube OAuth/API/"
-    "channel eligibility are configured; otherwise report the exact blocker. Account Manager "
-    "coordinates releases and promotion drafts after verified uploads. Report research, "
-    "rights, render, Publisher review, upload and public visibility as separate verified stages."
+    "publisher, rank, artist, title and source URL. Deduplicate overlaps and replace "
+    "them with the next eligible ranked entry; never invent chart data. "
+    "For each candidate, verify master-recording and composition/lyrics rights separately. "
+    "Accept only verifiable public-domain, CC0, CC BY or CC BY-SA assets whose exact terms "
+    "permit YouTube synchronization, edits and commercial monetization in the intended "
+    "territories. Preserve license URLs, attribution requirements and file checksums. "
+    "Skip candidates without sufficient evidence; chart position, public lyrics and "
+    "streaming access are not permission. Find lawful audio, lyrics/captions and artwork "
+    "without asking the user to supply them. Generate timed LRC/SRT from lawful captions "
+    "or local ASR/forced alignment; review transcript and timing quality. "
+    "IMPORTANT CURRENT IMPLEMENTATION LIMIT: this scheduled workflow only queues this "
+    "assignment. The separate weekly 09:00 UTC+8 Actions workflow currently renders the "
+    "Auld Lang Syne CC0 smoke test only; it does NOT research or render the 20 chart videos. "
+    "Do not mark chart research, rights clearance, rendering or publishing complete until "
+    "each stage has verifiable output. A future chart-production workflow must render "
+    "vertical 1080x1920 MP4s, create original thumbnails, apply visible © KoalaTV 2026, "
+    "validate streams/dimensions/duration/transcript/watermark, and preserve provenance. "
+    "Publisher may upload only after all rights and quality gates pass and YouTube OAuth, "
+    "API eligibility and channel permissions are configured. Report every stage separately."
 )
 
 
@@ -57,7 +58,11 @@ def main():
             "youtube_publisher",
         ],
         "cadence": "weekly",
-        "schedule": "Monday 08:30 Asia/Manila assignment; 09:00 autonomous cloud source acquisition, transcription, rendering and validation; Publisher review follows the validated MP4.",
+        "schedule": (
+            "Monday 08:30 Asia/Manila (UTC+8): queue the assignment. "
+            "Monday 09:00 Asia/Manila (UTC+8): run the CC0 Auld Lang Syne smoke test. "
+            "This is not yet the automated Top 10 chart-production schedule."
+        ),
         "week_key": week_key,
         "description": DESCRIPTION,
         "status": "pending",
