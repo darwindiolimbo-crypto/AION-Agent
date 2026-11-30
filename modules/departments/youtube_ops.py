@@ -149,7 +149,7 @@ def channel_summary(department="youtube_account_manager"):
     perms = _department_permissions(department)
     if "channel_read" not in perms.get("read", []):
         raise YouTubePermissionError("This department is not allowed to read channel data.")
-    result = _request("GET", "channels", {"part": "snippet,statistics,contentDetails", "mine": "true"})
+    result = _request("GET", "channels", {"part": "snippet,statistics,contentDetails,status", "mine": "true"})
     return result.get("items", [])
 
 
