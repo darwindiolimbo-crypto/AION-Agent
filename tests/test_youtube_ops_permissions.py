@@ -1,4 +1,5 @@
 import json
+import os
 import tempfile
 import unittest
 from email.message import Message
@@ -13,6 +14,7 @@ from modules.departments.youtube_ops import (
     list_video_comments,
     moderate_comment,
     draft_video_suggestion_comment,
+    _token,
 )
 
 
@@ -75,6 +77,32 @@ class YouTubeOpsPermissionTests(unittest.TestCase):
     def test_unknown_department_rejected(self):
         with self.assertRaises(YouTubePermissionError):
             _department_permissions("not_a_youtube_role")
+
+    def test_environment_oauth_json_is_materialized_for_direct_upload(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            token_path = root / "credentials" / "youtube_token.json"
+            token_json = json.dumps({
+                "access_token": "test-access-token",
+                "expiry": "2099-01-01T00:00:00Z",
+            })
+            oauth_json = json.dumps({
+                "installed": {
+                    "client_id": "test-client",
+                    "client_secret": "test-secret",
+                    "token_uri": "https://oauth2.googleapis.com/token",
+                }
+            })
+            with patch("modules.departments.youtube_ops.ROOT", root), \\
+                 patch("modules.departments.youtube_ops.TOKEN_FILE", token_path), \\
+                 patch.dict(os.environ, {
+                     "YOUTUBE_TOKEN_JSON": token_json,
+                     "YOUTUBE_OAUTH_CLIENT_JSON": oauth_json,
+                 }, clear=False):
+                self.assertEqual(_token(), "test-access-token")
+            self.assertTrue(token_path.is_file())
+            self.assertTrue((root / "credentials" / "youtube_oauth.json").is_file())
+            self.assertEqual(json.loads(token_path.read_text())["access_token"], "test-access-token")
 
     def test_resumable_upload_sends_chunks_and_public_metadata(self):
         with tempfile.TemporaryDirectory() as directory:
