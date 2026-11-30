@@ -181,7 +181,8 @@ def main():
         result = {"checked_at": now.isoformat(), "status": "blocked_missing_youtube_secrets", "missing_secrets": missing_secrets, "weekly_assignments": weekly_tasks, "worker_recovery": worker_recovery}
     else:
         from modules.departments.youtube_ops import (
-            channel_summary, recent_uploads, verify_public_video, analytics_report,
+            channel_summary, recent_uploads, verify_public_video,
+            growth_analytics_bundle, video_retention_report,
             draft_video_suggestion_comment, list_video_comments,
         )
         channel_items = channel_summary("youtube_account_manager")
@@ -190,6 +191,46 @@ def main():
         channel = channel_items[0]
         stats = channel.get("statistics", {})
         snippet = channel.get("snippet", {})
+
+        # Start the 30-day view campaign at the first verified channel snapshot.
+        # Use a lifetime-view counter delta only after preserving its starting value.
+        state = _read_json(STATE, {})
+        campaign_state = state.get("campaign_30d", {})
+        current_lifetime = stats.get("viewCount")
+        campaign_progress = None
+        if current_lifetime is not None:
+            try:
+                current_lifetime_int = int(current_lifetime)
+                if not campaign_state.get("baseline_lifetime_views") and campaign_state.get("baseline_lifetime_views") != 0:
+                    campaign_state = {
+                        "started_at": now.isoformat(),
+                        "baseline_lifetime_views": current_lifetime_int,
+                        "target_views": 15000,
+                        "duration_days": 30,
+                    }
+                    state["campaign_30d"] = campaign_state
+                    OUT.mkdir(parents=True, exist_ok=True)
+                    STATE.write_text(json.dumps(state, indent=2) + "\\n", encoding="utf-8")
+                baseline_lifetime = int(campaign_state.get("baseline_lifetime_views"))
+                started_at = datetime.fromisoformat(campaign_state["started_at"])
+                elapsed_days = max(0, (now.date() - started_at.astimezone(TZ).date()).days)
+                days_remaining = max(0, int(campaign_state.get("duration_days", 30)) - elapsed_days)
+                campaign_views = max(0, current_lifetime_int - baseline_lifetime)
+                campaign_progress = {
+                    "started_at": started_at.isoformat(),
+                    "baseline_lifetime_views": baseline_lifetime,
+                    "current_lifetime_views": current_lifetime_int,
+                    "campaign_views_from_counter_delta": campaign_views,
+                    "target_views": int(campaign_state.get("target_views", 15000)),
+                    "elapsed_days": elapsed_days,
+                    "days_remaining": days_remaining,
+                    "required_daily_pace": (
+                        max(0, int(campaign_state.get("target_views", 15000)) - campaign_views)
+                        / days_remaining if days_remaining else None
+                    ),
+                }
+            except (TypeError, ValueError, KeyError):
+                campaign_progress = None
         uploads = recent_uploads("youtube_account_manager", 50)
         uploads_by_marker = {}
         for item in uploads:
@@ -226,6 +267,24 @@ def main():
                     missing.append(eid)
 
         lines += [
+            "",
+            "## 30-day genuine views campaign",
+            "",
+        ]
+        if campaign_progress:
+            lines += [
+                f"- Campaign start: {campaign_progress['started_at']}",
+                f"- Baseline lifetime view counter: {campaign_progress['baseline_lifetime_views']}",
+                f"- Current lifetime view counter: {campaign_progress['current_lifetime_views']}",
+                f"- Estimated campaign views from counter delta: {campaign_progress['campaign_views_from_counter_delta']}",
+                f"- Target: {campaign_progress['target_views']:,} genuine views",
+                f"- Elapsed days: {campaign_progress['elapsed_days']}; remaining days: {campaign_progress['days_remaining']}",
+                f"- Remaining daily pace required: {campaign_progress['required_daily_pace']:.1f} views/day" if campaign_progress["required_daily_pace"] is not None else "- Remaining daily pace: campaign window ended",
+                "- Note: campaign views are the change in the channel lifetime counter since the saved baseline; this is not a Studio campaign metric and can be affected by counter adjustments.",
+            ]
+        else:
+            lines.append("- Campaign baseline unavailable; the 30-day pace cannot be calculated until a verified lifetime-view counter is captured.")
+        lines += [
             "## Verified channel baseline",
             "",
             f"- Channel: {snippet.get('title', 'Unknown')}",
@@ -242,18 +301,60 @@ def main():
         ]
         for item in verified:
             lines.append(f"- {item['episode_id']}: {item['url']}")
-        # Weekly assignment status is reported even when YouTube authorization is missing.
+        # Campaign metrics remain separate from lifetime channel totals.
         analytics = None
         start = (now.date() - timedelta(days=7)).isoformat()
         end = (now.date() - timedelta(days=1)).isoformat()
         try:
-            analytics = analytics_report("youtube_analyst", start, end)
+            analytics = growth_analytics_bundle("youtube_analyst", start, end)
             lines += ["", "## Last 7 complete days of YouTube Analytics", "", f"- Period: {start} to {end}"]
-            headers = analytics.get("columnHeaders", [])
-            for row in analytics.get("rows", []) or []:
-                lines.append("- " + ", ".join(f"{h.get('name')}: {v}" for h, v in zip(headers, row)))
-            if not analytics.get("rows"):
-                lines.append("- Analytics returned no rows for this period.")
+
+            for section, heading in (
+                ("period_summary", "Period summary"),
+                ("daily_unique_viewers", "Daily unique viewers (do not sum these rows)"),
+                ("subscribed_status", "Subscribed vs unsubscribed activity"),
+                ("traffic_sources", "Traffic sources"),
+            ):
+                report = analytics.get(section, {})
+                lines += ["", f"### {heading}"]
+                headers = report.get("columnHeaders", [])
+                rows = report.get("rows", []) or []
+                if rows:
+                    for row in rows:
+                        lines.append("- " + ", ".join(f"{h.get('name')}: {v}" for h, v in zip(headers, row)))
+                else:
+                    lines.append("- No rows returned or metric unavailable for this period.")
+
+            notes = analytics.get("metric_notes", {})
+            lines += [
+                "",
+                "### Metric caveats",
+                f"- Unique viewers: {notes.get('unique_viewers', 'UNAVAILABLE')}",
+                f"- Impressions CTR: {notes.get('impressions_ctr', 'UNAVAILABLE')}",
+                f"- Retention: {notes.get('retention', 'UNAVAILABLE')}",
+            ]
+
+            lines += ["", "### Recent individual-video retention"]
+            retention_candidates = [
+                item.get("contentDetails", {}).get("videoId")
+                for item in uploads[:3]
+                if item.get("contentDetails", {}).get("videoId")
+            ]
+            if not retention_candidates:
+                lines.append("- No recent video IDs available.")
+            for video_id in retention_candidates:
+                try:
+                    retention = video_retention_report(video_id, "youtube_analyst", start, end)
+                    rows = retention.get("rows", []) or []
+                    headers = retention.get("columnHeaders", [])
+                    lines.append(f"- {video_id}: " + (
+                        "; ".join(
+                            ", ".join(f"{h.get('name')}: {v}" for h, v in zip(headers, row))
+                            for row in rows[:8]
+                        ) if rows else "No retention rows returned."
+                    ))
+                except Exception as exc:
+                    lines.append(f"- {video_id}: retention unavailable ({type(exc).__name__}: {str(exc)[:250]}).")
         except Exception as exc:
             lines += ["", "## Analytics access blocker", "", f"- {type(exc).__name__}: {str(exc)[:500]}"]
 
