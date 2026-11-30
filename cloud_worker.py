@@ -912,7 +912,11 @@ def main():
             print(f"AION: skipping task #{task_id}: empty description")
             continue
 
-        print(f"AION: processing task #{task_id} using OpenRouter free router")
+        print(f"AION: processing task #{task_id} using the configured free-first provider router")
+        task["status"] = "in_progress"
+        task["started_at"] = iso_utc(utc_now())
+        task.pop("last_error", None)
+        save_tasks(tasks)
         try:
             if task_id == 34 and task.get("department") == "marketing":
                 result = process_growth_team_task(task)
@@ -940,7 +944,11 @@ def main():
                 count = save_story_bank(task, result)
                 print(f"AION: validated and saved {count} weekly Koala episode briefs.")
         except Exception as error:
-            print(f"AION: task #{task_id} failed; leaving pending for retry: {error}")
+            task["status"] = "pending"
+            task["last_attempt_at"] = iso_utc(utc_now())
+            task["last_error"] = f"{type(error).__name__}: {str(error)[:700]}"
+            save_tasks(tasks)
+            print(f"AION: task #{task_id} failed; returned to pending for retry: {error}")
             continue
 
         now = utc_now()
