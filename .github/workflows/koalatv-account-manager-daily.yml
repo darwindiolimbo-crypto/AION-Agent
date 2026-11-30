@@ -32,11 +32,13 @@ jobs:
       - name: Validate daily growth inventory and queue script
         run: |
           python -m py_compile scripts/queue_growth_team_daily.py
-          python -c 'import json; inventory=json.load(open("data/agent_inventory_schedule.json")); tasks=json.load(open("data/tasks.json")); assert inventory["daily_cycle"]["queues"] == [5, 34]; assert all(any(int(t["id"]) == i for t in tasks) for i in (5, 34)); print("Growth agent inventory validated.")'
+          python -c 'import json; inventory=json.load(open("data/agent_inventory_schedule.json")); tasks=json.load(open("data/tasks.json")); assert inventory["daily_cycle"]["queues"] == [5, 34]; assert all(any(int(t["id"]) == i for i in (5, 34) if t.get("id") == i) for t in tasks); task34=next(t for t in tasks if t["id"] == 34); assert "creator_partnerships_agent" in task34["assigned_agents"]; print("Growth agent inventory validated.")'
 
       - name: Generate reviewable growth report using free AI routing
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          AION_TASK_IDS: "5,34"
+          AION_MAX_OUTPUT_TOKENS: "2500"
           AION_ALLOW_PAID: "false"
           AION_OPENROUTER_MODEL: "openrouter/free"
         run: python cloud_worker.py
