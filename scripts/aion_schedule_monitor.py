@@ -108,8 +108,9 @@ def collect_scheduled_events(inventory, now_utc):
                 due = now_utc.replace(minute=minute, second=0, microsecond=0)
                 if due <= now_utc:
                     due += timedelta(hours=1)
-                if due <= end:
+                while due <= end:
                     events.append({"name": path.name, "cron": cron, "due_at": due.isoformat(), "timezone": "UTC"})
+                    due += timedelta(hours=1)
             elif cron.strip() == "0 0 * * 1":
                 due = next_weekday_occurrence("Monday", "00:00", "UTC", now_utc)
                 if due <= end:
@@ -159,8 +160,9 @@ def build_snapshot(now_utc):
             })
     return {
         "checked_at": now_utc.isoformat(),
-        "window_start": (now_utc - timedelta(hours=WINDOW_HOURS)).isoformat(),
+        "window_start": now_utc.isoformat(),
         "window_end": (now_utc + timedelta(hours=WINDOW_HOURS)).isoformat(),
+        "workflow_history_start": (now_utc - timedelta(hours=WINDOW_HOURS)).isoformat(),
         "window_hours": WINDOW_HOURS,
         "schedule_events_next_24h": collect_scheduled_events(inventory, now_utc),
         "pending_or_failed_tasks": active_tasks,
@@ -181,8 +183,9 @@ def main():
     if any(configured(name) for name in ("gemini", "groq")):
         prompt = (
             "AION SCHEDULE MONITOR — HOURLY DUTY\n"
-            "You are the one designated schedule-monitor agent. Review this evidence for the rolling 24-hour "
-            "window. Identify every due schedule, missed/overdue schedule, pending or failed task, and failed or "
+            + BOT_INSTRUCTIONS.get("aion_schedule_monitor", "Audit the rolling 24-hour schedule and task state.")
+            + "\n\nReview this evidence for the next 24 hours and inspect workflow history from the previous 24 hours. "
+            "Identify every due schedule, missed/overdue schedule, pending or failed task, and failed or "
             "in-progress GitHub Actions run. Group each issue under its responsible assigned agent. Recommend "
             "the smallest safe next action. Do not claim a task is repaired, passed, or completed without evidence. "
             "Do not retry jobs, mutate task states, publish, send messages, or alter schedules.\n\n"
@@ -207,7 +210,8 @@ def main():
         "# AION Hourly Schedule Monitor",
         "",
         f"- Checked: {snapshot['checked_at']}",
-        f"- Rolling window: {snapshot['window_start']} to {snapshot['window_end']} (24 hours backward and 24 hours forward)",
+        f"- Schedule window: {snapshot['window_start']} to {snapshot['window_end']} (next 24 hours)",
+        f"- Workflow history window starts: {snapshot['workflow_history_start']} (previous 24 hours)",
         f"- Schedule Monitor AI status: {ai_status}",
         f"- AI provider: {ai_provider or 'unavailable'}",
         "",
