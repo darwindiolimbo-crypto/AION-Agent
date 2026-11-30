@@ -10,6 +10,8 @@ from email.message import EmailMessage
 from email.utils import make_msgid
 from pathlib import Path
 
+from cloud_worker import verify_partner_contact_source
+
 ROOT = Path(__file__).resolve().parents[1]
 QUEUE = ROOT / "promotion" / "outreach_queue.json"
 VIDEO_CATALOG = ROOT / "promotion" / "verified_public_videos.json"
@@ -111,6 +113,8 @@ def main():
     }
     if not approval_ids:
         raise SystemExit("SEND BLOCKED: provide exact approved draft IDs in the manual workflow dispatch.")
+    if len(approval_ids) > HARD_MAX_PER_RUN:
+        raise SystemExit("SEND BLOCKED: maximum 3 exact draft IDs may be approved per dispatch.")
     drafts_by_id = {
         item.get("draft_id"): item
         for item in queue["drafts"]
@@ -157,6 +161,15 @@ def main():
         reason = validate_approved_item(item, public_video_urls)
         if reason:
             print(f"NOT SENT {item.get('draft_id', 'unknown')}: {reason}")
+            continue
+        source_ok, source_reason = verify_partner_contact_source({
+            "official_source_url": item.get("official_source_url"),
+            "contact_source_url": item.get("contact_source_url"),
+            "contact_method": "public_business_email",
+            "public_business_email": item.get("to"),
+        })
+        if not source_ok:
+            print(f"NOT SENT {item.get('draft_id', 'unknown')}: public contact re-check failed: {source_reason}")
             continue
         if str(item.get("to", "")).strip().lower() in recent_recipients:
             print(f"NOT SENT {item.get('draft_id', 'unknown')}: recipient contacted within 30 days")
