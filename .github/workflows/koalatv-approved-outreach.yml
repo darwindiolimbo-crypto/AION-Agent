@@ -1,0 +1,60 @@
+name: KoalaTV Send Approved Partner Outreach
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_send:
+        description: "Send only individually approved drafts whose exact message hash still matches"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: koalatv-approved-outreach
+  cancel-in-progress: false
+
+jobs:
+  send-approved-emails:
+    if: \${{ inputs.confirm_send == true }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out AION
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate sender syntax
+        run: python -m py_compile scripts/send_approved_outreach.py
+
+      - name: Send only exact approved, source-backed drafts
+        env:
+          AION_SEND_APPROVED_OUTREACH: \${{ inputs.confirm_send }}
+          AION_SMTP_HOST: \${{ secrets.AION_SMTP_HOST }}
+          AION_SMTP_PORT: \${{ secrets.AION_SMTP_PORT }}
+          AION_SMTP_USERNAME: \${{ secrets.AION_SMTP_USERNAME }}
+          AION_SMTP_PASSWORD: \${{ secrets.AION_SMTP_PASSWORD }}
+          AION_SMTP_FROM: \${{ secrets.AION_SMTP_FROM }}
+        run: python scripts/send_approved_outreach.py
+
+      - name: Persist send receipts
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f promotion/outreach_queue.json
+          if ! git diff --cached --quiet; then
+            git commit -m "KoalaTV: record approved partner outreach receipts"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          else
+            echo "No outreach queue state changed."
+          fi
