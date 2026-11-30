@@ -187,8 +187,8 @@ def configured(provider):
     return provider in CONFIG and bool(os.getenv(CONFIG[provider]["key"])) and provider_allowed(provider)
 
 
-def _messages(message, history):
-    messages = [{"role": "system", "content": SYSTEM_PROMPT}]
+def _messages(message, history, system_prompt=None):
+    messages = [{"role": "system", "content": system_prompt or SYSTEM_PROMPT}]
     for item in history or []:
         if not isinstance(item, dict) or item.get("role") not in ("user", "assistant"):
             continue
@@ -199,7 +199,7 @@ def _messages(message, history):
     return messages
 
 
-def chat_compatible(provider, message, history):
+def chat_compatible(provider, message, history, system_prompt=None):
     cfg = CONFIG[provider]
     key = os.getenv(cfg["key"])
     if not key:
@@ -227,7 +227,7 @@ def chat_compatible(provider, message, history):
     return str(content).strip(), meta
 
 
-def gemini_chat(message, history):
+def gemini_chat(message, history, system_prompt=None):
     cfg = CONFIG["gemini"]
     key = os.getenv(cfg["key"])
     if not key:
@@ -243,7 +243,7 @@ def gemini_chat(message, history):
                              "parts": [{"text": text}]})
     contents.append({"role": "user", "parts": [{"text": str(message)}]})
     payload = {
-        "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
+        "systemInstruction": {"parts": [{"text": system_prompt or SYSTEM_PROMPT}]},
         "contents": contents,
         "generationConfig": {"maxOutputTokens": max(256, min(int(os.getenv("AION_MAX_OUTPUT_TOKENS", "2500")), 8192))},
     }
@@ -264,14 +264,14 @@ def gemini_chat(message, history):
     return text, meta
 
 
-def openai_chat(message, history):
+def openai_chat(message, history, system_prompt=None):
     cfg = CONFIG["openai"]
     key = os.getenv(cfg["key"])
     if not key:
         raise RuntimeError("OPENAI_API_KEY is not configured")
     payload = {
         "model": _model("openai"),
-        "instructions": SYSTEM_PROMPT,
+        "instructions": system_prompt or SYSTEM_PROMPT,
         "input": (history or []) + [{"role": "user", "content": str(message)}],
         "max_output_tokens": 1500,
     }
@@ -286,7 +286,7 @@ def openai_chat(message, history):
     return "\n".join(parts).strip(), meta
 
 
-def call_provider_with_metadata(provider, message, history=None):
+def call_provider_with_metadata(provider, message, history=None, system_prompt=None):
     if provider not in CONFIG:
         raise ValueError("Unknown provider")
     if not provider_allowed(provider):
@@ -298,10 +298,10 @@ def call_provider_with_metadata(provider, message, history=None):
     model = _model(provider)
     try:
         if provider in ("groq", "gemini"):
-            answer, meta = (chat_compatible(provider, message, history or [])
-                            if provider == "groq" else gemini_chat(message, history or []))
+            answer, meta = (chat_compatible(provider, message, history or [], system_prompt)
+                            if provider == "groq" else gemini_chat(message, history or [], system_prompt))
         else:
-            answer, meta = openai_chat(message, history or [])
+            answer, meta = openai_chat(message, history or [], system_prompt)
         if not answer:
             raise RuntimeError(f"{provider} returned an empty response")
         receipt = {
@@ -341,7 +341,7 @@ def call_provider_with_metadata(provider, message, history=None):
         raise
 
 
-def ask_with_metadata(message, provider="auto", history=None):
+def ask_with_metadata(message, provider="auto", history=None, system_prompt=None):
     provider = str(provider).lower()
     if provider == "auto":
         errors = []
@@ -349,7 +349,7 @@ def ask_with_metadata(message, provider="auto", history=None):
             if not configured(name):
                 continue
             try:
-                return call_provider_with_metadata(name, message, history or [])
+                return call_provider_with_metadata(name, message, history or [], system_prompt)
             except Exception as error:
                 errors.append(f"{name}: {type(error).__name__}: {str(error)[:350]}")
         if not errors:
@@ -357,7 +357,7 @@ def ask_with_metadata(message, provider="auto", history=None):
         raise RuntimeError("All configured providers failed:\n" + "\n".join(errors))
     if provider not in CONFIG and provider != "auto":
         raise ValueError("Choose auto, groq, gemini or openai")
-    return call_provider_with_metadata(provider, message, history or [])
+    return call_provider_with_metadata(provider, message, history or [], system_prompt)
 
 
 def ask(message, provider="auto", history=None):
