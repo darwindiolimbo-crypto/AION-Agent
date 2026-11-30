@@ -1,6 +1,6 @@
 # KoalaTV Hourly Supervisor Audit
 
-- Checked: 2026-11-30T20:48:41.382027+08:00
+- Checked: 2026-11-30T21:43:47.322962+08:00
 - Timezone: Asia/Manila
 - Production target: two episodes daily (08:00 and 18:00)
 - Growth objective: genuine viewers, subscribers, likes, shares, watch time and returning audience
@@ -22,7 +22,6 @@
 - Search warning: original family animation: NameError: name 'search_public_channels' is not defined
 - Search warning: independent children's animation: NameError: name 'search_public_channels' is not defined
 - Search warning: family friendly cartoon creator: NameError: name 'search_public_channels' is not defined
-- Promotion catalog: Kr-DMQNElW8 could not be verified (BrokenPipeError: [Errno 32] Broken pipe).
 
 ## 30-day genuine views campaign
 
@@ -64,22 +63,50 @@
 
 - 2026-11-29-E1: https://youtube.com/watch?v=oQ_psVl0j28
 
-## Analytics access blocker
+## Last 7 complete days of YouTube Analytics
 
-- RuntimeError: YouTube Analytics API 400: {
-  "error": {
-    "code": 400,
-    "message": "Unknown identifier (uniques) given in field parameters.metrics.",
-    "errors": [
-      {
-        "message": "Unknown identifier (uniques) given in field parameters.metrics.",
-        "domain": "global",
-        "reason": "invalid"
-      }
-    ]
-  }
-}
+- Period: 2026-11-23 to 2026-11-29
 
+### Period summary
+- views: 20, estimatedMinutesWatched: 15, averageViewDuration: 185, averageViewPercentage: 154.24, subscribersGained: 0, subscribersLost: 0, likes: 0, shares: 0, comments: 0
+
+### Daily unique viewers (do not sum these rows)
+- No rows returned or metric unavailable for this period.
+
+### Subscribed vs unsubscribed activity
+- subscribedStatus: UNSUBSCRIBED, views: 20, estimatedMinutesWatched: 15, averageViewDuration: 185, averageViewPercentage: 154.24
+
+### Traffic sources
+- insightTrafficSourceType: YT_SEARCH, views: 20, estimatedMinutesWatched: 15
+- insightTrafficSourceType: YT_OTHER_PAGE, views: 0, estimatedMinutesWatched: 0
+
+### External partner / website referrers
+- No rows returned or metric unavailable for this period.
+
+### Shorts vs long-form vs other content types
+- creatorContentType: shorts, views: 19, engagedViews: 4, estimatedMinutesWatched: 1, averageViewDuration: 13
+- creatorContentType: videoOnDemand, views: 1, engagedViews: 1, estimatedMinutesWatched: 14, averageViewDuration: 870
+
+### Analytics arithmetic sanity check
+- Status: inconsistent
+- Views: 20.0
+- Reported watch minutes: 15.0
+- Watch minutes implied by views × average duration: 61.67
+- Check: Reported watch time differs from views × average view duration by more than 25%; flag this period for verification before using it to rank experiments.
+
+### Metric caveats
+- Unique viewers: Unavailable from the YouTube Analytics reports.query metrics used here; retrieve from YouTube Studio and do not infer from daily views.
+- Impressions CTR: Read from channel_reach_basic_a1 only when an existing YouTube Reporting API job returns report rows; otherwise mark unavailable.
+- Retention: Use video_retention_report per video; average view duration is not a retention curve.
+
+### Thumbnail reach and CTR (YouTube Reporting API)
+- Status: blocked
+- HTTPError: HTTP Error 403: Forbidden
+
+### Recent individual-video retention
+- m3AfI71SmEI: No retention rows returned.
+- Wsx29GcDWBQ: No retention rows returned.
+- l-97evB72cs: No retention rows returned.
 
 ## Account Manager actions
 
