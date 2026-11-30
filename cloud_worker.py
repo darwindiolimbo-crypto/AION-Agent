@@ -272,6 +272,7 @@ def save_creator_outreach_queue(agent_output):
     existing_prospect_ids = {
         item.get("prospect_id") for item in queue["prospects"] if isinstance(item, dict)
     }
+    newly_added_prospect_ids = set()
     for prospect in valid_prospects:
         prospect_id = str(prospect.get("id", "")).strip()
         if not prospect_id or prospect_id in existing_prospect_ids:
@@ -293,6 +294,7 @@ def save_creator_outreach_queue(agent_output):
             "placement_status": "none",
         })
         existing_prospect_ids.add(prospect_id)
+        newly_added_prospect_ids.add(prospect_id)
     existing_ids = {item.get("draft_id") for item in queue["drafts"] if isinstance(item, dict)}
     existing_sent = {
         str(item.get("to", "")).strip().lower()
@@ -370,7 +372,7 @@ def save_creator_outreach_queue(agent_output):
         item.get("channel_id")
         for item in queue["collaboration_invites"]
         if isinstance(item, dict) and item.get("status") in {
-            "pending_studio_approval", "approved_for_studio", "invited", "accepted"
+            "pending_studio_approval", "approved_for_studio", "invited", "accepted", "declined"
         }
     }
     existing_invite_ids = {
@@ -434,6 +436,7 @@ def save_creator_outreach_queue(agent_output):
 
     queue["updated_at"] = iso_utc(utc_now())
     queue["last_agent_prospect_count"] = len(valid_prospects)
+    queue["last_new_prospect_count"] = new_prospects_count
     queue["last_ignored_over_limit"] = ignored_over_limit
     queue["last_agent_draft_count"] = len(email_drafts)
     queue["last_accepted_draft_count"] = accepted
@@ -446,10 +449,12 @@ def save_creator_outreach_queue(agent_output):
     temp.write_text(json.dumps(queue, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     temp.replace(OUTREACH_QUEUE)
 
-    status = "ready" if len(valid_prospects) >= 5 and accepted >= 3 and collabs_added >= 3 else "partial"
+    new_prospects_count = len(newly_added_prospect_ids)
+    status = "ready" if new_prospects_count >= 5 and accepted >= 3 and collabs_added >= 3 else "partial"
     return {
         "status": status,
         "prospects_with_verified_contact_route": len(valid_prospects),
+        "new_unique_prospects_added": new_prospects_count,
         "drafts_queued": accepted,
         "rejected_drafts": rejected,
         "collaboration_invites_queued": collabs_added,
