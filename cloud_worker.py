@@ -754,9 +754,6 @@ def process_growth_team_task(task):
             + "\n\nNo final synthesis yet. Remaining specialists will receive saved handoff logs on the next hourly cycle.\n"
         )
 
-    if successful == 0 and not prior_outputs:
-        raise RuntimeError("All independent growth specialist calls failed; task remains pending.")
-
     team_evidence = "\n\n---\n\n".join(agent_outputs)
     synthesis_prompt = f"""AION ACCOUNT MANAGER — GROWTH BRAIN SYNTHESIS
 Authoritative campaign targets:
@@ -919,7 +916,7 @@ def process_independent_task_team(task, description, growth_team_context=""):
     """Run specialists as a bounded conversation, persist logs, and repair failures once."""
     from modules.departments.manager import BOT_INSTRUCTIONS
 
-    assigned = [name for name in task.get("assigned_agents", []) if name in BOT_INSTRUCTIONS]
+    assigned = list(task.get("assigned_agents", []))
     statuses = task.setdefault("agent_statuses", {})
     if not assigned:
         receipt = ask_with_metadata(
@@ -950,7 +947,7 @@ def process_independent_task_team(task, description, growth_team_context=""):
             + "TASK ID: " + str(task.get("id")) + "\n"
             + "DEPARTMENT: " + str(task.get("department", "unspecified")) + "\n"
             + "SPECIALIST: " + agent_id + "\n\n"
-            + "SPECIALIST INSTRUCTIONS:\n" + BOT_INSTRUCTIONS[agent_id] + "\n\n"
+            + "SPECIALIST INSTRUCTIONS:\n" + BOT_INSTRUCTIONS.get(agent_id, "Perform only the assigned role described in the task brief; state any capability gap.") + "\n\n"
             + "TASK BRIEF (authoritative):\n" + description + "\n\n"
             + "RETRIEVED MEMORY:\n" + (role_memory or "No matching approved memory found.") + "\n\n"
             + "INTER-AGENT HANDOFFS — REVIEW BEFORE WORK:\n" + handoff + "\n\n"
