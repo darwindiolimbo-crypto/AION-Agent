@@ -9,11 +9,20 @@ import promotion
 class PromotionTests(unittest.TestCase):
     def test_pack_covers_three_audience_groups_safely(self):
         pack = promotion.build_promotion_pack("F-5MiIcw9Ho", "Koala and the Banana")
-        self.assertIn("Previous viewers and returning audience", pack)
-        self.assertIn("Channel visitors", pack)
-        self.assertIn("Viewers of similar channels", pack)
-        self.assertIn("does not expose a list of individual viewers", pack)
-        self.assertIn("No content was posted or sent", pack)
+        self.assertIn("Parent / guardian share copy", pack)
+        self.assertIn("Educator / librarian / family-resource listing", pack)
+        self.assertIn("Creator / publisher collaboration request", pack)
+        self.assertIn("15,000 genuine views in 30 days", pack)
+        self.assertIn("No external action occurs from this function", pack)
+        self.assertIn("Made-for-Kids guardrails", pack)
+
+    def test_partner_link_is_unique_and_campaign_tagged(self):
+        link = promotion.build_partner_campaign_link("F-5MiIcw9Ho", "oddbeatz")
+        self.assertIn("utm_source=koalatv", link)
+        self.assertIn("utm_campaign=15000_views_30d", link)
+        self.assertIn("utm_content=oddbeatz", link)
+        with self.assertRaises(ValueError):
+            promotion.build_partner_campaign_link("F-5MiIcw9Ho", "bad slug")
 
     def test_rejects_invalid_video_id(self):
         with self.assertRaises(ValueError):
