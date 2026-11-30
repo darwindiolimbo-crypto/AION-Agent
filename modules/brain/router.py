@@ -60,7 +60,7 @@ CONFIG = {
     "gemini": {
         "url": "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
         "key": "GEMINI_API_KEY",
-        "model": "gemini-3.8-flash",
+        "model": "gemini-3.5-flash-lite",
         "model_env": "AION_GEMINI_MODEL",
     },
     "openai": {
@@ -257,13 +257,38 @@ def gemini_chat(message, history, system_prompt=None):
         "contents": contents,
         "generationConfig": {"maxOutputTokens": max(256, min(int(os.getenv("AION_MAX_OUTPUT_TOKENS", "2500")), 8192))},
     }
-    result, meta = request_json(
-        cfg["url"].format(model=model),
-        {"x-goog-api-key": key, "Content-Type": "application/json"},
-        payload,
-        retries=2,
-        timeout=150,
-    )
+    fallback_models = [
+        item.strip()
+        for item in os.getenv(
+            "AION_GEMINI_FALLBACK_MODELS",
+            "gemini-3.1-flash-lite,gemini-3.8-flash",
+        ).split(",")
+        if item.strip()
+    ]
+    model_candidates = list(dict.fromkeys([model, *fallback_models]))
+    last_error = None
+    for index, candidate_model in enumerate(model_candidates):
+        try:
+            result, meta = request_json(
+                cfg["url"].format(model=candidate_model),
+                {"x-goog-api-key": key, "Content-Type": "application/json"},
+                payload,
+                retries=2,
+                timeout=150,
+            )
+            meta["model"] = candidate_model
+            break
+        except RuntimeError as error:
+            last_error = error
+            if "(HTTP 503)" not in str(error) or index == len(model_candidates) - 1:
+                raise
+            print(
+                f"AION Gemini model {candidate_model} is unavailable (503); "
+                f"trying {model_candidates[index + 1]}",
+                flush=True,
+            )
+    else:
+        raise last_error or RuntimeError("All Gemini models failed")
     candidates = result.get("candidates") or []
     text = "\n".join(part.get("text", "") for candidate in candidates
                       for part in (candidate.get("content") or {}).get("parts", [])
@@ -317,7 +342,7 @@ def call_provider_with_metadata(provider, message, history=None, system_prompt=N
             "status": "success",
             "last_request_at": _now(),
             "last_success_at": _now(),
-            "model": model,
+            "model": meta.get("model", model),
             "latency_ms": round((time.monotonic() - started) * 1000),
             "request_id": meta.get("request_id"),
             "http_status": meta.get("http_status"),
@@ -328,7 +353,7 @@ def call_provider_with_metadata(provider, message, history=None, system_prompt=N
         return {
             "text": answer,
             "provider": provider,
-            "model": model,
+            "model": meta.get("model", model),
             "usage": meta.get("usage"),
             "request_id": meta.get("request_id"),
             "latency_ms": receipt["latency_ms"],
