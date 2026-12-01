@@ -15,10 +15,7 @@ class MusicLyricPipelineTests(unittest.TestCase):
             base.mkdir(parents=True)
             manifest = base / "weekly_manifest.json"
             manifest.write_text('{"week_key":"2026-W49","entries":[]}', encoding="utf-8")
-            with patch.object(pipeline, "ROOT", root), \\
-                 patch.object(pipeline, "BASE", base), \\
-                 patch.object(pipeline, "MANIFEST", manifest), \\
-                 patch.object(pipeline, "OUTPUT", base / "rendered"):
+            with patch.object(pipeline, "ROOT", root), patch.object(pipeline, "BASE", base), patch.object(pipeline, "MANIFEST", manifest), patch.object(pipeline, "OUTPUT", base / "rendered"):
                 self.assertEqual(pipeline.run(render=True), 2)
                 self.assertTrue((base / "LATEST_RUN.md").is_file())
 
