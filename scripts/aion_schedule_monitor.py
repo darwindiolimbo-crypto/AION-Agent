@@ -206,7 +206,7 @@ def collect_overdue_scheduled_events(inventory, now_utc, tasks=None):
             content = path.read_text(encoding="utf-8")
         except OSError:
             continue
-        for cron in re.findall(r"cron:\\s*['\\"]([^'\\"]+)['\\"]", content):
+        for cron in re.findall(r"""cron:\s*["']([^"']+)["']""", content):
             expression = cron.strip()
             for due in cron_occurrences(expression, start, now_utc):
                 events.append({
@@ -262,7 +262,7 @@ def collect_scheduled_events(inventory, now_utc, tasks=None):
             content = path.read_text(encoding="utf-8")
         except OSError:
             continue
-        for cron in re.findall(r"cron:\\s*['\\"]([^'\\"]+)['\\"]", content):
+        for cron in re.findall(r"""cron:\s*["']([^"']+)["']""", content):
             expression = cron.strip()
             for due in cron_occurrences(expression, now_utc, end):
                 events.append({
