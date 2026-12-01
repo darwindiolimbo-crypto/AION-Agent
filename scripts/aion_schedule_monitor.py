@@ -103,6 +103,60 @@ def previous_weekday_occurrence(weekday_name, local_time, timezone_name, now_utc
     return candidate.astimezone(timezone.utc)
 
 
+def _cron_field_matches(value, field, minimum, maximum):
+    """Match numeric cron lists, ranges, wildcards and steps."""
+    for part in field.split(","):
+        base, slash, step_text = part.partition("/")
+        step = int(step_text) if slash else 1
+        if step < 1:
+            raise ValueError("cron step must be positive")
+        if base == "*":
+            start, stop = minimum, maximum
+        elif "-" in base:
+            left, right = base.split("-", 1)
+            start, stop = int(left), int(right)
+        else:
+            start = stop = int(base)
+        if start < minimum or stop > maximum or start > stop:
+            raise ValueError(f"cron field out of range: {field}")
+        if start <= value <= stop and (value - start) % step == 0:
+            return True
+    return False
+
+
+def cron_matches(moment, expression):
+    """Match a standard five-field UTC cron expression."""
+    fields = expression.split()
+    if len(fields) != 5:
+        raise ValueError(f"unsupported cron expression: {expression}")
+    minute, hour, day, month, weekday = fields
+    dom_match = _cron_field_matches(moment.day, day, 1, 31)
+    dow = (moment.weekday() + 1) % 7
+    dow_match = _cron_field_matches(dow, weekday, 0, 7)
+    if weekday != "*" and "7" in weekday.split(","):
+        dow_match = dow_match or dow == 0
+    day_match = dom_match and dow_match if day == "*" or weekday == "*" else dom_match or dow_match
+    return (
+        _cron_field_matches(moment.minute, minute, 0, 59)
+        and _cron_field_matches(moment.hour, hour, 0, 23)
+        and day_match
+        and _cron_field_matches(moment.month, month, 1, 12)
+    )
+
+
+def cron_occurrences(expression, start_utc, end_utc):
+    """Yield matching UTC minute instants in (start_utc, end_utc]."""
+    cursor = start_utc.replace(second=0, microsecond=0) + timedelta(minutes=1)
+    end = end_utc.replace(second=0, microsecond=0)
+    while cursor <= end:
+        try:
+            if cron_matches(cursor, expression):
+                yield cursor
+        except (TypeError, ValueError):
+            return
+        cursor += timedelta(minutes=1)
+
+
 def collect_overdue_scheduled_events(inventory, now_utc, tasks=None):
     """Return scheduled occurrences missed in the rolling 24-hour lookback."""
     start = now_utc - timedelta(hours=WINDOW_HOURS)
@@ -195,21 +249,13 @@ def collect_scheduled_events(inventory, now_utc, tasks=None):
             content = path.read_text(encoding="utf-8")
         except OSError:
             continue
-        for cron in re.findall(r'cron:\s*["\']([^"\']+)["\']', content):
-            # Compute the next occurrence for simple hourly/minute schedules used by this repository.
-            match = re.fullmatch(r"(\d{1,2}) \* \* \* \*", cron.strip())
-            if match:
-                minute = int(match.group(1))
-                due = now_utc.replace(minute=minute, second=0, microsecond=0)
-                if due <= now_utc:
-                    due += timedelta(hours=1)
-                while due <= end:
-                    events.append({"name": path.name, "cron": cron, "due_at": due.isoformat(), "timezone": "UTC"})
-                    due += timedelta(hours=1)
-            elif cron.strip() == "0 0 * * 1":
-                due = next_weekday_occurrence("Monday", "00:00", "UTC", now_utc)
-                if due <= end:
-                    events.append({"name": path.name, "cron": cron, "due_at": due.isoformat(), "timezone": "UTC"})
+        for cron in re.findall(r'cron:\\s*["\\']([^"\\']+)["\\']', content):
+            expression = cron.strip()
+            for due in cron_occurrences(expression, now_utc, end):
+                events.append({
+                    "name": path.name, "cron": expression, "due_at": due.isoformat(),
+                    "timezone": "UTC",
+                })
     events.sort(key=lambda item: item["due_at"])
     return events
 
