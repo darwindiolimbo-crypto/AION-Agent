@@ -1,0 +1,56 @@
+name: AION Music Rights Shared-Monetization Outreach
+
+on:
+  # Process source-verified rights inquiries after the hourly Gemini worker has queued them.
+  schedule:
+    - cron: "35 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "cloud_worker.py"
+      - "modules/departments/manager.py"
+      - "scripts/send_music_rights_inquiries.py"
+      - "production/music_lyric_videos/rights_outreach_queue.json"
+      - ".github/workflows/music-rights-outreach.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aion-music-rights-outreach
+  cancel-in-progress: false
+
+jobs:
+  send-authorized-rights-inquiries:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out AION
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Validate sender
+        run: python3 -m py_compile scripts/send_music_rights_inquiries.py cloud_worker.py
+      - name: Send owner-authorized, source-verified inquiries
+        env:
+          AION_SEND_MUSIC_RIGHTS_INQUIRIES: "true"
+          AION_SMTP_HOST: ${{ secrets.AION_SMTP_HOST }}
+          AION_SMTP_PORT: ${{ secrets.AION_SMTP_PORT }}
+          AION_SMTP_USERNAME: ${{ secrets.AION_SMTP_USERNAME }}
+          AION_SMTP_PASSWORD: ${{ secrets.AION_SMTP_PASSWORD }}
+          AION_SMTP_FROM: ${{ secrets.AION_SMTP_FROM }}
+        run: python3 scripts/send_music_rights_inquiries.py
+      - name: Persist verifiable rights inquiry receipts
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f production/music_lyric_videos/rights_outreach_queue.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Record music rights inquiry send receipts"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          else
+            echo "No music rights inquiry queue changes."
+          fi
