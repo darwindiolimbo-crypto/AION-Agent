@@ -346,6 +346,11 @@ def run(render=False):
     status_path = BASE / "LATEST_RUN.md"
     status_path.write_text("\n".join(summary) + "\n", encoding="utf-8")
     print("\n".join(summary))
+    # A requested render with zero QA-passed outputs is a failed production run,
+    # not a successful no-op. Partial slates remain usable when at least one
+    # independently cleared video rendered successfully.
+    if render and not rendered:
+        return 2
     return 0
 
 
