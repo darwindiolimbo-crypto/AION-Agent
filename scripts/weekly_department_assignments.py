@@ -96,7 +96,8 @@ Separate measured results, actions actually completed, proposed actions, and blo
             "assigned_agents": [
                 "music_chart_researcher", "music_rights_clearance", "lyric_video_producer",
             ],
-            "schedule": "weekly",
+            "schedule": "Monday 08:30 Asia/Manila",
+            "not_before": datetime(monday.year, monday.month, monday.day, 8, 30, tzinfo=TZ).isoformat(),
             "title": "Weekly Philippines and international Top 10 lyric-video research",
             "description": f"""WEEKLY MUSIC LYRIC VIDEO PIPELINE — {week_key}. Research exactly two dated lists: Philippines Top 10 and international/global Top 10. Preferred primary chart sources: Billboard Philippines Top Philippine Songs or the Official Philippines Chart (PRM/IFPI), plus Billboard Global 200 for international. Verify chart publisher, week/date, rank, artist, title and source URL for every track. Each list must contain ten unique recordings. If a track appears in both charts, keep its higher-ranked placement and replace the duplicate in the other list with the next eligible chart-ranked track until both lists contain ten unique entries; preserve source rank and replacement reason.
 
