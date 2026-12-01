@@ -58,29 +58,5 @@
   "youtube_upload": "NOT_ATTEMPTED: this first-run workflow produces a verified artifact; publishing is a separate configured Publisher action.",
   "workflow_run_id": 46633590358,
   "workflow_run_number": 48,
-  "artifact_name": "koalatv-first-lyric-video-48",
-  "artifact_verification": {
-    "verified_at_utc": "2026-12-02",
-    "source_workflow_run_id": 46633590358,
-    "source_workflow_run_number": 48,
-    "artifact_id": 15479669288,
-    "artifact_name": "koalatv-first-lyric-video-48",
-    "artifact_zip_sha256": "b22ac06d33fa39a0238d0abc586d45d1e412dbc8e0735414c7044fe54f1e51b7",
-    "video_sha256": "19cc3fd54fdfb513e363835206555bd12509197dbf11ea031602f7e5976d73da",
-    "thumbnail_sha256": "a8abc11409b158e3bc3b02e5dd20fb9b8d7af51b8852cfbc6bdb1db7fa05a8da",
-    "video_file_size_bytes": 1707658,
-    "artifact_contents_verified": [
-      "KoalaTV_Auld_Lang_Syne_Lyric_Video.mp4",
-      "thumbnail.png",
-      "production_report.json",
-      "lyrics.lrc",
-      "lyrics.srt",
-      "background.png",
-      "AuldLangSyne.ogg",
-      "SOURCE_AND_RIGHTS.md"
-    ],
-    "upload_status": "NOT_ATTEMPTED",
-    "human_listening_review": "REQUIRED",
-    "release_authorized": false
-  }
+  "artifact_name": "koalatv-first-lyric-video-48"
 }
