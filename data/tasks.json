@@ -122,11 +122,13 @@
       }
     },
     "agent_cycle_complete": false,
-    "report": "reports/task_4_20261130T193819Z.md",
+    "report": "reports/task_4_20261201T184901Z.md",
     "previous_processed_at": "2026-11-30T19:38:19.656015Z",
     "previous_last_error": "Recovery continues: ranks 4–10 are now recorded from Billboard sources; rights/assets are not cleared. Continue the next unreviewed chart candidates and lawful fallback production.",
-    "immediate_execution": true,
-    "dispatch_requested_at": "2026-12-02T00:00:00+08:00"
+    "immediate_execution": false,
+    "dispatch_requested_at": "2026-12-02T00:00:00+08:00",
+    "last_attempt_at": "2026-12-01T18:49:01Z",
+    "latest_report": "reports/task_4_20261201T184901Z.md"
   },
   {
     "id": 5,
