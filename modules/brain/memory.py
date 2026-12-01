@@ -138,7 +138,7 @@ def recall(query="", limit=8):
     return [item for _, item in candidates[:max(1, min(int(limit), 20))]]
 
 
-def record_event(task_id, agent, provider, model, status, summary, source="cloud_worker"):
+def record_event(task_id, agent, provider, model, status, summary, source="cloud_worker", verified=False):
     entry = {
         "id": f"episode-{int(datetime.now(timezone.utc).timestamp() * 1000)}",
         "time": _now(),
