@@ -6,6 +6,12 @@ import argparse
 import json
 from datetime import datetime, timezone
 from pathlib import Path
+import sys
+
+# Support direct execution via `python scripts/publish_music_videos.py`.
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from modules.departments.metadata_workflow import validate_agent_approval
 from modules.departments.youtube_ops import (
