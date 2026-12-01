@@ -147,6 +147,7 @@ def record_event(task_id, agent, provider, model, status, summary, source="cloud
         "provider": str(provider)[:40],
         "model": str(model)[:100],
         "status": str(status)[:40],
+        "verified": bool(verified),
         "summary": _safe_text(summary, 2000),
         "source": str(source)[:120],
     }
