@@ -91,7 +91,7 @@ class MusicPublisherTests(unittest.TestCase):
                  patch.object(publisher, "LEDGER", ledger), \
                  patch.object(publisher, "REPORT", report), \
                  patch.object(publisher, "upload_video_file") as upload:
-                self.assertEqual(publisher.run(queue), 0)
+                self.assertEqual(publisher.run(queue), 2)
             upload.assert_not_called()
             result = json.loads(report.read_text())
             self.assertEqual(result["outcomes"][0]["status"], "blocked")
@@ -126,7 +126,7 @@ class MusicPublisherTests(unittest.TestCase):
             report = Path(directory) / "report.json"
             with patch.object(publisher, "REPORT", report), \
                  patch.object(publisher, "upload_video_file") as upload:
-                self.assertEqual(publisher.run(queue), 0)
+                self.assertEqual(publisher.run(queue), 2)
             upload.assert_not_called()
             self.assertEqual(json.loads(report.read_text())["status"], "NO_APPROVED_RELEASES")
 
@@ -161,7 +161,7 @@ class MusicPublisherTests(unittest.TestCase):
                  patch.object(publisher, "LEDGER", ledger), \
                  patch.object(publisher, "REPORT", report), \
                  patch.object(publisher, "upload_video_file") as upload:
-                self.assertEqual(publisher.run(queue), 0)
+                self.assertEqual(publisher.run(queue), 2)
             upload.assert_not_called()
             result = json.loads(report.read_text())
             self.assertEqual(result["outcomes"][0]["status"], "blocked")
