@@ -71,7 +71,8 @@ if [ -f "$PID_FILE" ]; then
 fi
 
 cd "$ROOT"
-nohup "$VENV/bin/python" -m uvicorn web.workplace:app --host "$HOST" --port "$PORT" --workers 1 \
+export AION_WORKPLACE_STATE_DB="${AION_WORKPLACE_STATE_DB:-${RUNTIME_DIR}/workplace-worker-state.sqlite3}"
+nohup "$VENV/bin/python" -m uvicorn web.workplace:app --host "$HOST" --port "$PORT" --workers "${AION_UVICORN_WORKERS:-3}" \
     >> "$LOG_FILE" 2>&1 < /dev/null &
 PID=$!
 printf '%s\n' "$PID" > "$PID_FILE"
