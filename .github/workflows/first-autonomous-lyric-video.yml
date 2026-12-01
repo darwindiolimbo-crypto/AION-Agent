@@ -88,7 +88,17 @@ jobs:
         if: github.event_name != 'pull_request' && steps.task_gate.outputs.run == 'true'
         run: |
           mkdir -p production/first_lyric_video
-          cp artifacts/first_music_video/production_report.json production/first_lyric_video/PRODUCTION_COMPLETE.json
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          report = json.loads(Path("artifacts/first_music_video/production_report.json").read_text(encoding="utf-8"))
+          report["workflow_run_id"] = int(os.environ["GITHUB_RUN_ID"])
+          report["workflow_run_number"] = int(os.environ["GITHUB_RUN_NUMBER"])
+          report["artifact_name"] = f"koalatv-first-lyric-video-{os.environ['GITHUB_RUN_NUMBER']}"
+          Path("production/first_lyric_video/PRODUCTION_COMPLETE.json").write_text(
+              json.dumps(report, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8"
+          )
+          PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add production/first_lyric_video/PRODUCTION_COMPLETE.json
