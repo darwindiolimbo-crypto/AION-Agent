@@ -56,7 +56,6 @@ jobs:
         if: github.event_name != 'pull_request'
         run: python3 scripts/music_lyric_video_pipeline.py --render
       - name: Render separate CC0 non-chart smoke-test lyric video
-        if: github.event_name != 'pull_request'
         run: |
           python3 scripts/produce_first_lyric_video.py --output-dir production/music_lyric_videos/smoke_test
       - name: Direct YouTube Publisher (only rights-cleared, four-review hash-bound releases)
@@ -75,7 +74,7 @@ jobs:
             echo "No music production report was generated." >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Preserve render reports and exact media files
-        if: always() && github.event_name != 'pull_request'
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: aion-weekly-music-render-${{ github.run_number }}
