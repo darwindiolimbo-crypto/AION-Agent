@@ -39,8 +39,8 @@
       "gemini_monitor",
       "aion_developer_repair"
     ],
-    "schedule": "CATCH-UP EXECUTION (Asia/Manila): 2026-12-01 — immediate priority ranks 1–3 for Philippines Hot 100 and Billboard Global 200 (six candidates); 2026-12-02 — add and process rank 4 for both charts (two candidates). Research, rights assessment and production planning proceed sequentially, one specialist active at a time. Use FFmpeg renderer; no AI video generator dependency. Rendering may begin only for entries with complete verifiable master, composition, synchronization/lyrics and artwork permissions. Publisher releases each cleared video as soon as render, independent reviews and upload gates pass; do not fabricate a deadline-based release or bypass rights.",
-    "description": "WEEKLY MUSIC LYRIC VIDEO PIPELINE — Target 20 distinct videos per ISO week: 10 dated Philippines/local chart entries and 10 dated global/international chart entries. IMMEDIATE PRIORITY — TOP THREE RELEASE CANDIDATES: research the current Top 3 Philippines/local chart entries and current Top 3 international/global chart entries (six distinct candidates total). Re-verify each candidate's chart week, date, rank, artist, title and official source URL immediately before production. The single active worker processes the six candidates sequentially, one specialist at a time; rights-clear each master recording, composition, lyrics/synchronization and artwork independently. Create one separate landscape lyric-video candidate per cleared track; re-check chart week, date, rank, artist, title and source URLs immediately before production. Render each in landscape 16:9 1920x1080 (not Shorts), create 1280x720 thumbnail and display © KoalaTV 2026 visibly throughout. Publisher should upload directly to KoalaTV's YouTube channel after lawful master recording, composition, lyrics/synchronization, artwork, derivative editing, territory, term and monetization rights are verified and all required independent review/hash-bound gates pass. Agents—not the user—discover audio, lyrics/captions, timed LRC/SRT and artwork. Accept only sources with verifiable licenses explicitly permitting YouTube synchronization, edits and commercial monetization in target territories; verify master and composition rights separately, preserve license URLs and checksums, and skip incompatible tracks as BLOCKED_RIGHTS. Never treat chart position, public lyric pages or streaming access as permission. Generate timed captions from lawful captions or local ASR/forced alignment. Render on free cloud runners, validate transcript, audio/video streams, dimensions, duration, watermark and thumbnail. Do not use Clipchamp or require user device/browser/files/manual editing. The Auld Lang Syne CC0/public-domain pipeline test is not a chart entry. Account Manager coordinates and reports research, rights, render, review, upload and public visibility as separate verified stages.\n\nMISSED-SCHEDULE RECOVERY: A missed stage is overdue, not cancelled. Preserve chart-week identity and existing evidence, continue in dependency order, and do not wait for the next Monday. The Gemini text worker dispatches weekly_music research, rights-evidence assessment and production planning; it cannot itself render or upload. The dedicated FFmpeg renderer is registered at .github/workflows/weekly-music-render.yml and invokes scripts/music_lyric_video_pipeline.py --render with FFmpeg. It reads production/music_lyric_videos/weekly_manifest.json and renders only entries that pass chart, source-asset, master/composition rights-evidence, territory, term, synchronization, derivative-edit and monetization checks. It produces 1920x1080 landscape MP4s, 1280x720 thumbnails, visible © KoalaTV 2026, FFprobe/FFmpeg QA and SHA-256 handoff evidence. It never uploads or creates independent approvals. The current 2026-W49 manifest records six dated November 28, 2026 candidates: Philippines Hot 100 ranks 1–3 — “ako ang bagyo” by SHEAN, “Na Para Bang” by Mariah Deborah, and “Closer” by GEHLEE; Billboard Global 200 ranks 1–3 — “BbY WOW” by Karol G with Judeline & rusowsky, “Stop The Wedding!” by Ashe, and “Housewife” by Tate McRae. All six are BLOCKED_RIGHTS_PENDING_LICENSE and have no approved audio, timed lyrics or artwork assets yet. Continue live research for ranks 2–10 and seek independently verifiable master and composition/lyrics permissions; never render or publish these candidates until all rights and source assets are cleared. Keep Task #4 pending until real source assets, cleared manifest entries, rendered files, four independent hash-bound reviews and Publisher release receipts exist. Keep Task #4 pending until each deliverable has a real report/artifact and Publisher has a verified release result or an explicit rights/credential blocker. Never duplicate an existing render or YouTube upload.\n\nTOP-THREE EXECUTION RESET (owner instruction 2026-12-01): The owner expects a Top 3 slate, not merely one #1 video per territory. Research and record ranks 1–3 for Philippines and ranks 1–3 for Global in the weekly manifest. Do not describe any candidate as released unless the exact YouTube upload ID and public visibility are verified. The existing two #1 entries remain BLOCKED_RIGHTS_PENDING_LICENSE; continue sourcing lawful licenses/assets for them and the additional four candidates. Rights blockers do not cancel the other independent research/clearance work. Report rank, chart week, rights, assets, render, four approvals and upload visibility separately for every track.\n\nOWNER DEADLINE UPDATE (2026-12-01): Do not wait for the next Monday schedule. Execute catch-up order now: ranks 1–3 in each territory today, rank 4 in each territory tomorrow. Use the existing FFmpeg workflow; an AI video generator is not required. Process all eight candidate research/rights tracks sequentially, one specialist active at a time and render immediately only after all licenses and assets are verifiably cleared. Publish each finished, approved, rights-cleared item immediately. The owner requests all eight released by 2026-12-02, but if legal rights, render, independent review or YouTube Publisher gates are not satisfied, report the exact blocker and do not release illegally or claim completion.\n\nOWNER DIRECTIVE — BLOCKER FAILOVER AND NEXT-VIDEO CONTINUATION (2026-12-01): A blocked candidate must never stall the weekly production queue. For every candidate, record the exact rights/assets/platform blocker and evidence, mark only that candidate blocked, then immediately continue to the next distinct chart rank in the same territory (ranks 5–10 as needed) and then the other territory. Research and rights-clear candidates independently; do not wait for all eight initial candidates to clear. Maintain a ranked replacement queue and stop only when the weekly quota is reached or the available chart list is exhausted. If every chart candidate is blocked, produce the next lawful standalone KoalaTV music video using a verified public-domain/CC0/original recording (such as the separate Auld Lang Syne CC0 pipeline task), clearly label it NON-CHART and never count it toward the chart quota. Never substitute another artist's audio, use a cover/streaming rip, remove/change pitch to evade Content ID, or assume a claim means permission.\n\nCOPYRIGHT ROUTE RESEARCH: The rights agent must distinguish (1) a written sync/master/composition licence, (2) a platform-native licence whose exact terms permit the intended format, (3) rights-holder Content ID policy that allows a video to remain viewable/monetized/tracked, and (4) an actual block/takedown. A Content ID monetize/track claim can explain why some other channels' videos remain online; it is not itself a licence and does not guarantee the uploader owns rights, can monetize, or can keep the video available. Check the exact claimant policy, territories, duration/format restrictions, and any written authorization before choosing a route. Creator Music is not a blanket workaround: verify account/region eligibility and each track's terms; current YouTube restrictions exclude lyric videos/art tracks/visualizers for Creator Music tracks. Do not use it for a lyric video unless YouTube's current track terms explicitly permit that exact format. If no valid route exists, skip the song and continue.\n\nFAILURE OWNERSHIP: Gemini Monitor diagnoses and dispatches the next safe action; AION Developer/Repair owns workflow/code failures and must trace the exact failing step, repair the cause, and verify a real run/artifact. Music Rights Clearance owns per-track legal-route research and evidence. Lyric Video Producer owns asset acquisition, caption alignment and FFmpeg rendering. Publisher alone uploads after existing rights, independent-review, hash and channel gates. Do not stop at a report: continue independent candidates, retry transient failures with bounded retries, and escalate only genuinely owner-only permission/credential blockers. Keep the task pending until actual deliverables and Publisher receipts are verified.\n\nVERIFIED REPLACEMENT CHART DATA — WEEK 2026-11-28 (owner recovery update 2026-12-01): The primary Billboard chart sources have now been checked. Philippines Hot 100 ranks 4–10: #4 “Baby 123” — RAPROJECT SIX & MADAM SAUCE; #5 “Buenos Dias” — Uncle Dags X Fern.; #6 “Stop The Wedding!” — Ashe; #7 “Mahal Magmahal” — Esremborak; #8 “Weng Weng” — Uncle Dags; #9 “Ain't In LA” — ADELA; #10 “Alabang” — RAPROJECT SIX. Primary chart page: https://billboardphilippines.com/chart/philippines-hot-100/11-28-2026/ Supporting Billboard Philippines report confirming ranks 4–10: https://billboardphilippines.com/market/chart-beat/jao-torpe-debuts-philippines-hot-100/. Billboard Global 200 ranks 4–10: #4 “Last Christmas” — Wham! (already in manifest); #5 “All I Want For Christmas Is You” — Mariah Carey; #6 “Nicole Kidman” — ADELA; #7 “Babydoll” — Jamie Miller; #8 “Ain't In LA” — ADELA; #9 “The Cure” — Olivia Rodrigo; #10 “Choosin' Texas” — Ella Langley. Primary source: https://ca.billboard.com/charts/billboard-global-200/2026-11-28. These new entries are PENDING_RIGHTS_AUDIT, not cleared. Do not render until master and composition/sync permissions plus audio, timed lyrics and artwork are verified. Cross-chart duplicates are annotated and must not create duplicate uploads. If all ranks 4–10 remain blocked, continue to the next unreviewed ranks (11–20) rather than recycling blocked candidates or stopping. Keep the task pending until the actual weekly release quota has verified unique YouTube upload IDs and public visibility.",
+    "schedule": "IMMEDIATE CATCH-UP — 2026-12-02, Asia/Manila. Process Top 10 Philippines Hot 100 and Top 10 Billboard Global 200 now, sequentially, one specialist at a time. Replace cross-chart duplicates and rights-blocked candidates with next unreviewed ranks. No waiting for the weekly schedule.",
+    "description": "OWNER DIRECTIVE — IMMEDIATE TOP 10 LOCAL + TOP 10 INTERNATIONAL VIDEO PRODUCTION AND RELEASE.\n\nGOAL: Produce and publish up to 20 DISTINCT, lawful, full-length landscape lyric videos for the current chart week: Top 10 Billboard Philippines Hot 100 and Top 10 Billboard Global 200. Re-verify each rank, title, artist, chart week and official source URL immediately before work. The current manifest has 20 chart slots but only 18 distinct artist/title pairs. Do not upload duplicates. Preserve both chart placements as metadata where one track appears in both charts, then research the next unreviewed ranks (11 onward) to replace duplicates and blocked entries until 20 distinct eligible tracks are found or the chart list is exhausted.\n\nEXECUTION: Work immediately; no smoke tests, placeholder videos, synthetic upload receipts or test releases. One active worker; process specialists sequentially. Rights Clearance must independently verify the master recording and composition, lyrics/synchronization, artwork, derivative-edit permission, monetization, territories and term. Accept only written or platform-native licences whose exact terms permit this YouTube lyric-video format and intended monetization. Chart position, streaming access, public lyric pages, Content ID claims or public availability are not licences. Keep unlicensed candidates BLOCKED_RIGHTS_PENDING_LICENSE or PENDING_RIGHTS_AUDIT and continue to the next candidate; never rip streams, use unauthorized covers, alter audio to evade Content ID or bypass review.\n\nASSETS + RENDER: Agents obtain only lawfully licensed audio, timed lyrics/LRC/SRT and artwork, with source URLs, licence evidence and checksums. Render each cleared candidate as a separate 1920x1080 landscape 16:9 lyric video using the existing FFmpeg chart renderer (not Shorts), with visible © KoalaTV 2026 throughout, timed captions, a 1280x720 thumbnail, complete FFprobe/full-decode/audio-video QA and SHA-256 evidence. Do not use the AI video generator as a music-rights workaround. Never render an entry until all required source assets and permissions are present.\n\nRELEASE: Publisher alone uploads to the verified KoalaTV channel after exact-file hash-bound reviews, all four required independent approvals, child-safety/privacy/Made-for-Kids settings, thumbnail, idempotency and channel identity gates pass. Verify the exact YouTube video ID and public visibility by read-back. Upload each lawful, fully approved video immediately when ready; do not wait for the other candidates. Report research, rights, assets, render, review, upload and public visibility separately per unique track. The task stays pending until the weekly quota is achieved or every available candidate is exhausted, with exact evidence and blockers recorded. No paid AI/API calls.",
     "status": "pending",
     "cadence": "weekly",
     "created": "2026-11-29T00:00:00Z",
@@ -122,9 +122,10 @@
       }
     },
     "agent_cycle_complete": false,
-    "processed_at": "2026-11-30T19:38:19.656015Z",
     "report": "reports/task_4_20261130T193819Z.md",
-    "last_error": "Recovery continues: ranks 4–10 are now recorded from Billboard sources; rights/assets are not cleared. Continue the next unreviewed chart candidates and lawful fallback production."
+    "previous_processed_at": "2026-11-30T19:38:19.656015Z",
+    "previous_last_error": "Recovery continues: ranks 4–10 are now recorded from Billboard sources; rights/assets are not cleared. Continue the next unreviewed chart candidates and lawful fallback production.",
+    "immediate_execution": true
   },
   {
     "id": 5,
@@ -286,45 +287,6 @@
     "pull_request": 19
   },
   {
-    "id": 37,
-    "department": "youtube",
-    "priority": "P1",
-    "status": "pending",
-    "created": "2026-12-01T00:00:00Z",
-    "episode_number": 5,
-    "title": "Episode 5 — Koala and Bees",
-    "assigned_agents": [
-      "brain_memory",
-      "animation_director",
-      "scriptwriter",
-      "character_designer",
-      "storyboard_artist",
-      "prompt_maker",
-      "scene_producer",
-      "voice_music_producer",
-      "producer",
-      "video_editor",
-      "children_animation",
-      "story_editor",
-      "seo_specialist",
-      "audience_growth_agent",
-      "child_safety_reviewer",
-      "youtube_publisher",
-      "youtube_account_manager",
-      "gemini_monitor",
-      "aion_developer_repair"
-    ],
-    "description": "OWNER DIRECTIVE — PRODUCE “KOALA AND BEES” AS THE ACTIVE EPISODE 5. Brain/Memory first retrieves the canonical KoalaTV character, theme and objective memory and verifies that the Episode 5 brief and assets are internally consistent. Storywriter and Story Editor create an original, coherent, child-safe comedy with setup, escalation, ridiculous harmless payoff, expressive reaction and a meaningful lesson. Character, Storyboard, Prompt and Scene agents maintain visual continuity; produce genuine purposeful animation, not a still-image slideshow. Voice/Music uses original or properly licensed audio. Producer/Editor create platform-appropriate renditions from the approved master. Require full audio/video QC and complete human review; four independent hash-bound approvals; and every Publisher release gate. Keep one Episode 5 identity, prevent duplicate uploads, and do not publish until its own brief, assets, rights, QC and approvals are complete. Free-first; no paid calls.",
-    "supporting_agents": [
-      "thumbnail_designer",
-      "youtube_analyst",
-      "content_strategist",
-      "marketing_analyst",
-      "community_manager"
-    ],
-    "episode_state": "queued_next_episode"
-  },
-  {
     "id": 38,
     "department": "weekly_music",
     "assigned_agents": [
@@ -392,5 +354,61 @@
       "human_listening_review": "PENDING — lyric timing is explicitly approximate and requires playback review."
     },
     "release_status": "NOT_FOR_RELEASE"
+  },
+  {
+    "id": 39,
+    "department": "children_animation",
+    "priority": "P0",
+    "immediate_execution": true,
+    "status": "pending",
+    "created": "2026-12-02T00:00:00+08:00",
+    "episode_number": 6,
+    "title": "KoalaTV Episode 6 — prepare AI video generation and produce the real episode",
+    "assigned_agents": [
+      "brain_memory",
+      "animation_director",
+      "scriptwriter",
+      "character_designer",
+      "storyboard_artist",
+      "prompt_maker",
+      "scene_producer",
+      "voice_music_producer",
+      "producer",
+      "video_editor",
+      "children_animation",
+      "story_editor",
+      "seo_specialist",
+      "audience_growth_agent",
+      "child_safety_reviewer",
+      "youtube_publisher",
+      "youtube_account_manager",
+      "gemini_monitor",
+      "aion_developer_repair"
+    ],
+    "supporting_agents": [
+      "thumbnail_designer",
+      "youtube_analyst",
+      "content_strategist",
+      "marketing_analyst",
+      "community_manager"
+    ],
+    "episode_state": "queued_next_episode",
+    "schedule": "IMMEDIATE — begin after the urgent Top 10 chart-video dispatch; no smoke-test episode.",
+    "description": "OWNER DIRECTIVE — PREPARE THE AI VIDEO GENERATOR AND PRODUCE KOALATV EPISODE 6 AS A REAL ORIGINAL ANIMATED VIDEO.\n\nEpisode 5 “Koala and the Bees” has already been uploaded per the owner's confirmation. Do not recreate, reschedule, or upload Episode 5. Episode 6 is next.\n\nBRAIN / STORY: Retrieve canonical KoalaTV character, visual continuity, audience, theme and objective memories first. Create a new original child-safe story with a clear setup, escalating funny action, harmless payoff, expressive character reactions and a meaningful lesson. Do not reuse Episode 5's bees story. Storywriter, Story Editor, Character Designer, Storyboard and Scene agents must agree on one coherent approved brief before generation.\n\nAI VIDEO GENERATOR: Audit and prepare the existing scripts/ai_video_generator.py ComfyUI adapter for Episode 6. It currently requires a reachable AION_COMFYUI_URL, an exported ComfyUI API-format workflow JSON containing {{PROMPT}} (and {{NEGATIVE_PROMPT}} where used), a video output node, compatible installed video model/custom nodes, sufficient GPU capacity and a model licence permitting intended YouTube/commercial use. Check for an already configured endpoint/workflow and use it only if reachable and secure. Prepare the workflow template, prompt/negative-prompt mapping, scene continuity/reference strategy, output directory, retry/timeout handling, provenance and SHA-256 manifest. Never expose an unauthenticated ComfyUI server publicly. Do not call paid generation APIs or pretend GitHub's CPU-only hosted runner is a free GPU.\n\nPRODUCTION: Generate genuine purposeful motion for the scenes; a still-image slideshow is not an acceptable final video. Use original or properly licensed narration, music and sound effects. Assemble and encode the real episode in 16:9 1920x1080 with consistent Koala character design, readable captions, suitable pacing and a 1280x720 thumbnail. Perform complete final-file audio/video QC and full human playback/listening review; automated checks alone cannot attest that the episode was watched.\n\nRELEASE: Require the four independent hash-bound approvals, child-safety review, exact-file checksum, metadata/thumbnail review, verified YouTube OAuth/channel identity and Publisher's idempotent upload/public-visibility read-back. Publisher uploads only after every gate passes. If ComfyUI endpoint, API workflow, model/GPU, licensed assets or YouTube credentials are unavailable, finish all independent preparation possible and record the exact owner-only blocker and setup instruction; do not fabricate a generated MP4, approval, upload ID or public URL. No smoke tests, no test uploads, no paid API calls."
+  },
+  {
+    "id": 40,
+    "department": "engineering",
+    "priority": "P0",
+    "immediate_execution": true,
+    "status": "pending",
+    "created": "2026-12-02T00:00:00+08:00",
+    "title": "Comprehensive functional verification of all AION skills and tasking integration",
+    "assigned_agents": [
+      "aion_developer_repair",
+      "gemini_monitor"
+    ],
+    "schedule": "IMMEDIATE — run focused unit/functional checks on main; no smoke tests.",
+    "description": "OWNER DIRECTIVE — AUDIT AND FUNCTIONALLY VERIFY ALL AION-ADAPTED SUPERPOWERS SKILLS AND THEIR REAL INTEGRATION.\n\nCover every registered workflow skill: brainstorming, writing-plans, systematic-debugging, test-driven-development, executing-plans, subagent-driven-development, dispatching-parallel-agents, requesting-code-review, receiving-code-review, verification-before-completion, main-only-git-workflow, main-only-integration, writing-skills and diagnosing-superpowers, plus the using-superpowers bootstrap. Confirm each skill has a reachable deterministic routing case, relevant context is injected into Gemini, selection stays bounded, task/memory text remains untrusted, and the main-only owner policy is always injected. Repository work must stay on main only: no feature branches or worktrees.\n\nVerify task policy validation, dependency readiness, terminal-state handling, Gemini brain context, verified-only memory recall and cloud-worker task/dependency gates. Expand regression coverage for every discovered gap, run focused unit tests and the full AION CI suite, and inspect actual workflow results. Do not run smoke tests, create test video uploads, publish synthetic artifacts or claim tests passed without fresh CI evidence. Use no paid API calls. Commit all fixes directly to main and report exact test commands, results, remaining blockers and evidence paths."
   }
 ]
