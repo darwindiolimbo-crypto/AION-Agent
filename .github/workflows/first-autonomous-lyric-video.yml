@@ -12,13 +12,16 @@ on:
       - "data/tasks.json"
       - ".github/workflows/first-autonomous-lyric-video.yml"
   workflow_dispatch:
+  workflow_run:
+    workflows: ["AION Cloud Worker"]
+    types: [completed]
   pull_request:
     paths:
       - "scripts/produce_first_lyric_video.py"
       - ".github/workflows/first-autonomous-lyric-video.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: koalatv-first-lyric-video
@@ -41,16 +44,45 @@ jobs:
     steps:
       - name: Check out AION
         uses: actions/checkout@v4
+      - name: Gate worker handoff on immediate Task 38 and idempotency marker
+        id: task_gate
+        if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          tasks = json.loads(Path("data/tasks.json").read_text(encoding="utf-8"))
+          task = next((item for item in tasks if int(item.get("id", -1)) == 38), None)
+          report = Path(str(task.get("report", ""))) if task else Path("")
+          marker = Path("production/first_lyric_video/PRODUCTION_COMPLETE.json")
+          ready = bool(task and task.get("processed_at") and task.get("report") and report.is_file() and not marker.exists())
+          print("Task 38 render gate:", "READY" if ready else "SKIP")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write("run=" + ("true" if ready else "false") + "\\n")
+          PY
       - name: Install cloud rendering tools
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-dejavu-core python3-pil
       - name: Fetch CC0 demo, prepare timed lyrics, render and validate
+        if: github.event_name != 'workflow_run' || steps.task_gate.outputs.run == 'true'
         run: python3 scripts/produce_first_lyric_video.py --output-dir artifacts/first_music_video
       - name: Upload verified first-video package
+        if: github.event_name != 'workflow_run' || steps.task_gate.outputs.run == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: koalatv-first-lyric-video-${{ github.run_number }}
           path: artifacts/first_music_video/
           if-no-files-found: error
           retention-days: 30
+      - name: Persist one-time production marker for Task 38
+        if: github.event_name == 'workflow_run' && steps.task_gate.outputs.run == 'true'
+        run: |
+          mkdir -p production/first_lyric_video
+          cp artifacts/first_music_video/production_report.json production/first_lyric_video/PRODUCTION_COMPLETE.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add production/first_lyric_video/PRODUCTION_COMPLETE.json
+          git commit -m "Record verified CC0 lyric video production"
+          git push origin HEAD:main
+

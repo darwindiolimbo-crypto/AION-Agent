@@ -11,7 +11,7 @@ AUDIO_SHA1 = "1cf4acdffc1c85e3d3b0ef94be8922cec28c61e2"
 FILE_PAGE = "https://commons.wikimedia.org/wiki/File:AuldLangSyne.ogg"
 TIMED_TEXT_PAGE = "https://commons.wikimedia.org/wiki/TimedText:AuldLangSyne.ogg.en.srt"
 LICENSE_URL = "https://creativecommons.org/publicdomain/zero/1.0/"
-WIDTH, HEIGHT, FPS = 1080, 1920, 30
+WIDTH, HEIGHT, FPS = 1920, 1080, 30
 
 def run(command):
     return subprocess.run(command, check=True, text=True, capture_output=True).stdout.strip()
@@ -88,31 +88,34 @@ def font(size, bold=False):
     return ImageFont.truetype(path, size=size)
 
 def create_artwork(output_dir):
+    """Create original 16:9 landscape artwork and a 1280x720 thumbnail."""
     background = Image.new("RGB", (WIDTH, HEIGHT))
     pixels = background.load()
     top, bottom = (12, 20, 46), (65, 34, 78)
     for y in range(HEIGHT):
-        ratio = y / (HEIGHT - 1)
+        ratio = y / max(1, HEIGHT - 1)
         color = tuple(int(top[i] * (1 - ratio) + bottom[i] * ratio) for i in range(3))
         for x in range(WIDTH):
-            glow = max(0.0, 1.0 - (((x - WIDTH * .52) / 700) ** 2 + ((y - 720) / 900) ** 2))
+            glow = max(0.0, 1.0 - (((x - WIDTH * .52) / 1250) ** 2 + ((y - HEIGHT * .42) / 780) ** 2))
             pixels[x, y] = tuple(min(255, int(c + glow * (18, 15, 30)[i])) for i, c in enumerate(color))
     draw = ImageDraw.Draw(background, "RGBA")
-    draw.ellipse((100, 260, 980, 1140), outline=(235, 201, 143, 90), width=3)
-    draw.ellipse((160, 320, 920, 1080), outline=(235, 201, 143, 45), width=2)
-    draw.ellipse((230, 390, 850, 1010), outline=(235, 201, 143, 35), width=2)
+    draw.ellipse((620, 35, 1300, 715), outline=(235, 201, 143, 90), width=3)
+    draw.ellipse((690, 105, 1230, 645), outline=(235, 201, 143, 45), width=2)
+    draw.ellipse((760, 175, 1160, 575), outline=(235, 201, 143, 35), width=2)
+
     def centered(text, y, fnt, fill=(255, 246, 224, 255)):
         box = draw.textbbox((0, 0), text, font=fnt)
         draw.text(((WIDTH - (box[2] - box[0])) / 2, y), text, font=fnt, fill=fill)
-    centered("KOALATV MUSIC", 180, font(34, True), (224, 190, 132, 255))
-    centered("AULD LANG", 560, font(86, True))
-    centered("SYNE", 665, font(112, True))
-    centered("A song of friendship & remembrance", 840, font(30), (225, 220, 220, 255))
-    centered("Performed by Bautsch · CC0 recording", 1120, font(24), (210, 205, 220, 255))
-    centered("Traditional composition · Public domain", 1165, font(22), (210, 205, 220, 255))
-    centered("© KoalaTV 2026", 1780, font(30, True), (255, 230, 183, 255))
+
+    centered("KOALATV MUSIC", 70, font(34, True), (224, 190, 132, 255))
+    centered("AULD LANG SYNE", 285, font(104, True))
+    centered("A song of friendship & remembrance", 430, font(38), (225, 220, 220, 255))
+    centered("Performed by Bautsch · CC0 recording", 600, font(28), (210, 205, 220, 255))
+    centered("Traditional composition · Public domain", 650, font(26), (210, 205, 220, 255))
+    centered("© KoalaTV 2026", 990, font(30, True), (255, 230, 183, 255))
     bg_path = output_dir / "background.png"
     background.save(bg_path, optimize=True)
+
     thumb = Image.new("RGB", (1280, 720))
     tp = thumb.load()
     for y in range(720):
@@ -121,12 +124,12 @@ def create_artwork(output_dir):
         for x in range(1280):
             tp[x, y] = color
     td = ImageDraw.Draw(thumb, "RGBA")
-    td.ellipse((420, -180, 1100, 500), outline=(235, 201, 143, 100), width=3)
-    td.ellipse((470, -130, 1050, 450), outline=(235, 201, 143, 60), width=2)
-    td.text((95, 110), "KOALATV MUSIC", font=font(30, True), fill=(224, 190, 132, 255))
-    td.text((90, 245), "AULD LANG SYNE", font=font(82, True), fill=(255, 246, 224, 255))
-    td.text((95, 370), "A song of friendship & remembrance", font=font(30), fill=(225, 220, 220, 255))
-    td.text((95, 625), "© KoalaTV 2026", font=font(26, True), fill=(255, 230, 183, 255))
+    td.ellipse((730, -140, 1270, 400), outline=(235, 201, 143, 100), width=3)
+    td.ellipse((780, -90, 1220, 350), outline=(235, 201, 143, 60), width=2)
+    td.text((75, 90), "KOALATV MUSIC", font=font(30, True), fill=(224, 190, 132, 255))
+    td.text((70, 235), "AULD LANG SYNE", font=font(82, True), fill=(255, 246, 224, 255))
+    td.text((75, 365), "A song of friendship & remembrance", font=font(30), fill=(225, 220, 220, 255))
+    td.text((75, 625), "© KoalaTV 2026", font=font(26, True), fill=(255, 230, 183, 255))
     thumb_path = output_dir / "thumbnail.png"
     thumb.save(thumb_path, optimize=True)
     return bg_path, thumb_path
@@ -183,7 +186,7 @@ def render_video(audio_path, background, captions, output_path):
     if not output_path.is_file() or output_path.stat().st_size < 100_000:
         raise RuntimeError("Rendered MP4 is missing or unexpectedly small.")
     return {"video_codec": video.get("codec_name"), "audio_codec": audio.get("codec_name"),
-        "width": video.get("width"), "height": video.get("height"),
+        "width": video.get("width"), "height": video.get("height"), "aspect_ratio": "16:9", "orientation": "landscape",
         "duration_seconds": round(float(probe["format"]["duration"]), 3),
         "file_size_bytes": output_path.stat().st_size,
         "burned_in_lyric_overlay_pixels_detected": changed_pixels}

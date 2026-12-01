@@ -1020,8 +1020,15 @@ No public post, upload, publication, moderation, account change or email may be 
 
 
 def task_queue_priority(task):
-    """Run today's Growth Team before the Account Manager synthesis; keep other tasks stable."""
+    """Honor explicit one-shot urgent work before recurring queues.
+
+    Immediate tasks get one first execution only. Once processed_at is recorded,
+    the established weekly-music and growth ordering resumes so an unfinished
+    weekly task cannot monopolize every hourly worker cycle.
+    """
     task_id = int(task.get("id", 0))
+    if task.get("immediate_execution") is True and not task.get("processed_at"):
+        return (-1, task_id)
     return (
         0 if task_id == 4 else
         1 if task_id == 34 else
