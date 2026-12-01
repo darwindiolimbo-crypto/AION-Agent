@@ -1,6 +1,6 @@
 import unittest
 
-from modules.skills.engine import select_skills, render_skill_context
+from modules.skills.engine import select_skills, render_skill_context, augment_system_prompt, SKILLS, RULES
 from modules.tasking.policy import validate_task, dependencies_ready, is_terminal
 
 class SkillRoutingTests(unittest.TestCase):
@@ -23,6 +23,26 @@ class SkillRoutingTests(unittest.TestCase):
     def test_agent_and_department_influence_routing(self):
         skills = select_skills({"description": "Run task"}, "python_developer", "engineering")
         self.assertIn("test-driven-development", skills)
+
+    def test_every_registered_skill_has_a_routing_rule(self):
+        self.assertEqual(set(RULES), set(SKILLS) - {"using-superpowers"})
+        for skill, needles in RULES.items():
+            with self.subTest(skill=skill):
+                self.assertTrue(needles)
+                self.assertIn(skill, select_skills({"description": needles[0]}))
+
+    def test_git_routing_enforces_main_only(self):
+        skills = select_skills({"description": "sync the main branch only and commit the change"})
+        self.assertIn("main-only-git-workflow", skills)
+        self.assertIn("main-only-integration", skills)
+        self.assertNotIn("using-git-worktrees", SKILLS)
+        self.assertNotIn("finishing-a-development-branch", SKILLS)
+
+    def test_owner_policy_is_always_injected(self):
+        prompt = augment_system_prompt("summarize a task")
+        self.assertIn("main branch only", prompt)
+        self.assertIn("Do not run smoke tests", prompt)
+        self.assertIn("Preserve runtime records", prompt)
 
 class TaskPolicyTests(unittest.TestCase):
     def test_validation_and_dependency_gate(self):
