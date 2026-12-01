@@ -69,6 +69,7 @@ jobs:
               output.write("run=" + ("true" if ready else "false") + "\n")
           PY
       - name: Install cloud rendering tools
+        if: github.event_name == 'pull_request' || steps.task_gate.outputs.run == 'true'
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-dejavu-core python3-pil
@@ -76,7 +77,7 @@ jobs:
         if: github.event_name == 'pull_request' || steps.task_gate.outputs.run == 'true'
         run: python3 scripts/produce_first_lyric_video.py --output-dir artifacts/first_music_video
       - name: Upload verified first-video package
-        if: github.event_name != 'workflow_run' || steps.task_gate.outputs.run == 'true'
+        if: github.event_name == 'pull_request' || steps.task_gate.outputs.run == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: koalatv-first-lyric-video-${{ github.run_number }}
