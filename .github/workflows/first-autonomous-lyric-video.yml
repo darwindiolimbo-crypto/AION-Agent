@@ -46,16 +46,17 @@ jobs:
         uses: actions/checkout@v4
       - name: Gate worker handoff on immediate Task 38 and idempotency marker
         id: task_gate
-        if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'
+        if: github.event_name != 'pull_request'
         run: |
           python3 - <<'PY'
           import json, os
           from pathlib import Path
-          tasks = json.loads(Path("data/tasks.json").read_text(encoding="utf-8"))
-          task = next((item for item in tasks if int(item.get("id", -1)) == 38), None)
-          report = Path(str(task.get("report", ""))) if task else Path("")
+          event = os.getenv("GITHUB_EVENT_NAME", "")
+          reports = list(Path("reports").glob("task_38_*.md"))
           marker = Path("production/first_lyric_video/PRODUCTION_COMPLETE.json")
-          ready = bool(task and task.get("processed_at") and task.get("report") and report.is_file() and not marker.exists())
+          # Push/manual/scheduled runs are explicit render requests. A worker_run
+          # must have a committed Task 38 report. The marker makes this one-shot.
+          ready = bool(not marker.exists() and (event != "workflow_run" or reports))
           print("Task 38 render gate:", "READY" if ready else "SKIP")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
               output.write("run=" + ("true" if ready else "false") + "\\n")
@@ -76,7 +77,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
       - name: Persist one-time production marker for Task 38
-        if: github.event_name == 'workflow_run' && steps.task_gate.outputs.run == 'true'
+        if: github.event_name != 'pull_request' && steps.task_gate.outputs.run == 'true'
         run: |
           mkdir -p production/first_lyric_video
           cp artifacts/first_music_video/production_report.json production/first_lyric_video/PRODUCTION_COMPLETE.json

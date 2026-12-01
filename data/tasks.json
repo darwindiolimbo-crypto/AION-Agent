@@ -341,6 +341,21 @@
     "title": "Immediate CC0 lyric-video pipeline production and release test",
     "schedule": "IMMEDIATE — one-shot highest-priority execution on the next AION worker cycle; renderer is triggered from the completed worker handoff.",
     "description": "TEST RELEASE TASK — Do not use any Top 20 copyrighted chart recording for this test. Use the existing verified CC0/public-domain Auld Lang Syne test recording and traditional public-domain composition already established by the repository's autonomous pipeline, verifying current source license and checksum again. Produce a genuine landscape lyric video via the existing FFmpeg pipeline (1920x1080, timed captions/lyrics, KoalaTV watermark, thumbnail, FFprobe/AV validation, SHA-256 evidence). Then proceed through independent review gates and YouTube Publisher workflow: verify OAuth credentials/channel identity, exact media hash, all required hash-bound approvals, made-for-kids/privacy, thumbnail, idempotent upload ledger, upload and public visibility read-back. Publish only if every gate passes; do not fabricate artifacts, reviews, upload IDs, or public status. If renderer or Publisher workflow cannot be executed/credentials missing, report the exact failure and preserve artifacts/logs; no handoff pretending release completed. This test is not a chart entry and must not be counted toward chart Top 20. While this runs, continue the separate Top 20 chart research and lawful master/composition/sync/lyrics/artwork rights clearance task; skip uncleared copyrighted candidates and seek next eligible CC0/public-domain/licensed track for the next video. Single worker, sequential specialists only.",
-    "immediate_execution": true
+    "immediate_execution": true,
+    "processed_at": "2026-12-01T11:04:28.557125Z",
+    "report": "reports/task_38_20261201T110428Z.md",
+    "agent_cycle_complete": true,
+    "last_error": "CC0 landscape MP4 rendered and validated; approximate lyric timing still requires listening review, then independent hash-bound approvals and Publisher upload/visibility verification.",
+    "production_artifact": {
+      "workflow_run_id": 46632793236,
+      "artifact_id": 15478413982,
+      "file_name": "KoalaTV_Auld_Lang_Syne_Lyric_Video.mp4",
+      "sha256": "3253ac37f6f146c14fcbbd27dab515789ced520e7b4a3fdad4be28ca31509489",
+      "status": "RENDERED_AND_VALIDATED",
+      "width": 1920,
+      "height": 1080,
+      "duration_seconds": 42.8,
+      "youtube_upload": "NOT_ATTEMPTED_PENDING_LISTENING_REVIEW_AND_REQUIRED_APPROVALS"
+    }
   }
 ]
