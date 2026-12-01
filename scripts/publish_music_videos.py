@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from modules.departments.metadata_workflow import validate_agent_approval
+from modules.departments.metadata_workflow import validate_agent_approval, file_digest
 from modules.departments.youtube_ops import (
     upload_thumbnail_file,
     upload_video_file,
@@ -58,6 +58,8 @@ def safe_repo_file(value, label):
 
 
 def release_key(release):
+    if release.get("release_type") == "non_chart_cc0":
+        return "non_chart_cc0|" + str(release.get("file_sha256", "")).strip().lower()
     return "|".join((
         str(release.get("chart_week", "")).strip(),
         str(release.get("territory", "")).strip(),
@@ -82,6 +84,45 @@ def find_manifest_entry(manifest, release):
     raise ValueError("Release does not match an exact chart entry in weekly_manifest.json.")
 
 
+def validate_non_chart_cc0_release(release, video, approval):
+    """Validate a standalone CC0 test release without misclassifying it as a chart entry."""
+    report_path = safe_repo_file(release.get("production_report_path"), "production report")
+    report = read_json(report_path, {})
+    if report.get("status") != "RENDERED_AND_VALIDATED":
+        raise ValueError("Standalone CC0 production report is not validated.")
+    if report.get("recording_license") != "CC0 1.0 Universal Public Domain Dedication":
+        raise ValueError("Standalone recording is not verified as CC0 1.0.")
+    if report.get("license_url") != "https://creativecommons.org/publicdomain/zero/1.0/":
+        raise ValueError("Standalone recording must cite the canonical CC0 1.0 license.")
+    if report.get("recording_source") != release.get("recording_source"):
+        raise ValueError("Standalone recording source does not match the production report.")
+    if report.get("audio_sha1_verified") != release.get("source_audio_sha1"):
+        raise ValueError("Standalone source-audio checksum does not match the production report.")
+    render = report.get("render", {})
+    if not all((
+        render.get("width") == 1920,
+        render.get("height") == 1080,
+        render.get("fps") == 30,
+        render.get("audio_sample_rate") == 48000,
+        render.get("video_codec") == "h264",
+        render.get("audio_codec") == "aac",
+        render.get("av_sync_and_audio_qc", {}).get("status") == "passed",
+        render.get("file_size_bytes") == video.stat().st_size,
+    )):
+        raise ValueError("Standalone CC0 render does not meet the verified 1080p/30fps/48kHz A/V contract.")
+    actual_hash = file_digest(video)
+    if release.get("file_sha256") != actual_hash:
+        raise ValueError("Standalone release file_sha256 does not match the actual MP4.")
+    if approval.get("human_listening_review") is not True:
+        raise ValueError("Human listening review is required before publishing approximate lyric timing.")
+    if approval.get("human_reviewed_file_sha256") != actual_hash:
+        raise ValueError("Human listening review is not bound to the exact MP4 SHA-256.")
+    if not str(approval.get("human_reviewer", "")).strip():
+        raise ValueError("Human listening reviewer identity is required.")
+    return report
+
+
+
 def verify_uploaded_visibility(video_id, privacy_status, made_for_kids):
     if privacy_status == "public":
         return verify_public_video(video_id, require_made_for_kids=made_for_kids)
@@ -91,8 +132,9 @@ def verify_uploaded_visibility(video_id, privacy_status, made_for_kids):
                 and items[0].get("status", {}).get("privacyStatus") == privacy_status)
 
 
-def run(queue_path=DEFAULT_QUEUE):
+def run(queue_path=DEFAULT_QUEUE, report_path=None):
     queue_path = Path(queue_path)
+    report_path = Path(report_path or REPORT)
     queue = read_json(queue_path, {"releases": []})
     releases = queue.get("releases", []) if isinstance(queue, dict) else []
     if not isinstance(releases, list):
@@ -104,7 +146,7 @@ def run(queue_path=DEFAULT_QUEUE):
             "uploads_attempted": 0,
             "message": "No approved release records; no YouTube upload was attempted.",
         }
-        write_json(REPORT, report)
+        write_json(report_path, report)
         print(json.dumps(report, indent=2))
         return 0
 
@@ -151,10 +193,19 @@ def run(queue_path=DEFAULT_QUEUE):
         try:
             if release.get("release_authorized") is not True:
                 raise ValueError("release_authorized must be true after all required gates pass.")
-            entry = find_manifest_entry(manifest, release)
-            rights_errors = validate_entry(entry)
-            if rights_errors:
-                raise ValueError("Rights/assets are not cleared: " + "; ".join(rights_errors))
+            release_type = release.get("release_type", "chart")
+            video = safe_repo_file(release.get("video_path"), "video")
+            thumbnail = safe_repo_file(release.get("thumbnail_path"), "thumbnail")
+            approval = release.get("agent_approval")
+            if release_type == "non_chart_cc0":
+                validate_non_chart_cc0_release(release, video, approval or {})
+            elif release_type == "chart":
+                entry = find_manifest_entry(manifest, release)
+                rights_errors = validate_entry(entry)
+                if rights_errors:
+                    raise ValueError("Rights/assets are not cleared: " + "; ".join(rights_errors))
+            else:
+                raise ValueError("release_type must be 'chart' or 'non_chart_cc0'.")
             privacy_status = release.get("privacy_status")
             if privacy_status not in {"private", "unlisted", "public"}:
                 raise ValueError("privacy_status must be explicitly private, unlisted or public.")
@@ -167,9 +218,6 @@ def run(queue_path=DEFAULT_QUEUE):
             tags = release.get("tags", [])
             if not isinstance(tags, list) or any(not isinstance(tag, str) for tag in tags):
                 raise ValueError("tags must be a list of strings.")
-            video = safe_repo_file(release.get("video_path"), "video")
-            thumbnail = safe_repo_file(release.get("thumbnail_path"), "thumbnail")
-            approval = release.get("agent_approval")
             validate_agent_approval(
                 approval, video, title, description, category_id, tags,
                 thumbnail_path=thumbnail,
