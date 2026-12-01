@@ -8,6 +8,20 @@ from scripts import music_lyric_video_pipeline as pipeline
 
 
 class MusicLyricPipelineTests(unittest.TestCase):
+    def test_requested_render_with_no_eligible_entries_returns_failure(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            base = root / "production" / "music_lyric_videos"
+            base.mkdir(parents=True)
+            manifest = base / "weekly_manifest.json"
+            manifest.write_text('{"week_key":"2026-W49","entries":[]}', encoding="utf-8")
+            with patch.object(pipeline, "ROOT", root), \\
+                 patch.object(pipeline, "BASE", base), \\
+                 patch.object(pipeline, "MANIFEST", manifest), \\
+                 patch.object(pipeline, "OUTPUT", base / "rendered"):
+                self.assertEqual(pipeline.run(render=True), 2)
+                self.assertTrue((base / "LATEST_RUN.md").is_file())
+
     def test_manifest_accepts_partial_catchup_slate(self):
         result = pipeline.validate_manifest({"week_key": "2026-W48", "entries": []}, today=date(2026, 11, 29))
         manifest_errors = [error for item in result if item["index"] == 0 for error in item["errors"]]
