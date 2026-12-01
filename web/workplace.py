@@ -415,8 +415,8 @@ def run_targeted_task(task_id: int, _: str = Depends(require_auth)):
                 system_prompt="AION provider connectivity preflight. Do not perform task work. Reply exactly AION_GEMINI_PREFLIGHT_OK.",
             )
             response_text = str(receipt.get("text", "")).strip()
-            if receipt.get("provider") != "gemini" or not response_text:
-                raise RuntimeError("Gemini preflight returned no usable Gemini response.")
+            if receipt.get("provider") != "gemini" or response_text != "AION_GEMINI_PREFLIGHT_OK":
+                raise RuntimeError("Gemini preflight did not return the exact expected response.")
             task["gemini_preflight"] = {
                 "status": "successful",
                 "provider": receipt.get("provider"),
