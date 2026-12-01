@@ -30,6 +30,7 @@ APPROVAL_FILE = ROOT / "data" / "web_approval_decisions.json"
 INDEX_FILE = Path(__file__).with_name("index.html")
 CONFIG_FILE = ROOT / "config.json"
 LOCK = threading.RLock()
+WORKER_THREAD = None
 
 app = FastAPI(
     title="AION Workplace API",
@@ -230,8 +231,36 @@ def worker_snapshot():
     return snapshot
 
 
-def run_worker_batch(owner_pid):
+def _apply_worker_environment(task_ids=None):
+    """Apply an isolated worker filter and return the previous environment values."""
+    keys = (
+        "AION_TASK_IDS", "AION_EXCLUDE_TASK_IDS", "AION_MAX_TASKS_PER_RUN",
+        "AION_MAX_SPECIALISTS_PER_TASK", "AION_WORKER_LOCK_PATH", "AION_ALLOW_PAID",
+    )
+    previous = {key: os.environ.get(key) for key in keys}
+    if task_ids is None:
+        os.environ.pop("AION_TASK_IDS", None)
+    else:
+        os.environ["AION_TASK_IDS"] = ",".join(str(int(value)) for value in task_ids)
+    os.environ["AION_EXCLUDE_TASK_IDS"] = "5,34"
+    os.environ["AION_MAX_TASKS_PER_RUN"] = "1"
+    os.environ.pop("AION_MAX_SPECIALISTS_PER_TASK", None)
+    os.environ["AION_WORKER_LOCK_PATH"] = str(ROOT / ".aion_worker.lock")
+    os.environ["AION_ALLOW_PAID"] = "false"
+    return previous
+
+
+def _restore_worker_environment(previous):
+    for key, value in previous.items():
+        if value is None:
+            os.environ.pop(key, None)
+        else:
+            os.environ[key] = value
+
+
+def run_worker_batch(owner_pid, task_ids=None):
     started = now()
+    previous_environment = _apply_worker_environment(task_ids)
     try:
         # Reload credentials in the long-lived Workplace process immediately before dispatch.
         brain.load_local_env()
@@ -253,6 +282,8 @@ def run_worker_batch(owner_pid):
         finish_worker(owner_pid, "error", now(), error=message)
     else:
         finish_worker(owner_pid, "idle", now())
+    finally:
+        _restore_worker_environment(previous_environment)
 
 
 @app.get("/api/worker")
@@ -286,21 +317,14 @@ def start_worker(_: str = Depends(require_auth)):
             409,
             "No eligible pending tasks. Tasks 5 and 34 remain reserved for their dedicated dispatch.",
         )
-    # One queue worker owns one task batch; specialist calls are dispatched in bounded parallel groups.
-    # Weekly music remains sequential to preserve its explicit specialist handoff order.
-    os.environ["AION_MAX_TASKS_PER_RUN"] = "1"
-    os.environ.pop("AION_MAX_SPECIALISTS_PER_TASK", None)
-    os.environ["AION_WORKER_LOCK_PATH"] = str(ROOT / ".aion_worker.lock")
-    os.environ["AION_ALLOW_PAID"] = "false"
-    os.environ.pop("AION_TASK_IDS", None)
-    os.environ["AION_EXCLUDE_TASK_IDS"] = "5,34"
+    # General queue mode deliberately has no targeted task filter.
     claimed, _ = claim_worker(os.getpid(), now())
     if not claimed:
         return {"started": False, "worker": worker_snapshot()}
     try:
         thread = threading.Thread(
             target=run_worker_batch,
-            args=(os.getpid(),),
+            args=(os.getpid(), None),
             name="aion-local-worker",
             daemon=True,
         )
@@ -351,6 +375,81 @@ def api_schedules(_: str = Depends(require_auth)):
 @app.get("/api/tasks")
 def api_tasks(_: str = Depends(require_auth)):
     return tasks_snapshot()
+
+
+
+
+@app.post("/api/tasks/{task_id}/run", status_code=202)
+def run_targeted_task(task_id: int, _: str = Depends(require_auth)):
+    """Preflight Gemini and dispatch exactly one pending task, preserving its ID filter."""
+    global WORKER_THREAD
+    if task_id <= 0:
+        raise HTTPException(400, "Task ID must be a positive integer.")
+    if task_id in {5, 34}:
+        raise HTTPException(409, "Tasks 5 and 34 are reserved for their dedicated dispatch workflows.")
+    brain.load_local_env()
+    if not local_worker_enabled():
+        raise HTTPException(409, "Local worker is disabled; enable it in config.json before targeted dispatch.")
+    if not brain.configured("gemini"):
+        raise HTTPException(503, "Gemini is not configured; targeted dispatch was not started.")
+    with LOCK:
+        tasks = tasks_snapshot()
+        task = next((item for item in tasks if str(item.get("id")) == str(task_id)), None)
+        if task is None:
+            raise HTTPException(404, f"Task #{task_id} was not found.")
+        if task.get("status") != "pending":
+            raise HTTPException(409, f"Task #{task_id} must be pending; current status is {task.get('status')}.")
+        from modules.tasking.policy import dependencies_ready
+        if not dependencies_ready(task, tasks):
+            raise HTTPException(409, f"Task #{task_id} has unfinished dependencies.")
+        if not str(task.get("description", "")).strip():
+            raise HTTPException(409, f"Task #{task_id} has no task description.")
+        claimed, state = claim_worker(os.getpid(), now())
+        if not claimed:
+            return {"started": False, "reason": "worker_already_running", "worker": worker_snapshot()}
+        try:
+            # This is a real minimal Gemini request, not a key-presence check.
+            receipt = brain.ask_with_metadata(
+                "Reply with exactly AION_GEMINI_PREFLIGHT_OK and no other text.",
+                provider="gemini", history=[],
+                system_prompt="AION provider connectivity preflight. Do not perform task work. Reply exactly AION_GEMINI_PREFLIGHT_OK.",
+            )
+            response_text = str(receipt.get("text", "")).strip()
+            if receipt.get("provider") != "gemini" or not response_text:
+                raise RuntimeError("Gemini preflight returned no usable Gemini response.")
+            task["gemini_preflight"] = {
+                "status": "successful",
+                "provider": receipt.get("provider"),
+                "model": receipt.get("model"),
+                "request_id": receipt.get("request_id"),
+                "latency_ms": receipt.get("latency_ms"),
+                "checked_at": now(),
+            }
+            task["dispatch_requested_at"] = now()
+            task["dispatch_source"] = "authenticated_workplace_targeted_api"
+            write_json(TASK_FILE, tasks)
+        except Exception as error:
+            finish_worker(os.getpid(), "error", now(), error=f"Gemini preflight failed: {type(error).__name__}: {str(error)[:500]}")
+            raise HTTPException(502, f"Gemini live preflight failed; Task #{task_id} was not dispatched: {type(error).__name__}: {str(error)[:300]}") from error
+        try:
+            thread = threading.Thread(
+                target=run_worker_batch,
+                args=(os.getpid(), (task_id,)),
+                name=f"aion-task-{task_id}-worker",
+                daemon=True,
+            )
+            WORKER_THREAD = thread
+            thread.start()
+        except Exception as error:
+            finish_worker(os.getpid(), "error", now(), error=f"{type(error).__name__}: {str(error)[:700]}")
+            raise HTTPException(500, f"Task #{task_id} worker could not be started.") from error
+    return {
+        "started": True,
+        "task_id": task_id,
+        "task_filter": [task_id],
+        "gemini_preflight": task["gemini_preflight"],
+        "worker": worker_snapshot(),
+    }
 
 
 @app.post("/api/tasks", status_code=201)
