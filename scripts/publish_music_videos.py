@@ -176,6 +176,17 @@ def run(queue_path=DEFAULT_QUEUE):
                 "thumbnail_sha256": approval.get("thumbnail_sha256"),
                 "metadata_sha256": approval.get("metadata_sha256"),
                 "privacy_status_requested": privacy_status,
+                "copyright_claim_status": str(release.get("copyright_claim_status", "not_checked")),
+                "revenue_sharing": (
+                    "manual_youtube_studio_choice_required"
+                    if str(release.get("copyright_claim_status", "")).casefold() in {"active", "claimed", "persistent"}
+                    else "not_checked_by_youtube_data_api"
+                ),
+                "monetization_note": (
+                    "Do not independently enable channel monetization unless the master and composition grants permit it. "
+                    "If a persistent Content ID claim exists and YouTube Studio offers revenue sharing, select that option "
+                    "in Studio; the Data API cannot set it."
+                ),
                 "started_at": utc_now(),
             })
             write_json(LEDGER, ledger)
