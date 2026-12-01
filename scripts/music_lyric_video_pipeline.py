@@ -54,13 +54,36 @@ def _permission_ok(permission, label, today):
         return False, f"{label}: term_end must be YYYY-MM-DD"
     if permission.get("youtube_sync") is not True:
         return False, f"{label}: YouTube synchronization permission not confirmed"
-    if permission.get("monetization") is not True:
-        return False, f"{label}: monetization permission not confirmed"
     if permission.get("derivative_edits") is not True:
         return False, f"{label}: derivative-edit permission not confirmed"
     if not evidence_path.read_bytes().strip():
         return False, f"{label}: permission evidence file is empty"
     return True, ""
+
+
+def monetization_rights_status(entry):
+    """Report commercial monetization permission separately from upload permission.
+
+    A missing monetization grant must not block an otherwise licensed upload.
+    It does mean the channel must not independently monetize the material.
+    """
+    rights = entry.get("rights", {}) if isinstance(entry, dict) else {}
+    status = {}
+    for key in ("master", "composition"):
+        permission = rights.get(key, {}) if isinstance(rights, dict) else {}
+        status[key] = bool(isinstance(permission, dict) and permission.get("monetization") is True)
+    return {
+        "channel_monetization_permitted": all(status.values()),
+        "master": status["master"],
+        "composition": status["composition"],
+        "copyright_owner_revenue_share": "conditional_on_youtube_eligibility_and_publisher_claim",
+        "note": (
+            "Eligible cover videos may share revenue after the music publisher claims them "
+            "and YouTube Studio displays the 'Sharing ad earnings' option. The channel must "
+            "be in the YouTube Partner Program. Select the offered option in Studio; the "
+            "YouTube Data API does not expose a control to enable it."
+        ),
+    }
 
 
 def validate_entry(entry, today=None):

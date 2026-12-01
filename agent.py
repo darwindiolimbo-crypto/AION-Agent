@@ -28,7 +28,8 @@ def timestamp():
 
 
 def log(message):
-    with open(LOG_FILE, "a") as f:
+    os.makedirs(os.path.dirname(LOG_FILE), exist_ok=True)
+    with open(LOG_FILE, "a", encoding="utf-8") as f:
         f.write(f"[{timestamp()}] {message}\n")
 
 
@@ -63,6 +64,8 @@ def show_help():
 /task <description>   Create task
 /tasks                List tasks
 /done <id>            Complete task
+/approve <id> [note]  Approve a task awaiting human review
+/reject <id> [note]   Reject a task awaiting human review
 
 /providers            List AI providers
 /provider <name>      Select AI provider
@@ -86,7 +89,13 @@ def show_help():
 
 def status():
     tasks = load_json(TASK_FILE, [])
-    pending = sum(t["status"] == "pending" for t in tasks)
+    if not isinstance(tasks, list):
+        tasks = []
+    counts = {}
+    for task in tasks:
+        key = str(task.get("status", "unknown"))
+        counts[key] = counts.get(key, 0) + 1
+    pending = counts.get("pending", 0)
 
     print(f"Agent: {AGENT_NAME}")
     print("Version: 0.2.0")
@@ -94,6 +103,8 @@ def status():
     print("AI provider:", BRAIN_PROVIDER)
     print(f"Uptime: {int(time.time() - START_TIME)} seconds")
     print(f"Pending tasks: {pending}")
+    print(f"Awaiting approval: {counts.get('review_required', 0)}")
+    print(f"Failed / blocked: {counts.get('failed', 0)} / {counts.get('blocked', 0)}")
     print("Status: ONLINE")
 
 
@@ -124,7 +135,13 @@ def add_task(description):
         return
 
     tasks = load_json(TASK_FILE, [])
-    next_id = max((t["id"] for t in tasks), default=0) + 1
+    if not isinstance(tasks, list):
+        raise ValueError("Task store is not a JSON list.")
+    numeric_ids = [
+        int(task.get("id", 0)) for task in tasks
+        if isinstance(task, dict) and str(task.get("id", "")).isdigit()
+    ]
+    next_id = max(numeric_ids, default=0) + 1
 
     tasks.append({
         "id": next_id,
@@ -146,9 +163,11 @@ def show_tasks():
         return
 
     for task in tasks:
+        if not isinstance(task, dict):
+            continue
         print(
-            f"#{task['id']} [{task['status']}] "
-            f"{task['description']}"
+            f"#{task.get('id', '?')} [{task.get('status', 'unknown')}] "
+            f"{task.get('description') or task.get('title') or '(no description)'}"
         )
 
 
@@ -171,6 +190,53 @@ def complete_task(value):
             return
 
     print("Task not found.")
+
+def decide_task(value, decision):
+    """Record an auditable human decision; never auto-publish external content."""
+    parts = shlex.split(value)
+    if not parts:
+        print(f"Usage: /{decision} <id> [note]")
+        return
+    try:
+        task_id = int(parts[0])
+    except ValueError:
+        print(f"Usage: /{decision} <id> [note]")
+        return
+    note = " ".join(parts[1:]).strip()
+    tasks = load_json(TASK_FILE, [])
+    if not isinstance(tasks, list):
+        print("Task store is not a JSON list.")
+        return
+    task = next((item for item in tasks if isinstance(item, dict) and str(item.get("id")) == str(task_id)), None)
+    if task is None:
+        print("Task not found.")
+        return
+    if task.get("status") != "review_required":
+        print(f"Task #{task_id} is {task.get('status', 'unknown')}; only review_required tasks can be decided.")
+        return
+    record = {
+        "task_id": task_id,
+        "decision": "approved" if decision == "approve" else "rejected",
+        "note": note,
+        "reviewed_by": os.getenv("USER", "local_cli_owner"),
+        "reviewed_at": timestamp(),
+        "execution_status": "queued_for_worker" if decision == "approve" else "rejected",
+    }
+    approval_file = os.path.join(ROOT, "data", "web_approval_decisions.json")
+    decisions = load_json(approval_file, [])
+    if not isinstance(decisions, list):
+        decisions = []
+    decisions.append(record)
+    save_json(approval_file, decisions)
+    task["status"] = "pending" if decision == "approve" else "rejected"
+    task["human_review"] = record
+    task["updated"] = timestamp()
+    save_json(TASK_FILE, tasks)
+    print(f"Task #{task_id} {decision}d. " + (
+        "Returned to the worker queue; start the worker to process it."
+        if decision == "approve" else "It will not be dispatched."
+    ))
+    log(f"Task {task_id} {decision}d by local CLI.")
 
 
 def show_assets():
@@ -451,6 +517,10 @@ def main():
                 show_tasks()
             elif cmd == "/done":
                 complete_task(arg)
+            elif cmd == "/approve":
+                decide_task(arg, "approve")
+            elif cmd == "/reject":
+                decide_task(arg, "reject")
             elif cmd == "/package":
                 package_episode(arg)
             elif cmd == "/edit":

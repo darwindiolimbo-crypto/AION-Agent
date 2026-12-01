@@ -21,6 +21,10 @@ from modules.brain.memory import context_for as memory_context, record_event
 from modules.departments.manager import GLOBAL_AGENT_OPERATING_RULES
 from modules.agent_ops import record_agent_event, latest_agent_outputs, build_handoff_context, preflight_pending_agent_logs
 from modules.time_config import utc_now, iso_utc
+from modules.task_recovery import (
+    mark_task_dispatch_started, mark_task_recovered,
+    record_task_failure, task_is_dispatchable,
+)
 
 ROOT = Path(__file__).resolve().parent
 TASKS = ROOT / "data" / "tasks.json"
@@ -481,6 +485,7 @@ def save_creator_outreach_queue(agent_output):
         existing_invite_ids.add(invite_id)
         collabs_added += 1
 
+    new_prospects_count = len(newly_added_prospect_ids)
     queue["updated_at"] = iso_utc(utc_now())
     queue["last_agent_prospect_count"] = len(valid_prospects)
     queue["last_new_prospect_count"] = new_prospects_count
@@ -496,7 +501,6 @@ def save_creator_outreach_queue(agent_output):
     temp.write_text(json.dumps(queue, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     temp.replace(OUTREACH_QUEUE)
 
-    new_prospects_count = len(newly_added_prospect_ids)
     status = "ready" if new_prospects_count >= 5 and accepted >= 3 and collabs_added >= 3 else "partial"
     return {
         "status": status,
@@ -538,7 +542,7 @@ ROLE ID: {agent_id}
 ROLE: {agent_id.replace('_', ' ').title()}
 
 PRIMARY OBJECTIVE
-KoalaTV target: 15,000 genuine YouTube views within 30 days. Do not change this to a subscriber target. Unique viewers are a separate metric. The 15,000 figure is a goal, not a promise.
+KoalaTV target: 15,000 genuine YouTube views in 30 days (within the 30-day campaign window). Do not change this to a subscriber target. Unique viewers are a separate metric. The 15,000 figure is a goal, not a promise.
 
 VERIFIED CHANNEL CONTEXT
 {supervisor_context or "No verified channel analytics supplied. Mark every unprovided metric UNAVAILABLE."}
@@ -1254,7 +1258,7 @@ def _main_without_worker_lock():
         raise RuntimeError(reason)
 
     tasks = load_tasks()
-    music_pending = [t for t in tasks if t.get("status") == "pending" and t.get("department") == "weekly_music"]
+    music_pending = [t for t in tasks if t.get("department") == "weekly_music" and task_is_dispatchable(t, utc_now())]
     task_filter = parse_task_id_filter(os.getenv("AION_TASK_IDS", ""))
     excluded_task_ids = parse_task_id_filter(os.getenv("AION_EXCLUDE_TASK_IDS", ""))
     # Recover abandoned in_progress tasks after a bounded lease. A killed PRoot/runner
@@ -1284,7 +1288,7 @@ def _main_without_worker_lock():
     pending = sorted(
         (
             t for t in tasks
-            if t.get("status") == "pending"
+            if task_is_dispatchable(t, utc_now())
             and (task_filter is None or int(t.get("id", 0)) in task_filter)
             and (excluded_task_ids is None or int(t.get("id", 0)) not in excluded_task_ids)
         ),
@@ -1301,7 +1305,7 @@ def _main_without_worker_lock():
     if music_pending:
         print("AION: dispatching weekly_music specialists for chart research, rights-evidence assessment and creative/production planning. This text worker cannot acquire media, verify external licenses, render or upload. Missing master/composition/synchronization/artwork permissions must remain BLOCKED_RIGHTS. Actual rendering remains isolated in .github/workflows/weekly-music-render.yml and scripts/music_lyric_video_pipeline.py --render; Publisher release gates remain mandatory.")
     if not pending:
-        print("AION: no text-only tasks queued; no AI request made.")
+        print("AION: no eligible pending/failed tasks are due; no AI request made.")
         return
 
     REPORTS.mkdir(parents=True, exist_ok=True)
@@ -1314,6 +1318,7 @@ def _main_without_worker_lock():
             continue
 
         print(f"AION: SINGLE-WORKER MODE — task #{task_id}; one Gemini specialist at a time using the free-first provider router")
+        mark_task_dispatch_started(task, utc_now())
         task["status"] = "in_progress"
         task["started_at"] = iso_utc(utc_now())
         task.pop("last_error", None)
@@ -1341,11 +1346,14 @@ def _main_without_worker_lock():
                 count = save_story_bank(task, result)
                 print(f"AION: validated and saved {count} weekly Koala episode briefs.")
         except Exception as error:
-            task["status"] = "pending"
-            task["last_attempt_at"] = iso_utc(utc_now())
-            task["last_error"] = f"{type(error).__name__}: {str(error)[:700]}"
+            failure_text = f"{type(error).__name__}: {str(error)[:1000]}"
+            next_status = record_task_failure(task, failure_text, utc_now())
             save_tasks(tasks)
-            print(f"AION: task #{task_id} failed; returned to pending for retry: {error}")
+            if next_status == "blocked":
+                print(f"AION: task #{task_id} exhausted automatic retries and was escalated to human intervention: {failure_text}")
+            else:
+                retry_at = task.get("recovery", {}).get("next_retry_at")
+                print(f"AION: task #{task_id} failed; AI recovery retry scheduled for {retry_at}: {failure_text}")
             continue
 
         now = utc_now()
@@ -1367,6 +1375,7 @@ def _main_without_worker_lock():
         task["processed_at"] = iso_utc(now)
         task["report"] = str(report_path.relative_to(ROOT))
         if task.get("agent_cycle_complete", True):
+            mark_task_recovered(task)
             if task.get("department") == "weekly_music" and not task.get("weekly_release_quota_complete", False):
                 task["status"] = "pending"
                 task["last_error"] = (
@@ -1385,13 +1394,28 @@ def _main_without_worker_lock():
                 task.pop("last_error", None)
                 print(f"AION: report saved for task #{task_id}; status=review_required")
         else:
-            task["status"] = "pending"
             pending_agents = [
                 name for name in task.get("assigned_agents", [])
                 if task.get("agent_statuses", {}).get(name, {}).get("status") not in {"successful", "passed"}
             ]
-            task["last_error"] = ("Agent handoff cycle incomplete; waiting for: " + ", ".join(pending_agents))[:700]
-            print(f"AION: report saved for task #{task_id}; status=pending; remaining={pending_agents}")
+            failed_agents = [
+                name for name in pending_agents
+                if task.get("agent_statuses", {}).get(name, {}).get("status") == "failed"
+            ]
+            handoff_error = "Agent handoff cycle incomplete; waiting for: " + ", ".join(pending_agents)
+            if failed_agents:
+                next_status = record_task_failure(
+                    task,
+                    handoff_error + "; failed specialists: " + ", ".join(failed_agents),
+                    utc_now(),
+                )
+                print(f"AION: report saved for task #{task_id}; recovery status={next_status}; failed agents={failed_agents}")
+            else:
+                task["status"] = "pending"
+                task["recovery"] = task.get("recovery", {})
+                task["recovery"]["state"] = "waiting_for_specialists"
+                task["last_error"] = handoff_error[:700]
+                print(f"AION: report saved for task #{task_id}; status=pending; remaining={pending_agents}")
         save_tasks(tasks)  # persist each cycle and its per-agent logs before moving on
         processed += 1
 

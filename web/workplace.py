@@ -22,6 +22,7 @@ from pydantic import BaseModel, Field
 from modules.brain import router as brain
 from modules.brain.memory import (load as memory_load, save as memory_save, remember as memory_remember, recall as memory_recall, context_for as memory_context)
 from modules.departments.manager import DEPARTMENTS
+from modules.task_recovery import task_is_dispatchable
 
 ROOT = Path(__file__).resolve().parents[1]
 TASK_FILE = ROOT / "data" / "tasks.json"
@@ -126,7 +127,7 @@ class TaskCreate(BaseModel):
 
 
 class TaskStatus(BaseModel):
-    status: str = Field(pattern="^(pending|in_progress|review_required|completed|rejected)$")
+    status: str = Field(pattern="^(pending|in_progress|review_required|completed|rejected|failed|blocked)$")
 
 
 class ChatRequest(BaseModel):
@@ -189,10 +190,13 @@ def api_status(_: str = Depends(require_auth)):
     worker_excluded = {"5", "34"}
     eligible_pending = [
         task for task in tasks
-        if task.get("status") == "pending"
+        if task_is_dispatchable(task)
         and str(task.get("id", "")) not in worker_excluded
     ]
-    deferred_pending = [task for task in tasks if task.get("status") == "pending" and task not in eligible_pending]
+    deferred_pending = [
+        task for task in tasks
+        if task.get("status") in {"pending", "failed"} and task not in eligible_pending
+    ]
     return {
         "agent": "AION",
         "workplace": "online",
@@ -203,6 +207,7 @@ def api_status(_: str = Depends(require_auth)):
         "local_worker_enabled": local_enabled,
         "worker_queue": {
             "eligible_pending": len(eligible_pending),
+            "eligible_failed": sum(1 for task in eligible_pending if task.get("status") == "failed"),
             "deferred_pending": len(deferred_pending),
             "deferred_reasons": {"weekly_music": sum(1 for t in deferred_pending if t.get("department") == "weekly_music"), "reserved_tasks_5_34": sum(1 for t in deferred_pending if str(t.get("id", "")) in worker_excluded)},
         },
@@ -240,6 +245,16 @@ def run_worker_batch(owner_pid):
             log.write(f"\n[{started}] AION local worker batch started.\n")
             log.flush()
             with redirect_stdout(log), redirect_stderr(log):
+                # Local Workplace runs the same evidence audit/handoff step as the
+                # scheduled cloud workflow before dispatching the specialist team.
+                try:
+                    from scripts.aion_task_audit_agent import main as task_audit_main
+                    task_audit_main()
+                except Exception as audit_error:
+                    print(
+                        "AION recovery audit unavailable; continuing with saved handoffs: "
+                        f"{type(audit_error).__name__}: {str(audit_error)[:500]}"
+                    )
                 from cloud_worker import main as cloud_worker_main
                 cloud_worker_main()
             log.write(f"\n[{now()}] AION local worker batch finished.\n")
@@ -278,13 +293,13 @@ def start_worker(_: str = Depends(require_auth)):
     tasks = tasks_snapshot()
     eligible = [
         task for task in tasks
-        if task.get("status") == "pending"
+        if task_is_dispatchable(task)
         and str(task.get("id", "")) not in {"5", "34"}
     ]
     if not eligible:
         raise HTTPException(
             409,
-            "No eligible pending tasks. Tasks 5 and 34 remain reserved for their dedicated dispatch.",
+            "No eligible pending or failed tasks are due. Tasks 5 and 34 remain reserved for their dedicated dispatch.",
         )
     # One queue worker owns one task batch; specialist calls are dispatched in bounded parallel groups.
     # Weekly music remains sequential to preserve its explicit specialist handoff order.

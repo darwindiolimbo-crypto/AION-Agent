@@ -10,6 +10,8 @@ on:
     paths:
       - "data/tasks.json"
       - "cloud_worker.py"
+      - "modules/task_recovery.py"
+      - "scripts/aion_task_audit_agent.py"
       - ".github/workflows/aion-cloud-worker.yml"
 
 permissions:
@@ -38,6 +40,7 @@ jobs:
         timeout-minutes: 3
         continue-on-error: true
         env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
           AION_GEMINI_MODEL: gemini-3.8-flash
           AION_MAX_OUTPUT_TOKENS: "7000"
         run: python3 scripts/aion_task_audit_agent.py
