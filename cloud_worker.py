@@ -538,7 +538,7 @@ ROLE ID: {agent_id}
 ROLE: {agent_id.replace('_', ' ').title()}
 
 PRIMARY OBJECTIVE
-KoalaTV target: 15,000 genuine YouTube views within 30 days. Do not change this to a subscriber target. Unique viewers are a separate metric. The 15,000 figure is a goal, not a promise.
+KoalaTV target: 15,000 genuine YouTube views in 30 days. Do not change this to a subscriber target. Unique viewers are a separate metric. The 15,000 figure is a goal, not a promise.
 
 VERIFIED CHANNEL CONTEXT
 {supervisor_context or "No verified channel analytics supplied. Mark every unprovided metric UNAVAILABLE."}
