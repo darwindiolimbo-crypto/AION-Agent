@@ -63,13 +63,15 @@ jobs:
           import json, os
           from pathlib import Path
           marker = Path("production/first_lyric_video/PRODUCTION_COMPLETE.json")
+          queue = json.loads(Path("production/first_lyric_video/release_queue.json").read_text(encoding="utf-8"))
           data = json.loads(marker.read_text(encoding="utf-8")) if marker.is_file() else {}
-          run_id = str(data.get("workflow_run_id") or "")
-          artifact_name = str(data.get("artifact_name") or "")
+          has_releases = bool(queue.get("releases"))
+          run_id = str(data.get("workflow_run_id") or "") if has_releases else ""
+          artifact_name = str(data.get("artifact_name") or "") if has_releases else ""
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
               output.write("run_id=" + run_id + "\n")
               output.write("artifact_name=" + artifact_name + "\n")
-          print("Standalone CC0 artifact receipt:", "FOUND" if run_id and artifact_name else "MISSING")
+          print("Standalone CC0 Publisher:", "READY" if run_id and artifact_name else "NO_APPROVED_RELEASES")
           PY
       - name: Download standalone CC0 video artifact
         if: github.event_name != 'pull_request' && steps.cc0_receipt.outputs.run_id != ''
