@@ -126,6 +126,8 @@ def recall(query="", limit=8):
         if score:
             candidates.append((score + float(item.get("confidence", 0)), item))
     for item in _read(EPISODES_FILE, 300):
+        if item.get("verified") is not True:
+            continue
         content = str(item.get("summary", ""))
         words = set(re.findall(r"[a-z0-9_'-]{3,}", content.lower()))
         score = len(terms & words) if terms else 0
