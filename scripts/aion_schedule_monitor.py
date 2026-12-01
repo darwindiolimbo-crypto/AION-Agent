@@ -201,6 +201,19 @@ def collect_overdue_scheduled_events(inventory, now_utc, tasks=None):
         for weekly in re.finditer(r"(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\s+(\d{1,2}:\d{2})", schedule, re.I):
             add_if_overdue(f"Task #{task.get('id')} scheduled work", previous_weekday_occurrence(weekly.group(1), weekly.group(2), tz, now_utc), tz, task_id=task.get("id"))
 
+    for path in sorted(WORKFLOWS_DIR.glob("*.yml")):
+        try:
+            content = path.read_text(encoding="utf-8")
+        except OSError:
+            continue
+        for cron in re.findall(r"cron:\\s*['\\"]([^'\\"]+)['\\"]", content):
+            expression = cron.strip()
+            for due in cron_occurrences(expression, start, now_utc):
+                events.append({
+                    "name": path.name, "cron": expression, "due_at": due.isoformat(),
+                    "timezone": "UTC", "schedule_status": "overdue",
+                })
+
     events.sort(key=lambda item: item["due_at"])
     return events
 
@@ -249,7 +262,7 @@ def collect_scheduled_events(inventory, now_utc, tasks=None):
             content = path.read_text(encoding="utf-8")
         except OSError:
             continue
-        for cron in re.findall(r'cron:\\s*["\\']([^"\\']+)["\\']', content):
+        for cron in re.findall(r"cron:\\s*['\\"]([^'\\"]+)['\\"]", content):
             expression = cron.strip()
             for due in cron_occurrences(expression, now_utc, end):
                 events.append({
