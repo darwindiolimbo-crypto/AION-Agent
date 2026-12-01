@@ -98,4 +98,6 @@ def mark_task_recovered(task):
     recovery = task.setdefault("recovery", {})
     recovery["state"] = "active"
     recovery["last_recovery_action"] = "ai_cycle_completed"
+    recovery["failure_count"] = 0
     recovery["next_retry_at"] = None
+    recovery["blocked_reason"] = None
