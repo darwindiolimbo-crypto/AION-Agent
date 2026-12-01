@@ -23,7 +23,8 @@ concurrency:
 jobs:
   process-pending-queue:
     if: github.event_name != 'push' || github.actor != 'github-actions[bot]'
-    runs-on: [self-hosted, Linux, ARM64]
+    # This worker uses Python's standard library and Gemini's free API; do not depend on the phone runner being online.
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - name: Check out AION
@@ -47,7 +48,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
           AION_MAX_OUTPUT_TOKENS: "2500"
           AION_MAX_TASKS_PER_RUN: "1"
-          AION_WORKER_LOCK_PATH: /workspace/AI-Agent/.aion_worker.lock
+          AION_WORKER_LOCK_PATH: /tmp/aion-worker.lock
         run: python3 cloud_worker.py
 
       - name: Hourly AION schedule monitor (next 24 hours)
