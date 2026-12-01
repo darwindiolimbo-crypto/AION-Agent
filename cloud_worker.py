@@ -872,7 +872,7 @@ No public post, upload, publication, moderation, account change or email may be 
             for entry in role_scorecard
         )
         + "\n\n"
-        f"**Primary objective:** 15,000 genuine views in 30 days (500/day average)\n\n"
+        f"**Primary objective:** 15,000 genuine YouTube views in 30 days (500/day average)\n\n"
         f"**Outreach queue:** {json.dumps(outreach_status, ensure_ascii=False)}\n\n"
         f"**Studio collaboration handoffs queued:** {outreach_status.get('collaboration_invites_queued', 0)}; **rejected:** {outreach_status.get('collaboration_invites_rejected', 0)}. These are drafts only, not sent invitations.\n\n"
         "## Specialist outputs\n\n" + team_evidence +
