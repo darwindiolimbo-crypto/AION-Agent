@@ -32,6 +32,7 @@ SEED_PROSPECTS = ROOT / "promotion" / "seed_prospects.json"
 VERIFIED_PROMO_VIDEOS = ROOT / "promotion" / "verified_public_videos.json"
 COLLAB_CANDIDATES = ROOT / "promotion" / "youtube_collab_candidates.json"
 OUTREACH_QUEUE = ROOT / "promotion" / "outreach_queue.json"
+MUSIC_RIGHTS_OUTREACH_QUEUE = ROOT / "production" / "music_lyric_videos" / "rights_outreach_queue.json"
 
 WORKER_LOCK_DEFAULT = ROOT / ".aion_worker.lock"
 
@@ -205,6 +206,124 @@ def verify_partner_contact_source(prospect):
     else:
         return False, "unsupported contact method"
     return True, "official public contact route fetched and matched"
+
+def save_music_rights_outreach_queue(agent_output):
+    """Queue up to three owner-authorized, source-verified, non-binding music rights inquiries."""
+    start_marker = "AION_MUSIC_RIGHTS_OUTREACH_JSON_BEGIN"
+    end_marker = "AION_MUSIC_RIGHTS_OUTREACH_JSON_END"
+    start_at = agent_output.find(start_marker)
+    end_at = agent_output.find(end_marker, start_at + len(start_marker)) if start_at >= 0 else -1
+    payload_text = agent_output[start_at + len(start_marker):end_at].strip() if start_at >= 0 and end_at > start_at else ""
+    if not payload_text:
+        return {"status": "blocked", "queued": 0, "rejected": 0, "reason": "Rights specialist omitted the structured outreach payload."}
+    try:
+        payload = json.loads(payload_text)
+    except json.JSONDecodeError as exc:
+        return {"status": "blocked", "queued": 0, "rejected": 0, "reason": f"Rights outreach JSON invalid: {exc}"}
+    requests = payload.get("requests", [])
+    if not isinstance(requests, list):
+        return {"status": "blocked", "queued": 0, "rejected": 0, "reason": "requests must be a JSON array."}
+
+    queue = _read_json_file(MUSIC_RIGHTS_OUTREACH_QUEUE, {"version": 1, "requests": []})
+    if not isinstance(queue, dict) or not isinstance(queue.get("requests"), list):
+        queue = {"version": 1, "requests": []}
+    existing = {
+        (
+            str(item.get("track_title", "")).casefold(),
+            str(item.get("artist", "")).casefold(),
+            str(item.get("rights_scope", "")).casefold(),
+            str(item.get("to", "")).casefold(),
+        )
+        for item in queue["requests"] if isinstance(item, dict)
+    }
+    queued = 0
+    rejected = 0
+    reasons = []
+    for item in requests[:3]:
+        if not isinstance(item, dict):
+            rejected += 1
+            reasons.append("request is not an object")
+            continue
+        track = str(item.get("track_title", "")).strip()
+        artist = str(item.get("artist", "")).strip()
+        scope = str(item.get("rights_scope", "")).strip().lower()
+        recipient = str(item.get("recipient_name", "")).strip()
+        email = str(item.get("to", "")).strip().lower()
+        official = str(item.get("official_source_url", "")).strip()
+        contact = str(item.get("contact_source_url", "")).strip()
+        method = str(item.get("contact_method", "")).strip()
+        subject = str(item.get("subject", "")).strip()
+        body = str(item.get("body", "")).strip()
+        evidence = str(item.get("evidence_excerpt", "")).strip()
+        if not all((track, artist, recipient, email, official, contact, subject, body, evidence)):
+            rejected += 1
+            reasons.append("required track, rights-holder, public contact, evidence, subject or body field missing")
+            continue
+        if scope not in {"master", "composition", "both"}:
+            rejected += 1
+            reasons.append(f"{track}: rights_scope must be master, composition or both")
+            continue
+        if method != "public_business_email" or not re.fullmatch(r"[^@\\s]+@[^@\\s]+\\.[^@\\s]+", email):
+            rejected += 1
+            reasons.append(f"{track}: only a verified public business email can be queued for automatic sending")
+            continue
+        lowered_body = body.casefold()
+        required_terms = (track.casefold(), artist.casefold(), "50/50", "non-binding", "negotiable", "written permission", "content id")
+        if any(term not in lowered_body for term in required_terms):
+            rejected += 1
+            reasons.append(f"{track}: inquiry must identify the track and artist and include the negotiable shared-revenue, non-binding, written-permission and Content ID terms")
+            continue
+        source_ok, source_reason = verify_partner_contact_source({
+            "official_source_url": official,
+            "contact_source_url": contact,
+            "contact_method": method,
+            "public_business_email": email,
+        })
+        if not source_ok:
+            rejected += 1
+            reasons.append(f"{track}: contact verification failed: {source_reason}")
+            continue
+        dedupe = (track.casefold(), artist.casefold(), scope, email)
+        if dedupe in existing:
+            continue
+        digest = hashlib.sha256("|".join(dedupe).encode("utf-8")).hexdigest()[:16]
+        request_id = str(item.get("id") or f"rights-{digest}")
+        queue["requests"].append({
+            "request_id": request_id,
+            "track_title": track,
+            "artist": artist,
+            "rights_scope": scope,
+            "recipient_name": recipient,
+            "to": email,
+            "official_source_url": official,
+            "contact_source_url": contact,
+            "contact_method": method,
+            "evidence_excerpt": evidence,
+            "source_verification": source_reason,
+            "source_verified_at": iso_utc(utc_now()),
+            "subject": subject,
+            "body": body,
+            "status": "ready_to_send",
+            "owner_authorized": True,
+            "authorization_basis": "Owner explicitly directed AION to request shared monetization terms for music lyric-video use.",
+            "created_at": iso_utc(utc_now()),
+            "reply_status": "not_contacted",
+        })
+        existing.add(dedupe)
+        queued += 1
+    queue["updated_at"] = iso_utc(utc_now())
+    temp = MUSIC_RIGHTS_OUTREACH_QUEUE.with_suffix(".json.tmp")
+    temp.parent.mkdir(parents=True, exist_ok=True)
+    temp.write_text(json.dumps(queue, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    temp.replace(MUSIC_RIGHTS_OUTREACH_QUEUE)
+    return {
+        "status": "ready" if queued else "partial",
+        "queued": queued,
+        "rejected": rejected,
+        "reasons": reasons[:8],
+        "queue_path": str(MUSIC_RIGHTS_OUTREACH_QUEUE.relative_to(ROOT)),
+    }
+
 
 
 def _approval_digest(to, subject, body, contact_source_url, video_url):
@@ -1063,6 +1182,9 @@ def process_independent_task_team(task, description, growth_team_context=""):
                 )
                 record_event(task.get("id"), agent_id, receipt.get("provider"), receipt.get("model"),
                              "completed", output[:1200])
+                if agent_id == "music_rights_clearance":
+                    rights_queue_status = save_music_rights_outreach_queue(output)
+                    print("AION: music rights outreach queue: " + json.dumps(rights_queue_status, ensure_ascii=False), flush=True)
             except Exception as error:
                 failure_text = f"{type(error).__name__}: {str(error)[:1000]}"
                 record_agent_event(task, agent_id, "failed", error=failure_text,
