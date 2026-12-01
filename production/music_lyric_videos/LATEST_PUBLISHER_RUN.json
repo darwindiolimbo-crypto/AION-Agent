@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-12-01T20:03:29.148131Z",
-  "status": "NO_APPROVED_RELEASES",
+  "checked_at": "2026-12-01T20:39:58.262059Z",
+  "status": "BLOCKED_PREREQUISITE",
   "uploads_attempted": 0,
-  "message": "No approved release records; no YouTube upload was attempted."
+  "message": "render step did not complete successfully"
 }
