@@ -26,9 +26,12 @@ jobs:
       - name: Install system Python media dependency
         run: |
           sudo apt-get update
-          sudo apt-get install -y python3-pil
+          sudo apt-get install -y python3-pil python3-pip
       - name: Use runner-provided Python
         run: python3 --version
+
+      - name: Install Workplace web dependencies for approval-routing tests
+        run: python3 -m pip install --break-system-packages -r requirements-web.txt
 
       - name: Compile Python modules
         run: |
