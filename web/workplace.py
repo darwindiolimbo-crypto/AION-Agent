@@ -334,7 +334,7 @@ def api_schedules(_: str = Depends(require_auth)):
             content = path.read_text(encoding="utf-8")
         except OSError:
             continue
-        for cron in re.findall(r"cron:\\s*['\\"]([^'\\"]+)['\\"]", content):
+        for cron in re.findall(r"""cron:\s*["']([^"']+)["']""", content):
             workflows.append({"name": path.stem, "file": path.name, "cron_utc": cron})
     return {
         "checked_at": now_utc.isoformat(),
