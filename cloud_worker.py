@@ -21,6 +21,8 @@ from modules.brain.memory import context_for as memory_context, record_event
 from modules.departments.manager import GLOBAL_AGENT_OPERATING_RULES
 from modules.agent_ops import record_agent_event, latest_agent_outputs, build_handoff_context, preflight_pending_agent_logs
 from modules.time_config import utc_now, iso_utc
+from modules.skills.engine import render_skill_context
+from modules.tasking.policy import dependencies_ready
 
 ROOT = Path(__file__).resolve().parent
 TASKS = ROOT / "data" / "tasks.json"
@@ -1438,6 +1440,7 @@ def _main_without_worker_lock():
             and (task_filter is None or int(t.get("id", 0)) in task_filter)
             and (excluded_task_ids is None or int(t.get("id", 0)) not in excluded_task_ids)
             and task_is_due(t, now)
+            and dependencies_ready(t, tasks)
         ),
         key=task_queue_priority,
     )
