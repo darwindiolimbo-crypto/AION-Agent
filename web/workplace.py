@@ -10,6 +10,8 @@ import threading
 from contextlib import redirect_stdout, redirect_stderr
 from datetime import datetime, timezone
 from pathlib import Path
+
+from web.worker_state import claim_worker, finish_worker, get_worker_state
 from typing import Optional
 
 from fastapi import Depends, FastAPI, HTTPException, status
@@ -28,14 +30,6 @@ APPROVAL_FILE = ROOT / "data" / "web_approval_decisions.json"
 INDEX_FILE = Path(__file__).with_name("index.html")
 CONFIG_FILE = ROOT / "config.json"
 LOCK = threading.RLock()
-WORKER_STATE_LOCK = threading.RLock()
-WORKER_THREAD = None
-WORKER_STATE = {
-    "status": "idle",
-    "started_at": None,
-    "finished_at": None,
-    "error": None,
-}
 
 app = FastAPI(
     title="AION Workplace API",
@@ -228,8 +222,7 @@ def local_worker_enabled():
 
 
 def worker_snapshot():
-    with WORKER_STATE_LOCK:
-        snapshot = dict(WORKER_STATE)
+    snapshot = get_worker_state()
     try:
         snapshot["recent_output"] = "\\n".join(LOG_FILE.read_text(encoding="utf-8", errors="replace").splitlines()[-8:])
     except OSError:
@@ -237,18 +230,10 @@ def worker_snapshot():
     return snapshot
 
 
-def run_worker_batch():
-    global WORKER_STATE
+def run_worker_batch(owner_pid):
     # Reload credentials in the long-lived Workplace process immediately before dispatch.
     brain.load_local_env()
     started = now()
-    with WORKER_STATE_LOCK:
-        WORKER_STATE.update({
-            "status": "running",
-            "started_at": started,
-            "finished_at": None,
-            "error": None,
-        })
     try:
         LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
         with LOG_FILE.open("a", encoding="utf-8") as log:
@@ -265,15 +250,9 @@ def run_worker_batch():
                 log.write(f"\n[{now()}] WORKER ERROR: {message}\n")
         except OSError:
             pass
-        with WORKER_STATE_LOCK:
-            WORKER_STATE["status"] = "error"
-            WORKER_STATE["error"] = message
+        finish_worker(owner_pid, "error", now(), error=message)
     else:
-        with WORKER_STATE_LOCK:
-            WORKER_STATE["status"] = "idle"
-    finally:
-        with WORKER_STATE_LOCK:
-            WORKER_STATE["finished_at"] = now()
+        finish_worker(owner_pid, "idle", now())
 
 
 @app.get("/api/worker")
@@ -312,24 +291,23 @@ def start_worker(_: str = Depends(require_auth)):
     os.environ["AION_MAX_TASKS_PER_RUN"] = "1"
     os.environ.pop("AION_MAX_SPECIALISTS_PER_TASK", None)
     os.environ["AION_WORKER_LOCK_PATH"] = str(ROOT / ".aion_worker.lock")
-    with WORKER_STATE_LOCK:
-        if WORKER_THREAD is not None and WORKER_THREAD.is_alive():
-            return {"started": False, "worker": dict(WORKER_STATE)}
-        os.environ["AION_ALLOW_PAID"] = "false"
-        os.environ.pop("AION_TASK_IDS", None)
-        os.environ["AION_EXCLUDE_TASK_IDS"] = "5,34"
-        WORKER_STATE.update({
-            "status": "running",
-            "started_at": now(),
-            "finished_at": None,
-            "error": None,
-        })
-        WORKER_THREAD = threading.Thread(
+    os.environ["AION_ALLOW_PAID"] = "false"
+    os.environ.pop("AION_TASK_IDS", None)
+    os.environ["AION_EXCLUDE_TASK_IDS"] = "5,34"
+    claimed, _ = claim_worker(os.getpid(), now())
+    if not claimed:
+        return {"started": False, "worker": worker_snapshot()}
+    try:
+        thread = threading.Thread(
             target=run_worker_batch,
+            args=(os.getpid(),),
             name="aion-local-worker",
             daemon=True,
         )
-        WORKER_THREAD.start()
+        thread.start()
+    except Exception as error:
+        finish_worker(os.getpid(), "error", now(), error=f"{type(error).__name__}: {str(error)[:700]}")
+        raise HTTPException(500, "AION worker thread could not be started.") from error
     return {"started": True, "worker": worker_snapshot()}
 
 
