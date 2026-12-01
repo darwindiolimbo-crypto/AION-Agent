@@ -113,10 +113,26 @@ class YouTubeOpsPermissionTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "does not match"):
                 verify_upload_channel()
 
-    def test_upload_channel_id_is_required(self):
-        with patch.dict(os.environ, {}, clear=True):
-            with self.assertRaisesRegex(RuntimeError, "YOUTUBE_CHANNEL_ID"):
-                verify_upload_channel()
+    def test_upload_channel_auto_discovers_single_oauth_owned_channel(self):
+        with patch.dict(os.environ, {}, clear=True), \
+             patch("modules.departments.youtube_ops._request", return_value={
+                 "items": [{"id": "UC_DISCOVERED", "snippet": {"title": "My Channel"}}]
+             }):
+            result = verify_upload_channel()
+        self.assertEqual(result["channel_id"], "UC_DISCOVERED")
+        self.assertEqual(result["channel_title"], "My Channel")
+        self.assertEqual(result["channel_id_source"], "oauth_discovery")
+
+    def test_upload_channel_auto_discovery_fails_closed_for_zero_or_multiple_channels(self):
+        for items in ([], [
+            {"id": "UC_ONE", "snippet": {"title": "One"}},
+            {"id": "UC_TWO", "snippet": {"title": "Two"}},
+        ]):
+            with self.subTest(channel_count=len(items)), \
+                 patch.dict(os.environ, {}, clear=True), \
+                 patch("modules.departments.youtube_ops._request", return_value={"items": items}):
+                with self.assertRaisesRegex(RuntimeError, "exactly one OAuth-owned channel"):
+                    verify_upload_channel()
 
     def test_resumable_upload_sends_chunks_and_public_metadata(self):
         with tempfile.TemporaryDirectory() as directory:
