@@ -9,6 +9,7 @@ on:
     branches: [main]
     paths:
       - "scripts/music_lyric_video_pipeline.py"
+      - "scripts/produce_first_lyric_video.py"
       - "scripts/publish_music_videos.py"
       - "data/tasks.json"
       - "tests/test_music_lyric_video_pipeline.py"
@@ -21,6 +22,7 @@ on:
   pull_request:
     paths:
       - "scripts/music_lyric_video_pipeline.py"
+      - "scripts/produce_first_lyric_video.py"
       - "scripts/publish_music_videos.py"
       - "tests/test_music_lyric_video_pipeline.py"
       - "tests/test_publish_music_videos.py"
@@ -48,11 +50,15 @@ jobs:
           sudo apt-get install -y ffmpeg fonts-dejavu-core python3-pil
       - name: Compile renderer and run manifest validation tests
         run: |
-          python3 -m py_compile scripts/music_lyric_video_pipeline.py scripts/publish_music_videos.py
+          python3 -m py_compile scripts/music_lyric_video_pipeline.py scripts/produce_first_lyric_video.py scripts/publish_music_videos.py
           python3 -m unittest tests.test_music_lyric_video_pipeline tests.test_publish_music_videos -v
       - name: Render every independently rights-cleared manifest entry
         if: github.event_name != 'pull_request'
         run: python3 scripts/music_lyric_video_pipeline.py --render
+      - name: Render separate CC0 non-chart smoke-test lyric video
+        if: github.event_name != 'pull_request'
+        run: |
+          python3 scripts/produce_first_lyric_video.py --output-dir production/music_lyric_videos/smoke_test
       - name: Direct YouTube Publisher (only rights-cleared, four-review hash-bound releases)
         if: github.event_name != 'pull_request'
         env:
@@ -76,6 +82,7 @@ jobs:
           path: |
             production/music_lyric_videos/LATEST_RUN.md
             production/music_lyric_videos/rendered/
+            production/music_lyric_videos/smoke_test/
             production/music_lyric_videos/LATEST_PUBLISHER_RUN.json
             production/music_lyric_videos/upload_ledger.json
           if-no-files-found: warn
