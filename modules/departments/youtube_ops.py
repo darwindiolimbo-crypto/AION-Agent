@@ -486,7 +486,7 @@ def growth_analytics_bundle(department="youtube_analyst", start_date=None, end_d
         "channel_reach": channel_reach_report(department, start_date, end_date),
         "metric_notes": {
             "unique_viewers": (
-                "Unavailable from the YouTube Analytics reports.query metrics used here; retrieve from YouTube Studio and do not infer from daily views."
+                "Unavailable from the YouTube Analytics reports.query metrics used here; retrieve from YouTube Studio. Do not sum daily unique-viewer values into a period total, and do not infer unique viewers from daily views."
             ),
             "impressions_ctr": (
                 "Read from channel_reach_basic_a1 only when an existing YouTube Reporting API job "
