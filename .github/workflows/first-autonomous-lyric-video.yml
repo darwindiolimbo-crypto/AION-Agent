@@ -22,7 +22,7 @@ permissions:
 
 concurrency:
   group: koalatv-first-lyric-video
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   static-check:
