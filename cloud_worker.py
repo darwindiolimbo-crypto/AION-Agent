@@ -1395,13 +1395,28 @@ def _main_without_worker_lock():
                 task.pop("last_error", None)
                 print(f"AION: report saved for task #{task_id}; status=review_required")
         else:
-            task["status"] = "pending"
             pending_agents = [
                 name for name in task.get("assigned_agents", [])
                 if task.get("agent_statuses", {}).get(name, {}).get("status") not in {"successful", "passed"}
             ]
-            task["last_error"] = ("Agent handoff cycle incomplete; waiting for: " + ", ".join(pending_agents))[:700]
-            print(f"AION: report saved for task #{task_id}; status=pending; remaining={pending_agents}")
+            failed_agents = [
+                name for name in pending_agents
+                if task.get("agent_statuses", {}).get(name, {}).get("status") == "failed"
+            ]
+            handoff_error = "Agent handoff cycle incomplete; waiting for: " + ", ".join(pending_agents)
+            if failed_agents:
+                next_status = record_task_failure(
+                    task,
+                    handoff_error + "; failed specialists: " + ", ".join(failed_agents),
+                    utc_now(),
+                )
+                print(f"AION: report saved for task #{task_id}; recovery status={next_status}; failed agents={failed_agents}")
+            else:
+                task["status"] = "pending"
+                task["recovery"] = task.get("recovery", {})
+                task["recovery"]["state"] = "waiting_for_specialists"
+                task["last_error"] = handoff_error[:700]
+                print(f"AION: report saved for task #{task_id}; status=pending; remaining={pending_agents}")
         save_tasks(tasks)  # persist each cycle and its per-agent logs before moving on
         processed += 1
 
