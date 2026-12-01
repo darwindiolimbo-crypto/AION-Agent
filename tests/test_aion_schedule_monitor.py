@@ -93,6 +93,17 @@ class AionScheduleMonitorTests(unittest.TestCase):
         self.assertTrue(cron_matches(datetime(2026, 12, 7, 0, 0, tzinfo=timezone.utc), "0 0 1 * 1"))
         self.assertFalse(cron_matches(datetime(2026, 12, 8, 0, 0, tzinfo=timezone.utc), "0 0 1 * 1"))
 
+    def test_reports_missed_workflow_cron_occurrence(self):
+        now = datetime(2026, 11, 30, 2, 0, tzinfo=timezone.utc)
+        with TemporaryDirectory() as temp:
+            Path(temp, "weekly-render.yml").write_text('on:\\n  schedule:\\n    - cron: "30 1 * * 1"\\n')
+            with patch("scripts.aion_schedule_monitor.WORKFLOWS_DIR", Path(temp)):
+                events = monitor.collect_overdue_scheduled_events({}, now, [])
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]["name"], "weekly-render.yml")
+        self.assertEqual(events[0]["due_at"], "2026-11-30T01:30:00+00:00")
+        self.assertEqual(events[0]["schedule_status"], "overdue")
+
 
 if __name__ == "__main__":
     unittest.main()
