@@ -126,6 +126,8 @@ def recall(query="", limit=8):
         if score:
             candidates.append((score + float(item.get("confidence", 0)), item))
     for item in _read(EPISODES_FILE, 300):
+        if item.get("verified") is not True:
+            continue
         content = str(item.get("summary", ""))
         words = set(re.findall(r"[a-z0-9_'-]{3,}", content.lower()))
         score = len(terms & words) if terms else 0
@@ -136,7 +138,7 @@ def recall(query="", limit=8):
     return [item for _, item in candidates[:max(1, min(int(limit), 20))]]
 
 
-def record_event(task_id, agent, provider, model, status, summary, source="cloud_worker"):
+def record_event(task_id, agent, provider, model, status, summary, source="cloud_worker", verified=False):
     entry = {
         "id": f"episode-{int(datetime.now(timezone.utc).timestamp() * 1000)}",
         "time": _now(),
@@ -145,6 +147,7 @@ def record_event(task_id, agent, provider, model, status, summary, source="cloud
         "provider": str(provider)[:40],
         "model": str(model)[:100],
         "status": str(status)[:40],
+        "verified": bool(verified),
         "summary": _safe_text(summary, 2000),
         "source": str(source)[:120],
     }

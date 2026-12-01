@@ -9,6 +9,8 @@ from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
+from modules.skills.engine import augment_system_prompt
+
 from pathlib import Path
 
 
@@ -378,6 +380,8 @@ def call_provider_with_metadata(provider, message, history=None, system_prompt=N
 
 
 def ask_with_metadata(message, provider="auto", history=None, system_prompt=None):
+    # Every Gemini request receives the same deterministic skill routing and approved memory.
+    system_prompt = augment_system_prompt(message, system_prompt)
     provider = str(provider).lower()
     if provider == "auto":
         errors = []
