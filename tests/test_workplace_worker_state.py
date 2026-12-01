@@ -4,7 +4,7 @@ import tempfile
 import time
 import unittest
 from pathlib import Path
-from web.worker_state import claim_worker, finish_worker
+from web.worker_state import claim_worker, finish_worker, get_worker_state
 
 def _claim_child(path, barrier, release_event, results):
     barrier.wait()
@@ -19,6 +19,9 @@ class WorkplaceSharedWorkerStateTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = str(Path(directory) / "worker.sqlite3")
             context = multiprocessing.get_context("fork")
+            # Initialize the database before racing workers; _connect also protects
+            # this path, but preinitialization isolates the claim-serialization test.
+            get_worker_state(path)
             barrier = context.Barrier(2)
             release_event = context.Event()
             results = context.Queue()
