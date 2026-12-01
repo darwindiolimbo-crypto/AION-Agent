@@ -17,6 +17,7 @@ on:
       - "modules/departments/metadata_workflow.py"
       - "production/music_lyric_videos/release_queue.json"
       - "production/music_lyric_videos/weekly_manifest.json"
+      - "production/first_lyric_video/release_queue.json"
       - ".github/workflows/weekly-music-render.yml"
   pull_request:
     paths:
@@ -29,6 +30,7 @@ on:
       - ".github/workflows/weekly-music-render.yml"
 
 permissions:
+  actions: read
   contents: write
 
 concurrency:
@@ -53,6 +55,30 @@ jobs:
       - name: Render every independently rights-cleared manifest entry
         if: github.event_name != 'pull_request'
         run: python3 scripts/music_lyric_video_pipeline.py --render
+      - name: Read latest standalone CC0 artifact receipt
+        id: cc0_receipt
+        if: github.event_name != 'pull_request'
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          marker = Path("production/first_lyric_video/PRODUCTION_COMPLETE.json")
+          data = json.loads(marker.read_text(encoding="utf-8")) if marker.is_file() else {}
+          run_id = str(data.get("workflow_run_id") or "")
+          artifact_name = str(data.get("artifact_name") or "")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write("run_id=" + run_id + "\\n")
+              output.write("artifact_name=" + artifact_name + "\\n")
+          print("Standalone CC0 artifact receipt:", "FOUND" if run_id and artifact_name else "MISSING")
+          PY
+      - name: Download standalone CC0 video artifact
+        if: github.event_name != 'pull_request' && steps.cc0_receipt.outputs.run_id != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ steps.cc0_receipt.outputs.artifact_name }}
+          run-id: ${{ steps.cc0_receipt.outputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: production/first_lyric_video/artifacts
       - name: Verify YouTube OAuth and exact target channel (secret-safe preflight)
         id: publisher_preflight
         if: github.event_name != 'pull_request'
@@ -69,6 +95,13 @@ jobs:
           YOUTUBE_OAUTH_CLIENT_JSON: ${{ secrets.YOUTUBE_OAUTH_CLIENT_JSON }}
           YOUTUBE_CHANNEL_ID: ${{ secrets.YOUTUBE_CHANNEL_ID }}
         run: python3 scripts/publish_music_videos.py --queue production/music_lyric_videos/release_queue.json
+      - name: Direct YouTube Publisher for non-chart CC0 test release
+        if: github.event_name != 'pull_request' && steps.publisher_preflight.outcome == 'success' && steps.cc0_receipt.outputs.run_id != ''
+        env:
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          YOUTUBE_OAUTH_CLIENT_JSON: ${{ secrets.YOUTUBE_OAUTH_CLIENT_JSON }}
+          YOUTUBE_CHANNEL_ID: ${{ secrets.YOUTUBE_CHANNEL_ID }}
+        run: python3 scripts/publish_music_videos.py --queue production/first_lyric_video/release_queue.json --report production/first_lyric_video/LATEST_PUBLISHER_RUN.json
       - name: Record explicit Publisher preflight blocker
         if: github.event_name != 'pull_request' && steps.publisher_preflight.outcome != 'success'
         run: |
@@ -95,6 +128,8 @@ jobs:
             production/music_lyric_videos/rendered/
             production/music_lyric_videos/LATEST_PUBLISHER_RUN.json
             production/music_lyric_videos/upload_ledger.json
+            production/first_lyric_video/artifacts/
+            production/first_lyric_video/LATEST_PUBLISHER_RUN.json
           if-no-files-found: warn
           retention-days: 30
       - name: Commit verified Publisher ledger and report
@@ -104,6 +139,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ -f production/music_lyric_videos/upload_ledger.json ]; then git add -f production/music_lyric_videos/upload_ledger.json; fi
           if [ -f production/music_lyric_videos/LATEST_PUBLISHER_RUN.json ]; then git add -f production/music_lyric_videos/LATEST_PUBLISHER_RUN.json; fi
+          if [ -f production/first_lyric_video/LATEST_PUBLISHER_RUN.json ]; then git add -f production/first_lyric_video/LATEST_PUBLISHER_RUN.json; fi
           if ! git diff --cached --quiet; then
             git commit -m "Save verified YouTube music upload receipts"
             git pull --rebase origin main
