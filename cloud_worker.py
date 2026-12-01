@@ -485,6 +485,7 @@ def save_creator_outreach_queue(agent_output):
         existing_invite_ids.add(invite_id)
         collabs_added += 1
 
+    new_prospects_count = len(newly_added_prospect_ids)
     queue["updated_at"] = iso_utc(utc_now())
     queue["last_agent_prospect_count"] = len(valid_prospects)
     queue["last_new_prospect_count"] = new_prospects_count
@@ -500,7 +501,6 @@ def save_creator_outreach_queue(agent_output):
     temp.write_text(json.dumps(queue, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     temp.replace(OUTREACH_QUEUE)
 
-    new_prospects_count = len(newly_added_prospect_ids)
     status = "ready" if new_prospects_count >= 5 and accepted >= 3 and collabs_added >= 3 else "partial"
     return {
         "status": status,
@@ -542,7 +542,7 @@ ROLE ID: {agent_id}
 ROLE: {agent_id.replace('_', ' ').title()}
 
 PRIMARY OBJECTIVE
-KoalaTV target: 15,000 genuine YouTube views within 30 days. Do not change this to a subscriber target. Unique viewers are a separate metric. The 15,000 figure is a goal, not a promise.
+KoalaTV target: 15,000 genuine YouTube views in 30 days (within the 30-day campaign window). Do not change this to a subscriber target. Unique viewers are a separate metric. The 15,000 figure is a goal, not a promise.
 
 VERIFIED CHANNEL CONTEXT
 {supervisor_context or "No verified channel analytics supplied. Mark every unprovided metric UNAVAILABLE."}
@@ -1322,7 +1322,6 @@ def _main_without_worker_lock():
         task["status"] = "in_progress"
         task["started_at"] = iso_utc(utc_now())
         task.pop("last_error", None)
-        save_tasks(tasks)
         save_tasks(tasks)
         try:
             if task_id == 34 and task.get("department") == "marketing":
