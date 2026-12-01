@@ -52,6 +52,9 @@ jobs:
           import hashlib, json, os
           from pathlib import Path
           event = os.getenv("GITHUB_EVENT_NAME", "")
+          tasks = json.loads(Path("data/tasks.json").read_text(encoding="utf-8"))
+          task38 = next((item for item in tasks if int(item.get("id", -1)) == 38), None)
+          task_active = bool(task38 and task38.get("status") != "cancelled")
           reports = list(Path("reports").glob("task_38_*.md"))
           marker = Path("production/first_lyric_video/PRODUCTION_COMPLETE.json")
           current_script_hash = hashlib.sha256(Path("scripts/produce_first_lyric_video.py").read_bytes()).hexdigest()
@@ -63,7 +66,7 @@ jobs:
                   marker_is_current = False
           # A workflow_run requires Task 38 evidence; push/manual/scheduled runs
           # are explicit requests. Re-render only when no matching completion marker exists.
-          ready = bool(not marker_is_current and (event != "workflow_run" or reports))
+          ready = bool(task_active and not marker_is_current and (event != "workflow_run" or reports))
           print("Task 38 render gate:", "READY" if ready else "SKIP")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
               output.write("run=" + ("true" if ready else "false") + "\n")
