@@ -10,6 +10,8 @@ on:
     paths:
       - "data/tasks.json"
       - "cloud_worker.py"
+      - "modules/task_recovery.py"
+      - "scripts/aion_task_audit_agent.py"
       - ".github/workflows/aion-cloud-worker.yml"
 
 permissions:
