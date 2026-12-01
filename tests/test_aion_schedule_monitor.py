@@ -104,6 +104,19 @@ class AionScheduleMonitorTests(unittest.TestCase):
         self.assertEqual(events[0]["due_at"], "2026-11-30T01:30:00+00:00")
         self.assertEqual(events[0]["schedule_status"], "overdue")
 
+    def test_task_not_before_is_shown_as_upcoming_eligibility(self):
+        now = datetime(2026, 11, 30, 0, 0, tzinfo=timezone.utc)
+        with TemporaryDirectory() as temp:
+            with patch("scripts.aion_schedule_monitor.WORKFLOWS_DIR", Path(temp)):
+                events = collect_scheduled_events({}, now, [{
+                    "id": 77,
+                    "not_before": "2026-11-30T08:30:00+08:00",
+                    "schedule": "Monday 08:30 Asia/Manila",
+                }])
+        eligibility = [item for item in events if item.get("schedule_status") == "not_before"]
+        self.assertEqual(len(eligibility), 1)
+        self.assertEqual(eligibility[0]["due_at"], "2026-11-30T00:30:00+00:00")
+
 
 if __name__ == "__main__":
     unittest.main()
