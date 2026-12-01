@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
 """Autonomously fetch, transcribe, render, and validate KoalaTV's first lyric-video test."""
 from __future__ import annotations
-import argparse, hashlib, json, re, shutil, subprocess, urllib.request
+import argparse, hashlib, json, re, shutil, subprocess, urllib.request, sys
 from datetime import datetime, timezone
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from modules.av_sync import inspect_av
 
 AUDIO_URL = "https://upload.wikimedia.org/wikipedia/commons/a/a6/AuldLangSyne.ogg"
 AUDIO_SHA1 = "1cf4acdffc1c85e3d3b0ef94be8922cec28c61e2"
@@ -155,7 +160,7 @@ def render_video(audio_path, background, captions, output_path):
     run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
         "-loop", "1", "-framerate", str(FPS), "-i", str(background), "-i", str(audio_path),
         "-vf", video_filter, "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
-        "-pix_fmt", "yuv420p", "-r", str(FPS), "-c:a", "aac", "-b:a", "192k",
+        "-pix_fmt", "yuv420p", "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
         "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-shortest", "-movflags", "+faststart", str(output_path)])
 
     # Verify a lyric is actually burned into the rendered frames, not merely
@@ -183,13 +188,22 @@ def render_video(audio_path, background, captions, output_path):
         raise RuntimeError("Rendered MP4 is missing an audio or video stream.")
     if (int(video.get("width", 0)), int(video.get("height", 0))) != (WIDTH, HEIGHT):
         raise RuntimeError("Rendered video dimensions are not 1080x1920.")
+    if not audio or int(audio.get("sample_rate", 0)) != 48000:
+        raise RuntimeError("Rendered AAC audio must be 48 kHz.")
+    if video.get("r_frame_rate") != "30/1":
+        raise RuntimeError("Rendered landscape video must be 30 fps.")
     if not output_path.is_file() or output_path.stat().st_size < 100_000:
         raise RuntimeError("Rendered MP4 is missing or unexpectedly small.")
+    # Full decode and shared A/V integrity, silence and loudness checks.
+    run(["ffmpeg", "-v", "error", "-i", str(output_path), "-f", "null", "-"])
+    av_report = inspect_av(output_path, tolerance=0.20)
     return {"video_codec": video.get("codec_name"), "audio_codec": audio.get("codec_name"),
+        "audio_sample_rate": int(audio.get("sample_rate", 0)),
         "width": video.get("width"), "height": video.get("height"), "aspect_ratio": "16:9", "orientation": "landscape",
-        "duration_seconds": round(float(probe["format"]["duration"]), 3),
+        "fps": FPS, "duration_seconds": round(float(probe["format"]["duration"]), 3),
         "file_size_bytes": output_path.stat().st_size,
-        "burned_in_lyric_overlay_pixels_detected": changed_pixels}
+        "burned_in_lyric_overlay_pixels_detected": changed_pixels,
+        "av_sync_and_audio_qc": av_report}
 
 def main():
     parser = argparse.ArgumentParser()
