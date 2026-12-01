@@ -2,13 +2,14 @@ import multiprocessing
 import os
 import tempfile
 import time
+from datetime import datetime, timezone
 import unittest
 from pathlib import Path
 from web.worker_state import claim_worker, finish_worker, get_worker_state
 
 def _claim_child(path, barrier, release_event, results):
     barrier.wait()
-    claimed, _ = claim_worker(os.getpid(), "2026-12-01T00:00:00+00:00", path)
+    claimed, _ = claim_worker(os.getpid(), datetime.now(timezone.utc).isoformat(), path)
     results.put(claimed)
     if claimed:
         release_event.wait(5)
