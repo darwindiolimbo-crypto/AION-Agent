@@ -72,6 +72,15 @@ jobs:
           name: aion-task-reports-${{ github.run_number }}
           path: |
             reports/
+            data/tasks.json
+            assets/memory/episodes.jsonl
+            production/music_lyric_videos/rights_outreach_queue.json
+            production/koalatv/story_bank.json
+            production/koalatv/story_history.json
+            promotion/seed_prospects.json
+            promotion/outreach_queue.json
+            promotion/verified_public_videos.json
+            promotion/youtube_collab_candidates.json
           if-no-files-found: ignore
           retention-days: 14
 
@@ -83,22 +92,22 @@ jobs:
           # Keep mutable task state in the normal commit when possible. Avoid committing
           # append-only runtime ledgers here; concurrent workers/owner updates may write them.
           git add -f data/tasks.json reports/agent_runs/ 'reports/task_*.md'
+          for path in assets/memory/episodes.jsonl production/music_lyric_videos/rights_outreach_queue.json production/koalatv/story_bank.json production/koalatv/story_history.json promotion/seed_prospects.json promotion/outreach_queue.json promotion/verified_public_videos.json promotion/youtube_collab_candidates.json; do
+            if [ -f "$path" ]; then git add -f -- "$path"; fi
+          done
           if ! git diff --cached --quiet; then
             git commit -m "AION cloud worker: save task and agent reports"
             WORKER_COMMIT="$(git rev-parse HEAD)"
+            # Stash unrelated runtime writes so they cannot block rebase with unstaged changes.
+            git stash push --include-untracked --keep-index -m "AION worker runtime writes before main rebase" || true
             if git fetch origin main && git rebase origin/main && git push origin HEAD:main; then
-              echo "Task state and specialist reports committed."
+              echo "Task state, specialist reports and production handoffs committed."
+              git stash pop --index || echo "::warning::Non-task runtime changes remain in the job artifact/stash."
             else
-              echo "Concurrent main update conflicted. Preserve latest main task state and save this run's reports only."
+              echo "::error::Could not rebase/push AION worker state. The worker commit is preserved in this job; no hard reset or task-state discard will occur."
               git rebase --abort || true
-              git fetch origin main
-              git reset --hard origin/main
-              git checkout "$WORKER_COMMIT" -- reports/agent_runs/ 'reports/task_*.md'
-              git add -f reports/agent_runs/ 'reports/task_*.md'
-              if ! git diff --cached --quiet; then
-                git commit -m "AION cloud worker: preserve reports after concurrent task update"
-                git push origin HEAD:main
-              fi
+              git stash pop --index || echo "::warning::Could not restore stashed runtime changes; inspect the uploaded artifact."
+              exit 1
             fi
           else
             echo "No task state or specialist report changes to commit."
