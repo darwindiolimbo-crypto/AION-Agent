@@ -307,5 +307,6 @@ def run(queue_path=DEFAULT_QUEUE, report_path=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--queue", default=str(DEFAULT_QUEUE))
+    parser.add_argument("--report", default=None)
     args = parser.parse_args()
-    raise SystemExit(run(args.queue))
+    raise SystemExit(run(args.queue, args.report))
