@@ -43,8 +43,8 @@ jobs:
         uses: actions/checkout@v4
       - name: Install cloud rendering tools
         run: |
-          apt-get update
-          apt-get install -y ffmpeg fonts-dejavu-core python3-pil
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core python3-pil
       - name: Fetch CC0 demo, prepare timed lyrics, render and validate
         run: python3 scripts/produce_first_lyric_video.py --output-dir artifacts/first_music_video
       - name: Upload verified first-video package
