@@ -339,16 +339,16 @@
       "child_safety_reviewer"
     ],
     "priority": "P0",
-    "status": "pending",
+    "status": "review_required",
     "created": "2026-12-01T00:00:00Z",
     "cadence": "one-time",
     "title": "Immediate CC0 lyric-video pipeline production and release test",
     "schedule": "IMMEDIATE — one-shot highest-priority execution on the next AION worker cycle; renderer is triggered from the completed worker handoff.",
     "description": "TEST RELEASE TASK — Do not use any Top 20 copyrighted chart recording for this test. Use the existing verified CC0/public-domain Auld Lang Syne test recording and traditional public-domain composition already established by the repository's autonomous pipeline, verifying current source license and checksum again. Produce a genuine landscape lyric video via the existing FFmpeg pipeline (1920x1080, timed captions/lyrics, KoalaTV watermark, thumbnail, FFprobe/AV validation, SHA-256 evidence). Then proceed through independent review gates and YouTube Publisher workflow: verify OAuth credentials/channel identity, exact media hash, all required hash-bound approvals, made-for-kids/privacy, thumbnail, idempotent upload ledger, upload and public visibility read-back. Publish only if every gate passes; do not fabricate artifacts, reviews, upload IDs, or public status. If renderer or Publisher workflow cannot be executed/credentials missing, report the exact failure and preserve artifacts/logs; no handoff pretending release completed. This test is not a chart entry and must not be counted toward chart Top 20. While this runs, continue the separate Top 20 chart research and lawful master/composition/sync/lyrics/artwork rights clearance task; skip uncleared copyrighted candidates and seek next eligible CC0/public-domain/licensed track for the next video. Single worker, sequential specialists only.",
     "immediate_execution": true,
-    "report": "reports/task_38_20261201T110428Z.md",
+    "report": "reports/task_38_20261201T111239Z.md",
     "agent_cycle_complete": true,
-    "last_error": "Video is rendered and automated A/V QC passed. Dispatch the four required specialist reviewers next; human listening review remains mandatory before Publisher upload.",
+    "last_error": "HOLD: no valid hash-bound approvals exist. Reviewer SUCCESSFUL statuses only mean text reports were saved; they are not release approvals. The child-safety report's simulated hash is invalid. Human listening review is also pending. Do not upload.",
     "production_artifact": {
       "workflow_run_id": 46633590358,
       "artifact_id": 15479669288,
@@ -375,12 +375,20 @@
     },
     "evidence_correction": "A prior music_chart_researcher report claimed /media/audio/auld_lang_syne_cc0.wav and SHA-256 e3b0c442... were verified. That SHA-256 is the empty-file digest and is NOT valid source evidence. The actual workflow independently downloaded the Wikimedia Commons Bautsch OGG recording, verified SHA-1 1cf4acdffc1c85e3d3b0ef94be8922cec28c61e2, and confirmed its CC0 1.0 license on the file page.",
     "initial_production_processed_at": "2026-12-01T11:04:28.557125Z",
-    "review_status": "PENDING_REQUIRED_SPECIALIST_REVIEW",
+    "review_status": "BLOCKED_INVALID_HASH_BOUND_APPROVALS",
     "required_approvers": [
       "seo_specialist",
       "story_editor",
       "audience_growth_agent",
       "child_safety_reviewer"
-    ]
+    ],
+    "processed_at": "2026-12-01T11:12:39.325449Z",
+    "review_blockers": {
+      "seo_specialist": "READY for metadata only; no approval record bound to the exact video SHA-256 and metadata SHA-256.",
+      "story_editor": "PASS for lyric/theme only; no approval record bound to the exact video SHA-256 and metadata SHA-256.",
+      "audience_growth_agent": "Discovery plan only; no approval record or media-hash verification.",
+      "child_safety_reviewer": "Text says APPROVED_CHILD_SAFETY but labels its approval hash simulated; not a valid cryptographic approval and it did not verify the exact rendered bytes.",
+      "human_listening_review": "PENDING — lyric timing is explicitly approximate and requires playback review."
+    }
   }
 ]
