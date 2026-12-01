@@ -481,6 +481,7 @@ def save_creator_outreach_queue(agent_output):
         existing_invite_ids.add(invite_id)
         collabs_added += 1
 
+    new_prospects_count = len(newly_added_prospect_ids)
     queue["updated_at"] = iso_utc(utc_now())
     queue["last_agent_prospect_count"] = len(valid_prospects)
     queue["last_new_prospect_count"] = new_prospects_count
@@ -496,7 +497,6 @@ def save_creator_outreach_queue(agent_output):
     temp.write_text(json.dumps(queue, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     temp.replace(OUTREACH_QUEUE)
 
-    new_prospects_count = len(newly_added_prospect_ids)
     status = "ready" if new_prospects_count >= 5 and accepted >= 3 and collabs_added >= 3 else "partial"
     return {
         "status": status,
@@ -538,7 +538,7 @@ ROLE ID: {agent_id}
 ROLE: {agent_id.replace('_', ' ').title()}
 
 PRIMARY OBJECTIVE
-KoalaTV target: 15,000 genuine YouTube views within 30 days. Do not change this to a subscriber target. Unique viewers are a separate metric. The 15,000 figure is a goal, not a promise.
+KoalaTV target: 15,000 genuine YouTube views in 30 days. Do not change this to a subscriber target. Unique viewers are a separate metric. The 15,000 figure is a goal, not a promise.
 
 VERIFIED CHANNEL CONTEXT
 {supervisor_context or "No verified channel analytics supplied. Mark every unprovided metric UNAVAILABLE."}
@@ -872,7 +872,7 @@ No public post, upload, publication, moderation, account change or email may be 
             for entry in role_scorecard
         )
         + "\n\n"
-        f"**Primary objective:** 15,000 genuine views in 30 days (500/day average)\n\n"
+        f"**Primary objective:** 15,000 genuine YouTube views in 30 days (500/day average)\n\n"
         f"**Outreach queue:** {json.dumps(outreach_status, ensure_ascii=False)}\n\n"
         f"**Studio collaboration handoffs queued:** {outreach_status.get('collaboration_invites_queued', 0)}; **rejected:** {outreach_status.get('collaboration_invites_rejected', 0)}. These are drafts only, not sent invitations.\n\n"
         "## Specialist outputs\n\n" + team_evidence +

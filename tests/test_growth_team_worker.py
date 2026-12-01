@@ -52,10 +52,10 @@ class GrowthTeamWorkerTests(unittest.TestCase):
             "description": "Daily viewer acquisition work",
         }
         with patch.object(cloud_worker, "load_supervisor_context", return_value="Verified analytics snapshot"), \
-             patch.object(cloud_worker, "ask", side_effect=[
-                 "SEO deliverable",
-                 "Creator email draft",
-                 "Ranked brain actions",
+             patch.object(cloud_worker, "ask_with_metadata", side_effect=[
+                 {"text": "SEO deliverable", "provider": "test", "model": "test"},
+                 {"text": "Creator email draft", "provider": "test", "model": "test"},
+                 {"text": "Ranked brain actions", "provider": "test", "model": "test"},
              ]) as ask:
             report = cloud_worker.process_growth_team_task(task)
 
@@ -66,7 +66,7 @@ class GrowthTeamWorkerTests(unittest.TestCase):
         self.assertIn("Creator email draft", report)
         self.assertIn("Ranked brain actions", report)
         self.assertIn("No email was sent", report)
-        self.assertIn("15,000 genuine views in 30 days", report)
+        self.assertIn("15,000 genuine YouTube views in 30 days", report)
 
 
 if __name__ == "__main__":

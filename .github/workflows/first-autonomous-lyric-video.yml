@@ -1,0 +1,56 @@
+name: AION First Autonomous Lyric Video (CC0 Smoke Test)
+
+on:
+  # GitHub cron is UTC. 01:00 UTC = 09:00 Singapore/Manila (UTC+8).
+  # The weekly task queue runs separately at 00:30 UTC (08:30 UTC+8).
+  schedule:
+    - cron: "0 1 * * 1"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/produce_first_lyric_video.py"
+      - "data/tasks.json"
+      - ".github/workflows/first-autonomous-lyric-video.yml"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "scripts/produce_first_lyric_video.py"
+      - ".github/workflows/first-autonomous-lyric-video.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: koalatv-first-lyric-video
+  cancel-in-progress: true
+
+jobs:
+  static-check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Python syntax
+        run: python3 -m py_compile scripts/produce_first_lyric_video.py
+
+  discover-transcribe-render:
+    # Render the CC0 demo on pull requests too, so code review verifies a real MP4 artifact.
+    # This job only creates an artifact; it never uploads to YouTube.
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Check out AION
+        uses: actions/checkout@v4
+      - name: Install cloud rendering tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core python3-pil
+      - name: Fetch CC0 demo, prepare timed lyrics, render and validate
+        run: python3 scripts/produce_first_lyric_video.py --output-dir artifacts/first_music_video
+      - name: Upload verified first-video package
+        uses: actions/upload-artifact@v4
+        with:
+          name: koalatv-first-lyric-video-${{ github.run_number }}
+          path: artifacts/first_music_video/
+          if-no-files-found: error
+          retention-days: 30

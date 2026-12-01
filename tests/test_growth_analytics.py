@@ -21,13 +21,14 @@ class GrowthAnalyticsTests(unittest.TestCase):
 
         self.assertEqual(query.call_count, 6)
         self.assertEqual(query.call_args_list[1].kwargs["dimensions"], "day")
-        self.assertEqual(query.call_args_list[1].kwargs["metrics"], "uniques,views")
+        self.assertEqual(query.call_args_list[1].kwargs["metrics"], "views")
+        self.assertEqual(bundle["daily_unique_viewers"]["status"], "unavailable_via_youtube_analytics_api")
         self.assertEqual(query.call_args_list[2].kwargs["dimensions"], "subscribedStatus")
         self.assertEqual(query.call_args_list[3].kwargs["dimensions"], "insightTrafficSourceType")
         self.assertEqual(query.call_args_list[4].kwargs["dimensions"], "insightTrafficSourceDetail")
         self.assertEqual(query.call_args_list[4].kwargs["filters"], "insightTrafficSourceType==EXT_URL")
         self.assertEqual(query.call_args_list[5].kwargs["dimensions"], "creatorContentType")
-        self.assertIn("Do not sum", bundle["metric_notes"]["unique_viewers"])
+        self.assertIn("Do not sum daily unique viewers", bundle["metric_notes"]["unique_viewers"])
         self.assertIn("channel_reach_basic_a1", bundle["metric_notes"]["impressions_ctr"])
 
     def test_search_public_channels_returns_made_for_kids_and_public_channel_data(self):

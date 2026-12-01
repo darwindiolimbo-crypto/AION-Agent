@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 import os
 
-from modules.brain.router import ask_with_metadata
+from modules.brain.router import ask_with_metadata, configured
 
 ROLE_PROMPTS = {
     "seo_specialist": (
@@ -78,6 +78,10 @@ def _request_review(role, prompt, payload):
 
 def run_four_reviews(episode, model_path=None):
     """Run four independent specialist calls; any missing/failed review blocks release."""
+    if not configured("gemini"):
+        raise RuntimeError(
+            "No free AI reviewer credentials: configure GEMINI_API_KEY for AION's Gemini-only provider router."
+        )
     payload = {
         "episode_id": episode.episode_id,
         "title": episode.title,

@@ -9,12 +9,16 @@ import subprocess
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
+import sys
+
+# Running `python scripts/...` puts scripts/ (not the repository root) on
+# sys.path. Add the repository root before importing the shared modules.
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from PIL import Image, ImageDraw, ImageFont
 from modules.av_sync import inspect_av
-
-
-ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "production" / "music_lyric_videos"
 MANIFEST = BASE / "weekly_manifest.json"
 ASSETS = BASE / "assets"
