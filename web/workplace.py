@@ -245,6 +245,16 @@ def run_worker_batch(owner_pid):
             log.write(f"\n[{started}] AION local worker batch started.\n")
             log.flush()
             with redirect_stdout(log), redirect_stderr(log):
+                # Local Workplace runs the same evidence audit/handoff step as the
+                # scheduled cloud workflow before dispatching the specialist team.
+                try:
+                    from scripts.aion_task_audit_agent import main as task_audit_main
+                    task_audit_main()
+                except Exception as audit_error:
+                    print(
+                        "AION recovery audit unavailable; continuing with saved handoffs: "
+                        f"{type(audit_error).__name__}: {str(audit_error)[:500]}"
+                    )
                 from cloud_worker import main as cloud_worker_main
                 cloud_worker_main()
             log.write(f"\n[{now()}] AION local worker batch finished.\n")
