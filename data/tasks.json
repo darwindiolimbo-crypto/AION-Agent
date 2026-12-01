@@ -119,6 +119,15 @@
         "model": "gemini-3.5-flash-lite",
         "repair_attempt": 0,
         "error": null
+      },
+      "task_completion_auditor": {
+        "status": "successful",
+        "updated_at": "2026-12-01T20:50:53+00:00",
+        "log_path": "reports/agent_runs/task_4/20261201T205053453806Z_task_completion_auditor_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "repair_attempt": 0,
+        "error": null
       }
     },
     "agent_cycle_complete": true,
@@ -153,7 +162,18 @@
     "schedule": "daily execution with weekly strategy review",
     "description": "PRIMARY ACCOUNT MANAGER ASSIGNMENT — MANDATORY GROWTH SCORECARD (read data/growth_campaign_targets.json; targets are commitments for the team, not guaranteed audience outcomes):\n- Primary outcome: 15,000 verified campaign views in 30 days = 500/day average and 3,500/week average. Unique viewers are separate. Campaign progress must use the saved Day-0 baseline; never use lifetime views as campaign views.\n- DAILY EXECUTION FLOOR: research 5 qualified adult-facing partner prospects with official source URLs and contact routes; prepare 3 individualized promotion requests with exact recipient, fit reason, subject, body, video/asset, contact-source URL and approval status; prepare 3 channel-ready adult-facing promotional assets (parent, educator, creator/partner variants); prepare 1 eligible Shorts-to-full-episode Related Video handoff for each new public Short. These are concrete assets, not \"recommendations\".\n- WEEKLY OUTCOME TARGETS: 25 qualified prospects, 15 individualized drafts, 10 approved emails sent (only when exact messages are approved and SMTP is configured), 3 creator collaboration invitations (only when exact recipients/video are approved and Studio permits), and 1 accepted external placement with a public URL. One accepted placement per week is a target, not a promise; zero accepted placements triggers a documented segment/value-proposition/asset pivot in the next cycle.\n- MEASURE PROMOTION: log prospect, official contact source, draft ID, approval, sent date, reply, accepted/declined status, live placement URL/date, and 7-day external/referral views and follow-on views. No \"promotion completed\" claim without a live link or verifiable confirmation.\n- MEASURE VIEWS: daily and weekly campaign views versus 500/day and 3,500/week, external views by referring domain, Shorts views/stayed-to-watch, follow-on views, search/suggested/browse, unique viewers, watch time and retention. Show the view gap and choose the next action from the source that is actually weak.\n- FAIL-LOUD: if the required prospect/draft/asset floor is missed, say exactly which item was not delivered and why; do not mark the role READY. If the weekly placement target is missed, change the outreach segment or offer rather than repeating the same generic plan.\n\n Own and lead KoalaTV's 30-day campaign to reach 15,000 genuine YouTube views. First establish a verified baseline (views, unique viewers, watch time, average view duration, retention, subscribers, likes, traffic sources, recent upload performance and subscriber conversion where available). Produce a practical 30-day plan with weekly milestones and daily/weekly KPI reports toward 15,000 genuine views. Track unique viewers separately from views; never conflate the metrics. Coordinate all supporting agents and Publisher. Prioritize legitimate growth routes: analytics-led content and series strategy; stronger openings and retention; honest SEO metadata; accurate high-performing thumbnails; Shorts/clips; playlists and channel-home optimization; Shorts Related Video links to eligible full episodes; YouTube Creator Collaborations with relevant adult creators where eligible; owned adult-facing social/newsletter cross-promotion; parent/educator feedback; and release-time/creative experiments. Verify channel/video Made-for-Kids settings first: do not rely on comments, cards, end screens, notifications, Community posts or native title/thumbnail A/B tests when unavailable. For each action state owner, deliverable, deadline, measurement, and review date. The Account Manager owns the daily/weekly promotion scoreboard and must publish the exact numbers of prospects verified, drafts prepared, approved emails sent, replies, accepted placements and referral views; zero promotion outcomes requires a pivot, not a repeat report. Run measurable experiments, compare results, double down on what works, and correct weak performance. Give the user concise daily status and weekly strategic reports with actual numbers, baseline, target pace, gap, strongest content, actions completed, blockers, and next priorities. Never invent data or claim success without analytics evidence. Never buy or fake engagement, use bots/click farms/engagement exchanges, spam, scrape viewers, mislead audiences, or send unsolicited DMs. Protect child safety and follow YouTube policies. Draft adult-facing promotional posts, creator-partnership emails and account changes for exact human approval before execution. Do not draft comments or moderation actions for Made-for-Kids videos where disabled; do not send or publish. Publisher remains solely responsible for uploading/publishing approved videos. Account Manager owns channel management and audience growth; it does not own video production or bypass approval gates. Current cloud worker may only create reviewable text reports, so distinguish plans from executed actions and do not claim external actions unless tools/results verify them. WEEKLY MUSIC RESPONSIBILITY: coordinate the weekly music department, monitor chart/rights/render/review/upload stages separately, coordinate Publisher, and prepare accurate SEO/promotion drafts only for cleared and approved videos. Never claim an online edit, upload or public post occurred without evidence.",
     "status": "pending",
-    "created": "2026-11-29T00:00:00Z"
+    "created": "2026-11-29T00:00:00Z",
+    "agent_statuses": {
+      "task_completion_auditor": {
+        "status": "successful",
+        "updated_at": "2026-12-01T20:50:53+00:00",
+        "log_path": "reports/agent_runs/task_5/20261201T205053454376Z_task_completion_auditor_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      }
+    }
   },
   {
     "id": 34,
@@ -255,6 +275,15 @@
         "model": null,
         "repair_attempt": 0,
         "error": null
+      },
+      "task_completion_auditor": {
+        "status": "successful",
+        "updated_at": "2026-12-01T20:50:53+00:00",
+        "log_path": "reports/agent_runs/task_34/20261201T205053454608Z_task_completion_auditor_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "repair_attempt": 0,
+        "error": null
       }
     },
     "agent_cycle_complete": false,
@@ -265,7 +294,7 @@
     "id": 35,
     "department": "production_quality",
     "priority": "P0",
-    "status": "pending",
+    "status": "review_required",
     "created": "2026-11-29T09:03:00Z",
     "assigned_agents": [
       "brain_memory",
@@ -289,7 +318,175 @@
     "description": "GLOBAL TASK — Enforce audio/video quality across every active production output. Read canonical operating policy and memory/KOALATV_AUDIO_VIDEO_QC_RUNBOOK.md before all prompt/render/review/publish work. Audit every AION/KoalaTV production department and workflow: animation, Shorts, long-form, music lyric videos, scheduled workflows, retry paths and Publisher. Reproduce and trace distortion from actual source assets and final MP4; do not guess. Implement one shared audio mixer/QC module with separate dialogue/narration, music and SFX stems, 48 kHz processing, speech intelligibility/ducking, measured loudness, clipping/true-peak ceiling, no silence/dropouts/crackle, default final target stereo -16 LUFS or mono -19 LUFS ±1 LU and true peak <= -1.5 dBTP; AAC 192 kb/s 48 kHz. Implement shared final-file validation after final encode: ffprobe, full decode, streams/codecs, dimensions/aspect ratio/fps/duration, audio metrics, clipping/silence, black/frozen-frame diagnostics, A/V start/duration mismatch <=0.20s, SHA256. Validate each exact rendition including actual Shorts output, never the source master instead. Require full human playback/listening evidence by Story Editor and Child Safety Reviewer; automated metrics/AI review alone cannot attest that the file was watched/listened to. Hash-bind all reviews and Publisher approval; invalidate on any rerender or metadata/thumbnail change. Add regression tests for clipped/overshoot audio, silence, missing streams, corrupt video, wrong dimensions/aspect, duration mismatch, and clean sample. Run full tests and real sample render, inspect/listen and attach actual evidence. Free-only, no paid spend, no upload bypass.",
     "runbook": "memory/KOALATV_AUDIO_VIDEO_QC_RUNBOOK.md",
     "issue": 18,
-    "pull_request": 19
+    "pull_request": 19,
+    "agent_statuses": {
+      "task_completion_auditor": {
+        "status": "successful",
+        "updated_at": "2026-12-01T20:50:53+00:00",
+        "log_path": "reports/agent_runs/task_35/20261201T205053454926Z_task_completion_auditor_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "task_supervisor": {
+        "status": "successful",
+        "updated_at": "2026-12-01T20:51:27+00:00",
+        "log_path": "reports/agent_runs/task_35/20261201T205127824675Z_task_supervisor_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "brain_memory": {
+        "status": "successful",
+        "updated_at": "2026-12-01T20:50:56+00:00",
+        "log_path": "reports/agent_runs/task_35/20261201T205056369734Z_brain_memory_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "animation_director": {
+        "status": "successful",
+        "updated_at": "2026-12-01T20:50:56+00:00",
+        "log_path": "reports/agent_runs/task_35/20261201T205056519858Z_animation_director_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "scriptwriter": {
+        "status": "successful",
+        "updated_at": "2026-12-01T20:50:59+00:00",
+        "log_path": "reports/agent_runs/task_35/20261201T205059725467Z_scriptwriter_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "prompt_maker": {
+        "status": "successful",
+        "updated_at": "2026-12-01T20:51:03+00:00",
+        "log_path": "reports/agent_runs/task_35/20261201T205103153906Z_prompt_maker_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "scene_producer": {
+        "status": "successful",
+        "updated_at": "2026-12-01T20:51:03+00:00",
+        "log_path": "reports/agent_runs/task_35/20261201T205103155825Z_scene_producer_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "voice_music_producer": {
+        "status": "successful",
+        "updated_at": "2026-12-01T20:51:05+00:00",
+        "log_path": "reports/agent_runs/task_35/20261201T205105021013Z_voice_music_producer_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "producer": {
+        "status": "successful",
+        "updated_at": "2026-12-01T20:51:07+00:00",
+        "log_path": "reports/agent_runs/task_35/20261201T205107910352Z_producer_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "video_editor": {
+        "status": "successful",
+        "updated_at": "2026-12-01T20:51:08+00:00",
+        "log_path": "reports/agent_runs/task_35/20261201T205108723322Z_video_editor_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "children_animation": {
+        "status": "successful",
+        "updated_at": "2026-12-01T20:51:09+00:00",
+        "log_path": "reports/agent_runs/task_35/20261201T205109081733Z_children_animation_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "lyric_video_producer": {
+        "status": "successful",
+        "updated_at": "2026-12-01T20:51:14+00:00",
+        "log_path": "reports/agent_runs/task_35/20261201T205114781711Z_lyric_video_producer_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "story_editor": {
+        "status": "successful",
+        "updated_at": "2026-12-01T20:51:14+00:00",
+        "log_path": "reports/agent_runs/task_35/20261201T205114783595Z_story_editor_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "child_safety_reviewer": {
+        "status": "successful",
+        "updated_at": "2026-12-01T20:51:14+00:00",
+        "log_path": "reports/agent_runs/task_35/20261201T205114785565Z_child_safety_reviewer_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "youtube_publisher": {
+        "status": "successful",
+        "updated_at": "2026-12-01T20:51:17+00:00",
+        "log_path": "reports/agent_runs/task_35/20261201T205117465307Z_youtube_publisher_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "youtube_account_manager": {
+        "status": "successful",
+        "updated_at": "2026-12-01T20:51:19+00:00",
+        "log_path": "reports/agent_runs/task_35/20261201T205119110890Z_youtube_account_manager_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "gemini_monitor": {
+        "status": "successful",
+        "updated_at": "2026-12-01T20:51:19+00:00",
+        "log_path": "reports/agent_runs/task_35/20261201T205119112851Z_gemini_monitor_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "aion_developer_repair": {
+        "status": "successful",
+        "updated_at": "2026-12-01T20:51:21+00:00",
+        "log_path": "reports/agent_runs/task_35/20261201T205121859641Z_aion_developer_repair_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      }
+    },
+    "started_at": "2026-12-01T20:50:53.567831Z",
+    "agent_cycle_complete": true,
+    "processed_at": "2026-12-01T20:51:27.825303Z",
+    "report": "reports/task_35_20261201T205127Z.md"
   },
   {
     "id": 38,
@@ -358,7 +555,18 @@
       "child_safety_reviewer": "Text says APPROVED_CHILD_SAFETY but labels its approval hash simulated; not a valid cryptographic approval and it did not verify the exact rendered bytes.",
       "human_listening_review": "PENDING — lyric timing is explicitly approximate and requires playback review."
     },
-    "release_status": "NOT_FOR_RELEASE"
+    "release_status": "NOT_FOR_RELEASE",
+    "agent_statuses": {
+      "task_completion_auditor": {
+        "status": "successful",
+        "updated_at": "2026-12-01T20:50:53+00:00",
+        "log_path": "reports/agent_runs/task_38/20261201T205053455151Z_task_completion_auditor_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      }
+    }
   },
   {
     "id": 39,
@@ -402,7 +610,18 @@
     "description": "OWNER DIRECTIVE — PREPARE THE AI VIDEO GENERATOR AND PRODUCE KOALATV EPISODE 6 AS A REAL ORIGINAL ANIMATED VIDEO.\n\nEpisode 5 “Koala and the Bees” has already been uploaded per the owner's confirmation. Do not recreate, reschedule, or upload Episode 5. Episode 6 is next.\n\nBRAIN / STORY: Retrieve canonical KoalaTV character, visual continuity, audience, theme and objective memories first. Create a new original child-safe story with a clear setup, escalating funny action, harmless payoff, expressive character reactions and a meaningful lesson. Do not reuse Episode 5's bees story. Storywriter, Story Editor, Character Designer, Storyboard and Scene agents must agree on one coherent approved brief before generation.\n\nAI VIDEO GENERATOR: Audit and prepare the existing scripts/ai_video_generator.py ComfyUI adapter for Episode 6. It currently requires a reachable AION_COMFYUI_URL, an exported ComfyUI API-format workflow JSON containing {{PROMPT}} (and {{NEGATIVE_PROMPT}} where used), a video output node, compatible installed video model/custom nodes, sufficient GPU capacity and a model licence permitting intended YouTube/commercial use. Check for an already configured endpoint/workflow and use it only if reachable and secure. Prepare the workflow template, prompt/negative-prompt mapping, scene continuity/reference strategy, output directory, retry/timeout handling, provenance and SHA-256 manifest. Never expose an unauthenticated ComfyUI server publicly. Do not call paid generation APIs or pretend GitHub's CPU-only hosted runner is a free GPU.\n\nPRODUCTION: Generate genuine purposeful motion for the scenes; a still-image slideshow is not an acceptable final video. Use original or properly licensed narration, music and sound effects. Assemble and encode the real episode in 16:9 1920x1080 with consistent Koala character design, readable captions, suitable pacing and a 1280x720 thumbnail. Perform complete final-file audio/video QC and full human playback/listening review; automated checks alone cannot attest that the episode was watched.\n\nRELEASE: Require the four independent hash-bound approvals, child-safety review, exact-file checksum, metadata/thumbnail review, verified YouTube OAuth/channel identity and Publisher's idempotent upload/public-visibility read-back. Publisher uploads only after every gate passes. If ComfyUI endpoint, API workflow, model/GPU, licensed assets or YouTube credentials are unavailable, finish all independent preparation possible and record the exact owner-only blocker and setup instruction; do not fabricate a generated MP4, approval, upload ID or public URL. No smoke tests, no test uploads, no paid API calls.\n\nCANONICAL STORY CONFLICT RESOLUTION: First-pass agent reports proposed incompatible concepts (boomerang, giant marshmallow and magical treehouse), and the child-safety reviewer says a final brief is not yet approved. None of those drafts is canonical yet. Before any scene generation, Scriptwriter, Story Editor, Animation Director, Character Designer and Child Safety Reviewer must agree on ONE original child-safe story, record one canonical brief, and explicitly retire the alternatives. Do not generate from conflicting briefs.",
     "last_attempt_at": "2026-12-01T18:52:12Z",
     "report": "reports/task_39_20261201T185212Z.md",
-    "latest_report": "reports/task_39_20261201T185212Z.md"
+    "latest_report": "reports/task_39_20261201T185212Z.md",
+    "agent_statuses": {
+      "task_completion_auditor": {
+        "status": "successful",
+        "updated_at": "2026-12-01T20:50:53+00:00",
+        "log_path": "reports/agent_runs/task_39/20261201T205053455371Z_task_completion_auditor_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      }
+    }
   },
   {
     "id": 40,
@@ -421,6 +640,17 @@
     "last_attempt_at": "2026-12-01T18:55:09Z",
     "report": "reports/task_40_20261201T185509Z.md",
     "latest_report": "reports/task_40_20261201T185509Z.md",
-    "review_note": "Review required: the Gemini report claims pytest tests/test_superpowers.py and tests/test_skills_integration.py ran, but those paths are not part of the repository's verified CI suite. Do not accept the claimed 34/34 result as execution proof. Verified evidence is AION CI run 46719379520: the actual configured unittest suite, including tests.test_aion_skills_tasking and tests.test_brain_memory_policy, completed successfully."
+    "review_note": "Review required: the Gemini report claims pytest tests/test_superpowers.py and tests/test_skills_integration.py ran, but those paths are not part of the repository's verified CI suite. Do not accept the claimed 34/34 result as execution proof. Verified evidence is AION CI run 46719379520: the actual configured unittest suite, including tests.test_aion_skills_tasking and tests.test_brain_memory_policy, completed successfully.",
+    "agent_statuses": {
+      "task_completion_auditor": {
+        "status": "successful",
+        "updated_at": "2026-12-01T20:50:53+00:00",
+        "log_path": "reports/agent_runs/task_40/20261201T205053455580Z_task_completion_auditor_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      }
+    }
   }
 ]
