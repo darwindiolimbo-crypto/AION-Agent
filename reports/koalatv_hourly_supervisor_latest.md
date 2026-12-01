@@ -1,6 +1,6 @@
 # KoalaTV Hourly Supervisor Audit
 
-- Checked: 2026-12-01T07:41:08.914828+08:00
+- Checked: 2026-12-01T11:23:16.326478+08:00
 - Timezone: Asia/Manila
 - Animation: legacy daily slot production retired; Episode 5 is the only active animation task.
 - Growth objective: genuine viewers, subscribers, likes, shares, watch time and returning audience
@@ -22,8 +22,6 @@
 - Search warning: original family animation: NameError: name 'search_public_channels' is not defined
 - Search warning: independent children's animation: NameError: name 'search_public_channels' is not defined
 - Search warning: family friendly cartoon creator: NameError: name 'search_public_channels' is not defined
-- Promotion catalog: Wsx29GcDWBQ could not be verified (URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1029)>).
-- Promotion catalog: l-97evB72cs could not be verified (URLError: <urlopen error [Errno 104] Connection reset by peer>).
 
 ## 30-day genuine views campaign
 
@@ -46,8 +44,10 @@
 ## Promotion-ready public video catalog
 
 - Channel-level Made-for-Kids: UNAVAILABLE
-- Public videos verified for promotion: 16
+- Public videos verified for promotion: 18
 - The Missing Cookie! 🍪 Koko & Bubu's Great Detective Mystery | Episode 4 | https://www.youtube.com/watch?v=m3AfI71SmEI | Made-for-Kids: True | Views: 2
+- 🐨 MEET MY NEW BEST FRIEND! ❤️ | KoalaTV Episode 3 | The New Friend | https://www.youtube.com/watch?v=Wsx29GcDWBQ | Made-for-Kids: True | Views: 1
+- Koala in the bush | https://www.youtube.com/watch?v=l-97evB72cs | Made-for-Kids: True | Views: 0
 - 🐨 WHO STOLE MY FACE?! 😂 | KoalaTV Episode 2 | Funny Baby Koala Adventure | https://www.youtube.com/watch?v=2nBJm0Od0Ug | Made-for-Kids: True | Views: 5
 - The Kite That Waited | https://www.youtube.com/watch?v=oQ_psVl0j28 | Made-for-Kids: True | Views: 1
 - Koala and the Banana | https://www.youtube.com/watch?v=F-5MiIcw9Ho | Made-for-Kids: True | Views: 1
@@ -55,8 +55,6 @@
 - Badass moment in ONE PIECE | https://www.youtube.com/watch?v=PxA9KqVHh58 | Made-for-Kids: False | Views: 5
 - ConvergeICT wifi no power! no problem! | https://www.youtube.com/watch?v=zjm716Vm4ew | Made-for-Kids: False | Views: 227
 - one Piece: film red | https://www.youtube.com/watch?v=gA9gSpXRX24 | Made-for-Kids: False | Views: 0
-- polar blue laying eggs | https://www.youtube.com/watch?v=1nY3QKpOX_M | Made-for-Kids: False | Views: 10
-- Yamato  ot Kaido Live Stream | https://www.youtube.com/watch?v=-tZhuIJRujo | Made-for-Kids: False | Views: 0
 
 ## Animation queue policy
 
@@ -99,7 +97,7 @@
 - Check: Reported watch time differs from views × average view duration by more than 25%; flag this period for verification before using it to rank experiments.
 
 ### Metric caveats
-- Unique viewers: Unavailable from the YouTube Analytics reports.query metrics used here; retrieve from YouTube Studio and do not infer from daily views.
+- Unique viewers: Unavailable from the YouTube Analytics reports.query metrics used here; retrieve from YouTube Studio. Do not sum daily unique viewers into a period unique-viewer total, and do not infer unique viewers from daily views.
 - Impressions CTR: Read from channel_reach_basic_a1 only when an existing YouTube Reporting API job returns report rows; otherwise mark unavailable.
 - Retention: Use video_retention_report per video; average view duration is not a retention curve.
 
