@@ -3,16 +3,17 @@ import os
 import tempfile
 import time
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 from web.worker_state import claim_worker, finish_worker
 
 def _claim_child(path, barrier, release_event, results):
     barrier.wait()
-    claimed, _ = claim_worker(os.getpid(), "2026-12-01T00:00:00+00:00", path)
+    claimed, _ = claim_worker(os.getpid(), datetime.now(timezone.utc).isoformat(), path)
     results.put(claimed)
     if claimed:
         release_event.wait(5)
-        finish_worker(os.getpid(), "idle", "2026-12-01T00:00:01+00:00", db_path=path)
+        finish_worker(os.getpid(), "idle", datetime.now(timezone.utc).isoformat(), db_path=path)
 
 class WorkplaceSharedWorkerStateTests(unittest.TestCase):
     def test_only_one_process_can_claim_the_shared_queue(self):
@@ -35,10 +36,10 @@ class WorkplaceSharedWorkerStateTests(unittest.TestCase):
     def test_owner_can_finish_and_reclaim(self):
         with tempfile.TemporaryDirectory() as directory:
             path = str(Path(directory) / "worker.sqlite3")
-            claimed, _ = claim_worker(os.getpid(), "2026-12-01T00:00:00+00:00", path)
+            claimed, _ = claim_worker(os.getpid(), datetime.now(timezone.utc).isoformat(), path)
             self.assertTrue(claimed)
-            self.assertTrue(finish_worker(os.getpid(), "idle", "2026-12-01T00:01:00+00:00", db_path=path))
-            claimed, state = claim_worker(os.getpid(), "2026-12-01T00:02:00+00:00", path)
+            self.assertTrue(finish_worker(os.getpid(), "idle", datetime.now(timezone.utc).isoformat(), db_path=path))
+            claimed, state = claim_worker(os.getpid(), datetime.now(timezone.utc).isoformat(), path)
             self.assertTrue(claimed)
             self.assertEqual(state["status"], "running")
 
