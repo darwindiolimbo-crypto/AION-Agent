@@ -235,6 +235,7 @@ def save_music_rights_outreach_queue(agent_output):
             str(item.get("to", "")).casefold(),
         )
         for item in queue["requests"] if isinstance(item, dict)
+        and item.get("status") not in {"blocked_validation", "blocked_source_verification"}
     }
     queued = 0
     rejected = 0
