@@ -10,6 +10,7 @@ on:
     paths:
       - "scripts/music_lyric_video_pipeline.py"
       - "scripts/publish_music_videos.py"
+      - "scripts/youtube_preflight.py"
       - "data/tasks.json"
       - "tests/test_music_lyric_video_pipeline.py"
       - "tests/test_publish_music_videos.py"
@@ -23,6 +24,7 @@ on:
     paths:
       - "scripts/music_lyric_video_pipeline.py"
       - "scripts/publish_music_videos.py"
+      - "scripts/youtube_preflight.py"
       - "tests/test_music_lyric_video_pipeline.py"
       - "tests/test_publish_music_videos.py"
       - "modules/departments/youtube_ops.py"
