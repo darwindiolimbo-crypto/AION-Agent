@@ -49,24 +49,31 @@ jobs:
         if: github.event_name != 'pull_request'
         run: |
           python3 - <<'PY'
-          import json, os
+          import hashlib, json, os
           from pathlib import Path
           event = os.getenv("GITHUB_EVENT_NAME", "")
           reports = list(Path("reports").glob("task_38_*.md"))
           marker = Path("production/first_lyric_video/PRODUCTION_COMPLETE.json")
-          # Push/manual/scheduled runs are explicit render requests. A worker_run
-          # must have a committed Task 38 report. The marker makes this one-shot.
-          ready = bool(not marker.exists() and (event != "workflow_run" or reports))
+          current_script_hash = hashlib.sha256(Path("scripts/produce_first_lyric_video.py").read_bytes()).hexdigest()
+          marker_is_current = False
+          if marker.is_file():
+              try:
+                  marker_is_current = json.loads(marker.read_text(encoding="utf-8")).get("script_sha256") == current_script_hash
+              except (OSError, ValueError):
+                  marker_is_current = False
+          # A workflow_run requires Task 38 evidence; push/manual/scheduled runs
+          # are explicit requests. Re-render only when no matching completion marker exists.
+          ready = bool(not marker_is_current and (event != "workflow_run" or reports))
           print("Task 38 render gate:", "READY" if ready else "SKIP")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-              output.write("run=" + ("true" if ready else "false") + "\\n")
+              output.write("run=" + ("true" if ready else "false") + "\n")
           PY
       - name: Install cloud rendering tools
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-dejavu-core python3-pil
       - name: Fetch CC0 demo, prepare timed lyrics, render and validate
-        if: github.event_name != 'workflow_run' || steps.task_gate.outputs.run == 'true'
+        if: github.event_name == 'pull_request' || steps.task_gate.outputs.run == 'true'
         run: python3 scripts/produce_first_lyric_video.py --output-dir artifacts/first_music_video
       - name: Upload verified first-video package
         if: github.event_name != 'workflow_run' || steps.task_gate.outputs.run == 'true'

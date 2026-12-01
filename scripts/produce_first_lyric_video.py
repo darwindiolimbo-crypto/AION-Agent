@@ -218,7 +218,9 @@ def main():
     background, thumbnail = create_artwork(out)
     render = render_video(audio, background, captions, mp4)
     report = {
-        "status": "RENDERED_AND_VALIDATED", "title": "Auld Lang Syne — KoalaTV Lyric Video",
+        "status": "RENDERED_AND_VALIDATED",
+        "script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        "title": "Auld Lang Syne — KoalaTV Lyric Video",
         "artist": "Bautsch", "composition": "Traditional Scottish song; public domain",
         "recording_license": "CC0 1.0 Universal Public Domain Dedication",
         "recording_author": "Bautsch", "recording_source": FILE_PAGE, "audio_download": AUDIO_URL,
