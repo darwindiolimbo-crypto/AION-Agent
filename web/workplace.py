@@ -311,6 +311,43 @@ def start_worker(_: str = Depends(require_auth)):
     return {"started": True, "worker": worker_snapshot()}
 
 
+@app.get("/api/schedules")
+def api_schedules(_: str = Depends(require_auth)):
+    """Expose registered agent cadences and actual workflow cron schedules."""
+    inventory = read_json(ROOT / "data" / "agent_inventory_schedule.json", {})
+    now_utc = datetime.now(timezone.utc)
+    try:
+        from scripts.aion_schedule_monitor import (
+            collect_scheduled_events, collect_overdue_scheduled_events,
+        )
+        tasks = tasks_snapshot()
+        upcoming = collect_scheduled_events(inventory, now_utc, tasks)
+        overdue = collect_overdue_scheduled_events(inventory, now_utc, tasks)
+        schedule_error = None
+    except Exception as error:
+        upcoming, overdue = [], []
+        schedule_error = f"{type(error).__name__}: {str(error)[:300]}"
+    import re
+    workflows = []
+    for path in sorted((ROOT / ".github" / "workflows").glob("*.yml")):
+        try:
+            content = path.read_text(encoding="utf-8")
+        except OSError:
+            continue
+        for cron in re.findall(r'cron:\\s*["\\']([^"\\']+)["\\']', content):
+            workflows.append({"name": path.stem, "file": path.name, "cron_utc": cron})
+    return {
+        "checked_at": now_utc.isoformat(),
+        "timezone": inventory.get("daily_cycle", {}).get("timezone", "Asia/Manila"),
+        "daily_cycle": inventory.get("daily_cycle", {}),
+        "agents": inventory.get("agents", []),
+        "upcoming": upcoming,
+        "overdue": overdue,
+        "workflows": workflows,
+        "error": schedule_error,
+    }
+
+
 @app.get("/api/tasks")
 def api_tasks(_: str = Depends(require_auth)):
     return tasks_snapshot()
