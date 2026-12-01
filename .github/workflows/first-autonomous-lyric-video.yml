@@ -34,7 +34,8 @@ jobs:
         run: python3 -m py_compile scripts/produce_first_lyric_video.py
 
   discover-transcribe-render:
-    if: github.event_name != 'pull_request'
+    # Render the CC0 demo on pull requests too, so code review verifies a real MP4 artifact.
+    # This job only creates an artifact; it never uploads to YouTube.
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
