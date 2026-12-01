@@ -21,7 +21,6 @@ from modules.brain.memory import context_for as memory_context, record_event
 from modules.departments.manager import GLOBAL_AGENT_OPERATING_RULES
 from modules.agent_ops import record_agent_event, latest_agent_outputs, build_handoff_context, preflight_pending_agent_logs
 from modules.time_config import utc_now, iso_utc
-from modules.skills.engine import render_skill_context
 from modules.tasking.policy import dependencies_ready
 
 ROOT = Path(__file__).resolve().parent
@@ -1172,7 +1171,6 @@ def process_independent_task_team(task, description, growth_team_context=""):
             + "DEPARTMENT: " + str(task.get("department", "unspecified")) + "\n"
             + "SPECIALIST: " + agent_id + "\n\n"
             + "SPECIALIST INSTRUCTIONS:\n" + BOT_INSTRUCTIONS.get(agent_id, "Perform only the assigned role described in the task brief; state any capability gap.") + "\n\n"
-            + render_skill_context(task, agent_id, task.get("department", "")) + "\n\n"
             + "TASK BRIEF (authoritative):\n" + description + "\n\n"
             + "RETRIEVED MEMORY:\n" + (role_memory or "No matching approved memory found.") + "\n\n"
             + "INTER-AGENT HANDOFFS — REVIEW BEFORE WORK:\n" + handoff + "\n\n"
