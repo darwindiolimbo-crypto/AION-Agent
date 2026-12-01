@@ -55,6 +55,7 @@ jobs:
           python3 -m py_compile scripts/music_lyric_video_pipeline.py scripts/publish_music_videos.py scripts/ai_video_generator.py scripts/youtube_preflight.py
           python3 -m unittest tests.test_music_lyric_video_pipeline tests.test_publish_music_videos tests.test_ai_video_generator -v
       - name: Render every independently rights-cleared manifest entry
+        id: render_videos
         if: github.event_name != 'pull_request'
         run: python3 scripts/music_lyric_video_pipeline.py --render
       - name: Fail clearly when no eligible video was rendered
@@ -92,7 +93,7 @@ jobs:
           YOUTUBE_CHANNEL_ID: ${{ secrets.YOUTUBE_CHANNEL_ID }}
         run: python3 scripts/youtube_preflight.py
       - name: Direct YouTube Publisher (only rights-cleared, four-review hash-bound releases)
-        if: success() && github.event_name != 'pull_request' && steps.publisher_preflight.outcome == 'success'
+        if: success() && github.event_name != 'pull_request' && steps.render_videos.outcome == 'success' && steps.publisher_preflight.outcome == 'success'
         env:
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
           YOUTUBE_OAUTH_CLIENT_JSON: ${{ secrets.YOUTUBE_OAUTH_CLIENT_JSON }}
@@ -106,6 +107,33 @@ jobs:
             echo "Upload was not attempted because OAuth/target-channel preflight failed."
             echo "See the secret-safe preflight output above for the exact missing secret or channel authorization error."
           } >> "$GITHUB_STEP_SUMMARY"
+      - name: Record why publishing was not attempted
+        if: always() && github.event_name != 'pull_request' && (steps.render_videos.outcome != 'success' || steps.publisher_preflight.outcome != 'success')
+        env:
+          RENDER_OUTCOME: ${{ steps.render_videos.outcome }}
+          PREFLIGHT_OUTCOME: ${{ steps.publisher_preflight.outcome }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from datetime import datetime, timezone
+          from pathlib import Path
+          reasons = []
+          if os.getenv("RENDER_OUTCOME") != "success":
+              reasons.append("render step did not complete successfully")
+          if os.getenv("PREFLIGHT_OUTCOME") != "success":
+              reasons.append("YouTube OAuth/channel preflight did not complete successfully")
+          report = {
+              "checked_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+              "status": "BLOCKED_PREREQUISITE",
+              "uploads_attempted": 0,
+              "message": "; ".join(reasons) or "Publisher prerequisites were not satisfied",
+          }
+          path = Path("production/music_lyric_videos/LATEST_PUBLISHER_RUN.json")
+          path.parent.mkdir(parents=True, exist_ok=True)
+          path.write_text(json.dumps(report, indent=2) + "\\n", encoding="utf-8")
+          print(json.dumps(report, indent=2))
+          PY
       - name: Publish workflow summary
         if: always() && github.event_name != 'pull_request'
         run: |
