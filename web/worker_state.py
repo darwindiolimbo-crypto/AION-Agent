@@ -18,8 +18,17 @@ def _connect(db_path=None):
     connection = sqlite3.connect(str(path), timeout=15, isolation_level=None)
     connection.row_factory = sqlite3.Row
     connection.execute("PRAGMA busy_timeout=15000")
-    connection.execute("""CREATE TABLE IF NOT EXISTS worker_state (singleton INTEGER PRIMARY KEY CHECK(singleton=1), status TEXT NOT NULL, started_at TEXT, finished_at TEXT, error TEXT, pid INTEGER)""")
-    connection.execute("""INSERT OR IGNORE INTO worker_state (singleton,status,started_at,finished_at,error,pid) VALUES (1,'idle',NULL,NULL,NULL,NULL)""")
+    # Serialize first-time schema creation as well as worker claims. Without this,
+    # two freshly-started processes can race while creating the singleton row.
+    connection.execute("BEGIN IMMEDIATE")
+    try:
+        connection.execute("""CREATE TABLE IF NOT EXISTS worker_state (singleton INTEGER PRIMARY KEY CHECK(singleton=1), status TEXT NOT NULL, started_at TEXT, finished_at TEXT, error TEXT, pid INTEGER)""")
+        connection.execute("""INSERT OR IGNORE INTO worker_state (singleton,status,started_at,finished_at,error,pid) VALUES (1,'idle',NULL,NULL,NULL,NULL)""")
+        connection.commit()
+    except Exception:
+        connection.rollback()
+        connection.close()
+        raise
     return connection
 
 def _pid_alive(pid):
