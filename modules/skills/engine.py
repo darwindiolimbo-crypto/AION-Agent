@@ -78,6 +78,9 @@ def augment_system_prompt(message, system_prompt=None, agent="", department=""):
         memory = ""
     if memory:
         memory = "\n\n" + memory
-    owner_policy = (\n        "AION OWNER POLICY: Use the main branch only for repository work; never create or switch to feature branches/worktrees. " 
-        "Do not run smoke tests. Run only relevant unit/functional checks requested by the owner. " 
-        "Preserve runtime records and local data unless the owner explicitly authorizes removal."\n    )\n    return base + "\n\n" + owner_policy + "\n\n" + skill_context + memory
+    owner_policy = (
+        "AION OWNER POLICY: Use the main branch only for repository work; never create or switch to feature branches/worktrees. "
+        "Do not run smoke tests. Run only relevant unit/functional checks requested by the owner. "
+        "Preserve runtime records and local data unless the owner explicitly authorizes removal."
+    )
+    return base + "\n\n" + owner_policy + "\n\n" + skill_context + memory
