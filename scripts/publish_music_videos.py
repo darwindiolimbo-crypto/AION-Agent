@@ -148,7 +148,9 @@ def run(queue_path=DEFAULT_QUEUE, report_path=None):
         }
         write_json(report_path, report)
         print(json.dumps(report, indent=2))
-        return 0
+        # An empty queue means no upload happened. Surface that as a failed
+        # publishing run so CI cannot report success without a release.
+        return 2
 
     manifest = read_json(MANIFEST, {})
     ledger = read_json(LEDGER, {"version": 1, "events": []})
@@ -301,7 +303,7 @@ def run(queue_path=DEFAULT_QUEUE, report_path=None):
     }
     write_json(REPORT, report)
     print(json.dumps(report, indent=2, ensure_ascii=False))
-    return 0
+    return 0 if report["status"] == "PUBLISHED" else 2
 
 
 if __name__ == "__main__":
