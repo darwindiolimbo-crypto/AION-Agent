@@ -125,7 +125,8 @@
     "report": "reports/task_4_20261130T193819Z.md",
     "previous_processed_at": "2026-11-30T19:38:19.656015Z",
     "previous_last_error": "Recovery continues: ranks 4–10 are now recorded from Billboard sources; rights/assets are not cleared. Continue the next unreviewed chart candidates and lawful fallback production.",
-    "immediate_execution": true
+    "immediate_execution": true,
+    "dispatch_requested_at": "2026-12-02T00:00:00+08:00"
   },
   {
     "id": 5,
