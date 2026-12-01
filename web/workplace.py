@@ -231,10 +231,10 @@ def worker_snapshot():
 
 
 def run_worker_batch(owner_pid):
-    # Reload credentials in the long-lived Workplace process immediately before dispatch.
-    brain.load_local_env()
     started = now()
     try:
+        # Reload credentials in the long-lived Workplace process immediately before dispatch.
+        brain.load_local_env()
         LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
         with LOG_FILE.open("a", encoding="utf-8") as log:
             log.write(f"\n[{started}] AION local worker batch started.\n")
