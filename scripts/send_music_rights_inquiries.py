@@ -150,7 +150,7 @@ def main():
     password = os.getenv("AION_SMTP_PASSWORD", "")
     sender = os.getenv("AION_SMTP_FROM", "").strip() or username
     try:
-        port = int(os.getenv("AION_SMTP_PORT", "465"))
+        port = int(os.getenv("AION_SMTP_PORT", "").strip() or "465")
     except ValueError:
         print("SEND BLOCKED: AION_SMTP_PORT must be an integer.")
         return 0
