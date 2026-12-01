@@ -22,6 +22,22 @@ class GrowthTeamWorkerTests(unittest.TestCase):
             cloud_worker.task_queue_priority({"id": 7}),
         )
 
+    def test_immediate_task_runs_once_ahead_of_recurring_queue(self):
+        immediate = {"id": 38, "priority": "P0", "immediate_execution": True}
+        processed = {"id": 38, "priority": "P0", "immediate_execution": True,
+                     "processed_at": "2026-12-01T11:00:00Z"}
+        recurring = {"id": 4, "priority": "P0", "processed_at": "2026-12-01T11:05:00Z"}
+        self.assertLess(cloud_worker.task_queue_priority(immediate),
+                        cloud_worker.task_queue_priority(recurring))
+        self.assertLess(cloud_worker.task_queue_priority(processed),
+                        cloud_worker.task_queue_priority(recurring))
+
+    def test_recurring_p0_tasks_rotate_by_last_execution(self):
+        older = {"id": 38, "priority": "P0", "processed_at": "2026-12-01T10:00:00Z"}
+        newer = {"id": 35, "priority": "P0", "processed_at": "2026-12-01T11:00:00Z"}
+        self.assertLess(cloud_worker.task_queue_priority(older),
+                        cloud_worker.task_queue_priority(newer))
+
     def test_account_manager_prompt_can_receive_same_cycle_team_report(self):
         with patch.object(cloud_worker, "load_supervisor_context", return_value="Verified channel baseline"):
             prompt = cloud_worker.make_prompt(

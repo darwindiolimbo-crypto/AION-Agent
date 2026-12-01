@@ -1022,13 +1022,12 @@ No public post, upload, publication, moderation, account change or email may be 
 def task_queue_priority(task):
     """Honor one-shot urgent work, then fairly rotate recurring pending tasks.
 
-    Priority is the primary ordering; oldest last execution wins within a
-    priority band. This prevents an always-pending weekly task from starving
-    other P0 work after its first immediate execution.
+    Priority is primary; oldest last execution wins within a priority band.
+    The growth team keeps its same-cycle lead over the account manager.
     """
     task_id = int(task.get("id", 0))
     if task.get("immediate_execution") is True and not task.get("processed_at"):
-        return (-1, "", task_id)
+        return (-1, "", -1, task_id)
     priority_order = {"P0": 0, "P1": 1, "P2": 2, "P3": 3}
     priority = priority_order.get(str(task.get("priority", "P2")).upper(), 2)
     last_run = str(
@@ -1037,7 +1036,8 @@ def task_queue_priority(task):
         or task.get("created")
         or ""
     )
-    return (priority, last_run, task_id)
+    growth_order = 0 if task_id == 34 else 1 if task_id == 5 else 2
+    return (priority, last_run, growth_order, task_id)
 
 
 def parse_task_id_filter(raw):
