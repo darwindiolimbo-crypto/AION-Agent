@@ -15,7 +15,7 @@ from modules.departments.youtube_ops import (
     verify_upload_channel,
     _request,
 )
-from scripts.music_lyric_video_pipeline import MANIFEST, ROOT, validate_entry
+from scripts.music_lyric_video_pipeline import MANIFEST, ROOT, monetization_rights_status, validate_entry
 
 BASE = ROOT / "production" / "music_lyric_videos"
 DEFAULT_QUEUE = BASE / "release_queue.json"
@@ -149,6 +149,7 @@ def run(queue_path=DEFAULT_QUEUE):
             rights_errors = validate_entry(entry)
             if rights_errors:
                 raise ValueError("Rights/assets are not cleared: " + "; ".join(rights_errors))
+            monetization_status = monetization_rights_status(entry)
             privacy_status = release.get("privacy_status")
             if privacy_status not in {"private", "unlisted", "public"}:
                 raise ValueError("privacy_status must be explicitly private, unlisted or public.")
@@ -176,6 +177,7 @@ def run(queue_path=DEFAULT_QUEUE):
                 "thumbnail_sha256": approval.get("thumbnail_sha256"),
                 "metadata_sha256": approval.get("metadata_sha256"),
                 "privacy_status_requested": privacy_status,
+                "monetization_rights": monetization_status,
                 "copyright_claim_status": str(release.get("copyright_claim_status", "not_checked")),
                 "revenue_sharing": (
                     "manual_youtube_studio_choice_required"
