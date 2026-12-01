@@ -224,7 +224,9 @@ def main():
                 message["Message-ID"] = make_msgid()
                 message.set_content(item["body"])
                 try:
-                    smtp.send_message(message)
+                    refused = smtp.send_message(message)
+                    if refused:
+                        raise smtplib.SMTPRecipientsRefused(refused)
                     item["status"] = "sent"
                     item["sent_at"] = iso_now()
                     item["message_id"] = message["Message-ID"]
