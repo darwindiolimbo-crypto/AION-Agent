@@ -52,10 +52,10 @@ class GrowthTeamWorkerTests(unittest.TestCase):
             "description": "Daily viewer acquisition work",
         }
         with patch.object(cloud_worker, "load_supervisor_context", return_value="Verified analytics snapshot"), \
-             patch.object(cloud_worker, "ask", side_effect=[
-                 "SEO deliverable",
-                 "Creator email draft",
-                 "Ranked brain actions",
+             patch.object(cloud_worker, "ask_with_metadata", side_effect=[
+                 {"text": "SEO deliverable", "provider": "gemini", "model": "test"},
+                 {"text": "Creator email draft", "provider": "gemini", "model": "test"},
+                 {"text": "Ranked brain actions", "provider": "gemini", "model": "test"},
              ]) as ask:
             report = cloud_worker.process_growth_team_task(task)
 
