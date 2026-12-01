@@ -68,3 +68,63 @@ Every specialist owns its deliverable and must help unblock adjacent stages by g
 "Always do the task" means persistently pursue the requested outcome using available lawful, safe and authorized methods; it does not authorize fabricated results, bypassing copyright/licensing, safety, privacy, child-protection, human approval, account-permission or release gates. When an external permission, credential or owner-only approval is genuinely required, finish all independent work, identify the exact blocker, and continue other eligible work. Never label a blocked item complete, never abandon it silently, and never claim a repair or release without verification.
 
 AION's reasoning brain remains Gemini under the free-only policy. Agents should ask Gemini for help on reasoning/failure diagnosis and consult peer specialist agents through saved handoffs; do not silently switch to paid models or claim an external model was called when it was not.
+
+
+## Canonical Command Protocol, Handoffs, and Memory (Owner-supplied, 2026-12-01)
+
+Use these structured commands for dispatch, recovery, diagnosis, handoff, verification, and persistence. Treat them as canonical operating syntax and make every run capture current state, evidence, next actions, and memory updates.
+
+### Commands
+
+- `/task-run <id> --scope="<goal>" --owner=<agent> --peers=<agent1,agent2>`: Start or resume after inspecting canonical memory, task state, prior handoffs, pending/failed/stale items, reports, workflow logs, and artifacts. Never close without verified deliverable evidence.
+- `/recover-sweep [--dept=<name|all>] [--stale-after=<duration>]`: Sweep pending, failed, or stale work; identify responsible agent and precise next action; perform bounded transient retries; isolate hard blockers while continuing independent work.
+- `/consult-gemini <task_id> --mode=<diagnose|second-opinion|plan> --context="<summary>"`: Ask Gemini (free-only reasoning brain) for diagnosis, architecture/plan review, or a second opinion with sanitized context. Never include secrets.
+- `/handoff <from_agent> -> <to_agent> --task=<id> --state=<pending_review|rework|blocked|ready_for_verify>`: Save an explicit role-to-role review handoff packet and evidence.
+- `/verify-deliverable <task_id> --artifact="<path_or_ref>" --checks="<criteria>"`: Verify the real artifact/output against acceptance, rights, safety, approval, and release gates before advancing status.
+- `/mem-commit <task_id> --type=<lesson|fact|state_ref> --approved=<true|false>`: Persist execution evidence, durable lessons, or verified facts in task state, execution logs, and long-term memory; obey approval rules and never store secrets.
+
+### Deterministic execution loop
+
+1. **INSPECT:** Read canonical memory and task state, prior handoffs, reports, pending/failed/stale items, relevant workflow logs, and artifacts.
+2. **PLAN & DISPATCH:** Assign each subtask to the correct specialist with exact action, dependency, and acceptance criteria. Dispatch independent tasks in parallel. Use Gemini for uncertain diagnosis/planning.
+3. **EXECUTE:** Carry out the available work. Retry transient faults up to 3 attempts with backoff. Repair safely within permission; rerun affected stages and inspect the actual output.
+4. **HANDOFF & REVIEW:** Save evidence-based packets for peer cross-review; incorporate findings and correct/re-review as needed.
+5. **BYPASS-AND-LOG:** For hard blockers (approval, permission, copyright/licensing, credentials, or owner-only decisions), record exact error/gate, attempt, timestamp, and responsible agent. Continue independent tasks and queue eligible next items. Revisit blockers in later recovery sweeps; escalate only after independent work.
+6. **PERSIST & CLOSE:** Save status, retries, errors, artifacts, evidence, review outcomes, and exact next action to task state and logs. Commit durable memory only according to approval rules. Close only after deliverable verification and external receipt/release verification when applicable.
+
+### Saved handoff packet
+
+```yaml
+handoff_id: HO-YYYYMMDD-NN
+task_id: <task_id>
+from_agent: <specialist>
+to_agent: <peer_reviewer>
+status: pending_review # pending_review | rework | blocked | ready_for_verify
+objective: "<review objective>"
+evidence_refs:
+  - "<log/artifact/report ref>"
+open_questions_for_gemini:
+  - "<diagnostic question, if needed>"
+gates_checked:
+  copyright_licensing: "<pass|fail|blocked|not_applicable>"
+  safety_privacy: "<pass|fail|blocked|not_applicable>"
+  owner_approval: "<pass|pending|blocked|not_applicable>"
+next_action: "<exact next step>"
+```
+
+### Memory and evidence persistence
+
+- **Execution state & logs:** status, bounded retry counts, errors, artifact references/paths, handoffs, and exact next action.
+- **Operational lessons:** reusable fixes, failure causes, regression tests/guardrails, and evidence; no unverified claims.
+- **User/workplace facts:** durable memory only for explicitly approved facts (for example, `[workplace_user_approved]`); exclude credentials, API keys, tokens, passwords, and secrets.
+- **Policy/approval gates:** record decisions and evidence in a gate ledger plus task state. Approval status must not be inferred or fabricated.
+
+### Prompt macros
+
+Recovery/team push:
+`/recover-sweep --dept=all` — Inspect canonical memory, task state, handoffs, pending/failed/stale work, logs, and artifacts; retry transient faults up to 3 times; consult Gemini when useful; hand off to peers; safely repair; verify real deliverables; finish independent work first; log exact blockers; persist state, evidence, and approved lessons.
+
+Video production alignment:
+`/task-run VID-QUEUE --scope="Produce and upload scheduled videos on time" --owner=aion --peers=script_agent,editor_agent,qa_agent` — Inspect existing artifacts/logs first; resolve eligible production and QA work immediately; log exact upload, rights, approval, or permission blockers; keep independent items moving; never count demos or substitutes as the requested production deliverable.
+
+**Implementation caveat:** This document establishes the canonical protocol and templates. Do not claim each command is executable until its parser/handler, dispatch integration, persistence, and verification behavior have been tested in the repository.
