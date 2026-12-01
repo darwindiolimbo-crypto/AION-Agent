@@ -263,7 +263,7 @@ def save_music_rights_outreach_queue(agent_output):
             rejected += 1
             reasons.append(f"{track}: rights_scope must be master, composition or both")
             continue
-        if method != "public_business_email" or not re.fullmatch(r"[^@\\s]+@[^@\\s]+\\.[^@\\s]+", email):
+        if method != "public_business_email" or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
             rejected += 1
             reasons.append(f"{track}: only a verified public business email can be queued for automatic sending")
             continue
@@ -314,7 +314,7 @@ def save_music_rights_outreach_queue(agent_output):
     queue["updated_at"] = iso_utc(utc_now())
     temp = MUSIC_RIGHTS_OUTREACH_QUEUE.with_suffix(".json.tmp")
     temp.parent.mkdir(parents=True, exist_ok=True)
-    temp.write_text(json.dumps(queue, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    temp.write_text(json.dumps(queue, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     temp.replace(MUSIC_RIGHTS_OUTREACH_QUEUE)
     return {
         "status": "ready" if queued else "partial",
