@@ -1172,6 +1172,7 @@ def process_independent_task_team(task, description, growth_team_context=""):
             + "DEPARTMENT: " + str(task.get("department", "unspecified")) + "\n"
             + "SPECIALIST: " + agent_id + "\n\n"
             + "SPECIALIST INSTRUCTIONS:\n" + BOT_INSTRUCTIONS.get(agent_id, "Perform only the assigned role described in the task brief; state any capability gap.") + "\n\n"
+            + render_skill_context(task, agent_id, task.get("department", "")) + "\n\n"
             + "TASK BRIEF (authoritative):\n" + description + "\n\n"
             + "RETRIEVED MEMORY:\n" + (role_memory or "No matching approved memory found.") + "\n\n"
             + "INTER-AGENT HANDOFFS — REVIEW BEFORE WORK:\n" + handoff + "\n\n"
