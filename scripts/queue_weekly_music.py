@@ -1,6 +1,7 @@
 """Queue one weekly music-department assignment; safe to rerun."""
 import json
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,6 +52,10 @@ def main():
             return
 
     next_id = max((int(task.get("id", 0)) for task in tasks), default=0) + 1
+    local_tz = ZoneInfo("Asia/Manila")
+    local_now = now.astimezone(local_tz)
+    monday = local_now.date() - timedelta(days=local_now.weekday())
+    not_before = datetime(monday.year, monday.month, monday.day, 8, 30, tzinfo=local_tz).isoformat()
     tasks.append({
         "id": next_id,
         "department": "weekly_music",
@@ -62,6 +67,7 @@ def main():
             "youtube_publisher",
         ],
         "cadence": "weekly",
+        "not_before": not_before,
         "schedule": (
             "Monday 08:30 Asia/Manila (UTC+8): queue the assignment. "
             "Monday 09:30 Asia/Manila (UTC+8): run the dedicated FFmpeg chart renderer. "
