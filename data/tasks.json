@@ -339,7 +339,7 @@
       "child_safety_reviewer"
     ],
     "priority": "P0",
-    "status": "review_required",
+    "status": "cancelled",
     "created": "2026-12-01T00:00:00Z",
     "cadence": "one-time",
     "title": "Immediate CC0 lyric-video pipeline production and release test",
@@ -348,7 +348,7 @@
     "immediate_execution": true,
     "report": "reports/task_38_20261201T111239Z.md",
     "agent_cycle_complete": true,
-    "last_error": "HOLD: no valid hash-bound approvals exist. Reviewer SUCCESSFUL statuses only mean text reports were saved; they are not release approvals. The child-safety report's simulated hash is invalid. Human listening review is also pending. Do not upload.",
+    "last_error": "Owner previously rejected the CC0 demo as the requested deliverable. Keep this artifact only as an internal renderer/Publisher smoke test; do not upload it, count it toward chart quota, or continue specialist review. Actual requested chart-song videos remain blocked on verified master, synchronization, lyrics and artwork permissions.",
     "production_artifact": {
       "workflow_run_id": 46633590358,
       "artifact_id": 15479669288,
@@ -376,7 +376,7 @@
     },
     "evidence_correction": "A prior music_chart_researcher report claimed /media/audio/auld_lang_syne_cc0.wav and SHA-256 e3b0c442... were verified. That SHA-256 is the empty-file digest and is NOT valid source evidence. The actual workflow independently downloaded the Wikimedia Commons Bautsch OGG recording, verified SHA-1 1cf4acdffc1c85e3d3b0ef94be8922cec28c61e2, and confirmed its CC0 1.0 license on the file page.",
     "initial_production_processed_at": "2026-12-01T11:04:28.557125Z",
-    "review_status": "BLOCKED_INVALID_HASH_BOUND_APPROVALS",
+    "review_status": "NOT_FOR_RELEASE_OWNER_REJECTED_CC0_DEMO",
     "required_approvers": [
       "seo_specialist",
       "story_editor",
@@ -390,6 +390,7 @@
       "audience_growth_agent": "Discovery plan only; no approval record or media-hash verification.",
       "child_safety_reviewer": "Text says APPROVED_CHILD_SAFETY but labels its approval hash simulated; not a valid cryptographic approval and it did not verify the exact rendered bytes.",
       "human_listening_review": "PENDING — lyric timing is explicitly approximate and requires playback review."
-    }
+    },
+    "release_status": "NOT_FOR_RELEASE"
   }
 ]
