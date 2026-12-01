@@ -27,7 +27,7 @@ concurrency:
 jobs:
   static-check:
     if: github.event_name == 'pull_request'
-    runs-on: [self-hosted, Linux, ARM64]
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Check Python syntax
