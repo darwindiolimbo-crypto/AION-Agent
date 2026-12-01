@@ -67,8 +67,8 @@ jobs:
           run_id = str(data.get("workflow_run_id") or "")
           artifact_name = str(data.get("artifact_name") or "")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-              output.write("run_id=" + run_id + "\\n")
-              output.write("artifact_name=" + artifact_name + "\\n")
+              output.write("run_id=" + run_id + "\n")
+              output.write("artifact_name=" + artifact_name + "\n")
           print("Standalone CC0 artifact receipt:", "FOUND" if run_id and artifact_name else "MISSING")
           PY
       - name: Download standalone CC0 video artifact
