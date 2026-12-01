@@ -21,6 +21,10 @@ from modules.brain.memory import context_for as memory_context, record_event
 from modules.departments.manager import GLOBAL_AGENT_OPERATING_RULES
 from modules.agent_ops import record_agent_event, latest_agent_outputs, build_handoff_context, preflight_pending_agent_logs
 from modules.time_config import utc_now, iso_utc
+from modules.task_recovery import (
+    mark_task_dispatch_started, mark_task_recovered,
+    record_task_failure, task_is_dispatchable,
+)
 
 ROOT = Path(__file__).resolve().parent
 TASKS = ROOT / "data" / "tasks.json"
@@ -1254,7 +1258,7 @@ def _main_without_worker_lock():
         raise RuntimeError(reason)
 
     tasks = load_tasks()
-    music_pending = [t for t in tasks if t.get("status") == "pending" and t.get("department") == "weekly_music"]
+    music_pending = [t for t in tasks if t.get("department") == "weekly_music" and task_is_dispatchable(t, utc_now())]
     task_filter = parse_task_id_filter(os.getenv("AION_TASK_IDS", ""))
     excluded_task_ids = parse_task_id_filter(os.getenv("AION_EXCLUDE_TASK_IDS", ""))
     # Recover abandoned in_progress tasks after a bounded lease. A killed PRoot/runner
@@ -1284,7 +1288,7 @@ def _main_without_worker_lock():
     pending = sorted(
         (
             t for t in tasks
-            if t.get("status") == "pending"
+            if task_is_dispatchable(t, utc_now())
             and (task_filter is None or int(t.get("id", 0)) in task_filter)
             and (excluded_task_ids is None or int(t.get("id", 0)) not in excluded_task_ids)
         ),
@@ -1301,7 +1305,7 @@ def _main_without_worker_lock():
     if music_pending:
         print("AION: dispatching weekly_music specialists for chart research, rights-evidence assessment and creative/production planning. This text worker cannot acquire media, verify external licenses, render or upload. Missing master/composition/synchronization/artwork permissions must remain BLOCKED_RIGHTS. Actual rendering remains isolated in .github/workflows/weekly-music-render.yml and scripts/music_lyric_video_pipeline.py --render; Publisher release gates remain mandatory.")
     if not pending:
-        print("AION: no text-only tasks queued; no AI request made.")
+        print("AION: no eligible pending/failed tasks are due; no AI request made.")
         return
 
     REPORTS.mkdir(parents=True, exist_ok=True)
@@ -1314,9 +1318,11 @@ def _main_without_worker_lock():
             continue
 
         print(f"AION: SINGLE-WORKER MODE — task #{task_id}; one Gemini specialist at a time using the free-first provider router")
+        mark_task_dispatch_started(task, utc_now())
         task["status"] = "in_progress"
         task["started_at"] = iso_utc(utc_now())
         task.pop("last_error", None)
+        save_tasks(tasks)
         save_tasks(tasks)
         try:
             if task_id == 34 and task.get("department") == "marketing":
@@ -1341,11 +1347,14 @@ def _main_without_worker_lock():
                 count = save_story_bank(task, result)
                 print(f"AION: validated and saved {count} weekly Koala episode briefs.")
         except Exception as error:
-            task["status"] = "pending"
-            task["last_attempt_at"] = iso_utc(utc_now())
-            task["last_error"] = f"{type(error).__name__}: {str(error)[:700]}"
+            failure_text = f"{type(error).__name__}: {str(error)[:1000]}"
+            next_status = record_task_failure(task, failure_text, utc_now())
             save_tasks(tasks)
-            print(f"AION: task #{task_id} failed; returned to pending for retry: {error}")
+            if next_status == "blocked":
+                print(f"AION: task #{task_id} exhausted automatic retries and was escalated to human intervention: {failure_text}")
+            else:
+                retry_at = task.get("recovery", {}).get("next_retry_at")
+                print(f"AION: task #{task_id} failed; AI recovery retry scheduled for {retry_at}: {failure_text}")
             continue
 
         now = utc_now()
@@ -1367,6 +1376,7 @@ def _main_without_worker_lock():
         task["processed_at"] = iso_utc(now)
         task["report"] = str(report_path.relative_to(ROOT))
         if task.get("agent_cycle_complete", True):
+            mark_task_recovered(task)
             if task.get("department") == "weekly_music" and not task.get("weekly_release_quota_complete", False):
                 task["status"] = "pending"
                 task["last_error"] = (
