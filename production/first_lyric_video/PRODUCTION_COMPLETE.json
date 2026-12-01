@@ -1,0 +1,59 @@
+{
+  "status": "RENDERED_AND_VALIDATED",
+  "script_sha256": "fcfb61b0a40cb8c76e681b5c9cdf0fcafaf9a2a6988c6063b71ed90f65e944cb",
+  "title": "Auld Lang Syne — KoalaTV Lyric Video",
+  "artist": "Bautsch",
+  "composition": "Traditional Scottish song; public domain",
+  "recording_license": "CC0 1.0 Universal Public Domain Dedication",
+  "recording_author": "Bautsch",
+  "recording_source": "https://commons.wikimedia.org/wiki/File:AuldLangSyne.ogg",
+  "audio_download": "https://upload.wikimedia.org/wikipedia/commons/a/a6/AuldLangSyne.ogg",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "timed_text_reference": "https://commons.wikimedia.org/wiki/TimedText:AuldLangSyne.ogg.en.srt",
+  "audio_sha1_verified": "1cf4acdffc1c85e3d3b0ef94be8922cec28c61e2",
+  "rendered_at_utc": "2026-12-01T11:09:56.622429+00:00",
+  "transcription": {
+    "method": "Wikimedia Commons timed-text source; no ASR model or paid service required",
+    "lyric_text_source": "https://commons.wikimedia.org/wiki/TimedText:AuldLangSyne.ogg.en.srt",
+    "timing_method": "Source cue boundaries proportionally normalized from the 59-second timed-text timeline to the verified audio duration; approximate timing, requires listening review",
+    "timing_confidence": "APPROXIMATE_REQUIRES_LISTENING_REVIEW",
+    "timing_scale_factor": 0.724298,
+    "caption_lines": 9,
+    "audio_duration_seconds": 42.734
+  },
+  "render": {
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "audio_sample_rate": 48000,
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": "16:9",
+    "orientation": "landscape",
+    "fps": 30,
+    "duration_seconds": 42.8,
+    "file_size_bytes": 1707658,
+    "burned_in_lyric_overlay_pixels_detected": 32483,
+    "av_sync_and_audio_qc": {
+      "file": "KoalaTV_Auld_Lang_Syne_Lyric_Video.mp4",
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "video_start_seconds": 0.0,
+      "audio_start_seconds": 0.0,
+      "video_duration_seconds": 42.8,
+      "audio_duration_seconds": 42.8,
+      "start_offset_seconds": 0.0,
+      "duration_delta_seconds": 0.0,
+      "audio_mean_volume_db": -19.3,
+      "audio_peak_volume_db": -3.2,
+      "status": "passed"
+    }
+  },
+  "files": {
+    "video": "KoalaTV_Auld_Lang_Syne_Lyric_Video.mp4",
+    "thumbnail": "thumbnail.png",
+    "lrc": "lyrics.lrc",
+    "srt": "lyrics.srt",
+    "background": "background.png"
+  },
+  "youtube_upload": "NOT_ATTEMPTED: this first-run workflow produces a verified artifact; publishing is a separate configured Publisher action."
+}
