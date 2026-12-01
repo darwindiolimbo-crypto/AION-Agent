@@ -16,7 +16,7 @@
   {
     "id": 3,
     "description": "Design and implement a safe cloud-backed AION operating system using GitHub Actions, free-first AI routing, independent review, and verified task reporting. Do not claim always-on uptime from scheduled Actions.",
-    "status": "approved",
+    "status": "completed",
     "processed_at": "2026-11-29T01:16:16.275083Z",
     "report": "reports/task_3_20261129T011616Z.md",
     "human_review": {
@@ -25,7 +25,8 @@
       "note": "Reviewed in AION Workplace",
       "reviewed_by": "kupal",
       "reviewed_at": "2026-11-30T06:13:47+00:00"
-    }
+    },
+    "updated": "2026-12-01T03:05:01+00:00"
   },
   {
     "id": 4,
@@ -46,85 +47,105 @@
     "created": "2026-11-29T00:00:00Z",
     "week_key": "2026-W49",
     "priority": "P0",
-    "started_at": "2026-11-30T19:37:37.291008Z",
+    "started_at": "2026-12-01T03:27:27.796067Z",
     "agent_statuses": {
       "music_chart_researcher": {
         "status": "pending",
-        "updated_at": "2026-12-01T00:00:00Z",
-        "log_path": "reports/agent_runs/task_4/20261130T192023912965Z_music_chart_researcher_successful.md",
-        "provider": "gemini",
-        "model": "gemini-3.5-flash-lite",
+        "updated_at": "2026-12-01T03:27:37+00:00",
+        "log_path": "reports/agent_runs/task_4/20261201T032737263198Z_music_chart_researcher_pending.md",
+        "provider": null,
+        "model": null,
         "repair_attempt": 0,
         "error": null
       },
       "music_rights_clearance": {
         "status": "pending",
-        "updated_at": "2026-12-01T00:00:00Z",
-        "log_path": "reports/agent_runs/task_4/20261130T193742906018Z_music_rights_clearance_successful.md",
-        "provider": "gemini",
-        "model": "gemini-3.5-flash-lite",
+        "updated_at": "2026-12-01T03:27:37+00:00",
+        "log_path": "reports/agent_runs/task_4/20261201T032737268764Z_music_rights_clearance_pending.md",
+        "provider": null,
+        "model": null,
         "repair_attempt": 0,
         "error": null
       },
       "lyric_video_producer": {
         "status": "pending",
-        "updated_at": "2026-12-01T00:00:00Z",
-        "log_path": "reports/agent_runs/task_4/20261130T193753609872Z_lyric_video_producer_successful.md",
-        "provider": "gemini",
-        "model": "gemini-3.5-flash-lite",
+        "updated_at": "2026-12-01T03:27:37+00:00",
+        "log_path": "reports/agent_runs/task_4/20261201T032737276632Z_lyric_video_producer_pending.md",
+        "provider": null,
+        "model": null,
         "repair_attempt": 0,
         "error": null
       },
       "youtube_account_manager": {
         "status": "pending",
-        "updated_at": "2026-12-01T00:00:00Z",
-        "log_path": "reports/agent_runs/task_4/20261130T193759617166Z_youtube_account_manager_successful.md",
-        "provider": "gemini",
-        "model": "gemini-3.5-flash-lite",
+        "updated_at": "2026-12-01T03:27:37+00:00",
+        "log_path": "reports/agent_runs/task_4/20261201T032737281103Z_youtube_account_manager_pending.md",
+        "provider": null,
+        "model": null,
         "repair_attempt": 0,
         "error": null
       },
       "youtube_publisher": {
         "status": "pending",
-        "updated_at": "2026-12-01T00:00:00Z",
-        "log_path": "reports/agent_runs/task_4/20261130T193804078895Z_youtube_publisher_successful.md",
-        "provider": "gemini",
-        "model": "gemini-3.5-flash-lite",
+        "updated_at": "2026-12-01T03:27:37+00:00",
+        "log_path": "reports/agent_runs/task_4/20261201T032737289217Z_youtube_publisher_pending.md",
+        "provider": null,
+        "model": null,
         "repair_attempt": 0,
         "error": null
       },
       "gemini_monitor": {
         "status": "pending",
-        "updated_at": "2026-12-01T00:00:00Z",
-        "log_path": "reports/agent_runs/task_4/20261130T193808416258Z_gemini_monitor_successful.md",
-        "provider": "gemini",
-        "model": "gemini-3.5-flash-lite",
+        "updated_at": "2026-12-01T03:27:37+00:00",
+        "log_path": "reports/agent_runs/task_4/20261201T032737292810Z_gemini_monitor_pending.md",
+        "provider": null,
+        "model": null,
         "repair_attempt": 0,
         "error": null
       },
       "aion_developer_repair": {
         "status": "pending",
-        "updated_at": "2026-12-01T00:00:00Z",
-        "log_path": "reports/agent_runs/task_4/20261130T193812779758Z_aion_developer_repair_successful.md",
-        "provider": "gemini",
-        "model": "gemini-3.5-flash-lite",
+        "updated_at": "2026-12-01T03:27:37+00:00",
+        "log_path": "reports/agent_runs/task_4/20261201T032737296777Z_aion_developer_repair_pending.md",
+        "provider": null,
+        "model": null,
         "repair_attempt": 0,
         "error": null
       },
       "task_supervisor": {
         "status": "successful",
-        "updated_at": "2026-11-30T19:38:19+00:00",
-        "log_path": "reports/agent_runs/task_4/20261130T193819638879Z_task_supervisor_successful.md",
+        "updated_at": "2026-12-01T03:27:37+00:00",
+        "log_path": "reports/agent_runs/task_4/20261201T032737246264Z_task_supervisor_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "task_completion_auditor": {
+        "status": "successful",
+        "updated_at": "2026-12-01T02:28:55+00:00",
+        "log_path": "reports/agent_runs/task_4/20261201T022855196716Z_task_completion_auditor_successful.md",
         "provider": "gemini",
         "model": "gemini-3.5-flash-lite",
         "repair_attempt": 0,
         "error": null
       }
     },
-    "agent_cycle_complete": false,
-    "processed_at": "2026-11-30T19:38:19.656015Z",
-    "report": "reports/task_4_20261130T193819Z.md",
-    "last_error": "Recovery continues: ranks 4–10 are now recorded from Billboard sources; rights/assets are not cleared. Continue the next unreviewed chart candidates and lawful fallback production."
+    "agent_cycle_complete": true,
+    "processed_at": "2026-12-01T03:27:37.260751Z",
+    "report": "reports/task_4_20261201T032737Z.md",
+    "agent_activity_updated_at": "2026-11-30T23:48:20.190938Z",
+    "recovered_from_stale_in_progress_at": "2026-12-01T02:10:34.721444Z",
+    "recovery": {
+      "dispatch_count": 2,
+      "last_dispatched_at": "2026-12-01T02:31:44Z",
+      "state": "active",
+      "last_recovery_action": "ai_cycle_completed",
+      "failure_count": 0,
+      "blocked_reason": null,
+      "next_retry_at": null
+    },
+    "last_error": "Weekly music remains open until the release quota has verified unique YouTube upload IDs and public visibility. Revisit prior blockers only if new evidence exists; continue the next unreviewed chart ranks and lawful standalone fallback work."
   },
   {
     "id": 5,
@@ -147,7 +168,18 @@
     "schedule": "daily execution with weekly strategy review",
     "description": "PRIMARY ACCOUNT MANAGER ASSIGNMENT — MANDATORY GROWTH SCORECARD (read data/growth_campaign_targets.json; targets are commitments for the team, not guaranteed audience outcomes):\n- Primary outcome: 15,000 verified campaign views in 30 days = 500/day average and 3,500/week average. Unique viewers are separate. Campaign progress must use the saved Day-0 baseline; never use lifetime views as campaign views.\n- DAILY EXECUTION FLOOR: research 5 qualified adult-facing partner prospects with official source URLs and contact routes; prepare 3 individualized promotion requests with exact recipient, fit reason, subject, body, video/asset, contact-source URL and approval status; prepare 3 channel-ready adult-facing promotional assets (parent, educator, creator/partner variants); prepare 1 eligible Shorts-to-full-episode Related Video handoff for each new public Short. These are concrete assets, not \"recommendations\".\n- WEEKLY OUTCOME TARGETS: 25 qualified prospects, 15 individualized drafts, 10 approved emails sent (only when exact messages are approved and SMTP is configured), 3 creator collaboration invitations (only when exact recipients/video are approved and Studio permits), and 1 accepted external placement with a public URL. One accepted placement per week is a target, not a promise; zero accepted placements triggers a documented segment/value-proposition/asset pivot in the next cycle.\n- MEASURE PROMOTION: log prospect, official contact source, draft ID, approval, sent date, reply, accepted/declined status, live placement URL/date, and 7-day external/referral views and follow-on views. No \"promotion completed\" claim without a live link or verifiable confirmation.\n- MEASURE VIEWS: daily and weekly campaign views versus 500/day and 3,500/week, external views by referring domain, Shorts views/stayed-to-watch, follow-on views, search/suggested/browse, unique viewers, watch time and retention. Show the view gap and choose the next action from the source that is actually weak.\n- FAIL-LOUD: if the required prospect/draft/asset floor is missed, say exactly which item was not delivered and why; do not mark the role READY. If the weekly placement target is missed, change the outreach segment or offer rather than repeating the same generic plan.\n\n Own and lead KoalaTV's 30-day campaign to reach 15,000 genuine YouTube views. First establish a verified baseline (views, unique viewers, watch time, average view duration, retention, subscribers, likes, traffic sources, recent upload performance and subscriber conversion where available). Produce a practical 30-day plan with weekly milestones and daily/weekly KPI reports toward 15,000 genuine views. Track unique viewers separately from views; never conflate the metrics. Coordinate all supporting agents and Publisher. Prioritize legitimate growth routes: analytics-led content and series strategy; stronger openings and retention; honest SEO metadata; accurate high-performing thumbnails; Shorts/clips; playlists and channel-home optimization; Shorts Related Video links to eligible full episodes; YouTube Creator Collaborations with relevant adult creators where eligible; owned adult-facing social/newsletter cross-promotion; parent/educator feedback; and release-time/creative experiments. Verify channel/video Made-for-Kids settings first: do not rely on comments, cards, end screens, notifications, Community posts or native title/thumbnail A/B tests when unavailable. For each action state owner, deliverable, deadline, measurement, and review date. The Account Manager owns the daily/weekly promotion scoreboard and must publish the exact numbers of prospects verified, drafts prepared, approved emails sent, replies, accepted placements and referral views; zero promotion outcomes requires a pivot, not a repeat report. Run measurable experiments, compare results, double down on what works, and correct weak performance. Give the user concise daily status and weekly strategic reports with actual numbers, baseline, target pace, gap, strongest content, actions completed, blockers, and next priorities. Never invent data or claim success without analytics evidence. Never buy or fake engagement, use bots/click farms/engagement exchanges, spam, scrape viewers, mislead audiences, or send unsolicited DMs. Protect child safety and follow YouTube policies. Draft adult-facing promotional posts, creator-partnership emails and account changes for exact human approval before execution. Do not draft comments or moderation actions for Made-for-Kids videos where disabled; do not send or publish. Publisher remains solely responsible for uploading/publishing approved videos. Account Manager owns channel management and audience growth; it does not own video production or bypass approval gates. Current cloud worker may only create reviewable text reports, so distinguish plans from executed actions and do not claim external actions unless tools/results verify them. WEEKLY MUSIC RESPONSIBILITY: coordinate the weekly music department, monitor chart/rights/render/review/upload stages separately, coordinate Publisher, and prepare accurate SEO/promotion drafts only for cleared and approved videos. Never claim an online edit, upload or public post occurred without evidence.",
     "status": "pending",
-    "created": "2026-11-29T00:00:00Z"
+    "created": "2026-11-29T00:00:00Z",
+    "agent_statuses": {
+      "task_completion_auditor": {
+        "status": "successful",
+        "updated_at": "2026-12-01T02:28:55+00:00",
+        "log_path": "reports/agent_runs/task_5/20261201T022855205547Z_task_completion_auditor_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      }
+    }
   },
   {
     "id": 34,
@@ -249,6 +281,15 @@
         "model": null,
         "repair_attempt": 0,
         "error": null
+      },
+      "task_completion_auditor": {
+        "status": "successful",
+        "updated_at": "2026-12-01T02:28:55+00:00",
+        "log_path": "reports/agent_runs/task_34/20261201T022855215738Z_task_completion_auditor_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
       }
     },
     "agent_cycle_complete": false,
@@ -283,7 +324,184 @@
     "description": "GLOBAL TASK — Enforce audio/video quality across every active production output. Read canonical operating policy and memory/KOALATV_AUDIO_VIDEO_QC_RUNBOOK.md before all prompt/render/review/publish work. Audit every AION/KoalaTV production department and workflow: animation, Shorts, long-form, music lyric videos, scheduled workflows, retry paths and Publisher. Reproduce and trace distortion from actual source assets and final MP4; do not guess. Implement one shared audio mixer/QC module with separate dialogue/narration, music and SFX stems, 48 kHz processing, speech intelligibility/ducking, measured loudness, clipping/true-peak ceiling, no silence/dropouts/crackle, default final target stereo -16 LUFS or mono -19 LUFS ±1 LU and true peak <= -1.5 dBTP; AAC 192 kb/s 48 kHz. Implement shared final-file validation after final encode: ffprobe, full decode, streams/codecs, dimensions/aspect ratio/fps/duration, audio metrics, clipping/silence, black/frozen-frame diagnostics, A/V start/duration mismatch <=0.20s, SHA256. Validate each exact rendition including actual Shorts output, never the source master instead. Require full human playback/listening evidence by Story Editor and Child Safety Reviewer; automated metrics/AI review alone cannot attest that the file was watched/listened to. Hash-bind all reviews and Publisher approval; invalidate on any rerender or metadata/thumbnail change. Add regression tests for clipped/overshoot audio, silence, missing streams, corrupt video, wrong dimensions/aspect, duration mismatch, and clean sample. Run full tests and real sample render, inspect/listen and attach actual evidence. Free-only, no paid spend, no upload bypass.",
     "runbook": "memory/KOALATV_AUDIO_VIDEO_QC_RUNBOOK.md",
     "issue": 18,
-    "pull_request": 19
+    "pull_request": 19,
+    "started_at": "2026-11-30T23:54:30.045651Z",
+    "agent_statuses": {
+      "brain_memory": {
+        "status": "successful",
+        "updated_at": "2026-11-30T23:50:06+00:00",
+        "log_path": "reports/agent_runs/task_35/20261130T235006524896Z_brain_memory_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "animation_director": {
+        "status": "successful",
+        "updated_at": "2026-11-30T23:50:06+00:00",
+        "log_path": "reports/agent_runs/task_35/20261130T235006641823Z_animation_director_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "scriptwriter": {
+        "status": "successful",
+        "updated_at": "2026-11-30T23:50:06+00:00",
+        "log_path": "reports/agent_runs/task_35/20261130T235006963050Z_scriptwriter_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "prompt_maker": {
+        "status": "successful",
+        "updated_at": "2026-11-30T23:50:14+00:00",
+        "log_path": "reports/agent_runs/task_35/20261130T235014178635Z_prompt_maker_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "scene_producer": {
+        "status": "successful",
+        "updated_at": "2026-11-30T23:50:14+00:00",
+        "log_path": "reports/agent_runs/task_35/20261130T235014806266Z_scene_producer_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "voice_music_producer": {
+        "status": "successful",
+        "updated_at": "2026-11-30T23:50:14+00:00",
+        "log_path": "reports/agent_runs/task_35/20261130T235014835916Z_voice_music_producer_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "producer": {
+        "status": "successful",
+        "updated_at": "2026-11-30T23:50:23+00:00",
+        "log_path": "reports/agent_runs/task_35/20261130T235023059315Z_producer_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "video_editor": {
+        "status": "successful",
+        "updated_at": "2026-11-30T23:50:24+00:00",
+        "log_path": "reports/agent_runs/task_35/20261130T235024478954Z_video_editor_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "children_animation": {
+        "status": "successful",
+        "updated_at": "2026-11-30T23:50:27+00:00",
+        "log_path": "reports/agent_runs/task_35/20261130T235027857004Z_children_animation_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "lyric_video_producer": {
+        "status": "successful",
+        "updated_at": "2026-11-30T23:50:36+00:00",
+        "log_path": "reports/agent_runs/task_35/20261130T235036408620Z_lyric_video_producer_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "story_editor": {
+        "status": "successful",
+        "updated_at": "2026-11-30T23:50:36+00:00",
+        "log_path": "reports/agent_runs/task_35/20261130T235036419096Z_story_editor_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "child_safety_reviewer": {
+        "status": "successful",
+        "updated_at": "2026-11-30T23:50:36+00:00",
+        "log_path": "reports/agent_runs/task_35/20261130T235036429994Z_child_safety_reviewer_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "youtube_publisher": {
+        "status": "successful",
+        "updated_at": "2026-11-30T23:50:44+00:00",
+        "log_path": "reports/agent_runs/task_35/20261130T235044236016Z_youtube_publisher_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "youtube_account_manager": {
+        "status": "successful",
+        "updated_at": "2026-11-30T23:50:44+00:00",
+        "log_path": "reports/agent_runs/task_35/20261130T235044622897Z_youtube_account_manager_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "gemini_monitor": {
+        "status": "successful",
+        "updated_at": "2026-11-30T23:50:44+00:00",
+        "log_path": "reports/agent_runs/task_35/20261130T235044647319Z_gemini_monitor_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "aion_developer_repair": {
+        "status": "successful",
+        "updated_at": "2026-11-30T23:50:57+00:00",
+        "log_path": "reports/agent_runs/task_35/20261130T235057878624Z_aion_developer_repair_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "task_supervisor": {
+        "status": "successful",
+        "updated_at": "2026-11-30T23:55:21+00:00",
+        "log_path": "reports/agent_runs/task_35/20261130T235521736991Z_task_supervisor_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "task_completion_auditor": {
+        "status": "successful",
+        "updated_at": "2026-12-01T02:28:55+00:00",
+        "log_path": "reports/agent_runs/task_35/20261201T022855224952Z_task_completion_auditor_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      }
+    },
+    "agent_cycle_complete": true,
+    "processed_at": "2026-11-30T23:55:21.751313Z",
+    "report": "reports/task_35_20261130T235521Z.md",
+    "human_review": {
+      "task_id": 35,
+      "decision": "approved",
+      "note": "Reviewed in AION Workplace",
+      "reviewed_by": "kupal",
+      "reviewed_at": "2026-12-01T02:14:36+00:00",
+      "execution_status": "queued_for_worker"
+    },
+    "updated": "2026-12-01T02:14:36+00:00"
   },
   {
     "id": 37,
@@ -322,7 +540,211 @@
       "marketing_analyst",
       "community_manager"
     ],
-    "episode_state": "queued_next_episode"
+    "episode_state": "queued_next_episode",
+    "started_at": "2026-12-01T01:33:42.809978Z",
+    "agent_statuses": {
+      "brain_memory": {
+        "status": "successful",
+        "updated_at": "2026-12-01T01:33:51+00:00",
+        "log_path": "reports/agent_runs/task_37/20261201T013351552101Z_brain_memory_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "animation_director": {
+        "status": "successful",
+        "updated_at": "2026-12-01T01:33:53+00:00",
+        "log_path": "reports/agent_runs/task_37/20261201T013353590797Z_animation_director_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "scriptwriter": {
+        "status": "successful",
+        "updated_at": "2026-12-01T01:33:53+00:00",
+        "log_path": "reports/agent_runs/task_37/20261201T013353616155Z_scriptwriter_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "character_designer": {
+        "status": "successful",
+        "updated_at": "2026-12-01T01:34:00+00:00",
+        "log_path": "reports/agent_runs/task_37/20261201T013400368991Z_character_designer_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "storyboard_artist": {
+        "status": "successful",
+        "updated_at": "2026-12-01T01:34:02+00:00",
+        "log_path": "reports/agent_runs/task_37/20261201T013402004702Z_storyboard_artist_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "prompt_maker": {
+        "status": "successful",
+        "updated_at": "2026-12-01T01:34:02+00:00",
+        "log_path": "reports/agent_runs/task_37/20261201T013402024099Z_prompt_maker_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "scene_producer": {
+        "status": "successful",
+        "updated_at": "2026-12-01T01:34:10+00:00",
+        "log_path": "reports/agent_runs/task_37/20261201T013410113810Z_scene_producer_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "voice_music_producer": {
+        "status": "successful",
+        "updated_at": "2026-12-01T01:34:10+00:00",
+        "log_path": "reports/agent_runs/task_37/20261201T013410167373Z_voice_music_producer_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "producer": {
+        "status": "successful",
+        "updated_at": "2026-12-01T01:34:10+00:00",
+        "log_path": "reports/agent_runs/task_37/20261201T013410189627Z_producer_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "video_editor": {
+        "status": "successful",
+        "updated_at": "2026-12-01T01:34:20+00:00",
+        "log_path": "reports/agent_runs/task_37/20261201T013420479966Z_video_editor_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "children_animation": {
+        "status": "successful",
+        "updated_at": "2026-12-01T01:34:20+00:00",
+        "log_path": "reports/agent_runs/task_37/20261201T013420508046Z_children_animation_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "story_editor": {
+        "status": "successful",
+        "updated_at": "2026-12-01T01:34:20+00:00",
+        "log_path": "reports/agent_runs/task_37/20261201T013420524879Z_story_editor_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "seo_specialist": {
+        "status": "successful",
+        "updated_at": "2026-12-01T01:34:25+00:00",
+        "log_path": "reports/agent_runs/task_37/20261201T013425892484Z_seo_specialist_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "audience_growth_agent": {
+        "status": "successful",
+        "updated_at": "2026-12-01T01:34:27+00:00",
+        "log_path": "reports/agent_runs/task_37/20261201T013427982689Z_audience_growth_agent_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "child_safety_reviewer": {
+        "status": "successful",
+        "updated_at": "2026-12-01T01:34:28+00:00",
+        "log_path": "reports/agent_runs/task_37/20261201T013428009289Z_child_safety_reviewer_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "youtube_publisher": {
+        "status": "successful",
+        "updated_at": "2026-12-01T01:34:35+00:00",
+        "log_path": "reports/agent_runs/task_37/20261201T013435193386Z_youtube_publisher_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "youtube_account_manager": {
+        "status": "successful",
+        "updated_at": "2026-12-01T01:34:38+00:00",
+        "log_path": "reports/agent_runs/task_37/20261201T013438159023Z_youtube_account_manager_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "gemini_monitor": {
+        "status": "successful",
+        "updated_at": "2026-12-01T01:34:38+00:00",
+        "log_path": "reports/agent_runs/task_37/20261201T013438171225Z_gemini_monitor_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "aion_developer_repair": {
+        "status": "successful",
+        "updated_at": "2026-12-01T01:34:59+00:00",
+        "log_path": "reports/agent_runs/task_37/20261201T013459065107Z_aion_developer_repair_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "task_supervisor": {
+        "status": "successful",
+        "updated_at": "2026-12-01T01:36:33+00:00",
+        "log_path": "reports/agent_runs/task_37/20261201T013633012776Z_task_supervisor_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "task_completion_auditor": {
+        "status": "successful",
+        "updated_at": "2026-12-01T02:28:55+00:00",
+        "log_path": "reports/agent_runs/task_37/20261201T022855232971Z_task_completion_auditor_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      }
+    },
+    "agent_cycle_complete": true,
+    "processed_at": "2026-12-01T01:36:33.025491Z",
+    "report": "reports/task_37_20261201T013633Z.md",
+    "human_review": {
+      "task_id": 37,
+      "decision": "approved",
+      "note": "Reviewed in AION Workplace",
+      "reviewed_by": "kupal",
+      "reviewed_at": "2026-12-01T02:14:40+00:00",
+      "execution_status": "queued_for_worker"
+    },
+    "updated": "2026-12-01T02:14:40+00:00"
   },
   {
     "id": 38,
@@ -340,6 +762,77 @@
     "cadence": "one-time",
     "title": "Immediate CC0 lyric-video pipeline production and release test",
     "schedule": "IMMEDIATE — start in the next available worker cycle; deadline 2026-12-01 03:00 Asia/Manila.",
-    "description": "TEST RELEASE TASK — Do not use any Top 20 copyrighted chart recording for this test. Use the existing verified CC0/public-domain Auld Lang Syne test recording and traditional public-domain composition already established by the repository's autonomous pipeline, verifying current source license and checksum again. Produce a genuine landscape lyric video via the existing FFmpeg pipeline (1920x1080, timed captions/lyrics, KoalaTV watermark, thumbnail, FFprobe/AV validation, SHA-256 evidence). Then proceed through independent review gates and YouTube Publisher workflow: verify OAuth credentials/channel identity, exact media hash, all required hash-bound approvals, made-for-kids/privacy, thumbnail, idempotent upload ledger, upload and public visibility read-back. Publish only if every gate passes; do not fabricate artifacts, reviews, upload IDs, or public status. If renderer or Publisher workflow cannot be executed/credentials missing, report the exact failure and preserve artifacts/logs; no handoff pretending release completed. This test is not a chart entry and must not be counted toward chart Top 20. While this runs, continue the separate Top 20 chart research and lawful master/composition/sync/lyrics/artwork rights clearance task; skip uncleared copyrighted candidates and seek next eligible CC0/public-domain/licensed track for the next video. Single worker, sequential specialists only."
+    "description": "TEST RELEASE TASK — Do not use any Top 20 copyrighted chart recording for this test. Use the existing verified CC0/public-domain Auld Lang Syne test recording and traditional public-domain composition already established by the repository's autonomous pipeline, verifying current source license and checksum again. Produce a genuine landscape lyric video via the existing FFmpeg pipeline (1920x1080, timed captions/lyrics, KoalaTV watermark, thumbnail, FFprobe/AV validation, SHA-256 evidence). Then proceed through independent review gates and YouTube Publisher workflow: verify OAuth credentials/channel identity, exact media hash, all required hash-bound approvals, made-for-kids/privacy, thumbnail, idempotent upload ledger, upload and public visibility read-back. Publish only if every gate passes; do not fabricate artifacts, reviews, upload IDs, or public status. If renderer or Publisher workflow cannot be executed/credentials missing, report the exact failure and preserve artifacts/logs; no handoff pretending release completed. This test is not a chart entry and must not be counted toward chart Top 20. While this runs, continue the separate Top 20 chart research and lawful master/composition/sync/lyrics/artwork rights clearance task; skip uncleared copyrighted candidates and seek next eligible CC0/public-domain/licensed track for the next video. Single worker, sequential specialists only.",
+    "updated": "2026-12-01T01:38:58+00:00",
+    "started_at": "2026-12-01T01:40:47.045028Z",
+    "agent_statuses": {
+      "music_chart_researcher": {
+        "status": "pending",
+        "updated_at": "2026-12-01T01:41:26+00:00",
+        "log_path": "reports/agent_runs/task_38/20261201T014126874019Z_music_chart_researcher_pending.md",
+        "provider": null,
+        "model": null,
+        "repair_attempt": 0,
+        "error": null
+      },
+      "music_rights_clearance": {
+        "status": "pending",
+        "updated_at": "2026-12-01T01:41:26+00:00",
+        "log_path": "reports/agent_runs/task_38/20261201T014126880888Z_music_rights_clearance_pending.md",
+        "provider": null,
+        "model": null,
+        "repair_attempt": 0,
+        "error": null
+      },
+      "lyric_video_producer": {
+        "status": "pending",
+        "updated_at": "2026-12-01T01:41:26+00:00",
+        "log_path": "reports/agent_runs/task_38/20261201T014126888742Z_lyric_video_producer_pending.md",
+        "provider": null,
+        "model": null,
+        "repair_attempt": 0,
+        "error": null
+      },
+      "youtube_account_manager": {
+        "status": "pending",
+        "updated_at": "2026-12-01T01:41:26+00:00",
+        "log_path": "reports/agent_runs/task_38/20261201T014126896019Z_youtube_account_manager_pending.md",
+        "provider": null,
+        "model": null,
+        "repair_attempt": 0,
+        "error": null
+      },
+      "youtube_publisher": {
+        "status": "pending",
+        "updated_at": "2026-12-01T01:41:26+00:00",
+        "log_path": "reports/agent_runs/task_38/20261201T014126904467Z_youtube_publisher_pending.md",
+        "provider": null,
+        "model": null,
+        "repair_attempt": 0,
+        "error": null
+      },
+      "task_supervisor": {
+        "status": "successful",
+        "updated_at": "2026-12-01T01:41:26+00:00",
+        "log_path": "reports/agent_runs/task_38/20261201T014126857721Z_task_supervisor_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      },
+      "task_completion_auditor": {
+        "status": "successful",
+        "updated_at": "2026-12-01T02:28:55+00:00",
+        "log_path": "reports/agent_runs/task_38/20261201T022855240076Z_task_completion_auditor_successful.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null
+      }
+    },
+    "agent_cycle_complete": true,
+    "processed_at": "2026-12-01T01:41:26.871120Z",
+    "report": "reports/task_38_20261201T014126Z.md",
+    "last_error": "Weekly music remains open until the release quota has verified unique YouTube upload IDs and public visibility. Revisit prior blockers only if new evidence exists; continue the next unreviewed chart ranks and lawful standalone fallback work."
   }
 ]
