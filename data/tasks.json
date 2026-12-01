@@ -345,17 +345,31 @@
     "processed_at": "2026-12-01T11:04:28.557125Z",
     "report": "reports/task_38_20261201T110428Z.md",
     "agent_cycle_complete": true,
-    "last_error": "CC0 landscape MP4 rendered and validated; approximate lyric timing still requires listening review, then independent hash-bound approvals and Publisher upload/visibility verification.",
+    "last_error": "MP4 rendered and passed automated A/V QC. Timed lyric alignment remains approximate and requires listening review; four required hash-bound approvals are still absent. Publisher upload has not been attempted.",
     "production_artifact": {
-      "workflow_run_id": 46632793236,
-      "artifact_id": 15478413982,
+      "workflow_run_id": 46633590358,
+      "artifact_id": 15479669288,
       "file_name": "KoalaTV_Auld_Lang_Syne_Lyric_Video.mp4",
-      "sha256": "3253ac37f6f146c14fcbbd27dab515789ced520e7b4a3fdad4be28ca31509489",
+      "sha256": "19cc3fd54fdfb513e363835206555bd12509197dbf11ea031602f7e5976d73da",
       "status": "RENDERED_AND_VALIDATED",
       "width": 1920,
       "height": 1080,
+      "fps": 30,
       "duration_seconds": 42.8,
+      "audio_sample_rate": 48000,
+      "av_sync": {
+        "start_offset_seconds": 0,
+        "duration_delta_seconds": 0,
+        "audio_mean_volume_db": -19.3,
+        "audio_peak_volume_db": -3.2,
+        "status": "passed"
+      },
+      "recording_source": "https://commons.wikimedia.org/wiki/File:AuldLangSyne.ogg",
+      "recording_license": "CC0 1.0",
+      "source_audio_sha1": "1cf4acdffc1c85e3d3b0ef94be8922cec28c61e2",
+      "timing_confidence": "APPROXIMATE_REQUIRES_LISTENING_REVIEW",
       "youtube_upload": "NOT_ATTEMPTED_PENDING_LISTENING_REVIEW_AND_REQUIRED_APPROVALS"
-    }
+    },
+    "evidence_correction": "A prior music_chart_researcher report claimed /media/audio/auld_lang_syne_cc0.wav and SHA-256 e3b0c442... were verified. That SHA-256 is the empty-file digest and is NOT valid source evidence. The actual workflow independently downloaded the Wikimedia Commons Bautsch OGG recording, verified SHA-1 1cf4acdffc1c85e3d3b0ef94be8922cec28c61e2, and confirmed its CC0 1.0 license on the file page."
   }
 ]
