@@ -27,8 +27,9 @@ if [ -z "${AION_WEB_USERNAME:-}" ] || [ -z "${AION_WEB_PASSWORD:-}" ]; then
 fi
 
 cd "$ROOT"
-# Keep one Uvicorn process: the Workplace dispatcher uses in-process thread state.
+# Multiple web processes share dispatcher state in SQLite.
+export AION_WORKPLACE_STATE_DB="${AION_WORKPLACE_STATE_DB:-${RUNTIME_DIR}/workplace-worker-state.sqlite3}"
 exec "$VENV/bin/python" -m uvicorn web.workplace:app \
     --host "$HOST" \
     --port "$PORT" \
-    --workers 1
+    --workers "${AION_UVICORN_WORKERS:-3}"
