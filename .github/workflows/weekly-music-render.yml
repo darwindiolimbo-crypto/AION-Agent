@@ -48,8 +48,8 @@ jobs:
           sudo apt-get install -y ffmpeg fonts-dejavu-core python3-pil
       - name: Compile renderer and run manifest validation tests
         run: |
-          python3 -m py_compile scripts/music_lyric_video_pipeline.py scripts/publish_music_videos.py
-          python3 -m unittest tests.test_music_lyric_video_pipeline tests.test_publish_music_videos -v
+          python3 -m py_compile scripts/music_lyric_video_pipeline.py scripts/publish_music_videos.py scripts/ai_video_generator.py scripts/youtube_preflight.py
+          python3 -m unittest tests.test_music_lyric_video_pipeline tests.test_publish_music_videos tests.test_ai_video_generator -v
       - name: Render every independently rights-cleared manifest entry
         if: github.event_name != 'pull_request'
         run: python3 scripts/music_lyric_video_pipeline.py --render
