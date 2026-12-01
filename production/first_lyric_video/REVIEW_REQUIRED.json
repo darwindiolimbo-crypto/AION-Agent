@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "status": "AWAITING_HUMAN_REVIEW",
+  "release_authorized": false,
+  "release_type": "non_chart_cc0",
+  "title": "Auld Lang Syne — KoalaTV Lyric Video",
+  "artist": "Bautsch",
+  "source_workflow_run_id": 46633590358,
+  "source_workflow_run_number": 48,
+  "artifact_id": 15479669288,
+  "artifact_name": "koalatv-first-lyric-video-48",
+  "artifact_expires_at": "2026-12-31T11:09:56Z",
+  "video_filename": "KoalaTV_Auld_Lang_Syne_Lyric_Video.mp4",
+  "video_sha256": "19cc3fd54fdfb513e363835206555bd12509197dbf11ea031602f7e5976d73da",
+  "thumbnail_filename": "thumbnail.png",
+  "thumbnail_sha256": "a8abc11409b158e3bc3b02e5dd20fb9b8d7af51b8852cfbc6bdb1db7fa05a8da",
+  "production_report_path": "production/first_lyric_video/PRODUCTION_COMPLETE.json",
+  "review_requirements": [
+    "Listen to the complete MP4 and confirm audio playback is acceptable.",
+    "Watch all nine lyric captions and confirm their timing matches the sung words.",
+    "If any timing is wrong, reject this exact file hash and regenerate before reviewing again.",
+    "Record the reviewer's identity and this exact video SHA-256 in the human listening review approval.",
+    "Obtain hash-bound approvals from seo_specialist, story_editor, audience_growth_agent, and child_safety_reviewer.",
+    "Approve final title, description, category, tags, thumbnail, privacy status, and made_for_kids setting.",
+    "Only after all preceding checks pass, create a release queue entry with release_authorized=true."
+  ],
+  "approvals": {
+    "human_listening_review": false,
+    "human_reviewed_file_sha256": null,
+    "human_reviewer": null,
+    "seo_specialist": "PENDING",
+    "story_editor": "PENDING",
+    "audience_growth_agent": "PENDING",
+    "child_safety_reviewer": "PENDING",
+    "metadata_approval": "PENDING"
+  },
+  "notes": [
+    "The artifact archive and exact MP4/thumbnail hashes were verified from GitHub Actions artifact 15479669288.",
+    "Production report records approximate lyric timing; human listening review is mandatory.",
+    "This file is a review handoff only. It is not a release queue entry and does not authorize upload.",
+    "No YouTube upload has been attempted for this artifact."
+  ]
+}
