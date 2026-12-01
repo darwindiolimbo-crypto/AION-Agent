@@ -16,17 +16,17 @@ concurrency:
 
 jobs:
   syntax-and-tests:
-    # Reuse the registered ARM64 self-hosted runner; hosted runner allocation was unavailable.
-    runs-on: [self-hosted, Linux, ARM64]
-    timeout-minutes: 10
+    # CI uses a hosted runner so it cannot remain queued waiting for a phone/Termux runner.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - name: Check out AION
         uses: actions/checkout@v4
 
       - name: Install system Python media dependency
         run: |
-          apt-get update
-          apt-get install -y python3-pil
+          sudo apt-get update
+          sudo apt-get install -y python3-pil
       - name: Use runner-provided Python
         run: python3 --version
 
