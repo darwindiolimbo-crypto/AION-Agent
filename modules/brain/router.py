@@ -9,6 +9,8 @@ from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
+from modules.skills.engine import augment_system_prompt
+
 from pathlib import Path
 
 
