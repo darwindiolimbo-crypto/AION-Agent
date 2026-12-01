@@ -6,12 +6,12 @@ import unittest
 from pathlib import Path
 from web.worker_state import claim_worker, finish_worker
 
-def _claim_child(path, barrier, results):
+def _claim_child(path, barrier, release_event, results):
     barrier.wait()
     claimed, _ = claim_worker(os.getpid(), "2026-12-01T00:00:00+00:00", path)
     results.put(claimed)
     if claimed:
-        time.sleep(0.4)
+        release_event.wait(5)
         finish_worker(os.getpid(), "idle", "2026-12-01T00:00:01+00:00", db_path=path)
 
 class WorkplaceSharedWorkerStateTests(unittest.TestCase):
@@ -20,11 +20,13 @@ class WorkplaceSharedWorkerStateTests(unittest.TestCase):
             path = str(Path(directory) / "worker.sqlite3")
             context = multiprocessing.get_context("fork")
             barrier = context.Barrier(2)
+            release_event = context.Event()
             results = context.Queue()
-            workers = [context.Process(target=_claim_child, args=(path,barrier,results)) for _ in range(2)]
+            workers = [context.Process(target=_claim_child, args=(path,barrier,release_event,results)) for _ in range(2)]
             for worker in workers:
                 worker.start()
             outcomes = [results.get(timeout=5), results.get(timeout=5)]
+            release_event.set()
             for worker in workers:
                 worker.join(timeout=5)
             self.assertEqual(sorted(outcomes), [False, True])
