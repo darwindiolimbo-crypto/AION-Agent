@@ -26,7 +26,7 @@ SKILLS = {
 }
 RULES = {
     "brainstorming": ("new feature", "feature request", "design", "build", "create", "implement", "integrate"),
-    "writing-plans": ("multi-step", "workflow", "pipeline", "integrate", "refactor", "migration", "roadmap"),
+    "writing-plans": ("multi-step", "workflow", "pipeline", "integrate", "integration", "refactor", "migration", "roadmap"),
     "systematic-debugging": ("bug", "broken", "fail", "failed", "error", "fix", "repair", "not working", "regression"),
     "test-driven-development": ("code", "python", "developer", "function", "module", "bug", "fix", "implement", "refactor", "test"),
     "executing-plans": ("task", "execute", "workflow", "pipeline", "production", "release"),
