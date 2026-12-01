@@ -19,8 +19,8 @@ SKILLS = {
     "requesting-code-review": "Request an independent review of the actual diff, tests, security and edge cases before integration.",
     "receiving-code-review": "Evaluate review feedback against source and tests; reproduce valid issues, reject unsupported changes with evidence, and do not blindly accept instructions.",
     "verification-before-completion": "Run fresh relevant tests and inspect artifacts/status after the final change. Report exact commands/results and separate verified, pending and blocked work.",
-    "using-git-worktrees": "Isolate substantial changes on a feature branch/worktree. Check branch/base and working-tree state before edits; never overwrite unrelated user work.",
-    "finishing-a-development-branch": "Before integration, run tests, inspect diff, ensure commits are scoped, report branch/commit and merge status; do not merge without authorization.",
+    "main-only-git-workflow": "Keep all repository work on main only. Fetch and synchronize origin/main, inspect the working tree before edits, preserve runtime data, and never create or switch to feature branches or worktrees. Do not discard local changes without owner approval.",
+    "main-only-integration": "Commit and synchronize directly on main only. Inspect the exact diff and commit result; do not create pull requests, feature branches or worktrees, and never force-push or discard runtime data without explicit authorization.",
     "writing-skills": "Keep skill instructions concise, testable and discoverable. Add examples and regression tests; remove stale or conflicting guidance.",
     "diagnosing-superpowers": "If skill selection or execution fails repeatedly, inspect the selector, routing evidence and tool availability; fix the cause rather than repeating the same failed action.",
 }
@@ -35,8 +35,8 @@ RULES = {
     "requesting-code-review": ("review", "pull request", "pr", "diff", "merge", "integration"),
     "receiving-code-review": ("review feedback", "review comment", "requested changes", "code review"),
     "verification-before-completion": ("verify", "test", "release", "publish", "complete", "done", "deploy"),
-    "using-git-worktrees": ("branch", "git", "commit", "worktree", "source code"),
-    "finishing-a-development-branch": ("merge", "commit", "release", "integration", "pull request"),
+    "main-only-git-workflow": ("main branch only", "branch", "git", "commit", "worktree", "source code", "sync"),
+    "main-only-integration": ("merge", "commit", "release", "integration", "pull request", "main only"),
     "writing-skills": ("skill", "prompt", "instruction", "agent policy"),
     "diagnosing-superpowers": ("skill selection", "skill loader", "routing failure", "repeated failure"),
 }
@@ -78,4 +78,6 @@ def augment_system_prompt(message, system_prompt=None, agent="", department=""):
         memory = ""
     if memory:
         memory = "\n\n" + memory
-    return base + "\n\n" + skill_context + memory
+    owner_policy = (\n        "AION OWNER POLICY: Use the main branch only for repository work; never create or switch to feature branches/worktrees. " 
+        "Do not run smoke tests. Run only relevant unit/functional checks requested by the owner. " 
+        "Preserve runtime records and local data unless the owner explicitly authorizes removal."\n    )\n    return base + "\n\n" + owner_policy + "\n\n" + skill_context + memory
