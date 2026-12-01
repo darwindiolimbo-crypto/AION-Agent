@@ -5,7 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from scripts.aion_schedule_monitor import collect_scheduled_events, collect_workflow_runs, next_daily_occurrence, next_weekday_occurrence
+from scripts.aion_schedule_monitor import collect_scheduled_events, collect_overdue_scheduled_events, collect_workflow_runs, next_daily_occurrence, next_weekday_occurrence
 
 
 class AionScheduleMonitorTests(unittest.TestCase):
@@ -72,6 +72,37 @@ class AionScheduleMonitorTests(unittest.TestCase):
         self.assertEqual(local.weekday(), 0)
         self.assertEqual((local.hour, local.minute), (8, 30))
         self.assertGreater(due, now)
+
+    def test_workflow_cron_supports_weekly_non_midnight_and_daily_schedules(self):
+        now = datetime(2026, 11, 30, 0, 0, tzinfo=timezone.utc)
+        with TemporaryDirectory() as temp:
+            Path(temp, "weekly-render.yml").write_text('on:\\n  schedule:\\n    - cron: "30 1 * * 1"\\n')
+            Path(temp, "daily.yml").write_text('on:\\n  schedule:\\n    - cron: "45 0 * * *"\\n')
+            with patch("scripts.aion_schedule_monitor.WORKFLOWS_DIR", Path(temp)):
+                events = collect_scheduled_events({}, now, [])
+        weekly = [item for item in events if item["name"] == "weekly-render.yml"]
+        daily = [item for item in events if item["name"] == "daily.yml"]
+        self.assertEqual(len(weekly), 1)
+        self.assertEqual(weekly[0]["due_at"], "2026-11-30T01:30:00+00:00")
+        self.assertEqual(len(daily), 1)
+        self.assertEqual(daily[0]["due_at"], "2026-11-30T00:45:00+00:00")
+
+    def test_cron_day_of_month_and_weekday_or_semantics(self):
+        from scripts.aion_schedule_monitor import cron_matches
+        self.assertTrue(cron_matches(datetime(2026, 12, 1, 0, 0, tzinfo=timezone.utc), "0 0 1 * 1"))
+        self.assertTrue(cron_matches(datetime(2026, 12, 7, 0, 0, tzinfo=timezone.utc), "0 0 1 * 1"))
+        self.assertFalse(cron_matches(datetime(2026, 12, 8, 0, 0, tzinfo=timezone.utc), "0 0 1 * 1"))
+
+    def test_reports_missed_workflow_cron_occurrence(self):
+        now = datetime(2026, 11, 30, 2, 0, tzinfo=timezone.utc)
+        with TemporaryDirectory() as temp:
+            Path(temp, "weekly-render.yml").write_text('on:\\n  schedule:\\n    - cron: "30 1 * * 1"\\n')
+            with patch("scripts.aion_schedule_monitor.WORKFLOWS_DIR", Path(temp)):
+                events = collect_overdue_scheduled_events({}, now, [])
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]["name"], "weekly-render.yml")
+        self.assertEqual(events[0]["due_at"], "2026-11-30T01:30:00+00:00")
+        self.assertEqual(events[0]["schedule_status"], "overdue")
 
 
 if __name__ == "__main__":
