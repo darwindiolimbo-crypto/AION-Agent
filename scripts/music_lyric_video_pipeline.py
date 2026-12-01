@@ -76,11 +76,12 @@ def monetization_rights_status(entry):
         "channel_monetization_permitted": all(status.values()),
         "master": status["master"],
         "composition": status["composition"],
-        "copyright_owner_revenue_share_may_be_available": True,
+        "copyright_owner_revenue_share": "conditional_on_youtube_eligibility_and_publisher_claim",
         "note": (
-            "If an active Content ID claim remains and YouTube Studio offers revenue sharing, "
-            "the owner can select the offered sharing option there. The YouTube Data API "
-            "does not expose a control to enable that option."
+            "Eligible cover videos may share revenue after the music publisher claims them "
+            "and YouTube Studio displays the 'Sharing ad earnings' option. The channel must "
+            "be in the YouTube Partner Program. Select the offered option in Studio; the "
+            "YouTube Data API does not expose a control to enable it."
         ),
     }
 
