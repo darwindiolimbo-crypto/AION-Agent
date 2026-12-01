@@ -494,7 +494,7 @@ def save_creator_outreach_queue(agent_output):
     queue["last_collaboration_invites_rejected"] = collabs_rejected
     OUTREACH_QUEUE.parent.mkdir(parents=True, exist_ok=True)
     temp = OUTREACH_QUEUE.with_suffix(".json.tmp")
-    temp.write_text(json.dumps(queue, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    temp.write_text(json.dumps(queue, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     temp.replace(OUTREACH_QUEUE)
 
     status = "ready" if new_prospects_count >= 5 and accepted >= 3 and collabs_added >= 3 else "partial"
