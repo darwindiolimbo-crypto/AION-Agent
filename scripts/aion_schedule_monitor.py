@@ -260,6 +260,8 @@ def collect_scheduled_events(inventory, now_utc, tasks=None):
                     })
             except (TypeError, ValueError):
                 pass
+            # not_before is the canonical machine-readable start gate for this task.
+            continue
         schedule = str(task.get("schedule", ""))
         timezone_match = re.search(r"([A-Za-z_]+/[A-Za-z_]+)", schedule)
         timezone_name = timezone_match.group(1) if timezone_match else "Asia/Manila"
