@@ -1141,6 +1141,27 @@ def process_independent_task_team(task, description, growth_team_context=""):
 
     assigned = list(task.get("assigned_agents", []))
     statuses = task.setdefault("agent_statuses", {})
+
+    # The supervisor is a gate over specialist execution, never a parallel
+    # success signal. Clear stale supervisor success before every cycle and
+    # persist the incomplete state before dispatching any specialist.
+    task["agent_cycle_complete"] = False
+    specialists_complete = bool(assigned) and all(
+        statuses.get(name, {}).get("status") in {"successful", "passed"}
+        for name in assigned
+    )
+    record_agent_event(
+        task,
+        "task_supervisor",
+        "in_progress" if specialists_complete else "pending",
+        reason=(
+            "Supervisor synthesis is starting after all assigned specialists completed."
+            if specialists_complete
+            else "Waiting for every assigned specialist; supervisory success is withheld."
+        ),
+    )
+    persist_agent_activity(task)
+
     if not assigned:
         receipt = ask_with_metadata(
             make_prompt(int(task.get("id", 0)), description, task, growth_team_context),
@@ -1527,12 +1548,11 @@ def _main_without_worker_lock():
                     "and public visibility. Revisit prior blockers only if new evidence exists; continue the next "
                     "unreviewed chart ranks and lawful standalone fallback work."
                 )
-                for agent_id in task.get("assigned_agents", []):
-                    record_agent_event(
-                        task, agent_id, "pending",
-                        reason="No verified weekly release quota yet; continue next unreviewed candidates and recover blockers."
-                    )
-                print(f"AION: report saved for weekly music task #{task_id}; status=pending; continuing until verified release quota.")
+                # Specialist execution receipts are durable. An unmet release quota
+                # keeps the TASK pending, but must not erase successful specialist
+                # states or manufacture a new pending cycle. New evidence or a
+                # specifically re-queued candidate is required for another dispatch.
+                print(f"AION: report saved for weekly music task #{task_id}; status=pending; specialist receipts preserved; release quota remains open.")
             else:
                 task["status"] = "review_required"
                 task.pop("last_error", None)
