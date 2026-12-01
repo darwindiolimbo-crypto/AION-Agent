@@ -64,6 +64,24 @@ def release_worker_lock(handle):
 
 
 
+def task_is_due(task, now=None):
+    """Return whether a task's optional ISO-8601 not_before gate has opened."""
+    raw = task.get("not_before")
+    if not raw:
+        return True
+    try:
+        due = datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return False
+    if due.tzinfo is None:
+        # Ambiguous local timestamps fail closed; generated gates always include an offset.
+        return False
+    current = now or utc_now()
+    if current.tzinfo is None:
+        raise ValueError("task eligibility comparison requires an aware current time")
+    return due.astimezone(timezone.utc) <= current.astimezone(timezone.utc)
+
+
 def load_tasks():
     with TASKS.open(encoding="utf-8") as handle:
         tasks = json.load(handle)
@@ -1410,6 +1428,7 @@ def _main_without_worker_lock():
             if t.get("status") == "pending"
             and (task_filter is None or int(t.get("id", 0)) in task_filter)
             and (excluded_task_ids is None or int(t.get("id", 0)) not in excluded_task_ids)
+            and task_is_due(t, now)
         ),
         key=task_queue_priority,
     )

@@ -48,6 +48,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
           AION_MAX_OUTPUT_TOKENS: "2500"
           AION_MAX_TASKS_PER_RUN: "1"
+          # Tasks 5 and 34 are owned by the dedicated 08:45 Manila daily workflow.
+          AION_EXCLUDE_TASK_IDS: "5,34"
           AION_WORKER_LOCK_PATH: /tmp/aion-worker.lock
         run: python3 cloud_worker.py
 

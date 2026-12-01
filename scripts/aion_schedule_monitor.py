@@ -243,6 +243,25 @@ def collect_scheduled_events(inventory, now_utc, tasks=None):
                 events.append({"name": agent.get("title", agent.get("id")), "agent_id": agent.get("id"), "due_at": due.isoformat(), "timezone": weekly.group(3)})
 
     for task in tasks or []:
+        not_before = task.get("not_before")
+        if not_before:
+            try:
+                eligible_at = datetime.fromisoformat(str(not_before).replace("Z", "+00:00"))
+                if eligible_at.tzinfo is None:
+                    raise ValueError("not_before must include a timezone offset")
+                eligible_at = eligible_at.astimezone(timezone.utc)
+                if now_utc <= eligible_at <= end:
+                    events.append({
+                        "name": f"Task #{task.get('id')} start eligibility",
+                        "task_id": task.get("id"),
+                        "due_at": eligible_at.isoformat(),
+                        "timezone": str(task.get("timezone") or "Asia/Manila"),
+                        "schedule_status": "not_before",
+                    })
+            except (TypeError, ValueError):
+                pass
+            # not_before is the canonical machine-readable start gate for this task.
+            continue
         schedule = str(task.get("schedule", ""))
         timezone_match = re.search(r"([A-Za-z_]+/[A-Za-z_]+)", schedule)
         timezone_name = timezone_match.group(1) if timezone_match else "Asia/Manila"
