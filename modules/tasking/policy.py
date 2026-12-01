@@ -1,5 +1,6 @@
 """Small, fail-closed task contract helpers shared by AION task entry points."""
 TERMINAL = {"completed", "cancelled"}
+REVIEW_STATES = {"review_required"}
 ACTIVE = {"pending", "in_progress", "blocked", "failed"}
 
 def validate_task(task):
@@ -11,7 +12,7 @@ def validate_task(task):
     if not str(task.get("title") or task.get("description") or "").strip():
         errors.append("task needs a title or description")
     status = str(task.get("status", "pending")).lower()
-    if status not in ACTIVE | TERMINAL:
+    if status not in ACTIVE | TERMINAL | REVIEW_STATES:
         errors.append("unsupported task status: " + status)
     deps = task.get("depends_on", [])
     if not isinstance(deps, list) or any(str(x) == str(task.get("id")) for x in deps):
