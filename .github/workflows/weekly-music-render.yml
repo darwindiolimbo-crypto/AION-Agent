@@ -61,7 +61,6 @@ jobs:
         if: github.event_name != 'pull_request'
         run: |
           python3 - <<'PY'
-          import re
           import sys
           from pathlib import Path
           report = Path("production/music_lyric_videos/LATEST_RUN.md")
@@ -69,11 +68,16 @@ jobs:
               print("BLOCKED_NO_PRODUCTION_REPORT: renderer did not write LATEST_RUN.md")
               raise SystemExit(2)
           content = report.read_text(encoding="utf-8")
-          match = re.search(r"\\*\\*Rendered and QA-passed:\\*\\*\\s*(\\d+)", content)
-          if not match:
+          prefix = "**Rendered and QA-passed:**"
+          line = next((item for item in content.splitlines() if item.startswith(prefix)), "")
+          if not line:
               print("BLOCKED_UNVERIFIABLE_RENDER_COUNT: production report has no QA-passed count")
               raise SystemExit(2)
-          count = int(match.group(1))
+          try:
+              count = int(line[len(prefix):].strip())
+          except ValueError:
+              print("BLOCKED_UNVERIFIABLE_RENDER_COUNT: QA-passed count is not an integer")
+              raise SystemExit(2)
           if count < 1:
               print("BLOCKED_NO_ELIGIBLE_VIDEO: zero rights-cleared videos passed render and QA; see LATEST_RUN.md")
               raise SystemExit(2)
