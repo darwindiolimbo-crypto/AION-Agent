@@ -5,7 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from scripts.aion_schedule_monitor import collect_scheduled_events, collect_workflow_runs, next_daily_occurrence, next_weekday_occurrence
+from scripts.aion_schedule_monitor import collect_scheduled_events, collect_overdue_scheduled_events, collect_workflow_runs, next_daily_occurrence, next_weekday_occurrence
 
 
 class AionScheduleMonitorTests(unittest.TestCase):
@@ -98,7 +98,7 @@ class AionScheduleMonitorTests(unittest.TestCase):
         with TemporaryDirectory() as temp:
             Path(temp, "weekly-render.yml").write_text('on:\\n  schedule:\\n    - cron: "30 1 * * 1"\\n')
             with patch("scripts.aion_schedule_monitor.WORKFLOWS_DIR", Path(temp)):
-                events = monitor.collect_overdue_scheduled_events({}, now, [])
+                events = collect_overdue_scheduled_events({}, now, [])
         self.assertEqual(len(events), 1)
         self.assertEqual(events[0]["name"], "weekly-render.yml")
         self.assertEqual(events[0]["due_at"], "2026-11-30T01:30:00+00:00")
