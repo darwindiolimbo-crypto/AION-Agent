@@ -44,7 +44,7 @@ def main():
             "next_action": "Correct OAuth scopes/token refresh or YOUTUBE_CHANNEL_ID, then rerun preflight.",
         }, indent=2))
         return 2
-    print(json.dumps({"status": "YOUTUBE_CHANNEL_AUTHENTICATED", "channel": channel}, indent=2))
+    print(json.dumps({"status": "YOUTUBE_CHANNEL_AUTHENTICATED", "channel": channel, "upload_scope": "verified"}, indent=2))
     return 0
 
 
