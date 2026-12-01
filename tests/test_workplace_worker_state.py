@@ -1,0 +1,44 @@
+import multiprocessing
+import os
+import tempfile
+import time
+import unittest
+from pathlib import Path
+from web.worker_state import claim_worker, finish_worker
+
+def _claim_child(path, barrier, results):
+    barrier.wait()
+    claimed, _ = claim_worker(os.getpid(), "2026-12-01T00:00:00+00:00", path)
+    results.put(claimed)
+    if claimed:
+        time.sleep(0.4)
+        finish_worker(os.getpid(), "idle", "2026-12-01T00:00:01+00:00", db_path=path)
+
+class WorkplaceSharedWorkerStateTests(unittest.TestCase):
+    def test_only_one_process_can_claim_the_shared_queue(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = str(Path(directory) / "worker.sqlite3")
+            context = multiprocessing.get_context("fork")
+            barrier = context.Barrier(2)
+            results = context.Queue()
+            workers = [context.Process(target=_claim_child, args=(path,barrier,results)) for _ in range(2)]
+            for worker in workers:
+                worker.start()
+            outcomes = [results.get(timeout=5), results.get(timeout=5)]
+            for worker in workers:
+                worker.join(timeout=5)
+            self.assertEqual(sorted(outcomes), [False, True])
+            self.assertTrue(all(worker.exitcode == 0 for worker in workers))
+
+    def test_owner_can_finish_and_reclaim(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = str(Path(directory) / "worker.sqlite3")
+            claimed, _ = claim_worker(os.getpid(), "2026-12-01T00:00:00+00:00", path)
+            self.assertTrue(claimed)
+            self.assertTrue(finish_worker(os.getpid(), "idle", "2026-12-01T00:01:00+00:00", db_path=path))
+            claimed, state = claim_worker(os.getpid(), "2026-12-01T00:02:00+00:00", path)
+            self.assertTrue(claimed)
+            self.assertEqual(state["status"], "running")
+
+if __name__ == "__main__":
+    unittest.main()
