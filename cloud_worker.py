@@ -1020,22 +1020,24 @@ No public post, upload, publication, moderation, account change or email may be 
 
 
 def task_queue_priority(task):
-    """Honor explicit one-shot urgent work before recurring queues.
+    """Honor one-shot urgent work, then fairly rotate recurring pending tasks.
 
-    Immediate tasks get one first execution only. Once processed_at is recorded,
-    the established weekly-music and growth ordering resumes so an unfinished
-    weekly task cannot monopolize every hourly worker cycle.
+    Priority is the primary ordering; oldest last execution wins within a
+    priority band. This prevents an always-pending weekly task from starving
+    other P0 work after its first immediate execution.
     """
     task_id = int(task.get("id", 0))
     if task.get("immediate_execution") is True and not task.get("processed_at"):
-        return (-1, task_id)
-    return (
-        0 if task_id == 4 else
-        1 if task_id == 34 else
-        2 if task_id == 5 else
-        3,
-        task_id,
+        return (-1, "", task_id)
+    priority_order = {"P0": 0, "P1": 1, "P2": 2, "P3": 3}
+    priority = priority_order.get(str(task.get("priority", "P2")).upper(), 2)
+    last_run = str(
+        task.get("processed_at")
+        or task.get("last_attempt_at")
+        or task.get("created")
+        or ""
     )
+    return (priority, last_run, task_id)
 
 
 def parse_task_id_filter(raw):

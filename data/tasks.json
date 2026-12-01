@@ -332,7 +332,11 @@
       "music_rights_clearance",
       "lyric_video_producer",
       "youtube_account_manager",
-      "youtube_publisher"
+      "youtube_publisher",
+      "seo_specialist",
+      "story_editor",
+      "audience_growth_agent",
+      "child_safety_reviewer"
     ],
     "priority": "P0",
     "status": "pending",
@@ -342,10 +346,9 @@
     "schedule": "IMMEDIATE — one-shot highest-priority execution on the next AION worker cycle; renderer is triggered from the completed worker handoff.",
     "description": "TEST RELEASE TASK — Do not use any Top 20 copyrighted chart recording for this test. Use the existing verified CC0/public-domain Auld Lang Syne test recording and traditional public-domain composition already established by the repository's autonomous pipeline, verifying current source license and checksum again. Produce a genuine landscape lyric video via the existing FFmpeg pipeline (1920x1080, timed captions/lyrics, KoalaTV watermark, thumbnail, FFprobe/AV validation, SHA-256 evidence). Then proceed through independent review gates and YouTube Publisher workflow: verify OAuth credentials/channel identity, exact media hash, all required hash-bound approvals, made-for-kids/privacy, thumbnail, idempotent upload ledger, upload and public visibility read-back. Publish only if every gate passes; do not fabricate artifacts, reviews, upload IDs, or public status. If renderer or Publisher workflow cannot be executed/credentials missing, report the exact failure and preserve artifacts/logs; no handoff pretending release completed. This test is not a chart entry and must not be counted toward chart Top 20. While this runs, continue the separate Top 20 chart research and lawful master/composition/sync/lyrics/artwork rights clearance task; skip uncleared copyrighted candidates and seek next eligible CC0/public-domain/licensed track for the next video. Single worker, sequential specialists only.",
     "immediate_execution": true,
-    "processed_at": "2026-12-01T11:04:28.557125Z",
     "report": "reports/task_38_20261201T110428Z.md",
     "agent_cycle_complete": true,
-    "last_error": "MP4 rendered and passed automated A/V QC. Timed lyric alignment remains approximate and requires listening review; four required hash-bound approvals are still absent. Publisher upload has not been attempted.",
+    "last_error": "Video is rendered and automated A/V QC passed. Dispatch the four required specialist reviewers next; human listening review remains mandatory before Publisher upload.",
     "production_artifact": {
       "workflow_run_id": 46633590358,
       "artifact_id": 15479669288,
@@ -370,6 +373,14 @@
       "timing_confidence": "APPROXIMATE_REQUIRES_LISTENING_REVIEW",
       "youtube_upload": "NOT_ATTEMPTED_PENDING_LISTENING_REVIEW_AND_REQUIRED_APPROVALS"
     },
-    "evidence_correction": "A prior music_chart_researcher report claimed /media/audio/auld_lang_syne_cc0.wav and SHA-256 e3b0c442... were verified. That SHA-256 is the empty-file digest and is NOT valid source evidence. The actual workflow independently downloaded the Wikimedia Commons Bautsch OGG recording, verified SHA-1 1cf4acdffc1c85e3d3b0ef94be8922cec28c61e2, and confirmed its CC0 1.0 license on the file page."
+    "evidence_correction": "A prior music_chart_researcher report claimed /media/audio/auld_lang_syne_cc0.wav and SHA-256 e3b0c442... were verified. That SHA-256 is the empty-file digest and is NOT valid source evidence. The actual workflow independently downloaded the Wikimedia Commons Bautsch OGG recording, verified SHA-1 1cf4acdffc1c85e3d3b0ef94be8922cec28c61e2, and confirmed its CC0 1.0 license on the file page.",
+    "initial_production_processed_at": "2026-12-01T11:04:28.557125Z",
+    "review_status": "PENDING_REQUIRED_SPECIALIST_REVIEW",
+    "required_approvers": [
+      "seo_specialist",
+      "story_editor",
+      "audience_growth_agent",
+      "child_safety_reviewer"
+    ]
   }
 ]
