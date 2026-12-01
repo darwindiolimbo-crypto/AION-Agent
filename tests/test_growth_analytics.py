@@ -28,7 +28,7 @@ class GrowthAnalyticsTests(unittest.TestCase):
         self.assertEqual(query.call_args_list[4].kwargs["dimensions"], "insightTrafficSourceDetail")
         self.assertEqual(query.call_args_list[4].kwargs["filters"], "insightTrafficSourceType==EXT_URL")
         self.assertEqual(query.call_args_list[5].kwargs["dimensions"], "creatorContentType")
-        self.assertIn("Do not sum", bundle["metric_notes"]["unique_viewers"])
+        self.assertIn("Do not sum daily unique viewers", bundle["metric_notes"]["unique_viewers"])
         self.assertIn("channel_reach_basic_a1", bundle["metric_notes"]["impressions_ctr"])
 
     def test_search_public_channels_returns_made_for_kids_and_public_channel_data(self):
