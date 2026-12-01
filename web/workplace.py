@@ -127,7 +127,7 @@ class TaskCreate(BaseModel):
 
 
 class TaskStatus(BaseModel):
-    status: str = Field(pattern="^(pending|in_progress|review_required|completed|rejected)$")
+    status: str = Field(pattern="^(pending|in_progress|review_required|completed|rejected|failed|blocked)$")
 
 
 class ChatRequest(BaseModel):
