@@ -12,6 +12,7 @@ from modules.brain.memory import load as brain_load
 from modules.video_editor import compile_episode, package_episode
 from modules.departments.youtube_ops import upload_video_file, publish_video, recent_uploads, draft_video_suggestion_comment, list_video_comments, moderate_comment
 from promotion import save_promotion_pack
+from modules.tasking.assurance import verify_completion_evidence
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CONFIG_FILE = os.path.join(ROOT, "config.json")
@@ -163,6 +164,14 @@ def complete_task(value):
 
     for task in tasks:
         if task["id"] == task_id:
+            ok, evidence_result = verify_completion_evidence(task, ROOT)
+            if not ok:
+                print("Task cannot be marked completed: evidence verification failed.")
+                for reason in evidence_result:
+                    print(" -", reason)
+                print("Add verified completion_evidence records (actual file hashes, successful CI run receipts, or YouTube API read-back) before /done.")
+                return
+            task["verified_completion_evidence"] = evidence_result
             task["status"] = "completed"
             task["completed"] = timestamp()
             save_json(TASK_FILE, tasks)

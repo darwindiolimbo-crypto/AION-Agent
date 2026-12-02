@@ -42,7 +42,9 @@ def task_is_dispatchable(task, now=None):
     if status == "blocked_external":
         block = task.get("external_blocker") or {}
         due = parse_time(block.get("recheck_at"))
-        return bool(block.get("recheck_requested")) or bool(due and due <= current.astimezone(timezone.utc))
+        # Time alone never re-dispatches unchanged external blockers. An owner or
+        # authorized operator must explicitly request a recheck after changing evidence.
+        return bool(block.get("recheck_requested")) and (due is None or due <= current.astimezone(timezone.utc))
     return False
 
 

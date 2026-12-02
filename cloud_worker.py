@@ -22,7 +22,7 @@ from modules.departments.manager import GLOBAL_AGENT_OPERATING_RULES
 from modules.agent_ops import record_agent_event, latest_agent_outputs, build_handoff_context, preflight_pending_agent_logs
 from modules.time_config import utc_now, iso_utc
 from modules.tasking.policy import dependencies_ready
-from modules.tasking.assurance import (task_is_dispatchable, capability_preflight, block_on_external, persist_task_snapshot)
+from modules.tasking.assurance import (task_is_dispatchable, capability_preflight, block_on_external, persist_task_snapshot, deterministic_metrics)
 
 ROOT = Path(__file__).resolve().parent
 TASKS = ROOT / "data" / "tasks.json"
@@ -1487,7 +1487,26 @@ def _main_without_worker_lock():
     processed = 0
     for task in pending:
         task_id = int(task["id"])
+        preflight = capability_preflight(task)
+        if not preflight["ready"]:
+            missing = preflight["missing"]
+            block_on_external(
+                task, owner=missing[0]["owner"],
+                action=" ".join(item["action"] for item in missing),
+                reason="; ".join(f"{item['kind']}:{item['name']}" for item in missing),
+                recheck_at=(utc_now() + timedelta(days=1)).isoformat(),
+            )
+            task.setdefault("preflight", {})["last_result"] = preflight
+            save_tasks(tasks)
+            print(f"AION: task #{task_id} blocked_external before AI dispatch; missing prerequisites recorded.")
+            continue
         description = str(task.get("description", "")).strip()
+        metrics = task.get("deterministic_metrics_input")
+        if isinstance(metrics, dict) and all(key in metrics for key in ("target", "actual", "deadline")):
+            facts = deterministic_metrics(target=metrics["target"], actual=metrics["actual"],
+                                           deadline=metrics["deadline"], now=iso_utc(utc_now()))
+            task["deterministic_metrics"] = facts
+            description += "\n\nAION-COMPUTED FACTS (do not recalculate):\n" + json.dumps(facts, ensure_ascii=False)
         if not description:
             print(f"AION: skipping task #{task_id}: empty description")
             continue
