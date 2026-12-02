@@ -49,7 +49,45 @@ def discover_capabilities(registry_path=None):
                 "Declared/planned/scheduled role or capability only; not confirmed callable."
             ),
         })
-    return {"status": "ok", "version": data.get("version"), "departments": results}
+    providers = []
+    try:
+        from modules.brain.router import configured
+        for provider in ("gemini", "groq", "openrouter", "openai"):
+            is_configured = bool(configured(provider))
+            providers.append({
+                "id": provider,
+                "kind": "ai_provider",
+                "configured": is_configured,
+                "free_only_allowed": provider != "openai",
+                "ready_for_call": is_configured and provider != "openai",
+                "live_verified": False,
+                "note": "Configuration is not proof of a successful live call or available quota.",
+            })
+    except Exception:
+        providers = [{
+            "id": provider, "kind": "ai_provider", "configured": False,
+            "free_only_allowed": provider != "openai", "ready_for_call": False,
+            "live_verified": False, "note": "Provider router configuration could not be read.",
+        } for provider in ("gemini", "groq", "openrouter", "openai")]
+
+    integrations = [
+        {"id": "agent_communication", "kind": "internal", "configured": True,
+         "ready_for_call": True, "live_verified": False,
+         "note": "SQLite-backed messaging; recipient processing/acknowledgement remains separate."},
+        {"id": "skill_engine", "kind": "internal", "configured": True,
+         "ready_for_call": True, "live_verified": False,
+         "note": "Registry-backed task skill selection; individual skills are guidance, not tools."},
+        {"id": "youtube_data_api", "kind": "external_api",
+         "configured": bool(__import__("os").getenv("YOUTUBE_TOKEN_JSON") or
+                            (ROOT / "credentials" / "youtube_token.json").is_file()),
+         "ready_for_call": False, "live_verified": False,
+         "note": "Requires role permission checks and a successful authenticated API preflight before use."},
+    ]
+    return {
+        "status": "ok", "version": data.get("version"),
+        "departments": results, "providers": providers, "integrations": integrations,
+        "policy": {"provider_cost": "free-tier-only", "openai_allowed": False},
+    }
 
 
 def require_capability(department, capability, registry_path=None):
