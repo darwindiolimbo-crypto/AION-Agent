@@ -1497,7 +1497,7 @@ def process_independent_task_team(task, description, growth_team_context=""):
                     if "Gemini Brain dispatch failed" not in failure_text and configured("gemini"):
                         from modules.communication.store import message_context
                         repair_context = message_context(task_id=task.get("id"), recipient=agent_id, limit=12)
-                        repair_prompt = specialist_prompts[agent_id] + "\\n\\nRECENT COMMUNICATIONS FOR RECOVERY:\\n" + repair_context
+                        repair_prompt = specialist_prompts[agent_id] + "\\n\nRECENT COMMUNICATIONS FOR RECOVERY:\n" + repair_context
                         repair = _repair_agent_once(task, agent_id, repair_prompt, failure_text)
                         repaired_output = str(repair.get("text", "")).strip()
                         if repaired_output and _agent_result_status(agent_id, repaired_output) != "failed":
