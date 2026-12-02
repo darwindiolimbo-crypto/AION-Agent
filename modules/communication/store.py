@@ -6,6 +6,7 @@ SQLite is the source of truth; this module never executes message content.
 from __future__ import annotations
 
 import json
+import os
 import re
 import sqlite3
 import uuid
@@ -14,7 +15,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-DB_PATH = Path(__import__("os").environ.get(
+DB_PATH = Path(os.environ.get(
     "AION_COMMUNICATION_DB", str(ROOT / "data" / "communication" / "aion_messages.sqlite3")
 )).expanduser()
 IDENTIFIER = re.compile(r"^[A-Za-z0-9_.:@*-]{1,128}$")
