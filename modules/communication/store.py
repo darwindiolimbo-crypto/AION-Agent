@@ -10,7 +10,7 @@ import re
 import sqlite3
 import uuid
 from contextlib import contextmanager
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -165,7 +165,7 @@ def retry_failed_message(message_id):
 def requeue_stale_processing(max_age_minutes=15):
     """Recover inbox claims abandoned by a crashed worker."""
     minutes = max(1, min(int(max_age_minutes), 1440))
-    cutoff = (datetime.now(timezone.utc) - __import__("datetime").timedelta(minutes=minutes)).isoformat(timespec="milliseconds")
+    cutoff = (datetime.now(timezone.utc) - timedelta(minutes=minutes)).isoformat(timespec="milliseconds")
     with _database() as db:
         cursor = db.execute("""
             UPDATE messages SET status='queued', delivered_at=NULL
