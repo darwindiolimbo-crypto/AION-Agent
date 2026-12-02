@@ -1230,10 +1230,10 @@ def _run_specialist_exchange(task, agent_id, specialist_prompt):
     }
 
 
-def _persist_specialist_communications(task, agent_id, output, provider=None):
+def _persist_specialist_communications(task, agent_id, output, provider=None, request_message_id=None, response_message_id=None):
     """Persist the explicit Gemini exchange and any explicitly addressed peer request."""
     import re
-    from modules.communication.store import send_message
+    from modules.communication.store import send_message, get_message
 
     task_id = str(task.get("id", ""))
     text = str(output or "")
@@ -1268,25 +1268,21 @@ def _persist_specialist_communications(task, agent_id, output, provider=None):
     allowed_agents = {str(item) for item in task.get("assigned_agents", [])}
     created = []
     correlation = "task-" + task_id + "-" + str(agent_id)
-    request_message = None
-    if request:
-        request_message = send_message(
-            sender=str(agent_id), recipient="gemini", task_id=task_id,
-            message_type="gemini_request", subject="Specialist support request",
-            body=request, correlation_id=correlation,
-            idempotency_key=correlation + "-request",
-        )
+    request_message = get_message(request_message_id) if request_message_id else None
+    if request and request_message:
         created.append(request_message)
     if response:
-        response_message = send_message(
-            sender="gemini" if is_gemini else actual_provider,
-            recipient=str(agent_id), task_id=task_id,
-            message_type="gemini_response" if is_gemini else "brain_provider_response",
-            subject="Gemini Brain response" if is_gemini else "Brain provider response (not Gemini)",
-            body=response, correlation_id=correlation,
-            idempotency_key=correlation + "-response",
-            metadata={"provider": actual_provider, "gemini_verified": is_gemini},
-        )
+        response_message = get_message(response_message_id) if response_message_id else None
+        if response_message is None:
+            response_message = send_message(
+                sender="gemini" if is_gemini else actual_provider,
+                recipient=str(agent_id), task_id=task_id,
+                message_type="gemini_response" if is_gemini else "brain_provider_response",
+                subject="Gemini Brain response" if is_gemini else "Brain provider response (not Gemini)",
+                body=response, correlation_id=correlation,
+                idempotency_key=correlation + "-response",
+                metadata={"provider": actual_provider, "gemini_verified": is_gemini},
+            )
         created.append(response_message)
         from modules.communication.store import mark_delivered, acknowledge_message
         mark_delivered(response_message["message_id"])
@@ -1473,7 +1469,9 @@ def process_independent_task_team(task, description, growth_team_context=""):
                     raise RuntimeError(agent_id + " returned an empty specialist result")
                 specialist_prompts[agent_id] = exchange["execution_prompt"]
                 communication_ids = _persist_specialist_communications(
-                    task, agent_id, output, provider=exchange.get("gemini_provider")
+                    task, agent_id, output, provider=exchange.get("gemini_provider"),
+                    request_message_id=exchange.get("request_message_id"),
+                    response_message_id=exchange.get("response_message_id"),
                 )
                 run_status = _agent_result_status(agent_id, output)
                 if run_status == "failed":
