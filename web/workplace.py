@@ -710,6 +710,18 @@ def api_communication_messages(task_id: Optional[str] = None,
     return {"count": len(messages), "messages": messages}
 
 
+@app.post("/api/communications/messages/{message_id}/retry")
+def api_communication_retry(message_id: str, _: str = Depends(require_auth)):
+    """Requeue one failed Gemini inbox request for an explicit operator retry."""
+    from modules.communication.store import retry_failed_message, get_message
+    message = get_message(message_id)
+    if not message:
+        raise HTTPException(404, "Communication message not found.")
+    if not retry_failed_message(message_id):
+        raise HTTPException(409, "Only failed messages addressed to Gemini can be retried.")
+    return {"requeued": True, "message_id": message_id, "recipient": "gemini"}
+
+
 @app.post("/api/communications/gemini/process")
 def api_communication_gemini_process(limit: int = 10, _: str = Depends(require_auth)):
     """Consume queued Gemini inbox requests through the actual free-tier Gemini provider."""
