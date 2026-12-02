@@ -1210,6 +1210,8 @@ def _persist_specialist_communications(task, agent_id, output):
             body=peer_body, correlation_id=correlation,
             idempotency_key=correlation + "-peer-" + peer.group(1),
         ))
+    from modules.communication.store import acknowledge_task_inbox
+    acknowledge_task_inbox(task_id=task_id, agent_id=agent_id)
     return [item.get("message_id") for item in created]
 
 
