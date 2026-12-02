@@ -1324,7 +1324,7 @@ def process_independent_task_team(task, description, growth_team_context=""):
 
     # Weekly music has an explicit live-Gemini gate before any specialist or entry work.
     if task.get("department") == "weekly_music":
-        preflight_key = "task-" + str(task.get("id")) + "-gemini-preflight-" + iso_utc(utc_now()).replace(":", "").replace("-", "")
+        preflight_key = "task-" + str(task.get("id")) + "-gemini-preflight-" + str(int(utc_now().timestamp() * 1000))
         try:
             preflight = ask_with_metadata(
                 "AION LIVE GEMINI BRAIN PREFLIGHT. Reply with exactly: GEMINI_BRAIN_ONLINE. "
