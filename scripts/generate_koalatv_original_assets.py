@@ -231,6 +231,9 @@ def main() -> int:
         artwork = ART_DIR / f"{label}.png"
         evidence = EVIDENCE_DIR / f"{label}.json"
         try:
+            existing_assets = (audio, lrc, srt, artwork)
+            if not evidence.exists() and any(path.exists() for path in existing_assets):
+                raise RuntimeError("Unverified pre-existing media found without provenance; preserving it for manual reconciliation.")
             synthesize_original_instrumental(audio, seed)
             if not lrc.exists() and not srt.exists():
                 write_lyrics(seed, title, lrc, srt)
@@ -243,6 +246,11 @@ def main() -> int:
                     raise RuntimeError("Original WAV audio format verification failed")
                 if stream.getnframes() < SAMPLE_RATE * 55:
                     raise RuntimeError("Original WAV audio is unexpectedly short")
+            expected_lines = original_lyrics(seed, title)
+            actual_lrc = [line[10:] for line in lrc.read_text(encoding="utf-8").splitlines()
+                          if line.startswith("[") and len(line) >= 10]
+            if actual_lrc != expected_lines:
+                raise RuntimeError("Existing LRC text does not match this original generation; preserving it.")
             if len([line for line in lrc.read_text(encoding="utf-8").splitlines() if line.startswith("[")]) < 20:
                 raise RuntimeError("Original LRC has too few timed lyric cues")
             with Image.open(artwork) as image:
@@ -251,17 +259,20 @@ def main() -> int:
                 image.verify()
 
             original_artist = "KoalaTV Original"
-            entry["creative_work"] = {
+            creative_work = {
                 "is_original": True,
                 "artist": original_artist,
                 "title": title,
                 "content_type": "original instrumental with original timed lyrics",
                 "chart_relationship": "trend reference only; not the chart recording, artist, or lyrics",
             }
-            entry["original_work_rights"] = {
+            if entry.get("creative_work") not in (None, creative_work):
+                raise RuntimeError("Existing original creative metadata differs; preserving it for manual reconciliation.")
+            entry.setdefault("creative_work", creative_work)
+            entry.setdefault("original_work_rights", {
                 "status": "PENDING_OWNER_CONFIRMATION",
                 "note": "Generated original instrumental, lyrics and artwork; the KoalaTV channel owner must attest to release rights before publication.",
-            }
+            })
             entry["audio_file"] = str(audio.relative_to(ROOT))
             entry["lyrics_file"] = str(lrc.relative_to(ROOT))
             entry["srt_file"] = str(srt.relative_to(ROOT))
