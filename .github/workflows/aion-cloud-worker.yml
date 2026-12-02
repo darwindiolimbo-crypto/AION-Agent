@@ -5,6 +5,11 @@ on:
     # Run hourly; each run processes one task with its assigned specialist team.
     - cron: "17 * * * *"
   workflow_dispatch:
+    inputs:
+      task_ids:
+        description: "Comma-separated task IDs to process (for example: 4)"
+        required: false
+        type: string
   push:
     branches: [main]
     paths:
@@ -49,6 +54,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
           AION_MAX_OUTPUT_TOKENS: "2500"
           AION_MAX_TASKS_PER_RUN: "1"
+          AION_TASK_IDS: ${{ inputs.task_ids || '' }}
           # Tasks 5 and 34 are owned by the dedicated 08:45 Manila daily workflow.
           AION_EXCLUDE_TASK_IDS: "5,34"
           AION_WORKER_LOCK_PATH: /tmp/aion-worker.lock
@@ -98,15 +104,11 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "AION cloud worker: save task and agent reports"
             WORKER_COMMIT="$(git rev-parse HEAD)"
-            # Stash unrelated runtime writes so they cannot block rebase with unstaged changes.
-            git stash push --include-untracked --keep-index -m "AION worker runtime writes before main rebase" || true
             if git fetch origin main && git rebase origin/main && git push origin HEAD:main; then
               echo "Task state, specialist reports and production handoffs committed."
-              git stash pop --index || echo "::warning::Non-task runtime changes remain in the job artifact/stash."
             else
-              echo "::error::Could not rebase/push AION worker state. The worker commit is preserved in this job; no hard reset or task-state discard will occur."
+              echo "::error::Could not rebase/push AION worker state. No stash, reset, clean, or discard was attempted; inspect the uploaded artifact."
               git rebase --abort || true
-              git stash pop --index || echo "::warning::Could not restore stashed runtime changes; inspect the uploaded artifact."
               exit 1
             fi
           else
