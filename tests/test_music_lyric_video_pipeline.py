@@ -86,7 +86,9 @@ class MusicLyricPipelineTests(unittest.TestCase):
                 (assets / name).write_text(content, encoding="utf-8")
             permission = {
                 "evidence_file": "production/music_lyric_videos/assets/master.txt",
-                "territory": "Worldwide", "term_end": "2099-12-31",
+                "status": "CLEARED", "rights_holder": "Verified Rights Holder",
+                "license_reference": "LIC-123", "territory": "Worldwide",
+                "term_start": "2020-01-01", "term_end": "2099-12-31",
                 "youtube_sync": True, "monetization": True, "derivative_edits": False,
             }
             entry = {
