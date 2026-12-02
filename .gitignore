@@ -29,3 +29,5 @@ data/
 *.mp3
 *.log
 .aion_worker.lock
+
+.aion_gemini.lock
