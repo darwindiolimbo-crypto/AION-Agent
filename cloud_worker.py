@@ -1166,7 +1166,7 @@ def _persist_specialist_communications(task, agent_id, output):
     sections = {}
     for index, label in enumerate(labels):
         match = re.search(
-            r"(?im)^\\s*" + re.escape(label) + r"\\s*:?\\s*",
+            r"(?im)^\s*" + re.escape(label) + r"\s*:?\s*",
             text,
         )
         if not match:
@@ -1174,7 +1174,7 @@ def _persist_specialist_communications(task, agent_id, output):
         end = len(text)
         for next_label in labels[index + 1:]:
             next_match = re.search(
-                r"(?im)^\\s*" + re.escape(next_label) + r"\\s*:?\\s*",
+                r"(?im)^\s*" + re.escape(next_label) + r"\s*:?\s*",
                 text[match.end():],
             )
             if next_match:
@@ -1201,7 +1201,7 @@ def _persist_specialist_communications(task, agent_id, output):
             idempotency_key=correlation + "-response",
         ))
     # Peer requests are only routed when the specialist explicitly names a recipient.
-    peer = re.search(r"(?im)^\\s*PEER_HANDOFF_TO\\s*:\\s*([A-Za-z0-9_.-]{1,100})\\s*$", decision)
+    peer = re.search(r"(?im)^\s*PEER_HANDOFF_TO\s*:\s*([A-Za-z0-9_.-]{1,100})\s*$", decision)
     if peer:
         peer_body = decision[:12000] or "Please review the specialist's handoff request."
         created.append(send_message(
