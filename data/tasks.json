@@ -46,7 +46,7 @@
     "created": "2026-11-29T00:00:00Z",
     "week_key": "2026-W49",
     "priority": "P0",
-    "started_at": "2026-12-02T08:59:27.811380Z",
+    "started_at": "2026-12-02T13:06:06.053915Z",
     "agent_statuses": {
       "music_chart_researcher": {
         "status": "successful",
@@ -113,8 +113,8 @@
       },
       "task_supervisor": {
         "status": "successful",
-        "updated_at": "2026-12-02T08:59:33+00:00",
-        "log_path": "reports/agent_runs/task_4/20261202T085933041174Z_task_supervisor_successful.md",
+        "updated_at": "2026-12-02T13:06:11+00:00",
+        "log_path": "reports/agent_runs/task_4/20261202T130611221681Z_task_supervisor_successful.md",
         "provider": "gemini",
         "model": "gemini-3.5-flash-lite",
         "repair_attempt": 0,
@@ -122,8 +122,8 @@
       },
       "task_completion_auditor": {
         "status": "successful",
-        "updated_at": "2026-12-02T08:59:27+00:00",
-        "log_path": "reports/agent_runs/task_4/20261202T085927720616Z_task_completion_auditor_successful.md",
+        "updated_at": "2026-12-02T13:06:05+00:00",
+        "log_path": "reports/agent_runs/task_4/20261202T130605965046Z_task_completion_auditor_successful.md",
         "provider": "gemini",
         "model": "gemini-3.1-flash-lite",
         "repair_attempt": 0,
@@ -131,14 +131,14 @@
       }
     },
     "agent_cycle_complete": true,
-    "report": "reports/task_4_20261202T085933Z.md",
+    "report": "reports/task_4_20261202T130611Z.md",
     "previous_processed_at": "2026-11-30T19:38:19.656015Z",
     "previous_last_error": "Recovery continues: ranks 4–10 are now recorded from Billboard sources; rights/assets are not cleared. Continue the next unreviewed chart candidates and lawful fallback production.",
     "immediate_execution": true,
     "dispatch_requested_at": "2026-12-02T03:57:00+08:00",
     "last_attempt_at": "2026-12-01T18:49:01Z",
     "latest_report": "reports/task_4_global_top10_rights_holder_map_20261202.md",
-    "processed_at": "2026-12-02T08:59:33.041632Z",
+    "processed_at": "2026-12-02T13:06:11.222098Z",
     "chart_refresh_report": "reports/task_4_global_top10_refresh_20261202.md",
     "rights_leads_report": "reports/task_4_global_top10_rights_leads_20261202.md",
     "chart_verified_at": "2026-12-02",
@@ -170,8 +170,8 @@
     "agent_statuses": {
       "task_completion_auditor": {
         "status": "successful",
-        "updated_at": "2026-12-02T08:59:27+00:00",
-        "log_path": "reports/agent_runs/task_5/20261202T085927721083Z_task_completion_auditor_successful.md",
+        "updated_at": "2026-12-02T13:06:05+00:00",
+        "log_path": "reports/agent_runs/task_5/20261202T130605965571Z_task_completion_auditor_successful.md",
         "provider": "gemini",
         "model": "gemini-3.1-flash-lite",
         "repair_attempt": 0,
@@ -282,8 +282,8 @@
       },
       "task_completion_auditor": {
         "status": "successful",
-        "updated_at": "2026-12-02T08:59:27+00:00",
-        "log_path": "reports/agent_runs/task_34/20261202T085927721280Z_task_completion_auditor_successful.md",
+        "updated_at": "2026-12-02T13:06:05+00:00",
+        "log_path": "reports/agent_runs/task_34/20261202T130605965748Z_task_completion_auditor_successful.md",
         "provider": "gemini",
         "model": "gemini-3.1-flash-lite",
         "repair_attempt": 0,
@@ -326,8 +326,8 @@
     "agent_statuses": {
       "task_completion_auditor": {
         "status": "successful",
-        "updated_at": "2026-12-02T08:59:27+00:00",
-        "log_path": "reports/agent_runs/task_35/20261202T085927721444Z_task_completion_auditor_successful.md",
+        "updated_at": "2026-12-02T13:06:05+00:00",
+        "log_path": "reports/agent_runs/task_35/20261202T130605965903Z_task_completion_auditor_successful.md",
         "provider": "gemini",
         "model": "gemini-3.1-flash-lite",
         "repair_attempt": 0,
@@ -563,8 +563,8 @@
     "agent_statuses": {
       "task_completion_auditor": {
         "status": "successful",
-        "updated_at": "2026-12-02T08:59:27+00:00",
-        "log_path": "reports/agent_runs/task_38/20261202T085927721598Z_task_completion_auditor_successful.md",
+        "updated_at": "2026-12-02T13:06:05+00:00",
+        "log_path": "reports/agent_runs/task_38/20261202T130605966057Z_task_completion_auditor_successful.md",
         "provider": "gemini",
         "model": "gemini-3.1-flash-lite",
         "repair_attempt": 0,
@@ -618,8 +618,8 @@
     "agent_statuses": {
       "task_completion_auditor": {
         "status": "successful",
-        "updated_at": "2026-12-02T08:59:27+00:00",
-        "log_path": "reports/agent_runs/task_39/20261202T085927721742Z_task_completion_auditor_successful.md",
+        "updated_at": "2026-12-02T13:06:05+00:00",
+        "log_path": "reports/agent_runs/task_39/20261202T130605966282Z_task_completion_auditor_successful.md",
         "provider": "gemini",
         "model": "gemini-3.1-flash-lite",
         "repair_attempt": 0,
@@ -831,8 +831,8 @@
     "agent_statuses": {
       "task_completion_auditor": {
         "status": "successful",
-        "updated_at": "2026-12-02T08:59:27+00:00",
-        "log_path": "reports/agent_runs/task_40/20261202T085927721887Z_task_completion_auditor_successful.md",
+        "updated_at": "2026-12-02T13:06:05+00:00",
+        "log_path": "reports/agent_runs/task_40/20261202T130605966434Z_task_completion_auditor_successful.md",
         "provider": "gemini",
         "model": "gemini-3.1-flash-lite",
         "repair_attempt": 0,
