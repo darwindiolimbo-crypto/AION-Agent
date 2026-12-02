@@ -637,31 +637,33 @@ def _require_write(department, scope_key, approval, action):
 
 
 def verify_upload_channel():
-    """Fail closed unless OAuth is bound to the explicitly configured target channel."""
+    """Verify the OAuth-owned channel; optionally enforce an explicit channel ID."""
     expected_channel_id = os.getenv("YOUTUBE_CHANNEL_ID", "").strip()
-    if not expected_channel_id:
-        raise RuntimeError(
-            "YOUTUBE_CHANNEL_ID is missing. Set it as a GitHub Actions secret so AION "
-            "can verify the authorized OAuth account is your intended channel before upload."
-        )
     result = _request("GET", "channels", {
         "part": "id,snippet",
         "mine": "true",
     })
-    items = result.get("items", [])
-    match = next(
-        (item for item in items if item.get("id") == expected_channel_id),
-        None,
-    )
-    if match is None:
-        actual = [str(item.get("id", "")) for item in items if item.get("id")]
-        raise RuntimeError(
-            "YouTube OAuth account does not match YOUTUBE_CHANNEL_ID. "
-            f"Expected {expected_channel_id}; authorized channel IDs: {actual or 'none'}."
-        )
+    items = [item for item in result.get("items", []) if item.get("id")]
+    if expected_channel_id:
+        match = next((item for item in items if item.get("id") == expected_channel_id), None)
+        if match is None:
+            actual = [str(item.get("id", "")) for item in items]
+            raise RuntimeError(
+                "YouTube OAuth account does not match YOUTUBE_CHANNEL_ID. "
+                f"Expected {expected_channel_id}; authorized channel IDs: {actual or 'none'}."
+            )
+    else:
+        if len(items) != 1:
+            actual = [str(item.get("id", "")) for item in items]
+            raise RuntimeError(
+                "Automatic channel discovery requires exactly one OAuth-owned channel; "
+                f"found {len(items)}: {actual or 'none'}. Set YOUTUBE_CHANNEL_ID to select one explicitly."
+            )
+        match = items[0]
     return {
-        "channel_id": expected_channel_id,
+        "channel_id": match.get("id", ""),
         "channel_title": match.get("snippet", {}).get("title", ""),
+        "channel_id_source": "explicit_secret" if expected_channel_id else "oauth_discovery",
     }
 
 

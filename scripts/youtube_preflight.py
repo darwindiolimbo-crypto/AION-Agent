@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-REQUIRED = ("YOUTUBE_TOKEN_JSON", "YOUTUBE_OAUTH_CLIENT_JSON", "YOUTUBE_CHANNEL_ID")
+REQUIRED = ("YOUTUBE_TOKEN_JSON", "YOUTUBE_OAUTH_CLIENT_JSON")
 
 
 def main():
@@ -46,7 +46,7 @@ def main():
         print(json.dumps({
             "status": "BLOCKED_CHANNEL_AUTH_CHECK",
             "error": f"{type(exc).__name__}: {str(exc)[:700]}",
-            "next_action": "Correct OAuth scopes/token refresh or YOUTUBE_CHANNEL_ID, then rerun preflight.",
+            "next_action": "Correct OAuth scopes/token refresh, or set YOUTUBE_CHANNEL_ID if you want an explicit channel match, then rerun preflight.",
         }, indent=2))
         return 2
     print(json.dumps({"status": "YOUTUBE_CHANNEL_AUTHENTICATED", "channel": channel, "upload_scope": "verified"}, indent=2))
