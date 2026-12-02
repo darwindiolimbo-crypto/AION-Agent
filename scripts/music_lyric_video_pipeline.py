@@ -119,6 +119,50 @@ def validate_entry(entry, today=None, include_rights=True):
         safe_asset(entry.get("lyrics_file"), {".lrc"})
     except ValueError as exc:
         errors.append(f"timed lyrics: {exc}")
+
+    creative = entry.get("creative_work")
+    if creative is not None:
+        if not isinstance(creative, dict) or creative.get("is_original") is not True:
+            errors.append("creative work: original-work declaration is invalid")
+        else:
+            if not str(creative.get("title", "")).strip():
+                errors.append("creative work: original title missing")
+            if not str(creative.get("artist", "")).strip():
+                errors.append("creative work: original artist missing")
+            if creative.get("artist") != "KoalaTV Original":
+                errors.append("creative work: generated track must be attributed to KoalaTV Original")
+        generation = entry.get("original_media_generation")
+        if not isinstance(generation, dict) or generation.get("status") != "GENERATED_AND_VERIFIED":
+            errors.append("original media: generation provenance is missing or unverified")
+        else:
+            checks = (
+                ("audio_file", "audio_sha256", AUDIO_EXTS),
+                ("lyrics_file", "lrc_sha256", {".lrc"}),
+                ("srt_file", "srt_sha256", {".srt"}),
+                ("artwork_file", "artwork_sha256", {".png"}),
+            )
+            for asset_field, hash_field, extensions in checks:
+                try:
+                    asset_path = safe_asset(entry.get(asset_field), extensions)
+                    declared = str(generation.get(hash_field, "")).lower()
+                    if not re.fullmatch(r"[0-9a-f]{64}", declared) or declared != _sha256(asset_path):
+                        errors.append(f"original media: {asset_field} hash missing or does not match")
+                except ValueError as exc:
+                    errors.append(f"original media: {asset_field}: {exc}")
+            try:
+                evidence_path = safe_asset(generation.get("evidence_file"), {".json"})
+                evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
+                if evidence.get("generation", {}).get("audio_sha256") != generation.get("audio_sha256"):
+                    errors.append("original media: evidence does not match generated audio hash")
+                if evidence.get("creative_work") != creative:
+                    errors.append("original media: evidence does not match original creative metadata")
+                artwork_path = safe_asset(entry.get("artwork_file"), {".png"})
+                with Image.open(artwork_path) as artwork:
+                    if artwork.format != "PNG" or artwork.size != (1280, 720):
+                        errors.append("original media: cover artwork must be 1280x720 PNG")
+                    artwork.verify()
+            except (ValueError, OSError, json.JSONDecodeError) as exc:
+                errors.append(f"original media: provenance/artwork verification failed ({exc})")
     try:
         background_path = safe_asset(entry.get("background_file"), BACKGROUND_EXTS)
         generation = entry.get("background_generation")
@@ -269,7 +313,10 @@ def render_entry(entry, out_dir):
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    identity = f"{entry['territory']}|{entry['rank']}|{entry['artist']}|{entry['title']}"
+    creative = entry.get("creative_work") if isinstance(entry.get("creative_work"), dict) else {}
+    display_artist = str(creative.get("artist") or entry["artist"])
+    display_title = str(creative.get("title") or entry["title"])
+    identity = f"{entry['territory']}|{entry['rank']}|{display_artist}|{display_title}"
     suffix = hashlib.sha256(identity.encode("utf-8")).hexdigest()[:10]
     slug = re.sub(r"[^A-Za-z0-9_-]+", "_", identity.replace("|", "_")).strip("_")
     slug = f"{(slug[:88] or 'track')}_{suffix}"
@@ -287,9 +334,11 @@ def render_entry(entry, out_dir):
     image = image.crop((left, top, left + 1920, top + 1080))
     draw = ImageDraw.Draw(image, "RGBA")
     draw.rectangle((0, 0, 1920, 92), fill=(0, 0, 0, 125))
+    chart_reference = (
+        f"Trend reference only: {entry['chart']} #{entry['rank']} ({entry['chart_week']})"
+    )
     display_metadata = (
-        f"#{entry['rank']}  {entry['title']} — {entry['artist']}  |  "
-        f"{entry['chart']}  |  {entry['chart_week']}"
+        f"{display_title} — {display_artist}  |  KOALATV ORIGINAL  |  {chart_reference}"
     )
     draw.text((70, 28), display_metadata[:105], font=_font(27, True),
               fill=(255, 245, 225, 255))
@@ -298,9 +347,10 @@ def render_entry(entry, out_dir):
     thumb = image.resize((1280, 720), Image.Resampling.LANCZOS)
     td = ImageDraw.Draw(thumb, "RGBA")
     td.rectangle((0, 440, 1280, 720), fill=(0, 0, 0, 145))
-    td.text((55, 470), str(entry["title"])[:44], font=_font(48, True), fill=(255, 255, 255, 255))
-    td.text((58, 535), str(entry["artist"])[:60], font=_font(28), fill=(235, 230, 230, 255))
-    td.text((58, 665), "© KoalaTV 2026", font=_font(22, True), fill=(255, 230, 190, 255))
+    td.text((55, 470), display_title[:44], font=_font(48, True), fill=(255, 255, 255, 255))
+    td.text((58, 535), display_artist[:60], font=_font(28), fill=(235, 230, 230, 255))
+    td.text((58, 665), "KOALATV ORIGINAL • INSTRUMENTAL", font=_font(22, True),
+            fill=(255, 230, 190, 255))
     thumbnail = out_dir / "thumbnail.jpg"
     thumb.save(thumbnail, quality=94, optimize=True)
 
@@ -361,9 +411,11 @@ def render_entry(entry, out_dir):
     _run(["ffmpeg", "-v", "error", "-i", str(video), "-f", "null", "-"])
     return {
         "status": "RENDERED_QA_PASSED_PENDING_INDEPENDENT_REVIEW",
-        "artist": entry["artist"], "title": entry["title"],
+        "artist": display_artist, "title": display_title,
+        "creative_work": creative or None,
         "territory": entry["territory"], "rank": entry["rank"],
         "chart": entry["chart"], "chart_week": entry["chart_week"],
+        "chart_reference_only": chart_reference,
         "display_metadata": display_metadata,
         "video": str(video.relative_to(ROOT)), "thumbnail": str(thumbnail.relative_to(ROOT)),
         "background": str(source_background.relative_to(ROOT)),
