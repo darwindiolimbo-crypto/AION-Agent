@@ -76,6 +76,7 @@ class WeeklyMusicDepartmentTests(unittest.TestCase):
         self.assertIn("deduplicate", workflow.lower())
         self.assertIn("synchronization", queue.lower())
         self.assertIn("must discover and retrieve audio", queue)
+        self.assertIn("use only authorized audio", queue)
         self.assertIn("cloud-rendered MP4", publisher)
         self.assertNotIn("Clipchamp", publisher)
 
