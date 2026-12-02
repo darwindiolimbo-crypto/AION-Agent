@@ -2,7 +2,7 @@
 
 ## Target and ownership
 
-Produce 20 distinct lyric videos per ISO week when chart entries and lawful assets are available: 10 Philippines chart entries and 10 Billboard Global 200 entries. Use the exact current dated chart editions, preserve rank/source evidence, deduplicate the same recording across territories, and replace overlaps only with the next distinct rank verified on the official chart. Never invent chart entries or ranks.
+Produce 20 distinct lyric videos per ISO week when chart entries and lawful assets are available: 10 Philippines chart entries and 10 Billboard Global 200 entries. Use the exact current dated chart editions, preserve rank/source evidence, preserve a recording's independent placement on both territory charts; deduplicate only within the same territory. Never invent chart entries or ranks.
 
 - `music_chart_researcher`: verifies chart week, rank, artist, title, territory and source.
 - `music_rights_clearance`: independently assesses master, composition, lyrics/synchronization and visual-asset rights; keeps NOT_ASSESSED separate from DENIED.
@@ -38,7 +38,7 @@ Follow `memory/KOALATV_MUSIC_VIDEO_BACKGROUND_STANDARD.md` as the authoritative 
 Every entry must contain:
 - Actual authorized `audio_file` and timed `lyrics_file` paths.
 - `background_file`: the actual animated GIF saved under `production/music_lyric_videos/assets/`.
-- `background_generation`: provider=`gemini`, actual model, generation timestamp, complete exact prompt, concise song-specific visual relevance explanation, response/artifact evidence reference, actual frame count, SHA-256 and status=`GENERATED_AND_VERIFIED`.
+- `background_generation`: provider=`comfyui`, actual open-model identifier, prompt_provider=`gemini`, actual Gemini text model, generation timestamp, complete exact prompt, concise song-specific visual relevance explanation, Gemini prompt/ComfyUI job evidence references, actual frame count, SHA-256 and status=`GENERATED_AND_VERIFIED`.
 
 The GIF must be non-empty, true GIF format, at least 640x360 and landscape 16:9-safe, contain more than one frame, have at least one second of decoded animation, and every frame must decode. The declared frame count and SHA-256 must match the actual file bytes. A text response, prompt, screenshot, URL, empty file or claimed-but-missing download is not an asset.
 
