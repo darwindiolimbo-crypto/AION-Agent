@@ -1202,6 +1202,18 @@ def _run_specialist_exchange(task, agent_id, specialist_prompt):
         gemini_provider = str(gemini_receipt.get("provider") or "gemini")
         if gemini_provider.casefold() != "gemini":
             raise RuntimeError("Gemini-only dispatch resolved to a different provider")
+        # Persist the actual Gemini response before asking the specialist to execute,
+        # so it survives a specialist crash/restart and remains visible in its inbox.
+        gemini_message = send_message(
+            sender="gemini", recipient=str(agent_id), task_id=task_id,
+            message_type="gemini_response", subject="Gemini Brain response",
+            body=gemini_text[:12000], correlation_id=correlation,
+            idempotency_key=correlation + "-response",
+            metadata={"provider": "gemini", "gemini_verified": True},
+        )
+        mark_delivered(request_message["message_id"])
+        acknowledge_message(request_message["message_id"], "gemini")
+        mark_delivered(gemini_message["message_id"])
     except Exception as error:
         unavailable = (
             "UNAVAILABLE: AION could not obtain a live Gemini Brain response. "
@@ -1215,7 +1227,6 @@ def _run_specialist_exchange(task, agent_id, specialist_prompt):
             metadata={"provider": "gemini", "status": "unavailable"},
         )
         mark_delivered(unavailable_message["message_id"])
-        acknowledge_message(unavailable_message["message_id"], str(agent_id))
         if task.get("department") == "weekly_music":
             raise RuntimeError("Gemini Brain dispatch failed; weekly music execution is gated. " + unavailable)
         gemini_text = unavailable
