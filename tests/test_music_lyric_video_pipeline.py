@@ -150,6 +150,7 @@ class MusicLyricPipelineTests(unittest.TestCase):
                     "generated_at": "2026-12-02T00:00:00Z",
                     "prompt": "Create a song-specific animated background",
                     "visual_relevance": "The imagery matches the song's mood and lyrical themes.",
+                    "response_evidence": "reports/handoffs/task_4/gemini_monitor.json",
                     "frame_count": 2, "sha256": digest,
                     "status": "GENERATED_AND_VERIFIED",
                 },
