@@ -1356,6 +1356,55 @@ def process_independent_task_team(task, description, growth_team_context=""):
     assigned = list(task.get("assigned_agents", []))
     statuses = task.setdefault("agent_statuses", {})
 
+    # Weekly music has an explicit live-Gemini gate before any specialist or entry work.
+    if task.get("department") == "weekly_music" and not task.get("gemini_preflight", {}).get("status") == "passed":
+        try:
+            preflight = ask_with_metadata(
+                "AION LIVE GEMINI BRAIN PREFLIGHT. Reply with exactly: GEMINI_BRAIN_ONLINE. "
+                "Do not infer or claim any other operation.",
+                provider="gemini", history=[],
+            )
+            preflight_text = str(preflight.get("text", "")).strip()
+            if not preflight_text or str(preflight.get("provider", "")).casefold() != "gemini":
+                raise RuntimeError("Gemini preflight returned an empty response or a non-Gemini provider.")
+            from modules.communication.store import send_message, mark_delivered, acknowledge_message
+            receipt_message = send_message(
+                sender="gemini", recipient="task_supervisor", task_id=str(task.get("id", "")),
+                message_type="gemini_preflight", subject="Live Gemini Brain preflight passed",
+                body=preflight_text[:2000], correlation_id="task-" + str(task.get("id")) + "-gemini-preflight",
+                idempotency_key="task-" + str(task.get("id")) + "-gemini-preflight",
+                metadata={"provider": preflight.get("provider"), "model": preflight.get("model"),
+                          "request_id": preflight.get("request_id")},
+            )
+            mark_delivered(receipt_message["message_id"])
+            acknowledge_message(receipt_message["message_id"], "task_supervisor")
+            task["gemini_preflight"] = {
+                "status": "passed", "provider": preflight.get("provider"),
+                "model": preflight.get("model"), "request_id": preflight.get("request_id"),
+                "verified_at": iso_utc(utc_now()),
+            }
+            persist_task_snapshot(ROOT, task)
+        except Exception as error:
+            failure = type(error).__name__ + ": " + str(error)[:900]
+            task["gemini_preflight"] = {
+                "status": "failed", "provider": "gemini", "error": failure,
+                "verified_at": iso_utc(utc_now()),
+            }
+            try:
+                from modules.communication.store import send_message
+                send_message(
+                    sender="aion_dispatcher", recipient="task_supervisor", task_id=str(task.get("id", "")),
+                    message_type="gemini_preflight_failed", subject="Weekly music dispatch gated",
+                    body="No specialist or chart entry work was dispatched. " + failure,
+                    correlation_id="task-" + str(task.get("id")) + "-gemini-preflight",
+                    idempotency_key="task-" + str(task.get("id")) + "-gemini-preflight",
+                    metadata={"provider": "gemini", "status": "failed"},
+                )
+            except Exception:
+                pass
+            persist_task_snapshot(ROOT, task)
+            raise RuntimeError("Gemini Brain live preflight failed; weekly music work is gated. " + failure) from error
+
     # The supervisor is a gate over specialist execution, never a parallel
     # success signal. Clear stale supervisor success before every cycle and
     # persist the incomplete state before dispatching any specialist.
