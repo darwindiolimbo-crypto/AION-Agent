@@ -88,27 +88,57 @@ def call_gemini(prompt):
 
 
 def model_audit(prompt):
-    if GEMINI_KEY:
-        try:
-            return call_gemini(prompt)
-        except Exception as exc:
-            error = f"Gemini failed: {type(exc).__name__}: {str(exc)[:400]}"
-    else:
-        error = "GEMINI_API_KEY is not configured"
+    """Require a real Gemini response; deterministic checks are never labelled AI supervision."""
+    if not GEMINI_KEY:
+        raise RuntimeError("GEMINI_API_KEY is not configured; live Gemini supervision cannot run.")
+    audit, provider = call_gemini(prompt)
+    if not isinstance(audit, dict):
+        raise RuntimeError("Gemini response was not a JSON object.")
+    required = {"overall_status", "summary", "findings", "retry_run_ids", "blockers", "next_actions"}
+    missing = required.difference(audit)
+    if missing:
+        raise RuntimeError("Gemini response missing required fields: " + ", ".join(sorted(missing)))
+    if audit.get("overall_status") not in {"healthy", "attention", "blocked"}:
+        raise RuntimeError("Gemini returned an invalid overall_status.")
+    return audit, provider
+
+def collect_production_evidence():
+    """Deterministically inspect real media files and persisted upload receipts."""
+    manifest_path = ROOT / "production" / "music_lyric_videos" / "weekly_manifest.json"
+    manifest = read_json(manifest_path, {})
+    entries = manifest.get("entries", []) if isinstance(manifest, dict) else []
+    checked, missing = [], []
+    for index, entry in enumerate(entries, 1):
+        row = {"index": index, "artist": entry.get("artist"), "title": entry.get("title")}
+        for field in ("audio_file", "lyrics_file", "background_file"):
+            raw = entry.get(field)
+            path = (ROOT / raw).resolve() if isinstance(raw, str) and raw.strip() else None
+            exists = bool(path and ROOT.resolve() in path.parents and path.is_file() and path.stat().st_size > 0)
+            row[field + "_present"] = exists
+            if not exists:
+                missing.append(f"entry {index} {field} missing")
+        checked.append(row)
+    render_root = ROOT / "production" / "music_lyric_videos" / "rendered"
+    mp4_files = sorted(str(p.relative_to(ROOT)) for p in render_root.rglob("*.mp4") if p.is_file() and p.stat().st_size > 0) if render_root.exists() else []
+    ledger = read_json(ROOT / "production" / "music_lyric_videos" / "upload_ledger.json", {})
+    receipt_rows = []
+    records = ledger.get("entries", {}) if isinstance(ledger, dict) else {}
+    if isinstance(records, dict):
+        for key, value in records.items():
+            if isinstance(value, dict):
+                video_id = value.get("video_id") or value.get("youtube_video_id")
+                url = value.get("url") or value.get("youtube_url")
+                uploaded_at = value.get("uploaded_at") or value.get("published_at")
+                if video_id and url and uploaded_at:
+                    receipt_rows.append({"key": key, "video_id": video_id, "url": url, "uploaded_at": uploaded_at})
     return {
-        "overall_status": "attention",
-        "summary": "Gemini unavailable; deterministic local checks completed. No hosted AI analysis ran.",
-        "findings": [{
-            "severity": "high",
-            "area": "AI provider availability",
-            "evidence": error,
-            "recommended_action": "Configure a valid Gemini API key in GitHub Actions secrets."
-        }],
-        "retry_run_ids": [],
-        "blockers": [error],
-        "provider_fallback_reason": error,
-        "next_actions": ["Continue collecting workflow, task, rights and release-gate evidence hourly.", "Restore Gemini access before claiming AI supervision."]
-    }, "Deterministic local fallback (Gemini unavailable)"
+        "manifest_entries": len(entries), "entries": checked, "missing_media": missing,
+        "rendered_mp4_count": len(mp4_files), "rendered_mp4_files": mp4_files[:100],
+        "upload_receipt_count": len(receipt_rows), "upload_receipts": receipt_rows[:100],
+        "status": "production_evidence_present" if checked and not missing and mp4_files else "production_incomplete",
+        "note": "File presence and ledger fields are evidence snapshots, not independent YouTube API verification. Upload success requires genuine API receipts and public-video verification."
+    }
+
 
 def collect():
     tasks = read_json(ROOT / "data" / "tasks.json", [])
@@ -155,6 +185,7 @@ def main():
     now = datetime.now(timezone.utc).astimezone()
     REPORTS.mkdir(parents=True, exist_ok=True)
     tasks, policy, workflows, issue = collect()
+    production_evidence = collect_production_evidence()
     state = read_json(STATE_PATH, {"retried_run_ids": []})
     prompt = f"""
 AUDIT TIME: {now.isoformat()}
@@ -171,10 +202,13 @@ GITHUB ACTIONS WORKFLOW STATES AND RECENT RUNS:
 FIRST CHART VIDEO ISSUE #11, INCLUDING RECENT COMMENTS:
 {json.dumps(issue, ensure_ascii=False)[:10000]}
 
+DETERMINISTIC PRODUCTION EVIDENCE (do not override with model guesses):
+{json.dumps(production_evidence, ensure_ascii=False)[:14000]}
+
 RECOVERY HISTORY (do not retry IDs already present):
 {json.dumps(state, ensure_ascii=False)[:4000]}
 
-Audit every objective, task, agent assignment, cadence, workflow health, music chart/rights/render/review/publish stage, Episode 5 task queue (legacy daily episode-slot automation is retired), and channel-growth reporting. Verify whether this very hourly supervisor workflow has a recent run and whether its schedule is active. Do not infer that Gemini was invoked from a cron alone. Identify missing files, missing evidence, failed runs, schedule mismatches, stale/duplicate tasks and unsafe release attempts.
+Audit every objective, task, agent assignment, cadence, workflow health, music chart/rights/render/review/publish stage using the deterministic production evidence above, Episode 5 task queue (legacy daily episode-slot automation is retired), and channel-growth reporting. Verify whether this very hourly supervisor workflow has a recent run and whether its schedule is active. Do not infer that Gemini was invoked from a cron alone. Identify missing files, missing evidence, failed runs, schedule mismatches, stale/duplicate tasks and unsafe release attempts.
 
 Return one JSON object with EXACT keys:
 {{
@@ -248,6 +282,13 @@ You may place in retry_run_ids ONLY IDs in the supplied workflow runs whose conc
             lines.append(f"- [{item.get('severity','unknown')}] {item.get('area','')}: {item.get('evidence','')} — Action: {item.get('recommended_action','')}")
     lines += ["", "## Automatic recovery attempts"]
     lines += [f"- Run {x['run_id']} ({x['workflow']}): {x['status']} {x.get('url','')} {x.get('error','')}" for x in retry_results] or ["- No safe transient retry was justified."]
+    lines += ["", "## Deterministic production evidence", "",
+        f"- Status: {production_evidence.get('status')}",
+        f"- Manifest entries inspected: {production_evidence.get('manifest_entries')}",
+        f"- Non-empty rendered MP4 files: {production_evidence.get('rendered_mp4_count')}",
+        f"- Receipt-shaped ledger records: {production_evidence.get('upload_receipt_count')}",
+        f"- Missing media fields: {len(production_evidence.get('missing_media', []))}"]
+    lines += [f"- {x}" for x in production_evidence.get("missing_media", [])[:50]]
     lines += ["", "## Blockers"]
     lines += [f"- {x}" for x in audit.get("blockers", [])] or ["- None reported."]
     lines += ["", "## Next actions"]
@@ -264,6 +305,7 @@ You may place in retry_run_ids ONLY IDs in the supplied workflow runs whose conc
         "findings": audit.get("findings", []),
         "retry_results": retry_results,
         "blockers": audit.get("blockers", []),
+        "production_evidence": production_evidence,
         "report": str(report_path.relative_to(ROOT)),
     }, indent=2, ensure_ascii=False))
 
