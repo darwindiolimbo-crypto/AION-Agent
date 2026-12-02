@@ -1357,7 +1357,7 @@ def process_independent_task_team(task, description, growth_team_context=""):
     statuses = task.setdefault("agent_statuses", {})
 
     # Weekly music has an explicit live-Gemini gate before any specialist or entry work.
-    if task.get("department") == "weekly_music" and (not isinstance(task.get("gemini_preflight"), dict) or task["gemini_preflight"].get("status") != "passed"):
+    if task.get("department") == "weekly_music":
         preflight_key = "task-" + str(task.get("id")) + "-gemini-preflight-" + iso_utc(utc_now()).replace(":", "").replace("-", "")
         try:
             preflight = ask_with_metadata(
