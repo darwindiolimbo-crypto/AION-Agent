@@ -121,6 +121,7 @@ def main() -> int:
             entry["background_generation"] = {
                 "provider": "pillow_procedural",
                 "model": record["model"],
+                "prompt_provider": "local_template",
                 "generated_at": stamp,
                 "prompt": prompt,
                 "visual_relevance": relevance,
