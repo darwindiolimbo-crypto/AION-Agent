@@ -58,13 +58,13 @@ Use the stage names in `memory/AION_AUTONOMOUS_OPERATING_STANDARD.md`. Agent exe
 
 Never create placeholder files or fictional asset paths. Never use the rejected smoke-test MP4 as production. Keep chart rights as a per-song gate and continue independent songs rather than stopping the whole batch.
 
-## Current verified implementation boundary
+## WeVideo adapter usage\n\nAfter confirming an authorized API account and configuring the secret in the runner environment (never in Git), AION can render a timeline with:\n\n```bash\nexport WEVIDEO_API_SECRET='(configure securely in runner environment)'\npython3 scripts/wevideo_renderer.py \\\n  --timeline-xml production/video_jobs/episode/timeline.xml \\\n  --resolution 1080p --fps 30 \\\n  --output-dir production/wevideo_exports/episode\n```\n\nThe adapter returns `RENDERED_UNVERIFIED`; technical QC and complete human playback/listening review are still mandatory.\n\n## Current verified implementation boundary
 
 - Gemini reasoning adapter exists in `modules/brain/router.py`.
 - ComfyUI generation adapter exists in `scripts/ai_video_generator.py`.
 - FFmpeg render/assembly exists in the music and animation pipelines.
 - Clipchamp handoff package builder exists, but browser editing/export is not automated.
-- No WeVideo credentials, plan, account permission, or free quota are confirmed in this repository.
+- The WeVideo renderer adapter is implemented, but no WeVideo credentials, plan, account permission, or free quota are confirmed in this repository.
 - No Veo generation quota is confirmed; the published Gemini API pricing page currently lists Veo generation as paid with no free tier.
 
 ## Sources
