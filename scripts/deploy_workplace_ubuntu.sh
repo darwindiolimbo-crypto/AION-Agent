@@ -61,11 +61,11 @@ Type=simple
 WorkingDirectory=$CURRENT
 EnvironmentFile=$RUNTIME_DIR/workplace-auth.env
 Environment=AION_RUNTIME_DIR=$RUNTIME_DIR
-Environment=AION_WORKPLACE_HOST=127.0.0.1
+Environment=AION_WORKPLACE_HOST=0.0.0.0
 Environment=AION_WORKPLACE_PORT=8765
 Environment=AION_WORKPLACE_STATE_DB=$RUNTIME_DIR/workplace-worker-state.sqlite3
 Environment=AION_ALLOW_PAID=false
-ExecStart=$VENV/bin/python -m uvicorn web.workplace:app --host 127.0.0.1 --port 8765 --workers 3
+ExecStart=$VENV/bin/python -m uvicorn web.workplace:app --host 0.0.0.0 --port 8765 --workers 3
 Restart=always
 RestartSec=5
 TimeoutStopSec=20
@@ -93,11 +93,16 @@ if ! systemctl --user restart aion-workplace.service; then
 fi
 
 # Readiness check is limited to the authenticated status endpoint; no task is run.
+HOST_IP="$(hostname -I | awk '{print $1}')"
+if [[ -z "$HOST_IP" ]]; then
+  echo "Could not determine an Ubuntu host network address for readiness verification." >&2
+  exit 1
+fi
 ready=0
 for _ in $(seq 1 20); do
   if curl --silent --show-error --fail --max-time 3 \
       --user "$AION_WEB_USERNAME:$AION_WEB_PASSWORD" \
-      http://127.0.0.1:8765/api/status >/dev/null; then
+      "http://$HOST_IP:8765/api/status" >/dev/null; then
     ready=1
     break
   fi
@@ -116,4 +121,4 @@ fi
 echo "AION Workplace deployed on Ubuntu. Release: $RELEASE_ID"
 echo "Service: systemctl --user status aion-workplace.service"
 echo "Persistent runtime: $RUNTIME_DIR (preserved across releases)"
-echo "Listening only on 127.0.0.1:8765; public HTTPS requires the configured reverse proxy/tunnel."
+echo "Listening on 0.0.0.0:8765 (Ubuntu network interfaces). Public HTTPS still requires DNS/TLS routing and firewall access."
