@@ -51,3 +51,8 @@ The communication store is SQLite at `data/communication/aion_messages.sqlite3` 
 - `GET /api/capabilities` — inspect declared versus callable integration capabilities.
 
 The worker now makes a distinct specialist request call, routes that request through the persistent Gemini inbox, calls the Gemini provider explicitly, persists Gemini's reply, then calls the specialist again with that reply. For weekly music tasks, a fresh live Gemini preflight is required on every dispatch cycle; if Gemini is unavailable, specialist/entry work is gated. Provider fallback responses are never labeled as Gemini. A queued message by itself is not proof that a recipient executed it.
+
+
+## Verification status
+
+Focused unit tests were added for message idempotency, secret redaction, inbox delivery/acknowledgement, Gemini claim/retry state and operational capability filtering. They have **not** been executed in this change, in accordance with the owner instruction not to run smoke tests. Static source review and GitHub read-back were performed; runtime provider connectivity, Workplace deployment and live Gemini processing still require their real environment.
