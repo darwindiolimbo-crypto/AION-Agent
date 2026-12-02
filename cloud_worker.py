@@ -924,7 +924,7 @@ def process_growth_team_task(task):
                 record_agent_event(task, agent_id, "failed", error=failure_text, reason="Initial growth specialist call failed.")
                 repaired = False
                 try:
-                    if configured("gemini"):
+                    if "Gemini Brain dispatch failed" not in failure_text and configured("gemini"):
                         repair = _repair_agent_once(task, agent_id, prompt, failure_text)
                         repaired_output = str(repair.get("text", "")).strip()
                         if repaired_output and _agent_result_status(agent_id, repaired_output) != "failed":
@@ -1230,8 +1230,6 @@ def _run_specialist_exchange(task, agent_id, specialist_prompt):
         + "Return only SPECIALIST_DECISION_AND_EXECUTION, including actual artifacts/evidence, unresolved needs, "
         + "and PEER_HANDOFF_TO: <agent_id> on its own line only if a named assigned peer must act."
     )
-    # Keep the actual execution prompt for the responsible-agent repair path.
-    specialist_prompts[agent_id] = execution_prompt if False else specialist_prompt
     execution_receipt = ask_with_metadata(execution_prompt, provider="auto", history=[])
     final_text = str(execution_receipt.get("text", "")).strip()
     if not final_text:
@@ -1432,16 +1430,20 @@ def process_independent_task_team(task, description, growth_team_context=""):
         persist_agent_activity(task)
         executor = ThreadPoolExecutor(max_workers=len(batch))
         future_by_id = {
-            agent_id: executor.submit(ask_with_metadata, specialist_prompts[agent_id], provider="auto", history=[])
+            agent_id: executor.submit(_run_specialist_exchange, task, agent_id, specialist_prompts[agent_id])
             for agent_id in batch
         }
         for agent_id in batch:
             try:
-                receipt = future_by_id[agent_id].result()
-                output = str(receipt.get("text", "")).strip()
+                exchange = future_by_id[agent_id].result()
+                receipt = exchange["receipt"]
+                output = str(exchange.get("output", "")).strip()
                 if not output:
                     raise RuntimeError(agent_id + " returned an empty specialist result")
-                communication_ids = _persist_specialist_communications(task, agent_id, output, provider=receipt.get('provider'))
+                specialist_prompts[agent_id] = exchange["execution_prompt"]
+                communication_ids = _persist_specialist_communications(
+                    task, agent_id, output, provider=exchange.get("gemini_provider")
+                )
                 run_status = _agent_result_status(agent_id, output)
                 if run_status == "failed":
                     raise RuntimeError("specialist output explicitly reported BLOCKED/FAILED; repair requested")
