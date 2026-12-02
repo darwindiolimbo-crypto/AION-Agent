@@ -341,21 +341,7 @@ def build_work_prompt(task_id):
             # Repeat the executable requirement in every specialist's assignment,
             # including Gemini-facing prompts, so it cannot be lost in a long memory dump.
             instructions += (
-                "\n\nMANDATORY PER-VIDEO GEMINI GIF TASK: For EACH chart song, ask Gemini "
-                "for a unique original animated GIF background that visibly matches that "
-                "song's verified genre, mood, lyrical themes and metadata. One distinct GIF "
-                "per video; never reuse a generic background. Obtain the actual animated "
-                "file, not a prompt or still image. If direct GIF output is unavailable, "
-                "have Gemini design coherent original frames and use available tools to "
-                "assemble a real looping GIF. Verify multiple frames, full decode, duration, "
-                "song-specific relevance and SHA-256; record actual Gemini model, prompt, "
-                "timestamp, path, frame count, hash, response-evidence reference and relevance in the manifest. AION's "
-                "offline FFmpeg renderer must combine that GIF with the exact authorized "
-                "audio, timed LRC/SRT lyrics and verified artist/title/chart metadata, "
-                "with readable synchronized lyrics and © KoalaTV 2026. No GIF means no "
-                "render success; no MP4 means no video success. Never fabricate Gemini "
-                "calls/files. If Gemini cannot generate it, record the exact blocker and "
-                "continue other tracks. Generated art does not clear music/lyrics rights."
+                "\n\nMANDATORY FREE PER-VIDEO BACKGROUND TASK: For EACH chart song, Gemini's free-tier text API writes a unique, evidence-grounded visual prompt and ComfyUI with open-source models generates the actual animated GIF. One distinct GIF per video; never reuse a generic background. Gemini is prompt_provider; ComfyUI is provider. Never call a paid image/video API, enable billing or fall back to a paid model. Verify multiple frames, full decode, duration, song-specific relevance and SHA-256; record actual ComfyUI model, Gemini prompt model, prompt, timestamp, path, frame count, hash, evidence reference and relevance in the manifest. AION's offline FFmpeg renderer combines the GIF with exact authorized audio, timed LRC/SRT lyrics and verified chart metadata. No GIF means no visual success; no MP4 means no video success. If the free Gemini quota or ComfyUI is unavailable, record the exact blocker and continue other tracks. Generated art does not clear music/lyrics rights.
             )
 
     memory_manifest = "\\n".join(
