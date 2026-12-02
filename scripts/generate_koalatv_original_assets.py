@@ -228,8 +228,10 @@ def main() -> int:
         evidence = EVIDENCE_DIR / f"{label}.json"
         try:
             synthesize_original_instrumental(audio, seed)
-            if not lrc.exists() or not srt.exists():
+            if not lrc.exists() and not srt.exists():
                 write_lyrics(seed, title, lrc, srt)
+            elif not lrc.exists() or not srt.exists():
+                raise RuntimeError("Partial pre-existing lyric package found; preserving it instead of overwriting.")
             make_artwork(artwork, title, seed)
             # Decode and validate media outputs before recording the manifest links.
             with wave.open(str(audio), "rb") as stream:
