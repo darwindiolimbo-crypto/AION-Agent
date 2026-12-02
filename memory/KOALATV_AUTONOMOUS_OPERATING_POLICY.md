@@ -138,3 +138,23 @@ Role ownership: Gemini Monitor diagnoses and dispatches safe next actions; AION 
 ## 11. Standing owner directive — always recover pending and failed work (2026-12-01)
 
 Applies to every AION agent and department, not only KoalaTV. Every run begins by inspecting memory, task state, pending/failed/stale work, prior specialist logs, reports, workflow runs and artifacts. For every unfinished item, name its owner and exact next action; retry transient failures with bounded retries; ask Gemini for diagnosis/second opinion; consult the relevant peer agent through explicit handoffs; repair the root cause where tools and permissions allow; rerun and verify the actual deliverable; and persist the evidence. Never stop at a report or leave pending work unattended. Finish independent work and move to the next eligible item when a per-item blocker cannot be resolved. Keep genuinely permission/credential/approval-blocked items open and continue other work. "Always do the task" never means fabricate success or bypass safety, privacy, rights, child-protection, human-approval, account-permission or release gates. Gemini remains the free-only reasoning brain; peer agents provide role-specific cross-review through saved handoffs.
+
+
+
+## 9. Mandatory Gemini-to-video-editor production contract (2026-12-02)
+
+This section applies to all KoalaTV video tasks and every assigned agent. It is a hard operating rule.
+
+- Gemini must be used as the reasoning/creative director for story, script, shot list, scene prompts, continuity, subtitle timing plan, edit decision list, metadata, and failure diagnosis. Record actual provider/model/request receipts. A Gemini text response is not a generated scene or finished video.
+- Generation and editing are separate verified stages. For each scene, produce a real media file and record its path, byte size, SHA-256, provider/model/version, generation job ID, prompt, and asset/model licence evidence.
+- Use Veo only if the current account has confirmed free quota or the owner has explicitly approved a maximum spend. Veo is not presumed free. Do not silently switch to paid services.
+- The current ComfyUI adapter is a self-hosted visual generator requiring an available GPU endpoint and a model licence compatible with the planned use. GitHub-hosted CPU runners are not video diffusion GPUs.
+- Online editing: Clipchamp packages are only preparation handoffs. The current Clipchamp handoff script does not sign in, create a browser timeline, or export an MP4. Do not mark editing/export complete without the actual editor project/session receipt and downloaded MP4. For unattended online rendering, investigate and integrate a documented timeline API such as WeVideo only after verifying account access, price/quota, terms and supported features. No account or free access is assumed.
+- If an online editor API is unavailable or paid, use AION's existing FFmpeg renderer to create the actual video and produce a portable edit decision list/project handoff. Continue eligible work; do not leave a task idle waiting for a browser editor.
+- Never create placeholder assets, imaginary file paths, mock editor receipts, fabricated approvals, or false completion reports. A specialist report marked SUCCESSFUL means only the model response was saved. It is not a production milestone.
+- Every video stage must use explicit statuses: PLAN_READY, ASSET_GENERATED, EDIT_PROJECT_CREATED, RENDERED_UNVERIFIED, RENDERED_QA_PASSED, APPROVED, UPLOADED_UNVERIFIED, PUBLIC_VERIFIED, or a precise BLOCKED/REJECTED state. Include actual paths, hashes, job IDs, QC evidence, human-review state, and next action.
+- Full video playback and listening must be completed by a real human reviewer where required. AI analysis is supplementary and cannot impersonate human approval. Hash changes invalidate approvals.
+- Rights are independently checked for master recording, composition/synchronization, lyrics, artwork, fonts, footage, voices and generation-model terms. Do not publish while any required permission is missing or ambiguous.
+- Do not create or reuse the rejected Auld Lang Syne smoke-test MP4 as a production video. Do not count a test, preview, edit brief or non-chart substitute as a requested chart deliverable.
+- Process chart entries independently. An uncleared song blocks that song only; keep researching, clearing and producing other eligible entries. Never bypass rights or replace the requested chart target with an unrelated song without owner approval.
+- Free-first remains mandatory. No paid generation, editor, stock, API, subscription or export without explicit owner approval and a stated spend cap.
