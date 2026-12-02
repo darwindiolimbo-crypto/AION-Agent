@@ -40,16 +40,14 @@ def palette_for(entry: dict) -> tuple[tuple[int, int, int], tuple[int, int, int]
 def make_frame(entry: dict, frame: int) -> Image.Image:
     a, b = palette_for(entry)
     image = Image.new("RGB", (WIDTH, HEIGHT))
-    pixels = image.load()
+    draw_base = ImageDraw.Draw(image)
     phase = 2 * math.pi * frame / FRAME_COUNT
     for y in range(HEIGHT):
         t = y / (HEIGHT - 1)
         wave = 0.5 + 0.5 * math.sin(phase + t * 2.2)
-        for x in range(WIDTH):
-            u = x / (WIDTH - 1)
-            glow = max(0.0, 1.0 - math.sqrt((u - (0.5 + 0.12 * math.sin(phase))) ** 2 + (t - 0.48) ** 2))
-            mix = max(0.0, min(1.0, 0.28 + 0.38 * t + 0.12 * wave + 0.14 * glow))
-            pixels[x, y] = tuple(int(a[c] * (1 - mix) + b[c] * mix) for c in range(3))
+        mix = max(0.0, min(1.0, 0.30 + 0.42 * t + 0.10 * wave))
+        color = tuple(int(a[k] * (1 - mix) + b[k] * mix) for k in range(3))
+        draw_base.line((0, y, WIDTH, y), fill=color)
     haze = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
     draw = ImageDraw.Draw(haze)
     seed = int(hashlib.sha256(str(entry.get("title", "")).encode()).hexdigest()[:8], 16)
@@ -62,11 +60,11 @@ def make_frame(entry: dict, frame: int) -> Image.Image:
         draw.ellipse((cx-radius, cy-radius, cx+radius, cy+radius),
                      fill=(150 + i * 10, 170 + i * 8, 235, alpha))
     haze = haze.filter(ImageFilter.GaussianBlur(32))
-    image = Image.alpha_composite(image.convert("RGBA"), haze).convert("RGB")
-    # Keep the center intentionally low-detail for lyric readability.
+    image = Image.alpha_composite(image.convert("RGBA"), haze)
     overlay = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
     ImageDraw.Draw(overlay).ellipse((210, 105, 750, 435), fill=(8, 12, 24, 34))
-    return Image.alpha_composite(image.convert("RGBA"), overlay).convert("P", palette=Image.Palette.ADAPTIVE)
+    image = Image.alpha_composite(image, overlay)
+    return image.convert("RGB").quantize(colors=128)
 
 
 def main() -> int:
