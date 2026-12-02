@@ -89,9 +89,6 @@ def main() -> int:
                 if gif.format != "GIF" or gif.n_frames != FRAME_COUNT:
                     raise RuntimeError("GIF frame verification failed")
                 width, height = gif.size
-                duration = sum(int((gif.seek(i) or gif.info.get("duration", 0)) or 0)
-                               for i in range(gif.n_frames))
-                # Re-read durations explicitly; seek() returns None.
                 duration = 0
                 for i in range(gif.n_frames):
                     gif.seek(i)
