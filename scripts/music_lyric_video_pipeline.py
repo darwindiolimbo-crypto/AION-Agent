@@ -341,13 +341,18 @@ def run(render=False):
         f"**Manifest entries:** {len(data.get('entries', []))}",
         f"**Chart coverage:** {sum(1 for entry in data.get('entries', []) if entry.get('territory') == 'philippines')}/10 Philippines; {sum(1 for entry in data.get('entries', []) if entry.get('territory') == 'global')}/10 Global (partial catch-up manifests are allowed).",
         f"**Rendered and QA-passed:** {len(rendered)}",
-        f"**Blocked records:** {len(blocked)}",
+        f"**Entries needing production prerequisites:** {len(blocked)}",
         "**Format:** 1920x1080 landscape, 16:9",
         "**Publishing:** Not performed; Publisher approvals remain mandatory.", "",
     ]
     for item in blocked:
         summary.append(f"## {item['track']}")
-        summary.extend(f"- BLOCKED: {reason}" for reason in item["errors"])
+        for reason in item["errors"]:
+            is_rights_evidence = reason.startswith(("master recording:", "composition/lyrics:", "lyrics/synchronization:", "artwork:"))
+            if is_rights_evidence:
+                summary.append(f"- PENDING RIGHTS VERIFICATION (not a copyright rejection): {reason}")
+            else:
+                summary.append(f"- MISSING PRODUCTION PREREQUISITE: {reason}")
     if not render:
         summary.append("Render was not requested; run with --render to create cloud MP4s using FFmpeg.")
     if rendered:
