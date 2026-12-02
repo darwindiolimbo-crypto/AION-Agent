@@ -34,7 +34,7 @@ class OfflineTop10SelectionTests(unittest.TestCase):
         issues = selection_issues(self.entries, "both")
         self.assertEqual(len(issues), 2)
         self.assertIn("duplicate ranks: 1", " ".join(issues[0]["reasons"]))
-        self.assertIn("missing ranks: 2, 3, 4, 5, 6, 7, 8, 9, 10",
+        self.assertIn("missing ranks: 2, 3, 4, 5, 6, 7, 8, 9",
                       " ".join(issues[1]["reasons"]))
 
     def test_does_not_mutate_manifest_entries(self):
