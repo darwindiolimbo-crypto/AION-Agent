@@ -252,6 +252,9 @@ def _font(size, bold=False):
 
 def render_entry(entry, out_dir):
     """Render one fully validated chart entry as a 16:9 landscape lyric video."""
+    production_errors = validate_entry(entry, include_rights=False)
+    if production_errors:
+        raise ValueError("Entry failed production validation: " + "; ".join(production_errors))
     audio = safe_asset(entry["audio_file"], AUDIO_EXTS)
     lyrics = safe_asset(entry["lyrics_file"], {".lrc"})
     source_background = safe_asset(entry["background_file"], BACKGROUND_EXTS)
