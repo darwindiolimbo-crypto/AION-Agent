@@ -18,7 +18,6 @@ on:
       - "modules/departments/metadata_workflow.py"
       - "production/music_lyric_videos/release_queue.json"
       - "production/music_lyric_videos/weekly_manifest.json"
-      - "production/first_lyric_video/release_queue.json"
       - ".github/workflows/weekly-music-render.yml"
   pull_request:
     paths:
@@ -152,8 +151,6 @@ jobs:
             production/music_lyric_videos/rendered/
             production/music_lyric_videos/LATEST_PUBLISHER_RUN.json
             production/music_lyric_videos/upload_ledger.json
-            production/first_lyric_video/artifacts/
-            production/first_lyric_video/LATEST_PUBLISHER_RUN.json
           if-no-files-found: warn
           retention-days: 30
       - name: Commit verified Publisher ledger and report
