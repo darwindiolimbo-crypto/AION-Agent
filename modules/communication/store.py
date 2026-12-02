@@ -73,11 +73,11 @@ def _redact(value):
     """Remove common credential forms before any communication data is persisted."""
     value = str(value or "")
     value = re.sub(
-        r"(?i)(api[_-]?key|access[_-]?token|refresh[_-]?token|client[_-]?secret|password|private[_-]?key)(\\s*[:=]\\s*)[^\\s,;]+",
-        r"\\1\\2[REDACTED]",
+        r"(?i)(api[_-]?key|access[_-]?token|refresh[_-]?token|client[_-]?secret|password|private[_-]?key)(\s*[:=]\s*)[^\s,;]+",
+        r"\1\2[REDACTED]",
         value,
     )
-    value = re.sub(r"(?i)Bearer\\s+[A-Za-z0-9._~+/-]+=*", "Bearer [REDACTED]", value)
+    value = re.sub(r"(?i)Bearer\s+[A-Za-z0-9._~+/-]+=*", "Bearer [REDACTED]", value)
     value = re.sub(r"AIza[0-9A-Za-z_-]{30,}", "[REDACTED_GOOGLE_API_KEY]", value)
     return value
 
