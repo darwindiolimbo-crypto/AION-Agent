@@ -1,7 +1,9 @@
 import tempfile
+import hashlib
 import unittest
 from datetime import date
 from pathlib import Path
+from PIL import Image
 from unittest.mock import patch
 
 from scripts import music_lyric_video_pipeline as pipeline
@@ -27,7 +29,7 @@ class MusicLyricPipelineTests(unittest.TestCase):
     def test_manifest_accepts_ranked_replacement_beyond_top_ten(self):
         entry = {
             "territory": "philippines", "rank": 11, "artist": "LANY", "title": "XXL",
-            "chart_week": "2026-11-28", "source_url": "https://example.com/chart",
+            "chart": "Example Chart", "chart_week": "2026-11-28", "source_url": "https://example.com/chart",
         }
         errors = pipeline.validate_entry(entry, today=date(2026, 12, 2))
         self.assertFalse(any("rank must be an integer" in error for error in errors))
@@ -73,7 +75,7 @@ class MusicLyricPipelineTests(unittest.TestCase):
     def test_entry_blocks_missing_permissions_and_assets(self):
         entry = {
             "territory": "philippines", "rank": 1, "artist": "Artist", "title": "Track",
-            "chart_week": "2026-11-23", "source_url": "https://example.com/chart",
+            "chart": "Example Chart", "chart": "Example Chart", "chart_week": "2026-11-23", "source_url": "https://example.com/chart",
             "rights": {}, "audio_file": "missing.mp3", "lyrics_file": "missing.lrc",
             "background_file": "missing.png",
         }
@@ -103,7 +105,7 @@ class MusicLyricPipelineTests(unittest.TestCase):
             assets.mkdir(parents=True)
             for name, content in (("master.txt", "license"), ("composition.txt", "license"),
                                   ("audio.mp3", "audio"), ("lyrics.lrc", "[00:01.00]line"),
-                                  ("background.png", "image")):
+                                  ("background.gif", "gifplaceholder")):
                 (assets / name).write_text(content, encoding="utf-8")
             permission = {
                 "evidence_file": "production/music_lyric_videos/assets/master.txt",
@@ -114,16 +116,73 @@ class MusicLyricPipelineTests(unittest.TestCase):
             }
             entry = {
                 "territory": "philippines", "rank": 1, "artist": "Artist", "title": "Track",
-                "chart_week": "2026-11-23", "source_url": "https://example.com/chart",
+                "chart": "Example Chart", "chart_week": "2026-11-23", "source_url": "https://example.com/chart",
                 "rights": {"master": permission, "composition": dict(permission,
                     evidence_file="production/music_lyric_videos/assets/composition.txt")},
                 "audio_file": "production/music_lyric_videos/assets/audio.mp3",
                 "lyrics_file": "production/music_lyric_videos/assets/lyrics.lrc",
-                "background_file": "production/music_lyric_videos/assets/background.png",
+                "background_file": "production/music_lyric_videos/assets/background.gif",
             }
             with patch.object(pipeline, "ROOT", root), patch.object(pipeline, "ASSETS", assets):
                 errors = pipeline.validate_entry(entry, today=date(2026, 11, 29))
             self.assertTrue(any("derivative-edit permission not confirmed" in x for x in errors))
+
+    def test_background_requires_gemini_animated_gif_and_hash_provenance(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            assets = root / "production" / "music_lyric_videos" / "assets"
+            assets.mkdir(parents=True)
+            gif_path = assets / "song_background.gif"
+            frames = [Image.new("RGB", (64, 36), color=(index * 100, 0, 0))
+                      for index in range(2)]
+            frames[0].save(gif_path, save_all=True, append_images=frames[1:],
+                           duration=[120, 120], loop=0)
+            digest = hashlib.sha256(gif_path.read_bytes()).hexdigest()
+            entry = {
+                "territory": "global", "rank": 1, "artist": "Artist", "title": "Track",
+                "chart": "Example Chart", "chart_week": "2026-11-28",
+                "source_url": "https://example.com/chart",
+                "audio_file": "production/music_lyric_videos/assets/audio.mp3",
+                "lyrics_file": "production/music_lyric_videos/assets/lyrics.lrc",
+                "background_file": "production/music_lyric_videos/assets/song_background.gif",
+                "background_generation": {
+                    "provider": "gemini", "model": "gemini-test-model",
+                    "generated_at": "2026-12-02T00:00:00Z",
+                    "prompt": "Create a song-specific animated background",
+                    "visual_relevance": "The imagery matches the song's mood and lyrical themes.",
+                    "frame_count": 2, "sha256": digest,
+                    "status": "GENERATED_AND_VERIFIED",
+                },
+            }
+            with patch.object(pipeline, "ROOT", root), patch.object(pipeline, "ASSETS", assets):
+                errors = pipeline.validate_entry(entry, include_rights=False)
+            self.assertFalse(any(error.startswith("background:") for error in errors), errors)
+
+    def test_background_rejects_static_image_even_if_named_as_gif(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            assets = root / "production" / "music_lyric_videos" / "assets"
+            assets.mkdir(parents=True)
+            static_path = assets / "static.gif"
+            Image.new("RGB", (64, 36), color=(0, 0, 0)).save(static_path, format="GIF")
+            entry = {
+                "territory": "global", "rank": 1, "artist": "Artist", "title": "Track",
+                "chart": "Example Chart", "chart_week": "2026-11-28",
+                "source_url": "https://example.com/chart",
+                "audio_file": "missing.mp3", "lyrics_file": "missing.lrc",
+                "background_file": "production/music_lyric_videos/assets/static.gif",
+                "background_generation": {
+                    "provider": "gemini", "model": "gemini-test-model",
+                    "generated_at": "2026-12-02T00:00:00Z", "prompt": "prompt",
+                    "visual_relevance": "relevant", "frame_count": 1,
+                    "sha256": hashlib.sha256(static_path.read_bytes()).hexdigest(),
+                    "status": "GENERATED_AND_VERIFIED",
+                },
+            }
+            with patch.object(pipeline, "ROOT", root), patch.object(pipeline, "ASSETS", assets):
+                errors = pipeline.validate_entry(entry, include_rights=False)
+            self.assertTrue(any("animated GIF with more than one frame" in error
+                                for error in errors), errors)
 
 
 if __name__ == "__main__":
