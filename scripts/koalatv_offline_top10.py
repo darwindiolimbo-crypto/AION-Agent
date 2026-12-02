@@ -107,7 +107,7 @@ def run(territory: str, week: str | None = None) -> int:
             if error not in production_errors
             and error.startswith((
                 "master recording:", "composition/lyrics:",
-                "lyrics/synchronization:", "artwork:",
+                "lyrics/synchronization:", "artwork:", "original work ownership:",
             ))
         ]
         if rights_errors:
@@ -152,6 +152,45 @@ def run(territory: str, week: str | None = None) -> int:
     latest = BASE / "LATEST_OFFLINE_TOP10_RUN.json"
     latest.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n",
                       encoding="utf-8")
+
+    # Prepare explicit, non-authorized review candidates. The queue is never
+    # populated automatically and no candidate is eligible for upload here.
+    candidates = []
+    for video in rendered:
+        candidates.append({
+            "release_type": "original",
+            "release_authorized": False,
+            "chart_week": video.get("chart_week"),
+            "territory": video.get("territory"),
+            "rank": video.get("rank"),
+            "artist": video.get("artist"),
+            "track_title": video.get("title"),
+            "video_path": video.get("video"),
+            "thumbnail_path": video.get("thumbnail"),
+            "title": f"{video.get('title')} | KoalaTV Original Lyric Video",
+            "description": (
+                "A KoalaTV Original instrumental with original timed lyrics and original artwork. "
+                "This is not the chart-listed recording and does not use the chart artist's master "
+                "recording or lyrics. The chart is identified only as a trend reference. "
+                f"Trend reference: {video.get('chart')} rank {video.get('rank')}, "
+                f"week {video.get('chart_week')}. Owner rights confirmation and independent "
+                "release reviews are required before upload."
+            ),
+            "category_id": "10",
+            "tags": ["KoalaTV Original", "Original Instrumental", "Lyric Video"],
+            "privacy_status": None,
+            "made_for_kids": None,
+            "agent_approval": None,
+            "status": "PENDING_OWNER_RIGHTS_CONFIRMATION_AND_INDEPENDENT_REVIEW",
+        })
+    (BASE / "original_release_candidates.json").write_text(json.dumps({
+        "status": "PENDING_REVIEW_NOT_UPLOAD_AUTHORIZED",
+        "target_count": expected,
+        "rendered_count": len(candidates),
+        "release_queue_modified": False,
+        "releases": candidates,
+    }, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    report["release_candidates_file"] = str((BASE / "original_release_candidates.json").relative_to(ROOT))
     print(json.dumps(report, indent=2, ensure_ascii=False))
     return 0 if complete else 2
 
