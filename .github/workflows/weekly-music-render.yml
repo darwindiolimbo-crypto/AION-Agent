@@ -123,6 +123,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import json
+          import os
           from datetime import datetime, timezone
           from pathlib import Path
           base = Path("production/music_lyric_videos")
@@ -130,8 +131,8 @@ jobs:
           releases = queue.get("releases", []) if isinstance(queue, dict) else []
           approved = [item for item in releases if isinstance(item, dict) and item.get("release_authorized") is True]
           print(f"Owner-authorized release records: {len(approved)}")
-          with open("$GITHUB_OUTPUT", "a", encoding="utf-8") as output:
-              output.write("approved=" + ("true" if approved else "false") + "\\n")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write("approved=" + ("true" if approved else "false") + "\n")
           if not approved:
               render = json.loads((base / "LATEST_OFFLINE_TOP10_RUN.json").read_text(encoding="utf-8"))
               report = {
@@ -141,7 +142,7 @@ jobs:
                   "videos_rendered": render.get("rendered_count", 0),
                   "message": "Rendered packages are preserved as an Actions artifact. No upload was attempted because the release queue contains no owner-authorized, rights-cleared and independently approved release.",
               }
-              (base / "LATEST_PUBLISHER_RUN.json").write_text(json.dumps(report, indent=2) + "\\n", encoding="utf-8")
+              (base / "LATEST_PUBLISHER_RUN.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
               print(json.dumps(report, indent=2))
           PY
 
