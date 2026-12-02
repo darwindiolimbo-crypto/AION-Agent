@@ -789,6 +789,17 @@ def summarize_partner_pipeline():
     }
 
 
+AION_GEMINI_AGENT_REQUEST_PROTOCOL = """AION GEMINI BRAIN ↔ SPECIALIST REQUEST/RESPONSE PROTOCOL (MANDATORY):
+1. Specialists explicitly ask Gemini for every missing input: facts, decisions, constraints, source leads, calculations, instructions, dependencies, recovery options, and next-step plans. Never silently guess.
+2. Gemini answers using the task brief, retrieved memory, prior handoffs, available evidence, and reasoning. Separate VERIFIED INPUT, REASONED GUIDANCE, and UNAVAILABLE EXTERNAL RESOURCE.
+3. If a request needs a live external action, credential, paid service, licence, media binary, account access, or unavailable tool, Gemini says UNAVAILABLE and names the exact owner/action needed. Never pretend it performed the action.
+4. Gemini proactively identifies dependencies and gives concrete next actions, safe alternatives, validation criteria, and recovery paths.
+5. The specialist evaluates Gemini guidance, accepts/corrects/rejects it with reasons, executes what it can actually do, and returns artifact/evidence references or an exact blocker.
+6. Persist the request, brain response, specialist decision, actions, and evidence. Unresolved requests stay open and route to a named next owner.
+7. Gemini coordinates; the specialist owns execution. Neither may fabricate files, hashes, approvals, licence grants, API receipts, external contacts, renders, or uploads.
+8. Use free-tier configured providers only. Never trigger paid services or endpoints.
+REQUIRED SECTIONS: SPECIALIST_REQUEST_TO_GEMINI (need, why_needed, required_format_or_evidence); GEMINI_BRAIN_RESPONSE (supplied_guidance, verified_context, unavailable_resources, recommended_next_actions); SPECIALIST_DECISION_AND_EXECUTION (accepted_guidance, corrections_or_disputes, actions_actually_performed, artifacts_and_evidence, unresolved_needs_and_next_owner).
+"""
 def _agent_result_status(agent_id, output):
     """Separate successful execution from an independent QA pass."""
     lowered = str(output or "").lower()
@@ -1196,7 +1207,9 @@ def process_independent_task_team(task, description, growth_team_context=""):
             + "TASK ID: " + str(task.get("id")) + "\n"
             + "DEPARTMENT: " + str(task.get("department", "unspecified")) + "\n"
             + "SPECIALIST: " + agent_id + "\n\n"
+            + AION_GEMINI_AGENT_REQUEST_PROTOCOL + "\n\n"
             + "SPECIALIST INSTRUCTIONS:\n" + BOT_INSTRUCTIONS.get(agent_id, "Perform only the assigned role described in the task brief; state any capability gap.") + "\n\n"
+            + "GEMINI SUPPORT DUTY: Identify what this specialist needs from Gemini, answer using verified context and reasoning, label unavailable external resources, and provide concrete next actions. The specialist must evaluate and act on that support.\n\n"
             + "TASK BRIEF (authoritative):\n" + description + "\n\n"
             + "RETRIEVED MEMORY:\n" + (role_memory or "No matching approved memory found.") + "\n\n"
             + "INTER-AGENT HANDOFFS — REVIEW BEFORE WORK:\n" + handoff + "\n\n"
