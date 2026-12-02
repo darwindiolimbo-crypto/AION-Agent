@@ -84,8 +84,33 @@ def main() -> int:
             re.sub(r"[^a-z0-9]+", "-", entry["title"].lower()).strip("-")[:48],
         )
         try:
-            frames = [make_frame(entry, n) for n in range(FRAME_COUNT)]
             target = ASSETS / (label + ".gif")
+            evidence_path = EVIDENCE / (label + ".json")
+            if target.exists() or evidence_path.exists():
+                if not target.is_file() or not evidence_path.is_file():
+                    raise RuntimeError("Existing background or evidence is incomplete; preserving both for manual reconciliation.")
+                existing = json.loads(evidence_path.read_text(encoding="utf-8"))
+                if existing.get("sha256") != sha256(target):
+                    raise RuntimeError("Existing background hash does not match its evidence; preserving it for manual reconciliation.")
+                if existing.get("track", {}).get("title") != entry.get("title") or existing.get("track", {}).get("rank") != entry.get("rank"):
+                    raise RuntimeError("Existing background belongs to a different chart entry; preserving it.")
+                entry["background_file"] = str(target.relative_to(ROOT))
+                entry["background_generation"] = {
+                    "provider": "pillow_procedural",
+                    "model": existing["model"],
+                    "prompt_provider": "local_template",
+                    "generated_at": existing["generated_at"],
+                    "prompt": existing["prompt"],
+                    "visual_relevance": existing["visual_relevance"],
+                    "response_evidence": str(evidence_path.relative_to(ROOT)),
+                    "frame_count": existing["frame_count"],
+                    "sha256": existing["sha256"],
+                    "status": "GENERATED_AND_VERIFIED",
+                }
+                generated += 1
+                print("GIF_REUSED_VERIFIED", label, existing["sha256"])
+                continue
+            frames = [make_frame(entry, n) for n in range(FRAME_COUNT)]
             frames[0].save(target, save_all=True, append_images=frames[1:],
                            duration=FRAME_MS, loop=0, optimize=False, disposal=2)
             with Image.open(target) as gif:
@@ -101,7 +126,6 @@ def main() -> int:
                 raise RuntimeError("GIF failed minimum dimensions or motion duration")
             stamp = datetime.now(timezone.utc).isoformat()
             digest = sha256(target)
-            evidence_path = EVIDENCE / (label + ".json")
             prompt = "Original abstract animated gradient, drifting soft-focus light orbs, seamless loop, lyric-safe uncluttered center; no text, logos, artist likeness, album art, or copied imagery."
             relevance = "Decorative abstract visual keyed only by a deterministic track identifier; it does not assert or depict the song's lyrics, artist, or official music video."
             record = {
