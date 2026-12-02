@@ -72,15 +72,11 @@ jobs:
         env:
           WEB_USER: ${{ secrets.AION_WEB_USERNAME }}
           WEB_PASSWORD: ${{ secrets.AION_WEB_PASSWORD }}
-          TUNNEL_TOKEN: ${{ secrets.AION_CLOUDFLARED_TUNNEL_TOKEN }}
         run: |
           set -euo pipefail
           AUTH_B64="$(printf 'AION_WEB_USERNAME=%q\nAION_WEB_PASSWORD=%q\n' "$WEB_USER" "$WEB_PASSWORD" | base64 -w0)"
           ssh aion-workplace "umask 077; mkdir -p \"\$HOME/aion-runtime\"; printf '%s' '$AUTH_B64' | base64 -d > \"\$HOME/aion-runtime/workplace-auth.env\"; chmod 600 \"\$HOME/aion-runtime/workplace-auth.env\""
-          if [[ -n "$TUNNEL_TOKEN" ]]; then
-            TOKEN_B64="$(printf '%s' "$TUNNEL_TOKEN" | base64 -w0)"
-            ssh aion-workplace "umask 077; printf '%s' '$TOKEN_B64' | base64 -d > \"\$HOME/aion-runtime/cloudflared-tunnel-token\"; chmod 600 \"\$HOME/aion-runtime/cloudflared-tunnel-token\""
-          fi
+
 
       - name: Transfer immutable source release to Ubuntu
         env:
