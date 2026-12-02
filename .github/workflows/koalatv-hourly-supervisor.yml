@@ -16,7 +16,6 @@ on:
 permissions:
   contents: write
   actions: write
-  issues: write
 
 concurrency:
   group: koalatv-hourly-supervisor
@@ -24,7 +23,7 @@ concurrency:
 
 jobs:
   audit-and-recover:
-    runs-on: [self-hosted, Linux, ARM64]
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - name: Check out AION
@@ -49,11 +48,12 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: python3 scripts/koalatv_supervisor.py
 
-      - name: Gemini-first full objective, task, agent and schedule audit with safe recovery
+      - name: Gemini-first live audit, production evidence check and safe recovery
+        id: gemini_audit
         if: always()
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
-          AION_GEMINI_MODEL: gemini-3.8-flash
+          AION_GEMINI_MODEL: gemini-3.1-flash-lite
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: python scripts/koalatv_gemini_monitor.py
@@ -83,8 +83,25 @@ jobs:
           if [ -f production/koalatv/gemini_monitor_state.json ]; then git add -f production/koalatv/gemini_monitor_state.json; fi
           if ! git diff --cached --quiet; then
             git commit -m "KoalaTV: save hourly Gemini supervisor audit"
-            git pull --rebase origin main
+            git fetch origin main
+            git rebase origin/main
             git push origin HEAD:main
           else
             echo "No supervisor report changes."
           fi
+
+      - name: Enforce audit outcomes (reports remain uploaded on failure)
+        if: always()
+        env:
+          BASELINE_OUTCOME: ${{ steps.baseline.outcome }}
+          GEMINI_OUTCOME: ${{ steps.gemini_audit.outcome }}
+        run: |
+          if [ "$GEMINI_OUTCOME" != "success" ]; then
+            echo "::error::Gemini live audit failed; no AI-supervision success may be recorded."
+            exit 1
+          fi
+          if [ "$BASELINE_OUTCOME" != "success" ]; then
+            echo "::error::YouTube/account baseline audit failed; inspect the supervisor report."
+            exit 1
+          fi
+          echo "Both live Gemini audit and YouTube/account baseline completed."
