@@ -11,6 +11,7 @@ import hashlib
 import json
 import math
 import re
+import sys
 import wave
 from array import array
 from datetime import datetime, timezone
@@ -19,8 +20,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
-if str(ROOT) not in __import__("sys").path:
-    __import__("sys").path.insert(0, str(ROOT))
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from scripts.koalatv_offline_top10 import select_top10
 
