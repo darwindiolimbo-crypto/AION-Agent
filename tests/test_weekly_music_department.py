@@ -78,7 +78,7 @@ class WeeklyMusicDepartmentTests(unittest.TestCase):
         self.assertIn("must discover and retrieve audio", queue)
         self.assertIn("use only authorized audio", queue)
         self.assertIn("GEMINI_MEDIA_GENERATION_NOT_CONFIGURED", queue)
-        self.assertIn("reasoning endpoint is text-only", queue)
+        self.assertIn("AION's current Gemini reasoning endpoint is text-only", queue)
         self.assertIn("cloud-rendered MP4", publisher)
         self.assertNotIn("Clipchamp", publisher)
 
