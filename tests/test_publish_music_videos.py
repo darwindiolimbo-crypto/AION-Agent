@@ -56,6 +56,22 @@ class MusicPublisherTests(unittest.TestCase):
             self.assertEqual(result["outcomes"][0]["status"], "blocked")
             self.assertIn("release_authorized", result["outcomes"][0]["error"])
 
+    def test_original_release_matches_creative_work_not_chart_recording(self):
+        manifest = {"entries": [{
+            "chart_week": "2026-11-28", "territory": "global", "rank": 1,
+            "artist": "Original chart artist", "title": "Chart song title",
+            "creative_work": {
+                "is_original": True, "artist": "KoalaTV Original",
+                "title": "Paper Skies GL01",
+            },
+        }]}
+        release = {
+            "release_type": "original", "chart_week": "2026-11-28",
+            "territory": "global", "rank": 1,
+            "artist": "KoalaTV Original", "track_title": "Paper Skies GL01",
+        }
+        self.assertIs(publisher.find_manifest_entry(manifest, release), manifest["entries"][0])
+
     def test_non_chart_and_test_releases_are_rejected_before_upload(self):
         release = {
             "release_type": "non_chart_cc0",
