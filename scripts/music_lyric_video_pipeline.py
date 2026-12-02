@@ -105,12 +105,24 @@ def validate_entry(entry, today=None, include_rights=True):
         errors.append("source_url must be a verifiable HTTPS URL")
 
     if include_rights:
-        rights = entry.get("rights", {})
-        for key, label in (("master", "master recording"), ("composition", "composition/lyrics"), ("lyrics", "lyrics/synchronization"), ("artwork", "artwork")):
-            ok, reason = _permission_ok(rights.get(key) if isinstance(rights, dict) else None,
-                                        label, today)
-            if not ok:
-                errors.append(reason)
+        creative_for_rights = entry.get("creative_work")
+        if isinstance(creative_for_rights, dict) and creative_for_rights.get("is_original") is True:
+            attestation = entry.get("original_work_rights")
+            if not isinstance(attestation, dict) or attestation.get("status") != "OWNER_ATTESTED":
+                errors.append("original work ownership: OWNER_ATTESTED channel-owner confirmation is required")
+            else:
+                permission_record = dict(attestation)
+                permission_record["status"] = "CLEARED"
+                ok, reason = _permission_ok(permission_record, "original work ownership", today)
+                if not ok:
+                    errors.append(reason)
+        else:
+            rights = entry.get("rights", {})
+            for key, label in (("master", "master recording"), ("composition", "composition/lyrics"), ("lyrics", "lyrics/synchronization"), ("artwork", "artwork")):
+                ok, reason = _permission_ok(rights.get(key) if isinstance(rights, dict) else None,
+                                            label, today)
+                if not ok:
+                    errors.append(reason)
     try:
         safe_asset(entry.get("audio_file"), AUDIO_EXTS)
     except ValueError as exc:
