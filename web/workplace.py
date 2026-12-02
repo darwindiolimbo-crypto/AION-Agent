@@ -683,7 +683,7 @@ def api_communication_inbox(agent_id: str, status_filter: Optional[str] = None,
     from modules.communication.store import list_messages, mark_delivered
     if not re.fullmatch(r"[A-Za-z0-9_.:@*-]{1,128}", agent_id):
         raise HTTPException(400, "Invalid agent inbox identifier.")
-    if status_filter not in {None, "queued", "delivered", "acknowledged"}:
+    if status_filter not in {None, "queued", "processing", "delivered", "acknowledged", "failed"}:
         raise HTTPException(400, "Invalid communication status filter.")
     limit = max(1, min(int(limit), 250))
     messages = list_messages(recipient=agent_id, status=status_filter, limit=limit)
@@ -708,6 +708,24 @@ def api_communication_messages(task_id: Optional[str] = None,
     if correlation_id:
         messages = [item for item in messages if item["correlation_id"] == correlation_id]
     return {"count": len(messages), "messages": messages}
+
+
+@app.post("/api/communications/gemini/process")
+def api_communication_gemini_process(limit: int = 10, _: str = Depends(require_auth)):
+    """Consume queued Gemini inbox requests through the actual free-tier Gemini provider."""
+    from modules.communication.store import list_messages
+    from modules.communication.gemini import process_gemini_request
+    pending = list_messages(recipient="gemini", status="queued", limit=max(1, min(int(limit), 50)))
+    results = []
+    for item in pending:
+        try:
+            results.append(process_gemini_request(item["message_id"]))
+        except Exception as error:
+            results.append({
+                "status": "error", "request_message_id": item["message_id"],
+                "error": type(error).__name__ + ": " + str(error)[:700],
+            })
+    return {"processed": len(results), "results": results}
 
 
 @app.post("/api/communications/messages/{message_id}/ack")
