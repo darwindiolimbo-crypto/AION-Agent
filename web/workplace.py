@@ -722,6 +722,13 @@ def api_communication_ack(message_id: str, payload: CommunicationAcknowledge,
     return {"acknowledged": True, "message_id": message_id, "agent_id": payload.agent_id}
 
 
+@app.get("/api/capabilities")
+def api_capabilities(_: str = Depends(require_auth)):
+    """Expose declared integrations without implying planned connectors are operational."""
+    from modules.integrations.capabilities import discover_capabilities
+    return discover_capabilities()
+
+
 @app.get("/api/health")
 def api_health(_: str = Depends(require_auth)):
     return {"ok": True, "time": now()}
