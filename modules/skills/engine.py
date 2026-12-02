@@ -52,6 +52,10 @@ def load_skill_registry():
 
 def _skill_instruction(skill_id):
     """Load native skill documentation when present, otherwise use the concise built-in adaptation."""
+    # The bootstrap skill is intentionally kept short: it is attached to almost
+    # every task and must not dominate the agent's prompt budget.
+    if skill_id == "using-superpowers":
+        return SKILLS[skill_id]
     doc = Path(__file__).resolve().parents[2] / "docs" / "skills" / skill_id / "SKILL.md"
     try:
         content = doc.read_text(encoding="utf-8").strip()
