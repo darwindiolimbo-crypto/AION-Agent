@@ -104,11 +104,18 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "AION cloud worker: save task and agent reports"
             WORKER_COMMIT="$(git rev-parse HEAD)"
-            if git fetch origin main && git rebase origin/main && git push origin HEAD:main; then
-              echo "Task state, specialist reports and production handoffs committed."
+            # The worker may leave other runtime files modified in this disposable
+            # Actions checkout. Do not stash, reset, clean, or discard them. Push the
+            # selected commit from a separate clean detached worktree instead.
+            PUSH_WORKTREE="$(mktemp -d "${RUNNER_TEMP:-/tmp}/aion-push.XXXXXX")"
+            rmdir "$PUSH_WORKTREE"
+            if git fetch origin main \
+              && git worktree add --detach "$PUSH_WORKTREE" origin/main \
+              && git -C "$PUSH_WORKTREE" -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" cherry-pick "$WORKER_COMMIT" \
+              && git -C "$PUSH_WORKTREE" push origin HEAD:refs/heads/main; then
+              echo "Task state, specialist reports and production handoffs committed to main."
             else
-              echo "::error::Could not rebase/push AION worker state. No stash, reset, clean, or discard was attempted; inspect the uploaded artifact."
-              git rebase --abort || true
+              echo "::error::Could not apply/push AION worker commit onto latest main. Original checkout changes were preserved; inspect the uploaded artifact and resolve any cherry-pick/push conflict."
               exit 1
             fi
           else
