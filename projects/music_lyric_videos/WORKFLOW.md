@@ -2,7 +2,7 @@
 
 ## Target and ownership
 
-Produce up to 20 distinct chart lyric videos per ISO week: 10 Philippines chart entries and 10 Billboard Global 200 entries. Use the exact current dated chart editions, preserve rank/source evidence, deduplicate the same recording across territories, and replace overlaps only with the next distinct rank verified on the official chart. Never invent chart entries or ranks.
+Produce 20 distinct lyric videos per ISO week when chart entries and lawful assets are available: 10 Philippines chart entries and 10 Billboard Global 200 entries. Use the exact current dated chart editions, preserve rank/source evidence, deduplicate the same recording across territories, and replace overlaps only with the next distinct rank verified on the official chart. Never invent chart entries or ranks.
 
 - `music_chart_researcher`: verifies chart week, rank, artist, title, territory and source.
 - `music_rights_clearance`: independently assesses master, composition, lyrics/synchronization and visual-asset rights; keeps NOT_ASSESSED separate from DENIED.
