@@ -159,6 +159,17 @@ class MusicLyricPipelineTests(unittest.TestCase):
                 errors = pipeline.validate_entry(entry, include_rights=False)
             self.assertFalse(any(error.startswith("background:") for error in errors), errors)
 
+            # Free-only path: Gemini writes the prompt; ComfyUI/open models create the GIF.
+            entry["background_generation"].update({
+                "provider": "comfyui",
+                "model": "verified-open-video-model",
+                "prompt_provider": "gemini",
+                "prompt_model": "gemini-2.5-flash",
+            })
+            with patch.object(pipeline, "ROOT", root), patch.object(pipeline, "ASSETS", assets):
+                errors = pipeline.validate_entry(entry, include_rights=False)
+            self.assertFalse(any(error.startswith("background:") for error in errors), errors)
+
     def test_background_rejects_static_image_even_if_named_as_gif(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
