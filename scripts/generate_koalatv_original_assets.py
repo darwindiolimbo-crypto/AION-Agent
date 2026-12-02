@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import random
 import re
 import sys
 import wave
@@ -43,19 +44,47 @@ WORDS_B = ("Rising", "Again", "Within", "Tonight", "Unfolding", "Calling",
            "After Rain", "Into Color", "Beyond Fear", "Finding Home",
            "All Around", "In Bloom", "Still Here", "New Light", "Forever")
 
-LYRIC_FRAMES = (
-    ("I left a light beside the door", "A little hope and something more",
-     "The quiet roads began to shine", "And every step became a sign"),
-    ("We let the morning find our names", "We turn the doubt into a flame",
-     "No borrowed map can choose our way", "We make a world from yesterday"),
-    ("Hold on while the skyline glows", "Feel every small beginning grow",
-     "One open heart, one honest start", "A steady rhythm in the dark"),
-    ("When all the distant colors fade", "The promises we made remain",
-     "We keep the good we found along", "And turn the road into a song"),
-    ("The night is wide, the stars are near", "The next horizon feels less far",
-     "We move with wonder, not with fear", "And carry who we are"),
-    ("A thousand windows start to glow", "A softer wind begins to blow",
-     "The future opens, clear and kind", "A brighter place for us to find"),
+LYRIC_COUPLETS = (
+    ("The streetlights paint the rain in gold", "We find a story yet untold"),
+    ("A paper moon above the town", "We lift our hopes and set them down"),
+    ("The river keeps a silver tune", "We chase the edge of afternoon"),
+    ("A window opens to the breeze", "The world is wider than it seems"),
+    ("We leave our footprints near the sea", "And let the tide set our hearts free"),
+    ("The rooftops catch the morning blue", "A thousand paths are breaking through"),
+    ("The quiet carries us along", "A little courage becomes a song"),
+    ("The old roads bend beneath the trees", "We learn to move with changing seas"),
+    ("A spark can wake a sleeping sky", "A small beginning learns to fly"),
+    ("The city hums in amber light", "We keep our promises tonight"),
+    ("The mountain air is clear and wide", "We find the strength we keep inside"),
+    ("A lantern sways beside the gate", "We choose the road and not the wait"),
+    ("The clouds move on beyond the hill", "Our open hands are reaching still"),
+    ("A distant train begins to glow", "It takes the dreams we used to know"),
+    ("The garden wakes in shades of green", "The best of us is yet unseen"),
+    ("We count the stars above the bay", "And leave a little fear behind today"),
+    ("A thousand colors cross the dawn", "We keep the light and travel on"),
+    ("The wind can turn the turning page", "We meet the world with open faith"),
+    ("The midnight trains are rolling slow", "We hold the warmth we came to know"),
+    ("A clear horizon calls our name", "We rise again without the same"),
+    ("The harbor bells begin to ring", "A simple hope can change a thing"),
+    ("The forest keeps its steady sound", "A softer kind of strength is found"),
+    ("The open road is not a race", "We find our rhythm, find our place"),
+    ("A quiet heart can still be brave", "A new tomorrow is ours to make"),
+    ("The evening folds the day away", "We keep the good that chose to stay"),
+    ("The early light touches the stone", "No one has to walk alone"),
+    ("The waves return, the lights remain", "We learn the shape of joy and change"),
+    ("A little warmth can cross the miles", "And turn the hardest road to smiles"),
+    ("The seasons write in moving leaves", "We hold the things our hearts believe"),
+    ("The first note rises from the room", "And makes a little space to bloom"),
+    ("The sky is wide above the wires", "We carry more than old desires"),
+    ("A steady pulse beneath our feet", "Turns separate steps to one heartbeat"),
+    ("The colors settle after rain", "We find the courage to begin again"),
+    ("A new horizon takes its time", "We meet it with a clearer mind"),
+    ("The night may ask us to be strong", "We answer with a hopeful song"),
+    ("The road is long but not unknown", "We build a place to call our own"),
+    ("The sunlight spills across the floor", "We open up another door"),
+    ("A gentle rhythm fills the air", "A little wonder everywhere"),
+    ("We keep a promise to the sea", "To live as wide as we can be"),
+    ("The stars are quiet overhead", "We follow where our dreams are led"),
 )
 
 
@@ -87,12 +116,10 @@ def timestamp_srt(seconds: float) -> str:
 
 
 def original_lyrics(seed: int, title: str) -> list[str]:
-    # Curated original lines with deterministic ordering; no source-song lyrics are read.
-    offset = seed % len(LYRIC_FRAMES)
-    lines = []
-    for section in range(6):
-        frame = LYRIC_FRAMES[(section + offset) % len(LYRIC_FRAMES)]
-        lines.extend(frame)
+    # Each track receives its own deterministic selection and order of original couplets.
+    rng = random.Random(seed)
+    couplets = rng.sample(LYRIC_COUPLETS, 11)
+    lines = [line for couplet in couplets for line in couplet]
     # The title is introduced as a KoalaTV original work, not as the chart recording.
     lines[10] = f"{title}, we are finding our way"
     lines[11] = "A brand new page begins today"
@@ -126,8 +153,9 @@ def synthesize_original_instrumental(path: Path, seed: int) -> None:
     beat_seconds = 60.0 / bpm
     root = 48 + (seed % 7)
     scale = (0, 2, 4, 5, 7, 9, 11, 12)
-    chord_degrees = (0, 4, 5, 3)
-    melody_steps = (0, 2, 4, 2, 5, 4, 3, 1, 2, 4, 6, 4, 5, 3, 2, 1)
+    rng = random.Random(seed)
+    chord_degrees = tuple(rng.choice((0, 3, 4, 5)) for _ in range(4))
+    melody_steps = tuple(rng.choice((0, 2, 3, 4, 5, 7, 9, 11)) for _ in range(16))
     chord_notes = []
     bass_notes = []
     for bar in range(16):
