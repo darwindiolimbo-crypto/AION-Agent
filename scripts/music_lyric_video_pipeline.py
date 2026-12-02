@@ -349,9 +349,7 @@ def render_entry(entry, out_dir):
     chart_reference = (
         f"Trend reference only: {entry['chart']} #{entry['rank']} ({entry['chart_week']})"
     )
-    display_metadata = (
-        f"{display_title} — {display_artist}  |  KOALATV ORIGINAL  |  {chart_reference}"
-    )
+    display_metadata = f"{display_title} — {display_artist}  |  KOALATV ORIGINAL"
     draw.text((70, 28), display_metadata[:105], font=_font(27, True),
               fill=(255, 245, 225, 255))
     # Keep the actual animated GIF as the final video's moving background.
@@ -439,6 +437,8 @@ def render_entry(entry, out_dir):
         "background_is_animated_gif": True,
         "video_sha256": _sha256(video), "thumbnail_sha256": _sha256(thumbnail),
         "audio_sha256": _sha256(audio), "lyrics_sha256": _sha256(lyrics),
+        "srt_path": entry.get("srt_file"), "srt_sha256": entry.get("original_media_generation", {}).get("srt_sha256"),
+        "artwork_path": entry.get("artwork_file"), "artwork_sha256": entry.get("original_media_generation", {}).get("artwork_sha256"),
         "width": 1920, "height": 1080, "fps": 30,
         "duration_seconds": round(float(probe["format"]["duration"]), 3),
         "av_sync": av_report, "lyric_cues": len(rows),
