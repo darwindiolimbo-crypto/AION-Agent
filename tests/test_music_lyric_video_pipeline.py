@@ -72,6 +72,24 @@ class MusicLyricPipelineTests(unittest.TestCase):
         result = pipeline.validate_manifest({"entries": entries}, today=date(2026, 12, 2))
         self.assertTrue(any("duplicate recording within global chart" in error for item in result for error in item["errors"]))
 
+    def test_original_release_requires_owner_attestation_not_chart_song_clearance(self):
+        entry = {
+            "territory": "global", "rank": 1, "artist": "Chart Artist", "title": "Chart Song",
+            "chart": "Example Chart", "chart_week": "2026-11-28",
+            "source_url": "https://example.com/chart",
+            "creative_work": {
+                "is_original": True, "artist": "KoalaTV Original",
+                "title": "New Light GL01",
+            },
+            "original_work_rights": {"status": "PENDING_OWNER_CONFIRMATION"},
+            "audio_file": "missing.wav", "lyrics_file": "missing.lrc",
+            "background_file": "missing.gif",
+        }
+        errors = pipeline.validate_entry(entry, today=date(2026, 12, 2), include_rights=True)
+        self.assertTrue(any(error.startswith("original work ownership:") for error in errors))
+        self.assertFalse(any(error.startswith("master recording:") for error in errors))
+        self.assertFalse(any(error.startswith("composition/lyrics:") for error in errors))
+
     def test_entry_blocks_missing_permissions_and_assets(self):
         entry = {
             "territory": "philippines", "rank": 1, "artist": "Artist", "title": "Track",
