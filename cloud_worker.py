@@ -1326,10 +1326,10 @@ def process_independent_task_team(task, description, growth_team_context=""):
     if task.get("department") == "weekly_music":
         preflight_key = "task-" + str(task.get("id")) + "-gemini-preflight-" + str(int(utc_now().timestamp() * 1000))
         try:
-            preflight = ask_with_metadata(
+            from modules.communication.gemini import call_gemini
+            preflight = call_gemini(
                 "AION LIVE GEMINI BRAIN PREFLIGHT. Reply with exactly: GEMINI_BRAIN_ONLINE. "
-                "Do not infer or claim any other operation.",
-                provider="gemini", history=[],
+                "Do not infer or claim any other operation."
             )
             preflight_text = str(preflight.get("text", "")).strip()
             if "GEMINI_BRAIN_ONLINE" not in preflight_text or str(preflight.get("provider", "")).casefold() != "gemini":
