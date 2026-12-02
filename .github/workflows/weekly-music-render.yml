@@ -161,9 +161,14 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # LATEST_PUBLISHER_RUN.json is a mutable per-run status snapshot also
+          # written by the prerequisite-failure step above. Committing it from
+          # a stale checkout races with other main-branch updates and caused
+          # rebase conflicts. Preserve the full report in the run artifact;
+          # commit only the append-only verified upload ledger as the durable
+          # receipt record.
           if [ -f production/music_lyric_videos/upload_ledger.json ]; then git add -f production/music_lyric_videos/upload_ledger.json; fi
-          if [ -f production/music_lyric_videos/LATEST_PUBLISHER_RUN.json ]; then git add -f production/music_lyric_videos/LATEST_PUBLISHER_RUN.json; fi
-          if [ -f production/first_lyric_video/LATEST_PUBLISHER_RUN.json ]; then git add -f production/first_lyric_video/LATEST_PUBLISHER_RUN.json; fi
+          if [ -f production/first_lyric_video/upload_ledger.json ]; then git add -f production/first_lyric_video/upload_ledger.json; fi
           if ! git diff --cached --quiet; then
             git commit -m "Save verified YouTube music upload receipts"
             git pull --rebase origin main
