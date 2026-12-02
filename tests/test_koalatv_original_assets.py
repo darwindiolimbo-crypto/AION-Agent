@@ -20,6 +20,15 @@ class KoalaTVOriginalAssetTests(unittest.TestCase):
             self.assertEqual(sum(1 for line in srt.read_text().splitlines() if " --> " in line), 24)
             self.assertIn("Paper Skies PH01", lrc.read_text())
 
+    def test_each_chart_slot_gets_distinct_original_lyrics(self):
+        first = generator.original_lyrics(12345, "Paper Skies PH01")
+        second = generator.original_lyrics(54321, "Blue Horizon GL02")
+        self.assertEqual(len(first), 24)
+        self.assertEqual(len(second), 24)
+        self.assertNotEqual(first, second)
+        self.assertIn("Paper Skies PH01", first[10])
+        self.assertIn("Blue Horizon GL02", second[10])
+
     def test_local_audio_synthesis_writes_decodable_wav(self):
         with tempfile.TemporaryDirectory() as directory:
             audio = Path(directory) / "original.wav"
