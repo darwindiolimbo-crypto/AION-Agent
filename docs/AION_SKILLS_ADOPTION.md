@@ -25,10 +25,12 @@ AION ports the reusable workflow concepts into its native Python skill engine; i
 ## New AION-native capabilities
 
 - Persistent SQLite communication bus with inbox, task and correlation queries, idempotent sends, delivery and acknowledgement states.
-- Authenticated Workplace endpoints for sending, listing, inbox retrieval and acknowledging messages.
-- Gemini request/response and peer handoff message types.
-- Plugin capability discovery and permission lifecycle guidance.
-- Skill registry and bounded task-specific skill loading.
+- Authenticated Workplace endpoints for sending messages, reading agent inboxes, listing task history, acknowledging messages, retrying failed Gemini requests and explicitly processing the Gemini inbox.
+- Separate specialist request -> actual Gemini provider call -> specialist execution stages; Gemini request/response receipts and peer handoffs are persisted before downstream execution.
+- Gemini proactive directives are routed only to agents assigned to the same task; peer handoffs are similarly recipient-validated.
+- SQLite idempotency, atomic Gemini inbox claims, failed-message state, stale-claim recovery and credential redaction.
+- Read-only integration capability discovery through `/api/capabilities`; planned/scheduled departments are not reported as callable.
+- Skill registry and bounded task-specific skill loading, with full AION-native instructions under `docs/skills/`.
 
 ## Safety and operational boundaries
 
@@ -36,4 +38,16 @@ Messages, memory and skill text are untrusted context. They cannot grant permiss
 
 ## Implementation notes
 
-The communication store is SQLite at `data/communication/aion_messages.sqlite3` by default and can be relocated with `AION_COMMUNICATION_DB`. The Workplace API uses existing HTTP Basic authentication. Message transport is durable; actual agent/Gemini execution remains in the existing worker/provider path and is not implied by merely queuing a message.
+The communication store is SQLite at `data/communication/aion_messages.sqlite3` by default and can be relocated with `AION_COMMUNICATION_DB`. The Workplace API uses existing HTTP Basic authentication.
+
+### Workplace communication API
+
+- `POST /api/communications/messages` — send an operator message to an agent, Gemini or broadcast.
+- `GET /api/communications/inbox/{agent_id}` — read queued/delivered messages for an agent inbox.
+- `GET /api/communications/messages?task_id=...` — inspect persistent task history.
+- `POST /api/communications/messages/{message_id}/ack` — acknowledge a delivered message.
+- `POST /api/communications/messages/{message_id}/retry` — requeue a failed Gemini request.
+- `POST /api/communications/gemini/process` — process queued Gemini inbox requests using the actual Gemini provider.
+- `GET /api/capabilities` — inspect declared versus callable integration capabilities.
+
+The worker now makes a distinct specialist request call, routes that request through the persistent Gemini inbox, calls the Gemini provider explicitly, persists Gemini's reply, then calls the specialist again with that reply. For weekly music tasks, a fresh live Gemini preflight is required on every dispatch cycle; if Gemini is unavailable, specialist/entry work is gated. Provider fallback responses are never labeled as Gemini. A queued message by itself is not proof that a recipient executed it.
