@@ -18,9 +18,12 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in __import__("sys").path:
+    __import__("sys").path.insert(0, str(ROOT))
+
 from scripts.koalatv_offline_top10 import select_top10
 
-ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "production" / "music_lyric_videos"
 ASSETS = BASE / "assets"
 AUDIO_DIR = ASSETS / "original_audio"
@@ -144,7 +147,7 @@ def synthesize_original_instrumental(path: Path, seed: int) -> None:
             beat_position = t / beat_seconds
             beat_index = int(beat_position)
             beat_phase = beat_position - beat_index
-            bar_index = min(15, beat_index // 4)
+            bar_index = (beat_index // 4) % 16
             eighth_index = int(t / (beat_seconds / 2.0)) % len(melody_freqs)
             eighth_phase = (t / (beat_seconds / 2.0)) % 1.0
 
@@ -253,6 +256,10 @@ def main() -> int:
                 "title": title,
                 "content_type": "original instrumental with original timed lyrics",
                 "chart_relationship": "trend reference only; not the chart recording, artist, or lyrics",
+            }
+            entry["original_work_rights"] = {
+                "status": "PENDING_OWNER_CONFIRMATION",
+                "note": "Generated original instrumental, lyrics and artwork; the KoalaTV channel owner must attest to release rights before publication.",
             }
             entry["audio_file"] = str(audio.relative_to(ROOT))
             entry["lyrics_file"] = str(lrc.relative_to(ROOT))
