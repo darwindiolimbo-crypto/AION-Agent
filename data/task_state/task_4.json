@@ -119,8 +119,10 @@
     "action": "Provide verifiable master-use, composition/synchronization and asset permissions; then supply actual audio, timed lyrics and artwork paths or approve independently verified original assets.",
     "reason": "Weekly release quota cannot pass: media files, independent rights proof and YouTube read-back receipts are not present.",
     "recheck_at": "2026-12-03T13:26:00.465011+00:00",
-    "recheck_requested": false,
-    "set_at": "2026-12-02T13:26:00+00:00"
+    "recheck_requested": true,
+    "set_at": "2026-12-02T13:26:00+00:00",
+    "recheck_requested_at": "2026-12-02T14:26:00Z",
+    "recheck_requested_by": "owner_directive"
   },
-  "last_error": "External production and rights evidence required; no release success claimed."
+  "last_error": "Owner requested immediate recheck. Re-verify chart schedule, rights evidence, asset availability and actual production capability; do not claim render or upload without files and YouTube read-back."
 }
