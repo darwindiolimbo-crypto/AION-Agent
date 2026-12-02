@@ -103,8 +103,8 @@ def select_skills(task, agent="", department=""):
 
 def render_skill_context(task, agent="", department=""):
     ids = select_skills(task, agent, department)
-    return "AION SELECTED WORKFLOW SKILLS (workflow guidance; AION safety/policy remains authoritative):\\n" + "\\n\\n".join(
-        "[" + skill + "]\\n" + _skill_instruction(skill) for skill in ids
+    return "AION SELECTED WORKFLOW SKILLS (workflow guidance; AION safety/policy remains authoritative):\n" + "\n\n".join(
+        "[" + skill + "]\n" + _skill_instruction(skill) for skill in ids
     )
 
 
