@@ -104,7 +104,7 @@ def validate_entry(entry, today=None):
         errors.append("source_url must be a verifiable HTTPS URL")
 
     rights = entry.get("rights", {})
-    for key, label in (("master", "master recording"), ("composition", "composition"), ("lyrics", "lyrics/synchronization"), ("artwork", "artwork")):
+    for key, label in (("master", "master recording"), ("composition", "composition/lyrics"), ("lyrics", "lyrics/synchronization"), ("artwork", "artwork")):
         ok, reason = _permission_ok(rights.get(key) if isinstance(rights, dict) else None,
                                     label, today)
         if not ok:
