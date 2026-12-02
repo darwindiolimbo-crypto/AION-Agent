@@ -29,7 +29,7 @@ class MusicLyricPipelineTests(unittest.TestCase):
     def test_manifest_accepts_ranked_replacement_beyond_top_ten(self):
         entry = {
             "territory": "philippines", "rank": 11, "artist": "LANY", "title": "XXL",
-            "chart": "Example Chart", "chart_week": "2026-11-28", "source_url": "https://example.com/chart",
+            "chart": "Example Chart", "chart": "Example Chart", "chart_week": "2026-11-28", "source_url": "https://example.com/chart",
         }
         errors = pipeline.validate_entry(entry, today=date(2026, 12, 2))
         self.assertFalse(any("rank must be an integer" in error for error in errors))
@@ -38,7 +38,7 @@ class MusicLyricPipelineTests(unittest.TestCase):
         entries = [
             {"territory": "philippines", "rank": (index % 10) + 1,
              "artist": f"Artist {index}", "title": f"Track {index}",
-             "chart_week": "2026-11-23", "source_url": "https://example.com/chart"}
+             "chart": "Example Chart", "chart_week": "2026-11-23", "source_url": "https://example.com/chart"}
             for index in range(11)
         ]
         result = pipeline.validate_manifest({"entries": entries}, today=date(2026, 11, 29))
@@ -47,7 +47,7 @@ class MusicLyricPipelineTests(unittest.TestCase):
 
     def test_manifest_detects_duplicate_recording(self):
         base = {
-            "artist": "Artist", "title": "Track", "chart_week": "2026-11-23",
+            "artist": "Artist", "title": "Track", "chart": "Example Chart", "chart_week": "2026-11-23",
             "source_url": "https://example.com/chart", "rank": 1,
             "audio_file": "missing.mp3", "lyrics_file": "missing.lrc",
             "background_file": "missing.png", "rights": {},
@@ -75,7 +75,7 @@ class MusicLyricPipelineTests(unittest.TestCase):
     def test_entry_blocks_missing_permissions_and_assets(self):
         entry = {
             "territory": "philippines", "rank": 1, "artist": "Artist", "title": "Track",
-            "chart": "Example Chart", "chart": "Example Chart", "chart_week": "2026-11-23", "source_url": "https://example.com/chart",
+            "chart": "Example Chart", "chart_week": "2026-11-23", "source_url": "https://example.com/chart",
             "rights": {}, "audio_file": "missing.mp3", "lyrics_file": "missing.lrc",
             "background_file": "missing.png",
         }
