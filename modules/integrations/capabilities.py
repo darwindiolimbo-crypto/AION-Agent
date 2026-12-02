@@ -17,6 +17,8 @@ def discover_capabilities(registry_path=None):
         data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         return {"status": "unavailable", "error": type(exc).__name__, "departments": []}
+    if not isinstance(data, dict):
+        return {"status": "invalid_registry", "departments": []}
     departments = data.get("departments", {})
     if not isinstance(departments, dict):
         return {"status": "invalid_registry", "departments": []}
