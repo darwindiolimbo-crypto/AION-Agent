@@ -5,6 +5,7 @@ from modules.brain.router import ask_with_metadata
 from modules.communication.store import (
     acknowledge_message,
     claim_message,
+    requeue_stale_processing,
     mark_delivered,
     mark_failed,
     send_message,
@@ -15,6 +16,7 @@ def process_gemini_request(message_id):
     """Claim one Gemini inbox message, call the Gemini provider, and persist its reply."""
     from modules.communication.store import get_message
 
+    requeue_stale_processing()
     request = get_message(message_id)
     if not request or request.get("recipient") != "gemini":
         raise ValueError("Gemini request message was not found in the Gemini inbox.")
@@ -49,7 +51,7 @@ def process_gemini_request(message_id):
             message_type="gemini_response", subject="Gemini Brain response",
             body=answer[:18000], correlation_id=request.get("correlation_id"),
             reply_to=message_id,
-            idempotency_key=str(message_id) + "-response",
+            idempotency_key=str(message_id) + "-response-" + str(int(__import__("time").time() * 1000)),
             metadata={"provider": "gemini", "model": receipt.get("model"),
                       "request_id": receipt.get("request_id"), "gemini_verified": True},
         )
