@@ -6,8 +6,8 @@ Produce 20 distinct lyric videos per ISO week when chart entries and lawful asse
 
 - `music_chart_researcher`: verifies chart week, rank, artist, title, territory and source.
 - `music_rights_clearance`: independently assesses master, composition, lyrics/synchronization and visual-asset rights; keeps NOT_ASSESSED separate from DENIED.
-- `lyric_video_producer`: owns the exact authorized audio, timed lyrics, one Gemini-generated song-specific animated GIF per video, manifest handoff and FFmpeg render.
-- `gemini_monitor`: invokes Gemini for the per-track visual concept/GIF generation task, diagnoses provider failures and verifies real output evidence.
+- `lyric_video_producer`: owns the exact authorized audio, timed lyrics, one ComfyUI/open-model song-specific animated GIF per video, prompted by Gemini free text, manifest handoff and FFmpeg render.
+- `gemini_monitor`: uses Gemini free text for per-track visual prompts and verifies ComfyUI GIF generation, diagnoses provider failures and verifies real output evidence.
 - `aion_developer_repair`: maintains the GIF-aware renderer, manifest validation and GitHub Actions execution.
 - `video_editor` / QA: reviews the moving background, metadata, lyrics, timing, decode, AV sync and output quality.
 - `youtube_account_manager`: receives exact verified release handoffs and tracks channel follow-up.
@@ -17,7 +17,7 @@ Produce 20 distinct lyric videos per ISO week when chart entries and lawful asse
 
 **One song = one unique GIF. No exceptions.**
 
-For every chart entry, the responsible agent must ask Gemini to create a new original animated GIF background for that exact song. Never reuse another song's GIF, a generic loop, random scenery, unrelated stock media, album artwork, artist likeness, a music-video frame or a static image renamed to .gif.
+For every chart entry, Gemini's free text API writes a distinct evidence-grounded visual prompt and ComfyUI with open-source models generates the actual original animated GIF for that exact song. Never reuse another song's GIF, a generic loop, random scenery, unrelated stock media, album artwork, artist likeness, a music-video frame or a static image renamed to .gif.
 
 The Gemini prompt must use verified information and include:
 - Exact chart title, artist, territory, rank, chart week and source metadata.
@@ -29,7 +29,7 @@ The Gemini prompt must use verified information and include:
 
 The GIF must visually communicate the song's actual mood and lyrical subject. It must be more than an equalizer or waveform unless that visual is genuinely central to the song's meaning.
 
-Ask Gemini for the actual GIF file. If the available Gemini interface cannot directly return a GIF, ask Gemini to design a coherent sequence of original frames and use an available media tool to assemble those frames into a real looping GIF. Do not silently substitute a still image. Do not claim generation unless the actual file exists and passes checks. If Gemini/media generation is unavailable, record the exact per-track error/blocker and continue other independent tracks.
+Gemini is the prompt author, not the GIF binary generator. ComfyUI must return the actual animated GIF using the configured open-source model/workflow. Record prompt_provider=gemini and provider=comfyui; never claim Gemini generated the GIF binary. Do not silently substitute a still image. Do not claim generation unless the actual file exists and passes checks. If Gemini/media generation is unavailable, record the exact per-track error/blocker and continue other independent tracks.
 
 Follow `memory/KOALATV_MUSIC_VIDEO_BACKGROUND_STANDARD.md` as the authoritative prompt, evidence and quality contract.
 
@@ -42,7 +42,7 @@ Every entry must contain:
 
 The GIF must be non-empty, true GIF format, at least 640x360 and landscape 16:9-safe, contain more than one frame, have at least one second of decoded animation, and every frame must decode. The declared frame count and SHA-256 must match the actual file bytes. A text response, prompt, screenshot, URL, empty file or claimed-but-missing download is not an asset.
 
-The responsible agent must visually inspect representative frames and confirm that the concept matches the exact song. Reject generic, unrelated, reused or poor-quality GIFs and request a corrected Gemini output. Preserve Gemini response/artifact evidence in the structured handoff.
+The responsible agent must visually inspect representative frames and confirm that the concept matches the exact song. Reject generic, unrelated, reused or poor-quality GIFs and request a corrected Gemini output. Preserve Gemini prompt response and ComfyUI job/output evidence in the structured handoff.
 
 ## Video assembly
 
@@ -55,7 +55,7 @@ AION's offline FFmpeg renderer runs on GitHub-hosted Actions. For each track it 
 6. Run FFprobe stream/duration/dimension checks, full FFmpeg decode, lyric timing checks, audio-video sync checks and frame-sample QA.
 7. Record exact GIF/audio/lyrics/metadata/MP4 hashes and the QA report for the exact output.
 
-No Clipchamp or interactive phone editing is required. The GitHub-hosted FFmpeg renderer is the offline assembly tool; Gemini supplies the song-specific GIF background.
+No Clipchamp or interactive phone editing is required. The GitHub-hosted FFmpeg renderer is the offline assembly tool; Gemini supplies the free song-specific visual prompt; ComfyUI supplies the animated GIF background.
 
 ## Rights and release gates
 
@@ -68,3 +68,8 @@ Publisher must verify all required independent hash-bound approvals against the 
 Report chart research, audio acquisition, lyrics/timing, Gemini GIF generation, visual relevance QA, rights verification, rendering, independent review, upload and public visibility as separate states. Never report a GIF/video/upload as complete without its actual file or external read-back evidence.
 
 **NO GIF, NO VISUAL-ASSET SUCCESS. NO MP4, NO VIDEO SUCCESS. NO VERIFIED YOUTUBE READ-BACK, NO UPLOAD SUCCESS.**
+
+
+## Free-only generation configuration
+
+The GitHub render workflow reads `GEMINI_API_KEY` from a Google AI Studio free-tier project and uses `gemini-2.5-flash` for prompt writing only. The actual GIF is produced by a reachable ComfyUI server using an open-source model. Required settings are `AION_COMFYUI_URL`, `AION_COMFYUI_MODEL_ID`, and `AION_COMFYUI_WORKFLOW_JSON_B64` (API-format workflow with prompt placeholders and an animated GIF output node). No paid image/video model, paid endpoint, billing activation or paid fallback is allowed. If the free Gemini quota or ComfyUI configuration is unavailable, report the exact blocker and do not mark the background generated.
