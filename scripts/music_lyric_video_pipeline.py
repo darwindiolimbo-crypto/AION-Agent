@@ -135,6 +135,8 @@ def validate_entry(entry, today=None, include_rights=True):
                 errors.append("background: exact Gemini prompt missing")
             if not str(generation.get("visual_relevance", "")).strip():
                 errors.append("background: song-specific visual relevance explanation missing")
+            if not str(generation.get("response_evidence", "")).strip():
+                errors.append("background: Gemini response/artifact evidence reference missing")
             if generation.get("status") != "GENERATED_AND_VERIFIED":
                 errors.append("background: status must be GENERATED_AND_VERIFIED")
             try:
