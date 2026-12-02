@@ -4,6 +4,7 @@ A registry declaration is not proof that a planned connector is operational.
 Only configured/active/operational departments expose callable capabilities.
 """
 import json
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -78,7 +79,7 @@ def discover_capabilities(registry_path=None):
          "ready_for_call": True, "live_verified": False,
          "note": "Registry-backed task skill selection; individual skills are guidance, not tools."},
         {"id": "youtube_data_api", "kind": "external_api",
-         "configured": bool(__import__("os").getenv("YOUTUBE_TOKEN_JSON") or
+         "configured": bool(os.getenv("YOUTUBE_TOKEN_JSON") or
                             (ROOT / "credentials" / "youtube_token.json").is_file()),
          "ready_for_call": False, "live_verified": False,
          "note": "Requires role permission checks and a successful authenticated API preflight before use."},
