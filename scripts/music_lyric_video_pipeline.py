@@ -6,6 +6,7 @@ import hashlib
 import json
 import re
 import subprocess
+import unicodedata
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
@@ -124,6 +125,15 @@ def validate_entry(entry, today=None):
     return errors
 
 
+def _recording_identity(artist, title):
+    """Normalize punctuation, case and accents before cross-chart deduplication."""
+    def normalize(value):
+        value = unicodedata.normalize("NFKD", str(value or ""))
+        value = "".join(char for char in value if not unicodedata.combining(char))
+        return re.sub(r"[^a-z0-9]+", "", value.casefold())
+    return normalize(artist), normalize(title)
+
+
 def validate_manifest(data, today=None):
     if not isinstance(data, dict):
         raise ValueError("Weekly manifest must be a JSON object.")
@@ -143,8 +153,7 @@ def validate_manifest(data, today=None):
             if rank in ranks[territory]:
                 errors.append(f"duplicate {territory} chart rank {rank}")
             ranks[territory].add(rank)
-        identity = (str(entry.get("artist", "")).strip().casefold(),
-                    str(entry.get("title", "")).strip().casefold()) if isinstance(entry, dict) else None
+        identity = _recording_identity(entry.get("artist", ""), entry.get("title", "")) if isinstance(entry, dict) else None
         if identity and all(identity):
             if identity in recordings:
                 errors.append("duplicate recording across weekly lists")
