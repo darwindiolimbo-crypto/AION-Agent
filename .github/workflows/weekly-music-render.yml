@@ -220,6 +220,9 @@ jobs:
             production/music_lyric_videos/LATEST_RUN.md
             production/music_lyric_videos/weekly_manifest.json
             production/music_lyric_videos/LATEST_ORIGINAL_ASSET_GENERATION_RUN.json
+            production/music_lyric_videos/LATEST_RELEASE_QUEUE_PREPARATION.json
+            production/music_lyric_videos/original_release_candidates.json
+            production/music_lyric_videos/release_queue.json
             production/music_lyric_videos/original_release_candidates.json
             production/music_lyric_videos/rendered/
             production/music_lyric_videos/rendered_offline_top10/
