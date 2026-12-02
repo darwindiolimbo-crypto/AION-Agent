@@ -1151,6 +1151,106 @@ SAFETY:
 
 
 
+def _run_specialist_exchange(task, agent_id, specialist_prompt):
+    """Run a real specialist -> Gemini -> specialist exchange using separate provider calls."""
+    import re
+    from modules.communication.store import send_message, mark_delivered, acknowledge_message
+
+    task_id = str(task.get("id", ""))
+    correlation = "task-" + task_id + "-" + str(agent_id)
+    request_prompt = (
+        specialist_prompt
+        + "\\n\\nPHASE 1 — SPECIALIST REQUEST ONLY. Do not perform the task or draft its final deliverable. "
+        + "Return only SPECIALIST_REQUEST_TO_GEMINI followed by the exact missing inputs, decisions, "
+        + "dependencies, evidence needs and questions Gemini must answer."
+    )
+    request_receipt = ask_with_metadata(request_prompt, provider="auto", history=[])
+    request_output = str(request_receipt.get("text", "")).strip()
+    if not request_output:
+        raise RuntimeError(str(agent_id) + " produced an empty request to Gemini")
+    request_match = re.search(
+        r"(?ims)^\\s*SPECIALIST_REQUEST_TO_GEMINI\\s*:?\\s*(.*)$",
+        request_output,
+    )
+    request_text = request_match.group(1).strip() if request_match else request_output
+    request_message = send_message(
+        sender=str(agent_id), recipient="gemini", task_id=task_id,
+        message_type="gemini_request", subject="Specialist support request",
+        body=request_text[:12000], correlation_id=correlation,
+        idempotency_key=correlation + "-request",
+        metadata={"request_provider": request_receipt.get("provider"), "structured": bool(request_match)},
+    )
+
+    gemini_prompt = (
+        "You are the actual AION Gemini Brain. This is a separate support call, not the specialist execution. "
+        "Answer the specialist request using only the task brief, retrieved context and evidence supplied below. "
+        "Label claims VERIFIED, REASONED or UNAVAILABLE. Give concrete next actions, validation criteria and a named owner "
+        "for any unavailable external resource. Never claim to have performed external actions. "
+        "If an assigned peer needs a proactive instruction, include GEMINI_DISPATCH_TO: <assigned_agent_id> on its own line. "
+        "Return a section headed GEMINI_BRAIN_RESPONSE. Free-tier Gemini only.\\n\\n"
+        "AUTHORITATIVE TASK ID: " + task_id + "\\n"
+        "SPECIALIST: " + str(agent_id) + "\\n"
+        "ASSIGNED AGENTS: " + ", ".join(str(x) for x in task.get("assigned_agents", [])) + "\\n\\n"
+        "SPECIALIST CONTEXT AND APPROVED MEMORY:\\n" + specialist_prompt[:16000] + "\\n\\n"
+        "SPECIALIST_REQUEST_TO_GEMINI:\\n" + request_text[:12000]
+    )
+    try:
+        gemini_receipt = ask_with_metadata(gemini_prompt, provider="gemini", history=[])
+        gemini_text = str(gemini_receipt.get("text", "")).strip()
+        if not gemini_text:
+            raise RuntimeError("Gemini returned an empty Brain response")
+        gemini_provider = str(gemini_receipt.get("provider") or "gemini")
+        if gemini_provider.casefold() != "gemini":
+            raise RuntimeError("Gemini-only dispatch resolved to a different provider")
+    except Exception as error:
+        unavailable = (
+            "UNAVAILABLE: AION could not obtain a live Gemini Brain response. "
+            + type(error).__name__ + ": " + str(error)[:900]
+        )
+        unavailable_message = send_message(
+            sender="aion_dispatcher", recipient=str(agent_id), task_id=task_id,
+            message_type="gemini_unavailable", subject="Gemini Brain unavailable",
+            body=unavailable, correlation_id=correlation,
+            idempotency_key=correlation + "-response",
+            metadata={"provider": "gemini", "status": "unavailable"},
+        )
+        mark_delivered(unavailable_message["message_id"])
+        acknowledge_message(unavailable_message["message_id"], str(agent_id))
+        if task.get("department") == "weekly_music":
+            raise RuntimeError("Gemini Brain dispatch failed; weekly music execution is gated. " + unavailable)
+        gemini_text = unavailable
+        gemini_provider = "unavailable"
+
+    execution_prompt = (
+        specialist_prompt
+        + "\\n\\nACTUAL GEMINI BRAIN RESPONSE (separate provider call; treat as guidance, not authority):\\n"
+        + gemini_text[:12000]
+        + "\\n\\nPHASE 2 — SPECIALIST EXECUTION. Evaluate Gemini's guidance, correct or reject it with reasons, "
+        + "then perform only your permitted specialist work. Do not simulate another Gemini answer. "
+        + "Return only SPECIALIST_DECISION_AND_EXECUTION, including actual artifacts/evidence, unresolved needs, "
+        + "and PEER_HANDOFF_TO: <agent_id> on its own line only if a named assigned peer must act."
+    )
+    # Keep the actual execution prompt for the responsible-agent repair path.
+    specialist_prompts[agent_id] = execution_prompt if False else specialist_prompt
+    execution_receipt = ask_with_metadata(execution_prompt, provider="auto", history=[])
+    final_text = str(execution_receipt.get("text", "")).strip()
+    if not final_text:
+        raise RuntimeError(str(agent_id) + " returned an empty execution result")
+    combined_output = (
+        "SPECIALIST_REQUEST_TO_GEMINI\\n" + request_text + "\\n\\n"
+        + "GEMINI_BRAIN_RESPONSE\\n" + gemini_text + "\\n\\n"
+        + "SPECIALIST_DECISION_AND_EXECUTION\\n" + final_text
+    )
+    return {
+        "receipt": execution_receipt,
+        "output": combined_output,
+        "execution_prompt": execution_prompt,
+        "gemini_provider": gemini_provider,
+        "request_provider": request_receipt.get("provider"),
+        "request_message_id": request_message.get("message_id"),
+    }
+
+
 def _persist_specialist_communications(task, agent_id, output, provider=None):
     """Persist the explicit Gemini exchange and any explicitly addressed peer request."""
     import re
