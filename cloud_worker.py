@@ -670,11 +670,11 @@ def build_growth_role_prompt(task, agent_id, supervisor_context):
         video_data = _read_json_file(VERIFIED_PROMO_VIDEOS, {"videos": []})
         collab_data = _read_json_file(COLLAB_CANDIDATES, {"candidates": []})
         creator_research_context = (
-            "SOURCE-BACKED STARTER PROSPECTS (candidates only; not contacted):\\n"
+            "SOURCE-BACKED STARTER PROSPECTS (candidates only; not contacted):\n"
             + json.dumps(seed_data.get("prospects", []), ensure_ascii=False)
-            + "\\n\\nVERIFIED PUBLIC KOALATV VIDEOS (use one exact URL only):\\n"
+            + "\n\nVERIFIED PUBLIC KOALATV VIDEOS (use one exact URL only):\n"
             + json.dumps(video_data.get("videos", []), ensure_ascii=False)
-            + "\\n\\nCURRENT PUBLIC YOUTUBE CREATOR CANDIDATES (not contacted/invited):\\n"
+            + "\n\nCURRENT PUBLIC YOUTUBE CREATOR CANDIDATES (not contacted/invited):\n"
             + json.dumps(collab_data.get("candidates", [])[:30], ensure_ascii=False)
         )
     return f"""AION GROWTH TEAM — INDEPENDENT SPECIALIST RUN
@@ -1280,9 +1280,9 @@ def process_independent_task_team(task, description, growth_team_context=""):
         skill_context = render_skill_context(task, agent_id, task.get("department", ""))
         communication_context = message_context(task_id=task.get("id"), recipient=agent_id, limit=12)
         specialist_prompts[agent_id] = (
-            "SELECTED AION SKILLS: " + ", ".join(selected_skill_ids) + "\\n\\n"
-            + skill_context + "\\n\\n"
-            + "PERSISTED COMMUNICATION INBOX:\\n" + communication_context + "\\n\\n"
+            "SELECTED AION SKILLS: " + ", ".join(selected_skill_ids) + "\n\n"
+            + skill_context + "\n\n"
+            + "PERSISTED COMMUNICATION INBOX:\n" + communication_context + "\n\n"
             GLOBAL_AGENT_OPERATING_RULES + "\n\n"
             + "AION INDEPENDENT SPECIALIST EXECUTION\n"
             + "TASK ID: " + str(task.get("id")) + "\n"
@@ -1626,7 +1626,7 @@ def _main_without_worker_lock():
                         if growth_report_path.is_file():
                             growth_team_context = growth_report_path.read_text(encoding="utf-8")[-18000:]
                     growth_team_context += (
-                        "\\n\\nCURRENT STORED PARTNER FUNNEL (actual queue receipts):\\n"
+                        "\n\nCURRENT STORED PARTNER FUNNEL (actual queue receipts):\n"
                         + json.dumps(summarize_partner_pipeline(), ensure_ascii=False)
                     )
                 result = process_independent_task_team(task, description, growth_team_context)
