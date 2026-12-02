@@ -1358,6 +1358,7 @@ def process_independent_task_team(task, description, growth_team_context=""):
 
     # Weekly music has an explicit live-Gemini gate before any specialist or entry work.
     if task.get("department") == "weekly_music" and (not isinstance(task.get("gemini_preflight"), dict) or task["gemini_preflight"].get("status") != "passed"):
+        preflight_key = "task-" + str(task.get("id")) + "-gemini-preflight-" + iso_utc(utc_now()).replace(":", "").replace("-", "")
         try:
             preflight = ask_with_metadata(
                 "AION LIVE GEMINI BRAIN PREFLIGHT. Reply with exactly: GEMINI_BRAIN_ONLINE. "
@@ -1366,9 +1367,8 @@ def process_independent_task_team(task, description, growth_team_context=""):
             )
             preflight_text = str(preflight.get("text", "")).strip()
             if "GEMINI_BRAIN_ONLINE" not in preflight_text or str(preflight.get("provider", "")).casefold() != "gemini":
-                raise RuntimeError("Gemini preflight returned an empty response or a non-Gemini provider.")
+                raise RuntimeError("Gemini preflight did not return its marker or used a non-Gemini provider.")
             from modules.communication.store import send_message, mark_delivered, acknowledge_message
-            preflight_key = "task-" + str(task.get("id")) + "-gemini-preflight-" + iso_utc(utc_now()).replace(":", "").replace("-", "")
             receipt_message = send_message(
                 sender="gemini", recipient="task_supervisor", task_id=str(task.get("id", "")),
                 message_type="gemini_preflight", subject="Live Gemini Brain preflight passed",
