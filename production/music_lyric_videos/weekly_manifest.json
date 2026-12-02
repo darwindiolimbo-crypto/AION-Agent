@@ -1,72 +1,120 @@
 {
-  "week_key": "2026-W49",
+  "week_key": "2026-W48",
   "entries": [
     {
       "territory": "global",
       "chart": "Billboard Global 200",
       "rank": 1,
-      "artist": "Wham!",
-      "title": "Last Christmas",
-      "chart_week": "2026-12-05",
-      "source_url": "https://www.billboard.com/charts/billboard-global-200/",
+      "artist": "Karol G With Judeline & rusowsky",
+      "title": "BbY WOW",
+      "chart_week": "2026-11-28",
+      "source_url": "https://ca.billboard.com/charts/billboard-global-200/2026-11-28",
       "rights": {
         "master": {
           "status": "NOT_ASSESSED",
-          "assessment_note": "No affirmative denial or restriction recorded. Rights evidence has not yet been assessed; this is not a copyright-blocked finding."
+          "assessment_note": "Rights evidence not yet verified; not a finding of infringement or denial."
         },
         "composition": {
           "status": "NOT_ASSESSED",
-          "assessment_note": "No affirmative denial or restriction recorded. Rights evidence has not yet been assessed; this is not a copyright-blocked finding."
+          "assessment_note": "Rights evidence not yet verified; not a finding of infringement or denial."
         }
       },
       "audio_file": "",
       "lyrics_file": "",
       "background_file": "",
-      "chart_verified_at": "2026-12-02",
-      "chart_evidence_url": "https://www.billboard.com/charts/billboard-global-200/"
+      "chart_evidence_url": "https://ca.billboard.com/charts/billboard-global-200/2026-11-28",
+      "chart_verified_at": "2026-12-02"
     },
     {
       "territory": "global",
       "chart": "Billboard Global 200",
       "rank": 2,
-      "artist": "Justice, Tame Impala, SZA & King Gizzard & The Lizard Wizard",
-      "title": "Flower In A Hurricane",
-      "chart_week": "2026-12-05",
-      "source_url": "https://www.billboard.com/charts/billboard-global-200/",
-      "chart_evidence_url": "https://www.billboard.com/charts/billboard-global-200/",
-      "chart_verified_at": "2026-12-02",
+      "artist": "Ashe",
+      "title": "Stop The Wedding!",
+      "chart_week": "2026-11-28",
+      "source_url": "https://ca.billboard.com/charts/billboard-global-200/2026-11-28",
       "rights": {
         "master": {
           "status": "NOT_ASSESSED",
-          "assessment_note": "No rights investigation/evidence assessment recorded; this is not a finding of infringement or denial."
+          "assessment_note": "Rights evidence not yet verified; not a finding of infringement or denial."
         },
         "composition": {
           "status": "NOT_ASSESSED",
-          "assessment_note": "No rights investigation/evidence assessment recorded; this is not a finding of infringement or denial."
+          "assessment_note": "Rights evidence not yet verified; not a finding of infringement or denial."
         }
       },
       "audio_file": "",
       "lyrics_file": "",
-      "background_file": ""
+      "background_file": "",
+      "chart_evidence_url": "https://ca.billboard.com/charts/billboard-global-200/2026-11-28",
+      "chart_verified_at": "2026-12-02"
     },
     {
       "territory": "global",
       "chart": "Billboard Global 200",
       "rank": 3,
+      "artist": "Tate McRae",
+      "title": "Housewife",
+      "chart_week": "2026-11-28",
+      "source_url": "https://ca.billboard.com/charts/billboard-global-200/2026-11-28",
+      "rights": {
+        "master": {
+          "status": "NOT_ASSESSED",
+          "assessment_note": "Rights evidence not yet verified; not a finding of infringement or denial."
+        },
+        "composition": {
+          "status": "NOT_ASSESSED",
+          "assessment_note": "Rights evidence not yet verified; not a finding of infringement or denial."
+        }
+      },
+      "audio_file": "",
+      "lyrics_file": "",
+      "background_file": "",
+      "chart_evidence_url": "https://ca.billboard.com/charts/billboard-global-200/2026-11-28",
+      "chart_verified_at": "2026-12-02"
+    },
+    {
+      "territory": "global",
+      "chart": "Billboard Global 200",
+      "rank": 4,
+      "artist": "Wham!",
+      "title": "Last Christmas",
+      "chart_week": "2026-11-28",
+      "source_url": "https://ca.billboard.com/charts/billboard-global-200/2026-11-28",
+      "rights": {
+        "master": {
+          "status": "NOT_ASSESSED",
+          "assessment_note": "Rights evidence not yet verified; not a finding of infringement or denial."
+        },
+        "composition": {
+          "status": "NOT_ASSESSED",
+          "assessment_note": "Rights evidence not yet verified; not a finding of infringement or denial."
+        }
+      },
+      "audio_file": "",
+      "lyrics_file": "",
+      "background_file": "",
+      "chart_verified_at": "2026-12-02",
+      "chart_evidence_url": "https://ca.billboard.com/charts/billboard-global-200/2026-11-28"
+    },
+    {
+      "territory": "global",
+      "chart": "Billboard Global 200",
+      "rank": 5,
       "artist": "Mariah Carey",
       "title": "All I Want For Christmas Is You",
-      "chart_week": "2026-12-05",
-      "source_url": "https://www.billboard.com/charts/billboard-global-200/",
-      "chart_evidence_url": "https://www.billboard.com/charts/billboard-global-200/",
+      "chart_week": "2026-11-28",
+      "source_url": "https://ca.billboard.com/charts/billboard-global-200/2026-11-28",
+      "chart_evidence_url": "https://ca.billboard.com/charts/billboard-global-200/2026-11-28",
       "chart_verified_at": "2026-12-02",
       "rights": {
         "master": {
           "status": "NOT_ASSESSED",
-          "assessment_note": "No affirmative denial or restriction recorded. Rights evidence has not yet been assessed; this is not a copyright-blocked finding."
+          "assessment_note": "Rights evidence not yet verified; not a finding of infringement or denial."
         },
         "composition": {
           "status": "NOT_ASSESSED",
-          "assessment_note": "No affirmative denial or restriction recorded. Rights evidence has not yet been assessed; this is not a copyright-blocked finding."
+          "assessment_note": "Rights evidence not yet verified; not a finding of infringement or denial."
         }
       },
       "audio_file": "",
@@ -76,69 +124,21 @@
     {
       "territory": "global",
       "chart": "Billboard Global 200",
-      "rank": 4,
-      "artist": "Karol G With Judeline & rusowsky",
-      "title": "BbY WOW",
-      "chart_week": "2026-12-05",
-      "source_url": "https://www.billboard.com/charts/billboard-global-200/",
-      "rights": {
-        "master": {
-          "status": "NOT_ASSESSED",
-          "assessment_note": "No affirmative denial or restriction recorded. Rights evidence has not yet been assessed; this is not a copyright-blocked finding."
-        },
-        "composition": {
-          "status": "NOT_ASSESSED",
-          "assessment_note": "No affirmative denial or restriction recorded. Rights evidence has not yet been assessed; this is not a copyright-blocked finding."
-        }
-      },
-      "audio_file": "",
-      "lyrics_file": "",
-      "background_file": "",
-      "chart_evidence_url": "https://www.billboard.com/charts/billboard-global-200/",
-      "chart_verified_at": "2026-12-02"
-    },
-    {
-      "territory": "global",
-      "chart": "Billboard Global 200",
-      "rank": 5,
-      "artist": "Ashe",
-      "title": "Stop The Wedding!",
-      "chart_week": "2026-12-05",
-      "source_url": "https://www.billboard.com/charts/billboard-global-200/",
-      "rights": {
-        "master": {
-          "status": "NOT_ASSESSED",
-          "assessment_note": "No affirmative denial or restriction recorded. Rights evidence has not yet been assessed; this is not a copyright-blocked finding."
-        },
-        "composition": {
-          "status": "NOT_ASSESSED",
-          "assessment_note": "No affirmative denial or restriction recorded. Rights evidence has not yet been assessed; this is not a copyright-blocked finding."
-        }
-      },
-      "audio_file": "",
-      "lyrics_file": "",
-      "background_file": "",
-      "chart_evidence_url": "https://www.billboard.com/charts/billboard-global-200/",
-      "chart_verified_at": "2026-12-02"
-    },
-    {
-      "territory": "global",
-      "chart": "Billboard Global 200",
       "rank": 6,
-      "artist": "Brenda Lee",
-      "title": "Rockin' Around The Christmas Tree",
-      "chart_week": "2026-12-05",
-      "source_url": "https://www.billboard.com/charts/billboard-global-200/",
-      "chart_evidence_url": "https://www.billboard.com/charts/billboard-global-200/",
+      "artist": "ADELA",
+      "title": "Nicole Kidman",
+      "chart_week": "2026-11-28",
+      "source_url": "https://ca.billboard.com/charts/billboard-global-200/2026-11-28",
+      "chart_evidence_url": "https://ca.billboard.com/charts/billboard-global-200/2026-11-28",
       "chart_verified_at": "2026-12-02",
       "rights": {
         "master": {
           "status": "NOT_ASSESSED",
-          "assessment_note": "No rights investigation/evidence assessment recorded; this is not a finding of infringement or denial."
+          "assessment_note": "Rights evidence not yet verified; not a finding of infringement or denial."
         },
         "composition": {
           "status": "NOT_ASSESSED",
-          "assessment_note": "No rights investigation/evidence assessment recorded; this is not a finding of infringement or denial."
+          "assessment_note": "Rights evidence not yet verified; not a finding of infringement or denial."
         }
       },
       "audio_file": "",
@@ -149,44 +149,44 @@
       "territory": "global",
       "chart": "Billboard Global 200",
       "rank": 7,
-      "artist": "Tate McRae",
-      "title": "Housewife",
-      "chart_week": "2026-12-05",
-      "source_url": "https://www.billboard.com/charts/billboard-global-200/",
+      "artist": "Jamie Miller",
+      "title": "Babydoll",
+      "chart_week": "2026-11-28",
+      "source_url": "https://ca.billboard.com/charts/billboard-global-200/2026-11-28",
+      "chart_evidence_url": "https://ca.billboard.com/charts/billboard-global-200/2026-11-28",
+      "chart_verified_at": "2026-12-02",
       "rights": {
         "master": {
           "status": "NOT_ASSESSED",
-          "assessment_note": "No affirmative denial or restriction recorded. Rights evidence has not yet been assessed; this is not a copyright-blocked finding."
+          "assessment_note": "Rights evidence not yet verified; not a finding of infringement or denial."
         },
         "composition": {
           "status": "NOT_ASSESSED",
-          "assessment_note": "No affirmative denial or restriction recorded. Rights evidence has not yet been assessed; this is not a copyright-blocked finding."
+          "assessment_note": "Rights evidence not yet verified; not a finding of infringement or denial."
         }
       },
       "audio_file": "",
       "lyrics_file": "",
-      "background_file": "",
-      "chart_evidence_url": "https://www.billboard.com/charts/billboard-global-200/",
-      "chart_verified_at": "2026-12-02"
+      "background_file": ""
     },
     {
       "territory": "global",
       "chart": "Billboard Global 200",
       "rank": 8,
-      "artist": "Bobby Helms",
-      "title": "Jingle Bell Rock",
-      "chart_week": "2026-12-05",
-      "source_url": "https://www.billboard.com/charts/billboard-global-200/",
-      "chart_evidence_url": "https://www.billboard.com/charts/billboard-global-200/",
+      "artist": "ADELA",
+      "title": "Ain't In LA",
+      "chart_week": "2026-11-28",
+      "source_url": "https://ca.billboard.com/charts/billboard-global-200/2026-11-28",
+      "chart_evidence_url": "https://ca.billboard.com/charts/billboard-global-200/2026-11-28",
       "chart_verified_at": "2026-12-02",
       "rights": {
         "master": {
           "status": "NOT_ASSESSED",
-          "assessment_note": "No rights investigation/evidence assessment recorded; this is not a finding of infringement or denial."
+          "assessment_note": "Rights evidence not yet verified; not a finding of infringement or denial."
         },
         "composition": {
           "status": "NOT_ASSESSED",
-          "assessment_note": "No rights investigation/evidence assessment recorded; this is not a finding of infringement or denial."
+          "assessment_note": "Rights evidence not yet verified; not a finding of infringement or denial."
         }
       },
       "audio_file": "",
@@ -197,20 +197,20 @@
       "territory": "global",
       "chart": "Billboard Global 200",
       "rank": 9,
-      "artist": "Ariana Grande",
-      "title": "Santa Tell Me",
-      "chart_week": "2026-12-05",
-      "source_url": "https://www.billboard.com/charts/billboard-global-200/",
-      "chart_evidence_url": "https://www.billboard.com/charts/billboard-global-200/",
+      "artist": "Olivia Rodrigo",
+      "title": "The Cure",
+      "chart_week": "2026-11-28",
+      "source_url": "https://ca.billboard.com/charts/billboard-global-200/2026-11-28",
+      "chart_evidence_url": "https://ca.billboard.com/charts/billboard-global-200/2026-11-28",
       "chart_verified_at": "2026-12-02",
       "rights": {
         "master": {
           "status": "NOT_ASSESSED",
-          "assessment_note": "No rights investigation/evidence assessment recorded; this is not a finding of infringement or denial."
+          "assessment_note": "Rights evidence not yet verified; not a finding of infringement or denial."
         },
         "composition": {
           "status": "NOT_ASSESSED",
-          "assessment_note": "No rights investigation/evidence assessment recorded; this is not a finding of infringement or denial."
+          "assessment_note": "Rights evidence not yet verified; not a finding of infringement or denial."
         }
       },
       "audio_file": "",
@@ -221,20 +221,20 @@
       "territory": "global",
       "chart": "Billboard Global 200",
       "rank": 10,
-      "artist": "Jamie Miller",
-      "title": "Babydoll",
-      "chart_week": "2026-12-05",
-      "source_url": "https://www.billboard.com/charts/billboard-global-200/",
-      "chart_evidence_url": "https://www.billboard.com/charts/billboard-global-200/",
+      "artist": "Ella Langley",
+      "title": "Choosin' Texas",
+      "chart_week": "2026-11-28",
+      "source_url": "https://ca.billboard.com/charts/billboard-global-200/2026-11-28",
+      "chart_evidence_url": "https://ca.billboard.com/charts/billboard-global-200/2026-11-28",
       "chart_verified_at": "2026-12-02",
       "rights": {
         "master": {
           "status": "NOT_ASSESSED",
-          "assessment_note": "No affirmative denial or restriction recorded. Rights evidence has not yet been assessed; this is not a copyright-blocked finding."
+          "assessment_note": "Rights evidence not yet verified; not a finding of infringement or denial."
         },
         "composition": {
           "status": "NOT_ASSESSED",
-          "assessment_note": "No affirmative denial or restriction recorded. Rights evidence has not yet been assessed; this is not a copyright-blocked finding."
+          "assessment_note": "Rights evidence not yet verified; not a finding of infringement or denial."
         }
       },
       "audio_file": "",
