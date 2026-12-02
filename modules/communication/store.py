@@ -69,6 +69,19 @@ def _database():
         db.close()
 
 
+def _redact(value):
+    """Remove common credential forms before any communication data is persisted."""
+    value = str(value or "")
+    value = re.sub(
+        r"(?i)(api[_-]?key|access[_-]?token|refresh[_-]?token|client[_-]?secret|password|private[_-]?key)(\\s*[:=]\\s*)[^\\s,;]+",
+        r"\\1\\2[REDACTED]",
+        value,
+    )
+    value = re.sub(r"(?i)Bearer\\s+[A-Za-z0-9._~+/-]+=*", "Bearer [REDACTED]", value)
+    value = re.sub(r"AIza[0-9A-Za-z_-]{30,}", "[REDACTED_GOOGLE_API_KEY]", value)
+    return value
+
+
 def _identifier(value, field):
     value = str(value or "").strip()
     if not IDENTIFIER.fullmatch(value):
@@ -82,16 +95,16 @@ def send_message(*, sender, recipient, body, task_id=None, message_type="message
     """Persist one message; duplicate idempotency keys return the original message."""
     sender = _identifier(sender, "sender")
     recipient = _identifier(recipient, "recipient")
-    body = str(body or "").strip()
+    body = _redact(str(body or "").strip())
     if not body or len(body) > MAX_BODY:
         raise ValueError(f"body must contain 1-{MAX_BODY} characters")
     message_type = _identifier(message_type, "message_type")
-    subject = str(subject or "")[:240]
+    subject = _redact(str(subject or ""))[:240]
     if metadata is None:
         metadata = {}
     if not isinstance(metadata, dict):
         raise ValueError("metadata must be an object")
-    metadata_json = json.dumps(metadata, ensure_ascii=False, separators=(",", ":"))
+    metadata_json = _redact(json.dumps(metadata, ensure_ascii=False, separators=(",", ":")))
     if len(metadata_json) > 8000:
         raise ValueError("metadata exceeds 8000 characters")
     message_id = str(uuid.uuid4())
