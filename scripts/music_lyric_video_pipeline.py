@@ -422,7 +422,7 @@ def render_entry(entry, out_dir):
         "background_sha256": _sha256(source_background),
         "background_provider": entry["background_generation"]["provider"],
         "background_model": entry["background_generation"]["model"],
-        "background_prompt_provider": entry["background_generation"].get("prompt_provider", "gemini"),
+        "background_prompt_provider": entry["background_generation"].get("prompt_provider", "local_template"),
         "background_visual_relevance": entry["background_generation"]["visual_relevance"],
         "background_is_animated_gif": True,
         "video_sha256": _sha256(video), "thumbnail_sha256": _sha256(thumbnail),
