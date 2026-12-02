@@ -177,7 +177,7 @@ An agent execution status of SUCCESSFUL means only that the agent call/report wa
 ### 5. Video editor integration decision
 - Keep scripts/ai_video_generator.py as the ComfyUI visual-asset adapter; it is not a complete editor or publisher.
 - Keep scripts/build_clipchamp_handoff.py labelled as a package builder only. It does not log into Clipchamp, edit a timeline, or export video.
-- For unattended online rendering, integrate only a documented timeline API after verifying account access, current pricing/quota, terms, supported media operations, and a successful non-production capability check. WeVideo's Video Creation API is one candidate; it is a server-to-server renderer, not a browser editor UI. Do not assume it is free.
+- A WeVideo Video Creation API adapter now exists at scripts/wevideo_renderer.py. It submits timeline XML, polls the render job, downloads the MP4/thumbnail and records hashes; it is a server-to-server renderer, not a browser editor UI. Enable it only after verifying account access, current pricing/quota, terms, supported media operations, public-HTTPS source hosting and a successful non-production capability check. Do not assume it is free.
 - If no authorized online-editor API is available, assemble with AION's existing FFmpeg pipeline and retain a portable edit decision list/project handoff. Never block valid production solely because Clipchamp is unavailable.
 
 ### 6. Required report fields
