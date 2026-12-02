@@ -42,8 +42,37 @@ def select_top10(entries: list, territory: str) -> list:
             and 1 <= entry["rank"] <= EXPECTED_PER_TERRITORY
         ]
         rows.sort(key=lambda entry: entry["rank"])
-        selected.extend(rows)
+        seen = set()
+        for entry in rows:
+            rank = entry["rank"]
+            if rank not in seen:
+                selected.append(entry)
+                seen.add(rank)
     return selected
+
+
+def selection_issues(entries: list, territory: str) -> list:
+    """Report missing and duplicate chart ranks instead of silently filling gaps."""
+    issues = []
+    territories = TERRITORIES if territory == "both" else (territory,)
+    for region in territories:
+        ranks = [
+            entry.get("rank") for entry in entries
+            if isinstance(entry, dict) and entry.get("territory") == region
+            and isinstance(entry.get("rank"), int)
+            and 1 <= entry["rank"] <= EXPECTED_PER_TERRITORY
+        ]
+        missing = sorted(set(range(1, EXPECTED_PER_TERRITORY + 1)) - set(ranks))
+        duplicates = sorted({rank for rank in ranks if ranks.count(rank) > 1})
+        if missing or duplicates:
+            details = []
+            if missing:
+                details.append("missing ranks: " + ", ".join(map(str, missing)))
+            if duplicates:
+                details.append("duplicate ranks: " + ", ".join(map(str, duplicates)))
+            issues.append({"track": f"{region} Top 10 chart selection",
+                           "reasons": details})
+    return issues
 
 
 def _sha256(path: Path) -> str:
@@ -68,7 +97,7 @@ def run(territory: str, week: str | None = None) -> int:
     territories = TERRITORIES if territory == "both" else (territory,)
     expected = EXPECTED_PER_TERRITORY * len(territories)
     output_dir = OUTPUT / (week or week_key)
-    rendered, blocked, rights_pending = [], [], []
+    rendered, blocked, rights_pending = [], selection_issues(entries, territory), []
 
     for entry in selected:
         label = f"{entry.get('territory')} #{entry.get('rank')} {entry.get('artist')} — {entry.get('title')}"
