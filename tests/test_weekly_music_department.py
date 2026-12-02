@@ -13,6 +13,40 @@ class WeeklyMusicDepartmentTests(unittest.TestCase):
         self.assertEqual(bots["music_rights_clearance"]["department"], "weekly_music")
         self.assertEqual(bots["lyric_video_producer"]["department"], "weekly_music")
 
+    def test_gemini_music_assignment_receives_canonical_gif_memory(self):
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            memory = root / "memory"
+            memory.mkdir()
+            autonomy = memory / "AION_AUTONOMOUS_OPERATING_STANDARD.md"
+            koala = memory / "KOALATV_AUTONOMOUS_OPERATING_POLICY.md"
+            visual = memory / "KOALATV_MUSIC_VIDEO_BACKGROUND_STANDARD.md"
+            autonomy.write_text("AION standard", encoding="utf-8")
+            koala.write_text("KoalaTV standard", encoding="utf-8")
+            visual.write_text("One unique Gemini GIF per song", encoding="utf-8")
+            task = {
+                "id": 4, "department": "weekly_music",
+                "title": "KoalaTV chart lyric video production",
+                "description": "Create the weekly chart videos.",
+            }
+            assignment = {
+                "bot_id": "gemini_monitor", "bot_name": "Gemini Monitor",
+                "department_name": "Weekly Music Lyric Videos",
+            }
+            with patch.object(manager, "ROOT", root), \
+                 patch.object(manager, "AUTONOMY_POLICY_FILE", autonomy), \
+                 patch.object(manager, "KOALATV_POLICY_FILE", koala), \
+                 patch.object(manager, "load_json", side_effect=[[task], {"4": assignment}]):
+                prompt = manager.build_work_prompt("4")
+            self.assertIn("KOALATV_MUSIC_VIDEO_BACKGROUND_STANDARD.md", prompt)
+            self.assertIn("One unique Gemini GIF per song", prompt)
+            self.assertIn("MANDATORY PER-VIDEO GEMINI GIF TASK", prompt)
+            self.assertIn("actual animated file", prompt)
+
     def test_existing_youtube_ownership_remains(self):
         bots = manager.all_bots()
         self.assertIn("youtube_publisher", bots)
@@ -33,6 +67,9 @@ class WeeklyMusicDepartmentTests(unittest.TestCase):
         self.assertIn("youtube_account_manager", producer)
         self.assertIn("GitHub-hosted Actions", producer)
         self.assertIn("timed LRC/SRT", producer)
+        self.assertIn("animated GIF", producer)
+        self.assertIn("Gemini", producer)
+        self.assertIn("one unique", producer)
         self.assertNotIn("Microsoft Clipchamp", producer)
         self.assertNotIn("Clipchamp free online editor", producer)
         self.assertIn("20 distinct lyric videos", workflow)
