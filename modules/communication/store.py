@@ -152,6 +152,28 @@ def get_message(message_id):
     return dict(row) if row else None
 
 
+def retry_failed_message(message_id):
+    """Allow an explicit operator retry of a failed Gemini inbox message."""
+    with _database() as db:
+        cursor = db.execute("""
+            UPDATE messages SET status='queued', delivered_at=NULL
+            WHERE message_id=? AND recipient='gemini' AND status='failed'
+        """, (str(message_id),))
+        return cursor.rowcount == 1
+
+
+def requeue_stale_processing(max_age_minutes=15):
+    """Recover inbox claims abandoned by a crashed worker."""
+    minutes = max(1, min(int(max_age_minutes), 1440))
+    cutoff = (datetime.now(timezone.utc) - __import__("datetime").timedelta(minutes=minutes)).isoformat(timespec="milliseconds")
+    with _database() as db:
+        cursor = db.execute("""
+            UPDATE messages SET status='queued', delivered_at=NULL
+            WHERE recipient='gemini' AND status='processing' AND delivered_at < ?
+        """, (cutoff,))
+        return cursor.rowcount
+
+
 def claim_message(message_id, recipient):
     """Atomically claim a queued inbox message for one consumer."""
     recipient = _identifier(recipient, "recipient")
