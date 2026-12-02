@@ -349,7 +349,7 @@ def build_work_prompt(task_id):
                 "have Gemini design coherent original frames and use available tools to "
                 "assemble a real looping GIF. Verify multiple frames, full decode, duration, "
                 "song-specific relevance and SHA-256; record actual Gemini model, prompt, "
-                "timestamp, path, frame count, hash and relevance in the manifest. AION's "
+                "timestamp, path, frame count, hash, response-evidence reference and relevance in the manifest. AION's "
                 "offline FFmpeg renderer must combine that GIF with the exact authorized "
                 "audio, timed LRC/SRT lyrics and verified artist/title/chart metadata, "
                 "with readable synchronized lyrics and © KoalaTV 2026. No GIF means no "
