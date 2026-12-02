@@ -219,7 +219,8 @@ def main() -> int:
     for entry in selected:
         label = slug_for(entry)
         seed = int(label[:8], 16)
-        title = f"{WORDS_A[(seed >> 4) % len(WORDS_A)]} {WORDS_B[(seed >> 10) % len(WORDS_B)]}"
+        region_code = "PH" if entry.get("territory") == "philippines" else "GL"
+        title = f"{WORDS_A[(seed >> 4) % len(WORDS_A)]} {WORDS_B[(seed >> 10) % len(WORDS_B)]} {region_code}{int(entry.get('rank', 0)):02d}"
         audio = AUDIO_DIR / f"{label}.wav"
         lrc = LYRIC_DIR / f"{label}.lrc"
         srt = LYRIC_DIR / f"{label}.srt"
