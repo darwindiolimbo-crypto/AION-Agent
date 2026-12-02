@@ -1,6 +1,8 @@
 """Gemini inbox consumer for AION's persistent communication bus."""
 from __future__ import annotations
 
+import time
+
 from modules.brain.router import ask_with_metadata
 from modules.communication.store import (
     acknowledge_message,
@@ -51,7 +53,7 @@ def process_gemini_request(message_id):
             message_type="gemini_response", subject="Gemini Brain response",
             body=answer[:18000], correlation_id=request.get("correlation_id"),
             reply_to=message_id,
-            idempotency_key=str(message_id) + "-response-" + str(int(__import__("time").time() * 1000)),
+            idempotency_key=str(message_id) + "-response-" + str(int(time.time() * 1000)),
             metadata={"provider": "gemini", "model": receipt.get("model"),
                       "request_id": receipt.get("request_id"), "gemini_verified": True},
         )
@@ -71,7 +73,7 @@ def process_gemini_request(message_id):
             message_type="gemini_unavailable", subject="Gemini Brain unavailable",
             body=failure, correlation_id=request.get("correlation_id"),
             reply_to=message_id,
-            idempotency_key=str(message_id) + "-response",
+            idempotency_key=str(message_id) + "-response-" + str(int(time.time() * 1000)),
             metadata={"provider": "gemini", "status": "unavailable"},
         )
         mark_delivered(reply["message_id"])
