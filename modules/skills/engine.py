@@ -57,7 +57,7 @@ def _skill_instruction(skill_id):
         content = doc.read_text(encoding="utf-8").strip()
     except OSError:
         content = ""
-    return content[:12000] if content else SKILLS[skill_id]
+    return content[:3000] if content else SKILLS[skill_id]
 
 
 RULES = {
