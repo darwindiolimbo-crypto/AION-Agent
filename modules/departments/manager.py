@@ -338,7 +338,7 @@ def build_work_prompt(task_id):
             # Repeat the executable requirement in every specialist's assignment,
             # including Gemini-facing prompts, so it cannot be lost in a long memory dump.
             instructions += (
-                "\\n\\nMANDATORY PER-VIDEO GEMINI GIF TASK: For EACH chart song, ask Gemini "
+                "\n\nMANDATORY PER-VIDEO GEMINI GIF TASK: For EACH chart song, ask Gemini "
                 "for a unique original animated GIF background that visibly matches that "
                 "song's verified genre, mood, lyrical themes and metadata. One distinct GIF "
                 "per video; never reuse a generic background. Obtain the actual animated "
