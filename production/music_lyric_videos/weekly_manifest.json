@@ -358,27 +358,29 @@
     {
       "territory": "philippines",
       "chart": "Billboard Philippines Hot 100",
-      "rank": 6,
-      "artist": "Ashe",
-      "title": "Stop The Wedding!",
+      "rank": 11,
+      "artist": "LANY",
+      "title": "XXL",
       "chart_week": "2026-11-28",
       "source_url": "https://billboardphilippines.com/chart/philippines-hot-100/11-28-2026/",
-      "chart_evidence_url": "https://billboardphilippines.com/market/chart-beat/jao-torpe-debuts-philippines-hot-100/",
-      "chart_verified_at": "2026-12-01",
+      "chart_evidence_url": "https://billboardphilippines.com/chart/philippines-hot-100/11-28-2026/",
+      "chart_verified_at": "2026-12-02",
       "rights": {
         "master": {
           "status": "NOT_ASSESSED",
-          "assessment_note": "No affirmative denial or restriction recorded. Rights evidence has not yet been assessed; this is not a copyright-blocked finding."
+          "assessment_note": "Rights evidence not yet verified; not a finding of infringement or denial."
         },
         "composition": {
           "status": "NOT_ASSESSED",
-          "assessment_note": "No affirmative denial or restriction recorded. Rights evidence has not yet been assessed; this is not a copyright-blocked finding."
+          "assessment_note": "Rights evidence not yet verified; not a finding of infringement or denial."
         }
       },
       "audio_file": "",
       "lyrics_file": "",
       "background_file": "",
-      "duplicate_of": "global:2"
+      "duplicate_of": "global:2",
+      "selection_reason": "ranked replacement beyond the Top 10 to preserve 20 distinct chart recordings",
+      "replacement_for": "philippines:6 duplicate of global:2 — Ashe — Stop The Wedding!"
     },
     {
       "territory": "philippines",
@@ -431,27 +433,29 @@
     {
       "territory": "philippines",
       "chart": "Billboard Philippines Hot 100",
-      "rank": 9,
-      "artist": "ADELA",
-      "title": "Ain't In LA",
+      "rank": 12,
+      "artist": "groundZERO Records, Tyler, Primera & ODP",
+      "title": "TMA",
       "chart_week": "2026-11-28",
       "source_url": "https://billboardphilippines.com/chart/philippines-hot-100/11-28-2026/",
-      "chart_evidence_url": "https://billboardphilippines.com/market/chart-beat/jao-torpe-debuts-philippines-hot-100/",
-      "chart_verified_at": "2026-12-01",
+      "chart_evidence_url": "https://billboardphilippines.com/chart/philippines-hot-100/11-28-2026/",
+      "chart_verified_at": "2026-12-02",
       "rights": {
         "master": {
           "status": "NOT_ASSESSED",
-          "assessment_note": "No affirmative denial or restriction recorded. Rights evidence has not yet been assessed; this is not a copyright-blocked finding."
+          "assessment_note": "Rights evidence not yet verified; not a finding of infringement or denial."
         },
         "composition": {
           "status": "NOT_ASSESSED",
-          "assessment_note": "No affirmative denial or restriction recorded. Rights evidence has not yet been assessed; this is not a copyright-blocked finding."
+          "assessment_note": "Rights evidence not yet verified; not a finding of infringement or denial."
         }
       },
       "audio_file": "",
       "lyrics_file": "",
       "background_file": "",
-      "duplicate_of": "global:8"
+      "duplicate_of": "global:8",
+      "selection_reason": "ranked replacement beyond the Top 10 to preserve 20 distinct chart recordings",
+      "replacement_for": "philippines:9 duplicate of global:8 — ADELA — Ain't In LA"
     },
     {
       "territory": "philippines",
