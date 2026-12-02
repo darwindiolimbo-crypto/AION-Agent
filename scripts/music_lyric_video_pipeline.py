@@ -83,7 +83,7 @@ def _permission_ok(permission, label, today):
     return True, ""
 
 
-def validate_entry(entry, today=None):
+def validate_entry(entry, today=None, include_rights=True):
     today = today or date.today()
     errors = []
     if not isinstance(entry, dict):
@@ -104,12 +104,12 @@ def validate_entry(entry, today=None):
     if url.scheme != "https" or not url.netloc:
         errors.append("source_url must be a verifiable HTTPS URL")
 
-    rights = entry.get("rights", {})
-    for key, label in (("master", "master recording"), ("composition", "composition/lyrics"), ("lyrics", "lyrics/synchronization"), ("artwork", "artwork")):
-        ok, reason = _permission_ok(rights.get(key) if isinstance(rights, dict) else None,
-                                    label, today)
-        if not ok:
-            errors.append(reason)
+    if include_rights:
+        for key, label in (("master", "master recording"), ("composition", "composition/lyrics"), ("lyrics", "lyrics/synchronization"), ("artwork", "artwork")):
+            ok, reason = _permission_ok(rights.get(key) if isinstance(rights, dict) else None,
+                                        label, today)
+            if not ok:
+                errors.append(reason)
     try:
         safe_asset(entry.get("audio_file"), AUDIO_EXTS)
     except ValueError as exc:
@@ -134,7 +134,7 @@ def _recording_identity(artist, title):
     return normalize(artist), normalize(title)
 
 
-def validate_manifest(data, today=None):
+def validate_manifest(data, today=None, include_rights=True):
     if not isinstance(data, dict):
         raise ValueError("Weekly manifest must be a JSON object.")
     entries = data.get("entries")
@@ -145,7 +145,7 @@ def validate_manifest(data, today=None):
     recordings = set()
     results = []
     for index, entry in enumerate(entries, 1):
-        errors = validate_entry(entry, today=today)
+        errors = validate_entry(entry, today=today, include_rights=include_rights)
         territory = entry.get("territory") if isinstance(entry, dict) else None
         if territory in EXPECTED:
             counts[territory] += 1
@@ -313,9 +313,25 @@ def run(render=False):
         template = {"week_key": date.today().strftime("%G-W%V"), "entries": []}
         MANIFEST.write_text(json.dumps(template, indent=2) + "\n", encoding="utf-8")
     data = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    results = validate_manifest(data)
+    # Production preparation/rendering is evaluated independently of release rights.
+    # Pending evidence must never stop research, asset acquisition, or QA of available
+    # files; it remains a separate hard gate for release authorization and publishing.
+    results = validate_manifest(data, include_rights=False)
     entry_results = [item for item in results if item["index"] != 0]
     manifest_errors = [error for item in results if item["index"] == 0 for error in item["errors"]]
+    rights_pending = []
+    for item in entry_results:
+        rights_errors = [
+            error for error in validate_entry(item["entry"], include_rights=True)
+            if error.startswith(("master recording:", "composition/lyrics:", "lyrics/synchronization:", "artwork:"))
+        ]
+        if rights_errors:
+            rights_pending.append({
+                "track": f'{item["entry"].get("artist", "Unknown")} — {item["entry"].get("title", "Unknown")}',
+                "status": "PENDING_RIGHTS_VERIFICATION",
+                "release_authorized": False,
+                "reasons": rights_errors,
+            })
     output_dir = OUTPUT / str(data.get("week_key", date.today().strftime("%G-W%V")))
     rendered, blocked = [], []
 
@@ -343,16 +359,17 @@ def run(render=False):
         f"**Rendered and QA-passed:** {len(rendered)}",
         f"**Entries needing production prerequisites:** {len(blocked)}",
         "**Format:** 1920x1080 landscape, 16:9",
-        "**Publishing:** Not performed; Publisher approvals remain mandatory.", "",
+        f"**Entries pending rights verification (release gate only):** {len(rights_pending)}",
+        "**Publishing:** Not performed by renderer; rights verification and Publisher approvals remain mandatory.", "",
     ]
     for item in blocked:
         summary.append(f"## {item['track']}")
         for reason in item["errors"]:
-            is_rights_evidence = reason.startswith(("master recording:", "composition/lyrics:", "lyrics/synchronization:", "artwork:"))
-            if is_rights_evidence:
-                summary.append(f"- PENDING RIGHTS VERIFICATION (not a copyright rejection): {reason}")
-            else:
-                summary.append(f"- MISSING PRODUCTION PREREQUISITE: {reason}")
+            summary.append(f"- MISSING PRODUCTION PREREQUISITE: {reason}")
+    for item in rights_pending:
+        summary.append(f"## Release gate — {item['track']}")
+        for reason in item["reasons"]:
+            summary.append(f"- PENDING RIGHTS VERIFICATION (not a copyright rejection; production may continue): {reason}")
     if not render:
         summary.append("Render was not requested; run with --render to create cloud MP4s using FFmpeg.")
     if rendered:
@@ -361,6 +378,8 @@ def run(render=False):
             "week_key": data.get("week_key"),
             "target": {"philippines": 10, "global": 10, "total": 20},
             "rendered_count": len(rendered),
+            "rights_pending": rights_pending,
+            "release_gate": "NOT_AUTHORIZED_UNTIL_RIGHTS_VERIFIED_AND_FOUR_INDEPENDENT_HASH_BOUND_APPROVALS_PASS",
             "publisher_approval": "PENDING: four independent hash-bound approvals required",
             "videos": rendered,
         }
@@ -374,6 +393,8 @@ def run(render=False):
         ),
         "rendered_count": len(rendered),
         "blocked": blocked,
+        "rights_pending": rights_pending,
+        "release_gate": "NOT_AUTHORIZED_UNTIL_RIGHTS_VERIFIED_AND_FOUR_INDEPENDENT_HASH_BOUND_APPROVALS_PASS",
         "videos": rendered,
     }
     output_dir.mkdir(parents=True, exist_ok=True)
