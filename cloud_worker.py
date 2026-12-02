@@ -1186,17 +1186,19 @@ def _persist_specialist_communications(task, agent_id, output, provider=None):
     decision = sections.get("SPECIALIST_DECISION_AND_EXECUTION", "")
     created = []
     correlation = "task-" + task_id + "-" + str(agent_id)
+    request_message = None
     if request:
-        created.append(send_message(
+        request_message = send_message(
             sender=str(agent_id), recipient="gemini", task_id=task_id,
             message_type="gemini_request", subject="Specialist support request",
             body=request, correlation_id=correlation,
             idempotency_key=correlation + "-request",
-        ))
+        )
+        created.append(request_message)
     if response:
         actual_provider = re.sub(r"[^A-Za-z0-9_.:@*-]", "_", str(provider or "unverified_provider"))[:128]
         is_gemini = actual_provider.casefold() == "gemini"
-        created.append(send_message(
+        response_message = send_message(
             sender="gemini" if is_gemini else actual_provider,
             recipient=str(agent_id), task_id=task_id,
             message_type="gemini_response" if is_gemini else "brain_provider_response",
@@ -1204,7 +1206,14 @@ def _persist_specialist_communications(task, agent_id, output, provider=None):
             body=response, correlation_id=correlation,
             idempotency_key=correlation + "-response",
             metadata={"provider": actual_provider, "gemini_verified": is_gemini},
-        ))
+        )
+        created.append(response_message)
+        from modules.communication.store import mark_delivered, acknowledge_message
+        mark_delivered(response_message["message_id"])
+        acknowledge_message(response_message["message_id"], str(agent_id))
+        if is_gemini and request_message:
+            mark_delivered(request_message["message_id"])
+            acknowledge_message(request_message["message_id"], "gemini")
     # Peer requests are only routed when the specialist explicitly names a recipient.
     peer = re.search(r"(?im)^\s*PEER_HANDOFF_TO\s*:\s*([A-Za-z0-9_.-]{1,100})\s*$", decision)
     if peer:
