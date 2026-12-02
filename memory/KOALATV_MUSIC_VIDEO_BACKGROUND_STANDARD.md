@@ -9,6 +9,14 @@ Every individual video MUST have its own original, animated GIF background gener
 
 The finished video is assembled offline by AION's FFmpeg renderer on GitHub Actions. Gemini supplies the song-specific animated GIF; AION combines that GIF with the authorized audio, timed lyrics and verified metadata. Gemini is not asked to render the final MP4.
 
+## Integration truth and cost guard
+
+The current AION Gemini reasoning route in `modules/brain/router.py` calls the text `generateContent` endpoint using its configured reasoning model. That route is text-only; it does NOT return GIF/image bytes. A text prompt, Gemini explanation, JSON response or generated concept is never a background asset.
+
+To satisfy this requirement automatically, AION must invoke a separately configured Gemini image/video-generation capability that returns actual media bytes or a retrievable media artifact. If no such capability is configured or the model/API rejects the request, record the exact blocker as `GEMINI_MEDIA_GENERATION_NOT_CONFIGURED` or the actual provider error for that track. Do not mark the GIF stage complete and do not silently substitute ComfyUI output or a still image while claiming Gemini generated it.
+
+Do not call a billable Gemini image/video model or enable billing without explicit owner authorization. The current Gemini Developer API pricing page lists the image-generation models without a free tier. A Gemini Apps browser workflow is a separate integration and must not be assumed available to the GitHub worker unless an authenticated, authorized browser/download path is actually configured.
+
 ## Per-song Gemini background generation brief
 
 For EACH track, the responsible agent must send Gemini a distinct prompt containing:
