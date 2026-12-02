@@ -9,6 +9,7 @@ import json
 import re
 import sqlite3
 import uuid
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -55,6 +56,19 @@ def _connect():
     return db
 
 
+@contextmanager
+def _database():
+    db = _connect()
+    try:
+        yield db
+        db.commit()
+    except Exception:
+        db.rollback()
+        raise
+    finally:
+        db.close()
+
+
 def _identifier(value, field):
     value = str(value or "").strip()
     if not IDENTIFIER.fullmatch(value):
@@ -86,7 +100,7 @@ def send_message(*, sender, recipient, body, task_id=None, message_type="message
     reply_value = None if reply_to is None else _identifier(reply_to, "reply_to")
     idem = None if not idempotency_key else _identifier(idempotency_key, "idempotency_key")
     now = _now()
-    with _connect() as db:
+    with _database() as db:
         if idem:
             existing = db.execute("SELECT * FROM messages WHERE idempotency_key=?", (idem,)).fetchone()
             if existing:
@@ -114,19 +128,19 @@ def list_messages(*, recipient=None, sender=None, task_id=None, status=None, lim
         sql += " WHERE " + " AND ".join(clauses)
     sql += " ORDER BY created_at DESC LIMIT ?"
     values.append(limit)
-    with _connect() as db:
+    with _database() as db:
         rows = db.execute(sql, values).fetchall()
     return [dict(row) for row in rows]
 
 
 def get_message(message_id):
-    with _connect() as db:
+    with _database() as db:
         row = db.execute("SELECT * FROM messages WHERE message_id=?", (str(message_id),)).fetchone()
     return dict(row) if row else None
 
 
 def mark_delivered(message_id):
-    with _connect() as db:
+    with _database() as db:
         cursor = db.execute("""
             UPDATE messages SET status='delivered', delivered_at=?
             WHERE message_id=? AND status='queued'
@@ -136,7 +150,7 @@ def mark_delivered(message_id):
 
 def acknowledge_message(message_id, agent_id):
     agent_id = _identifier(agent_id, "agent_id")
-    with _connect() as db:
+    with _database() as db:
         cursor = db.execute("""
             UPDATE messages SET status='acknowledged', acknowledged_at=?
             WHERE message_id=? AND recipient=? AND status IN ('queued','delivered')
