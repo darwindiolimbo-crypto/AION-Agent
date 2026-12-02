@@ -53,7 +53,7 @@ jobs:
         run: |
           python3 -m py_compile scripts/music_lyric_video_pipeline.py scripts/publish_music_videos.py scripts/ai_video_generator.py scripts/youtube_preflight.py
           python3 -m unittest tests.test_music_lyric_video_pipeline tests.test_publish_music_videos tests.test_ai_video_generator -v
-      - name: Render every independently rights-cleared manifest entry
+      - name: Render every entry with complete production media; rights are checked separately at release
         id: render_videos
         if: github.event_name != 'pull_request'
         run: python3 scripts/music_lyric_video_pipeline.py --render
@@ -79,7 +79,7 @@ jobs:
               print("BLOCKED_UNVERIFIABLE_RENDER_COUNT: QA-passed count is not an integer")
               raise SystemExit(2)
           if count < 1:
-              print("BLOCKED_NO_ELIGIBLE_VIDEO: zero rights-cleared videos passed render and QA; see LATEST_RUN.md")
+              print("BLOCKED_NO_PRODUCTION_OUTPUT: zero media-complete videos passed render and QA; pending rights evidence is reported separately and is not a production blocker")
               raise SystemExit(2)
           print(f"Verified {count} rendered and QA-passed video(s).")
           PY
