@@ -175,5 +175,5 @@ if __name__ == "__main__":
     try:
         raise SystemExit(main())
     except Exception as exc:
-        print(f"AION_WEVİDEO_BLOCKED: {type(exc).__name__}: {exc}", file=sys.stderr)
+        print(f"AION_WEVVIDEO_BLOCKED: {type(exc).__name__}: {exc}", file=sys.stderr)
         raise SystemExit(1)
