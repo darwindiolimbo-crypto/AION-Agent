@@ -44,6 +44,7 @@ on:
       - "tests/test_koalatv_offline_top10.py"
       - "tests/test_ai_video_generator.py"
       - "tests/test_publish_music_videos.py"
+      - "tests/test_koalatv_original_assets.py"
       - "modules/departments/youtube_ops.py"
       - "modules/departments/metadata_workflow.py"
       - ".github/workflows/weekly-music-render.yml"
