@@ -1151,6 +1151,68 @@ SAFETY:
 
 
 
+def _persist_specialist_communications(task, agent_id, output):
+    """Persist the explicit Gemini exchange and any explicitly addressed peer request."""
+    import re
+    from modules.communication.store import send_message
+
+    task_id = str(task.get("id", ""))
+    text = str(output or "")
+    labels = (
+        "SPECIALIST_REQUEST_TO_GEMINI",
+        "GEMINI_BRAIN_RESPONSE",
+        "SPECIALIST_DECISION_AND_EXECUTION",
+    )
+    sections = {}
+    for index, label in enumerate(labels):
+        match = re.search(
+            r"(?im)^\\s*" + re.escape(label) + r"\\s*:?\\s*",
+            text,
+        )
+        if not match:
+            continue
+        end = len(text)
+        for next_label in labels[index + 1:]:
+            next_match = re.search(
+                r"(?im)^\\s*" + re.escape(next_label) + r"\\s*:?\\s*",
+                text[match.end():],
+            )
+            if next_match:
+                end = min(end, match.end() + next_match.start())
+        sections[label] = text[match.end():end].strip()[:12000]
+
+    request = sections.get("SPECIALIST_REQUEST_TO_GEMINI", "")
+    response = sections.get("GEMINI_BRAIN_RESPONSE", "")
+    decision = sections.get("SPECIALIST_DECISION_AND_EXECUTION", "")
+    created = []
+    correlation = "task-" + task_id + "-" + str(agent_id)
+    if request:
+        created.append(send_message(
+            sender=str(agent_id), recipient="gemini", task_id=task_id,
+            message_type="gemini_request", subject="Specialist support request",
+            body=request, correlation_id=correlation,
+            idempotency_key=correlation + "-request",
+        ))
+    if response:
+        created.append(send_message(
+            sender="gemini", recipient=str(agent_id), task_id=task_id,
+            message_type="gemini_response", subject="Gemini Brain response",
+            body=response, correlation_id=correlation,
+            idempotency_key=correlation + "-response",
+        ))
+    # Peer requests are only routed when the specialist explicitly names a recipient.
+    peer = re.search(r"(?im)^\\s*PEER_HANDOFF_TO\\s*:\\s*([A-Za-z0-9_.-]{1,100})\\s*$", decision)
+    if peer:
+        peer_body = decision[:12000] or "Please review the specialist's handoff request."
+        created.append(send_message(
+            sender=str(agent_id), recipient=peer.group(1), task_id=task_id,
+            message_type="peer_handoff", subject="Specialist peer handoff request",
+            body=peer_body, correlation_id=correlation,
+            idempotency_key=correlation + "-peer-" + peer.group(1),
+        ))
+    return [item.get("message_id") for item in created]
+
+
 def process_independent_task_team(task, description, growth_team_context=""):
     """Run specialists as a bounded conversation, persist logs, and repair failures once."""
     from modules.departments.manager import BOT_INSTRUCTIONS, GLOBAL_AGENT_OPERATING_RULES
@@ -1198,10 +1260,17 @@ def process_independent_task_team(task, description, growth_team_context=""):
         if statuses.get(name, {}).get("status") not in {"successful", "passed"}
     ]
     specialist_prompts = {}
+    from modules.skills.engine import render_skill_context, select_skills
+    from modules.communication.store import message_context
     for agent_id in selected:
         role_memory = memory_context(agent_id + " " + description, limit=4)
         handoff = build_handoff_context(task, agent_id)
+        skill_context = render_skill_context(task, agent_id, task.get("department", ""))
+        communication_context = message_context(task_id=task.get("id"), recipient=agent_id, limit=12)
         specialist_prompts[agent_id] = (
+            "SELECTED AION SKILLS: " + ", ".join(select_skills(task, agent_id, task.get("department", ""))) + "\\n\\n"
+            + skill_context + "\\n\\n"
+            + "PERSISTED COMMUNICATION INBOX:\\n" + communication_context + "\\n\\n"
             GLOBAL_AGENT_OPERATING_RULES + "\n\n"
             + "AION INDEPENDENT SPECIALIST EXECUTION\n"
             + "TASK ID: " + str(task.get("id")) + "\n"
@@ -1240,6 +1309,7 @@ def process_independent_task_team(task, description, growth_team_context=""):
                 output = str(receipt.get("text", "")).strip()
                 if not output:
                     raise RuntimeError(agent_id + " returned an empty specialist result")
+                communication_ids = _persist_specialist_communications(task, agent_id, output)
                 run_status = _agent_result_status(agent_id, output)
                 if run_status == "failed":
                     raise RuntimeError("specialist output explicitly reported BLOCKED/FAILED; repair requested")
@@ -1248,6 +1318,8 @@ def process_independent_task_team(task, description, growth_team_context=""):
                     provider=receipt.get("provider"), model=receipt.get("model"),
                     reason="Output saved; subsequent specialists receive this as a handoff.",
                 )
+                if communication_ids:
+                    task.setdefault("agent_statuses", {}).setdefault(agent_id, {})["communication_message_ids"] = communication_ids
                 record_event(task.get("id"), agent_id, receipt.get("provider"), receipt.get("model"),
                              "completed", output[:1200])
                 if agent_id == "music_rights_clearance":
