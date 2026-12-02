@@ -78,7 +78,7 @@ RULES = {
     "aion-agent-communication": ("agent communication", "agent-to-agent", "inbox", "message bus", "handoff", "peer agent"),
     "aion-gemini-bridge": ("gemini", "brain", "specialist request", "brain response"),
     "aion-plugin-capabilities": ("plugin", "integration", "connector", "capability", "external tool"),
-    "aion-skill-lifecycle": ("skill registry", "skill loading", "register skill", "skill execution"),
+    "aion-skill-lifecycle": ("skills", "skill registry", "skill loading", "register skill", "skill execution"),
 }
 
 def select_skills(task, agent="", department=""):
