@@ -316,7 +316,10 @@ def build_work_prompt(task_id):
         str(task.get("title", "")) + " " +
         str(task.get("department", ""))
     ).lower()
-    if any(term in task_text for term in ("koala", "episode", "youtube", "music", "lyric", "chart")):
+    is_music_video_task = bot_id in {"music_chart_researcher", "music_rights_clearance", "lyric_video_producer"} or any(
+        term in task_text for term in ("music", "lyric", "chart")
+    )
+    if any(term in task_text for term in ("koala", "episode", "youtube")) or is_music_video_task:
         try:
             koalatv_policy = KOALATV_POLICY_FILE.read_text(encoding="utf-8")
         except OSError as exc:
@@ -326,7 +329,7 @@ def build_work_prompt(task_id):
             )
         memory_sources.append(("KOALATV_AUTONOMOUS_OPERATING_POLICY.md", koalatv_policy))
         # Weekly music lyric-video tasks share the same canonical visual contract.
-        if "music" in task_text or "lyric" in task_text or "chart" in task_text:
+        if is_music_video_task:
             try:
                 music_visual_policy = (ROOT / "memory" / "KOALATV_MUSIC_VIDEO_BACKGROUND_STANDARD.md").read_text(encoding="utf-8")
             except OSError as exc:
