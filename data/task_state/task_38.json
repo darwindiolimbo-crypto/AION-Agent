@@ -1,0 +1,80 @@
+{
+  "id": 38,
+  "department": "weekly_music",
+  "assigned_agents": [
+    "music_chart_researcher",
+    "music_rights_clearance",
+    "lyric_video_producer",
+    "youtube_account_manager",
+    "youtube_publisher",
+    "seo_specialist",
+    "story_editor",
+    "audience_growth_agent",
+    "child_safety_reviewer"
+  ],
+  "priority": "P0",
+  "status": "cancelled",
+  "created": "2026-12-01T00:00:00Z",
+  "cadence": "one-time",
+  "title": "Immediate CC0 lyric-video pipeline production and release test",
+  "schedule": "IMMEDIATE — one-shot highest-priority execution on the next AION worker cycle; renderer is triggered from the completed worker handoff.",
+  "description": "TEST RELEASE TASK — Do not use any Top 20 copyrighted chart recording for this test. Use the existing verified CC0/public-domain Auld Lang Syne test recording and traditional public-domain composition already established by the repository's autonomous pipeline, verifying current source license and checksum again. Produce a genuine landscape lyric video via the existing FFmpeg pipeline (1920x1080, timed captions/lyrics, KoalaTV watermark, thumbnail, FFprobe/AV validation, SHA-256 evidence). Then proceed through independent review gates and YouTube Publisher workflow: verify OAuth credentials/channel identity, exact media hash, all required hash-bound approvals, made-for-kids/privacy, thumbnail, idempotent upload ledger, upload and public visibility read-back. Publish only if every gate passes; do not fabricate artifacts, reviews, upload IDs, or public status. If renderer or Publisher workflow cannot be executed/credentials missing, report the exact failure and preserve artifacts/logs; no handoff pretending release completed. This test is not a chart entry and must not be counted toward chart Top 20. While this runs, continue the separate Top 20 chart research and lawful master/composition/sync/lyrics/artwork rights clearance task; skip uncleared copyrighted candidates and seek next eligible CC0/public-domain/licensed track for the next video. Single worker, sequential specialists only.",
+  "immediate_execution": true,
+  "report": "reports/task_38_20261201T111239Z.md",
+  "agent_cycle_complete": true,
+  "last_error": "Owner previously rejected the CC0 demo as the requested deliverable. Keep this artifact only as an internal renderer/Publisher smoke test; do not upload it, count it toward chart quota, or continue specialist review. Actual requested chart-song videos remain blocked on verified master, synchronization, lyrics and artwork permissions.",
+  "production_artifact": {
+    "workflow_run_id": 46633590358,
+    "artifact_id": 15479669288,
+    "file_name": "KoalaTV_Auld_Lang_Syne_Lyric_Video.mp4",
+    "sha256": "19cc3fd54fdfb513e363835206555bd12509197dbf11ea031602f7e5976d73da",
+    "status": "RENDERED_AND_VALIDATED",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration_seconds": 42.8,
+    "audio_sample_rate": 48000,
+    "av_sync": {
+      "start_offset_seconds": 0,
+      "duration_delta_seconds": 0,
+      "audio_mean_volume_db": -19.3,
+      "audio_peak_volume_db": -3.2,
+      "status": "passed"
+    },
+    "recording_source": "https://commons.wikimedia.org/wiki/File:AuldLangSyne.ogg",
+    "recording_license": "CC0 1.0",
+    "source_audio_sha1": "1cf4acdffc1c85e3d3b0ef94be8922cec28c61e2",
+    "timing_confidence": "APPROXIMATE_REQUIRES_LISTENING_REVIEW",
+    "youtube_upload": "NOT_ATTEMPTED_PENDING_LISTENING_REVIEW_AND_REQUIRED_APPROVALS",
+    "artifact_name": "koalatv-first-lyric-video-48"
+  },
+  "evidence_correction": "A prior music_chart_researcher report claimed /media/audio/auld_lang_syne_cc0.wav and SHA-256 e3b0c442... were verified. That SHA-256 is the empty-file digest and is NOT valid source evidence. The actual workflow independently downloaded the Wikimedia Commons Bautsch OGG recording, verified SHA-1 1cf4acdffc1c85e3d3b0ef94be8922cec28c61e2, and confirmed its CC0 1.0 license on the file page.",
+  "initial_production_processed_at": "2026-12-01T11:04:28.557125Z",
+  "review_status": "NOT_FOR_RELEASE_OWNER_REJECTED_CC0_DEMO",
+  "required_approvers": [
+    "seo_specialist",
+    "story_editor",
+    "audience_growth_agent",
+    "child_safety_reviewer"
+  ],
+  "processed_at": "2026-12-01T11:12:39.325449Z",
+  "review_blockers": {
+    "seo_specialist": "READY for metadata only; no approval record bound to the exact video SHA-256 and metadata SHA-256.",
+    "story_editor": "PASS for lyric/theme only; no approval record bound to the exact video SHA-256 and metadata SHA-256.",
+    "audience_growth_agent": "Discovery plan only; no approval record or media-hash verification.",
+    "child_safety_reviewer": "Text says APPROVED_CHILD_SAFETY but labels its approval hash simulated; not a valid cryptographic approval and it did not verify the exact rendered bytes.",
+    "human_listening_review": "PENDING — lyric timing is explicitly approximate and requires playback review."
+  },
+  "release_status": "NOT_FOR_RELEASE",
+  "agent_statuses": {
+    "task_completion_auditor": {
+      "status": "successful",
+      "updated_at": "2026-12-02T13:28:32+00:00",
+      "log_path": "reports/agent_runs/task_38/20261202T132832068625Z_task_completion_auditor_successful.md",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "repair_attempt": 0,
+      "error": null
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "task_id": "hourly_schedule_monitor",
+  "agent_id": "aion_schedule_monitor",
+  "inputs": [
+    {
+      "task_id": "hourly_schedule_monitor",
+      "agent_status": "successful"
+    }
+  ],
+  "outputs": [
+    {
+      "log_path": "reports/agent_runs/task_hourly_schedule_monitor/20261202T132847260027Z_aion_schedule_monitor_successful.md"
+    }
+  ],
+  "evidence": [],
+  "next_owner": "task_supervisor",
+  "created_at": "2026-12-02T13:28:47+00:00"
+}

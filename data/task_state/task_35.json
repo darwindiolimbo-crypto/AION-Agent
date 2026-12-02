@@ -1,0 +1,198 @@
+{
+  "id": 35,
+  "department": "production_quality",
+  "priority": "P0",
+  "status": "review_required",
+  "created": "2026-11-29T09:03:00Z",
+  "assigned_agents": [
+    "brain_memory",
+    "animation_director",
+    "scriptwriter",
+    "prompt_maker",
+    "scene_producer",
+    "voice_music_producer",
+    "producer",
+    "video_editor",
+    "children_animation",
+    "lyric_video_producer",
+    "story_editor",
+    "child_safety_reviewer",
+    "youtube_publisher",
+    "youtube_account_manager",
+    "gemini_monitor",
+    "aion_developer_repair"
+  ],
+  "title": "Global audio/video integrity and final encoded-file QC enforcement",
+  "description": "GLOBAL TASK — Enforce audio/video quality across every active production output. Read canonical operating policy and memory/KOALATV_AUDIO_VIDEO_QC_RUNBOOK.md before all prompt/render/review/publish work. Audit every AION/KoalaTV production department and workflow: animation, Shorts, long-form, music lyric videos, scheduled workflows, retry paths and Publisher. Reproduce and trace distortion from actual source assets and final MP4; do not guess. Implement one shared audio mixer/QC module with separate dialogue/narration, music and SFX stems, 48 kHz processing, speech intelligibility/ducking, measured loudness, clipping/true-peak ceiling, no silence/dropouts/crackle, default final target stereo -16 LUFS or mono -19 LUFS ±1 LU and true peak <= -1.5 dBTP; AAC 192 kb/s 48 kHz. Implement shared final-file validation after final encode: ffprobe, full decode, streams/codecs, dimensions/aspect ratio/fps/duration, audio metrics, clipping/silence, black/frozen-frame diagnostics, A/V start/duration mismatch <=0.20s, SHA256. Validate each exact rendition including actual Shorts output, never the source master instead. Require full human playback/listening evidence by Story Editor and Child Safety Reviewer; automated metrics/AI review alone cannot attest that the file was watched/listened to. Hash-bind all reviews and Publisher approval; invalidate on any rerender or metadata/thumbnail change. Add regression tests for clipped/overshoot audio, silence, missing streams, corrupt video, wrong dimensions/aspect, duration mismatch, and clean sample. Run full tests and real sample render, inspect/listen and attach actual evidence. Free-only, no paid spend, no upload bypass.",
+  "runbook": "memory/KOALATV_AUDIO_VIDEO_QC_RUNBOOK.md",
+  "issue": 18,
+  "pull_request": 19,
+  "agent_statuses": {
+    "task_completion_auditor": {
+      "status": "successful",
+      "updated_at": "2026-12-02T13:28:32+00:00",
+      "log_path": "reports/agent_runs/task_35/20261202T132832068131Z_task_completion_auditor_successful.md",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "repair_attempt": 0,
+      "error": null
+    },
+    "task_supervisor": {
+      "status": "successful",
+      "updated_at": "2026-12-01T20:51:27+00:00",
+      "log_path": "reports/agent_runs/task_35/20261201T205127824675Z_task_supervisor_successful.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null
+    },
+    "brain_memory": {
+      "status": "successful",
+      "updated_at": "2026-12-01T20:50:56+00:00",
+      "log_path": "reports/agent_runs/task_35/20261201T205056369734Z_brain_memory_successful.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null
+    },
+    "animation_director": {
+      "status": "successful",
+      "updated_at": "2026-12-01T20:50:56+00:00",
+      "log_path": "reports/agent_runs/task_35/20261201T205056519858Z_animation_director_successful.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null
+    },
+    "scriptwriter": {
+      "status": "successful",
+      "updated_at": "2026-12-01T20:50:59+00:00",
+      "log_path": "reports/agent_runs/task_35/20261201T205059725467Z_scriptwriter_successful.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null
+    },
+    "prompt_maker": {
+      "status": "successful",
+      "updated_at": "2026-12-01T20:51:03+00:00",
+      "log_path": "reports/agent_runs/task_35/20261201T205103153906Z_prompt_maker_successful.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null
+    },
+    "scene_producer": {
+      "status": "successful",
+      "updated_at": "2026-12-01T20:51:03+00:00",
+      "log_path": "reports/agent_runs/task_35/20261201T205103155825Z_scene_producer_successful.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null
+    },
+    "voice_music_producer": {
+      "status": "successful",
+      "updated_at": "2026-12-01T20:51:05+00:00",
+      "log_path": "reports/agent_runs/task_35/20261201T205105021013Z_voice_music_producer_successful.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null
+    },
+    "producer": {
+      "status": "successful",
+      "updated_at": "2026-12-01T20:51:07+00:00",
+      "log_path": "reports/agent_runs/task_35/20261201T205107910352Z_producer_successful.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null
+    },
+    "video_editor": {
+      "status": "successful",
+      "updated_at": "2026-12-01T20:51:08+00:00",
+      "log_path": "reports/agent_runs/task_35/20261201T205108723322Z_video_editor_successful.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null
+    },
+    "children_animation": {
+      "status": "successful",
+      "updated_at": "2026-12-01T20:51:09+00:00",
+      "log_path": "reports/agent_runs/task_35/20261201T205109081733Z_children_animation_successful.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null
+    },
+    "lyric_video_producer": {
+      "status": "successful",
+      "updated_at": "2026-12-01T20:51:14+00:00",
+      "log_path": "reports/agent_runs/task_35/20261201T205114781711Z_lyric_video_producer_successful.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null
+    },
+    "story_editor": {
+      "status": "successful",
+      "updated_at": "2026-12-01T20:51:14+00:00",
+      "log_path": "reports/agent_runs/task_35/20261201T205114783595Z_story_editor_successful.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null
+    },
+    "child_safety_reviewer": {
+      "status": "successful",
+      "updated_at": "2026-12-01T20:51:14+00:00",
+      "log_path": "reports/agent_runs/task_35/20261201T205114785565Z_child_safety_reviewer_successful.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null
+    },
+    "youtube_publisher": {
+      "status": "successful",
+      "updated_at": "2026-12-01T20:51:17+00:00",
+      "log_path": "reports/agent_runs/task_35/20261201T205117465307Z_youtube_publisher_successful.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null
+    },
+    "youtube_account_manager": {
+      "status": "successful",
+      "updated_at": "2026-12-01T20:51:19+00:00",
+      "log_path": "reports/agent_runs/task_35/20261201T205119110890Z_youtube_account_manager_successful.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null
+    },
+    "gemini_monitor": {
+      "status": "successful",
+      "updated_at": "2026-12-01T20:51:19+00:00",
+      "log_path": "reports/agent_runs/task_35/20261201T205119112851Z_gemini_monitor_successful.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null
+    },
+    "aion_developer_repair": {
+      "status": "successful",
+      "updated_at": "2026-12-01T20:51:21+00:00",
+      "log_path": "reports/agent_runs/task_35/20261201T205121859641Z_aion_developer_repair_successful.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null
+    }
+  },
+  "started_at": "2026-12-01T20:50:53.567831Z",
+  "agent_cycle_complete": true,
+  "processed_at": "2026-12-01T20:51:27.825303Z",
+  "report": "reports/task_35_20261201T205127Z.md"
+}
