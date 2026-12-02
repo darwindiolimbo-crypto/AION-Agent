@@ -92,8 +92,8 @@ def validate_entry(entry, today=None):
             errors.append(f"{field} missing")
     if entry.get("territory") not in EXPECTED:
         errors.append("territory must be philippines or global")
-    if not isinstance(entry.get("rank"), int) or not 1 <= entry["rank"] <= 10:
-        errors.append("rank must be an integer from 1 to 10")
+    if not isinstance(entry.get("rank"), int) or not 1 <= entry["rank"] <= 200:
+        errors.append("rank must be an integer from 1 to 200; replacement ranks beyond the Top 10 are allowed")
     try:
         if date.fromisoformat(str(entry.get("chart_week", ""))) > today:
             errors.append("chart_week cannot be in the future")
