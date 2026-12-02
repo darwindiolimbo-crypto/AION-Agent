@@ -59,6 +59,8 @@ class TaskAssuranceTests(unittest.TestCase):
         block_on_external(task, owner="owner", action="provide approval", reason="missing approval",
                           recheck_at="2026-12-03T00:00:00Z")
         self.assertFalse(task_is_dispatchable(task, datetime(2026,12,2,tzinfo=timezone.utc)))
+        self.assertFalse(task_is_dispatchable(task, datetime(2026,12,3,tzinfo=timezone.utc)))
+        task["external_blocker"]["recheck_requested"] = True
         self.assertTrue(task_is_dispatchable(task, datetime(2026,12,3,tzinfo=timezone.utc)))
 
     def test_awaiting_approval_is_not_dispatchable(self):

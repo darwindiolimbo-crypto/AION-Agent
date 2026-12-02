@@ -36,7 +36,7 @@ def task_is_dispatchable(task, now=None):
     current = now or datetime.now(timezone.utc)
     if current.tzinfo is None:
         raise ValueError("dispatch time must be timezone-aware")
-    if status in ACTIVE:
+    if status in {"pending", "failed"}:
         due = parse_time(task.get("not_before"))
         return due is None and not task.get("not_before") or bool(due and due <= current.astimezone(timezone.utc))
     if status == "blocked_external":
@@ -112,11 +112,18 @@ def verify_evidence_item(item, root):
         return False, "evidence must be an object"
     kind = item.get("kind")
     if kind == "file":
-        path = _safe_file(root, item.get("path", ""))
+        try:
+            path = _safe_file(root, item.get("path", ""))
+        except (TypeError, ValueError, OSError) as exc:
+            return False, f"invalid file path: {exc}"
         if not path.is_file():
             return False, "file does not exist"
         size = path.stat().st_size
-        if size <= 0 or int(item.get("size_bytes", -1)) != size:
+        try:
+            declared_size = int(item.get("size_bytes", -1))
+        except (TypeError, ValueError):
+            declared_size = -1
+        if size <= 0 or declared_size != size:
             return False, "file is empty or byte size does not match"
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
         if not re.fullmatch(r"[0-9a-f]{64}", str(item.get("sha256", ""))) or digest != item["sha256"]:
@@ -130,12 +137,16 @@ def verify_evidence_item(item, root):
             return False, "CI evidence needs a real GitHub Actions run ID and matching URL"
         if item.get("conclusion") != "success":
             return False, "CI run conclusion is not success"
-        if int(item.get("tests_passed", 0)) < 1:
+        try:
+            passed, failed = int(item.get("tests_passed", 0)), int(item.get("tests_failed", 0))
+        except (TypeError, ValueError):
+            return False, "CI test counts must be integers"
+        if passed < 1:
             return False, "CI evidence must report a positive executed-test count"
-        if int(item.get("tests_failed", 0)) != 0:
+        if failed != 0:
             return False, "CI evidence reports failed tests"
         return True, {"kind": kind, "run_id": run_id, "url": url,
-                      "tests_passed": int(item["tests_passed"]), "conclusion": "success"}
+                      "tests_passed": passed, "conclusion": "success"}
     if kind == "youtube_readback":
         video_id = str(item.get("video_id", "")).strip()
         channel_id = str(item.get("channel_id", "")).strip()
