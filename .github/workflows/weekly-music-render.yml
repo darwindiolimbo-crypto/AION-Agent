@@ -223,7 +223,6 @@ jobs:
             production/music_lyric_videos/LATEST_RELEASE_QUEUE_PREPARATION.json
             production/music_lyric_videos/original_release_candidates.json
             production/music_lyric_videos/release_queue.json
-            production/music_lyric_videos/original_release_candidates.json
             production/music_lyric_videos/rendered/
             production/music_lyric_videos/rendered_offline_top10/
             production/music_lyric_videos/assets/
@@ -246,6 +245,10 @@ jobs:
           # commit only the append-only verified upload ledger as the durable
           # receipt record.
           if [ -f production/music_lyric_videos/upload_ledger.json ]; then git add -f production/music_lyric_videos/upload_ledger.json; fi
+          # Persist the pending publisher review queue and its preparation evidence.
+          if [ -f production/music_lyric_videos/release_queue.json ]; then git add -f production/music_lyric_videos/release_queue.json; fi
+          if [ -f production/music_lyric_videos/LATEST_RELEASE_QUEUE_PREPARATION.json ]; then git add -f production/music_lyric_videos/LATEST_RELEASE_QUEUE_PREPARATION.json; fi
+          if [ -f production/music_lyric_videos/original_release_candidates.json ]; then git add -f production/music_lyric_videos/original_release_candidates.json; fi
           if [ -f production/first_lyric_video/upload_ledger.json ]; then git add -f production/first_lyric_video/upload_ledger.json; fi
           if ! git diff --cached --quiet; then
             git commit -m "Save verified YouTube music upload receipts"
