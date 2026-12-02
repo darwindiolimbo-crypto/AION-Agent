@@ -84,7 +84,7 @@ def main():
         "schedule": (
             "Monday 08:30 Asia/Manila (UTC+8): queue the assignment. "
             "Monday 09:30 Asia/Manila (UTC+8): run the dedicated FFmpeg chart renderer. "
-            "The renderer processes only entries that pass independent rights and asset validation."
+            "The renderer processes entries with complete authorized production media; rights remain a separate mandatory release/upload gate."
         ),
         "week_key": week_key,
         "description": DESCRIPTION,
