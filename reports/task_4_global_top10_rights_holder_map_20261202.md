@@ -62,3 +62,32 @@ KoalaTV Licensing
 - Do not source audio by ripping streams, copy lyrics from unlicensed lyric sites, or render/upload any track before rights, assets, human listening review, metadata approval, and release authorization are all complete.
 - Do not create test MP4s or reuse the previously rejected smoke-test artifact.
 - Current production uploads remain zero unless a genuine YouTube API receipt and video ID are recorded.
+
+
+## Verified licensing intake routes found
+
+These are official intake routes for the relevant catalog groups, not confirmation that the organization controls every track or composition share:
+
+- **Universal master recordings:** UMG's official sound-recording licensing request form: https://www.umgsync.com/licensing-requests/. UMG says the request is routed to its licensing team and separately requires publisher permission for the composition. The page lists umpg.licensing@umusic.com for UMPG composition inquiries. Source: https://www.umgsync.com/licensing-requests/
+- **Universal publishing:** umpg.licensing@umusic.com is listed on UMPG's official contact page: https://www.umusicpub.com/licensingInfo.aspx/contact
+- **Sony master recordings:** Sony Music SyncShop request form: https://syncshop.sonymusic.com/requestform/. The form says to obtain a separate publishing licence and that requests outside the US should be routed to the relevant territory. It states a typical review time of 3–6 weeks and that Sony does not grant gratis licences. Source: https://syncshop.sonymusic.com/requestform/
+- **Warner Music Group master recordings:** WMG's official public licence request form: https://www.wmgmusiclicensing.com/WMGML/LicenseRequestPublic.aspx. The form requests the artist, song, project, rights/media, territory, term, use type, music budget, and publishing-clearance status. Source: https://www.wmgmusiclicensing.com/WMGML/LicenseRequestPublic.aspx
+
+**Important routing:** the Warner Chappell Production Music contact page is for its production-music library, not proof of the correct administrator for a commercial chart song. For Warner Chappell composition shares, identify the actual publisher administrator and use its music-publishing sync licensing channel; do not send a request to the production-music library contact as a substitute.
+
+## Individualized request subjects
+
+Use the following subjects with the applicable master and publisher intake routes; send separate requests for master and composition rights where the recipient does not control both:
+
+1. KoalaTV — worldwide monetized lyric-video licence inquiry: "BbY WOW" — KAROL G, Judeline & rusowsky
+2. KoalaTV — worldwide monetized lyric-video licence inquiry: "Stop The Wedding!" — Ashe
+3. KoalaTV — worldwide monetized lyric-video licence inquiry: "Housewife" — Tate McRae
+4. KoalaTV — worldwide monetized lyric-video licence inquiry: "Last Christmas" — Wham!
+5. KoalaTV — worldwide monetized lyric-video licence inquiry: "All I Want For Christmas Is You" — Mariah Carey
+6. KoalaTV — worldwide monetized lyric-video licence inquiry: "Nicole Kidman" — ADELA
+7. KoalaTV — worldwide monetized lyric-video licence inquiry: "Babydoll" — Jamie Miller
+8. KoalaTV — worldwide monetized lyric-video licence inquiry: "Ain't In LA" — ADELA
+9. KoalaTV — worldwide monetized lyric-video licence inquiry: "The Cure" — Olivia Rodrigo
+10. KoalaTV — worldwide monetized lyric-video licence inquiry: "Choosin' Texas" — Ella Langley
+
+No form has been submitted and no email has been sent. Submission requires complete licensee identity/contact, project details, requested term, and a realistic music budget/fee proposal. The user has not authorized any paid licence commitment; therefore this investigation does not accept fees, submit offers, or bind KoalaTV.
