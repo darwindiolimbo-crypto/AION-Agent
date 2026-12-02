@@ -274,7 +274,7 @@ def main() -> int:
                 "artwork_sha256": sha256(artwork),
                 "evidence_file": str(evidence.relative_to(ROOT)),
             }
-            evidence.write_text(json.dumps({
+            evidence_payload = {
                 "creative_work": entry["creative_work"],
                 "chart_reference": {
                     "territory": entry.get("territory"), "rank": entry.get("rank"),
@@ -283,7 +283,18 @@ def main() -> int:
                     "artist": entry.get("artist"), "title": entry.get("title"),
                 },
                 "generation": record,
-            }, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            }
+            if evidence.exists():
+                existing = json.loads(evidence.read_text(encoding="utf-8"))
+                old_generation = existing.get("generation", {})
+                for key in ("audio_sha256", "lrc_sha256", "srt_sha256", "artwork_sha256"):
+                    if old_generation.get(key) != record.get(key):
+                        raise RuntimeError("Existing original-media evidence differs; preserving it for manual reconciliation.")
+                if existing.get("creative_work") != evidence_payload["creative_work"]:
+                    raise RuntimeError("Existing original creative metadata differs; preserving it for manual reconciliation.")
+                record = old_generation
+            else:
+                evidence.write_text(json.dumps(evidence_payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             entry["original_media_generation"] = record
             generated.append({"territory": entry["territory"], "rank": entry["rank"],
                               "creative_title": title, "audio": str(audio.relative_to(ROOT)),
