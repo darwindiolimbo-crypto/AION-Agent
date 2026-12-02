@@ -144,15 +144,18 @@ def validate_entry(entry, today=None, include_rights=True):
                     if gif.format != "GIF":
                         raise ValueError("background file is not encoded as GIF")
                     frame_count = int(getattr(gif, "n_frames", 1))
+                    width, height = gif.size
                     total_duration_ms = 0
                     for frame_index in range(frame_count):
                         gif.seek(frame_index)
                         gif.convert("RGB").load()
                         total_duration_ms += int(gif.info.get("duration", 0))
+                if width < 640 or height < 360 or not 1.6 <= (width / height) <= 1.9:
+                    errors.append("background: GIF must be at least 640x360 and landscape 16:9-safe")
                 if frame_count <= 1:
                     errors.append("background: must be an animated GIF with more than one frame")
-                if total_duration_ms <= 0:
-                    errors.append("background: total GIF animation duration must be positive")
+                if total_duration_ms < 1000:
+                    errors.append("background: GIF animation must contain at least 1 second of decoded motion")
                 declared_frames = generation.get("frame_count")
                 if not isinstance(declared_frames, int) or declared_frames != frame_count:
                     errors.append("background: declared frame_count does not match GIF")
