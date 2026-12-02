@@ -88,7 +88,7 @@ def validate_entry(entry, today=None, include_rights=True):
     errors = []
     if not isinstance(entry, dict):
         return ["entry must be an object"]
-    for field in ("artist", "title", "chart_week", "source_url"):
+    for field in ("artist", "title", "chart", "chart_week", "source_url"):
         if not str(entry.get(field, "")).strip():
             errors.append(f"{field} missing")
     if entry.get("territory") not in EXPECTED:
