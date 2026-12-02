@@ -152,6 +152,26 @@ def get_message(message_id):
     return dict(row) if row else None
 
 
+def claim_message(message_id, recipient):
+    """Atomically claim a queued inbox message for one consumer."""
+    recipient = _identifier(recipient, "recipient")
+    with _database() as db:
+        cursor = db.execute("""
+            UPDATE messages SET status='processing', delivered_at=?
+            WHERE message_id=? AND recipient=? AND status='queued'
+        """, (_now(), str(message_id), recipient))
+        return cursor.rowcount == 1
+
+
+def mark_failed(message_id):
+    with _database() as db:
+        cursor = db.execute(
+            "UPDATE messages SET status='failed' WHERE message_id=? AND status='processing'",
+            (str(message_id),),
+        )
+        return cursor.rowcount == 1
+
+
 def mark_delivered(message_id):
     with _database() as db:
         cursor = db.execute("""
@@ -166,7 +186,7 @@ def acknowledge_message(message_id, agent_id):
     with _database() as db:
         cursor = db.execute("""
             UPDATE messages SET status='acknowledged', acknowledged_at=?
-            WHERE message_id=? AND recipient=? AND status IN ('queued','delivered')
+            WHERE message_id=? AND recipient=? AND status IN ('queued','delivered','processing')
         """, (_now(), str(message_id), agent_id))
         return cursor.rowcount == 1
 
