@@ -20,6 +20,17 @@ from modules.communication.store import (
 )
 
 
+def call_gemini(prompt):
+    """Invoke the configured free-tier Gemini provider under a cross-process lock."""
+    GEMINI_LOCK.parent.mkdir(parents=True, exist_ok=True)
+    with GEMINI_LOCK.open("a+", encoding="utf-8") as lock_handle:
+        fcntl.flock(lock_handle.fileno(), fcntl.LOCK_EX)
+        try:
+            return ask_with_metadata(prompt, provider="gemini", history=[])
+        finally:
+            fcntl.flock(lock_handle.fileno(), fcntl.LOCK_UN)
+
+
 def process_gemini_request(message_id):
     """Claim one Gemini inbox message, call the Gemini provider, and persist its reply."""
     from modules.communication.store import get_message
@@ -49,16 +60,7 @@ def process_gemini_request(message_id):
         "ROUTED MESSAGE BODY:\n" + str(request.get("body", ""))[:18000]
     )
     try:
-        GEMINI_LOCK.parent.mkdir(parents=True, exist_ok=True)
-        with GEMINI_LOCK.open("a+", encoding="utf-8") as lock_handle:
-            # Serialize explicit Gemini requests across Workplace/worker processes
-            # to reduce free-tier concurrency bursts; never spin-retry provider 429s.
-            fcntl.flock(lock_handle.fileno(), fcntl.LOCK_EX)
-            try:
-                receipt = ask_with_metadata(prompt, provider="gemini", history=[])
-            finally:
-                fcntl.flock(lock_handle.fileno(), fcntl.LOCK_UN)
-        answer = str(receipt.get("text", "")).strip()
+        # The shared lock reduces free-tier concurrency bursts; 429s are not retried.\n        receipt = call_gemini(prompt)\n        answer = str(receipt.get("text", "")).strip()
         actual_provider = str(receipt.get("provider") or "").casefold()
         if not answer or actual_provider != "gemini":
             raise RuntimeError("Gemini returned an empty answer or a non-Gemini provider.")
