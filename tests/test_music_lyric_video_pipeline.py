@@ -70,7 +70,7 @@ class MusicLyricPipelineTests(unittest.TestCase):
             dict(base, territory="global", rank=12, artist="ADÉLA", title="Aint In LA!"),
         ]
         result = pipeline.validate_manifest({"entries": entries}, today=date(2026, 12, 2))
-        self.assertTrue(any("duplicate recording within philippines chart" in error for item in result for error in item["errors"]))
+        self.assertTrue(any("duplicate recording within global chart" in error for item in result for error in item["errors"]))
 
     def test_entry_blocks_missing_permissions_and_assets(self):
         entry = {
