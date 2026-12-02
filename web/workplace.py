@@ -144,6 +144,21 @@ class ApprovalDecision(BaseModel):
     decision: str = Field(pattern="^(approved|rejected)$")
     note: str = Field(default="", max_length=2000)
 
+class CommunicationMessageCreate(BaseModel):
+    recipient: str = Field(min_length=1, max_length=128, pattern="^[A-Za-z0-9_.:@*-]+$")
+    body: str = Field(min_length=1, max_length=20000)
+    task_id: Optional[str] = Field(default=None, max_length=128)
+    message_type: str = Field(default="message", max_length=64, pattern="^[A-Za-z0-9_.:@*-]+$")
+    subject: str = Field(default="", max_length=240)
+    metadata: dict = Field(default_factory=dict)
+    correlation_id: Optional[str] = Field(default=None, max_length=128)
+    reply_to: Optional[str] = Field(default=None, max_length=128)
+    idempotency_key: Optional[str] = Field(default=None, max_length=128)
+
+
+class CommunicationAcknowledge(BaseModel):
+    agent_id: str = Field(min_length=1, max_length=128, pattern="^[A-Za-z0-9_.:@*-]+$")
+
 
 @app.get("/", response_class=HTMLResponse)
 def workplace_home(_: str = Depends(require_auth)):
@@ -641,6 +656,70 @@ def create_memory(payload: MemoryCreate, _: str = Depends(require_auth)):
     except ValueError as error:
         raise HTTPException(400, str(error))
     return {"saved": True, "memory": item}
+
+
+
+@app.post("/api/communications/messages", status_code=201)
+def api_communication_send(payload: CommunicationMessageCreate, _: str = Depends(require_auth)):
+    """Queue an authenticated operator message for an agent, Gemini or broadcast inbox."""
+    from modules.communication.store import send_message
+    try:
+        return send_message(
+            sender="workplace_operator", recipient=payload.recipient, body=payload.body,
+            task_id=payload.task_id, message_type=payload.message_type,
+            subject=payload.subject, metadata=payload.metadata,
+            correlation_id=payload.correlation_id, reply_to=payload.reply_to,
+            idempotency_key=payload.idempotency_key,
+        )
+    except ValueError as error:
+        raise HTTPException(400, str(error))
+
+
+@app.get("/api/communications/inbox/{agent_id}")
+def api_communication_inbox(agent_id: str, status_filter: Optional[str] = None,
+                            limit: int = 100, _: str = Depends(require_auth)):
+    """Read one inbox; queued messages become delivered when returned."""
+    import re
+    from modules.communication.store import list_messages, mark_delivered
+    if not re.fullmatch(r"[A-Za-z0-9_.:@*-]{1,128}", agent_id):
+        raise HTTPException(400, "Invalid agent inbox identifier.")
+    if status_filter not in {None, "queued", "delivered", "acknowledged"}:
+        raise HTTPException(400, "Invalid communication status filter.")
+    limit = max(1, min(int(limit), 250))
+    messages = list_messages(recipient=agent_id, status=status_filter, limit=limit)
+    if agent_id != "broadcast":
+        messages += list_messages(recipient="broadcast", status=status_filter, limit=limit)
+    unique = {item["message_id"]: item for item in messages}
+    result = sorted(unique.values(), key=lambda item: item["created_at"], reverse=True)[:limit]
+    for item in result:
+        if item["status"] == "queued":
+            mark_delivered(item["message_id"])
+            item["status"] = "delivered"
+            item["delivered_at"] = now()
+    return {"agent_id": agent_id, "count": len(result), "messages": result}
+
+
+@app.get("/api/communications/messages")
+def api_communication_messages(task_id: Optional[str] = None,
+                               correlation_id: Optional[str] = None,
+                               limit: int = 100, _: str = Depends(require_auth)):
+    from modules.communication.store import list_messages
+    messages = list_messages(task_id=task_id, limit=max(1, min(int(limit), 250)))
+    if correlation_id:
+        messages = [item for item in messages if item["correlation_id"] == correlation_id]
+    return {"count": len(messages), "messages": messages}
+
+
+@app.post("/api/communications/messages/{message_id}/ack")
+def api_communication_ack(message_id: str, payload: CommunicationAcknowledge,
+                          _: str = Depends(require_auth)):
+    from modules.communication.store import acknowledge_message, get_message
+    message = get_message(message_id)
+    if not message:
+        raise HTTPException(404, "Communication message not found.")
+    if not acknowledge_message(message_id, payload.agent_id):
+        raise HTTPException(409, "Message is not awaiting acknowledgement for that recipient.")
+    return {"acknowledged": True, "message_id": message_id, "agent_id": payload.agent_id}
 
 
 @app.get("/api/health")
