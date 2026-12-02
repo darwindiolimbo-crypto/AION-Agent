@@ -1151,7 +1151,7 @@ SAFETY:
 
 
 
-def _persist_specialist_communications(task, agent_id, output):
+def _persist_specialist_communications(task, agent_id, output, provider=None):
     """Persist the explicit Gemini exchange and any explicitly addressed peer request."""
     import re
     from modules.communication.store import send_message
@@ -1194,11 +1194,16 @@ def _persist_specialist_communications(task, agent_id, output):
             idempotency_key=correlation + "-request",
         ))
     if response:
+        actual_provider = re.sub(r"[^A-Za-z0-9_.:@*-]", "_", str(provider or "unverified_provider"))[:128]
+        is_gemini = actual_provider.casefold() == "gemini"
         created.append(send_message(
-            sender="gemini", recipient=str(agent_id), task_id=task_id,
-            message_type="gemini_response", subject="Gemini Brain response",
+            sender="gemini" if is_gemini else actual_provider,
+            recipient=str(agent_id), task_id=task_id,
+            message_type="gemini_response" if is_gemini else "brain_provider_response",
+            subject="Gemini Brain response" if is_gemini else "Brain provider response (not Gemini)",
             body=response, correlation_id=correlation,
             idempotency_key=correlation + "-response",
+            metadata={"provider": actual_provider, "gemini_verified": is_gemini},
         ))
     # Peer requests are only routed when the specialist explicitly names a recipient.
     peer = re.search(r"(?im)^\s*PEER_HANDOFF_TO\s*:\s*([A-Za-z0-9_.-]{1,100})\s*$", decision)
@@ -1316,7 +1321,7 @@ def process_independent_task_team(task, description, growth_team_context=""):
                 output = str(receipt.get("text", "")).strip()
                 if not output:
                     raise RuntimeError(agent_id + " returned an empty specialist result")
-                communication_ids = _persist_specialist_communications(task, agent_id, output)
+                communication_ids = _persist_specialist_communications(task, agent_id, output, provider=receipt.get('provider'))
                 run_status = _agent_result_status(agent_id, output)
                 if run_status == "failed":
                     raise RuntimeError("specialist output explicitly reported BLOCKED/FAILED; repair requested")
