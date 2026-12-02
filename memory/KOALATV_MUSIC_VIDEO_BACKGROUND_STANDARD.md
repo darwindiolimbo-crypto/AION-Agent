@@ -30,6 +30,7 @@ Each entry must include:
 - `background_generation.generated_at`: timestamp.
 - `background_generation.prompt`: complete prompt sent to Gemini.
 - `background_generation.visual_relevance`: concise explanation of how the imagery reflects this song's verified mood/themes/metadata.
+- `background_generation.response_evidence`: durable reference to the actual Gemini response or generated-file handoff/artifact.
 - `background_generation.frame_count`: actual frame count, greater than one.
 - `background_generation.sha256`: SHA-256 of the exact GIF file.
 - `background_generation.status`: `GENERATED_AND_VERIFIED` only after file/frame/decode checks pass.
