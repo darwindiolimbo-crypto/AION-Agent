@@ -1267,10 +1267,15 @@ def process_independent_task_team(task, description, growth_team_context=""):
     for agent_id in selected:
         role_memory = memory_context(agent_id + " " + description, limit=4)
         handoff = build_handoff_context(task, agent_id)
+        selected_skill_ids = select_skills(task, agent_id, task.get("department", ""))
+        task.setdefault("skill_usage", {})[agent_id] = {
+            "selected": selected_skill_ids,
+            "selected_at": iso_utc(utc_now()),
+        }
         skill_context = render_skill_context(task, agent_id, task.get("department", ""))
         communication_context = message_context(task_id=task.get("id"), recipient=agent_id, limit=12)
         specialist_prompts[agent_id] = (
-            "SELECTED AION SKILLS: " + ", ".join(select_skills(task, agent_id, task.get("department", ""))) + "\\n\\n"
+            "SELECTED AION SKILLS: " + ", ".join(selected_skill_ids) + "\\n\\n"
             + skill_context + "\\n\\n"
             + "PERSISTED COMMUNICATION INBOX:\\n" + communication_context + "\\n\\n"
             GLOBAL_AGENT_OPERATING_RULES + "\n\n"
