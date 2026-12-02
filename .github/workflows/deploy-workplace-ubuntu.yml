@@ -1,0 +1,120 @@
+name: Deploy AION Workplace (Ubuntu)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aion-workplace-ubuntu-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Validate Ubuntu host and access configuration
+        env:
+          SSH_HOST: ${{ secrets.AION_WORKPLACE_SSH_HOST }}
+          SSH_USER: ${{ secrets.AION_WORKPLACE_SSH_USER }}
+          SSH_KEY: ${{ secrets.AION_WORKPLACE_SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.AION_WORKPLACE_SSH_KNOWN_HOSTS }}
+          WEB_USER: ${{ secrets.AION_WEB_USERNAME }}
+          WEB_PASSWORD: ${{ secrets.AION_WEB_PASSWORD }}
+          PUBLIC_URL: ${{ secrets.AION_WORKPLACE_PUBLIC_URL }}
+        run: |
+          set -euo pipefail
+          missing=()
+          for name in SSH_HOST SSH_USER SSH_KEY SSH_KNOWN_HOSTS WEB_USER WEB_PASSWORD PUBLIC_URL; do
+            if [[ -z "${!name:-}" ]]; then missing+=("$name"); fi
+          done
+          if (( ${#missing[@]} )); then
+            echo "::error::Ubuntu Workplace deployment is not configured. Missing GitHub Actions secrets: ${missing[*]}"
+            exit 1
+          fi
+          case "$PUBLIC_URL" in https://*) ;; *) echo "::error::AION_WORKPLACE_PUBLIC_URL must be an HTTPS URL"; exit 1;; esac
+
+      - name: Configure verified SSH access
+        env:
+          SSH_KEY: ${{ secrets.AION_WORKPLACE_SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.AION_WORKPLACE_SSH_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" | tr -d '\r' > ~/.ssh/aion_workplace
+          chmod 600 ~/.ssh/aion_workplace
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+          {
+            echo "Host aion-workplace"
+            echo "  HostName ${{ secrets.AION_WORKPLACE_SSH_HOST }}"
+            echo "  User ${{ secrets.AION_WORKPLACE_SSH_USER }}"
+            echo "  Port ${{ secrets.AION_WORKPLACE_SSH_PORT || '22' }}"
+            echo "  IdentityFile ~/.ssh/aion_workplace"
+            echo "  IdentitiesOnly yes"
+            echo "  StrictHostKeyChecking yes"
+            echo "  UserKnownHostsFile ~/.ssh/known_hosts"
+          } >> ~/.ssh/config
+          chmod 600 ~/.ssh/config
+          ssh -o BatchMode=yes aion-workplace 'test "$(uname -s)" = Linux && . /etc/os-release && test "$ID" = ubuntu && printf "Ubuntu host reachable: %s\n" "$PRETTY_NAME"'
+
+      - name: Install private Workplace credentials on host
+        env:
+          WEB_USER: ${{ secrets.AION_WEB_USERNAME }}
+          WEB_PASSWORD: ${{ secrets.AION_WEB_PASSWORD }}
+          TUNNEL_TOKEN: ${{ secrets.AION_CLOUDFLARED_TUNNEL_TOKEN }}
+        run: |
+          set -euo pipefail
+          AUTH_B64="$(printf 'AION_WEB_USERNAME=%q\nAION_WEB_PASSWORD=%q\n' "$WEB_USER" "$WEB_PASSWORD" | base64 -w0)"
+          ssh aion-workplace "umask 077; mkdir -p \"\$HOME/aion-runtime\"; printf '%s' '$AUTH_B64' | base64 -d > \"\$HOME/aion-runtime/workplace-auth.env\"; chmod 600 \"\$HOME/aion-runtime/workplace-auth.env\""
+          if [[ -n "$TUNNEL_TOKEN" ]]; then
+            TOKEN_B64="$(printf '%s' "$TUNNEL_TOKEN" | base64 -w0)"
+            ssh aion-workplace "umask 077; printf '%s' '$TOKEN_B64' | base64 -d > \"\$HOME/aion-runtime/cloudflared-tunnel-token\"; chmod 600 \"\$HOME/aion-runtime/cloudflared-tunnel-token\""
+          fi
+
+      - name: Transfer immutable source release to Ubuntu
+        env:
+          RELEASE_ID: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          ssh aion-workplace "mkdir -p \"\$HOME/AION-Agent/releases/$RELEASE_ID\""
+          tar --exclude=.git --exclude='__pycache__' --exclude='*.pyc' -czf - . |
+            ssh aion-workplace "tar -xzf - -C \"\$HOME/AION-Agent/releases/$RELEASE_ID\""
+
+      - name: Activate persistent Workplace service
+        env:
+          RELEASE_ID: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          ssh aion-workplace "set -euo pipefail; set -a; . \"\$HOME/aion-runtime/workplace-auth.env\"; set +a; AION_RELEASE_ID='$RELEASE_ID' bash \"\$HOME/AION-Agent/releases/$RELEASE_ID/scripts/deploy_workplace_ubuntu.sh\""
+
+      - name: Verify public HTTPS Workplace endpoint
+        env:
+          WEB_USER: ${{ secrets.AION_WEB_USERNAME }}
+          WEB_PASSWORD: ${{ secrets.AION_WEB_PASSWORD }}
+          PUBLIC_URL: ${{ secrets.AION_WORKPLACE_PUBLIC_URL }}
+        run: |
+          set -euo pipefail
+          curl --silent --show-error --fail --retry 8 --retry-delay 5 --retry-all-errors \
+            --user "$WEB_USER:$WEB_PASSWORD" \
+            "$PUBLIC_URL/api/status" -o /tmp/aion-workplace-status.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          status = json.loads(Path("/tmp/aion-workplace-status.json").read_text())
+          if status.get("agent") != "AION" or status.get("workplace") != "online":
+              raise SystemExit("Public endpoint responded but did not identify the AION Workplace service.")
+          print("Verified public HTTPS AION Workplace endpoint.")
+          print("Agent:", status["agent"])
+          print("Task total:", status.get("task_total", "unknown"))
+          PY
