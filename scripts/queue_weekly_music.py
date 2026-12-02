@@ -33,7 +33,7 @@ DESCRIPTION = (
     "the entry's background_generation manifest object. Verify GIF format, multiple "
     "frames, all-frame decode, animation duration, 16:9 composition and song-specific "
     "visual relevance. "
-    "Discover and retrieve only authorized audio and lyrics/captions; generate timed "
+    "The producer must discover and retrieve authorized audio, timed lyrics/captions and one Gemini GIF per track. Generate timed "
     "LRC/SRT and validate them against the exact audio. Update the weekly manifest with "
     "real asset paths and evidence. The offline FFmpeg renderer on GitHub-hosted Actions "
     "must use the actual animated GIF as a looping video background and combine it with "
