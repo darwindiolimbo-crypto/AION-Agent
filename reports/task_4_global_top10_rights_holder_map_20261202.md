@@ -91,3 +91,22 @@ Use the following subjects with the applicable master and publisher intake route
 10. KoalaTV — worldwide monetized lyric-video licence inquiry: "Choosin' Texas" — Ella Langley
 
 No form has been submitted and no email has been sent. Submission requires complete licensee identity/contact, project details, requested term, and a realistic music budget/fee proposal. The user has not authorized any paid licence commitment; therefore this investigation does not accept fees, submit offers, or bind KoalaTV.
+
+
+## Licensee identity supplied by owner — 2026-12-02
+
+The owner supplied **KoalaTV** as the intended licensee / channel name.
+
+Use these values in draft applications:
+- Licensee / production name: **KoalaTV**
+- Project / production: **KoalaTV — Billboard Global 200 Top 10 Lyric Video Series (2026-11-28 chart week)**
+- Intended media: **Internet / YouTube**
+- Intended use: **Full-length audiovisual lyric video with synchronized on-screen lyrics; monetized; worldwide**
+- Territory requested: **Worldwide**
+- Term: **Request quote for 1 year and perpetual availability as separate options; do not accept either without owner approval.**
+
+**Identity limitation:** KoalaTV is recorded as the brand/channel name supplied by the owner. It has not been established whether KoalaTV is a registered company or the legal person/entity that will sign the licence and pay invoices. UMG's form requires an individual's name, country, phone and email, while Sony specifically asks for the product company/entity that will pay and appear on the invoice. Do not invent those details or submit the form with fabricated contact or billing information.
+
+**Budget limitation:** UMG and WMG forms request a music budget / fee offer, and Sony says it does not grant gratis requests. No budget has been authorized. Leave all fee/budget fields unsubmitted until the owner sets a cap or approves a quote; do not offer an amount or accept a licence fee on the owner's behalf.
+
+This completes the brand-name field for draft preparation only. It does not constitute an application submission, legal entity verification, rights grant, or authority to incur licensing costs.
