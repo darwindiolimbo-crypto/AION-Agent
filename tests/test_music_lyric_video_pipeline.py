@@ -67,7 +67,7 @@ class MusicLyricPipelineTests(unittest.TestCase):
         }
         entries = [
             dict(base, territory="global", rank=1, artist="ADELA", title="Ain't In LA"),
-            dict(base, territory="philippines", rank=12, artist="ADÉLA", title="Aint In LA!"),
+            dict(base, territory="global", rank=12, artist="ADÉLA", title="Aint In LA!"),
         ]
         result = pipeline.validate_manifest({"entries": entries}, today=date(2026, 12, 2))
         self.assertTrue(any("duplicate recording within philippines chart" in error for item in result for error in item["errors"]))
