@@ -128,3 +128,57 @@ Video production alignment:
 `/task-run VID-QUEUE --scope="Produce and upload scheduled videos on time" --owner=aion --peers=script_agent,editor_agent,qa_agent` — Inspect existing artifacts/logs first; resolve eligible production and QA work immediately; log exact upload, rights, approval, or permission blockers; keep independent items moving; never count demos or substitutes as the requested production deliverable.
 
 **Implementation caveat:** This document establishes the canonical protocol and templates. Do not claim each command is executable until its parser/handler, dispatch integration, persistence, and verification behavior have been tested in the repository.
+
+
+
+## Strict media-production contract — Gemini, generation, editing, and proof (2026-12-02)
+
+This contract applies to every AION agent, department, supervisor, recovery worker, and workflow that creates or edits video. It overrides any weaker prompt or task description.
+
+### 1. Gemini's role and truthful invocation
+- Gemini is the designated free-first reasoning brain. Use it to develop the creative brief, script, storyboard, shot list, scene prompts, continuity rules, subtitle plan, edit decision list, metadata draft, and diagnostic/QA second opinions.
+- Record the real Gemini provider/model/request receipt when a call is made. If Gemini is unavailable, record the exact error and do not fabricate a consultation or substitute an agent's own reasoning as a Gemini result.
+- Gemini text output is a plan or creative instruction, never a video, image, audio recording, rendered project, review, or release approval.
+- Video generation is a separate stage. Veo/Gemini video-generation endpoints are not assumed free; do not call a billable endpoint unless a free quota is confirmed or the owner has explicitly approved a spend cap. AION's default is no paid generation.
+
+### 2. Required end-to-end stages
+1. Inspect canonical memory, task, prior artifacts, story/character continuity, rights, provider health, and previous failed attempts.
+2. Gemini produces a structured production brief: objective, audience, duration, aspect ratio, scene-by-scene shots, camera/motion, dialogue, audio stems, captions, asset provenance, negative prompts, and acceptance criteria.
+3. Generate real scene assets using a verified available backend: approved free quota, owner-controlled ComfyUI/GPU with a commercially compatible model licence, or an explicitly approved online provider. Save each asset, source/model/version, prompt, job ID, dimensions/duration, licence evidence, and SHA-256.
+4. Assemble a real timeline in the configured editor. Preferred autonomous route is a documented timeline/render API (for example, an approved WeVideo Video Creation API account) or the existing FFmpeg renderer. A browser-only editor such as Clipchamp is a human-session handoff unless a supported authenticated automation/API is actually available. AION must never claim it controlled the browser, saved an editor project, or exported an MP4 without a real session/action receipt and resulting file.
+5. Export the exact final MP4 and thumbnail. Verify file existence, nonzero size, SHA-256, codecs, dimensions, frame rate, duration, audio stream, decode integrity, A/V sync, subtitle timing, watermark, and complete playback/listening evidence.
+6. Obtain required independent, hash-bound reviews and rights/release approvals. Any change to media, thumbnail, captions, or metadata invalidates affected approvals and requires re-review.
+7. Publisher rechecks the exact approved hashes and permissions, uploads once using authorized YouTube credentials, and verifies the returned video ID, URL, channel identity, visibility, and timestamp.
+
+### 3. Hard status vocabulary
+- PLAN_READY: brief/prompt/timeline instructions exist; no generated media is implied.
+- ASSET_GENERATED: actual nonempty asset file exists and has a recorded SHA-256 and generation receipt.
+- EDIT_PROJECT_CREATED: actual editor project/timeline file or server-side timeline job exists; not an export.
+- RENDERED_UNVERIFIED: actual MP4 exists but full technical and playback checks are incomplete.
+- RENDERED_QA_PASSED: exact MP4 and thumbnail hashes passed technical checks and required human playback/listening evidence is attached.
+- APPROVED: all required independent reviewers approved those exact hashes and release metadata.
+- UPLOADED_UNVERIFIED: YouTube returned a video ID, but channel/visibility readback is incomplete.
+- PUBLIC_VERIFIED: YouTube readback confirms the exact video is public on the intended channel.
+- BLOCKED_* or REJECTED: preserve the precise gate/error and exact next action.
+
+An agent execution status of SUCCESSFUL means only that the agent call/report was saved. It is never proof that a production deliverable exists or that a task is complete. Supervisors must not translate a successful report into successful production.
+
+### 4. Non-negotiable integrity rules
+- No fictional asset paths, fake job IDs, invented source/licence evidence, fabricated review records, estimated upload receipts, or claims based only on a prompt/report.
+- A plan, storyboard, handoff package, project brief, empty folder, placeholder, test render, or smoke-test MP4 does not count as the requested production video.
+- Do not create, upload, or reuse rejected smoke-test media as production. Do not generate duplicate videos to inflate counts.
+- Work independently per item. One failed scene, unavailable provider, uncleared song, or missing credential must not stop unrelated eligible items; record and continue.
+- Rights are checked independently for recording/master, composition/synchronization, lyrics, artwork, fonts, footage, voices, and model/assets as applicable. No public release while any required permission is missing or ambiguous.
+- Human listening/watching is a human-only gate. AI may assist review but cannot impersonate a human reviewer or self-approve its own output.
+- Do not sign in as the owner, defeat MFA/CAPTCHA, scrape private credentials, bypass editor terms, or store session cookies/tokens in repository files.
+- Free-first is mandatory. No paid generation, stock, editor export, subscription, or API charge without explicit owner authorization and a stated cap.
+- Never ask the owner to perform routine research, scripting, asset discovery, rendering, or editing that AION can perform with available authorized tools. If an online editor requires the owner's authenticated browser, finish all preparatory work and present the exact handoff package and remaining action honestly.
+
+### 5. Video editor integration decision
+- Keep scripts/ai_video_generator.py as the ComfyUI visual-asset adapter; it is not a complete editor or publisher.
+- Keep scripts/build_clipchamp_handoff.py labelled as a package builder only. It does not log into Clipchamp, edit a timeline, or export video.
+- For unattended online rendering, integrate only a documented timeline API after verifying account access, current pricing/quota, terms, supported media operations, and a successful non-production capability check. WeVideo's Video Creation API is one candidate; it is a server-to-server renderer, not a browser editor UI. Do not assume it is free.
+- If no authorized online-editor API is available, assemble with AION's existing FFmpeg pipeline and retain a portable edit decision list/project handoff. Never block valid production solely because Clipchamp is unavailable.
+
+### 6. Required report fields
+Every video task report must include task_id, item_id, stage, status, provider, model_or_editor, request_or_job_id, source_asset_refs, artifact_paths, sha256, rights_evidence_refs, technical_qc, full_playback_review, reviewer_hashes, upload_receipt, visibility_readback, blockers, and next_action. Use explicit null/NOT_AVAILABLE values rather than inventing missing evidence.
