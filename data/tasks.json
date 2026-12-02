@@ -41,12 +41,12 @@
     ],
     "schedule": "IMMEDIATE CATCH-UP — 2026-12-02, Asia/Manila. Process Top 10 Philippines Hot 100 and Top 10 Billboard Global 200 now, sequentially, one specialist at a time. Replace cross-chart duplicates and rights-blocked candidates with next unreviewed ranks. No waiting for the weekly schedule.",
     "description": "OWNER DIRECTIVE — IMMEDIATE TOP 10 LOCAL + TOP 10 INTERNATIONAL VIDEO PRODUCTION AND RELEASE.\n\nGOAL: Produce and publish up to 20 DISTINCT, lawful, full-length landscape lyric videos for the current chart week: Top 10 Billboard Philippines Hot 100 and Top 10 Billboard Global 200. Re-verify each rank, title, artist, chart week and official source URL immediately before work. The current manifest has 20 chart slots but only 18 distinct artist/title pairs. Do not upload duplicates. Preserve both chart placements as metadata where one track appears in both charts, then research the next unreviewed ranks (11 onward) to replace duplicates and blocked entries until 20 distinct eligible tracks are found or the chart list is exhausted.\n\nEXECUTION: Work immediately; no smoke tests, placeholder videos, synthetic upload receipts or test releases. One active worker; process specialists sequentially. Rights Clearance must independently verify the master recording and composition, lyrics/synchronization, artwork, derivative-edit permission, monetization, territories and term. Accept only written or platform-native licences whose exact terms permit this YouTube lyric-video format and intended monetization. Chart position, streaming access, public lyric pages, Content ID claims or public availability are not licences. Keep unlicensed candidates BLOCKED_RIGHTS_PENDING_LICENSE or PENDING_RIGHTS_AUDIT and continue to the next candidate; never rip streams, use unauthorized covers, alter audio to evade Content ID or bypass review.\n\nASSETS + RENDER: Agents obtain only lawfully licensed audio, timed lyrics/LRC/SRT and artwork, with source URLs, licence evidence and checksums. Render each cleared candidate as a separate 1920x1080 landscape 16:9 lyric video using the existing FFmpeg chart renderer (not Shorts), with visible © KoalaTV 2026 throughout, timed captions, a 1280x720 thumbnail, complete FFprobe/full-decode/audio-video QA and SHA-256 evidence. Do not use the AI video generator as a music-rights workaround. Never render an entry until all required source assets and permissions are present.\n\nRELEASE: Publisher alone uploads to the verified KoalaTV channel after exact-file hash-bound reviews, all four required independent approvals, child-safety/privacy/Made-for-Kids settings, thumbnail, idempotency and channel identity gates pass. Verify the exact YouTube video ID and public visibility by read-back. Upload each lawful, fully approved video immediately when ready; do not wait for the other candidates. Report research, rights, assets, render, review, upload and public visibility separately per unique track. The task stays pending until the weekly quota is achieved or every available candidate is exhausted, with exact evidence and blockers recorded. No paid AI/API calls.",
-    "status": "pending",
+    "status": "blocked_external",
     "cadence": "weekly",
     "created": "2026-11-29T00:00:00Z",
     "week_key": "2026-W49",
     "priority": "P0",
-    "started_at": "2026-12-02T13:06:06.053915Z",
+    "started_at": "2026-12-02T13:25:54.613287Z",
     "agent_statuses": {
       "music_chart_researcher": {
         "status": "successful",
@@ -113,8 +113,8 @@
       },
       "task_supervisor": {
         "status": "successful",
-        "updated_at": "2026-12-02T13:06:11+00:00",
-        "log_path": "reports/agent_runs/task_4/20261202T130611221681Z_task_supervisor_successful.md",
+        "updated_at": "2026-12-02T13:26:00+00:00",
+        "log_path": "reports/agent_runs/task_4/20261202T132600464409Z_task_supervisor_successful.md",
         "provider": "gemini",
         "model": "gemini-3.5-flash-lite",
         "repair_attempt": 0,
@@ -122,8 +122,8 @@
       },
       "task_completion_auditor": {
         "status": "successful",
-        "updated_at": "2026-12-02T13:06:05+00:00",
-        "log_path": "reports/agent_runs/task_4/20261202T130605965046Z_task_completion_auditor_successful.md",
+        "updated_at": "2026-12-02T13:25:54+00:00",
+        "log_path": "reports/agent_runs/task_4/20261202T132554535070Z_task_completion_auditor_successful.md",
         "provider": "gemini",
         "model": "gemini-3.1-flash-lite",
         "repair_attempt": 0,
@@ -131,19 +131,27 @@
       }
     },
     "agent_cycle_complete": true,
-    "report": "reports/task_4_20261202T130611Z.md",
+    "report": "reports/task_4_20261202T132600Z.md",
     "previous_processed_at": "2026-11-30T19:38:19.656015Z",
     "previous_last_error": "Recovery continues: ranks 4–10 are now recorded from Billboard sources; rights/assets are not cleared. Continue the next unreviewed chart candidates and lawful fallback production.",
     "immediate_execution": true,
     "dispatch_requested_at": "2026-12-02T03:57:00+08:00",
     "last_attempt_at": "2026-12-01T18:49:01Z",
     "latest_report": "reports/task_4_global_top10_rights_holder_map_20261202.md",
-    "processed_at": "2026-12-02T13:06:11.222098Z",
+    "processed_at": "2026-12-02T13:26:00.464892Z",
     "chart_refresh_report": "reports/task_4_global_top10_refresh_20261202.md",
     "rights_leads_report": "reports/task_4_global_top10_rights_leads_20261202.md",
     "chart_verified_at": "2026-12-02",
     "rights_holder_map_report": "reports/task_4_global_top10_rights_holder_map_20261202.md",
-    "last_error": "Weekly music remains open until the release quota has verified unique YouTube upload IDs and public visibility. Revisit prior blockers only if new evidence exists; continue the next unreviewed chart ranks and lawful standalone fallback work."
+    "external_blocker": {
+      "owner": "KoalaTV channel owner / rights holders",
+      "action": "Provide verifiable master-use, composition/synchronization and asset permissions; then supply actual audio, timed lyrics and artwork paths or approve independently verified original assets.",
+      "reason": "Weekly release quota cannot pass: media files, independent rights proof and YouTube read-back receipts are not present.",
+      "recheck_at": "2026-12-03T13:26:00.465011+00:00",
+      "recheck_requested": false,
+      "set_at": "2026-12-02T13:26:00+00:00"
+    },
+    "last_error": "External production and rights evidence required; no release success claimed."
   },
   {
     "id": 5,
@@ -170,8 +178,8 @@
     "agent_statuses": {
       "task_completion_auditor": {
         "status": "successful",
-        "updated_at": "2026-12-02T13:06:05+00:00",
-        "log_path": "reports/agent_runs/task_5/20261202T130605965571Z_task_completion_auditor_successful.md",
+        "updated_at": "2026-12-02T13:25:54+00:00",
+        "log_path": "reports/agent_runs/task_5/20261202T132554535724Z_task_completion_auditor_successful.md",
         "provider": "gemini",
         "model": "gemini-3.1-flash-lite",
         "repair_attempt": 0,
@@ -282,8 +290,8 @@
       },
       "task_completion_auditor": {
         "status": "successful",
-        "updated_at": "2026-12-02T13:06:05+00:00",
-        "log_path": "reports/agent_runs/task_34/20261202T130605965748Z_task_completion_auditor_successful.md",
+        "updated_at": "2026-12-02T13:25:54+00:00",
+        "log_path": "reports/agent_runs/task_34/20261202T132554535937Z_task_completion_auditor_successful.md",
         "provider": "gemini",
         "model": "gemini-3.1-flash-lite",
         "repair_attempt": 0,
@@ -326,8 +334,8 @@
     "agent_statuses": {
       "task_completion_auditor": {
         "status": "successful",
-        "updated_at": "2026-12-02T13:06:05+00:00",
-        "log_path": "reports/agent_runs/task_35/20261202T130605965903Z_task_completion_auditor_successful.md",
+        "updated_at": "2026-12-02T13:25:54+00:00",
+        "log_path": "reports/agent_runs/task_35/20261202T132554536113Z_task_completion_auditor_successful.md",
         "provider": "gemini",
         "model": "gemini-3.1-flash-lite",
         "repair_attempt": 0,
@@ -563,8 +571,8 @@
     "agent_statuses": {
       "task_completion_auditor": {
         "status": "successful",
-        "updated_at": "2026-12-02T13:06:05+00:00",
-        "log_path": "reports/agent_runs/task_38/20261202T130605966057Z_task_completion_auditor_successful.md",
+        "updated_at": "2026-12-02T13:25:54+00:00",
+        "log_path": "reports/agent_runs/task_38/20261202T132554536286Z_task_completion_auditor_successful.md",
         "provider": "gemini",
         "model": "gemini-3.1-flash-lite",
         "repair_attempt": 0,
@@ -618,8 +626,8 @@
     "agent_statuses": {
       "task_completion_auditor": {
         "status": "successful",
-        "updated_at": "2026-12-02T13:06:05+00:00",
-        "log_path": "reports/agent_runs/task_39/20261202T130605966282Z_task_completion_auditor_successful.md",
+        "updated_at": "2026-12-02T13:25:54+00:00",
+        "log_path": "reports/agent_runs/task_39/20261202T132554536478Z_task_completion_auditor_successful.md",
         "provider": "gemini",
         "model": "gemini-3.1-flash-lite",
         "repair_attempt": 0,
@@ -831,8 +839,8 @@
     "agent_statuses": {
       "task_completion_auditor": {
         "status": "successful",
-        "updated_at": "2026-12-02T13:06:05+00:00",
-        "log_path": "reports/agent_runs/task_40/20261202T130605966434Z_task_completion_auditor_successful.md",
+        "updated_at": "2026-12-02T13:25:54+00:00",
+        "log_path": "reports/agent_runs/task_40/20261202T132554536650Z_task_completion_auditor_successful.md",
         "provider": "gemini",
         "model": "gemini-3.1-flash-lite",
         "repair_attempt": 0,
