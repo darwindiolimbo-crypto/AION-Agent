@@ -139,14 +139,18 @@ def validate_entry(entry, today=None, include_rights=True):
                 errors.append("background: status must be GENERATED_AND_VERIFIED")
             try:
                 with Image.open(background_path) as gif:
+                    if gif.format != "GIF":
+                        raise ValueError("background file is not encoded as GIF")
                     frame_count = int(getattr(gif, "n_frames", 1))
-                    gif.seek(0)
-                    first_frame = gif.convert("RGB")
-                    duration_ms = int(gif.info.get("duration", 0))
+                    total_duration_ms = 0
+                    for frame_index in range(frame_count):
+                        gif.seek(frame_index)
+                        gif.convert("RGB").load()
+                        total_duration_ms += int(gif.info.get("duration", 0))
                 if frame_count <= 1:
                     errors.append("background: must be an animated GIF with more than one frame")
-                if duration_ms <= 0:
-                    errors.append("background: GIF frame duration must be positive")
+                if total_duration_ms <= 0:
+                    errors.append("background: total GIF animation duration must be positive")
                 declared_frames = generation.get("frame_count")
                 if not isinstance(declared_frames, int) or declared_frames != frame_count:
                     errors.append("background: declared frame_count does not match GIF")
@@ -267,8 +271,13 @@ def render_entry(entry, out_dir):
     left, top = (image.width - 1920) // 2, (image.height - 1080) // 2
     image = image.crop((left, top, left + 1920, top + 1080))
     draw = ImageDraw.Draw(image, "RGBA")
-    draw.rectangle((0, 0, 1920, 92), fill=(0, 0, 0, 105))
-    draw.text((70, 28), "KOALATV MUSIC", font=_font(30, True), fill=(255, 235, 200, 255))
+    draw.rectangle((0, 0, 1920, 92), fill=(0, 0, 0, 125))
+    display_metadata = (
+        f"#{entry['rank']}  {entry['title']} — {entry['artist']}  |  "
+        f"{entry['chart']}  |  {entry['chart_week']}"
+    )
+    draw.text((70, 28), display_metadata[:105], font=_font(27, True),
+              fill=(255, 245, 225, 255))
     # Keep the actual animated GIF as the final video's moving background.
     # This still image is only a thumbnail/preview, never the MP4 background.
     thumb = image.resize((1280, 720), Image.Resampling.LANCZOS)
@@ -290,6 +299,13 @@ def render_entry(entry, out_dir):
         "crop=1920:1080",
     ]
     font_path = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+    metadata_file = out_dir / "video_metadata.txt"
+    metadata_file.write_text(display_metadata, encoding="utf-8")
+    filters.append(
+        f"drawtext=fontfile={font_path}:textfile={metadata_file.as_posix()}:"
+        "fontcolor=white:fontsize=30:borderw=3:bordercolor=black:"
+        "x=70:y=28"
+    )
     for index, (start, lyric) in enumerate(rows, 1):
         if start >= duration:
             raise ValueError(f"Lyric cue {index} starts after the audio ends.")
@@ -332,6 +348,8 @@ def render_entry(entry, out_dir):
         "status": "RENDERED_QA_PASSED_PENDING_INDEPENDENT_REVIEW",
         "artist": entry["artist"], "title": entry["title"],
         "territory": entry["territory"], "rank": entry["rank"],
+        "chart": entry["chart"], "chart_week": entry["chart_week"],
+        "display_metadata": display_metadata,
         "video": str(video.relative_to(ROOT)), "thumbnail": str(thumbnail.relative_to(ROOT)),
         "background": str(source_background.relative_to(ROOT)),
         "background_sha256": _sha256(source_background),
