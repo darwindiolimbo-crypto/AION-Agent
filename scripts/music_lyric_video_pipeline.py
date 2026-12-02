@@ -126,7 +126,7 @@ def validate_entry(entry, today=None, include_rights=True):
             errors.append("background: media generation provenance missing")
         else:
             provider = str(generation.get("provider", "")).lower()
-            if provider not in {"gemini", "comfyui"}:
+            if provider not in {"gemini", "comfyui", "pillow_procedural"}:
                 errors.append("background: provider must be gemini or comfyui")
             if not str(generation.get("model", "")).strip():
                 errors.append("background: actual media-generation model identifier missing")
