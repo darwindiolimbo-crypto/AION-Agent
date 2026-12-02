@@ -204,8 +204,10 @@ def render_entry(entry, out_dir):
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    slug = re.sub(r"[^A-Za-z0-9_-]+", "_", f"{entry['territory']}_{entry['rank']}_{entry['artist']}_{entry['title']}").strip("_")
-    slug = (slug[:100] or f"{entry['territory']}_{entry['rank']}")
+    identity = f"{entry['territory']}|{entry['rank']}|{entry['artist']}|{entry['title']}"
+    suffix = hashlib.sha256(identity.encode("utf-8")).hexdigest()[:10]
+    slug = re.sub(r"[^A-Za-z0-9_-]+", "_", identity.replace("|", "_")).strip("_")
+    slug = f"{(slug[:88] or 'track')}_{suffix}"
     # Every track gets its own directory: the previous shared background/thumbnail
     # names caused later tracks to overwrite earlier tracks in a multi-video run.
     out_dir = out_dir / slug
