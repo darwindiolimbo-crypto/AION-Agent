@@ -27,7 +27,7 @@ class WeeklyMusicDepartmentTests(unittest.TestCase):
             visual = memory / "KOALATV_MUSIC_VIDEO_BACKGROUND_STANDARD.md"
             autonomy.write_text("AION standard", encoding="utf-8")
             koala.write_text("KoalaTV standard", encoding="utf-8")
-            visual.write_text("One unique Gemini GIF per song", encoding="utf-8")
+            visual.write_text("One unique animated GIF per song", encoding="utf-8")
             task = {
                 "id": 4, "department": "weekly_music",
                 "title": "KoalaTV chart lyric video production",
@@ -43,9 +43,9 @@ class WeeklyMusicDepartmentTests(unittest.TestCase):
                  patch.object(manager, "load_json", side_effect=[[task], {"4": assignment}]):
                 prompt = manager.build_work_prompt("4")
             self.assertIn("KOALATV_MUSIC_VIDEO_BACKGROUND_STANDARD.md", prompt)
-            self.assertIn("One unique Gemini GIF per song", prompt)
-            self.assertIn("MANDATORY PER-VIDEO GEMINI GIF TASK", prompt)
-            self.assertIn("actual animated file", prompt)
+            self.assertIn("One unique animated GIF per song", prompt)
+            self.assertIn("MANDATORY FREE PER-VIDEO BACKGROUND TASK", prompt)
+            self.assertIn("actual unique animated GIF", prompt)
 
     def test_existing_youtube_ownership_remains(self):
         bots = manager.all_bots()
@@ -74,11 +74,11 @@ class WeeklyMusicDepartmentTests(unittest.TestCase):
         self.assertNotIn("Clipchamp free online editor", producer)
         self.assertIn("20 distinct lyric videos", workflow)
         self.assertIn("deduplicate", workflow.lower())
+        self.assertIn("prompt_provider=gemini", workflow)
         self.assertIn("synchronization", queue.lower())
         self.assertIn("must discover and retrieve audio", queue)
         self.assertIn("use only authorized audio", queue)
-        self.assertIn("GEMINI_MEDIA_GENERATION_NOT_CONFIGURED", queue)
-        self.assertIn("AION's current Gemini reasoning endpoint is text-only", queue)
+        self.assertIn("FREE_COMFYUI_BACKGROUND_GENERATION_NOT_CONFIGURED", queue)
         self.assertIn("cloud-rendered MP4", publisher)
         self.assertNotIn("Clipchamp", publisher)
 
