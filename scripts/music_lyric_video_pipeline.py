@@ -125,10 +125,16 @@ def validate_entry(entry, today=None, include_rights=True):
         if not isinstance(generation, dict):
             errors.append("background: Gemini generation provenance missing")
         else:
-            if str(generation.get("provider", "")).lower() != "gemini":
-                errors.append("background: provider must be gemini")
+            provider = str(generation.get("provider", "")).lower()
+            if provider not in {"gemini", "comfyui"}:
+                errors.append("background: provider must be gemini or comfyui")
             if not str(generation.get("model", "")).strip():
-                errors.append("background: actual Gemini model identifier missing")
+                errors.append("background: actual media-generation model identifier missing")
+            if provider == "comfyui":
+                if str(generation.get("prompt_provider", "")).lower() != "gemini":
+                    errors.append("background: ComfyUI generation must include a Gemini-authored prompt")
+                if not str(generation.get("prompt_model", "")).strip():
+                    errors.append("background: actual Gemini prompt model identifier missing")
             if not str(generation.get("generated_at", "")).strip():
                 errors.append("background: generated_at missing")
             if not str(generation.get("prompt", "")).strip():
@@ -361,8 +367,9 @@ def render_entry(entry, out_dir):
         "video": str(video.relative_to(ROOT)), "thumbnail": str(thumbnail.relative_to(ROOT)),
         "background": str(source_background.relative_to(ROOT)),
         "background_sha256": _sha256(source_background),
-        "background_provider": "gemini",
+        "background_provider": entry["background_generation"]["provider"],
         "background_model": entry["background_generation"]["model"],
+        "background_prompt_provider": entry["background_generation"].get("prompt_provider", "gemini"),
         "background_visual_relevance": entry["background_generation"]["visual_relevance"],
         "background_is_animated_gif": True,
         "video_sha256": _sha256(video), "thumbnail_sha256": _sha256(thumbnail),
@@ -370,7 +377,7 @@ def render_entry(entry, out_dir):
         "width": 1920, "height": 1080, "fps": 30,
         "duration_seconds": round(float(probe["format"]["duration"]), 3),
         "av_sync": av_report, "lyric_cues": len(rows),
-        "visual_method": "song-specific Gemini-generated animated GIF loop with timed lyric overlays",
+        "visual_method": f"song-specific {entry['background_generation']['provider']}-generated animated GIF loop with timed lyric overlays",
         "watermark": "© KoalaTV 2026",
         "publisher_approval": "NOT_CREATED: independent hash-bound reviews are still required",
     }
