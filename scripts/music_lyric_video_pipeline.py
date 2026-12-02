@@ -42,13 +42,28 @@ def safe_asset(value: str, extensions: set[str]) -> Path:
 def _permission_ok(permission, label, today):
     if not isinstance(permission, dict):
         return False, f"{label}: written permission record missing"
+    status = str(permission.get("status", "")).upper()
+    if status not in {"CLEARED", "PUBLIC_DOMAIN_VERIFIED"}:
+        return False, f"{label}: status must be CLEARED or PUBLIC_DOMAIN_VERIFIED (found {status or 'missing'})"
+    rights_holder = str(permission.get("rights_holder", "")).strip()
+    if not rights_holder:
+        return False, f"{label}: rights_holder missing"
+    license_reference = str(permission.get("license_reference", "")).strip()
+    if not license_reference:
+        return False, f"{label}: license_reference missing"
     evidence = permission.get("evidence_file")
     try:
         evidence_path = safe_asset(evidence, {".pdf", ".txt", ".md", ".eml"})
     except ValueError as exc:
         return False, f"{label}: {exc}"
     territory = str(permission.get("territory", "")).strip()
+    term_start = str(permission.get("term_start", "")).strip()
     term_end = str(permission.get("term_end", "")).strip()
+    try:
+        if term_start and date.fromisoformat(term_start) > today:
+            return False, f"{label}: permission term has not started"
+    except ValueError:
+        return False, f"{label}: term_start must be YYYY-MM-DD"
     if not territory:
         return False, f"{label}: territory missing"
     try:
@@ -89,7 +104,7 @@ def validate_entry(entry, today=None):
         errors.append("source_url must be a verifiable HTTPS URL")
 
     rights = entry.get("rights", {})
-    for key, label in (("master", "master recording"), ("composition", "composition/lyrics")):
+    for key, label in (("master", "master recording"), ("composition", "composition"), ("lyrics", "lyrics/synchronization"), ("artwork", "artwork")):
         ok, reason = _permission_ok(rights.get(key) if isinstance(rights, dict) else None,
                                     label, today)
         if not ok:
@@ -189,6 +204,13 @@ def render_entry(entry, out_dir):
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
+    slug = re.sub(r"[^A-Za-z0-9_-]+", "_", f"{entry['territory']}_{entry['rank']}_{entry['artist']}_{entry['title']}").strip("_")
+    slug = (slug[:100] or f"{entry['territory']}_{entry['rank']}")
+    # Every track gets its own directory: the previous shared background/thumbnail
+    # names caused later tracks to overwrite earlier tracks in a multi-video run.
+    out_dir = out_dir / slug
+    out_dir.mkdir(parents=True, exist_ok=True)
+
     image = Image.open(source_background).convert("RGB")
     scale = max(1920 / image.width, 1080 / image.height)
     image = image.resize((int(image.width * scale), int(image.height * scale)), Image.Resampling.LANCZOS)
@@ -239,8 +261,7 @@ def render_entry(entry, out_dir):
         "fontcolor=white@0.9:fontsize=28:borderw=2:bordercolor=black:"
         "x=w-tw-42:y=h-th-34"
     )
-    slug = re.sub(r"[^A-Za-z0-9_-]+", "_", f"{entry['territory']}_{entry['rank']}_{entry['artist']}_{entry['title']}")
-    video = out_dir / (slug[:100] + ".mp4")
+    video = out_dir / (slug + ".mp4")
     _run([
         "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
         "-loop", "1", "-framerate", "30", "-i", str(background), "-i", str(audio),
