@@ -1,26 +1,70 @@
-# Weekly Music Lyric Video Department
+# KoalaTV Weekly Music Lyric Video Production Standard
 
-## Target and roles
-Produce up to 20 distinct lyric videos per ISO week: 10 Philippines chart entries and 10 international/global chart entries, unique across both lists. Deduplicate recordings and replace overlaps with the next eligible ranked track. Never invent chart data.
-1. music_chart_researcher: verifies dated chart lists and autonomously finds lawful audio/lyric sources.
-2. music_rights_clearance: verifies exact master and composition/lyrics licenses for YouTube synchronization, edits, monetization and territories.
-3. lyric_video_producer: autonomously acquires permitted assets, generates timed lyrics, creates artwork and renders in the cloud.
-4. youtube_account_manager: coordinates release progress, channel KPIs and promotion drafts.
-5. youtube_publisher: independently reviews rights, exact rendered file, watermark, metadata and upload eligibility.
+## Target and ownership
 
-## Autonomous production
-The agents must discover and retrieve the audio, lyrics/captions and artwork themselves. Never ask the user to upload audio/LRC, sign in to an editor, or perform manual editing. Accept only verified public-domain, CC0, CC BY or CC BY-SA assets when their terms permit the exact intended synchronization, adaptation, commercial monetization and territories. Verify the recording and composition separately. Skip any track with unclear or incompatible rights. For each blocked chart candidate, identify the verified rights holder or authorized licensing representative and the exact public business contact source. Send an individualized, non-binding permission inquiry through an available authenticated business email account or official licensing contact form; the owner has explicitly authorized these initial inquiries, so do not wait for another approval. Offer shared YouTube monetization/revenue share (use 50/50 of net YouTube receipts as a clearly negotiable opening proposal unless the owner has set another split). Specify the exact lyric-video use, territories, term, separate master and composition/lyrics permissions, Content ID allowlisting/claim handling, and request written terms. Log the public contact source, recipient, sent timestamp and verifiable message receipt. If no authenticated sender or official form is available, save the individualized draft and report EMAIL_SENDER_NOT_CONFIGURED with the exact next action; never claim it was sent. Do not invent contacts, scrape private details, mass-mail, accept or sign legal terms, or pay fees. Written rights-holder permission remains mandatory before using the recording/composition in a public monetized video. A pending request never blocks the next distinct candidate. In parallel with all chart-rights outreach, immediately produce at least one standalone NON-CHART video from verified CC0/public-domain/original music; do not wait until chart candidates are exhausted. Generate timed LRC/SRT from lawful source captions or local ASR/forced alignment and validate transcript quality.
+Produce up to 20 distinct chart lyric videos per ISO week: 10 Philippines chart entries and 10 Billboard Global 200 entries. Use the exact current dated chart editions, preserve rank/source evidence, deduplicate the same recording across territories, and replace overlaps only with the next distinct rank verified on the official chart. Never invent chart entries or ranks.
 
-Use the existing scripts/music_lyric_video_pipeline.py renderer in GitHub-hosted Actions. It builds 1920x1080 landscape MP4s with FFmpeg, burns in timed LRC lyrics, animates the supplied cleared artwork with a subtle zoom, creates 1280x720 thumbnails, and applies visible © KoalaTV 2026 branding. It validates audio/video streams, dimensions, duration, audio levels, decode integrity and SHA-256 hashes. No Clipchamp, paid API, premium stock or user-device rendering.
+- `music_chart_researcher`: verifies chart week, rank, artist, title, territory and source.
+- `music_rights_clearance`: independently assesses master, composition, lyrics/synchronization and visual-asset rights; keeps NOT_ASSESSED separate from DENIED.
+- `lyric_video_producer`: owns the exact authorized audio, timed lyrics, one Gemini-generated song-specific animated GIF per video, manifest handoff and FFmpeg render.
+- `gemini_monitor`: invokes Gemini for the per-track visual concept/GIF generation task, diagnoses provider failures and verifies real output evidence.
+- `aion_developer_repair`: maintains the GIF-aware renderer, manifest validation and GitHub Actions execution.
+- `video_editor` / QA: reviews the moving background, metadata, lyrics, timing, decode, AV sync and output quality.
+- `youtube_account_manager`: receives exact verified release handoffs and tracks channel follow-up.
+- `youtube_publisher`: independently checks rights, approvals, exact MP4 bytes, metadata and YouTube upload/read-back.
 
-## First test
-Auld Lang Syne by Bautsch is the first autonomous pipeline test: CC0 recording, traditional public-domain composition, source checksum verification, source timed-text cues normalized to audio duration, generated LRC/SRT, original artwork and validated MP4. This is a demo, not a chart entry. See AUTONOMOUS_PRODUCTION.md.
+## Mandatory Gemini animated background — every video
 
-## Schedule and Publisher
-- Monday 08:30 Asia/Manila: weekly task assignment.
-- Monday 09:30 Asia/Manila: render all manifest entries that passed rights and asset validation using .github/workflows/weekly-music-render.yml.
-- Account Manager: daily report at 08:45 Asia/Manila and weekly music coordination.
-- Publisher reviews only actual rendered MP4s. Upload automatically only when rights and quality gates pass and YouTube OAuth/API/channel eligibility are configured. Otherwise preserve the artifact and report the precise blocker.
+**One song = one unique GIF. No exceptions.**
+
+For every chart entry, the responsible agent must ask Gemini to create a new original animated GIF background for that exact song. Never reuse another song's GIF, a generic loop, random scenery, unrelated stock media, album artwork, artist likeness, a music-video frame or a static image renamed to .gif.
+
+The Gemini prompt must use verified information and include:
+- Exact chart title, artist, territory, rank, chart week and source metadata.
+- Verified genre, mood, lyrical themes/meaning and tempo/energy where available. Label unknown details; do not invent interpretations.
+- A distinct visual concept, setting, palette, subject, composition, motion direction and seamless loop transition.
+- Landscape 16:9-safe framing with a quiet/readable lyric-safe area.
+- No embedded lyrics, title, artist name, logos, watermarks or text.
+- No copied album covers, artist likenesses, copyrighted characters, existing music-video scenes or unrelated stock imagery.
+
+The GIF must visually communicate the song's actual mood and lyrical subject. It must be more than an equalizer or waveform unless that visual is genuinely central to the song's meaning.
+
+Ask Gemini for the actual GIF file. If the available Gemini interface cannot directly return a GIF, ask Gemini to design a coherent sequence of original frames and use an available media tool to assemble those frames into a real looping GIF. Do not silently substitute a still image. Do not claim generation unless the actual file exists and passes checks. If Gemini/media generation is unavailable, record the exact per-track error/blocker and continue other independent tracks.
+
+Follow `memory/KOALATV_MUSIC_VIDEO_BACKGROUND_STANDARD.md` as the authoritative prompt, evidence and quality contract.
+
+## Per-entry manifest and evidence
+
+Every entry must contain:
+- Actual authorized `audio_file` and timed `lyrics_file` paths.
+- `background_file`: the actual animated GIF saved under `production/music_lyric_videos/assets/`.
+- `background_generation`: provider=`gemini`, actual model, generation timestamp, complete exact prompt, concise song-specific visual relevance explanation, response/artifact evidence reference, actual frame count, SHA-256 and status=`GENERATED_AND_VERIFIED`.
+
+The GIF must be non-empty, true GIF format, at least 640x360 and landscape 16:9-safe, contain more than one frame, have at least one second of decoded animation, and every frame must decode. The declared frame count and SHA-256 must match the actual file bytes. A text response, prompt, screenshot, URL, empty file or claimed-but-missing download is not an asset.
+
+The responsible agent must visually inspect representative frames and confirm that the concept matches the exact song. Reject generic, unrelated, reused or poor-quality GIFs and request a corrected Gemini output. Preserve Gemini response/artifact evidence in the structured handoff.
+
+## Video assembly
+
+AION's offline FFmpeg renderer runs on GitHub-hosted Actions. For each track it must:
+1. Use the actual animated GIF as a looping video input for the full authorized audio duration. Never flatten the final MP4 background to one still frame.
+2. Combine that moving background with the exact authorized audio and timestamped LRC/SRT lyrics.
+3. Display verified artist, title, chart name, rank and chart week as video metadata/overlay, plus visible `© KoalaTV 2026`.
+4. Keep lyrics readable with safe margins and contrast; preserve the authorized lyric text and timing.
+5. Export 1920x1080, 16:9 H.264/AAC MP4 at 30 fps.
+6. Run FFprobe stream/duration/dimension checks, full FFmpeg decode, lyric timing checks, audio-video sync checks and frame-sample QA.
+7. Record exact GIF/audio/lyrics/metadata/MP4 hashes and the QA report for the exact output.
+
+No Clipchamp or interactive phone editing is required. The GitHub-hosted FFmpeg renderer is the offline assembly tool; Gemini supplies the song-specific GIF background.
+
+## Rights and release gates
+
+Production preparation, media acquisition, GIF generation and technical QA are tracked separately from release authorization. Do not interpret NOT_ASSESSED or missing records as a copyright denial. Do not publish or upload a track until the exact master recording, composition, lyrics/synchronization and required visual-asset permissions are affirmatively verified for the intended territory, term, monetization and YouTube use. A Gemini-generated GIF does not grant rights to the recording, composition or lyrics.
+
+Publisher must verify all required independent hash-bound approvals against the exact MP4 and metadata, then upload through the authorized YouTube API and record a genuine YouTube video ID plus read-back visibility/status. A local MP4, workflow success, agent completion or upload attempt is not an upload receipt.
 
 ## Status discipline
-Report chart research, rights, source acquisition, transcription, rendering, Publisher review, upload and public visibility separately. Never claim a render or upload without an actual file and verification.
+
+Report chart research, audio acquisition, lyrics/timing, Gemini GIF generation, visual relevance QA, rights verification, rendering, independent review, upload and public visibility as separate states. Never report a GIF/video/upload as complete without its actual file or external read-back evidence.
+
+**NO GIF, NO VISUAL-ASSET SUCCESS. NO MP4, NO VIDEO SUCCESS. NO VERIFIED YOUTUBE READ-BACK, NO UPLOAD SUCCESS.**
