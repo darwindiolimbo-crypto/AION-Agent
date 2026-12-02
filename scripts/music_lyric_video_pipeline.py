@@ -206,10 +206,11 @@ def validate_manifest(data, today=None, include_rights=True):
                 errors.append(f"duplicate {territory} chart rank {rank}")
             ranks[territory].add(rank)
         identity = _recording_identity(entry.get("artist", ""), entry.get("title", "")) if isinstance(entry, dict) else None
-        if identity and all(identity):
-            if identity in recordings:
-                errors.append("duplicate recording across weekly lists")
-            recordings.add(identity)
+        if identity and all(identity) and territory in EXPECTED:
+            chart_identity = (territory, *identity)
+            if chart_identity in recordings:
+                errors.append(f"duplicate recording within {territory} chart")
+            recordings.add(chart_identity)
         results.append({"index": index, "entry": entry, "errors": errors})
     for territory, count in EXPECTED.items():
         if counts[territory] > count:
