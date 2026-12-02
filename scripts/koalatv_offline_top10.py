@@ -100,7 +100,13 @@ def run(territory: str, week: str | None = None) -> int:
     rendered, blocked, rights_pending = [], selection_issues(entries, territory), []
 
     for entry in selected:
-        label = f"{entry.get('territory')} #{entry.get('rank')} {entry.get('artist')} — {entry.get('title')}"
+        creative = entry.get("creative_work", {})
+        label = (
+            f"{creative.get('title')} — KoalaTV Original"
+            if isinstance(creative, dict) and creative.get("is_original")
+            else f"{entry.get('artist')} — {entry.get('title')}"
+        )
+        label = f"{entry.get('territory')} #{entry.get('rank')} {label}"
         production_errors = validate_entry(entry, include_rights=False)
         rights_errors = [
             error for error in validate_entry(entry, include_rights=True)
