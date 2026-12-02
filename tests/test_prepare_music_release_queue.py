@@ -1,0 +1,56 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from scripts.prepare_music_release_queue import prepare, REVIEWERS
+
+
+class PrepareMusicReleaseQueueTests(unittest.TestCase):
+    def test_candidates_are_promoted_only_as_pending_review_records(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            candidates = root / "candidates.json"
+            queue = root / "queue.json"
+            report = root / "report.json"
+            item = {
+                "release_type": "original", "chart_week": "2026-11-28",
+                "territory": "global", "rank": 1, "artist": "KoalaTV Original",
+                "track_title": "Paper Skies GL01", "video_path": "video.mp4",
+                "thumbnail_path": "cover.png", "title": "Paper Skies | KoalaTV Original",
+                "description": "Original instrumental; chart is trend reference only.",
+                "release_authorized": False,
+            }
+            candidates.write_text(json.dumps({"releases": [item]}), encoding="utf-8")
+            queue.write_text(json.dumps({"version": 1, "releases": []}), encoding="utf-8")
+            self.assertEqual(prepare(candidates, queue, report), 0)
+            result = json.loads(queue.read_text(encoding="utf-8"))["releases"][0]
+            self.assertIs(result["release_authorized"], False)
+            self.assertIsNone(result["agent_approval"])
+            self.assertEqual(result["owner_rights_attestation"], "PENDING")
+            self.assertEqual(set(result["review_requests"]), set(REVIEWERS))
+            self.assertTrue(all(v == "PENDING" for v in result["review_requests"].values()))
+            self.assertEqual(json.loads(report.read_text())["uploads_attempted"], 0)
+
+    def test_idempotent_and_preserves_existing_authorized_records(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            candidates, queue, report = root / "c.json", root / "q.json", root / "r.json"
+            item = {
+                "release_type": "original", "chart_week": "2026-11-28",
+                "territory": "global", "rank": 1, "artist": "KoalaTV Original",
+                "track_title": "Song", "video_path": "v.mp4", "thumbnail_path": "t.png",
+                "title": "Song", "description": "Original.",
+            }
+            candidates.write_text(json.dumps({"releases": [item]}))
+            authorized = dict(item, release_authorized=True, owner_rights_attestation="OWNER_ATTESTED")
+            queue.write_text(json.dumps({"releases": [authorized]}))
+            self.assertEqual(prepare(candidates, queue, report), 0)
+            result = json.loads(queue.read_text())["releases"]
+            self.assertEqual(len(result), 1)
+            self.assertIs(result[0]["release_authorized"], True)
+            self.assertEqual(json.loads(report.read_text())["added_to_review_queue"], 0)
+
+
+if __name__ == "__main__":
+    unittest.main()
