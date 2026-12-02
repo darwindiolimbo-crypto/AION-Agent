@@ -68,18 +68,26 @@ def release_key(release):
 
 
 def find_manifest_entry(manifest, release):
+    release_type = release.get("release_type", "chart")
     for entry in manifest.get("entries", []):
-        if all((
+        base_match = all((
             entry.get("chart_week") == release.get("chart_week"),
             entry.get("territory") == release.get("territory"),
             entry.get("rank") == release.get("rank"),
-            str(entry.get("artist", "")).strip().casefold()
-                == str(release.get("artist", "")).strip().casefold(),
-            str(entry.get("title", "")).strip().casefold()
-                == str(release.get("track_title", "")).strip().casefold(),
-        )):
+        ))
+        if not base_match:
+            continue
+        if release_type == "original":
+            creative = entry.get("creative_work", {})
+            artist = creative.get("artist", "") if isinstance(creative, dict) else ""
+            title = creative.get("title", "") if isinstance(creative, dict) else ""
+        else:
+            artist = entry.get("artist", "")
+            title = entry.get("title", "")
+        if (str(artist).strip().casefold() == str(release.get("artist", "")).strip().casefold()
+                and str(title).strip().casefold() == str(release.get("track_title", "")).strip().casefold()):
             return entry
-    raise ValueError("Release does not match an exact chart entry in weekly_manifest.json.")
+    raise ValueError("Release does not match an exact chart or KoalaTV original entry in weekly_manifest.json.")
 
 
 def verify_uploaded_visibility(video_id, privacy_status, made_for_kids):
@@ -155,8 +163,8 @@ def run(queue_path=DEFAULT_QUEUE, report_path=None):
             if release.get("release_authorized") is not True:
                 raise ValueError("release_authorized must be true after all required gates pass.")
             release_type = release.get("release_type", "chart")
-            if release_type != "chart":
-                raise ValueError("This release queue is chart-only; non-chart and test releases are not accepted.")
+            if release_type not in {"chart", "original"}:
+                raise ValueError("This release queue is chart-only except for explicitly marked KoalaTV original chart-referenced releases; non-chart and test releases are not accepted.")
             video = safe_repo_file(release.get("video_path"), "video")
             thumbnail = safe_repo_file(release.get("thumbnail_path"), "thumbnail")
             approval = release.get("agent_approval")
