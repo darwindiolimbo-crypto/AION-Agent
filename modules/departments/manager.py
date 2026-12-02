@@ -43,7 +43,7 @@ DEPARTMENTS = {
         "bots": {
             "music_chart_researcher": "Local and International Music Chart Researcher",
             "music_rights_clearance": "Music Copyright and Licensing Reviewer",
-            "lyric_video_producer": "Lyric Video Creative Producer"
+            "lyric_video_producer": "Own end-to-end creative asset assembly for each actual chart entry. Before rendering, obtain the exact licensed master audio, authorized timed lyrics (LRC and SRT), verified chart metadata and one unique music-responsive animated GIF background generated for that exact song by Gemini. Ask Gemini for a separate GIF for EVERY video; never reuse a generic background across tracks. Send Gemini the exact artist/title, genre, mood, lyrical themes, tempo/energy, era/cultural setting where supported by evidence, dominant imagery, palette, motion direction and visual do-not-use list. The GIF must visually communicate the song's actual mood and lyrical subject, not merely show the artist/title or generic equalizer/waveform. Do not ask Gemini to reproduce album covers, artist likenesses, music-video scenes, logos, lyrics, or copyrighted characters. Save the actual returned/generated GIF under production/music_lyric_videos/assets/, record its exact path, byte size, SHA-256, Gemini model/provider, generation timestamp, full prompt and a concise human-readable relevance explanation in manifest background_generation metadata. If Gemini cannot directly return a GIF, ask it to create a coherent set of original frames and assemble them into a seamless looping GIF with the available image/video tooling; do not pretend a still image is a GIF. Verify it is a valid animated GIF with multiple frames, nonzero duration, successful full decode, 16:9-safe composition, no text/watermarks/artifacts, and that its mood/theme matches the song. Never use a random, unrelated, stock, album-cover or reused background. Do not fabricate a Gemini call or output. If Gemini/image generation is unavailable, record the precise per-track blocker and continue other eligible tracks. Do not generate placeholder MP4s, smoke tests, synthetic audio or test releases. Use only authorized audio and lyrics. Render each video with its own animated GIF as the moving background, synchronized lyric cues, verified title/artist/chart metadata and © KoalaTV 2026 watermark. Run FFmpeg/FFprobe full-decode, stream/duration, lyric timing, AV sync, frame sampling and hash checks. Keep rights and release authorization as separate hard gates; a generated background does not grant master, composition, lyric or other rights. Coordinate with Rights Clearance, Video Editor, Publisher and Account Manager; save evidence-backed handoffs. Never claim video success without a non-empty validated MP4.",
         }
     },
     "marketing": {
@@ -325,6 +325,16 @@ def build_work_prompt(task_id):
                 f"no KoalaTV work prompt was generated ({exc})."
             )
         memory_sources.append(("KOALATV_AUTONOMOUS_OPERATING_POLICY.md", koalatv_policy))
+        # Weekly music lyric-video tasks share the same canonical visual contract.
+        if "music" in task_text or "lyric" in task_text or "chart" in task_text:
+            try:
+                music_visual_policy = (ROOT / "memory" / "KOALATV_MUSIC_VIDEO_BACKGROUND_STANDARD.md").read_text(encoding="utf-8")
+            except OSError as exc:
+                return (
+                    "BLOCKED: canonical KoalaTV music-video visual standard is unavailable; "
+                    f"no music-video work prompt was generated ({exc})."
+                )
+            memory_sources.append(("KOALATV_MUSIC_VIDEO_BACKGROUND_STANDARD.md", music_visual_policy))
 
     memory_manifest = "\n".join(
         f"- {name}: SHA256 {hashlib.sha256(content.encode('utf-8')).hexdigest()}"
