@@ -25,6 +25,7 @@ on:
       - "tests/test_koalatv_offline_top10.py"
       - "tests/test_ai_video_generator.py"
       - "tests/test_publish_music_videos.py"
+      - "tests/test_koalatv_original_assets.py"
       - "modules/departments/youtube_ops.py"
       - "modules/departments/metadata_workflow.py"
       - "production/music_lyric_videos/release_queue.json"
@@ -211,6 +212,7 @@ jobs:
             production/music_lyric_videos/LATEST_RUN.md
             production/music_lyric_videos/weekly_manifest.json
             production/music_lyric_videos/LATEST_ORIGINAL_ASSET_GENERATION_RUN.json
+            production/music_lyric_videos/original_release_candidates.json
             production/music_lyric_videos/rendered/
             production/music_lyric_videos/rendered_offline_top10/
             production/music_lyric_videos/assets/
