@@ -1,9 +1,15 @@
 """Gemini inbox consumer for AION's persistent communication bus."""
 from __future__ import annotations
 
+import fcntl
+import os
 import time
+from pathlib import Path
 
 from modules.brain.router import ask_with_metadata
+
+ROOT = Path(__file__).resolve().parents[2]
+GEMINI_LOCK = Path(os.getenv("AION_GEMINI_LOCK_PATH", str(ROOT / ".aion_gemini.lock"))).expanduser()
 from modules.communication.store import (
     acknowledge_message,
     claim_message,
@@ -43,7 +49,15 @@ def process_gemini_request(message_id):
         "ROUTED MESSAGE BODY:\n" + str(request.get("body", ""))[:18000]
     )
     try:
-        receipt = ask_with_metadata(prompt, provider="gemini", history=[])
+        GEMINI_LOCK.parent.mkdir(parents=True, exist_ok=True)
+        with GEMINI_LOCK.open("a+", encoding="utf-8") as lock_handle:
+            # Serialize explicit Gemini requests across Workplace/worker processes
+            # to reduce free-tier concurrency bursts; never spin-retry provider 429s.
+            fcntl.flock(lock_handle.fileno(), fcntl.LOCK_EX)
+            try:
+                receipt = ask_with_metadata(prompt, provider="gemini", history=[])
+            finally:
+                fcntl.flock(lock_handle.fileno(), fcntl.LOCK_UN)
         answer = str(receipt.get("text", "")).strip()
         actual_provider = str(receipt.get("provider") or "").casefold()
         if not answer or actual_provider != "gemini":
