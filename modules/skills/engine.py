@@ -82,29 +82,31 @@ RULES = {
 }
 
 def select_skills(task, agent="", department=""):
-    """Return deterministic skill ids; always include the bootstrap selector."""
+    """Return deterministic, registered skill IDs; never load unregistered skills."""
     text = " ".join(str(x or "") for x in (
         task.get("title", "") if isinstance(task, dict) else "",
         task.get("description", "") if isinstance(task, dict) else task,
         task.get("goal", "") if isinstance(task, dict) else "",
         agent, department,
     )).lower()
-    selected = ["using-superpowers"]
+    registered = load_skill_registry()
+    selected = ["using-superpowers"] if "using-superpowers" in registered else []
     for skill, needles in RULES.items():
-        if any(needle in text for needle in needles):
+        if skill in registered and any(needle in text for needle in needles):
             selected.append(skill)
     if any(x in text for x in ("bug", "broken", "failed", "error", "fix", "repair")):
         for skill in ("systematic-debugging", "test-driven-development", "verification-before-completion"):
-            if skill not in selected:
+            if skill in registered and skill not in selected:
                 selected.append(skill)
-    # Stable order and bounded context prevent prompt flooding.
     return list(dict.fromkeys(selected))[:10]
+
 
 def render_skill_context(task, agent="", department=""):
     ids = select_skills(task, agent, department)
-    return "AION SELECTED WORKFLOW SKILLS (workflow guidance; AION safety/policy remains authoritative):\n" + "\n\n".join(
-        "[" + skill + "]\n" + SKILLS[skill] for skill in ids
+    return "AION SELECTED WORKFLOW SKILLS (workflow guidance; AION safety/policy remains authoritative):\\n" + "\\n\\n".join(
+        "[" + skill + "]\\n" + _skill_instruction(skill) for skill in ids
     )
+
 
 def augment_system_prompt(message, system_prompt=None, agent="", department=""):
     """Attach task-specific skills and only approved, relevant durable memory."""
