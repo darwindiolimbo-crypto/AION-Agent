@@ -105,7 +105,7 @@
         "publisher": "youtube_publisher",
         "account_manager": "youtube_account_manager"
       },
-      "rights_gate": "Do not produce or publish a lyric video unless both master recording and composition/lyrics synchronization rights are documented.",
+      "rights_gate": "Chart-only releases. Do not render or publish until separate written/platform-native evidence clears the exact master recording, composition, lyrics/synchronization, artwork, derivative edits, monetization, territory and term. NOT_ASSESSED is not a denial; it is not render authorization. Never substitute non-chart, test or smoke-test videos for chart candidates.",
       "status": "initialized"
     },
     "growth_team": {
