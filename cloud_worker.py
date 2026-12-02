@@ -1428,7 +1428,7 @@ def process_independent_task_team(task, description, growth_team_context=""):
             "SELECTED AION SKILLS: " + ", ".join(selected_skill_ids) + "\n\n"
             + skill_context + "\n\n"
             + "PERSISTED COMMUNICATION INBOX:\n" + communication_context + "\n\n"
-            GLOBAL_AGENT_OPERATING_RULES + "\n\n"
+            + GLOBAL_AGENT_OPERATING_RULES + "\n\n"
             + "AION INDEPENDENT SPECIALIST EXECUTION\n"
             + "TASK ID: " + str(task.get("id")) + "\n"
             + "DEPARTMENT: " + str(task.get("department", "unspecified")) + "\n"
