@@ -1,11 +1,8 @@
-name: Sync Local Workplace
+name: Legacy Termux Workplace Sync (manual only)
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "local-sync.trigger"
-      - ".github/workflows/sync-local-workplace.yml"
+  # Manual recovery only. Normal main updates deploy to the persistent Ubuntu host.
+  workflow_dispatch:
 
 permissions:
   contents: read
