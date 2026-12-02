@@ -45,6 +45,8 @@ def validate_timeline(path: Path) -> str:
     if not path.is_file() or path.stat().st_size == 0:
         raise ValueError(f"Timeline XML is missing or empty: {path}")
     xml_text = path.read_text(encoding="utf-8")
+    if "<!DOCTYPE" in xml_text.upper() or "<!ENTITY" in xml_text.upper():
+        raise ValueError("DOCTYPE and ENTITY declarations are not allowed in timeline XML.")
     try:
         root = ET.fromstring(xml_text)
     except ET.ParseError as exc:
