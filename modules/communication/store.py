@@ -184,6 +184,6 @@ def message_context(*, task_id, recipient, limit=12):
     for item in messages:
         lines.append(
             f"[{item['created_at']}] {item['sender']} -> {item['recipient']} "
-            f"({item['message_type']}): {item['subject']}\\n{item['body'][:3000]}"
+            f"({item['message_type']}): {item['subject']}\n{item['body'][:3000]}"
         )
-    return "\\n\\n".join(lines)
+    return "\n\n".join(lines)
