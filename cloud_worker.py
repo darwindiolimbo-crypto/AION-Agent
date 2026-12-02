@@ -1357,7 +1357,7 @@ def process_independent_task_team(task, description, growth_team_context=""):
     statuses = task.setdefault("agent_statuses", {})
 
     # Weekly music has an explicit live-Gemini gate before any specialist or entry work.
-    if task.get("department") == "weekly_music" and not task.get("gemini_preflight", {}).get("status") == "passed":
+    if task.get("department") == "weekly_music" and (not isinstance(task.get("gemini_preflight"), dict) or task["gemini_preflight"].get("status") != "passed"):
         try:
             preflight = ask_with_metadata(
                 "AION LIVE GEMINI BRAIN PREFLIGHT. Reply with exactly: GEMINI_BRAIN_ONLINE. "
@@ -1365,14 +1365,15 @@ def process_independent_task_team(task, description, growth_team_context=""):
                 provider="gemini", history=[],
             )
             preflight_text = str(preflight.get("text", "")).strip()
-            if not preflight_text or str(preflight.get("provider", "")).casefold() != "gemini":
+            if "GEMINI_BRAIN_ONLINE" not in preflight_text or str(preflight.get("provider", "")).casefold() != "gemini":
                 raise RuntimeError("Gemini preflight returned an empty response or a non-Gemini provider.")
             from modules.communication.store import send_message, mark_delivered, acknowledge_message
+            preflight_key = "task-" + str(task.get("id")) + "-gemini-preflight-" + iso_utc(utc_now()).replace(":", "").replace("-", "")
             receipt_message = send_message(
                 sender="gemini", recipient="task_supervisor", task_id=str(task.get("id", "")),
                 message_type="gemini_preflight", subject="Live Gemini Brain preflight passed",
                 body=preflight_text[:2000], correlation_id="task-" + str(task.get("id")) + "-gemini-preflight",
-                idempotency_key="task-" + str(task.get("id")) + "-gemini-preflight",
+                idempotency_key=preflight_key,
                 metadata={"provider": preflight.get("provider"), "model": preflight.get("model"),
                           "request_id": preflight.get("request_id")},
             )
@@ -1397,7 +1398,7 @@ def process_independent_task_team(task, description, growth_team_context=""):
                     message_type="gemini_preflight_failed", subject="Weekly music dispatch gated",
                     body="No specialist or chart entry work was dispatched. " + failure,
                     correlation_id="task-" + str(task.get("id")) + "-gemini-preflight",
-                    idempotency_key="task-" + str(task.get("id")) + "-gemini-preflight",
+                    idempotency_key=preflight_key,
                     metadata={"provider": "gemini", "status": "failed"},
                 )
             except Exception:
