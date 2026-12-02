@@ -123,7 +123,7 @@ def validate_entry(entry, today=None, include_rights=True):
         background_path = safe_asset(entry.get("background_file"), BACKGROUND_EXTS)
         generation = entry.get("background_generation")
         if not isinstance(generation, dict):
-            errors.append("background: Gemini generation provenance missing")
+            errors.append("background: media generation provenance missing")
         else:
             provider = str(generation.get("provider", "")).lower()
             if provider not in {"gemini", "comfyui"}:
@@ -138,7 +138,7 @@ def validate_entry(entry, today=None, include_rights=True):
             if not str(generation.get("generated_at", "")).strip():
                 errors.append("background: generated_at missing")
             if not str(generation.get("prompt", "")).strip():
-                errors.append("background: exact Gemini prompt missing")
+                errors.append("background: exact Gemini-authored prompt missing")
             if not str(generation.get("visual_relevance", "")).strip():
                 errors.append("background: song-specific visual relevance explanation missing")
             if not str(generation.get("response_evidence", "")).strip():
@@ -169,7 +169,7 @@ def validate_entry(entry, today=None, include_rights=True):
                 errors.append(f"background: GIF decode failed ({type(exc).__name__}: {exc})")
             declared_hash = str(generation.get("sha256", "")).lower()
             if not re.fullmatch(r"[0-9a-f]{64}", declared_hash):
-                errors.append("background: valid SHA-256 missing from Gemini provenance")
+                errors.append("background: valid SHA-256 missing from media provenance")
             elif declared_hash != _sha256(background_path):
                 errors.append("background: SHA-256 does not match the actual GIF bytes")
     except ValueError as exc:
@@ -178,7 +178,7 @@ def validate_entry(entry, today=None, include_rights=True):
 
 
 def _recording_identity(artist, title):
-    """Normalize punctuation, case and accents before cross-chart deduplication."""
+    """Normalize punctuation, case and accents for within-territory duplicate checks."""
     def normalize(value):
         value = unicodedata.normalize("NFKD", str(value or ""))
         value = "".join(char for char in value if not unicodedata.combining(char))
