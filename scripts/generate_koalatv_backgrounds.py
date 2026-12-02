@@ -6,14 +6,17 @@ import hashlib
 import json
 import math
 import re
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter
 
-from scripts.koalatv_offline_top10 import select_top10
-
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.koalatv_offline_top10 import select_top10
 BASE = ROOT / "production" / "music_lyric_videos"
 ASSETS = BASE / "assets"
 EVIDENCE = BASE / "background_generation_evidence"
