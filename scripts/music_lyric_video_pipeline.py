@@ -26,7 +26,7 @@ ASSETS = BASE / "assets"
 OUTPUT = BASE / "rendered"
 EXPECTED = {"philippines": 10, "global": 10}
 AUDIO_EXTS = {".mp3", ".wav", ".m4a", ".aac", ".flac", ".ogg"}
-IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp"}
+BACKGROUND_EXTS = {".gif"}
 
 
 def safe_asset(value: str, extensions: set[str]) -> Path:
@@ -120,7 +120,43 @@ def validate_entry(entry, today=None, include_rights=True):
     except ValueError as exc:
         errors.append(f"timed lyrics: {exc}")
     try:
-        safe_asset(entry.get("background_file"), IMAGE_EXTS)
+        background_path = safe_asset(entry.get("background_file"), BACKGROUND_EXTS)
+        generation = entry.get("background_generation")
+        if not isinstance(generation, dict):
+            errors.append("background: Gemini generation provenance missing")
+        else:
+            if str(generation.get("provider", "")).lower() != "gemini":
+                errors.append("background: provider must be gemini")
+            if not str(generation.get("model", "")).strip():
+                errors.append("background: actual Gemini model identifier missing")
+            if not str(generation.get("generated_at", "")).strip():
+                errors.append("background: generated_at missing")
+            if not str(generation.get("prompt", "")).strip():
+                errors.append("background: exact Gemini prompt missing")
+            if not str(generation.get("visual_relevance", "")).strip():
+                errors.append("background: song-specific visual relevance explanation missing")
+            if generation.get("status") != "GENERATED_AND_VERIFIED":
+                errors.append("background: status must be GENERATED_AND_VERIFIED")
+            try:
+                with Image.open(background_path) as gif:
+                    frame_count = int(getattr(gif, "n_frames", 1))
+                    gif.seek(0)
+                    first_frame = gif.convert("RGB")
+                    duration_ms = int(gif.info.get("duration", 0))
+                if frame_count <= 1:
+                    errors.append("background: must be an animated GIF with more than one frame")
+                if duration_ms <= 0:
+                    errors.append("background: GIF frame duration must be positive")
+                declared_frames = generation.get("frame_count")
+                if not isinstance(declared_frames, int) or declared_frames != frame_count:
+                    errors.append("background: declared frame_count does not match GIF")
+            except Exception as exc:
+                errors.append(f"background: GIF decode failed ({type(exc).__name__}: {exc})")
+            declared_hash = str(generation.get("sha256", "")).lower()
+            if not re.fullmatch(r"[0-9a-f]{64}", declared_hash):
+                errors.append("background: valid SHA-256 missing from Gemini provenance")
+            elif declared_hash != _sha256(background_path):
+                errors.append("background: SHA-256 does not match the actual GIF bytes")
     except ValueError as exc:
         errors.append(f"background: {exc}")
     return errors
@@ -209,7 +245,7 @@ def render_entry(entry, out_dir):
     """Render one fully validated chart entry as a 16:9 landscape lyric video."""
     audio = safe_asset(entry["audio_file"], AUDIO_EXTS)
     lyrics = safe_asset(entry["lyrics_file"], {".lrc"})
-    source_background = safe_asset(entry["background_file"], IMAGE_EXTS)
+    source_background = safe_asset(entry["background_file"], BACKGROUND_EXTS)
     rows = parse_lrc(lyrics)
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -223,7 +259,9 @@ def render_entry(entry, out_dir):
     out_dir = out_dir / slug
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    image = Image.open(source_background).convert("RGB")
+    with Image.open(source_background) as gif:
+        gif.seek(0)
+        image = gif.convert("RGB")
     scale = max(1920 / image.width, 1080 / image.height)
     image = image.resize((int(image.width * scale), int(image.height * scale)), Image.Resampling.LANCZOS)
     left, top = (image.width - 1920) // 2, (image.height - 1080) // 2
@@ -231,9 +269,8 @@ def render_entry(entry, out_dir):
     draw = ImageDraw.Draw(image, "RGBA")
     draw.rectangle((0, 0, 1920, 92), fill=(0, 0, 0, 105))
     draw.text((70, 28), "KOALATV MUSIC", font=_font(30, True), fill=(255, 235, 200, 255))
-    background = out_dir / "background_1920x1080.png"
-    image.save(background, optimize=True)
-
+    # Keep the actual animated GIF as the final video's moving background.
+    # This still image is only a thumbnail/preview, never the MP4 background.
     thumb = image.resize((1280, 720), Image.Resampling.LANCZOS)
     td = ImageDraw.Draw(thumb, "RGBA")
     td.rectangle((0, 440, 1280, 720), fill=(0, 0, 0, 145))
@@ -248,9 +285,9 @@ def render_entry(entry, out_dir):
         "-of", "default=noprint_wrappers=1:nokey=1", str(audio)
     ]))
     filters = [
+        "fps=30",
         "scale=1920:1080:force_original_aspect_ratio=increase",
         "crop=1920:1080",
-        "zoompan=z='min(zoom+0.00035,1.06)':d=1:s=1920x1080:fps=30",
     ]
     font_path = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
     for index, (start, lyric) in enumerate(rows, 1):
@@ -276,7 +313,7 @@ def render_entry(entry, out_dir):
     video = out_dir / (slug + ".mp4")
     _run([
         "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
-        "-loop", "1", "-framerate", "30", "-i", str(background), "-i", str(audio),
+        "-stream_loop", "-1", "-i", str(source_background), "-i", str(audio),
         "-vf", ",".join(filters), "-t", f"{duration:.3f}",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
         "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-b:a", "256k",
@@ -296,13 +333,18 @@ def render_entry(entry, out_dir):
         "artist": entry["artist"], "title": entry["title"],
         "territory": entry["territory"], "rank": entry["rank"],
         "video": str(video.relative_to(ROOT)), "thumbnail": str(thumbnail.relative_to(ROOT)),
-        "background": str(background.relative_to(ROOT)),
+        "background": str(source_background.relative_to(ROOT)),
+        "background_sha256": _sha256(source_background),
+        "background_provider": "gemini",
+        "background_model": entry["background_generation"]["model"],
+        "background_visual_relevance": entry["background_generation"]["visual_relevance"],
+        "background_is_animated_gif": True,
         "video_sha256": _sha256(video), "thumbnail_sha256": _sha256(thumbnail),
         "audio_sha256": _sha256(audio), "lyrics_sha256": _sha256(lyrics),
         "width": 1920, "height": 1080, "fps": 30,
         "duration_seconds": round(float(probe["format"]["duration"]), 3),
         "av_sync": av_report, "lyric_cues": len(rows),
-        "visual_method": "original licensed artwork with subtle FFmpeg zoom animation",
+        "visual_method": "song-specific Gemini-generated animated GIF loop with timed lyric overlays",
         "watermark": "© KoalaTV 2026",
         "publisher_approval": "NOT_CREATED: independent hash-bound reviews are still required",
     }
