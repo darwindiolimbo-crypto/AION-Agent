@@ -316,7 +316,7 @@ def build_work_prompt(task_id):
         str(task.get("title", "")) + " " +
         str(task.get("department", ""))
     ).lower()
-    if "koala" in task_text or "episode" in task_text or "youtube" in task_text:
+    if any(term in task_text for term in ("koala", "episode", "youtube", "music", "lyric", "chart")):
         try:
             koalatv_policy = KOALATV_POLICY_FILE.read_text(encoding="utf-8")
         except OSError as exc:
@@ -335,8 +335,27 @@ def build_work_prompt(task_id):
                     f"no music-video work prompt was generated ({exc})."
                 )
             memory_sources.append(("KOALATV_MUSIC_VIDEO_BACKGROUND_STANDARD.md", music_visual_policy))
+            # Repeat the executable requirement in every specialist's assignment,
+            # including Gemini-facing prompts, so it cannot be lost in a long memory dump.
+            instructions += (
+                "\\n\\nMANDATORY PER-VIDEO GEMINI GIF TASK: For EACH chart song, ask Gemini "
+                "for a unique original animated GIF background that visibly matches that "
+                "song's verified genre, mood, lyrical themes and metadata. One distinct GIF "
+                "per video; never reuse a generic background. Obtain the actual animated "
+                "file, not a prompt or still image. If direct GIF output is unavailable, "
+                "have Gemini design coherent original frames and use available tools to "
+                "assemble a real looping GIF. Verify multiple frames, full decode, duration, "
+                "song-specific relevance and SHA-256; record actual Gemini model, prompt, "
+                "timestamp, path, frame count, hash and relevance in the manifest. AION's "
+                "offline FFmpeg renderer must combine that GIF with the exact authorized "
+                "audio, timed LRC/SRT lyrics and verified artist/title/chart metadata, "
+                "with readable synchronized lyrics and © KoalaTV 2026. No GIF means no "
+                "render success; no MP4 means no video success. Never fabricate Gemini "
+                "calls/files. If Gemini cannot generate it, record the exact blocker and "
+                "continue other tracks. Generated art does not clear music/lyrics rights."
+            )
 
-    memory_manifest = "\n".join(
+    memory_manifest = "\\n".join(
         f"- {name}: SHA256 {hashlib.sha256(content.encode('utf-8')).hexdigest()}"
         for name, content in memory_sources
     )
