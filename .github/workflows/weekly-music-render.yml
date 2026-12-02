@@ -57,31 +57,27 @@ jobs:
         id: render_videos
         if: github.event_name != 'pull_request'
         run: python3 scripts/koalatv_offline_top10.py --territory both
-      - name: Fail clearly when no eligible video was rendered
+      - name: Fail clearly when no eligible Top 10 video was rendered
         if: github.event_name != 'pull_request'
         run: |
           python3 - <<'PY'
-          import sys
+          import json
           from pathlib import Path
-          report = Path("production/music_lyric_videos/LATEST_RUN.md")
+          report = Path("production/music_lyric_videos/LATEST_OFFLINE_TOP10_RUN.json")
           if not report.is_file():
-              print("BLOCKED_NO_PRODUCTION_REPORT: renderer did not write LATEST_RUN.md")
+              print("BLOCKED_NO_PRODUCTION_REPORT: offline Top 10 renderer did not write its report")
               raise SystemExit(2)
-          content = report.read_text(encoding="utf-8")
-          prefix = "**Rendered and QA-passed:**"
-          line = next((item for item in content.splitlines() if item.startswith(prefix)), "")
-          if not line:
-              print("BLOCKED_UNVERIFIABLE_RENDER_COUNT: production report has no QA-passed count")
+          data = json.loads(report.read_text(encoding="utf-8"))
+          rendered = int(data.get("rendered_count", 0))
+          expected = int(data.get("target_count", 20))
+          print(f"Offline Top 10 renderer: {rendered}/{expected} videos rendered")
+          if rendered < 1:
+              print("BLOCKED_NO_PRODUCTION_OUTPUT: no MP4 was rendered; inspect blocked entries in the report")
               raise SystemExit(2)
-          try:
-              count = int(line[len(prefix):].strip())
-          except ValueError:
-              print("BLOCKED_UNVERIFIABLE_RENDER_COUNT: QA-passed count is not an integer")
+          if rendered != expected or data.get("blocked"):
+              print("PARTIAL_PRODUCTION_OUTPUT: incomplete Top 10 set; publishing remains gated")
               raise SystemExit(2)
-          if count < 1:
-              print("BLOCKED_NO_PRODUCTION_OUTPUT: zero media-complete videos passed render and QA; pending rights evidence is reported separately and is not a production blocker")
-              raise SystemExit(2)
-          print(f"Verified {count} rendered and QA-passed video(s).")
+          print(f"Verified all {rendered} requested Top 10 MP4 files.")
           PY
       - name: Verify YouTube OAuth and exact target channel (secret-safe preflight)
         id: publisher_preflight
@@ -136,10 +132,10 @@ jobs:
       - name: Publish workflow summary
         if: always() && github.event_name != 'pull_request'
         run: |
-          if [ -f production/music_lyric_videos/LATEST_RUN.md ]; then
-            cat production/music_lyric_videos/LATEST_RUN.md >> "$GITHUB_STEP_SUMMARY"
+          if [ -f production/music_lyric_videos/LATEST_OFFLINE_TOP10_RUN.json ]; then
+            python3 -m json.tool production/music_lyric_videos/LATEST_OFFLINE_TOP10_RUN.json >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "No music production report was generated." >> "$GITHUB_STEP_SUMMARY"
+            echo "No offline Top 10 production report was generated." >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Preserve render reports and exact media files
         if: always() && github.event_name != 'pull_request'
