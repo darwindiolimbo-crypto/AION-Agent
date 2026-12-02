@@ -12,6 +12,20 @@ Gemini is AION's reasoning and coordination brain. Specialist agents are account
 6. **Unresolved needs route onward.** Every unavailable resource becomes an explicit blocker with a named next owner and exact requested action.
 7. **Persist the exchange.** The request, Gemini response, specialist decision, actions and evidence are retained in the agent report/handoff.
 
+
+## Actual transport and provider execution
+
+The worker implements the exchange as separate stages, not as one model response pretending to be both parties:
+
+1. The specialist request is generated in its own role-scoped provider call and persisted to the SQLite inbox addressed to `gemini`.
+2. The Gemini inbox consumer atomically claims that message and invokes `provider="gemini"` explicitly. It does not silently substitute another provider.
+3. Gemini's response is persisted to the requesting agent's inbox before specialist execution begins. The request is acknowledged by Gemini; the response is acknowledged by the specialist after it consumes the result.
+4. The specialist receives the actual response in a separate execution call and returns its decision, actions and evidence.
+5. If Gemini is unavailable, the dispatcher persists an explicit unavailable response. Weekly music dispatch is gated until a fresh live Gemini preflight succeeds; no specialist or chart-entry work starts on a failed preflight.
+6. For non-weekly work, the specialist may continue only with the unavailability clearly supplied as context. A fallback provider response is labeled with its actual provider and is never represented as a Gemini response.
+
+The Workplace API exposes authenticated send, inbox, history, acknowledgement, retry and Gemini-processing operations. SQLite records are idempotent and include correlation IDs, task IDs, delivery states and reply references. Message content is redacted for common credential patterns and treated as untrusted input.
+
 ## Required structured exchange
 - `SPECIALIST_REQUEST_TO_GEMINI`: need, why needed, required format/evidence.
 - `GEMINI_BRAIN_RESPONSE`: supplied guidance, verified context, unavailable resources, recommended next actions.
