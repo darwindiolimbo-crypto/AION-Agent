@@ -29,7 +29,7 @@ class MusicLyricPipelineTests(unittest.TestCase):
     def test_manifest_accepts_ranked_replacement_beyond_top_ten(self):
         entry = {
             "territory": "philippines", "rank": 11, "artist": "LANY", "title": "XXL",
-            "chart": "Example Chart", "chart": "Example Chart", "chart_week": "2026-11-28", "source_url": "https://example.com/chart",
+            "chart": "Example Chart", "chart_week": "2026-11-28", "source_url": "https://example.com/chart",
         }
         errors = pipeline.validate_entry(entry, today=date(2026, 12, 2))
         self.assertFalse(any("rank must be an integer" in error for error in errors))
