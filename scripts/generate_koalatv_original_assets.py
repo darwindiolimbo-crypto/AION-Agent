@@ -118,7 +118,7 @@ def timestamp_srt(seconds: float) -> str:
 def original_lyrics(seed: int, title: str) -> list[str]:
     # Each track receives its own deterministic selection and order of original couplets.
     rng = random.Random(seed)
-    couplets = rng.sample(LYRIC_COUPLETS, 11)
+    couplets = rng.sample(LYRIC_COUPLETS, 12)
     lines = [line for couplet in couplets for line in couplet]
     # The title is introduced as a KoalaTV original work, not as the chart recording.
     lines[10] = f"{title}, we are finding our way"
