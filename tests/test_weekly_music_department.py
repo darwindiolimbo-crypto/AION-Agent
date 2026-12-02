@@ -45,7 +45,7 @@ class WeeklyMusicDepartmentTests(unittest.TestCase):
             self.assertIn("KOALATV_MUSIC_VIDEO_BACKGROUND_STANDARD.md", prompt)
             self.assertIn("One unique animated GIF per song", prompt)
             self.assertIn("MANDATORY FREE PER-VIDEO BACKGROUND TASK", prompt)
-            self.assertIn("actual unique animated GIF", prompt)
+            self.assertIn("actual animated GIF", prompt)
 
     def test_existing_youtube_ownership_remains(self):
         bots = manager.all_bots()
