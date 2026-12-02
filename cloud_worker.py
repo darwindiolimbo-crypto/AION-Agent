@@ -1184,6 +1184,9 @@ def _persist_specialist_communications(task, agent_id, output, provider=None):
     request = sections.get("SPECIALIST_REQUEST_TO_GEMINI", "")
     response = sections.get("GEMINI_BRAIN_RESPONSE", "")
     decision = sections.get("SPECIALIST_DECISION_AND_EXECUTION", "")
+    actual_provider = re.sub(r"[^A-Za-z0-9_.:@*-]", "_", str(provider or "unverified_provider"))[:128]
+    is_gemini = actual_provider.casefold() == "gemini"
+    allowed_agents = {str(item) for item in task.get("assigned_agents", [])}
     created = []
     correlation = "task-" + task_id + "-" + str(agent_id)
     request_message = None
@@ -1196,8 +1199,6 @@ def _persist_specialist_communications(task, agent_id, output, provider=None):
         )
         created.append(request_message)
     if response:
-        actual_provider = re.sub(r"[^A-Za-z0-9_.:@*-]", "_", str(provider or "unverified_provider"))[:128]
-        is_gemini = actual_provider.casefold() == "gemini"
         response_message = send_message(
             sender="gemini" if is_gemini else actual_provider,
             recipient=str(agent_id), task_id=task_id,
@@ -1216,13 +1217,23 @@ def _persist_specialist_communications(task, agent_id, output, provider=None):
             acknowledge_message(request_message["message_id"], "gemini")
     # Peer requests are only routed when the specialist explicitly names a recipient.
     peer = re.search(r"(?im)^\s*PEER_HANDOFF_TO\s*:\s*([A-Za-z0-9_.-]{1,100})\s*$", decision)
-    if peer:
+    if peer and peer.group(1) in allowed_agents and peer.group(1) != str(agent_id):
         peer_body = decision[:12000] or "Please review the specialist's handoff request."
         created.append(send_message(
             sender=str(agent_id), recipient=peer.group(1), task_id=task_id,
             message_type="peer_handoff", subject="Specialist peer handoff request",
             body=peer_body, correlation_id=correlation,
             idempotency_key=correlation + "-peer-" + peer.group(1),
+        ))
+    # Gemini may proactively route a task-scoped instruction, but only when the
+    # response came from the actual Gemini provider and the target is assigned.
+    dispatch = re.search(r"(?im)^\s*GEMINI_DISPATCH_TO\s*:\s*([A-Za-z0-9_.-]{1,100})\s*$", response)
+    if is_gemini and dispatch and dispatch.group(1) in allowed_agents:
+        created.append(send_message(
+            sender="gemini", recipient=dispatch.group(1), task_id=task_id,
+            message_type="gemini_directive", subject="Gemini proactive agent instruction",
+            body=response[:12000], correlation_id=correlation,
+            idempotency_key=correlation + "-gemini-dispatch-" + dispatch.group(1),
         ))
     from modules.communication.store import acknowledge_task_inbox
     acknowledge_task_inbox(task_id=task_id, agent_id=agent_id)
