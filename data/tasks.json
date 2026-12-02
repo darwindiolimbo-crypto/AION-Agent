@@ -137,12 +137,13 @@
     "immediate_execution": true,
     "dispatch_requested_at": "2026-12-02T03:57:00+08:00",
     "last_attempt_at": "2026-12-01T18:49:01Z",
-    "latest_report": "reports/task_4_global_top10_actionability_20261202.md",
+    "latest_report": "reports/task_4_global_top10_rights_holder_map_20261202.md",
     "processed_at": "2026-12-02T07:21:04.790495Z",
     "chart_refresh_report": "reports/task_4_global_top10_refresh_20261202.md",
     "rights_leads_report": "reports/task_4_global_top10_rights_leads_20261202.md",
     "chart_verified_at": "2026-12-02",
-    "last_error": "Weekly music remains open until the release quota has verified unique YouTube upload IDs and public visibility. Revisit prior blockers only if new evidence exists; continue the next unreviewed chart ranks and lawful standalone fallback work."
+    "last_error": "Weekly music remains open until the release quota has verified unique YouTube upload IDs and public visibility. Revisit prior blockers only if new evidence exists; continue the next unreviewed chart ranks and lawful standalone fallback work.",
+    "rights_holder_map_report": "reports/task_4_global_top10_rights_holder_map_20261202.md"
   },
   {
     "id": 5,
