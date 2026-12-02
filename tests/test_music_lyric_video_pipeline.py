@@ -57,6 +57,19 @@ class MusicLyricPipelineTests(unittest.TestCase):
         result = pipeline.validate_manifest({"entries": entries}, today=date(2026, 11, 29))
         self.assertTrue(any("duplicate recording" in error for item in result for error in item["errors"]))
 
+    def test_manifest_deduplicates_accents_and_punctuation(self):
+        base = {
+            "chart_week": "2026-11-28", "source_url": "https://example.com/chart",
+            "audio_file": "missing.mp3", "lyrics_file": "missing.lrc",
+            "background_file": "missing.png", "rights": {},
+        }
+        entries = [
+            dict(base, territory="global", rank=1, artist="ADELA", title="Ain't In LA"),
+            dict(base, territory="philippines", rank=11, artist="ADÉLA", title="Aint In LA!"),
+        ]
+        result = pipeline.validate_manifest({"entries": entries}, today=date(2026, 12, 2))
+        self.assertTrue(any("duplicate recording" in error for item in result for error in item["errors"]))
+
     def test_entry_blocks_missing_permissions_and_assets(self):
         entry = {
             "territory": "philippines", "rank": 1, "artist": "Artist", "title": "Track",
