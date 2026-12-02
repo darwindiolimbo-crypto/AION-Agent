@@ -30,6 +30,26 @@ Google Veo generation is not a free default. The Google Gemini API pricing page 
 
 ### 3. Online editor / timeline assembly
 
+
+Gemini can return a structured JSON edit plan, which AION converts to WeVideo timeline XML using `scripts/build_wevideo_timeline.py`. Layer order is top-to-bottom; each layer's items play sequentially. Media URLs must be publicly reachable HTTPS URLs.
+
+Example plan:
+```json
+{
+  "layers": [
+    {"items": [{"type": "text", "text": "KOALATV PRESENTS", "duration_ms": 4000, "font": "Roboto", "fontSize": 72, "color": "#ffffff"}]},
+    {"items": [{"type": "video", "src": "https://media.example.com/scene-01.mp4", "duration_ms": 8000}]},
+    {"items": [{"type": "audio", "src": "https://media.example.com/narration.wav", "duration_ms": 8000}]}
+  ]
+}
+```
+
+Convert and render:
+```bash
+python3 scripts/build_wevideo_timeline.py \\\n  --plan-json production/video_jobs/episode/timeline.json \\\n  --output-xml production/video_jobs/episode/timeline.xml
+python3 scripts/wevideo_renderer.py \\\n  --timeline-xml production/video_jobs/episode/timeline.xml \\\n  --resolution 1080p --fps 30 \\\n  --output-dir production/wevideo_exports/episode
+```
+
 The repository currently has two different things:
 - `scripts/build_clipchamp_handoff.py`: creates a Clipchamp brief, timeline CSV, asset map and thumbnail brief. It does not open Clipchamp, manipulate the editor, or export MP4.
 - `scripts/music_lyric_video_pipeline.py` and the animation FFmpeg editor: can assemble and encode a real MP4 without a browser login.
