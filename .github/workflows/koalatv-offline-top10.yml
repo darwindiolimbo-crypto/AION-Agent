@@ -1,0 +1,78 @@
+name: KoalaTV Offline Top 10 Video Creator
+
+on:
+  workflow_dispatch:
+    inputs:
+      territory:
+        description: Chart to render
+        required: true
+        type: choice
+        options:
+          - global
+          - philippines
+          - both
+        default: global
+      week:
+        description: Optional output label (defaults to manifest week)
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: koalatv-offline-top10-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  render-top10:
+    name: Render Top 10 with offline FFmpeg
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Install offline video tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core python3-pil
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
+
+      - name: Compile renderer and run unit tests
+        run: |
+          python3 -m py_compile scripts/music_lyric_video_pipeline.py scripts/koalatv_offline_top10.py
+          python3 -m unittest tests.test_music_lyric_video_pipeline tests.test_koalatv_offline_top10 -v
+
+      - name: Render selected Top 10 chart offline
+        id: render
+        env:
+          TERRITORY: ${{ inputs.territory }}
+          WEEK_LABEL: ${{ inputs.week }}
+        run: |
+          args=(--territory "${TERRITORY}")
+          if [ -n "${WEEK_LABEL}" ]; then args+=(--week "${WEEK_LABEL}"); fi
+          python3 scripts/koalatv_offline_top10.py "${args[@]}"
+
+      - name: Preserve MP4s, thumbnails and render evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: koalatv-offline-top10-${{ inputs.territory }}-${{ github.run_number }}
+          path: |
+            production/music_lyric_videos/rendered_offline_top10/
+            production/music_lyric_videos/LATEST_OFFLINE_TOP10_RUN.json
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Summarize production result
+        if: always()
+        run: |
+          if [ -f production/music_lyric_videos/LATEST_OFFLINE_TOP10_RUN.json ]; then
+            cat production/music_lyric_videos/LATEST_OFFLINE_TOP10_RUN.json >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No render report was produced. Check the renderer step logs." >> "$GITHUB_STEP_SUMMARY"
+          fi
