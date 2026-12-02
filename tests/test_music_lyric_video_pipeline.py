@@ -133,10 +133,10 @@ class MusicLyricPipelineTests(unittest.TestCase):
             assets = root / "production" / "music_lyric_videos" / "assets"
             assets.mkdir(parents=True)
             gif_path = assets / "song_background.gif"
-            frames = [Image.new("RGB", (64, 36), color=(index * 100, 0, 0))
+            frames = [Image.new("RGB", (640, 360), color=(index * 100, 0, 0))
                       for index in range(2)]
             frames[0].save(gif_path, save_all=True, append_images=frames[1:],
-                           duration=[120, 120], loop=0)
+                           duration=[600, 600], loop=0)
             digest = hashlib.sha256(gif_path.read_bytes()).hexdigest()
             entry = {
                 "territory": "global", "rank": 1, "artist": "Artist", "title": "Track",
@@ -165,7 +165,7 @@ class MusicLyricPipelineTests(unittest.TestCase):
             assets = root / "production" / "music_lyric_videos" / "assets"
             assets.mkdir(parents=True)
             static_path = assets / "static.gif"
-            Image.new("RGB", (64, 36), color=(0, 0, 0)).save(static_path, format="GIF")
+            Image.new("RGB", (640, 360), color=(0, 0, 0)).save(static_path, format="GIF")
             entry = {
                 "territory": "global", "rank": 1, "artist": "Artist", "title": "Track",
                 "chart": "Example Chart", "chart_week": "2026-11-28",
