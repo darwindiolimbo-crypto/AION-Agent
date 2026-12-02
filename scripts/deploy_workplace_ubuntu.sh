@@ -25,10 +25,13 @@ fi
 
 mkdir -p "$APP_HOME/releases" "$RUNTIME_DIR" "$SHARED_DIR" "$SERVICE_DIR"
 for name in data assets logs reports production promotion; do
-  mkdir -p "$SHARED_DIR/$name"
-  # First deployment only: preserve any existing runtime content in this release.
-  if [[ ! -L "$RELEASE_DIR/$name" && -d "$RELEASE_DIR/$name" ]]; then
-    cp -a "$RELEASE_DIR/$name/." "$SHARED_DIR/$name/"
+  # Seed persistent state only when this shared directory does not exist.
+  # Never copy tracked release data over an existing runtime data directory.
+  if [[ ! -d "$SHARED_DIR/$name" ]]; then
+    mkdir -p "$SHARED_DIR/$name"
+    if [[ ! -L "$RELEASE_DIR/$name" && -d "$RELEASE_DIR/$name" ]]; then
+      cp -a "$RELEASE_DIR/$name/." "$SHARED_DIR/$name/"
+    fi
   fi
   if [[ -e "$RELEASE_DIR/$name" && ! -L "$RELEASE_DIR/$name" ]]; then
     mv "$RELEASE_DIR/$name" "$RELEASE_DIR/$name.release-source"
@@ -57,7 +60,6 @@ Wants=network-online.target
 Type=simple
 WorkingDirectory=$CURRENT
 EnvironmentFile=$RUNTIME_DIR/workplace-auth.env
-EnvironmentFile=-$RUNTIME_DIR/provider.env
 Environment=AION_RUNTIME_DIR=$RUNTIME_DIR
 Environment=AION_WORKPLACE_HOST=127.0.0.1
 Environment=AION_WORKPLACE_PORT=8765
