@@ -32,7 +32,7 @@ DESCRIPTION = (
     "timestamp, prompt and ComfyUI evidence references, frame count and actual SHA-256. "
     "Verify GIF format, multiple frames, full-frame decode, duration, landscape ratio "
     "and song-specific relevance. "
-    "The producer must discover and retrieve audio and timed lyrics/captions, using only authorized audio. "
+    "The producer must must discover and retrieve audio and timed lyrics/captions; use only authorized audio. "
     "Generate timed LRC/SRT and validate them against the exact audio. Update the weekly "
     "manifest with real asset paths and evidence. The offline FFmpeg renderer on "
     "GitHub-hosted Actions must use the actual animated GIF as a looping background "
