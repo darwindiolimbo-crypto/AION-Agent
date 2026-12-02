@@ -49,7 +49,7 @@ def _dispatch_production(reason, now):
     }
 
 
-def _dispatch_worker(reason, now):
+def _dispatch_worker(reason, now, task_ids=None):
     repo = os.getenv("GITHUB_REPOSITORY", "")
     token = os.getenv("GITHUB_TOKEN", "")
     if not repo or not token:
@@ -77,7 +77,10 @@ def _dispatch_worker(reason, now):
     if active:
         return {"status": "already_running", "run_id": active[0].get("id")}
     url = f"https://api.github.com/repos/{repo}/actions/workflows/aion-cloud-worker.yml/dispatches"
-    body = json.dumps({"ref": "main"}).encode()
+    payload = {"ref": "main"}
+    if task_ids:
+        payload["inputs"] = {"task_ids": ",".join(str(x) for x in task_ids)}
+    body = json.dumps(payload).encode()
     dispatch = urllib.request.Request(url, data=body, method="POST", headers={
         "Authorization": f"Bearer {token}",
         "Accept": "application/vnd.github+json",
@@ -187,6 +190,8 @@ def main():
         for t in tasks if t.get("week_key") == week_key and t.get("schedule") == "weekly"
     ]
     pending_weekly = [t for t in weekly_tasks if t.get("status") == "pending"]
+    task4 = next((t for t in tasks if str(t.get("id")) == "4"), None)
+    task4_pending = bool(task4 and task4.get("status") == "pending")
     lines += ["## Weekly department assignment audit", "",
               f"- ISO week: {week_key}",
               f"- Assigned tasks: {len(weekly_tasks)}",
@@ -194,14 +199,15 @@ def main():
     for task in weekly_tasks:
         lines.append(f"- Task #{task.get('id')} ({task.get('department')}): {task.get('status')}")
     worker_recovery = None
-    if pending_weekly:
+    if pending_weekly or task4_pending:
         try:
-            worker_recovery = _dispatch_worker("pending weekly department tasks", now)
+            reason = "priority KoalaTV music production Task 4 pending" if task4_pending else "pending weekly department tasks"
+            worker_recovery = _dispatch_worker(reason, now, task_ids=["4"] if task4_pending else None)
         except Exception as exc:
             worker_recovery = {"status": "dispatch_failed", "error": f"{type(exc).__name__}: {str(exc)[:500]}"}
         lines.append(f"- Worker recovery: {json.dumps(worker_recovery, ensure_ascii=False)}")
     else:
-        lines.append("- No pending weekly assignments.")
+        lines.append("- No pending weekly assignments or priority Task 4 recovery needed.")
     lines.append("")
     missing_secrets = _write_credentials()
     if missing_secrets:
