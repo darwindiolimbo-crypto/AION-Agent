@@ -22,6 +22,7 @@ from modules.departments.manager import GLOBAL_AGENT_OPERATING_RULES
 from modules.agent_ops import record_agent_event, latest_agent_outputs, build_handoff_context, preflight_pending_agent_logs
 from modules.time_config import utc_now, iso_utc
 from modules.tasking.policy import dependencies_ready
+from modules.tasking.assurance import (task_is_dispatchable, capability_preflight, block_on_external, persist_task_snapshot)
 
 ROOT = Path(__file__).resolve().parent
 TASKS = ROOT / "data" / "tasks.json"
@@ -97,6 +98,10 @@ def save_tasks(tasks):
         json.dump(tasks, handle, indent=2, ensure_ascii=False)
         handle.write("\n")
     temp.replace(TASKS)
+    # Per-task snapshots reduce contention and preserve independently recoverable state.
+    for item in tasks:
+        if isinstance(item, dict) and item.get("id") is not None:
+            persist_task_snapshot(ROOT, item)
 
 
 def persist_agent_activity(task):
@@ -1456,7 +1461,7 @@ def _main_without_worker_lock():
     pending = sorted(
         (
             t for t in tasks
-            if t.get("status") == "pending"
+            if task_is_dispatchable(t, now)
             and (task_filter is None or int(t.get("id", 0)) in task_filter)
             and (excluded_task_ids is None or int(t.get("id", 0)) not in excluded_task_ids)
             and task_is_due(t, now)
@@ -1515,11 +1520,13 @@ def _main_without_worker_lock():
                 count = save_story_bank(task, result)
                 print(f"AION: validated and saved {count} weekly Koala episode briefs.")
         except Exception as error:
-            task["status"] = "pending"
+            from modules.tasking.assurance import record_failure
             task["last_attempt_at"] = iso_utc(utc_now())
-            task["last_error"] = f"{type(error).__name__}: {str(error)[:700]}"
+            failure_text = f"{type(error).__name__}: {str(error)[:1000]}"
+            next_status = record_failure(task, failure_text, utc_now())
+            task["last_error"] = failure_text
             save_tasks(tasks)
-            print(f"AION: task #{task_id} failed; returned to pending for retry: {error}")
+            print(f"AION: task #{task_id} {next_status}; retry schedule={task.get('recovery', {}).get('next_retry_at')}: {error}")
             continue
 
         now = utc_now()
@@ -1542,12 +1549,13 @@ def _main_without_worker_lock():
         task["report"] = str(report_path.relative_to(ROOT))
         if task.get("agent_cycle_complete", True):
             if task.get("department") == "weekly_music" and not task.get("weekly_release_quota_complete", False):
-                task["status"] = "pending"
-                task["last_error"] = (
-                    "Weekly music remains open until the release quota has verified unique YouTube upload IDs "
-                    "and public visibility. Revisit prior blockers only if new evidence exists; continue the next "
-                    "unreviewed chart ranks and lawful standalone fallback work."
+                block_on_external(
+                    task, owner="KoalaTV channel owner / rights holders",
+                    action="Provide verifiable master-use, composition/synchronization and asset permissions; then supply actual audio, timed lyrics and artwork paths or approve independently verified original assets.",
+                    reason="Weekly release quota cannot pass: media files, independent rights proof and YouTube read-back receipts are not present.",
+                    recheck_at=(utc_now() + timedelta(days=1)).isoformat(),
                 )
+                task["last_error"] = "External production and rights evidence required; no release success claimed."
                 # Specialist execution receipts are durable. An unmet release quota
                 # keeps the TASK pending, but must not erase successful specialist
                 # states or manufacture a new pending cycle. New evidence or a

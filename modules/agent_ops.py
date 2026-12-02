@@ -6,6 +6,8 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 
+from modules.tasking.assurance import write_structured_handoff
+
 ROOT = Path(__file__).resolve().parents[1]
 REPORTS = ROOT / "reports"
 RUNS_DIR = REPORTS / "agent_runs"
@@ -96,6 +98,15 @@ def record_agent_event(
             "repair_attempt": int(repair_attempt),
             "error": safe_error or None,
         }
+    # Persist a compact handoff separately from the human-readable transcript.
+    # Invocation success is deliberately not copied into completion evidence.
+    write_structured_handoff(
+        ROOT, task_id=task_id, agent_id=agent_id,
+        inputs=[{"task_id": task_id, "agent_status": status}],
+        outputs=[{"log_path": relative}],
+        evidence=[], next_owner=str((task.get("next_owner") if isinstance(task, dict) else None)
+                                    or "task_supervisor"),
+    )
     return relative
 
 
