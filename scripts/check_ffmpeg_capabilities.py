@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "production" / "music_lyric_videos" / "LATEST_FFMPEG_CAPABILITIES.json"
-LATEST_STABLE_REFERENCE = "8.1.4"
+LATEST_STABLE_REFERENCE = "9.1"
 REQUIRED_ENCODERS = {"libx264", "aac"}
 REQUIRED_FILTERS = {"drawtext", "fps", "scale", "crop", "loudnorm", "astats", "silencedetect"}
 REQUIRED_DEMUXERS = {"gif", "mov", "mp3", "wav", "flac"}
