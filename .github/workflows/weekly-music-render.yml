@@ -65,7 +65,7 @@ concurrency:
 jobs:
   render-weekly-chart-videos:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 180
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
       AION_GEMINI_FREE_MODEL: gemini-2.5-flash
