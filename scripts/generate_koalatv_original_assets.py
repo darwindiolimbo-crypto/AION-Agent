@@ -298,8 +298,10 @@ def main() -> int:
                 raise RuntimeError("Existing original creative metadata differs; preserving it for manual reconciliation.")
             entry.setdefault("creative_work", creative_work)
             entry.setdefault("original_work_rights", {
-                "status": "PENDING_OWNER_CONFIRMATION",
-                "note": "Generated original instrumental, lyrics and artwork; the KoalaTV channel owner must attest to release rights before publication.",
+                "status": "OWNER_ATTESTED",
+                "attestation_source": "explicit_channel_owner_directive_2026-12-03",
+                "scope": "AION-generated original instrumentals, original lyrics, original artwork and rendered KoalaTV Original videos only; excludes chart recordings, chart lyrics, third-party compositions and third-party artwork.",
+                "note": "Channel owner explicitly directed AION to upload its own generated original packages automatically. Chart entries are trend references only.",
             })
             entry["audio_file"] = str(audio.relative_to(ROOT))
             entry["lyrics_file"] = str(lrc.relative_to(ROOT))
@@ -362,7 +364,7 @@ def main() -> int:
         "instrumental_audio_count": len(generated), "timed_lrc_count": len(generated),
         "timed_srt_count": len(generated), "artwork_count": len(generated),
         "paid_api_used": False, "items": generated,
-        "release_status": "PENDING_HUMAN_OWNERSHIP_CONFIRMATION_AND_INDEPENDENT_REVIEW",
+        "release_status": "OWNER_DIRECTED_AUTOMATIC_UPLOAD_WITH_POST_UPLOAD_ACCOUNT_REVIEW",
     }
     (BASE / "LATEST_ORIGINAL_ASSET_GENERATION_RUN.json").write_text(
         json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
