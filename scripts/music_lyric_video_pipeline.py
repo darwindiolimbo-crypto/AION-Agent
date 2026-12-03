@@ -293,6 +293,8 @@ def validate_entry(entry, today=None, include_rights=True):
                     errors.append("background: evidence model does not match manifest provenance")
                 if evidence.get("prompt_provider") != "gemini":
                     errors.append("background: evidence must identify Gemini as prompt provider")
+                if evidence.get("prompt_model") != generation.get("prompt_model"):
+                    errors.append("background: evidence Gemini model does not match manifest provenance")
                 if evidence.get("prompt") != generation.get("prompt"):
                     errors.append("background: exact prompt does not match evidence")
                 if evidence.get("sha256") != declared_hash or evidence.get("gif_path") != str(entry.get("background_file")):
