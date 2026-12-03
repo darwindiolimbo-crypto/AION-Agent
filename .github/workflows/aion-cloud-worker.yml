@@ -21,8 +21,10 @@ permissions:
   contents: write
   actions: read
 
+# Recovery namespace: bypass any stale lock held by an older queued/cancelled worker run.
+# The worker still processes one task per run and keeps cancellation disabled.
 concurrency:
-  group: aion-cloud-worker
+  group: aion-cloud-worker-recovery
   cancel-in-progress: false
 
 jobs:
