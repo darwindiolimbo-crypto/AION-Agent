@@ -60,7 +60,9 @@ def process_gemini_request(message_id):
         "ROUTED MESSAGE BODY:\n" + str(request.get("body", ""))[:18000]
     )
     try:
-        # The shared lock reduces free-tier concurrency bursts; 429s are not retried.\n        receipt = call_gemini(prompt)\n        answer = str(receipt.get("text", "")).strip()
+        # The shared lock reduces free-tier concurrency bursts; 429s are not retried.
+        receipt = call_gemini(prompt)
+        answer = str(receipt.get("text", "")).strip()
         actual_provider = str(receipt.get("provider") or "").casefold()
         if not answer or actual_provider != "gemini":
             raise RuntimeError("Gemini returned an empty answer or a non-Gemini provider.")
