@@ -348,16 +348,20 @@ def validate_manifest(data, today=None, include_rights=True):
             try:
                 background_path = safe_asset(entry.get("background_file"), BACKGROUND_EXTS)
                 digest = _sha256(background_path)
-                identity = (str(background_path.resolve()), digest)
-                if identity in backgrounds:
+                identities = (("path", str(background_path.resolve())), ("sha256", digest))
+                duplicate_index = next(
+                    (backgrounds[key] for key in identities if key in backgrounds), None
+                )
+                if duplicate_index is not None:
                     message = (
-                        "background: duplicate GIF reused by multiple songs; every lyric video "
-                        "must have a distinct song-specific animated background"
+                        "background: duplicate GIF path or identical GIF bytes reused by multiple "
+                        "songs; every lyric video must have its own distinct song-specific animated background"
                     )
                     result_item["errors"].append(message)
-                    results[backgrounds[identity]]["errors"].append(message)
+                    results[duplicate_index]["errors"].append(message)
                 else:
-                    backgrounds[identity] = len(results)
+                    for key in identities:
+                        backgrounds[key] = len(results)
             except ValueError:
                 pass  # validate_entry already reports missing/invalid background paths.
         results.append(result_item)
