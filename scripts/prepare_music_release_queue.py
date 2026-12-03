@@ -62,6 +62,25 @@ def prepare(candidates_path=CANDIDATES, queue_path=QUEUE, report_path=REPORT):
             raise ValueError("Candidate is missing required publisher fields: " + ", ".join(missing))
         key = _key(candidate)
         if key in by_key:
+            release = by_key[key]
+            # Refresh only the exact generated-original candidate fields and the
+            # standing owner directive; never rewrite an already-recorded upload.
+            if release.get("publisher_status") not in {"PUBLISHED", "UPLOADED"} and not release.get("video_id"):
+                release.update(candidate)
+                release.update({
+                    "release_authorized": True,
+                    "privacy_status": "public",
+                    "made_for_kids": False,
+                    "agent_approval": None,
+                    "owner_rights_attestation": {
+                        "status": "OWNER_ATTESTED",
+                        "scope": "AION-generated original instrumental, lyrics, artwork and video only; no third-party master, composition, lyrics or artwork",
+                        "source": "explicit_channel_owner_directive_2026-12-03"
+                    },
+                    "post_upload_review": {"agent": POST_UPLOAD_REVIEWER, "status": "PENDING"},
+                    "publisher_status": "READY_FOR_AUTOMATIC_UPLOAD",
+                    "idempotency_key": key,
+                })
             preserved += 1
             continue
         release = dict(candidate)
