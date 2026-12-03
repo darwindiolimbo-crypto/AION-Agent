@@ -1,11 +1,15 @@
 {
   "checked_at": "2026-12-03T03:33:59.079177Z",
-  "status": "REVIEW_QUEUE_PREPARED",
+  "status": "INVALID_OUTPUTS_QUARANTINED",
   "candidate_count": 20,
   "added_to_review_queue": 0,
   "existing_records_preserved": 20,
   "pending_authorization_count": 0,
   "post_upload_reviewer": "youtube_account_manager",
   "uploads_attempted": 0,
-  "note": "Owner directive authorizes only AION-generated original assets. Account manager review occurs after upload."
+  "note": "The rejected Global Top 10 one-minute distorted outputs were removed from active candidate/release queues. Upload ledger retains invalidation tombstones for audit and duplicate prevention; these are not valid releases. YouTube channel deletion must be completed separately.",
+  "invalidated_at": "2026-12-03T17:51:00+08:00",
+  "invalidated_global_uploads": 10,
+  "release_queue_entries_removed": 10,
+  "candidate_entries_removed": 10
 }
