@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-12-03T00:15:06.659862Z",
+  "status": "REVIEW_QUEUE_PREPARED",
+  "candidate_count": 20,
+  "added_to_review_queue": 20,
+  "existing_records_preserved": 0,
+  "pending_authorization_count": 20,
+  "reviewers": [
+    "seo_specialist",
+    "story_editor",
+    "audience_growth_agent",
+    "child_safety_reviewer"
+  ],
+  "uploads_attempted": 0,
+  "note": "Queue preparation does not approve reviews, attest ownership, authorize release, or upload videos."
+}
