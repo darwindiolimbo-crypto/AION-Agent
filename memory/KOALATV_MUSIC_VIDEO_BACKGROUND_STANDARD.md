@@ -37,4 +37,4 @@ The weekly GitHub Actions workflow uses:
 - `AION_COMFYUI_MODEL_ID`: exact installed open model identifier;
 - `AION_COMFYUI_WORKFLOW_JSON_B64`: base64-encoded ComfyUI API workflow with `{{PROMPT}}` and `{{NEGATIVE_PROMPT}}` placeholders and an animated GIF output node.
 
-No paid API or billing fallback is permitted. If any required free backend setting is missing, the workflow must report `FREE_BACKGROUND_GENERATION_NOT_CONFIGURED` and must not mark GIF generation complete.
+No paid API or billing fallback is permitted. If any required free backend setting is missing, the workflow must report `FREE_BACKGROUND_GENERATION_NOT_CONFIGURED` and must not mark GIF generation complete. The manifest validator must reject any non-ComfyUI GIF provider, missing Gemini prompt provenance, mismatched song/evidence binding, duplicate asset path or duplicate GIF SHA-256 across entries.
