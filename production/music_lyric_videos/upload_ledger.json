@@ -8,10 +8,75 @@
       "rank": 1,
       "artist": "KoalaTV Original",
       "track_title": "Silver Lining New Light GL01",
-      "status": "blocked",
-      "checked_at": "2026-12-03T00:25:03.121383Z",
-      "error": "ValueError: Original asset provenance/owner attestation or asset QA is not cleared: original work ownership: rights_holder missing",
-      "updated_at": "2026-12-03T00:25:03.196758Z"
+      "status": "published",
+      "checked_at": "2026-12-03T03:21:41.589654Z",
+      "error": null,
+      "updated_at": "2026-12-03T00:25:03.196758Z",
+      "target_channel": {
+        "channel_id": "UCi0ZyqLOYt1s5nBp7wQSz3Q",
+        "channel_title": "KoalaTV"
+      },
+      "video_sha256": "dce1162ae949e01db9686f46ada922b3ac461b281062388e6dca1e017b02a799",
+      "thumbnail_sha256": "9e2259d41f40ca0094dd23c089578cb80386fab1ccc0adc813c412ad1e90cdef",
+      "privacy_status_requested": "public",
+      "started_at": "2026-12-03T03:21:41.911789Z",
+      "video_id": "gji6faI8b3M",
+      "upload_receipt": {
+        "kind": "youtube#video",
+        "etag": "L1t77EKonTi6ucyQ39f6f7BkAFE",
+        "id": "gji6faI8b3M",
+        "snippet": {
+          "publishedAt": "2026-12-03T03:21:42Z",
+          "channelId": "UCi0ZyqLOYt1s5nBp7wQSz3Q",
+          "title": "Silver Lining New Light GL01 | KoalaTV Original Lyric Video",
+          "description": "A KoalaTV Original instrumental with original timed lyrics and original artwork. This is not the chart-listed recording and does not use the chart artist's master recording or lyrics. The chart is identified only as a trend reference. Trend reference: Billboard Global 200 rank 1, week 2026-11-28. Owner rights confirmation and independent release reviews are required before upload.",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/gji6faI8b3M/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/gji6faI8b3M/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/gji6faI8b3M/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "KoalaTV",
+          "tags": [
+            "KoalaTV Original",
+            "Lyric Video",
+            "Original Instrumental"
+          ],
+          "categoryId": "10",
+          "liveBroadcastContent": "none",
+          "localized": {
+            "title": "Silver Lining New Light GL01 | KoalaTV Original Lyric Video",
+            "description": "A KoalaTV Original instrumental with original timed lyrics and original artwork. This is not the chart-listed recording and does not use the chart artist's master recording or lyrics. The chart is identified only as a trend reference. Trend reference: Billboard Global 200 rank 1, week 2026-11-28. Owner rights confirmation and independent release reviews are required before upload."
+          }
+        },
+        "status": {
+          "uploadStatus": "uploaded",
+          "privacyStatus": "public",
+          "license": "youtube",
+          "embeddable": true,
+          "publicStatsViewable": true
+        },
+        "verified_channel": {
+          "channel_id": "UCi0ZyqLOYt1s5nBp7wQSz3Q",
+          "channel_title": "KoalaTV"
+        }
+      },
+      "uploaded_at": "2026-12-03T03:21:43.858043Z",
+      "thumbnail_status": "uploaded",
+      "visibility_verified": true,
+      "public_url": "https://www.youtube.com/watch?v=gji6faI8b3M",
+      "verified_at": "2026-12-03T03:21:44.136126Z"
     },
     {
       "idempotency_key": "2026-11-28|global|2|koalatv original|quiet fire together gl02",
@@ -20,10 +85,75 @@
       "rank": 2,
       "artist": "KoalaTV Original",
       "track_title": "Quiet Fire Together GL02",
-      "status": "blocked",
-      "checked_at": "2026-12-03T00:25:03.197025Z",
-      "error": "ValueError: Original asset provenance/owner attestation or asset QA is not cleared: original work ownership: rights_holder missing",
-      "updated_at": "2026-12-03T00:25:03.269146Z"
+      "status": "published",
+      "checked_at": "2026-12-03T03:21:44.137140Z",
+      "error": null,
+      "updated_at": "2026-12-03T00:25:03.269146Z",
+      "target_channel": {
+        "channel_id": "UCi0ZyqLOYt1s5nBp7wQSz3Q",
+        "channel_title": "KoalaTV"
+      },
+      "video_sha256": "c557d5827be80cd63b26405030187cce74a53f4656c466708855caa4d4b36e9e",
+      "thumbnail_sha256": "85728e4098b3ceac90ebb5f056020bb2e824607a0859dabafafd24eafe05f82a",
+      "privacy_status_requested": "public",
+      "started_at": "2026-12-03T03:21:44.439129Z",
+      "video_id": "X0h4BMDmlUY",
+      "upload_receipt": {
+        "kind": "youtube#video",
+        "etag": "rVWY6_whA1SsKQFrX1Q_DFZOlwo",
+        "id": "X0h4BMDmlUY",
+        "snippet": {
+          "publishedAt": "2026-12-03T03:21:44Z",
+          "channelId": "UCi0ZyqLOYt1s5nBp7wQSz3Q",
+          "title": "Quiet Fire Together GL02 | KoalaTV Original Lyric Video",
+          "description": "A KoalaTV Original instrumental with original timed lyrics and original artwork. This is not the chart-listed recording and does not use the chart artist's master recording or lyrics. The chart is identified only as a trend reference. Trend reference: Billboard Global 200 rank 2, week 2026-11-28. Owner rights confirmation and independent release reviews are required before upload.",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/X0h4BMDmlUY/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/X0h4BMDmlUY/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/X0h4BMDmlUY/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "KoalaTV",
+          "tags": [
+            "KoalaTV Original",
+            "Lyric Video",
+            "Original Instrumental"
+          ],
+          "categoryId": "10",
+          "liveBroadcastContent": "none",
+          "localized": {
+            "title": "Quiet Fire Together GL02 | KoalaTV Original Lyric Video",
+            "description": "A KoalaTV Original instrumental with original timed lyrics and original artwork. This is not the chart-listed recording and does not use the chart artist's master recording or lyrics. The chart is identified only as a trend reference. Trend reference: Billboard Global 200 rank 2, week 2026-11-28. Owner rights confirmation and independent release reviews are required before upload."
+          }
+        },
+        "status": {
+          "uploadStatus": "uploaded",
+          "privacyStatus": "public",
+          "license": "youtube",
+          "embeddable": true,
+          "publicStatsViewable": true
+        },
+        "verified_channel": {
+          "channel_id": "UCi0ZyqLOYt1s5nBp7wQSz3Q",
+          "channel_title": "KoalaTV"
+        }
+      },
+      "uploaded_at": "2026-12-03T03:21:46.454556Z",
+      "thumbnail_status": "uploaded",
+      "visibility_verified": true,
+      "public_url": "https://www.youtube.com/watch?v=X0h4BMDmlUY",
+      "verified_at": "2026-12-03T03:21:46.678958Z"
     },
     {
       "idempotency_key": "2026-11-28|global|3|koalatv original|city lights still here gl03",
@@ -32,10 +162,75 @@
       "rank": 3,
       "artist": "KoalaTV Original",
       "track_title": "City Lights Still Here GL03",
-      "status": "blocked",
-      "checked_at": "2026-12-03T00:25:03.269470Z",
-      "error": "ValueError: Original asset provenance/owner attestation or asset QA is not cleared: original work ownership: rights_holder missing",
-      "updated_at": "2026-12-03T00:25:03.342903Z"
+      "status": "published",
+      "checked_at": "2026-12-03T03:21:46.679919Z",
+      "error": null,
+      "updated_at": "2026-12-03T00:25:03.342903Z",
+      "target_channel": {
+        "channel_id": "UCi0ZyqLOYt1s5nBp7wQSz3Q",
+        "channel_title": "KoalaTV"
+      },
+      "video_sha256": "8888d6c4530944a7364470892a178c342d9ff387451ecc3f22c6374b0dd1fd5c",
+      "thumbnail_sha256": "47e02589982ca462d8b6421689f63e3b856d95d94a3fd417bcf2105e671dad93",
+      "privacy_status_requested": "public",
+      "started_at": "2026-12-03T03:21:46.959057Z",
+      "video_id": "W71IWe9NhrY",
+      "upload_receipt": {
+        "kind": "youtube#video",
+        "etag": "JCfpzm0J0DOKIb8oyUSoy_ekN2I",
+        "id": "W71IWe9NhrY",
+        "snippet": {
+          "publishedAt": "2026-12-03T03:21:47Z",
+          "channelId": "UCi0ZyqLOYt1s5nBp7wQSz3Q",
+          "title": "City Lights Still Here GL03 | KoalaTV Original Lyric Video",
+          "description": "A KoalaTV Original instrumental with original timed lyrics and original artwork. This is not the chart-listed recording and does not use the chart artist's master recording or lyrics. The chart is identified only as a trend reference. Trend reference: Billboard Global 200 rank 3, week 2026-11-28. Owner rights confirmation and independent release reviews are required before upload.",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/W71IWe9NhrY/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/W71IWe9NhrY/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/W71IWe9NhrY/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "KoalaTV",
+          "tags": [
+            "KoalaTV Original",
+            "Lyric Video",
+            "Original Instrumental"
+          ],
+          "categoryId": "10",
+          "liveBroadcastContent": "none",
+          "localized": {
+            "title": "City Lights Still Here GL03 | KoalaTV Original Lyric Video",
+            "description": "A KoalaTV Original instrumental with original timed lyrics and original artwork. This is not the chart-listed recording and does not use the chart artist's master recording or lyrics. The chart is identified only as a trend reference. Trend reference: Billboard Global 200 rank 3, week 2026-11-28. Owner rights confirmation and independent release reviews are required before upload."
+          }
+        },
+        "status": {
+          "uploadStatus": "uploaded",
+          "privacyStatus": "public",
+          "license": "youtube",
+          "embeddable": true,
+          "publicStatsViewable": true
+        },
+        "verified_channel": {
+          "channel_id": "UCi0ZyqLOYt1s5nBp7wQSz3Q",
+          "channel_title": "KoalaTV"
+        }
+      },
+      "uploaded_at": "2026-12-03T03:21:48.674551Z",
+      "thumbnail_status": "uploaded",
+      "visibility_verified": true,
+      "public_url": "https://www.youtube.com/watch?v=W71IWe9NhrY",
+      "verified_at": "2026-12-03T03:21:48.931786Z"
     },
     {
       "idempotency_key": "2026-11-28|global|4|koalatv original|blue horizon forever gl04",
@@ -44,10 +239,75 @@
       "rank": 4,
       "artist": "KoalaTV Original",
       "track_title": "Blue Horizon Forever GL04",
-      "status": "blocked",
-      "checked_at": "2026-12-03T00:25:03.343465Z",
-      "error": "ValueError: Original asset provenance/owner attestation or asset QA is not cleared: original work ownership: rights_holder missing",
-      "updated_at": "2026-12-03T00:25:03.416618Z"
+      "status": "published",
+      "checked_at": "2026-12-03T03:21:48.932753Z",
+      "error": null,
+      "updated_at": "2026-12-03T00:25:03.416618Z",
+      "target_channel": {
+        "channel_id": "UCi0ZyqLOYt1s5nBp7wQSz3Q",
+        "channel_title": "KoalaTV"
+      },
+      "video_sha256": "a837b774da911da07954612da003fbfad585919e33eaebcd81ba718bbf135162",
+      "thumbnail_sha256": "1ee201eb7af0a037b323b3aff9515acf2df70c15b8ff42ca5c029671a7027e03",
+      "privacy_status_requested": "public",
+      "started_at": "2026-12-03T03:21:49.235509Z",
+      "video_id": "DGIRluPCyWY",
+      "upload_receipt": {
+        "kind": "youtube#video",
+        "etag": "ntrtLbpmJ3bN0BBnEhRb-VRezQw",
+        "id": "DGIRluPCyWY",
+        "snippet": {
+          "publishedAt": "2026-12-03T03:21:49Z",
+          "channelId": "UCi0ZyqLOYt1s5nBp7wQSz3Q",
+          "title": "Blue Horizon Forever GL04 | KoalaTV Original Lyric Video",
+          "description": "A KoalaTV Original instrumental with original timed lyrics and original artwork. This is not the chart-listed recording and does not use the chart artist's master recording or lyrics. The chart is identified only as a trend reference. Trend reference: Billboard Global 200 rank 4, week 2026-11-28. Owner rights confirmation and independent release reviews are required before upload.",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/DGIRluPCyWY/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/DGIRluPCyWY/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/DGIRluPCyWY/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "KoalaTV",
+          "tags": [
+            "KoalaTV Original",
+            "Lyric Video",
+            "Original Instrumental"
+          ],
+          "categoryId": "10",
+          "liveBroadcastContent": "none",
+          "localized": {
+            "title": "Blue Horizon Forever GL04 | KoalaTV Original Lyric Video",
+            "description": "A KoalaTV Original instrumental with original timed lyrics and original artwork. This is not the chart-listed recording and does not use the chart artist's master recording or lyrics. The chart is identified only as a trend reference. Trend reference: Billboard Global 200 rank 4, week 2026-11-28. Owner rights confirmation and independent release reviews are required before upload."
+          }
+        },
+        "status": {
+          "uploadStatus": "uploaded",
+          "privacyStatus": "public",
+          "license": "youtube",
+          "embeddable": true,
+          "publicStatsViewable": true
+        },
+        "verified_channel": {
+          "channel_id": "UCi0ZyqLOYt1s5nBp7wQSz3Q",
+          "channel_title": "KoalaTV"
+        }
+      },
+      "uploaded_at": "2026-12-03T03:21:51.091486Z",
+      "thumbnail_status": "uploaded",
+      "visibility_verified": true,
+      "public_url": "https://www.youtube.com/watch?v=DGIRluPCyWY",
+      "verified_at": "2026-12-03T03:21:51.335135Z"
     },
     {
       "idempotency_key": "2026-11-28|global|5|koalatv original|wildflower all around gl05",
@@ -56,10 +316,75 @@
       "rank": 5,
       "artist": "KoalaTV Original",
       "track_title": "Wildflower All Around GL05",
-      "status": "blocked",
-      "checked_at": "2026-12-03T00:25:03.417092Z",
-      "error": "ValueError: Original asset provenance/owner attestation or asset QA is not cleared: original work ownership: rights_holder missing",
-      "updated_at": "2026-12-03T00:25:03.482338Z"
+      "status": "published",
+      "checked_at": "2026-12-03T03:21:51.336202Z",
+      "error": null,
+      "updated_at": "2026-12-03T00:25:03.482338Z",
+      "target_channel": {
+        "channel_id": "UCi0ZyqLOYt1s5nBp7wQSz3Q",
+        "channel_title": "KoalaTV"
+      },
+      "video_sha256": "0345c9f7dbf587443668c15c9c7b812a06cf9be935a40898a844c32be788ff0a",
+      "thumbnail_sha256": "39b619b21f42b50639831435788feb71ef5e41b0424f6d11bac54c7b474caf0e",
+      "privacy_status_requested": "public",
+      "started_at": "2026-12-03T03:21:51.619716Z",
+      "video_id": "6cQjRqlz9uw",
+      "upload_receipt": {
+        "kind": "youtube#video",
+        "etag": "cI6JjqW2PqYxrXlC24fSRXzcJZc",
+        "id": "6cQjRqlz9uw",
+        "snippet": {
+          "publishedAt": "2026-12-03T03:21:52Z",
+          "channelId": "UCi0ZyqLOYt1s5nBp7wQSz3Q",
+          "title": "Wildflower All Around GL05 | KoalaTV Original Lyric Video",
+          "description": "A KoalaTV Original instrumental with original timed lyrics and original artwork. This is not the chart-listed recording and does not use the chart artist's master recording or lyrics. The chart is identified only as a trend reference. Trend reference: Billboard Global 200 rank 5, week 2026-11-28. Owner rights confirmation and independent release reviews are required before upload.",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/6cQjRqlz9uw/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/6cQjRqlz9uw/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/6cQjRqlz9uw/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "KoalaTV",
+          "tags": [
+            "KoalaTV Original",
+            "Lyric Video",
+            "Original Instrumental"
+          ],
+          "categoryId": "10",
+          "liveBroadcastContent": "none",
+          "localized": {
+            "title": "Wildflower All Around GL05 | KoalaTV Original Lyric Video",
+            "description": "A KoalaTV Original instrumental with original timed lyrics and original artwork. This is not the chart-listed recording and does not use the chart artist's master recording or lyrics. The chart is identified only as a trend reference. Trend reference: Billboard Global 200 rank 5, week 2026-11-28. Owner rights confirmation and independent release reviews are required before upload."
+          }
+        },
+        "status": {
+          "uploadStatus": "uploaded",
+          "privacyStatus": "public",
+          "license": "youtube",
+          "embeddable": true,
+          "publicStatsViewable": true
+        },
+        "verified_channel": {
+          "channel_id": "UCi0ZyqLOYt1s5nBp7wQSz3Q",
+          "channel_title": "KoalaTV"
+        }
+      },
+      "uploaded_at": "2026-12-03T03:21:53.201264Z",
+      "thumbnail_status": "uploaded",
+      "visibility_verified": true,
+      "public_url": "https://www.youtube.com/watch?v=6cQjRqlz9uw",
+      "verified_at": "2026-12-03T03:21:53.440086Z"
     },
     {
       "idempotency_key": "2026-11-28|global|6|koalatv original|distant summer tonight gl06",
@@ -68,10 +393,75 @@
       "rank": 6,
       "artist": "KoalaTV Original",
       "track_title": "Distant Summer Tonight GL06",
-      "status": "blocked",
-      "checked_at": "2026-12-03T00:25:03.482806Z",
-      "error": "ValueError: Original asset provenance/owner attestation or asset QA is not cleared: original work ownership: rights_holder missing",
-      "updated_at": "2026-12-03T00:25:03.554020Z"
+      "status": "published",
+      "checked_at": "2026-12-03T03:21:53.441405Z",
+      "error": null,
+      "updated_at": "2026-12-03T00:25:03.554020Z",
+      "target_channel": {
+        "channel_id": "UCi0ZyqLOYt1s5nBp7wQSz3Q",
+        "channel_title": "KoalaTV"
+      },
+      "video_sha256": "4c7dafab4063d757f64bdb03db891399f60ad28622c3cfccbaff01276460d629",
+      "thumbnail_sha256": "50ed952304a7028feeb364b3edf5ccfa8cea05fff29186e2afc876b1cfc9cd5c",
+      "privacy_status_requested": "public",
+      "started_at": "2026-12-03T03:21:53.729977Z",
+      "video_id": "6qgyx-ESUIA",
+      "upload_receipt": {
+        "kind": "youtube#video",
+        "etag": "dXf_m5p2dZFXPXG_gWjmc0ZHxQ4",
+        "id": "6qgyx-ESUIA",
+        "snippet": {
+          "publishedAt": "2026-12-03T03:21:54Z",
+          "channelId": "UCi0ZyqLOYt1s5nBp7wQSz3Q",
+          "title": "Distant Summer Tonight GL06 | KoalaTV Original Lyric Video",
+          "description": "A KoalaTV Original instrumental with original timed lyrics and original artwork. This is not the chart-listed recording and does not use the chart artist's master recording or lyrics. The chart is identified only as a trend reference. Trend reference: Billboard Global 200 rank 6, week 2026-11-28. Owner rights confirmation and independent release reviews are required before upload.",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/6qgyx-ESUIA/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/6qgyx-ESUIA/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/6qgyx-ESUIA/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "KoalaTV",
+          "tags": [
+            "KoalaTV Original",
+            "Lyric Video",
+            "Original Instrumental"
+          ],
+          "categoryId": "10",
+          "liveBroadcastContent": "none",
+          "localized": {
+            "title": "Distant Summer Tonight GL06 | KoalaTV Original Lyric Video",
+            "description": "A KoalaTV Original instrumental with original timed lyrics and original artwork. This is not the chart-listed recording and does not use the chart artist's master recording or lyrics. The chart is identified only as a trend reference. Trend reference: Billboard Global 200 rank 6, week 2026-11-28. Owner rights confirmation and independent release reviews are required before upload."
+          }
+        },
+        "status": {
+          "uploadStatus": "uploaded",
+          "privacyStatus": "public",
+          "license": "youtube",
+          "embeddable": true,
+          "publicStatsViewable": true
+        },
+        "verified_channel": {
+          "channel_id": "UCi0ZyqLOYt1s5nBp7wQSz3Q",
+          "channel_title": "KoalaTV"
+        }
+      },
+      "uploaded_at": "2026-12-03T03:21:55.612725Z",
+      "thumbnail_status": "uploaded",
+      "visibility_verified": true,
+      "public_url": "https://www.youtube.com/watch?v=6qgyx-ESUIA",
+      "verified_at": "2026-12-03T03:21:55.876615Z"
     },
     {
       "idempotency_key": "2026-11-28|global|7|koalatv original|wildflower finding home gl07",
@@ -80,10 +470,75 @@
       "rank": 7,
       "artist": "KoalaTV Original",
       "track_title": "Wildflower Finding Home GL07",
-      "status": "blocked",
-      "checked_at": "2026-12-03T00:25:03.554507Z",
-      "error": "ValueError: Original asset provenance/owner attestation or asset QA is not cleared: original work ownership: rights_holder missing",
-      "updated_at": "2026-12-03T00:25:03.627566Z"
+      "status": "published",
+      "checked_at": "2026-12-03T03:21:55.877871Z",
+      "error": null,
+      "updated_at": "2026-12-03T00:25:03.627566Z",
+      "target_channel": {
+        "channel_id": "UCi0ZyqLOYt1s5nBp7wQSz3Q",
+        "channel_title": "KoalaTV"
+      },
+      "video_sha256": "7bb6d6794e21bbf9259b2f79a9936870c4fbcd09f3e3769e0c4a867d45c12945",
+      "thumbnail_sha256": "a66ad77948770c153c87c2716ac75089df558082e9b5186f018d2394bf8a4db3",
+      "privacy_status_requested": "public",
+      "started_at": "2026-12-03T03:21:56.114773Z",
+      "video_id": "yaVa883Y45U",
+      "upload_receipt": {
+        "kind": "youtube#video",
+        "etag": "0dGobXCG0F44ICZZ7hUCC3VxSOs",
+        "id": "yaVa883Y45U",
+        "snippet": {
+          "publishedAt": "2026-12-03T03:21:56Z",
+          "channelId": "UCi0ZyqLOYt1s5nBp7wQSz3Q",
+          "title": "Wildflower Finding Home GL07 | KoalaTV Original Lyric Video",
+          "description": "A KoalaTV Original instrumental with original timed lyrics and original artwork. This is not the chart-listed recording and does not use the chart artist's master recording or lyrics. The chart is identified only as a trend reference. Trend reference: Billboard Global 200 rank 7, week 2026-11-28. Owner rights confirmation and independent release reviews are required before upload.",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/yaVa883Y45U/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/yaVa883Y45U/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/yaVa883Y45U/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "KoalaTV",
+          "tags": [
+            "KoalaTV Original",
+            "Lyric Video",
+            "Original Instrumental"
+          ],
+          "categoryId": "10",
+          "liveBroadcastContent": "none",
+          "localized": {
+            "title": "Wildflower Finding Home GL07 | KoalaTV Original Lyric Video",
+            "description": "A KoalaTV Original instrumental with original timed lyrics and original artwork. This is not the chart-listed recording and does not use the chart artist's master recording or lyrics. The chart is identified only as a trend reference. Trend reference: Billboard Global 200 rank 7, week 2026-11-28. Owner rights confirmation and independent release reviews are required before upload."
+          }
+        },
+        "status": {
+          "uploadStatus": "uploaded",
+          "privacyStatus": "public",
+          "license": "youtube",
+          "embeddable": true,
+          "publicStatsViewable": true
+        },
+        "verified_channel": {
+          "channel_id": "UCi0ZyqLOYt1s5nBp7wQSz3Q",
+          "channel_title": "KoalaTV"
+        }
+      },
+      "uploaded_at": "2026-12-03T03:21:57.863220Z",
+      "thumbnail_status": "uploaded",
+      "visibility_verified": true,
+      "public_url": "https://www.youtube.com/watch?v=yaVa883Y45U",
+      "verified_at": "2026-12-03T03:21:58.083621Z"
     },
     {
       "idempotency_key": "2026-11-28|global|8|koalatv original|homeward after rain gl08",
@@ -92,10 +547,75 @@
       "rank": 8,
       "artist": "KoalaTV Original",
       "track_title": "Homeward After Rain GL08",
-      "status": "blocked",
-      "checked_at": "2026-12-03T00:25:03.628148Z",
-      "error": "ValueError: Original asset provenance/owner attestation or asset QA is not cleared: original work ownership: rights_holder missing",
-      "updated_at": "2026-12-03T00:25:03.701103Z"
+      "status": "published",
+      "checked_at": "2026-12-03T03:21:58.085042Z",
+      "error": null,
+      "updated_at": "2026-12-03T00:25:03.701103Z",
+      "target_channel": {
+        "channel_id": "UCi0ZyqLOYt1s5nBp7wQSz3Q",
+        "channel_title": "KoalaTV"
+      },
+      "video_sha256": "622cfea39a19aa9b4193c5ccb1b93feef9a28bb5f603b9b0121f5bb7a4ee7557",
+      "thumbnail_sha256": "3e8bdfa623e437ab2b0dc25c1d2808db58207f77a631549e69f2639b18e715e3",
+      "privacy_status_requested": "public",
+      "started_at": "2026-12-03T03:21:58.345887Z",
+      "video_id": "qWXrHDy1UWQ",
+      "upload_receipt": {
+        "kind": "youtube#video",
+        "etag": "xBtq4oFnjrYdtsDmnThtWcpkuns",
+        "id": "qWXrHDy1UWQ",
+        "snippet": {
+          "publishedAt": "2026-12-03T03:21:58Z",
+          "channelId": "UCi0ZyqLOYt1s5nBp7wQSz3Q",
+          "title": "Homeward After Rain GL08 | KoalaTV Original Lyric Video",
+          "description": "A KoalaTV Original instrumental with original timed lyrics and original artwork. This is not the chart-listed recording and does not use the chart artist's master recording or lyrics. The chart is identified only as a trend reference. Trend reference: Billboard Global 200 rank 8, week 2026-11-28. Owner rights confirmation and independent release reviews are required before upload.",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/qWXrHDy1UWQ/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/qWXrHDy1UWQ/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/qWXrHDy1UWQ/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "KoalaTV",
+          "tags": [
+            "KoalaTV Original",
+            "Lyric Video",
+            "Original Instrumental"
+          ],
+          "categoryId": "10",
+          "liveBroadcastContent": "none",
+          "localized": {
+            "title": "Homeward After Rain GL08 | KoalaTV Original Lyric Video",
+            "description": "A KoalaTV Original instrumental with original timed lyrics and original artwork. This is not the chart-listed recording and does not use the chart artist's master recording or lyrics. The chart is identified only as a trend reference. Trend reference: Billboard Global 200 rank 8, week 2026-11-28. Owner rights confirmation and independent release reviews are required before upload."
+          }
+        },
+        "status": {
+          "uploadStatus": "uploaded",
+          "privacyStatus": "public",
+          "license": "youtube",
+          "embeddable": true,
+          "publicStatsViewable": true
+        },
+        "verified_channel": {
+          "channel_id": "UCi0ZyqLOYt1s5nBp7wQSz3Q",
+          "channel_title": "KoalaTV"
+        }
+      },
+      "uploaded_at": "2026-12-03T03:22:00.368404Z",
+      "thumbnail_status": "uploaded",
+      "visibility_verified": true,
+      "public_url": "https://www.youtube.com/watch?v=qWXrHDy1UWQ",
+      "verified_at": "2026-12-03T03:22:00.600001Z"
     },
     {
       "idempotency_key": "2026-11-28|global|9|koalatv original|paper skies after rain gl09",
@@ -104,10 +624,75 @@
       "rank": 9,
       "artist": "KoalaTV Original",
       "track_title": "Paper Skies After Rain GL09",
-      "status": "blocked",
-      "checked_at": "2026-12-03T00:25:03.701617Z",
-      "error": "ValueError: Original asset provenance/owner attestation or asset QA is not cleared: original work ownership: rights_holder missing",
-      "updated_at": "2026-12-03T00:25:03.773718Z"
+      "status": "published",
+      "checked_at": "2026-12-03T03:22:00.601264Z",
+      "error": null,
+      "updated_at": "2026-12-03T00:25:03.773718Z",
+      "target_channel": {
+        "channel_id": "UCi0ZyqLOYt1s5nBp7wQSz3Q",
+        "channel_title": "KoalaTV"
+      },
+      "video_sha256": "07c8465acbae1d43114ac3a4cdfd25d00df8bcf3040a46213c1d85debd6a6a06",
+      "thumbnail_sha256": "c6cd5402572c966a356676460edc146c1098460915f6a86c8b124aa63b41a4d6",
+      "privacy_status_requested": "public",
+      "started_at": "2026-12-03T03:22:00.873216Z",
+      "video_id": "xlBI9DRYLas",
+      "upload_receipt": {
+        "kind": "youtube#video",
+        "etag": "E0iajpVYcckloxqodOP4LTUptc4",
+        "id": "xlBI9DRYLas",
+        "snippet": {
+          "publishedAt": "2026-12-03T03:22:01Z",
+          "channelId": "UCi0ZyqLOYt1s5nBp7wQSz3Q",
+          "title": "Paper Skies After Rain GL09 | KoalaTV Original Lyric Video",
+          "description": "A KoalaTV Original instrumental with original timed lyrics and original artwork. This is not the chart-listed recording and does not use the chart artist's master recording or lyrics. The chart is identified only as a trend reference. Trend reference: Billboard Global 200 rank 9, week 2026-11-28. Owner rights confirmation and independent release reviews are required before upload.",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/xlBI9DRYLas/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/xlBI9DRYLas/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/xlBI9DRYLas/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "KoalaTV",
+          "tags": [
+            "KoalaTV Original",
+            "Lyric Video",
+            "Original Instrumental"
+          ],
+          "categoryId": "10",
+          "liveBroadcastContent": "none",
+          "localized": {
+            "title": "Paper Skies After Rain GL09 | KoalaTV Original Lyric Video",
+            "description": "A KoalaTV Original instrumental with original timed lyrics and original artwork. This is not the chart-listed recording and does not use the chart artist's master recording or lyrics. The chart is identified only as a trend reference. Trend reference: Billboard Global 200 rank 9, week 2026-11-28. Owner rights confirmation and independent release reviews are required before upload."
+          }
+        },
+        "status": {
+          "uploadStatus": "uploaded",
+          "privacyStatus": "public",
+          "license": "youtube",
+          "embeddable": true,
+          "publicStatsViewable": true
+        },
+        "verified_channel": {
+          "channel_id": "UCi0ZyqLOYt1s5nBp7wQSz3Q",
+          "channel_title": "KoalaTV"
+        }
+      },
+      "uploaded_at": "2026-12-03T03:22:03.227205Z",
+      "thumbnail_status": "uploaded",
+      "visibility_verified": true,
+      "public_url": "https://www.youtube.com/watch?v=xlBI9DRYLas",
+      "verified_at": "2026-12-03T03:22:03.469718Z"
     },
     {
       "idempotency_key": "2026-11-28|global|10|koalatv original|afterglow still here gl10",
@@ -116,10 +701,75 @@
       "rank": 10,
       "artist": "KoalaTV Original",
       "track_title": "Afterglow Still Here GL10",
-      "status": "blocked",
-      "checked_at": "2026-12-03T00:25:03.774238Z",
-      "error": "ValueError: Original asset provenance/owner attestation or asset QA is not cleared: original work ownership: rights_holder missing",
-      "updated_at": "2026-12-03T00:25:03.844034Z"
+      "status": "published",
+      "checked_at": "2026-12-03T03:22:03.470873Z",
+      "error": null,
+      "updated_at": "2026-12-03T00:25:03.844034Z",
+      "target_channel": {
+        "channel_id": "UCi0ZyqLOYt1s5nBp7wQSz3Q",
+        "channel_title": "KoalaTV"
+      },
+      "video_sha256": "02b66174df8b084e0435c593a9c27575e5388e1257ad1eafcf869808145a1fe7",
+      "thumbnail_sha256": "4c0a96e1420883c3f998aeeafc0d80cacd7dd7c477ac7a6775192d25aac5d5ea",
+      "privacy_status_requested": "public",
+      "started_at": "2026-12-03T03:22:03.730902Z",
+      "video_id": "mQ3OztsKwd4",
+      "upload_receipt": {
+        "kind": "youtube#video",
+        "etag": "KxYxiOct-Rdn6jyR-WJB4mWY8NA",
+        "id": "mQ3OztsKwd4",
+        "snippet": {
+          "publishedAt": "2026-12-03T03:22:04Z",
+          "channelId": "UCi0ZyqLOYt1s5nBp7wQSz3Q",
+          "title": "Afterglow Still Here GL10 | KoalaTV Original Lyric Video",
+          "description": "A KoalaTV Original instrumental with original timed lyrics and original artwork. This is not the chart-listed recording and does not use the chart artist's master recording or lyrics. The chart is identified only as a trend reference. Trend reference: Billboard Global 200 rank 10, week 2026-11-28. Owner rights confirmation and independent release reviews are required before upload.",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/mQ3OztsKwd4/default.jpg",
+              "width": 120,
+              "height": 90
+            },
+            "medium": {
+              "url": "https://i.ytimg.com/vi/mQ3OztsKwd4/mqdefault.jpg",
+              "width": 320,
+              "height": 180
+            },
+            "high": {
+              "url": "https://i.ytimg.com/vi/mQ3OztsKwd4/hqdefault.jpg",
+              "width": 480,
+              "height": 360
+            }
+          },
+          "channelTitle": "KoalaTV",
+          "tags": [
+            "KoalaTV Original",
+            "Lyric Video",
+            "Original Instrumental"
+          ],
+          "categoryId": "10",
+          "liveBroadcastContent": "none",
+          "localized": {
+            "title": "Afterglow Still Here GL10 | KoalaTV Original Lyric Video",
+            "description": "A KoalaTV Original instrumental with original timed lyrics and original artwork. This is not the chart-listed recording and does not use the chart artist's master recording or lyrics. The chart is identified only as a trend reference. Trend reference: Billboard Global 200 rank 10, week 2026-11-28. Owner rights confirmation and independent release reviews are required before upload."
+          }
+        },
+        "status": {
+          "uploadStatus": "uploaded",
+          "privacyStatus": "public",
+          "license": "youtube",
+          "embeddable": true,
+          "publicStatsViewable": true
+        },
+        "verified_channel": {
+          "channel_id": "UCi0ZyqLOYt1s5nBp7wQSz3Q",
+          "channel_title": "KoalaTV"
+        }
+      },
+      "uploaded_at": "2026-12-03T03:22:05.685992Z",
+      "thumbnail_status": "uploaded",
+      "visibility_verified": true,
+      "public_url": "https://www.youtube.com/watch?v=mQ3OztsKwd4",
+      "verified_at": "2026-12-03T03:22:05.928702Z"
     },
     {
       "idempotency_key": "2026-11-28|philippines|1|koalatv original|silver lining in bloom ph01",
@@ -128,10 +778,18 @@
       "rank": 1,
       "artist": "KoalaTV Original",
       "track_title": "Silver Lining In Bloom PH01",
-      "status": "blocked",
-      "checked_at": "2026-12-03T00:25:03.844558Z",
-      "error": "ValueError: Original asset provenance/owner attestation or asset QA is not cleared: original work ownership: rights_holder missing",
-      "updated_at": "2026-12-03T00:25:03.912040Z"
+      "status": "upload_uncertain",
+      "checked_at": "2026-12-03T03:22:05.929893Z",
+      "error": "RuntimeError: YouTube upload initiation 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"uploadLimitExceeded\"\n      }\n    ]\n  }\n}\n",
+      "updated_at": "2026-12-03T03:22:06.675340Z",
+      "target_channel": {
+        "channel_id": "UCi0ZyqLOYt1s5nBp7wQSz3Q",
+        "channel_title": "KoalaTV"
+      },
+      "video_sha256": "98ad2bffdf3fce0b482ce1d311608620cb1711b2f9abab7600144df7d0a4d5df",
+      "thumbnail_sha256": "961e8629322a504b70bf56f4c70053a169684a52a868756ded072d86730e7a4c",
+      "privacy_status_requested": "public",
+      "started_at": "2026-12-03T03:22:06.179402Z"
     },
     {
       "idempotency_key": "2026-11-28|philippines|2|koalatv original|new signals rising ph02",
@@ -140,10 +798,18 @@
       "rank": 2,
       "artist": "KoalaTV Original",
       "track_title": "New Signals Rising PH02",
-      "status": "blocked",
-      "checked_at": "2026-12-03T00:25:03.912520Z",
-      "error": "ValueError: Original asset provenance/owner attestation or asset QA is not cleared: original work ownership: rights_holder missing",
-      "updated_at": "2026-12-03T00:25:03.978430Z"
+      "status": "upload_uncertain",
+      "checked_at": "2026-12-03T03:22:06.676570Z",
+      "error": "RuntimeError: YouTube upload initiation 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"uploadLimitExceeded\"\n      }\n    ]\n  }\n}\n",
+      "updated_at": "2026-12-03T03:22:07.460995Z",
+      "target_channel": {
+        "channel_id": "UCi0ZyqLOYt1s5nBp7wQSz3Q",
+        "channel_title": "KoalaTV"
+      },
+      "video_sha256": "a59a67cf31c45bc813e78c73fe52d32439ba0e2b69ae4b5fee9cc49e3293e8df",
+      "thumbnail_sha256": "57bb86b8c7d5cb04570f0ef4e00c774418c3dad09e27b7435eb9cdf96d51cfb9",
+      "privacy_status_requested": "public",
+      "started_at": "2026-12-03T03:22:06.929121Z"
     },
     {
       "idempotency_key": "2026-11-28|philippines|3|koalatv original|afterglow in motion ph03",
@@ -152,10 +818,18 @@
       "rank": 3,
       "artist": "KoalaTV Original",
       "track_title": "Afterglow In Motion PH03",
-      "status": "blocked",
-      "checked_at": "2026-12-03T00:25:03.978950Z",
-      "error": "ValueError: Original asset provenance/owner attestation or asset QA is not cleared: original work ownership: rights_holder missing",
-      "updated_at": "2026-12-03T00:25:04.046422Z"
+      "status": "upload_uncertain",
+      "checked_at": "2026-12-03T03:22:07.462380Z",
+      "error": "RuntimeError: YouTube upload initiation 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"uploadLimitExceeded\"\n      }\n    ]\n  }\n}\n",
+      "updated_at": "2026-12-03T03:22:08.192685Z",
+      "target_channel": {
+        "channel_id": "UCi0ZyqLOYt1s5nBp7wQSz3Q",
+        "channel_title": "KoalaTV"
+      },
+      "video_sha256": "942ea3de5492c6a60c29d22f05cc721481db53cc728161b71d716c1906f70f69",
+      "thumbnail_sha256": "1c1b511fd2a6866eab6dd00498c06bdfc3a363e4759199314793cf9b7a34b16b",
+      "privacy_status_requested": "public",
+      "started_at": "2026-12-03T03:22:07.747156Z"
     },
     {
       "idempotency_key": "2026-11-28|philippines|4|koalatv original|silver lining finding home ph04",
@@ -164,10 +838,18 @@
       "rank": 4,
       "artist": "KoalaTV Original",
       "track_title": "Silver Lining Finding Home PH04",
-      "status": "blocked",
-      "checked_at": "2026-12-03T00:25:04.046950Z",
-      "error": "ValueError: Original asset provenance/owner attestation or asset QA is not cleared: original work ownership: rights_holder missing",
-      "updated_at": "2026-12-03T00:25:04.112366Z"
+      "status": "upload_uncertain",
+      "checked_at": "2026-12-03T03:22:08.193881Z",
+      "error": "RuntimeError: YouTube upload initiation 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"uploadLimitExceeded\"\n      }\n    ]\n  }\n}\n",
+      "updated_at": "2026-12-03T03:22:09.001848Z",
+      "target_channel": {
+        "channel_id": "UCi0ZyqLOYt1s5nBp7wQSz3Q",
+        "channel_title": "KoalaTV"
+      },
+      "video_sha256": "a68c6d19dac502f8c23a9db5a141ea577b27f3c4e288e56fa028ee118be8095f",
+      "thumbnail_sha256": "6b1b35b6a03b5d68913db61133d7aa1d8ea3ac92005c82240fb075459992ac44",
+      "privacy_status_requested": "public",
+      "started_at": "2026-12-03T03:22:08.448005Z"
     },
     {
       "idempotency_key": "2026-11-28|philippines|5|koalatv original|evergreen awake ph05",
@@ -176,10 +858,18 @@
       "rank": 5,
       "artist": "KoalaTV Original",
       "track_title": "Evergreen Awake PH05",
-      "status": "blocked",
-      "checked_at": "2026-12-03T00:25:04.112866Z",
-      "error": "ValueError: Original asset provenance/owner attestation or asset QA is not cleared: original work ownership: rights_holder missing",
-      "updated_at": "2026-12-03T00:25:04.176768Z"
+      "status": "upload_uncertain",
+      "checked_at": "2026-12-03T03:22:09.003253Z",
+      "error": "RuntimeError: YouTube upload initiation 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"uploadLimitExceeded\"\n      }\n    ]\n  }\n}\n",
+      "updated_at": "2026-12-03T03:22:09.739244Z",
+      "target_channel": {
+        "channel_id": "UCi0ZyqLOYt1s5nBp7wQSz3Q",
+        "channel_title": "KoalaTV"
+      },
+      "video_sha256": "00f91940c12c64bdab27c2db5cce75ca5f40f736daccc25d4e4f8231705158c7",
+      "thumbnail_sha256": "d0b8f30ffeb86caecb4944b44c1c5fccbc33df8e7852457e65bc74aa851ded9c",
+      "privacy_status_requested": "public",
+      "started_at": "2026-12-03T03:22:09.263426Z"
     },
     {
       "idempotency_key": "2026-11-28|philippines|6|koalatv original|new signals in bloom ph06",
@@ -188,10 +878,18 @@
       "rank": 6,
       "artist": "KoalaTV Original",
       "track_title": "New Signals In Bloom PH06",
-      "status": "blocked",
-      "checked_at": "2026-12-03T00:25:04.177275Z",
-      "error": "ValueError: Original asset provenance/owner attestation or asset QA is not cleared: original work ownership: rights_holder missing",
-      "updated_at": "2026-12-03T00:25:04.246092Z"
+      "status": "upload_uncertain",
+      "checked_at": "2026-12-03T03:22:09.740506Z",
+      "error": "RuntimeError: YouTube upload initiation 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"uploadLimitExceeded\"\n      }\n    ]\n  }\n}\n",
+      "updated_at": "2026-12-03T03:22:10.519347Z",
+      "target_channel": {
+        "channel_id": "UCi0ZyqLOYt1s5nBp7wQSz3Q",
+        "channel_title": "KoalaTV"
+      },
+      "video_sha256": "eed24ea6cc70dc7f8e3723bf47efd8f81c86f64a4c0d370c64c41fc1c857805f",
+      "thumbnail_sha256": "90693e3e1e58e6eb71f09534196f4c1d5ebc3642032a7120ebcd0e85eebb9b52",
+      "privacy_status_requested": "public",
+      "started_at": "2026-12-03T03:22:10.018680Z"
     },
     {
       "idempotency_key": "2026-11-28|philippines|7|koalatv original|distant summer after rain ph07",
@@ -200,10 +898,18 @@
       "rank": 7,
       "artist": "KoalaTV Original",
       "track_title": "Distant Summer After Rain PH07",
-      "status": "blocked",
-      "checked_at": "2026-12-03T00:25:04.246600Z",
-      "error": "ValueError: Original asset provenance/owner attestation or asset QA is not cleared: original work ownership: rights_holder missing",
-      "updated_at": "2026-12-03T00:25:04.324957Z"
+      "status": "upload_uncertain",
+      "checked_at": "2026-12-03T03:22:10.520751Z",
+      "error": "RuntimeError: YouTube upload initiation 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"uploadLimitExceeded\"\n      }\n    ]\n  }\n}\n",
+      "updated_at": "2026-12-03T03:22:11.383439Z",
+      "target_channel": {
+        "channel_id": "UCi0ZyqLOYt1s5nBp7wQSz3Q",
+        "channel_title": "KoalaTV"
+      },
+      "video_sha256": "52b29aadde5967ea8f58f24e9f1f372968ee8133f64b750e6ccdd9ab65bd7f3c",
+      "thumbnail_sha256": "cc232f232debf7be819b88105f92f2a8ed634171c516780cc1d180581655b4ee",
+      "privacy_status_requested": "public",
+      "started_at": "2026-12-03T03:22:10.847609Z"
     },
     {
       "idempotency_key": "2026-11-28|philippines|8|koalatv original|evergreen tonight ph08",
@@ -212,10 +918,18 @@
       "rank": 8,
       "artist": "KoalaTV Original",
       "track_title": "Evergreen Tonight PH08",
-      "status": "blocked",
-      "checked_at": "2026-12-03T00:25:04.325606Z",
-      "error": "ValueError: Original asset provenance/owner attestation or asset QA is not cleared: original work ownership: rights_holder missing",
-      "updated_at": "2026-12-03T00:25:04.393216Z"
+      "status": "upload_uncertain",
+      "checked_at": "2026-12-03T03:22:11.384791Z",
+      "error": "RuntimeError: YouTube upload initiation 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"uploadLimitExceeded\"\n      }\n    ]\n  }\n}\n",
+      "updated_at": "2026-12-03T03:22:12.178286Z",
+      "target_channel": {
+        "channel_id": "UCi0ZyqLOYt1s5nBp7wQSz3Q",
+        "channel_title": "KoalaTV"
+      },
+      "video_sha256": "5b865dfd8773321209e195cff4be7f85100a718257f475df4f5da476d67cfcb0",
+      "thumbnail_sha256": "a2fad768ea9ffb598e5c5f4bce90ceb2a167049f8992694f61c44cb06b6d94ff",
+      "privacy_status_requested": "public",
+      "started_at": "2026-12-03T03:22:11.665569Z"
     },
     {
       "idempotency_key": "2026-11-28|philippines|9|koalatv original|blue horizon again ph09",
@@ -224,10 +938,18 @@
       "rank": 9,
       "artist": "KoalaTV Original",
       "track_title": "Blue Horizon Again PH09",
-      "status": "blocked",
-      "checked_at": "2026-12-03T00:25:04.393751Z",
-      "error": "ValueError: Original asset provenance/owner attestation or asset QA is not cleared: original work ownership: rights_holder missing",
-      "updated_at": "2026-12-03T00:25:04.458810Z"
+      "status": "upload_uncertain",
+      "checked_at": "2026-12-03T03:22:12.179650Z",
+      "error": "RuntimeError: YouTube upload initiation 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"uploadLimitExceeded\"\n      }\n    ]\n  }\n}\n",
+      "updated_at": "2026-12-03T03:22:12.953028Z",
+      "target_channel": {
+        "channel_id": "UCi0ZyqLOYt1s5nBp7wQSz3Q",
+        "channel_title": "KoalaTV"
+      },
+      "video_sha256": "d9b12f2879bf3b3517811cc0564f483dc5ee64be688e06cf1de5916d0c4c5248",
+      "thumbnail_sha256": "966292a31b527150e888d8b76de77107c61b65a09cca8b51bd3fca10900779ea",
+      "privacy_status_requested": "public",
+      "started_at": "2026-12-03T03:22:12.415021Z"
     },
     {
       "idempotency_key": "2026-11-28|philippines|10|koalatv original|soft thunder into color ph10",
@@ -236,10 +958,18 @@
       "rank": 10,
       "artist": "KoalaTV Original",
       "track_title": "Soft Thunder Into Color PH10",
-      "status": "blocked",
-      "checked_at": "2026-12-03T00:25:04.459359Z",
-      "error": "ValueError: Original asset provenance/owner attestation or asset QA is not cleared: original work ownership: rights_holder missing",
-      "updated_at": "2026-12-03T00:25:04.524794Z"
+      "status": "upload_uncertain",
+      "checked_at": "2026-12-03T03:22:12.954228Z",
+      "error": "RuntimeError: YouTube upload initiation 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"uploadLimitExceeded\"\n      }\n    ]\n  }\n}\n",
+      "updated_at": "2026-12-03T03:22:13.752217Z",
+      "target_channel": {
+        "channel_id": "UCi0ZyqLOYt1s5nBp7wQSz3Q",
+        "channel_title": "KoalaTV"
+      },
+      "video_sha256": "7d66567ce8bad8aeb4d169d56765054a383c928fd4eb4c37398a01e3e4064f90",
+      "thumbnail_sha256": "95044f0061763003bd867846056854f4dbfc51beea63bec3457da5468fd64eb4",
+      "privacy_status_requested": "public",
+      "started_at": "2026-12-03T03:22:13.225672Z"
     }
   ]
 }

@@ -879,5 +879,83 @@
     "started_at": "2026-12-02T13:28:32.182974Z",
     "agent_cycle_complete": true,
     "processed_at": "2026-12-02T13:28:38.246854Z"
+  },
+  {
+    "id": 41,
+    "department": "youtube",
+    "assigned_agents": [
+      "music_chart_researcher",
+      "music_rights_clearance",
+      "lyric_video_producer",
+      "youtube_publisher",
+      "youtube_account_manager",
+      "gemini_monitor",
+      "aion_developer_repair",
+      "task_supervisor",
+      "seo_specialist",
+      "story_editor",
+      "audience_growth_agent",
+      "child_safety_reviewer"
+    ],
+    "supporting_agents": [],
+    "goal": "Post-upload account review and cross-agent production/publishing handoff",
+    "schedule": "immediate",
+    "description": "POST-UPLOAD REVIEW — the videos listed below have already been uploaded and their YouTube visibility was read back successfully. youtube_account_manager is the lead reviewer: inspect each live YouTube video, title, description, thumbnail, captions/audio sync, privacy/Made-for-Kids settings, channel identity, and any policy/copyright/quality warnings. Record per-video PASS/NEEDS_FIX with evidence and exact YouTube URLs. Do not delete, re-upload, or change visibility without a separate owner instruction. Then send the findings and required fixes to every assigned producing/publishing agent and Gemini Brain; obtain acknowledgments and persist each handoff. Gemini Monitor must consult the live Gemini provider when available and record its response; never fabricate a Gemini call. Uploaded videos:\\n[{\"video_id\": \"gji6faI8b3M\", \"url\": \"https://www.youtube.com/watch?v=gji6faI8b3M\", \"title\": \"Silver Lining New Light GL01\", \"status\": \"published\", \"idempotency_key\": \"2026-11-28|global|1|koalatv original|silver lining new light gl01\"}, {\"video_id\": \"X0h4BMDmlUY\", \"url\": \"https://www.youtube.com/watch?v=X0h4BMDmlUY\", \"title\": \"Quiet Fire Together GL02\", \"status\": \"published\", \"idempotency_key\": \"2026-11-28|global|2|koalatv original|quiet fire together gl02\"}, {\"video_id\": \"W71IWe9NhrY\", \"url\": \"https://www.youtube.com/watch?v=W71IWe9NhrY\", \"title\": \"City Lights Still Here GL03\", \"status\": \"published\", \"idempotency_key\": \"2026-11-28|global|3|koalatv original|city lights still here gl03\"}, {\"video_id\": \"DGIRluPCyWY\", \"url\": \"https://www.youtube.com/watch?v=DGIRluPCyWY\", \"title\": \"Blue Horizon Forever GL04\", \"status\": \"published\", \"idempotency_key\": \"2026-11-28|global|4|koalatv original|blue horizon forever gl04\"}, {\"video_id\": \"6cQjRqlz9uw\", \"url\": \"https://www.youtube.com/watch?v=6cQjRqlz9uw\", \"title\": \"Wildflower All Around GL05\", \"status\": \"published\", \"idempotency_key\": \"2026-11-28|global|5|koalatv original|wildflower all around gl05\"}, {\"video_id\": \"6qgyx-ESUIA\", \"url\": \"https://www.youtube.com/watch?v=6qgyx-ESUIA\", \"title\": \"Distant Summer Tonight GL06\", \"status\": \"published\", \"idempotency_key\": \"2026-11-28|global|6|koalatv original|distant summer tonight gl06\"}, {\"video_id\": \"yaVa883Y45U\", \"url\": \"https://www.youtube.com/watch?v=yaVa883Y45U\", \"title\": \"Wildflower Finding Home GL07\", \"status\": \"published\", \"idempotency_key\": \"2026-11-28|global|7|koalatv original|wildflower finding home gl07\"}, {\"video_id\": \"qWXrHDy1UWQ\", \"url\": \"https://www.youtube.com/watch?v=qWXrHDy1UWQ\", \"title\": \"Homeward After Rain GL08\", \"status\": \"published\", \"idempotency_key\": \"2026-11-28|global|8|koalatv original|homeward after rain gl08\"}, {\"video_id\": \"xlBI9DRYLas\", \"url\": \"https://www.youtube.com/watch?v=xlBI9DRYLas\", \"title\": \"Paper Skies After Rain GL09\", \"status\": \"published\", \"idempotency_key\": \"2026-11-28|global|9|koalatv original|paper skies after rain gl09\"}, {\"video_id\": \"mQ3OztsKwd4\", \"url\": \"https://www.youtube.com/watch?v=mQ3OztsKwd4\", \"title\": \"Afterglow Still Here GL10\", \"status\": \"published\", \"idempotency_key\": \"2026-11-28|global|10|koalatv original|afterglow still here gl10\"}]",
+    "status": "pending",
+    "cadence": "immediate",
+    "created": "2026-12-03T03:22:13.810631Z",
+    "priority": "P0",
+    "immediate_execution": true,
+    "post_upload_run_id": "47025945922",
+    "uploaded_video_ids": [
+      "gji6faI8b3M",
+      "X0h4BMDmlUY",
+      "W71IWe9NhrY",
+      "DGIRluPCyWY",
+      "6cQjRqlz9uw",
+      "6qgyx-ESUIA",
+      "yaVa883Y45U",
+      "qWXrHDy1UWQ",
+      "xlBI9DRYLas",
+      "mQ3OztsKwd4"
+    ],
+    "agent_statuses": {
+      "music_chart_researcher": {
+        "status": "pending"
+      },
+      "music_rights_clearance": {
+        "status": "pending"
+      },
+      "lyric_video_producer": {
+        "status": "pending"
+      },
+      "youtube_publisher": {
+        "status": "pending"
+      },
+      "youtube_account_manager": {
+        "status": "pending"
+      },
+      "gemini_monitor": {
+        "status": "pending"
+      },
+      "aion_developer_repair": {
+        "status": "pending"
+      },
+      "task_supervisor": {
+        "status": "pending"
+      },
+      "seo_specialist": {
+        "status": "pending"
+      },
+      "story_editor": {
+        "status": "pending"
+      },
+      "audience_growth_agent": {
+        "status": "pending"
+      },
+      "child_safety_reviewer": {
+        "status": "pending"
+      }
+    }
   }
 ]
