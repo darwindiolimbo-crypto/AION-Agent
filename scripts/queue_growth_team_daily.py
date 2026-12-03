@@ -9,6 +9,19 @@ TARGETS = ROOT / "data" / "growth_campaign_targets.json"
 DAILY_IDS = (5, 34)
 
 def main():
+    scope_path = ROOT / "data" / "active_task_scope.json"
+    try:
+        scope = json.loads(scope_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        scope = {}
+    allowed_departments = set(scope.get("active_departments", []))
+    allowed_ids = {int(value) for value in scope.get("allowed_task_ids", [])}
+    if scope.get("pause_all_other_departments") and not (
+        "youtube" in allowed_departments or "marketing" in allowed_departments
+        or DAILY_IDS[0] in allowed_ids or DAILY_IDS[1] in allowed_ids
+    ):
+        print("Growth queue paused by owner scope: only weekly Top 10 music lyric-video work is active; no growth tasks were re-queued.")
+        return
     tasks = json.loads(TASKS.read_text(encoding="utf-8"))
     targets = json.loads(TARGETS.read_text(encoding="utf-8"))
     campaign = targets.get("campaign", {})
