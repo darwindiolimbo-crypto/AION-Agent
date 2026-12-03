@@ -3,7 +3,7 @@
   "department": "children_animation",
   "priority": "P0",
   "immediate_execution": false,
-  "status": "review_required",
+  "status": "blocked",
   "created": "2026-12-02T00:00:00+08:00",
   "episode_number": 6,
   "title": "KoalaTV Episode 6 — prepare AI video generation and produce the real episode",
@@ -233,6 +233,10 @@
     }
   },
   "started_at": "2026-12-02T07:32:23.372791Z",
-  "agent_cycle_complete": true,
-  "processed_at": "2026-12-02T07:32:33.260031Z"
+  "agent_cycle_complete": false,
+  "processed_at": "2026-12-02T07:32:33.260031Z",
+  "paused_previous_status": "review_required",
+  "paused_by_owner_directive": "2026-12-03: weekly Top 10 music lyric-video pipeline is the sole active department until upload repair is verified.",
+  "blocked_reason": "PAUSED_BY_OWNER_SCOPE: no non-Top-10 AI-agent work may dispatch until the weekly Top 10 music upload pipeline is repaired and verified.",
+  "resume_condition": "Owner confirms the Top 10 upload pipeline is repaired, with genuine YouTube API upload receipts and public-visibility read-back for the intended releases."
 }
