@@ -102,6 +102,10 @@ def generate_song_prompt(entry: dict, api_key: str) -> str:
 def render_comfyui_gif(prompt: str, workflow_template: dict, comfy_url: str,
                        model_id: str, output_prefix: str) -> tuple[bytes, str]:
     serialized = json.dumps(workflow_template, ensure_ascii=False)
+    required = ("{{PROMPT}}", "{{NEGATIVE_PROMPT}}", "{{OUTPUT_PREFIX}}", "{{MODEL_ID}}")
+    missing = [marker for marker in required if marker not in serialized]
+    if missing:
+        raise RuntimeError("ComfyUI API workflow is missing required placeholders: " + ", ".join(missing))
     replacements = {
         "{{PROMPT}}": prompt,
         "{{NEGATIVE_PROMPT}}": NEGATIVE_PROMPT,
@@ -109,9 +113,10 @@ def render_comfyui_gif(prompt: str, workflow_template: dict, comfy_url: str,
         "{{MODEL_ID}}": model_id,
     }
     for marker, value in replacements.items():
-        serialized = serialized.replace(marker, value)
-    if "{{PROMPT}}" in serialized or "{{NEGATIVE_PROMPT}}" in serialized:
-        raise RuntimeError("ComfyUI workflow is missing required prompt placeholders.")
+        escaped = json.dumps(value, ensure_ascii=False)[1:-1]
+        serialized = serialized.replace(marker, escaped)
+    if any(marker in serialized for marker in required):
+        raise RuntimeError("Unresolved ComfyUI workflow placeholders remain.")
     workflow = json.loads(serialized)
     base = comfy_url.rstrip("/")
     queued = http_json(base + "/prompt", {"prompt": workflow}, timeout=90)
@@ -203,6 +208,9 @@ def main() -> int:
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
 
     for entry in entries:
+        # A failed fresh generation must never silently fall back to a previous GIF.
+        entry["background_file"] = ""
+        entry.pop("background_generation", None)
         label = "{}-{:02d}-{}".format(
             entry["territory"], int(entry["rank"]),
             re.sub(r"[^a-z0-9]+", "-", entry["title"].lower()).strip("-")[:48],
