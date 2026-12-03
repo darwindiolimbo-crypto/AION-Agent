@@ -29,16 +29,12 @@ class KoalaTVOriginalAssetTests(unittest.TestCase):
         self.assertIn("Paper Skies PH01", first[10])
         self.assertIn("Blue Horizon GL02", second[10])
 
-    def test_local_audio_synthesis_writes_decodable_wav(self):
+    def test_local_oscillator_audio_is_rejected_as_placeholder(self):
         with tempfile.TemporaryDirectory() as directory:
             audio = Path(directory) / "original.wav"
-            with patch.object(generator, "SAMPLE_RATE", 8000), patch.object(generator, "DURATION_SECONDS", 1):
+            with self.assertRaisesRegex(RuntimeError, "NO_GENUINE_AUDIO_PROVIDER"):
                 generator.synthesize_original_instrumental(audio, 24680)
-            with wave.open(str(audio), "rb") as stream:
-                self.assertEqual(stream.getnchannels(), 1)
-                self.assertEqual(stream.getsampwidth(), 2)
-                self.assertEqual(stream.getframerate(), 8000)
-                self.assertEqual(stream.getnframes(), 8000)
+            self.assertFalse(audio.exists())
 
     def test_original_cover_art_is_1280_by_720_png(self):
         with tempfile.TemporaryDirectory() as directory:
