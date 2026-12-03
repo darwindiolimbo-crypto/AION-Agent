@@ -239,15 +239,14 @@ def validate_entry(entry, today=None, include_rights=True):
             errors.append("background: media generation provenance missing")
         else:
             provider = str(generation.get("provider", "")).lower()
-            if provider not in {"gemini", "comfyui", "pillow_procedural"}:
-                errors.append("background: provider must be gemini or comfyui")
+            if provider != "comfyui":
+                errors.append("background: actual GIF provider must be ComfyUI; generic Pillow/procedural and prompt-only Gemini backgrounds are prohibited")
             if not str(generation.get("model", "")).strip():
-                errors.append("background: actual media-generation model identifier missing")
-            if provider == "comfyui":
-                if str(generation.get("prompt_provider", "")).lower() != "gemini":
-                    errors.append("background: ComfyUI generation must include a Gemini-authored prompt")
-                if not str(generation.get("prompt_model", "")).strip():
-                    errors.append("background: actual Gemini prompt model identifier missing")
+                errors.append("background: actual ComfyUI model identifier missing")
+            if str(generation.get("prompt_provider", "")).lower() != "gemini":
+                errors.append("background: every song requires a Gemini-authored visual prompt")
+            if not str(generation.get("prompt_model", "")).strip():
+                errors.append("background: exact Gemini prompt model identifier missing")
             if not str(generation.get("generated_at", "")).strip():
                 errors.append("background: generated_at missing")
             if not str(generation.get("prompt", "")).strip():
@@ -285,6 +284,25 @@ def validate_entry(entry, today=None, include_rights=True):
                 errors.append("background: valid SHA-256 missing from media provenance")
             elif declared_hash != _sha256(background_path):
                 errors.append("background: SHA-256 does not match the actual GIF bytes")
+            try:
+                evidence_path = safe_asset(generation.get("response_evidence"), {".json"})
+                evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
+                if evidence.get("provider") != "comfyui":
+                    errors.append("background: evidence must identify ComfyUI as the actual GIF provider")
+                if evidence.get("model") != generation.get("model"):
+                    errors.append("background: evidence model does not match manifest provenance")
+                if evidence.get("prompt_provider") != "gemini":
+                    errors.append("background: evidence must identify Gemini as prompt provider")
+                if evidence.get("prompt") != generation.get("prompt"):
+                    errors.append("background: exact prompt does not match evidence")
+                if evidence.get("sha256") != declared_hash or evidence.get("gif_path") != str(entry.get("background_file")):
+                    errors.append("background: evidence hash/path does not match this manifest entry")
+                track = evidence.get("track", {})
+                for key in ("territory", "rank", "artist", "title", "chart_week"):
+                    if track.get(key) != entry.get(key):
+                        errors.append(f"background: evidence is not bound to this song ({key} mismatch)")
+            except (ValueError, OSError, json.JSONDecodeError) as exc:
+                errors.append(f"background: song-specific ComfyUI evidence verification failed ({exc})")
     except ValueError as exc:
         errors.append(f"background: {exc}")
     return errors
@@ -308,6 +326,7 @@ def validate_manifest(data, today=None, include_rights=True):
     counts = {territory: 0 for territory in EXPECTED}
     ranks = {territory: set() for territory in EXPECTED}
     recordings = set()
+    backgrounds = {}
     results = []
     for index, entry in enumerate(entries, 1):
         errors = validate_entry(entry, today=today, include_rights=include_rights)
@@ -324,7 +343,24 @@ def validate_manifest(data, today=None, include_rights=True):
             if chart_identity in recordings:
                 errors.append(f"duplicate recording within {territory} chart")
             recordings.add(chart_identity)
-        results.append({"index": index, "entry": entry, "errors": errors})
+        result_item = {"index": index, "entry": entry, "errors": errors}
+        if isinstance(entry, dict) and entry.get("background_file"):
+            try:
+                background_path = safe_asset(entry.get("background_file"), BACKGROUND_EXTS)
+                digest = _sha256(background_path)
+                identity = (str(background_path.resolve()), digest)
+                if identity in backgrounds:
+                    message = (
+                        "background: duplicate GIF reused by multiple songs; every lyric video "
+                        "must have a distinct song-specific animated background"
+                    )
+                    result_item["errors"].append(message)
+                    results[backgrounds[identity]]["errors"].append(message)
+                else:
+                    backgrounds[identity] = len(results)
+            except ValueError:
+                pass  # validate_entry already reports missing/invalid background paths.
+        results.append(result_item)
     for territory, count in EXPECTED.items():
         if counts[territory] > count:
             results.append({"index": 0, "entry": {"territory": territory},
