@@ -111,11 +111,25 @@ def validate_entry(entry, today=None, include_rights=True):
             if not isinstance(attestation, dict) or attestation.get("status") != "OWNER_ATTESTED":
                 errors.append("original work ownership: OWNER_ATTESTED channel-owner confirmation is required")
             else:
-                permission_record = dict(attestation)
-                permission_record["status"] = "CLEARED"
-                ok, reason = _permission_ok(permission_record, "original work ownership", today)
-                if not ok:
-                    errors.append(reason)
+                if attestation.get("rights_holder") != "KoalaTV":
+                    errors.append("original work ownership: rights_holder must be KoalaTV for owner-directed AION originals")
+                if attestation.get("attestation_source") != "explicit_channel_owner_directive_2026-12-03":
+                    errors.append("original work ownership: explicit channel-owner directive reference missing")
+                if attestation.get("youtube_upload_authorized") is not True:
+                    errors.append("original work ownership: YouTube upload authorization missing")
+                scope = str(attestation.get("scope", "")).casefold()
+                if "aion-generated original" not in scope or "third-party" not in scope:
+                    errors.append("original work ownership: scope must limit the attestation to AION originals and exclude third-party materials")
+                try:
+                    evidence_path = safe_asset(attestation.get("evidence_file"), {".json"})
+                    evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
+                    evidence_owner = evidence.get("owner_attestation", {})
+                    if evidence_owner.get("rights_holder") != "KoalaTV" or evidence_owner.get("youtube_upload_authorized") is not True:
+                        errors.append("original work ownership: generation evidence does not contain the matching owner attestation")
+                    if evidence.get("generation", {}).get("status") != "GENERATED_AND_VERIFIED":
+                        errors.append("original work ownership: generated-media evidence is not verified")
+                except (ValueError, OSError, json.JSONDecodeError) as exc:
+                    errors.append(f"original work ownership: owner-attestation evidence invalid ({exc})")
         else:
             rights = entry.get("rights", {})
             for key, label in (("master", "master recording"), ("composition", "composition/lyrics"), ("lyrics", "lyrics/synchronization"), ("artwork", "artwork")):
