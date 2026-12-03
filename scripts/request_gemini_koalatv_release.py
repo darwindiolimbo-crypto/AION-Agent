@@ -76,14 +76,16 @@ DO THESE ACTIONS IN ORDER
 6. Return a machine-readable JSON object with keys: status, verified_counts, first_blocker, root_cause, immediate_actions, agent_dispatches, owner_only_requirements, verification_commands, and gemini_model. Then provide a concise GEMINI_BRAIN_RESPONSE summary.
 
 HARD RULES
-- Free-tier Gemini only for reasoning and text prompts. Gemini text chat is NOT an audio-generation provider.
-- Music/vocals: use only an actually configured, verified genuine free music-and-vocal provider with documented output provenance and terms. If none exists, return NO_GENUINE_AUDIO_PROVIDER and create NO audio, lyrics, LRC, SRT, artwork or placeholder files.
-- Never instruct an agent to synthesize oscillator/procedural instrumental audio, pad loops, use template lyrics, or invent evenly spaced LRC/SRT timestamps. Vocal timing must come from forced alignment to the actual vocal recording or documented human review.
-- GIFs: ComfyUI must have a real configured endpoint, open model and workflow. If AION_COMFYUI_URL, AION_COMFYUI_MODEL_ID or AION_COMFYUI_WORKFLOW_JSON_B64 is missing, report the exact missing configuration; do not claim a GIF exists or substitute a generic background.
-- No paid service, no smoke test, no demo MP4, no third-party copyrighted content.
+- GEMINI MUST INVESTIGATE AND IMPLEMENT THE REAL MUSIC GENERATION FIX, not merely report NO_GENUINE_AUDIO_PROVIDER. Inspect official Google Gemini API music-generation documentation and determine whether the existing GEMINI_API_KEY can access the Lyria 3.5 music-generation Interactions API (model ID lyria-3.5 or the currently documented full-song equivalent). Lyria music generation can return audio plus generated lyrics; do not confuse this with ordinary Gemini TTS.
+- First verify actual model/API availability and current free-tier quota/terms using the existing key without exposing it. Do not assume free access. If the model is accessible within the user's free allowance, implement the provider adapter, capture raw response provenance/model/usage metadata, save actual returned audio and lyrics, and add safe retry/rate-limit handling. If access requires billing or a paid tier, do not call it and report the exact access/quota error; do not silently switch to paid services.
+- Dispatch aion_developer_repair with a concrete implementation task for the Lyria 3.5 provider adapter and tests; dispatch music_producer to create original song prompts and custom lyrics only after the provider is verified; dispatch lyric_video_producer to align lyrics against the actual generated vocal audio using forced alignment or audio-derived timing, never evenly spaced timestamps.
+- Require full-length songs suitable for the user's 2:30–4:00 target. If the API cannot produce that duration, do not pad, loop, or stretch a short clip; report the true duration and keep the track unreleased.
+- Never synthesize oscillator/procedural placeholder audio, pad loops, template lyrics, fake vocals, or invented LRC/SRT timestamps. Vocal timing must come from the actual returned vocal recording via alignment and QA.
+- GIFs: use the already-approved local Pillow per-song animated GIF generator. ComfyUI is disabled; do not request or require ComfyUI secrets, endpoints, models, or workflows. Preserve unique song-specific GIFs.
+- No paid service, no smoke test, no demo MP4, no third-party copyrighted content. Do not create a release/test upload as a substitute for actual production.
 - Preserve runtime data and existing work.
-- Never claim a dispatch happened merely because you recommended it. Dispatch lines are instructions for AION's router to execute.
-- Never claim upload success without a real YouTube API receipt plus visibility read-back.
+- Never claim a dispatch happened merely because you recommended it. Dispatch lines are instructions for AION's router to execute; report actual message IDs only after successful queueing.
+- Never claim upload success without a real YouTube API receipt plus visibility read-back. Keep publishing blocked until audio, vocal alignment, video duration, sync, and rights checks pass.
 """
 
     evidence = load_evidence()
