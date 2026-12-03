@@ -251,8 +251,8 @@ jobs:
           if [ -f production/music_lyric_videos/original_release_candidates.json ]; then git add -f production/music_lyric_videos/original_release_candidates.json; fi
           if [ -f production/first_lyric_video/upload_ledger.json ]; then git add -f production/first_lyric_video/upload_ledger.json; fi
           if ! git diff --cached --quiet; then
-            git commit -m "Save verified YouTube music upload receipts"
-            git pull --rebase origin main
+            git commit -m "Persist publisher queue and verified upload receipts"
+            git pull --rebase --autostash origin main
             git push origin HEAD:main
           else
             echo "No Publisher ledger changes to commit."
