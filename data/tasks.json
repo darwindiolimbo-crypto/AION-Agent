@@ -69,13 +69,9 @@
         "error": null
       },
       "lyric_video_producer": {
-        "status": "successful",
-        "updated_at": "2026-12-02T07:20:45+00:00",
-        "log_path": "reports/agent_runs/task_4/20261202T072045250500Z_lyric_video_producer_successful.md",
-        "provider": "gemini",
-        "model": "gemini-3.5-flash-lite",
-        "repair_attempt": 0,
-        "error": null
+        "status": "failed",
+        "error": "Previous successful status was not backed by complete release assets; 60-second oscillator-generated audio and uniform lyric timing do not meet Task 4 acceptance criteria.",
+        "updated_at": "2026-12-03T00:00:00Z"
       },
       "youtube_account_manager": {
         "status": "successful",
@@ -132,10 +128,12 @@
         "error": null
       },
       "music_video_editor": {
-        "status": "pending"
+        "status": "pending",
+        "next_action": "Wait for a verified 150–240 second master and hash-bound vocal-alignment evidence; render full duration and verify MP4/audio match."
       },
       "music_producer": {
-        "status": "pending"
+        "status": "pending",
+        "next_action": "Identify a genuinely available free original music/vocal provider or report NO_GENUINE_AUDIO_PROVIDER; no placeholder generation."
       }
     },
     "agent_cycle_complete": true,
@@ -161,7 +159,7 @@
       "recheck_requested_at": "2026-12-02T14:26:00Z",
       "recheck_requested_by": "owner_directive"
     },
-    "last_error": "Full-length release blocked: previous 60-second oscillator placeholder generator is prohibited; genuine full-length original audio and vocal-alignment provider/evidence required."
+    "last_error": "Production is intentionally blocked: the prior 60-second oscillator generator is disabled; no full-length genuine audio/vocal provider is configured. Do not create test videos or upload."
   },
   {
     "id": 5,
