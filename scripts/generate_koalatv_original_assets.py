@@ -297,12 +297,12 @@ def main() -> int:
             if entry.get("creative_work") not in (None, creative_work):
                 raise RuntimeError("Existing original creative metadata differs; preserving it for manual reconciliation.")
             entry.setdefault("creative_work", creative_work)
-            entry.setdefault("original_work_rights", {
+            entry["original_work_rights"] = {
                 "status": "OWNER_ATTESTED",
                 "attestation_source": "explicit_channel_owner_directive_2026-12-03",
                 "scope": "AION-generated original instrumentals, original lyrics, original artwork and rendered KoalaTV Original videos only; excludes chart recordings, chart lyrics, third-party compositions and third-party artwork.",
                 "note": "Channel owner explicitly directed AION to upload its own generated original packages automatically. Chart entries are trend references only.",
-            })
+            }
             entry["audio_file"] = str(audio.relative_to(ROOT))
             entry["lyrics_file"] = str(lrc.relative_to(ROOT))
             entry["srt_file"] = str(srt.relative_to(ROOT))
