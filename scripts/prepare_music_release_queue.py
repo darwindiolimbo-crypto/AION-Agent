@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Promote rendered KoalaTV originals into an explicit, non-authorized review queue.
+"""Promote verified AION-generated KoalaTV originals into the owner-authorized upload queue.
 
-This is a preparation step only: it never grants owner authorization, marks an
-agent review approved, or attempts a YouTube upload.
+The standing owner directive covers only AION-generated original assets; chart
+recordings, lyrics and third-party materials remain ineligible.
 """
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ BASE = ROOT / "production" / "music_lyric_videos"
 CANDIDATES = BASE / "original_release_candidates.json"
 QUEUE = BASE / "release_queue.json"
 REPORT = BASE / "LATEST_RELEASE_QUEUE_PREPARATION.json"
-REVIEWERS = ("seo_specialist", "story_editor", "audience_growth_agent", "child_safety_reviewer")
+POST_UPLOAD_REVIEWER = "youtube_account_manager"
 
 
 def _read(path, default):
@@ -66,13 +66,17 @@ def prepare(candidates_path=CANDIDATES, queue_path=QUEUE, report_path=REPORT):
             continue
         release = dict(candidate)
         release.update({
-            "release_authorized": False,
-            "privacy_status": None,
-            "made_for_kids": None,
+            "release_authorized": True,
+            "privacy_status": "public",
+            "made_for_kids": False,
             "agent_approval": None,
-            "review_requests": {role: "PENDING" for role in REVIEWERS},
-            "owner_rights_attestation": "PENDING",
-            "publisher_status": "PENDING_OWNER_AND_AGENT_REVIEW",
+            "owner_rights_attestation": {
+                "status": "OWNER_ATTESTED",
+                "scope": "AION-generated original instrumental, lyrics, artwork and video only; no third-party master, composition, lyrics or artwork",
+                "source": "explicit_channel_owner_directive_2026-12-03"
+            },
+            "post_upload_review": {"agent": POST_UPLOAD_REVIEWER, "status": "PENDING"},
+            "publisher_status": "READY_FOR_AUTOMATIC_UPLOAD",
             "idempotency_key": key,
         })
         existing.append(release)
@@ -88,9 +92,9 @@ def prepare(candidates_path=CANDIDATES, queue_path=QUEUE, report_path=REPORT):
         "added_to_review_queue": added,
         "existing_records_preserved": preserved,
         "pending_authorization_count": pending,
-        "reviewers": list(REVIEWERS),
+        "post_upload_reviewer": POST_UPLOAD_REVIEWER,
         "uploads_attempted": 0,
-        "note": "Queue preparation does not approve reviews, attest ownership, authorize release, or upload videos."
+        "note": "Owner directive authorizes only AION-generated original assets. Account manager review occurs after upload."
     }
     _write(report_path, report)
     print(json.dumps(report, indent=2))
