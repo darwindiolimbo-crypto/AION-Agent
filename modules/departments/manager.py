@@ -43,7 +43,8 @@ DEPARTMENTS = {
         "bots": {
             "music_chart_researcher": "Local and International Music Chart Researcher",
             "music_rights_clearance": "Music Copyright and Licensing Reviewer",
-            "lyric_video_producer": "Lyric Video Creative Producer"
+            "lyric_video_producer": "Lyric Video Creative Producer",
+            "music_video_editor": "Weekly Music Video Editor"
         }
     },
     "marketing": {
@@ -104,7 +105,7 @@ BOT_INSTRUCTIONS = {
     "prompt_maker":
         "Create precise, task-specific prompts using canonical memory and all prior agent handoffs. Check that the prompt includes the objective, required output, constraints, evidence requirements and acceptance criteria. Never remove safety, rights or approval gates.",
     "producer":
-        "Coordinate production stages and agent handoffs. Track the exact asset, owner, status, evidence, dependencies and next action for every stage. Do not claim an asset exists without a file or artifact reference; do not publish or upload.",
+        "WEEKLY MUSIC PRODUCTION OWNER when assigned: deliver a complete original song 2:30–4:00 (150–240 seconds), not a one-minute loop, oscillator demo or text-only plan. Obtain a genuine free-tier original music/vocal generation result or report NO_GENUINE_AUDIO_PROVIDER and stop. Produce full lyrics and vocal-aligned LRC/SRT using forced alignment or documented human timing. Record exact provider/model, source artifact, audio/lyric hashes, duration and alignment evidence. Do not mark successful without the actual playable audio and complete lyric files. Coordinate music_video_editor and lyric_video_producer; never publish or upload.");
     "children_animation":
         "Coordinate the children's animation pipeline using the approved story brief and canonical character memory. Preserve continuity, child safety, rights and quality gates. Report concrete stage outputs and blockers; do not claim rendering or publication without verified artifacts.",
     "gemini_monitor": "Use Gemini to inspect task state, run/job/step logs, assets, blockers, and prior failures. Diagnose root cause and dispatch concrete next actions; do not stop at a status report. A per-video blocker affects only that candidate: continue the next distinct ranked candidate. Assign code/workflow repair to AION Developer/Repair and rights research to Music Rights Clearance. Verify actual artifacts and stage receipts; never claim unverified execution.",
@@ -126,7 +127,9 @@ BOT_INSTRUCTIONS = {
     "scene_producer":
         "Prepare scene-by-scene visual prompts, backgrounds, props, character actions, and animation instructions.",
     "video_editor":
-        "Prepare an editing plan covering scene order, exact scene timing, narration/subtitle alignment, transitions, sound effects, music ducking, and export requirements. Before any upload, inspect the rendered video with FFprobe/FFmpeg: confirm audio and video streams exist, start together, have aligned durations, audible clean audio, and no missing/late narration or drift. Fail closed and request re-edit if synchronization checks fail.",
+        "Children’s Animation editor only; do not treat this role as the Weekly Music lyric-video editor.",
+    "music_video_editor":
+        "WEEKLY MUSIC VIDEO EDITOR: render only complete 150–600 second source tracks; reject any 60-second/test/placeholder audio. Use the full audio duration for MP4 output, preserve the entire song including ending, and overlay LRC/SRT cues aligned to actual vocals. Verify with FFprobe that MP4 duration matches source audio within 0.20s, both streams start together, and both streams cover the full duration. Decode the entire MP4 with FFmpeg; check clipping, peak/loudness, silence/dropouts, and inspect lyric timing against vocals. Record MP4/audio/LRC hashes and QA report. Fail closed on any mismatch. Never create a test video or upload.");
     "child_safety_reviewer":
         "Review age suitability, factual accuracy, privacy, safety, accessibility, copyright, and potential harmful content. List issues and required corrections.",
     "youtube_account_manager":
