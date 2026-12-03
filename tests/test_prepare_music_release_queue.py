@@ -3,11 +3,11 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.prepare_music_release_queue import prepare, REVIEWERS
+from scripts.prepare_music_release_queue import prepare, POST_UPLOAD_REVIEWER
 
 
 class PrepareMusicReleaseQueueTests(unittest.TestCase):
-    def test_candidates_are_promoted_only_as_pending_review_records(self):
+    def test_candidates_are_owner_authorized_for_upload_and_reviewed_afterward(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             candidates = root / "candidates.json"
@@ -25,11 +25,11 @@ class PrepareMusicReleaseQueueTests(unittest.TestCase):
             queue.write_text(json.dumps({"version": 1, "releases": []}), encoding="utf-8")
             self.assertEqual(prepare(candidates, queue, report), 0)
             result = json.loads(queue.read_text(encoding="utf-8"))["releases"][0]
-            self.assertIs(result["release_authorized"], False)
+            self.assertIs(result["release_authorized"], True)
             self.assertIsNone(result["agent_approval"])
-            self.assertEqual(result["owner_rights_attestation"], "PENDING")
-            self.assertEqual(set(result["review_requests"]), set(REVIEWERS))
-            self.assertTrue(all(v == "PENDING" for v in result["review_requests"].values()))
+            self.assertEqual(result["owner_rights_attestation"]["status"], "OWNER_ATTESTED")
+            self.assertEqual(result["post_upload_review"]["agent"], POST_UPLOAD_REVIEWER)
+            self.assertEqual(result["post_upload_review"]["status"], "PENDING")
             self.assertEqual(json.loads(report.read_text())["uploads_attempted"], 0)
 
     def test_idempotent_and_preserves_existing_authorized_records(self):
