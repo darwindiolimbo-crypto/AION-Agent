@@ -111,10 +111,10 @@ def inspect_audio_quality(path):
         if not match:
             raise AVSyncError(f"{path.name}: could not measure {label}")
         return float(match.group(1))
-    peak = metric(r"Peak level dB:\\s*(-?[0-9.]+)", "sample peak")
-    rms = metric(r"RMS level dB:\\s*(-?[0-9.]+)", "RMS level")
-    dc = abs(metric(r"DC offset:\\s*(-?[0-9.]+)", "DC offset"))
-    clipped_match = re.search(r"Number of clipped samples:\\s*(\\d+)", stats, re.IGNORECASE)
+    peak = metric(r"Peak level dB:\s*(-?[0-9.]+)", "sample peak")
+    rms = metric(r"RMS level dB:\s*(-?[0-9.]+)", "RMS level")
+    dc = abs(metric(r"DC offset:\s*(-?[0-9.]+)", "DC offset"))
+    clipped_match = re.search(r"Number of clipped samples:\s*(\d+)", stats, re.IGNORECASE)
     if not clipped_match:
         raise AVSyncError(f"{path.name}: could not measure clipped sample count")
     clipped = int(clipped_match.group(1))
@@ -133,7 +133,7 @@ def inspect_audio_quality(path):
         "-map", "0:a:0", "-af", "silencedetect=noise=-50dB:d=2.5",
         "-f", "null", "-",
     ])
-    long_silences = re.findall(r"silence_duration:\\s*([0-9.]+)", silence_log)
+    long_silences = re.findall(r"silence_duration:\s*([0-9.]+)", silence_log)
     if any(float(value) >= 2.5 for value in long_silences):
         raise AVSyncError(f"{path.name}: unexpected silence of at least 2.5 seconds detected")
     return {
