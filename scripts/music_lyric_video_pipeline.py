@@ -19,7 +19,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from PIL import Image, ImageDraw, ImageFont
-from modules.av_sync import inspect_av
+from modules.av_sync import inspect_av, inspect_audio_quality
 BASE = ROOT / "production" / "music_lyric_videos"
 MANIFEST = BASE / "weekly_manifest.json"
 ASSETS = BASE / "assets"
@@ -159,6 +159,27 @@ def validate_entry(entry, today=None, include_rights=True):
     except (ValueError, OSError, KeyError, subprocess.CalledProcessError, json.JSONDecodeError) as exc:
         errors.append(f"audio duration: FFprobe verification failed ({exc})")
 
+    # Objective audio integrity plus a hash-bound human listening sign-off.
+    try:
+        audio_path = safe_asset(entry.get("audio_file"), AUDIO_EXTS)
+        audio_quality = inspect_audio_quality(audio_path)
+    except (ValueError, OSError, RuntimeError) as exc:
+        errors.append(f"audio quality: {exc}")
+    review = entry.get("audio_quality_review")
+    if not isinstance(review, dict) or review.get("status") != "APPROVED":
+        errors.append("audio quality: independent human listening approval is required to rule out audible distortion")
+    else:
+        try:
+            audio_path = safe_asset(entry.get("audio_file"), AUDIO_EXTS)
+            if review.get("audio_sha256") != _sha256(audio_path):
+                errors.append("audio quality: listening approval is not bound to the current audio file")
+            if review.get("distortion_free") is not True or review.get("clipping_free") is not True:
+                errors.append("audio quality: reviewer did not affirm distortion-free and clipping-free audio")
+            if not str(review.get("reviewer", "")).strip() or not str(review.get("reviewed_at", "")).strip() or not str(review.get("review_notes", "")).strip():
+                errors.append("audio quality: reviewer, review timestamp and listening notes are required")
+        except (ValueError, OSError) as exc:
+            errors.append(f"audio quality: review verification failed ({exc})")
+
     alignment = entry.get("lyric_alignment")
     if not isinstance(alignment, dict) or alignment.get("status") != "VERIFIED":
         errors.append("lyric alignment: verified vocal-to-lyric alignment evidence is required")
@@ -174,16 +195,44 @@ def validate_entry(entry, today=None, include_rights=True):
                 errors.append("lyric alignment: evidence audio hash does not match source audio")
             if alignment.get("lyrics_sha256") != lyric_hash:
                 errors.append("lyric alignment: evidence lyric hash does not match LRC")
-            evidence_path = safe_asset(alignment.get("evidence_file"), {".json", ".txt", ".md"})
-            if not evidence_path.read_text(encoding="utf-8", errors="replace").strip():
-                errors.append("lyric alignment: evidence file is empty")
-            if evidence_path.suffix.lower() == ".json":
-                alignment_evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
-                if alignment_evidence.get("audio_sha256") != audio_hash or alignment_evidence.get("lyrics_sha256") != lyric_hash:
-                    errors.append("lyric alignment: evidence file does not bind the actual audio and LRC hashes")
-                if alignment_evidence.get("status") != "VERIFIED":
-                    errors.append("lyric alignment: evidence file status must be VERIFIED")
-        except (ValueError, OSError, json.JSONDecodeError) as exc:
+            evidence_path = safe_asset(alignment.get("evidence_file"), {".json"})
+            alignment_evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
+            if alignment_evidence.get("audio_sha256") != audio_hash or alignment_evidence.get("lyrics_sha256") != lyric_hash:
+                errors.append("lyric alignment: evidence file does not bind the actual audio and LRC hashes")
+            if alignment_evidence.get("status") != "VERIFIED":
+                errors.append("lyric alignment: evidence file status must be VERIFIED")
+            lrc_rows = parse_lrc(lyric_path)
+            aligned = alignment_evidence.get("cues")
+            if not isinstance(aligned, list) or len(aligned) != len(lrc_rows):
+                errors.append("lyric alignment: evidence must contain one verified vocal-aligned record for every LRC cue")
+            else:
+                for cue_index, ((lrc_start, lrc_text), cue) in enumerate(zip(lrc_rows, aligned), 1):
+                    if not isinstance(cue, dict):
+                        errors.append(f"lyric alignment: cue {cue_index} evidence is invalid")
+                        continue
+                    matched = re.sub(r"\\s+", " ", str(cue.get("matched_text", "")).casefold()).strip()
+                    expected = re.sub(r"\\s+", " ", lrc_text.casefold()).strip()
+                    if cue.get("index") != cue_index or matched != expected:
+                        errors.append(f"lyric alignment: cue {cue_index} does not match the exact LRC lyric text")
+                    try:
+                        cue_start = float(cue["start_seconds"])
+                        cue_end = float(cue["end_seconds"])
+                        if cue_end <= cue_start or abs(cue_start - lrc_start) > 0.35:
+                            errors.append(f"lyric alignment: cue {cue_index} timing differs from the vocal/LRC by more than 0.35 seconds")
+                    except (KeyError, TypeError, ValueError):
+                        errors.append(f"lyric alignment: cue {cue_index} has invalid start/end timing")
+                    if alignment.get("method") == "forced_alignment":
+                        try:
+                            if float(cue.get("confidence", 0)) < 0.80:
+                                errors.append(f"lyric alignment: cue {cue_index} forced-alignment confidence is below 0.80")
+                        except (TypeError, ValueError):
+                            errors.append(f"lyric alignment: cue {cue_index} confidence is invalid")
+            if alignment.get("method") == "forced_alignment" and not str(alignment_evidence.get("alignment_model", "")).strip():
+                errors.append("lyric alignment: exact forced-alignment model identifier is required")
+            if alignment.get("method") == "human_reviewed":
+                if not str(alignment_evidence.get("reviewer", "")).strip() or not str(alignment_evidence.get("reviewed_at", "")).strip() or not str(alignment_evidence.get("review_notes", "")).strip():
+                    errors.append("lyric alignment: human review evidence requires reviewer, timestamp and notes")
+        except (ValueError, OSError, KeyError, json.JSONDecodeError) as exc:
             errors.append(f"lyric alignment: evidence verification failed ({exc})")
 
     if creative is not None:
