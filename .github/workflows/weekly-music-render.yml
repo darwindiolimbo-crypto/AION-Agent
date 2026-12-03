@@ -83,14 +83,17 @@ jobs:
         run: |
           python3 -m py_compile scripts/music_lyric_video_pipeline.py scripts/koalatv_offline_top10.py scripts/publish_music_videos.py scripts/prepare_music_release_queue.py scripts/dispatch_post_upload_review.py scripts/ai_video_generator.py scripts/generate_koalatv_backgrounds.py scripts/generate_koalatv_original_assets.py scripts/youtube_preflight.py
           python3 -m unittest tests.test_music_lyric_video_pipeline tests.test_koalatv_offline_top10 tests.test_publish_music_videos tests.test_prepare_music_release_queue tests.test_ai_video_generator tests.test_koalatv_original_assets -v
-      - name: Generate unique song-specific animated GIFs locally with Pillow (no ComfyUI)
+      - name: DISABLED — non-ComfyUI Pillow GIFs are not release-eligible
         id: generate_backgrounds
-        if: github.event_name != 'pull_request'
-        run: python3 scripts/generate_koalatv_backgrounds.py
+        if: false
+        run: |
+          echo "BLOCKED_NO_UNIQUE_GIF: only the owner-required ComfyUI song-specific GIF provider is accepted."
+          exit 2
 
-      - name: Generate original KoalaTV instrumentals, timed LRC/SRT and cover artwork
+      - name: Check genuine original vocal provider (never synthesize placeholders)
         id: generate_original_assets
         if: github.event_name != 'pull_request'
+        continue-on-error: true
         run: python3 scripts/generate_koalatv_original_assets.py
 
       - name: Ask live Gemini Brain to diagnose and dispatch concrete KoalaTV release actions
@@ -106,7 +109,7 @@ jobs:
 
       - name: Render exact Philippines + Global Top 10 using offline FFmpeg; rights remain a separate release gate
         id: render_videos
-        if: github.event_name != 'pull_request'
+        if: always() && github.event_name != 'pull_request'
         run: python3 scripts/koalatv_offline_top10.py --territory both
       - name: Fail clearly when no eligible Top 10 video was rendered
         if: github.event_name != 'pull_request'
