@@ -9,6 +9,7 @@ on:
     branches: [main]
     paths:
       - "scripts/music_lyric_video_pipeline.py"
+      - "scripts/check_ffmpeg_capabilities.py"
       - "scripts/koalatv_offline_top10.py"
       - "scripts/ai_video_generator.py"
       - "scripts/generate_koalatv_backgrounds.py"
@@ -241,6 +242,7 @@ jobs:
           name: aion-weekly-music-render-${{ github.run_number }}
           path: |
             production/music_lyric_videos/LATEST_RUN.md
+            production/music_lyric_videos/LATEST_FFMPEG_CAPABILITIES.json
             production/music_lyric_videos/weekly_manifest.json
             production/music_lyric_videos/LATEST_ORIGINAL_ASSET_GENERATION_RUN.json
             production/music_lyric_videos/LATEST_RELEASE_QUEUE_PREPARATION.json
