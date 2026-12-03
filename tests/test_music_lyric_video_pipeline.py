@@ -208,7 +208,7 @@ class MusicLyricPipelineTests(unittest.TestCase):
                     "generated_at": "2026-12-02T00:00:00Z",
                     "prompt": "Create a song-specific animated background",
                     "visual_relevance": "A cinematic ocean at blue hour with distant lighthouse beams, based on the track-specific prompt.",
-                    "response_evidence": "production/music_lyric_videos/background_generation_evidence/song.json",
+                    "response_evidence": "production/music_lyric_videos/assets/background_generation_evidence/song.json",
                     "frame_count": 2, "sha256": digest,
                     "status": "GENERATED_AND_VERIFIED",
                 },
