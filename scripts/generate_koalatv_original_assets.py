@@ -299,9 +299,13 @@ def main() -> int:
             entry.setdefault("creative_work", creative_work)
             entry["original_work_rights"] = {
                 "status": "OWNER_ATTESTED",
+                "rights_holder": "KoalaTV",
                 "attestation_source": "explicit_channel_owner_directive_2026-12-03",
-                "scope": "AION-generated original instrumentals, original lyrics, original artwork and rendered KoalaTV Original videos only; excludes chart recordings, chart lyrics, third-party compositions and third-party artwork.",
-                "note": "Channel owner explicitly directed AION to upload its own generated original packages automatically. Chart entries are trend references only.",
+                "license_reference": f"KOALATV-AION-ORIGINAL-{label}",
+                "evidence_file": str(evidence.relative_to(ROOT)),
+                "scope": "AION-generated original instrumental, lyrics, artwork and rendered video only; excludes chart masters, chart compositions, chart lyrics and all third-party materials.",
+                "youtube_upload_authorized": True,
+                "note": "Rights-holder attribution is based on the channel owner's explicit instruction for AION-created original assets, not on Gemini inference. Gemini may validate the generation evidence but must not invent or attest ownership of third-party works.",
             }
             entry["audio_file"] = str(audio.relative_to(ROOT))
             entry["lyrics_file"] = str(lrc.relative_to(ROOT))
@@ -344,8 +348,9 @@ def main() -> int:
                 if existing.get("creative_work") != evidence_payload["creative_work"]:
                     raise RuntimeError("Existing original creative metadata differs; preserving it for manual reconciliation.")
                 record = old_generation
-            else:
-                evidence.write_text(json.dumps(evidence_payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+                evidence_payload["generation"] = record
+            evidence_payload["owner_attestation"] = entry["original_work_rights"]
+            evidence.write_text(json.dumps(evidence_payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             entry["original_media_generation"] = record
             generated.append({"territory": entry["territory"], "rank": entry["rank"],
                               "creative_title": title, "audio": str(audio.relative_to(ROOT)),
