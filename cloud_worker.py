@@ -1682,6 +1682,24 @@ def _main_without_worker_lock():
         raise RuntimeError(reason)
 
     tasks = load_tasks()
+    # Owner scope lock: until weekly Top 10 publishing is repaired, only weekly_music
+    # tasks may reach Gemini. This also catches tasks created later by other schedulers.
+    scope_path = ROOT / "data" / "active_task_scope.json"
+    active_scope = _read_json_file(scope_path, {})
+    allowed_departments = set(active_scope.get("active_departments", []))
+    allowed_task_ids = {int(value) for value in active_scope.get("allowed_task_ids", [])}
+    scope_lock = bool(active_scope.get("pause_all_other_departments", False))
+    if scope_lock:
+        for queued_task in tasks:
+            task_id = int(queued_task.get("id", 0) or 0)
+            allowed = task_id in allowed_task_ids or queued_task.get("department") in allowed_departments
+            if not allowed and queued_task.get("status") in {"pending", "failed", "in_progress"}:
+                queued_task.setdefault("paused_previous_status", queued_task.get("status"))
+                queued_task["status"] = "blocked"
+                queued_task["paused_by_owner_directive"] = active_scope.get("owner_directive", "Owner scope lock")
+                queued_task["blocked_reason"] = "PAUSED_BY_OWNER_SCOPE: only weekly Top 10 music lyric-video work may dispatch."
+                queued_task["resume_condition"] = active_scope.get("resume_condition", "")
+        save_tasks(tasks)
     music_pending = [t for t in tasks if t.get("status") == "pending" and t.get("department") == "weekly_music"]
     task_filter = parse_task_id_filter(os.getenv("AION_TASK_IDS", ""))
     excluded_task_ids = parse_task_id_filter(os.getenv("AION_EXCLUDE_TASK_IDS", ""))
@@ -1713,6 +1731,11 @@ def _main_without_worker_lock():
         (
             t for t in tasks
             if task_is_dispatchable(t, now)
+            and (
+                not scope_lock
+                or int(t.get("id", 0)) in allowed_task_ids
+                or t.get("department") in allowed_departments
+            )
             and (task_filter is None or int(t.get("id", 0)) in task_filter)
             and (excluded_task_ids is None or int(t.get("id", 0)) not in excluded_task_ids)
             and task_is_due(t, now)
