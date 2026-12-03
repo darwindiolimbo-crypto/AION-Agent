@@ -54,66 +54,84 @@
     {
       "id": "youtube_account_manager",
       "title": "Account Manager / Lead",
-      "schedule": "daily 08:45 Asia/Manila",
-      "task": "Establish analytics baseline; own the 30-day growth plan; coordinate agents; select and measure one experiment/day; issue concise daily and weekly progress reports; keep metric definitions honest.",
+      "schedule": "Task #4 only",
+      "task": "Within Task #4 only: verify KoalaTV channel identity, upload eligibility, exact video read-back and public visibility; do not run growth campaigns.",
       "deliverable": "reports/task_5_*.md",
-      "queue_task_id": 5
+      "queue_task_id": 4,
+      "enabled": true,
+      "paused_reason": "Paused by owner scope directive 2026-12-03; only weekly Top 10 music lyric-video work is active."
     },
     {
       "id": "seo_specialist",
       "title": "SEO Specialist",
       "schedule": "daily 08:45 Asia/Manila",
       "task": "Prepare accurate searchable titles, descriptions, tags, playlist placement, and metadata tests for the next relevant video.",
-      "queue_task_id": 34
+      "queue_task_id": 34,
+      "enabled": false,
+      "paused_reason": "Paused by owner scope directive 2026-12-03; only weekly Top 10 music lyric-video work is active."
     },
     {
       "id": "thumbnail_designer",
       "title": "Thumbnail Designer",
       "schedule": "daily 08:45 Asia/Manila",
       "task": "Prepare a truthful, visually clear thumbnail concept with composition, contrast, readable text and mobile-size reasoning.",
-      "queue_task_id": 34
+      "queue_task_id": 34,
+      "enabled": false,
+      "paused_reason": "Paused by owner scope directive 2026-12-03; only weekly Top 10 music lyric-video work is active."
     },
     {
       "id": "content_strategist",
       "title": "Content Strategist",
       "schedule": "daily 08:45 Asia/Manila",
       "task": "Propose next episode/series ideas and improve opening hooks, story pacing, retention and repeat-viewing opportunities using actual performance evidence when available.",
-      "queue_task_id": 34
+      "queue_task_id": 34,
+      "enabled": false,
+      "paused_reason": "Paused by owner scope directive 2026-12-03; only weekly Top 10 music lyric-video work is active."
     },
     {
       "id": "marketing_analyst",
       "title": "Marketing Analyst",
       "schedule": "daily 08:45 Asia/Manila",
       "task": "Analyze current metrics, traffic sources, progress toward target pace, strongest/weakest content and measurement limitations.",
-      "queue_task_id": 34
+      "queue_task_id": 34,
+      "enabled": false,
+      "paused_reason": "Paused by owner scope directive 2026-12-03; only weekly Top 10 music lyric-video work is active."
     },
     {
       "id": "audience_growth_agent",
       "title": "Audience Growth Agent",
       "schedule": "daily 08:45 Asia/Manila",
       "task": "Rank three organic, platform-safe growth actions with audience, owner, KPI, deadline and test method; drafts only.",
-      "queue_task_id": 34
+      "queue_task_id": 34,
+      "enabled": false,
+      "paused_reason": "Paused by owner scope directive 2026-12-03; only weekly Top 10 music lyric-video work is active."
     },
     {
       "id": "community_manager",
       "title": "Community Manager",
       "schedule": "daily 08:45 Asia/Manila",
       "task": "Prepare respectful child-safe community/feedback response drafts and engagement recommendations; no public posting.",
-      "queue_task_id": 34
+      "queue_task_id": 34,
+      "enabled": false,
+      "paused_reason": "Paused by owner scope directive 2026-12-03; only weekly Top 10 music lyric-video work is active."
     },
     {
       "id": "youtube_analyst",
       "title": "YouTube Analyst",
       "schedule": "daily 08:45 Asia/Manila",
       "task": "Report verified baseline and daily/weekly metrics, trends, retention and traffic-source findings; label unavailable metrics.",
-      "queue_task_id": 34
+      "queue_task_id": 34,
+      "enabled": false,
+      "paused_reason": "Paused by owner scope directive 2026-12-03; only weekly Top 10 music lyric-video work is active."
     },
     {
       "id": "youtube_publisher",
       "title": "Publisher",
-      "schedule": "daily 08:45 Asia/Manila (growth report-only); release execution only after separate approval",
-      "task": "Own only the approved upload/release handoff. For each approved item verify exact video ID, visibility and Made-for-Kids setting; recommend release timing only from actual audience-activity evidence. Use YouTube Creator Collaborations (up to 10 creators) only when fit, feature eligibility and exact owner approval are confirmed; for an eligible Short, add a Related Video link to the public/unlisted full episode. Never recommend comments/cards/end screens for Made-for-Kids videos. In the report-only growth task, produce a checklist and blockers, never upload, publish or send invitations.",
-      "queue_task_id": 34
+      "schedule": "Task #4 only",
+      "task": "Within Task #4 only: upload complete approved Top 10 videos, record genuine YouTube API receipts and verify public visibility; no test uploads.",
+      "queue_task_id": 4,
+      "enabled": true,
+      "paused_reason": "Paused by owner scope directive 2026-12-03; only weekly Top 10 music lyric-video work is active."
     },
     {
       "id": "creator_partnerships_agent",
@@ -121,7 +139,9 @@
       "schedule": "daily 08:45 Asia/Manila",
       "task": "Daily: verify 5 adult-facing partner prospects, prepare 3 individualized email drafts and up to 3 YouTube Studio collaboration handoffs from the current public-channel candidate cache; use only verified public KoalaTV videos. Log drafts as pending_approval or pending_studio_approval; report actual sends, acceptances and referral views separately.",
       "deliverable": "Source-verified prospect pool, 3 approval-ready emails, up to 3 Studio collaboration handoffs, and funnel/status counts",
-      "queue_task_id": 34
+      "queue_task_id": 34,
+      "enabled": false,
+      "paused_reason": "Paused by owner scope directive 2026-12-03; only weekly Top 10 music lyric-video work is active."
     },
     {
       "id": "music_chart_researcher",
@@ -129,7 +149,8 @@
       "schedule": "Monday 08:30 Asia/Manila",
       "task": "Verify current local and international chart entries, dates, ranks and source URLs for Task #4.",
       "deliverable": "Source-verified 10 Philippines and 10 global chart entries",
-      "queue_task_id": 4
+      "queue_task_id": 4,
+      "enabled": true
     },
     {
       "id": "music_rights_clearance",
@@ -137,7 +158,8 @@
       "schedule": "Monday 08:45 Asia/Manila",
       "task": "Verify master recording, composition, lyrics/synchronization, territory, term and monetization rights before production.",
       "deliverable": "Rights evidence or BLOCKED_RIGHTS decision for each candidate",
-      "queue_task_id": 4
+      "queue_task_id": 4,
+      "enabled": true
     },
     {
       "id": "lyric_video_producer",
@@ -146,7 +168,8 @@
       "task": "Own production; direct Gemini as the reasoning brain; create and validate 1920x1080 landscape lyric videos and hand exact-file evidence to Publisher.",
       "deliverable": "1920x1080 landscape MP4, 1280x720 thumbnail, timed LRC, source/license evidence, FFprobe/FFmpeg QA report and SHA-256 handoff; Publisher reviews separately",
       "queue_task_id": 4,
-      "workflow": ".github/workflows/weekly-music-render.yml"
+      "workflow": ".github/workflows/weekly-music-render.yml",
+      "enabled": true
     },
     {
       "id": "aion_schedule_monitor",
@@ -154,28 +177,59 @@
       "schedule": "hourly; rolling 24-hour lookback and 24-hour lookahead",
       "task": "Check every registered schedule, identify tasks that remain pending or failed, inspect GitHub Actions run states, assign each finding to its responsible agent, and publish an evidence-based hourly report.",
       "deliverable": "reports/aion_schedule_monitor_latest.md and reports/aion_schedule_monitor_latest.json",
-      "queue_task_id": null
+      "queue_task_id": null,
+      "enabled": true
+    },
+    {
+      "id": "music_producer",
+      "title": "Original Music Producer",
+      "schedule": "Task #4 only",
+      "queue_task_id": 4,
+      "enabled": true,
+      "task": "Create genuine full-length original song audio and complete lyrics using only an actually available free provider; never fabricate source media."
+    },
+    {
+      "id": "music_video_editor",
+      "title": "Weekly Music Video Editor",
+      "schedule": "Task #4 only",
+      "queue_task_id": 4,
+      "enabled": true,
+      "task": "Render the full-length 16:9 lyric video through the dedicated FFmpeg weekly music pipeline; validate audio, timing, unique GIF and final MP4."
+    },
+    {
+      "id": "gemini_monitor",
+      "title": "Gemini Provider and Production Monitor",
+      "schedule": "Task #4 only",
+      "queue_task_id": 4,
+      "enabled": true,
+      "task": "Verify live Gemini calls/model provenance and monitor Top 10 production/GIF generation evidence; never fabricate a provider response."
+    },
+    {
+      "id": "aion_developer_repair",
+      "title": "AION Developer Repair",
+      "schedule": "Task #4 only",
+      "queue_task_id": 4,
+      "enabled": true,
+      "task": "Repair only code/workflows directly blocking Task #4 Top 10 production or YouTube publishing; preserve main-only workflow and existing data."
     }
   ],
   "daily_cycle": {
     "timezone": "Asia/Manila",
     "local_time": "08:45",
     "workflow": ".github/workflows/koalatv-account-manager-daily.yml",
-    "queues": [
-      5,
-      34
-    ],
+    "queues": [],
     "brain_worker": "cloud_worker.py",
     "worker_schedule": "Hourly (UTC cron 17 past each hour)",
     "reports": [
       "reports/task_5_*.md",
       "reports/task_34_*.md"
     ],
-    "status": "independent specialist runs, source-verified partner pipeline, exact-email approval queue and Account Manager synthesis; send only through manual approved-outreach workflow",
+    "status": "PAUSED_BY_OWNER_SCOPE: growth/marketing assignments are suspended until weekly Top 10 upload repair is verified.",
     "outreach_queue": "promotion/outreach_queue.json",
     "send_workflow": ".github/workflows/koalatv-approved-outreach.yml",
     "collaboration_candidate_cache": "promotion/youtube_collab_candidates.json",
-    "collaboration_handoff_queue": "promotion/outreach_queue.json#collaboration_invites"
+    "collaboration_handoff_queue": "promotion/outreach_queue.json#collaboration_invites",
+    "enabled": false
   },
   "weekly_review": {
     "day": "Monday",
@@ -223,5 +277,26 @@
       "Persist status, logs, evidence, repair attempts, verification, unresolved blocker and exact next action in task state and memory."
     ],
     "recovery_owner": "Responsible specialist plus AION Developer/Repair; Gemini Monitor supervises and coordinates peer handoffs."
+  },
+  "active_scope": {
+    "schema_version": 1,
+    "mode": "single_department_focus",
+    "active_departments": [
+      "weekly_music"
+    ],
+    "allowed_task_ids": [
+      4
+    ],
+    "pause_all_other_departments": true,
+    "owner_directive": "Until the KoalaTV weekly Top 10 lyric-video upload pipeline is repaired and verified, all AION AI-agent task dispatch is restricted to weekly_music: Philippines Top 10 + Billboard Global 200 Top 10 lyric-video production and verified YouTube publishing.",
+    "resume_condition": "Owner confirms the Top 10 upload pipeline is repaired, with genuine YouTube API upload receipts and public-visibility read-back for the intended releases.",
+    "rules": [
+      "No Children’s Animation, episode production, marketing, audience-growth, general YouTube growth, unrelated engineering, or other department task dispatch.",
+      "youtube_account_manager and youtube_publisher may work only as specialists assigned within the weekly_music Top 10 task.",
+      "Engineering and Gemini monitoring work is allowed only when directly required to repair or verify the weekly Top 10 production/upload pipeline and must be attached to that task.",
+      "Do not create, render, or upload test/demo/smoke-test media.",
+      "Keep FFmpeg exclusive to weekly Top 10 music lyric-video rendering.",
+      "Preserve existing task records, reports, uploads, local/runtime data, and uncommitted work."
+    ]
   }
 }
