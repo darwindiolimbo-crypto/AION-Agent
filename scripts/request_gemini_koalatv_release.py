@@ -52,6 +52,79 @@ def load_evidence():
     return evidence
 
 
+
+def extract_agent_dispatches(answer):
+    """Accept Gemini's JSON dispatch array and the legacy line format."""
+    dispatches = []
+    seen = set()
+
+    def add(agent, action):
+        agent = str(agent or "").strip()
+        action = str(action or "").strip()
+        if agent and action and (agent, action) not in seen:
+            seen.add((agent, action))
+            dispatches.append({"agent": agent, "action": action})
+
+    matches = list(re.finditer(r"(?m)^GEMINI_DISPATCH_TO:\s*([A-Za-z0-9_]+)\s*$", answer))
+    for index, match in enumerate(matches):
+        end = matches[index + 1].start() if index + 1 < len(matches) else len(answer)
+        action_match = re.search(r"(?im)^ACTION:\s*(.+)", answer[match.end():end])
+        if action_match:
+            add(match.group(1), action_match.group(1))
+
+    decoder = json.JSONDecoder()
+    for offset, char in enumerate(answer):
+        if char != "{":
+            continue
+        try:
+            payload, _ = decoder.raw_decode(answer[offset:])
+        except (json.JSONDecodeError, ValueError):
+            continue
+        if not isinstance(payload, dict) or not isinstance(payload.get("agent_dispatches"), list):
+            continue
+        for item in payload["agent_dispatches"]:
+            if isinstance(item, str):
+                parts = item.split(":", 1)
+                if len(parts) == 2:
+                    add(parts[0], parts[1])
+            elif isinstance(item, dict):
+                agent = next((item.get(key) for key in
+                              ("agent_id", "agent", "recipient", "owner", "name")
+                              if item.get(key)), None)
+                action = next((item.get(key) for key in
+                               ("action", "instruction", "task", "command", "directive", "description")
+                               if item.get(key)), None)
+                add(agent, action)
+        break
+    return dispatches
+
+
+def validate_dispatch(agent_id, action):
+    """Reject unsafe production instructions without brittle magic phrases."""
+    if agent_id not in AGENT_ALLOWLIST:
+        return "REJECTED_NOT_ALLOWLISTED"
+    if not action or len(action) > 3000:
+        return "REJECTED_INVALID_ACTION"
+    lowered = action.casefold()
+    unsafe_terms = (
+        "oscillator", "procedural audio", "evenly spaced timestamps",
+        "template lyrics", "placeholder audio", "synthetic instrumental",
+        "loop the track", "stretch the audio", "fake vocals",
+    )
+    if any(term in lowered for term in unsafe_terms):
+        return "REJECTED_UNSAFE_PLACEHOLDER_AUDIO_DIRECTIVE"
+    if agent_id == "music_producer" and not any(term in lowered for term in (
+        "provider verified", "verified audio provider", "lyria api preflight",
+        "provider preflight", "do not generate audio until",
+    )):
+        return "REJECTED_PROVIDER_NOT_GATED"
+    if agent_id == "lyric_video_producer" and not any(term in lowered for term in (
+        "actual vocal", "actual vocals", "forced alignment",
+        "audio-derived timing", "vocal alignment",
+    )):
+        return "REJECTED_MISSING_VOCAL_ALIGNMENT_REQUIREMENT"
+    return None
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--task-id", default=os.getenv("AION_TASK_ID", "4"))
@@ -106,76 +179,66 @@ HARD RULES
     dispatch_receipts = []
     if result.get("status") == "answered":
         answer = str(result.get("response", ""))
-        matches = list(re.finditer(r"(?m)^GEMINI_DISPATCH_TO:\s*([A-Za-z0-9_]+)\s*$", answer))
-        for index, match in enumerate(matches):
-            agent_id = match.group(1)
-            if agent_id not in AGENT_ALLOWLIST:
-                dispatch_receipts.append({"agent": agent_id, "status": "REJECTED_NOT_ALLOWLISTED"})
+        parsed_dispatches = extract_agent_dispatches(answer)
+        for item in parsed_dispatches:
+            agent_id = item["agent"]
+            action = item["action"]
+            rejection = validate_dispatch(agent_id, action)
+            if rejection:
+                dispatch_receipts.append({"agent": agent_id, "status": rejection})
                 continue
-            end = matches[index + 1].start() if index + 1 < len(matches) else len(answer)
-            instruction = answer[match.end():end].strip()
-            action_match = re.search(r"(?im)^ACTION:\s*(.+)", instruction)
-            if not action_match:
-                dispatch_receipts.append({"agent": agent_id, "status": "REJECTED_MISSING_ACTION"})
-                continue
-            action = action_match.group(1).strip()
-            if not action or len(action) > 3000:
-                dispatch_receipts.append({"agent": agent_id, "status": "REJECTED_INVALID_ACTION"})
-                continue
-            # Gemini output is untrusted. Do not let a vague or unsafe response
-            # dispatch fake music/lyrics work that bypasses the production contract.
-            if agent_id in {"music_producer", "lyric_video_producer"}:
-                lowered = action.casefold()
-                unsafe_terms = (
-                    "oscillator", "procedural audio", "evenly spaced",
-                    "template lyrics", "placeholder audio", "synthetic instrumental",
+            guardrails = (
+                "GLOBAL KOALATV SAFETY CONTRACT: inspect current task/evidence first; "
+                "preserve runtime and uncommitted data; no paid provider, no smoke test, "
+                "no demo/test MP4 or upload, no copyrighted chart audio/lyrics/artwork, "
+                "no oscillator/procedural placeholder audio, no looping/stretching short tracks, "
+                "and no fabricated provenance, rights, timestamps, or upload receipts. "
+                "Only use the approved local Pillow song-specific animated GIF workflow; "
+                "ComfyUI remains disabled. Do not mark work complete without exact artifact paths "
+                "and verifiable evidence.\n\n"
+            )
+            if agent_id == "music_producer":
+                guardrails += (
+                    "PROVIDER GATE: do not generate or claim audio until a genuine free "
+                    "music/vocal provider has passed an actual API preflight using existing "
+                    "credentials and free quota. If unavailable or paid, report the exact "
+                    "provider error and stop audio production.\n\n"
                 )
-                if any(term in lowered for term in unsafe_terms):
-                    dispatch_receipts.append({
-                        "agent": agent_id, "status": "REJECTED_UNSAFE_PLACEHOLDER_AUDIO_DIRECTIVE"
-                    })
-                    continue
-                provider_guard = (
-                    "no_genuine_audio_provider" in lowered
-                    and ("no placeholder" in lowered or "do not create" in lowered or "create no" in lowered)
+            if agent_id == "lyric_video_producer":
+                guardrails += (
+                    "ALIGNMENT GATE: work only from actual generated vocal audio; derive "
+                    "LRC/SRT from forced alignment/audio analysis, never evenly spaced guesses. "
+                    "Do not render until actual vocals, lyrics, timing, and 2:30–4:00 duration "
+                    "are verified.\n\n"
                 )
-                provider_requirement = any(term in lowered for term in (
-                    "genuine free provider", "verified free provider",
-                    "configured genuine provider", "real audio-generation provider",
-                ))
-                if not (provider_guard and provider_requirement):
-                    dispatch_receipts.append({
-                        "agent": agent_id, "status": "REJECTED_MISSING_GENUINE_PROVIDER_GUARD"
-                    })
-                    continue
-                if agent_id == "lyric_video_producer" and not any(
-                    term in lowered for term in ("vocal-aligned", "forced alignment", "human-reviewed")
-                ):
-                    dispatch_receipts.append({
-                        "agent": agent_id, "status": "REJECTED_MISSING_VOCAL_ALIGNMENT_REQUIREMENT"
-                    })
-                    continue
             dispatched = send_message(
                 sender="gemini", recipient=agent_id, task_id=args.task_id,
                 message_type="gemini_dispatch",
                 subject="Gemini Brain: KoalaTV release recovery action",
-                body=("GEMINI DIRECTIVE — execute this bounded action, inspect current state first, "
-                      "preserve data, and return evidence plus exact status. Do not claim completion "
-                      "without a verified artifact.\n\n" + action),
+                body=guardrails + action,
                 correlation_id="koalatv-gemini-release-" + str(args.task_id),
                 idempotency_key="koalatv-gemini-release-" + str(args.task_id) + "-" +
                                 str(os.getenv("GITHUB_RUN_ID", "manual")) + "-" + agent_id,
                 metadata={"source": "live_gemini_response",
-                          "gemini_response_message_id": result.get("response_message_id")},
+                          "gemini_response_message_id": result.get("response_message_id"),
+                          "dispatch_format": "json_or_legacy_lines"},
             )
-            dispatch_receipts.append({"agent": agent_id, "status": "QUEUED",
-                                      "message_id": dispatched.get("message_id")})
+            persisted_status = str(dispatched.get("status") or "queued")
+            dispatch_receipts.append({
+                "agent": agent_id,
+                "status": "PERSISTED_QUEUED" if persisted_status == "queued" else persisted_status.upper(),
+                "message_id": dispatched.get("message_id"),
+                "acknowledged": persisted_status == "acknowledged",
+            })
+        result["parsed_dispatch_count"] = len(parsed_dispatches)
     result["dispatch_receipts"] = dispatch_receipts
+    result["dispatch_queue_count"] = sum(1 for item in dispatch_receipts if item.get("message_id"))
+    result["dispatch_warning"] = (None if result["dispatch_queue_count"] else "No agent task was persisted; Gemini response is not an execution receipt.")
     result["request_message_id"] = message["message_id"]
     result["task_id"] = args.task_id
     result["evidence_files"] = list(EVIDENCE_FILES)
     print(json.dumps(result, ensure_ascii=False, indent=2))
-    return 0 if result.get("status") == "answered" else 3
+    return 0 if result.get("status") == "answered" and result.get("dispatch_queue_count", 0) > 0 else (3 if result.get("status") != "answered" else 4)
 
 
 if __name__ == "__main__":
