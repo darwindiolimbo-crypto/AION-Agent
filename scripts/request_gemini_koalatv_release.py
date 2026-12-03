@@ -154,7 +154,7 @@ HARD RULES
 - Dispatch aion_developer_repair with a concrete implementation task for the Lyria 3.5 provider adapter and tests; dispatch music_producer to create original song prompts and custom lyrics only after the provider is verified; dispatch lyric_video_producer to align lyrics against the actual generated vocal audio using forced alignment or audio-derived timing, never evenly spaced timestamps.
 - Require full-length songs suitable for the user's 2:30–4:00 target. If the API cannot produce that duration, do not pad, loop, or stretch a short clip; report the true duration and keep the track unreleased.
 - Never synthesize oscillator/procedural placeholder audio, pad loops, template lyrics, fake vocals, or invented LRC/SRT timestamps. Vocal timing must come from the actual returned vocal recording via alignment and QA.
-- GIFs: use the already-approved local Pillow per-song animated GIF generator. ComfyUI is disabled; do not request or require ComfyUI secrets, endpoints, models, or workflows. Preserve unique song-specific GIFs.
+- GIFs: the owner requires a fresh Gemini-authored visual prompt and an actual ComfyUI-rendered animated GIF for every song. Pillow-generated, procedural, stock, generic, reused, or byte-identical GIFs are prohibited. Verify a real configured ComfyUI backend before generation; if unavailable, report BLOCKED_NO_UNIQUE_GIF and do not substitute another renderer.
 - No paid service, no smoke test, no demo MP4, no third-party copyrighted content. Do not create a release/test upload as a substitute for actual production.
 - Preserve runtime data and existing work.
 - Never claim a dispatch happened merely because you recommended it. Dispatch lines are instructions for AION's router to execute; report actual message IDs only after successful queueing.
@@ -193,8 +193,8 @@ HARD RULES
                 "no demo/test MP4 or upload, no copyrighted chart audio/lyrics/artwork, "
                 "no oscillator/procedural placeholder audio, no looping/stretching short tracks, "
                 "and no fabricated provenance, rights, timestamps, or upload receipts. "
-                "Only use the approved local Pillow song-specific animated GIF workflow; "
-                "ComfyUI remains disabled. Do not mark work complete without exact artifact paths "
+                "Only use a verified ComfyUI-rendered song-specific animated GIF; "
+                "Pillow/procedural substitutes are prohibited. Do not mark work complete without exact artifact paths "
                 "and verifiable evidence.\n\n"
             )
             if agent_id == "music_producer":
