@@ -165,10 +165,26 @@ def validate_entry(entry, today=None, include_rights=True):
     else:
         if alignment.get("method") not in {"forced_alignment", "human_reviewed"}:
             errors.append("lyric alignment: method must be forced_alignment or human_reviewed")
-        if alignment.get("audio_sha256") != entry.get("original_media_generation", {}).get("audio_sha256") and entry.get("creative_work"):
-            errors.append("lyric alignment: evidence audio hash does not match source audio")
-        if alignment.get("lyrics_sha256") != entry.get("original_media_generation", {}).get("lrc_sha256") and entry.get("creative_work"):
-            errors.append("lyric alignment: evidence lyric hash does not match LRC")
+        try:
+            audio_path = safe_asset(entry.get("audio_file"), AUDIO_EXTS)
+            lyric_path = safe_asset(entry.get("lyrics_file"), {".lrc"})
+            audio_hash = _sha256(audio_path)
+            lyric_hash = _sha256(lyric_path)
+            if alignment.get("audio_sha256") != audio_hash:
+                errors.append("lyric alignment: evidence audio hash does not match source audio")
+            if alignment.get("lyrics_sha256") != lyric_hash:
+                errors.append("lyric alignment: evidence lyric hash does not match LRC")
+            evidence_path = safe_asset(alignment.get("evidence_file"), {".json", ".txt", ".md"})
+            if not evidence_path.read_text(encoding="utf-8", errors="replace").strip():
+                errors.append("lyric alignment: evidence file is empty")
+            if evidence_path.suffix.lower() == ".json":
+                alignment_evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
+                if alignment_evidence.get("audio_sha256") != audio_hash or alignment_evidence.get("lyrics_sha256") != lyric_hash:
+                    errors.append("lyric alignment: evidence file does not bind the actual audio and LRC hashes")
+                if alignment_evidence.get("status") != "VERIFIED":
+                    errors.append("lyric alignment: evidence file status must be VERIFIED")
+        except (ValueError, OSError, json.JSONDecodeError) as exc:
+            errors.append(f"lyric alignment: evidence verification failed ({exc})")
 
     if creative is not None:
         if not isinstance(creative, dict) or creative.get("is_original") is not True:
@@ -461,6 +477,12 @@ def render_entry(entry, out_dir):
     video_stream = next(s for s in probe["streams"] if s.get("codec_type") == "video")
     if (int(video_stream.get("width", 0)), int(video_stream.get("height", 0))) != (1920, 1080):
         raise RuntimeError("Rendered MP4 is not 1920x1080 landscape.")
+    rendered_duration = float(probe["format"]["duration"])
+    if abs(rendered_duration - duration) > 0.20:
+        raise RuntimeError(
+            f"Rendered MP4 duration {rendered_duration:.3f}s does not match full source audio "
+            f"{duration:.3f}s within 0.20s; refusing truncated or padded output."
+        )
     _run(["ffmpeg", "-v", "error", "-i", str(video), "-f", "null", "-"])
     return {
         "status": "RENDERED_QA_PASSED_PENDING_INDEPENDENT_REVIEW",
