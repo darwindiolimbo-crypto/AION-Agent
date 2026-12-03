@@ -74,7 +74,11 @@ def main():
         "assigned_agents": [
             "music_chart_researcher",
             "music_rights_clearance",
+            "music_producer",
             "lyric_video_producer",
+            "music_video_editor",
+            "gemini_monitor",
+            "aion_developer_repair",
             "youtube_account_manager",
             "youtube_publisher",
         ],
