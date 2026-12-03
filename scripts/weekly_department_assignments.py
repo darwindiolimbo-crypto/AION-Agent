@@ -103,11 +103,14 @@ Separate measured results, actions actually completed, proposed actions, and blo
 
 Search for lyric sources only from official artists, publishers, labels or licensed lyric providers. Record URLs, but do not copy full copyrighted lyrics into reports or assets. Publicly visible lyrics are not permission. Rights Clearance must verify written permission for BOTH the master recording and composition/lyrics synchronization, YouTube territory, term and monetization scope. Credits, attribution or streaming subscriptions are not licenses. Mark uncleared tracks BLOCKED and move to the next unique chart entry.
 
-NO AI VIDEO GENERATOR. Use a free browser-based editor, preferring Microsoft Clipchamp free tier (https://app.clipchamp.com/); use only free features and user-owned/licensed assets, never premium stock or paid exports. Create a background, lyric timeline, typography, transitions and synchronized music/lyrics only for rights-cleared tracks. If unattended browser operation is unavailable, clearly mark the editor stage blocked and deliver an editable Clipchamp-ready timing/assets package; never claim a video was rendered. Never switch to a paid editor or AI video generator. Verify lyric line/word timing against licensed audio before handoff.
+Use the canonical `projects/music_lyric_videos/WORKFLOW.md` and Task #4 as the production contract. Render only with the dedicated weekly Top 10 FFmpeg pipeline on GitHub-hosted Actions; FFmpeg is forbidden for all other departments. Require genuine full-length source audio, complete vocal-aligned lyrics, a unique song-specific animated GIF, distortion-free audio, complete decode/FFprobe QA and exact-file hashes. Do not substitute Clipchamp, test media, placeholders or paid services. Only the weekly_music Publisher handoff may upload after every rights, review and channel gate passes.
 
 Deliver both dated 10-track chart sheets, duplicate audit, official lyric-source links, rights ledger, cleared/blocked lists, permission evidence, Clipchamp-ready project/timing package, and production manifest. Hand approved assets only to youtube_publisher; youtube_account_manager owns channel management, comments, moderation and analytics. Music agents never upload or publish. Report research, rights permission, editor project, rendered video and upload as separate verified stages."""
         },
     ]
+    # Owner focus mode: do not enqueue story-room or audience-growth assignments.
+    assignments = [item for item in assignments if item.get("department") == "weekly_music"]
+
     history_data = {}
     try:
         history_data = json.loads(STORY_HISTORY.read_text(encoding="utf-8"))
