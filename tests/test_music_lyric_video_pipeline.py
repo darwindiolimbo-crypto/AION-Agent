@@ -237,6 +237,37 @@ class MusicLyricPipelineTests(unittest.TestCase):
                 errors = pipeline.validate_entry(entry, include_rights=False)
             self.assertFalse(any(error.startswith("background:") for error in errors), errors)
 
+    def test_manifest_rejects_reused_gif_background_across_songs(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            assets = root / "production" / "music_lyric_videos" / "assets"
+            assets.mkdir(parents=True)
+            gif_path = assets / "reused.gif"
+            frames = [Image.new("RGB", (640, 360), color=(0, index * 120, 0))
+                      for index in range(2)]
+            frames[0].save(gif_path, save_all=True, append_images=frames[1:],
+                           duration=[600, 600], loop=0)
+            shared = "production/music_lyric_videos/assets/reused.gif"
+            common = {
+                "chart": "Example Chart", "chart_week": "2026-11-28",
+                "source_url": "https://example.com/chart",
+                "audio_file": "missing.wav", "lyrics_file": "missing.lrc",
+                "background_file": shared,
+            }
+            entries = [
+                dict(common, territory="global", rank=1, artist="Artist A", title="Song A"),
+                dict(common, territory="global", rank=2, artist="Artist B", title="Song B"),
+            ]
+            with patch.object(pipeline, "ROOT", root), patch.object(pipeline, "ASSETS", assets):
+                result = pipeline.validate_manifest({"entries": entries},
+                                                    today=date(2026, 12, 3),
+                                                    include_rights=False)
+            duplicate_errors = [
+                error for item in result for error in item["errors"]
+                if "duplicate GIF path or identical GIF bytes" in error
+            ]
+            self.assertEqual(len(duplicate_errors), 2)
+
     def test_background_rejects_static_image_even_if_named_as_gif(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
