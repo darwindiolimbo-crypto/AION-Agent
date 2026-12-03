@@ -1,6 +1,10 @@
 name: AION GH CLI Task Dispatcher
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/aion-gh-dispatch.yml"
   workflow_dispatch:
     inputs:
       task_ids:
@@ -44,7 +48,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           TASK_IDS: ${{ inputs.task_ids }}
-          DISPATCHED_AT: ${{ github.run_started_at }}
         run: |
           set -euo pipefail
           args=(workflow run aion-cloud-worker.yml --ref main)
