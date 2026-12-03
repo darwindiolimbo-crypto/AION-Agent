@@ -240,7 +240,21 @@ def make_artwork(path: Path, title: str, seed: int) -> None:
 
 
 def main() -> int:
-    print("PRODUCTION_BLOCKED_NO_GENUINE_AUDIO_PROVIDER: no configured free provider can create complete original music and vocals. No placeholder audio, lyrics, artwork or release assets will be generated.")
+    BASE.mkdir(parents=True, exist_ok=True)
+    report = {
+        "status": "BLOCKED_NO_GENUINE_AUDIO_PROVIDER",
+        "target_count": 20,
+        "generated_count": 0,
+        "failures": [{
+            "error": "No configured free provider can create complete original music and vocals. Placeholder audio, template lyrics and test assets are prohibited."
+        }],
+        "paid_api_used": False,
+        "release_status": "NOT_AUTHORIZED",
+    }
+    (BASE / "LATEST_ORIGINAL_ASSET_GENERATION_RUN.json").write_text(
+        json.dumps(report, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8"
+    )
+    print(json.dumps(report, indent=2, ensure_ascii=False))
     return 2
 
     manifest_path = BASE / "weekly_manifest.json"
