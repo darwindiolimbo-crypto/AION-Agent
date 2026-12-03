@@ -44,6 +44,7 @@ DEPARTMENTS = {
             "music_chart_researcher": "Local and International Music Chart Researcher",
             "music_rights_clearance": "Music Copyright and Licensing Reviewer",
             "lyric_video_producer": "Lyric Video Creative Producer",
+            "music_producer": "Full-Length Original Music Producer",
             "music_video_editor": "Weekly Music Video Editor"
         }
     },
