@@ -27,6 +27,8 @@ OUTPUT = BASE / "rendered"
 EXPECTED = {"philippines": 10, "global": 10}
 AUDIO_EXTS = {".mp3", ".wav", ".m4a", ".aac", ".flac", ".ogg"}
 BACKGROUND_EXTS = {".gif"}
+MIN_TRACK_DURATION_SECONDS = 150.0
+MAX_TRACK_DURATION_SECONDS = 600.0
 
 
 def safe_asset(value: str, extensions: set[str]) -> Path:
@@ -147,6 +149,27 @@ def validate_entry(entry, today=None, include_rights=True):
         errors.append(f"timed lyrics: {exc}")
 
     creative = entry.get("creative_work")
+    # Reject truncated tracks and synthetic/placeholder provenance before rendering.
+    try:
+        audio_path = safe_asset(entry.get("audio_file"), AUDIO_EXTS)
+        probe = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", str(audio_path)], check=True, text=True, capture_output=True).stdout)
+        audio_duration = float(probe["format"]["duration"])
+        if not MIN_TRACK_DURATION_SECONDS <= audio_duration <= MAX_TRACK_DURATION_SECONDS:
+            errors.append(f"audio duration: {audio_duration:.3f}s is outside full-song range {MIN_TRACK_DURATION_SECONDS:.0f}-{MAX_TRACK_DURATION_SECONDS:.0f}s; 60-second/test tracks are prohibited")
+    except (ValueError, OSError, KeyError, subprocess.CalledProcessError, json.JSONDecodeError) as exc:
+        errors.append(f"audio duration: FFprobe verification failed ({exc})")
+
+    alignment = entry.get("lyric_alignment")
+    if not isinstance(alignment, dict) or alignment.get("status") != "VERIFIED":
+        errors.append("lyric alignment: verified vocal-to-lyric alignment evidence is required")
+    else:
+        if alignment.get("method") not in {"forced_alignment", "human_reviewed"}:
+            errors.append("lyric alignment: method must be forced_alignment or human_reviewed")
+        if alignment.get("audio_sha256") != entry.get("original_media_generation", {}).get("audio_sha256") and entry.get("creative_work"):
+            errors.append("lyric alignment: evidence audio hash does not match source audio")
+        if alignment.get("lyrics_sha256") != entry.get("original_media_generation", {}).get("lrc_sha256") and entry.get("creative_work"):
+            errors.append("lyric alignment: evidence lyric hash does not match LRC")
+
     if creative is not None:
         if not isinstance(creative, dict) or creative.get("is_original") is not True:
             errors.append("creative work: original-work declaration is invalid")
@@ -161,6 +184,10 @@ def validate_entry(entry, today=None, include_rights=True):
         if not isinstance(generation, dict) or generation.get("status") != "GENERATED_AND_VERIFIED":
             errors.append("original media: generation provenance is missing or unverified")
         else:
+            if generation.get("provider") in {"local_python", "oscillator", "procedural"} or "oscillator" in str(generation.get("method", "")).lower() or "synthetic" in str(generation.get("method", "")).lower():
+                errors.append("original media: synthetic/oscillator placeholder audio is prohibited for release")
+            if float(generation.get("duration_seconds", 0) or 0) < MIN_TRACK_DURATION_SECONDS:
+                errors.append("original media: provenance duration is shorter than the 150-second full-song minimum")
             checks = (
                 ("audio_file", "audio_sha256", AUDIO_EXTS),
                 ("lyrics_file", "lrc_sha256", {".lrc"}),
@@ -382,6 +409,8 @@ def render_entry(entry, out_dir):
         "ffprobe", "-v", "error", "-show_entries", "format=duration",
         "-of", "default=noprint_wrappers=1:nokey=1", str(audio)
     ]))
+    if not MIN_TRACK_DURATION_SECONDS <= duration <= MAX_TRACK_DURATION_SECONDS:
+        raise ValueError(f"Refusing incomplete/test audio duration {duration:.3f}s; expected {MIN_TRACK_DURATION_SECONDS:.0f}-{MAX_TRACK_DURATION_SECONDS:.0f}s.")
     filters = [
         "fps=30",
         "scale=1920:1080:force_original_aspect_ratio=increase",
