@@ -28,7 +28,7 @@ from scripts.koalatv_offline_top10 import select_top10
 
 BASE = ROOT / "production" / "music_lyric_videos"
 ASSETS = BASE / "assets" / "song_backgrounds"
-EVIDENCE = BASE / "background_generation_evidence"
+EVIDENCE = ASSETS / "evidence"
 GEMINI_MODEL = os.environ.get("AION_GEMINI_FREE_MODEL", "gemini-2.5-flash")
 NEGATIVE_PROMPT = (
     "generic abstract gradient, repeated stock scene, album cover imitation, "
