@@ -40,9 +40,14 @@ def version_of(binary: str) -> str:
     return match.group(1)
 
 
-def listed_names(binary: str, option: str, pattern: str) -> set[str]:
+def listed_names(binary: str, option: str, flag_pattern: str) -> set[str]:
     output = run([binary, "-hide_banner", option])
-    return set(re.findall(pattern, output, re.MULTILINE))
+    names: set[str] = set()
+    for line in output.splitlines():
+        columns = line.split()
+        if len(columns) >= 2 and re.fullmatch(flag_pattern, columns[0]):
+            names.add(columns[1])
+    return names
 
 
 def main() -> int:
@@ -78,10 +83,10 @@ def main() -> int:
             result["ffprobe_version"] = ffprobe_version
             if ffmpeg_version.split(".")[0] != ffprobe_version.split(".")[0]:
                 errors.append("ffmpeg and ffprobe major versions do not match")
-            encoders = listed_names(ffmpeg, "-encoders", r"^\s*[VAS\.]{6}\s+(\S+)")
-            filters = listed_names(ffmpeg, "-filters", r"^\s*[TSC\.]{3}\s+(\S+)")
-            demuxers = listed_names(ffmpeg, "-demuxers", r"^\s*[D\.]{1}\s*[E\.]{1}\s+(\S+)")
-            muxers = listed_names(ffmpeg, "-muxers", r"^\s*[D\.]{1}\s*[E\.]{1}\s+(\S+)")
+            encoders = listed_names(ffmpeg, "-encoders", r"[A-Z.]{6}")
+            filters = listed_names(ffmpeg, "-filters", r"[A-Z.]{3}")
+            demuxers = listed_names(ffmpeg, "-demuxers", r"D")
+            muxers = listed_names(ffmpeg, "-muxers", r"E")
             missing = {
                 "encoders": sorted(REQUIRED_ENCODERS - encoders),
                 "filters": sorted(REQUIRED_FILTERS - filters),
