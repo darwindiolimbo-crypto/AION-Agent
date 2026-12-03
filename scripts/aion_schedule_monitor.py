@@ -174,7 +174,7 @@ def collect_overdue_scheduled_events(inventory, now_utc, tasks=None):
 
     cycle = inventory.get("daily_cycle", {})
     cycle_tz = cycle.get("timezone", "UTC")
-    if cycle.get("local_time"):
+    if cycle.get("enabled", True) and cycle.get("local_time"):
         add_if_overdue(
             "AION daily department cycle",
             previous_daily_occurrence(cycle["local_time"], cycle_tz, now_utc),
@@ -182,6 +182,8 @@ def collect_overdue_scheduled_events(inventory, now_utc, tasks=None):
         )
 
     for agent in inventory.get("agents", []):
+        if agent.get("enabled") is False:
+            continue
         schedule = str(agent.get("schedule", ""))
         daily = re.search(r"daily\s+(\d{1,2}:\d{2})\s+([A-Za-z_]+/[A-Za-z_]+)", schedule, re.I)
         weekly = re.search(r"(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\s+(\d{1,2}:\d{2})\s+([A-Za-z_]+/[A-Za-z_]+)", schedule, re.I)
@@ -192,7 +194,15 @@ def collect_overdue_scheduled_events(inventory, now_utc, tasks=None):
             tz = weekly.group(3)
             add_if_overdue(agent.get("title", agent.get("id")), previous_weekday_occurrence(weekly.group(1), weekly.group(2), tz, now_utc), tz, agent_id=agent.get("id"))
 
+    scope = inventory.get("active_scope", {})
+    allowed_departments = set(scope.get("active_departments", []))
+    allowed_ids = {int(value) for value in scope.get("allowed_task_ids", [])}
+    scope_lock = bool(scope.get("pause_all_other_departments", False))
     for task in tasks or []:
+        if scope_lock and int(task.get("id", 0) or 0) not in allowed_ids and task.get("department") not in allowed_departments:
+            continue
+        if task.get("status") in {"blocked", "cancelled", "completed", "rejected"}:
+            continue
         schedule = str(task.get("schedule", ""))
         timezone_match = re.search(r"([A-Za-z_]+/[A-Za-z_]+)", schedule)
         tz = timezone_match.group(1) if timezone_match else "Asia/Manila"
@@ -224,12 +234,14 @@ def collect_scheduled_events(inventory, now_utc, tasks=None):
     cycle = inventory.get("daily_cycle", {})
     timezone_name = cycle.get("timezone", "UTC")
     local_time = cycle.get("local_time")
-    if local_time:
+    if cycle.get("enabled", True) and local_time:
         due = next_daily_occurrence(local_time, timezone_name, now_utc)
         if now_utc <= due <= end:
             events.append({"name": "AION daily department cycle", "due_at": due.isoformat(), "timezone": timezone_name})
 
     for agent in inventory.get("agents", []):
+        if agent.get("enabled") is False:
+            continue
         schedule = str(agent.get("schedule", ""))
         daily = re.search(r"daily\s+(\d{1,2}:\d{2})\s+([A-Za-z_]+/[A-Za-z_]+)", schedule, re.I)
         if daily:
@@ -242,7 +254,15 @@ def collect_scheduled_events(inventory, now_utc, tasks=None):
             if now_utc <= due <= end:
                 events.append({"name": agent.get("title", agent.get("id")), "agent_id": agent.get("id"), "due_at": due.isoformat(), "timezone": weekly.group(3)})
 
+    scope = inventory.get("active_scope", {})
+    allowed_departments = set(scope.get("active_departments", []))
+    allowed_ids = {int(value) for value in scope.get("allowed_task_ids", [])}
+    scope_lock = bool(scope.get("pause_all_other_departments", False))
     for task in tasks or []:
+        if scope_lock and int(task.get("id", 0) or 0) not in allowed_ids and task.get("department") not in allowed_departments:
+            continue
+        if task.get("status") in {"blocked", "cancelled", "completed", "rejected"}:
+            continue
         not_before = task.get("not_before")
         if not_before:
             try:
