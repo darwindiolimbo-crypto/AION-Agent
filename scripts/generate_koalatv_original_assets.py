@@ -33,7 +33,7 @@ LYRIC_DIR = ASSETS / "original_lyrics"
 ART_DIR = ASSETS / "original_artwork"
 EVIDENCE_DIR = ASSETS / "original_evidence"
 SAMPLE_RATE = 22050
-DURATION_SECONDS = 60
+DURATION_SECONDS = 180  # target only; no synthetic audio is generated
 WORDS_A = ("Afterglow", "Open Roads", "Paper Skies", "Golden Hour", "Quiet Fire",
            "New Signals", "Blue Horizon", "Little Sparks", "Wildflower", "Soft Thunder",
            "Brighter Days", "Midnight Maps", "Distant Summer", "Silver Lining",
@@ -146,7 +146,8 @@ def midi_frequency(note: int) -> float:
 
 
 def synthesize_original_instrumental(path: Path, seed: int) -> None:
-    """Create a deterministic 60-second original pop instrumental WAV from oscillators."""
+    """Disabled: oscillator audio is a placeholder and is never release-eligible."""
+    raise RuntimeError("NO_GENUINE_AUDIO_PROVIDER: oscillator-generated placeholder audio is prohibited; supply a real full-length original recording with provenance and vocal-alignment evidence.")
     if path.exists() and path.stat().st_size > 44:
         return
     bpm = 96 + (seed % 25)
@@ -239,6 +240,9 @@ def make_artwork(path: Path, title: str, seed: int) -> None:
 
 
 def main() -> int:
+    print("PRODUCTION_BLOCKED_NO_GENUINE_AUDIO_PROVIDER: no configured free provider can create complete original music and vocals. No placeholder audio, lyrics, artwork or release assets will be generated.")
+    return 2
+
     manifest_path = BASE / "weekly_manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     selected = select_top10(manifest.get("entries", []), "both")
