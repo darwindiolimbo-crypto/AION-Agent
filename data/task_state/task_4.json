@@ -21,127 +21,136 @@
   "created": "2026-11-29T00:00:00Z",
   "week_key": "2026-W49",
   "priority": "P0",
-  "started_at": "2026-12-02T13:25:54.613287Z",
+  "started_at": "2026-12-03T07:41:37.200797Z",
   "agent_statuses": {
     "music_chart_researcher": {
-      "status": "pending",
-      "updated_at": "2026-12-03T03:00:00Z",
-      "log_path": "reports/agent_runs/task_4/20261202T072036950498Z_music_chart_researcher_successful.md",
+      "status": "successful",
+      "updated_at": "2026-12-03T07:41:43+00:00",
+      "log_path": "reports/agent_runs/task_4/20261203T074143069808Z_music_chart_researcher_successful.md",
       "provider": "gemini",
       "model": "gemini-3.5-flash-lite",
       "repair_attempt": 0,
       "error": null,
-      "previous_status": "successful",
-      "next_action": "Resume only the weekly Philippines + Billboard Global Top 10 lyric-video pipeline; produce verifiable output and evidence for this specialist role."
+      "communication_message_ids": [
+        "79f385df-84d2-4c37-bb05-193356350776",
+        "467d009e-77be-45a4-add5-89f5198dd8d0"
+      ]
     },
     "music_rights_clearance": {
-      "status": "pending",
-      "updated_at": "2026-12-03T03:00:00Z",
-      "log_path": "reports/agent_runs/task_4/20261202T072041800740Z_music_rights_clearance_successful.md",
+      "status": "successful",
+      "updated_at": "2026-12-03T07:41:48+00:00",
+      "log_path": "reports/agent_runs/task_4/20261203T074148920516Z_music_rights_clearance_successful.md",
       "provider": "gemini",
       "model": "gemini-3.5-flash-lite",
       "repair_attempt": 0,
       "error": null,
-      "previous_status": "successful",
-      "next_action": "Resume only the weekly Philippines + Billboard Global Top 10 lyric-video pipeline; produce verifiable output and evidence for this specialist role."
+      "communication_message_ids": [
+        "531c8ab1-1580-45bb-a70d-b70649d0e9ba",
+        "d2b65212-6aa0-49ff-b985-fff3dbf3deda",
+        "9783f24f-3593-4f52-a11d-683fb0a5ff9d",
+        "0d652353-f235-4b8e-b8e1-1e02b2e209e8"
+      ]
     },
     "lyric_video_producer": {
-      "status": "pending",
+      "status": "successful",
+      "updated_at": "2026-12-03T07:42:02+00:00",
+      "log_path": "reports/agent_runs/task_4/20261203T074202004190Z_lyric_video_producer_successful.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
       "error": null,
-      "updated_at": "2026-12-03T03:00:00Z",
-      "previous_status": "failed",
-      "next_action": "Resume only the weekly Philippines + Billboard Global Top 10 lyric-video pipeline; produce verifiable output and evidence for this specialist role."
+      "communication_message_ids": [
+        "dd06e7ad-94e5-450a-9142-20e71466ff7b",
+        "15d36f51-c348-48e8-bef8-e57ac87110c8"
+      ]
     },
     "youtube_account_manager": {
-      "status": "pending",
-      "updated_at": "2026-12-03T03:00:00Z",
-      "log_path": "reports/agent_runs/task_4/20261202T072049009901Z_youtube_account_manager_successful.md",
-      "provider": "gemini",
-      "model": "gemini-3.5-flash-lite",
-      "repair_attempt": 0,
-      "error": null,
-      "previous_status": "successful",
-      "next_action": "Resume only the weekly Philippines + Billboard Global Top 10 lyric-video pipeline; produce verifiable output and evidence for this specialist role."
+      "status": "failed",
+      "updated_at": "2026-12-03T07:42:16+00:00",
+      "log_path": "reports/agent_runs/task_4/20261203T074216781524Z_youtube_account_manager_failed.md",
+      "provider": null,
+      "model": null,
+      "repair_attempt": 1,
+      "error": "RuntimeError: Gemini Brain dispatch failed; weekly music execution is gated. UNAVAILABLE: live Gemini request failed. RuntimeError: rate limit or free-tier quota reached (HTTP 429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 43.238643267s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.H"
     },
     "youtube_publisher": {
-      "status": "pending",
-      "updated_at": "2026-12-03T03:00:00Z",
-      "log_path": "reports/agent_runs/task_4/20261202T072051886096Z_youtube_publisher_successful.md",
-      "provider": "gemini",
-      "model": "gemini-3.5-flash-lite",
-      "repair_attempt": 0,
-      "error": null,
-      "previous_status": "successful",
-      "next_action": "Resume only the weekly Philippines + Billboard Global Top 10 lyric-video pipeline; produce verifiable output and evidence for this specialist role."
+      "status": "failed",
+      "updated_at": "2026-12-03T07:42:17+00:00",
+      "log_path": "reports/agent_runs/task_4/20261203T074217054922Z_youtube_publisher_failed.md",
+      "provider": null,
+      "model": null,
+      "repair_attempt": 1,
+      "error": "RuntimeError: All configured providers failed:\ngemini: RuntimeError: rate limit or free-tier quota reached (HTTP 429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede\nResponsible-agent repair failed: RuntimeError: All configured providers failed:\ngemini: RuntimeError: rate limit or free-tier quota reached (HTTP 429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
     },
     "gemini_monitor": {
-      "status": "pending",
-      "updated_at": "2026-12-03T03:00:00Z",
-      "log_path": "reports/agent_runs/task_4/20261202T072055591935Z_gemini_monitor_successful.md",
-      "provider": "gemini",
-      "model": "gemini-3.5-flash-lite",
-      "repair_attempt": 0,
-      "error": null,
-      "previous_status": "successful",
-      "next_action": "Resume only the weekly Philippines + Billboard Global Top 10 lyric-video pipeline; produce verifiable output and evidence for this specialist role."
+      "status": "failed",
+      "updated_at": "2026-12-03T07:42:13+00:00",
+      "log_path": "reports/agent_runs/task_4/20261203T074213241789Z_gemini_monitor_failed.md",
+      "provider": null,
+      "model": null,
+      "repair_attempt": 1,
+      "error": "RuntimeError: All configured providers failed:\ngemini: RuntimeError: rate limit or free-tier quota reached (HTTP 429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede\nResponsible-agent repair failed: RuntimeError: All configured providers failed:\ngemini: RuntimeError: rate limit or free-tier quota reached (HTTP 429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
     },
     "aion_developer_repair": {
-      "status": "pending",
-      "updated_at": "2026-12-03T03:00:00Z",
-      "log_path": "reports/agent_runs/task_4/20261202T072059562865Z_aion_developer_repair_successful.md",
-      "provider": "gemini",
-      "model": "gemini-3.5-flash-lite",
-      "repair_attempt": 0,
-      "error": null,
-      "previous_status": "successful",
-      "next_action": "Resume only the weekly Philippines + Billboard Global Top 10 lyric-video pipeline; produce verifiable output and evidence for this specialist role."
+      "status": "failed",
+      "updated_at": "2026-12-03T07:42:15+00:00",
+      "log_path": "reports/agent_runs/task_4/20261203T074215191829Z_aion_developer_repair_failed.md",
+      "provider": null,
+      "model": null,
+      "repair_attempt": 1,
+      "error": "RuntimeError: Gemini Brain dispatch failed; weekly music execution is gated. UNAVAILABLE: live Gemini request failed. RuntimeError: rate limit or free-tier quota reached (HTTP 429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 44.828825389s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.H"
     },
     "task_supervisor": {
-      "status": "pending",
-      "updated_at": "2026-12-03T03:00:00Z",
-      "log_path": "reports/agent_runs/task_4/20261202T132600464409Z_task_supervisor_successful.md",
-      "provider": "gemini",
-      "model": "gemini-3.5-flash-lite",
-      "repair_attempt": 0,
-      "error": null,
-      "previous_status": "successful",
-      "next_action": "Resume only the weekly Philippines + Billboard Global Top 10 lyric-video pipeline; produce verifiable output and evidence for this specialist role."
+      "status": "failed",
+      "updated_at": "2026-12-03T07:42:17+00:00",
+      "log_path": "reports/agent_runs/task_4/20261203T074217301445Z_task_supervisor_failed.md",
+      "provider": null,
+      "model": null,
+      "repair_attempt": 1,
+      "error": "RuntimeError: All configured providers failed:\ngemini: RuntimeError: rate limit or free-tier quota reached (HTTP 429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede\nResponsible-agent repair failed: RuntimeError: All configured providers failed:\ngemini: RuntimeError: rate limit or free-tier quota reached (HTTP 429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
     },
     "task_completion_auditor": {
-      "status": "pending",
-      "updated_at": "2026-12-03T03:00:00Z",
-      "log_path": "reports/agent_runs/task_4/20261202T210938034938Z_task_completion_auditor_successful.md",
+      "status": "successful",
+      "updated_at": "2026-12-03T07:41:37+00:00",
+      "log_path": "reports/agent_runs/task_4/20261203T074137086697Z_task_completion_auditor_successful.md",
       "provider": "gemini",
       "model": "gemini-3.1-flash-lite",
       "repair_attempt": 0,
-      "error": null,
-      "previous_status": "successful",
-      "next_action": "Resume only the weekly Philippines + Billboard Global Top 10 lyric-video pipeline; produce verifiable output and evidence for this specialist role."
+      "error": null
     },
     "music_video_editor": {
-      "status": "pending",
-      "next_action": "Resume only the weekly Philippines + Billboard Global Top 10 lyric-video pipeline; produce verifiable output and evidence for this specialist role.",
-      "previous_status": "pending",
-      "updated_at": "2026-12-03T03:00:00Z",
-      "error": null
+      "status": "failed",
+      "updated_at": "2026-12-03T07:42:07+00:00",
+      "log_path": "reports/agent_runs/task_4/20261203T074207471155Z_music_video_editor_failed.md",
+      "provider": null,
+      "model": null,
+      "repair_attempt": 1,
+      "error": "RuntimeError: All configured providers failed:\ngemini: RuntimeError: rate limit or free-tier quota reached (HTTP 429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede\nResponsible-agent repair failed: RuntimeError: All configured providers failed:\ngemini: RuntimeError: rate limit or free-tier quota reached (HTTP 429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
     },
     "music_producer": {
-      "status": "pending",
-      "next_action": "Resume only the weekly Philippines + Billboard Global Top 10 lyric-video pipeline; produce verifiable output and evidence for this specialist role.",
-      "previous_status": "pending",
-      "updated_at": "2026-12-03T03:00:00Z",
-      "error": null
+      "status": "successful",
+      "updated_at": "2026-12-03T07:41:55+00:00",
+      "log_path": "reports/agent_runs/task_4/20261203T074155510122Z_music_producer_successful.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null,
+      "communication_message_ids": [
+        "7f1d47eb-d060-4d79-a6d5-ecd3a2ca2d77",
+        "d9075c56-eeff-4572-b3e2-45421893189f",
+        "1acb3e36-42c2-4c6b-a05b-af95b2451811"
+      ]
     }
   },
   "agent_cycle_complete": false,
-  "report": "reports/task_4_20261202T132600Z.md",
+  "report": "reports/task_4_20261203T074217Z.md",
   "previous_processed_at": "2026-11-30T19:38:19.656015Z",
   "previous_last_error": "Recovery continues: ranks 4–10 are now recorded from Billboard sources; rights/assets are not cleared. Continue the next unreviewed chart candidates and lawful fallback production.",
   "immediate_execution": true,
   "dispatch_requested_at": "2026-12-03T11:00:00+08:00",
   "last_attempt_at": "2026-12-01T18:49:01Z",
   "latest_report": "reports/task_4_global_top10_rights_holder_map_20261202.md",
-  "processed_at": "2026-12-02T13:26:00.464892Z",
+  "processed_at": "2026-12-03T07:42:17.309980Z",
   "chart_refresh_report": "reports/task_4_global_top10_refresh_20261202.md",
   "rights_leads_report": "reports/task_4_global_top10_rights_leads_20261202.md",
   "chart_verified_at": "2026-12-02",
@@ -156,5 +165,164 @@
     "recheck_requested_at": "2026-12-02T14:26:00Z",
     "recheck_requested_by": "owner_directive"
   },
-  "last_error": "Owner focus directive: resume immediately. Only weekly Top 10 music production and upload repair is active."
+  "gemini_preflight": {
+    "status": "passed",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "request_id": null,
+    "verified_at": "2026-12-03T07:41:37.813844Z"
+  },
+  "skill_usage": {
+    "music_chart_researcher": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "systematic-debugging",
+        "test-driven-development",
+        "executing-plans",
+        "subagent-driven-development",
+        "dispatching-parallel-agents",
+        "requesting-code-review",
+        "verification-before-completion"
+      ],
+      "selected_at": "2026-12-03T07:41:37.825939Z"
+    },
+    "music_rights_clearance": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "systematic-debugging",
+        "test-driven-development",
+        "executing-plans",
+        "subagent-driven-development",
+        "dispatching-parallel-agents",
+        "requesting-code-review",
+        "verification-before-completion"
+      ],
+      "selected_at": "2026-12-03T07:41:37.829201Z"
+    },
+    "music_producer": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "systematic-debugging",
+        "test-driven-development",
+        "executing-plans",
+        "subagent-driven-development",
+        "dispatching-parallel-agents",
+        "requesting-code-review",
+        "verification-before-completion"
+      ],
+      "selected_at": "2026-12-03T07:41:37.832204Z"
+    },
+    "lyric_video_producer": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "systematic-debugging",
+        "test-driven-development",
+        "executing-plans",
+        "subagent-driven-development",
+        "dispatching-parallel-agents",
+        "requesting-code-review",
+        "verification-before-completion"
+      ],
+      "selected_at": "2026-12-03T07:41:37.835130Z"
+    },
+    "music_video_editor": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "systematic-debugging",
+        "test-driven-development",
+        "executing-plans",
+        "subagent-driven-development",
+        "dispatching-parallel-agents",
+        "requesting-code-review",
+        "verification-before-completion"
+      ],
+      "selected_at": "2026-12-03T07:41:37.838067Z"
+    },
+    "gemini_monitor": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "systematic-debugging",
+        "test-driven-development",
+        "executing-plans",
+        "subagent-driven-development",
+        "dispatching-parallel-agents",
+        "requesting-code-review",
+        "verification-before-completion"
+      ],
+      "selected_at": "2026-12-03T07:41:37.841050Z"
+    },
+    "aion_developer_repair": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "systematic-debugging",
+        "test-driven-development",
+        "executing-plans",
+        "subagent-driven-development",
+        "dispatching-parallel-agents",
+        "requesting-code-review",
+        "verification-before-completion"
+      ],
+      "selected_at": "2026-12-03T07:41:37.844093Z"
+    },
+    "youtube_account_manager": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "systematic-debugging",
+        "test-driven-development",
+        "executing-plans",
+        "subagent-driven-development",
+        "dispatching-parallel-agents",
+        "requesting-code-review",
+        "verification-before-completion"
+      ],
+      "selected_at": "2026-12-03T07:41:37.847331Z"
+    },
+    "youtube_publisher": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "systematic-debugging",
+        "test-driven-development",
+        "executing-plans",
+        "subagent-driven-development",
+        "dispatching-parallel-agents",
+        "requesting-code-review",
+        "verification-before-completion"
+      ],
+      "selected_at": "2026-12-03T07:41:37.850504Z"
+    },
+    "task_supervisor": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "systematic-debugging",
+        "test-driven-development",
+        "executing-plans",
+        "subagent-driven-development",
+        "dispatching-parallel-agents",
+        "requesting-code-review",
+        "verification-before-completion"
+      ],
+      "selected_at": "2026-12-03T07:41:37.853734Z"
+    }
+  },
+  "last_error": "Agent handoff cycle incomplete; waiting for: music_video_editor, gemini_monitor, aion_developer_repair, youtube_account_manager, youtube_publisher, task_supervisor"
 }

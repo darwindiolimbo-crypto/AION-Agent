@@ -5,15 +5,15 @@
   "inputs": [
     {
       "task_id": "hourly_schedule_monitor",
-      "agent_status": "successful"
+      "agent_status": "failed"
     }
   ],
   "outputs": [
     {
-      "log_path": "reports/agent_runs/task_hourly_schedule_monitor/20261202T210950441839Z_aion_schedule_monitor_successful.md"
+      "log_path": "reports/agent_runs/task_hourly_schedule_monitor/20261203T074221912083Z_aion_schedule_monitor_failed.md"
     }
   ],
   "evidence": [],
   "next_owner": "task_supervisor",
-  "created_at": "2026-12-02T21:09:50+00:00"
+  "created_at": "2026-12-03T07:42:21+00:00"
 }

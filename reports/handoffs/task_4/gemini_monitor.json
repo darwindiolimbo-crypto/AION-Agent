@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "task_id": 4,
+  "agent_id": "gemini_monitor",
+  "inputs": [
+    {
+      "task_id": 4,
+      "agent_status": "failed"
+    }
+  ],
+  "outputs": [
+    {
+      "log_path": "reports/agent_runs/task_4/20261203T074213241789Z_gemini_monitor_failed.md"
+    }
+  ],
+  "evidence": [],
+  "next_owner": "task_supervisor",
+  "created_at": "2026-12-03T07:42:13+00:00"
+}
