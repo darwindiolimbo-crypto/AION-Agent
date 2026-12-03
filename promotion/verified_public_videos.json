@@ -1,8 +1,30 @@
 {
-  "checked_at": "2026-12-02T00:58:31.274618+08:00",
+  "checked_at": "2026-12-03T20:48:10.004325+08:00",
   "channel_title": "KoalaTV",
   "channel_made_for_kids": null,
   "videos": [
+    {
+      "video_id": "vsSdJ9O1KoQ",
+      "title": "Koala and the Camper 🐨🏕️ | A Fun Camping Adventure! | Episode 6 | KoalaTV",
+      "description": "Get ready for a fun outdoor adventure with Koala! 🐨🏕️\nIn Episode 6, Koala and the Camper, join Koala on an exciting camping adventure filled with exploration, surprises, and heartwarming moments.\nPack your bags, enjoy the journey, and discover the fun of spending time outdoors with Koala!\n🌟 Watch more adventures with KoalaTV! 👍 Like, share, and subscribe for more fun animated stories!\n#KoalaAndTheCamper #KoalaTV #KidsAnimation #CampingAdventure #CartoonForKids #KidsStories #FamilyFriendly #AnimatedStories #Episode6",
+      "published_at": "2026-12-02T15:38:25Z",
+      "privacy_status": "public",
+      "made_for_kids": true,
+      "self_declared_made_for_kids": true,
+      "view_count": "5",
+      "url": "https://www.youtube.com/watch?v=vsSdJ9O1KoQ"
+    },
+    {
+      "video_id": "HbWF5QV2Rhk",
+      "title": "Koala and the Bees 🐨🐝 | A Cute Koala Adventure | Episode 5",
+      "description": "Join our adorable little koala on another exciting adventure!\nIn Episode 5, Koala and the Bees, discover a delightful world of nature, friendship, curiosity, and unexpected encounters. Follow the koala as it meets a busy group of buzzing bees and discovers more about the wonderful world around it.\nA fun animated adventure for the whole family!\nSubscribe to KoalaTV for more adorable animated adventures. #kidsanimation #koalatv #funnyanimals #KoalaTV #KoalaAndTheBees #Koala #Bees #KidsAnimation #Cartoon #AnimatedAdventure #CuteAnimals #AnimalStories #KidsVideos",
+      "published_at": "2026-12-01T18:15:34Z",
+      "privacy_status": "public",
+      "made_for_kids": true,
+      "self_declared_made_for_kids": true,
+      "view_count": "6",
+      "url": "https://www.youtube.com/watch?v=HbWF5QV2Rhk"
+    },
     {
       "video_id": "m3AfI71SmEI",
       "title": "The Missing Cookie! 🍪 Koko & Bubu's Great Detective Mystery | Episode 4",
@@ -44,7 +66,7 @@
       "privacy_status": "public",
       "made_for_kids": true,
       "self_declared_made_for_kids": true,
-      "view_count": "6",
+      "view_count": "7",
       "url": "https://www.youtube.com/watch?v=2nBJm0Od0Ug"
     },
     {
@@ -66,7 +88,7 @@
       "privacy_status": "public",
       "made_for_kids": true,
       "self_declared_made_for_kids": null,
-      "view_count": "1",
+      "view_count": "3",
       "url": "https://www.youtube.com/watch?v=F-5MiIcw9Ho"
     },
     {
@@ -99,7 +121,7 @@
       "privacy_status": "public",
       "made_for_kids": false,
       "self_declared_made_for_kids": null,
-      "view_count": "232",
+      "view_count": "240",
       "url": "https://www.youtube.com/watch?v=zjm716Vm4ew"
     },
     {
@@ -121,7 +143,7 @@
       "privacy_status": "public",
       "made_for_kids": false,
       "self_declared_made_for_kids": null,
-      "view_count": "10",
+      "view_count": "11",
       "url": "https://www.youtube.com/watch?v=1nY3QKpOX_M"
     },
     {
@@ -143,7 +165,7 @@
       "privacy_status": "public",
       "made_for_kids": false,
       "self_declared_made_for_kids": null,
-      "view_count": "53",
+      "view_count": "54",
       "url": "https://www.youtube.com/watch?v=NUqhmNfmYjE"
     },
     {
@@ -178,28 +200,6 @@
       "self_declared_made_for_kids": true,
       "view_count": "4",
       "url": "https://www.youtube.com/watch?v=aKqwTS421uI"
-    },
-    {
-      "video_id": "zGPb6odHWZE",
-      "title": "V2RAY for Modem | easy as 123",
-      "description": "https://drive.google.com/file/d/1-7WJ5kApnNfVxLjFhLfCP8nkhipWI4DP/view?usp=drivesdk\n\ncredit sa owner",
-      "published_at": "2021-03-17T18:01:22Z",
-      "privacy_status": "public",
-      "made_for_kids": false,
-      "self_declared_made_for_kids": false,
-      "view_count": "2450",
-      "url": "https://www.youtube.com/watch?v=zGPb6odHWZE"
-    },
-    {
-      "video_id": "x8tSpT3HXBg",
-      "title": "BonusJunkies Lets You Make LEGIT Money From Your Social Media",
-      "description": "https://ref.bonusjunkies.co/Undyingbreed",
-      "published_at": "2020-04-25T14:04:35Z",
-      "privacy_status": "public",
-      "made_for_kids": false,
-      "self_declared_made_for_kids": null,
-      "view_count": "4",
-      "url": "https://www.youtube.com/watch?v=x8tSpT3HXBg"
     }
   ]
 }\n

@@ -1,6 +1,6 @@
 # KoalaTV Hourly Supervisor Audit
 
-- Checked: 2026-12-02T00:58:31.274618+08:00
+- Checked: 2026-12-03T20:48:10.004325+08:00
 - Timezone: Asia/Manila
 - Animation: legacy daily slot production retired; Episode 5 is the only active animation task.
 - Growth objective: genuine viewers, subscribers, likes, shares, watch time and returning audience
@@ -11,7 +11,7 @@
 - ISO week: 2026-W49
 - Assigned tasks: 0
 - Still pending: 0
-- No pending weekly assignments.
+- No pending weekly assignments or priority Task 4 recovery needed.
 
 
 ## Public Creator Collaboration Candidate Search
@@ -19,54 +19,54 @@
 - Status: ready
 - Candidate channels found: 30
 - Source: authenticated YouTube Data API; no invitations or messages sent.
-- Family Animation Channel | https://www.youtube.com/@torevefamily | Subscribers: 11700 | Made for Kids: None | Videos: 67
 - Family tamil cartoon | https://www.youtube.com/@familytamilcartoon | Subscribers: 15600 | Made for Kids: None | Videos: 50
-- Googoolittle family | https://www.youtube.com/@googoolittlefamily | Subscribers: 21 | Made for Kids: None | Videos: 66
-- Me, The Family Pet? - Animated Series | https://www.youtube.com/@methefamilypetseries | Subscribers: 242000 | Made for Kids: None | Videos: 180
-- Family Animation Official | https://www.youtube.com/@familyanimationofficial | Subscribers: 0 | Made for Kids: None | Videos: 4
-- Family Animation  | https://www.youtube.com/@laughytoons-z1e | Subscribers: 773 | Made for Kids: None | Videos: 1
-- Animated Family Adventures | https://www.youtube.com/@animatedfamilyadventures | Subscribers: 9 | Made for Kids: None | Videos: 15
-- Utopia World | Ethiopian Family Animation | https://www.youtube.com/@utopiaworldssong | Subscribers: 1290 | Made for Kids: None | Videos: 78
-- Vintage Cartoon Family | https://www.youtube.com/@vintage2958 | Subscribers: 50 | Made for Kids: False | Videos: 102
-- beyondthescreenanimation | https://www.youtube.com/@beyondthescreenanimation | Subscribers: 3 | Made for Kids: None | Videos: 4
-- Jordan's World | https://www.youtube.com/@jordansworldtv | Subscribers: 1 | Made for Kids: True | Videos: 1
-- Goodseed Pictures | https://www.youtube.com/@goodseedpictures | Subscribers: 2 | Made for Kids: None | Videos: 1
+- Sabzi Family Animation | https://www.youtube.com/@sabzi_family_animation | Subscribers: 841 | Made for Kids: True | Videos: 0
+- ahmed  family animation  | https://www.youtube.com/@mohammadayyanahmad | Subscribers: 69 | Made for Kids: None | Videos: 62
+- AR CARTOON FAMILY | https://www.youtube.com/@arcartoonfamily | Subscribers: 1860 | Made for Kids: False | Videos: 235
+- Dolly and Friends - Family Cartoon | https://www.youtube.com/@dollyandfriendsfamilycartoon | Subscribers: 1470000 | Made for Kids: True | Videos: 387
+- Cartoon old family channel | https://www.youtube.com/@cartoonoldfamilychannel-z3l | Subscribers: 2 | Made for Kids: False | Videos: 1
+- Child Animation Studio - Family Friendly | https://www.youtube.com/@childanimationstudio-familyfri | Subscribers: 0 | Made for Kids: None | Videos: 1
+- Cartoon Family  | https://www.youtube.com/@cartoonfamily1-t6e | Subscribers: 19 | Made for Kids: False | Videos: 30
+- FAMILY ANIMATION ADVENTURES | https://www.youtube.com/@familyanimationadventures | Subscribers: 12100 | Made for Kids: False | Videos: 93
+- family vegetable animation | https://www.youtube.com/@familyvegetableanimation | Subscribers: 7 | Made for Kids: None | Videos: 4
+- Goodseed Pictures | https://www.youtube.com/@goodseedpictures | Subscribers: 7 | Made for Kids: None | Videos: 3
 - Gigglebox | https://www.youtube.com/@giggleboxofficial | Subscribers: 456000 | Made for Kids: None | Videos: 32
-- LittleLogicStudioNL | https://www.youtube.com/@littlelogicstudionl | Subscribers: 1 | Made for Kids: None | Videos: 2
-- Rainbow Bubble Pop | https://www.youtube.com/@rainbowbubblepop-kids | Subscribers: 125000 | Made for Kids: True | Videos: 41
+- Jordan's World | https://www.youtube.com/@jordansworldtv | Subscribers: 11 | Made for Kids: True | Videos: 8
+- StoryWiggles | https://www.youtube.com/@storywiggles | Subscribers: 5 | Made for Kids: True | Videos: 11
+- Beastievision | https://www.youtube.com/@beastievision | Subscribers: 79 | Made for Kids: None | Videos: 10
 
 ## 30-day genuine views campaign
 
 - Campaign start: 2026-11-30T19:24:08.686634+08:00
 - Baseline lifetime view counter: 5767
-- Current lifetime view counter: 5781
-- Estimated campaign views from counter delta: 14
+- Current lifetime view counter: 5808
+- Estimated campaign views from counter delta: 41
 - Target: 15,000 genuine views
-- Elapsed days: 2; remaining days: 28
-- Remaining daily pace required: 535.2 views/day
+- Elapsed days: 3; remaining days: 27
+- Remaining daily pace required: 554.0 views/day
 - Note: campaign views are the change in the channel lifetime counter since the saved baseline; this is not a Studio campaign metric and can be affected by counter adjustments.
 ## Verified channel baseline
 
 - Channel: KoalaTV
-- Subscribers: 37
-- Lifetime channel views: 5781
-- Public video count: 26
-- Recent uploads scanned: 30
+- Subscribers: 38
+- Lifetime channel views: 5808
+- Public video count: 28
+- Recent uploads scanned: 32
 
 ## Promotion-ready public video catalog
 
 - Channel-level Made-for-Kids: UNAVAILABLE
 - Public videos verified for promotion: 18
+- Koala and the Camper 🐨🏕️ | A Fun Camping Adventure! | Episode 6 | KoalaTV | https://www.youtube.com/watch?v=vsSdJ9O1KoQ | Made-for-Kids: True | Views: 5
+- Koala and the Bees 🐨🐝 | A Cute Koala Adventure | Episode 5 | https://www.youtube.com/watch?v=HbWF5QV2Rhk | Made-for-Kids: True | Views: 6
 - The Missing Cookie! 🍪 Koko & Bubu's Great Detective Mystery | Episode 4 | https://www.youtube.com/watch?v=m3AfI71SmEI | Made-for-Kids: True | Views: 2
 - 🐨 MEET MY NEW BEST FRIEND! ❤️ | KoalaTV Episode 3 | The New Friend | https://www.youtube.com/watch?v=Wsx29GcDWBQ | Made-for-Kids: True | Views: 1
 - Koala in the bush | https://www.youtube.com/watch?v=l-97evB72cs | Made-for-Kids: True | Views: 0
-- 🐨 WHO STOLE MY FACE?! 😂 | KoalaTV Episode 2 | Funny Baby Koala Adventure | https://www.youtube.com/watch?v=2nBJm0Od0Ug | Made-for-Kids: True | Views: 6
+- 🐨 WHO STOLE MY FACE?! 😂 | KoalaTV Episode 2 | Funny Baby Koala Adventure | https://www.youtube.com/watch?v=2nBJm0Od0Ug | Made-for-Kids: True | Views: 7
 - The Kite That Waited | https://www.youtube.com/watch?v=oQ_psVl0j28 | Made-for-Kids: True | Views: 1
-- Koala and the Banana | https://www.youtube.com/watch?v=F-5MiIcw9Ho | Made-for-Kids: True | Views: 1
+- Koala and the Banana | https://www.youtube.com/watch?v=F-5MiIcw9Ho | Made-for-Kids: True | Views: 3
 - Mobile Legends: Bang Bang | https://www.youtube.com/watch?v=njOqR_kR5I0 | Made-for-Kids: False | Views: 6
 - Badass moment in ONE PIECE | https://www.youtube.com/watch?v=PxA9KqVHh58 | Made-for-Kids: False | Views: 5
-- ConvergeICT wifi no power! no problem! | https://www.youtube.com/watch?v=zjm716Vm4ew | Made-for-Kids: False | Views: 232
-- one Piece: film red | https://www.youtube.com/watch?v=gA9gSpXRX24 | Made-for-Kids: False | Views: 0
 
 ## Animation queue policy
 
@@ -76,36 +76,39 @@
 
 ## Last 7 complete days of YouTube Analytics
 
-- Period: 2026-11-25 to 2026-12-01
+- Period: 2026-11-26 to 2026-12-02
 
 ### Period summary
-- views: 37, estimatedMinutesWatched: 18, averageViewDuration: 87, averageViewPercentage: 125.84, subscribersGained: 0, subscribersLost: 0, likes: 1, shares: 0, comments: 0
+- views: 64, estimatedMinutesWatched: 22, averageViewDuration: 37, averageViewPercentage: 89.95, subscribersGained: 0, subscribersLost: 0, likes: 2, shares: 6, comments: 0
 
 ### Daily unique viewers (do not sum these rows)
 - No rows returned or metric unavailable for this period.
 
 ### Subscribed vs unsubscribed activity
-- subscribedStatus: UNSUBSCRIBED, views: 37, estimatedMinutesWatched: 18, averageViewDuration: 87, averageViewPercentage: 125.84
+- subscribedStatus: UNSUBSCRIBED, views: 64, estimatedMinutesWatched: 22, averageViewDuration: 37, averageViewPercentage: 89.95
 
 ### Traffic sources
-- insightTrafficSourceType: YT_SEARCH, views: 34, estimatedMinutesWatched: 16
-- insightTrafficSourceType: YT_CHANNEL, views: 2, estimatedMinutesWatched: 1
+- insightTrafficSourceType: YT_SEARCH, views: 42, estimatedMinutesWatched: 17
+- insightTrafficSourceType: YT_CHANNEL, views: 8, estimatedMinutesWatched: 2
+- insightTrafficSourceType: RELATED_VIDEO, views: 8, estimatedMinutesWatched: 0
+- insightTrafficSourceType: EXT_URL, views: 4, estimatedMinutesWatched: 1
+- insightTrafficSourceType: YT_OTHER_PAGE, views: 1, estimatedMinutesWatched: 0
 - insightTrafficSourceType: SHORTS, views: 1, estimatedMinutesWatched: 0
 - insightTrafficSourceType: NO_LINK_OTHER, views: 0, estimatedMinutesWatched: 0
-- insightTrafficSourceType: YT_OTHER_PAGE, views: 0, estimatedMinutesWatched: 0
 
 ### External partner / website referrers
-- No rows returned or metric unavailable for this period.
+- insightTrafficSourceDetail: facebook.com, views: 3, estimatedMinutesWatched: 1
+- insightTrafficSourceDetail: Google Search, views: 1, estimatedMinutesWatched: 0
 
 ### Shorts vs long-form vs other content types
-- creatorContentType: shorts, views: 34, engagedViews: 9, estimatedMinutesWatched: 2, averageViewDuration: 12
-- creatorContentType: videoOnDemand, views: 3, engagedViews: 3, estimatedMinutesWatched: 15, averageViewDuration: 312
+- creatorContentType: shorts, views: 43, engagedViews: 14, estimatedMinutesWatched: 3, averageViewDuration: 11
+- creatorContentType: videoOnDemand, views: 21, engagedViews: 21, estimatedMinutesWatched: 19, averageViewDuration: 54
 
 ### Analytics arithmetic sanity check
 - Status: inconsistent
-- Views: 37.0
-- Reported watch minutes: 18.0
-- Watch minutes implied by views × average duration: 53.65
+- Views: 64.0
+- Reported watch minutes: 22.0
+- Watch minutes implied by views × average duration: 39.47
 - Check: Reported watch time differs from views × average view duration by more than 25%; flag this period for verification before using it to rank experiments.
 
 ### Metric caveats
@@ -118,9 +121,9 @@
 - HTTPError: HTTP Error 401: Unauthorized
 
 ### Recent individual-video retention
+- vsSdJ9O1KoQ: No retention rows returned.
+- HbWF5QV2Rhk: No retention rows returned.
 - m3AfI71SmEI: No retention rows returned.
-- Wsx29GcDWBQ: No retention rows returned.
-- l-97evB72cs: No retention rows returned.
 
 ## Account Manager actions
 

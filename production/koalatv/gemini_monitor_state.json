@@ -1,6 +1,6 @@
 {
   "retried_run_ids": [],
-  "last_status": "attention",
-  "last_checked_at": "2026-12-02T01:00:54.095626+08:00",
-  "last_provider": "Deterministic local fallback (Gemini unavailable)"
+  "last_status": "blocked",
+  "last_checked_at": "2026-12-03T12:48:25.945925+00:00",
+  "last_provider": "Gemini/gemini-3.1-flash-lite"
 }
