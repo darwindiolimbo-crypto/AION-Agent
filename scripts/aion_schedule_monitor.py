@@ -211,7 +211,10 @@ def collect_overdue_scheduled_events(inventory, now_utc, tasks=None):
         for weekly in re.finditer(r"(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\s+(\d{1,2}:\d{2})", schedule, re.I):
             add_if_overdue(f"Task #{task.get('id')} scheduled work", previous_weekday_occurrence(weekly.group(1), weekly.group(2), tz, now_utc), tz, task_id=task.get("id"))
 
+    active_workflows = {"aion-cloud-worker.yml", "weekly-music-render.yml", "weekly-music-department.yml", "aion-weekly-department-assignments.yml", "koalatv-hourly-supervisor.yml", "aion-ci.yml"}
     for path in sorted(WORKFLOWS_DIR.glob("*.yml")):
+        if path.name not in active_workflows:
+            continue
         try:
             content = path.read_text(encoding="utf-8")
         except OSError:
@@ -296,7 +299,10 @@ def collect_scheduled_events(inventory, now_utc, tasks=None):
             if now_utc <= due <= end:
                 events.append({"name": f"Task #{task.get('id')} scheduled work", "task_id": task.get("id"), "due_at": due.isoformat(), "timezone": timezone_name})
 
+    active_workflows = {"aion-cloud-worker.yml", "weekly-music-render.yml", "weekly-music-department.yml", "aion-weekly-department-assignments.yml", "koalatv-hourly-supervisor.yml", "aion-ci.yml"}
     for path in sorted(WORKFLOWS_DIR.glob("*.yml")):
+        if path.name not in active_workflows:
+            continue
         try:
             content = path.read_text(encoding="utf-8")
         except OSError:
@@ -338,9 +344,11 @@ def collect_workflow_runs(now_utc):
     try:
         query = urlencode({"per_page": 50, "created": f">={start}"})
         payload = github_get(f"actions/runs?{query}")
+        active_workflows = {"aion-cloud-worker.yml", "weekly-music-render.yml", "weekly-music-department.yml", "aion-weekly-department-assignments.yml", "koalatv-hourly-supervisor.yml", "aion-ci.yml"}
         runs = [
             item for item in payload.get("workflow_runs", [])
             if str(item.get("id")) != os.getenv("GITHUB_RUN_ID", "")
+            and str(item.get("path", "")).split("/")[-1] in active_workflows
         ]
         result = []
         failure_logs_collected = 0
@@ -449,7 +457,13 @@ def build_snapshot(now_utc):
     tasks = read_json(TASKS_PATH, [])
     inventory = read_json(INVENTORY_PATH, {})
     active_tasks = []
+    scope = inventory.get("active_scope", {})
+    allowed_departments = set(scope.get("active_departments", []))
+    allowed_ids = {int(value) for value in scope.get("allowed_task_ids", [])}
+    scope_lock = bool(scope.get("pause_all_other_departments", False))
     for task in tasks if isinstance(tasks, list) else []:
+        if scope_lock and int(task.get("id", 0) or 0) not in allowed_ids and task.get("department") not in allowed_departments:
+            continue
         status = str(task.get("status", "")).lower()
         if status in {"pending", "failed", "in_progress", "blocked"}:
             active_tasks.append({
