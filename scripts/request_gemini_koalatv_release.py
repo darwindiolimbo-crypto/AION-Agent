@@ -101,7 +101,7 @@ HARD RULES
     dispatch_receipts = []
     if result.get("status") == "answered":
         answer = str(result.get("response", ""))
-        matches = list(re.finditer(r"(?m)^GEMINI_DISPATCH_TO:\\s*([A-Za-z0-9_]+)\\s*$", answer))
+        matches = list(re.finditer(r"(?m)^GEMINI_DISPATCH_TO:\s*([A-Za-z0-9_]+)\s*$", answer))
         for index, match in enumerate(matches):
             agent_id = match.group(1)
             if agent_id not in AGENT_ALLOWLIST:
@@ -109,7 +109,7 @@ HARD RULES
                 continue
             end = matches[index + 1].start() if index + 1 < len(matches) else len(answer)
             instruction = answer[match.end():end].strip()
-            action_match = re.search(r"(?im)^ACTION:\\s*(.+)", instruction)
+            action_match = re.search(r"(?im)^ACTION:\s*(.+)", instruction)
             if not action_match:
                 dispatch_receipts.append({"agent": agent_id, "status": "REJECTED_MISSING_ACTION"})
                 continue
@@ -123,7 +123,7 @@ HARD RULES
                 subject="Gemini Brain: KoalaTV release recovery action",
                 body=("GEMINI DIRECTIVE — execute this bounded action, inspect current state first, "
                       "preserve data, and return evidence plus exact status. Do not claim completion "
-                      "without a verified artifact.\\n\\n" + action),
+                      "without a verified artifact.\n\n" + action),
                 correlation_id="koalatv-gemini-release-" + str(args.task_id),
                 idempotency_key="koalatv-gemini-release-" + str(args.task_id) + "-" +
                                 str(os.getenv("GITHUB_RUN_ID", "manual")) + "-" + agent_id,
