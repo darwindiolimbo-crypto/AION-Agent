@@ -90,6 +90,45 @@ class MusicLyricPipelineTests(unittest.TestCase):
         self.assertFalse(any(error.startswith("master recording:") for error in errors))
         self.assertFalse(any(error.startswith("composition/lyrics:") for error in errors))
 
+    def test_owner_directed_aion_original_accepts_evidence_bound_koalatv_rights_holder(self):
+        import json
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            evidence = root / "production" / "music_lyric_videos" / "assets" / "owner.json"
+            evidence.parent.mkdir(parents=True)
+            attestation = {
+                "status": "OWNER_ATTESTED", "rights_holder": "KoalaTV",
+                "attestation_source": "explicit_channel_owner_directive_2026-12-03",
+                "license_reference": "KOALATV-AION-ORIGINAL-test",
+                "evidence_file": "production/music_lyric_videos/assets/owner.json",
+                "scope": "AION-generated original instrumental, lyrics, artwork and rendered video only; excludes third-party materials.",
+                "youtube_upload_authorized": True,
+            }
+            evidence.write_text(json.dumps({
+                "owner_attestation": attestation,
+                "generation": {"status": "GENERATED_AND_VERIFIED"},
+            }), encoding="utf-8")
+            entry = {
+                "territory": "global", "rank": 1, "artist": "Chart Artist", "title": "Chart Song",
+                "chart": "Example Chart", "chart_week": "2026-11-28",
+                "source_url": "https://example.com/chart",
+                "creative_work": {"is_original": True, "artist": "KoalaTV Original", "title": "Original"},
+                "original_work_rights": attestation,
+                "audio_file": "missing.wav", "lyrics_file": "missing.lrc",
+                "background_file": "missing.gif",
+            }
+            with patch.object(pipeline, "ROOT", root), patch.object(
+                pipeline, "ASSETS", evidence.parent
+            ):
+                errors = pipeline.validate_entry(entry, today=date(2026, 12, 3))
+            self.assertFalse(any(error.startswith("original work ownership:") for error in errors), errors)
+            entry["original_work_rights"] = dict(attestation, rights_holder="")
+            with patch.object(pipeline, "ROOT", root), patch.object(
+                pipeline, "ASSETS", evidence.parent
+            ):
+                errors = pipeline.validate_entry(entry, today=date(2026, 12, 3))
+            self.assertTrue(any("rights_holder" in error for error in errors))
+
     def test_entry_blocks_missing_permissions_and_assets(self):
         entry = {
             "territory": "philippines", "rank": 1, "artist": "Artist", "title": "Track",
