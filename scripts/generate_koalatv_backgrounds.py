@@ -1,82 +1,206 @@
 #!/usr/bin/env python3
-"""Create original abstract animated GIF backgrounds with Pillow (no remote service)."""
+"""Generate one genuinely song-specific animated GIF per KoalaTV track via Gemini + ComfyUI.
+
+No procedural/Pillow fallback is permitted. Existing GIFs are never reused.
+"""
 from __future__ import annotations
 
+import base64
 import hashlib
 import json
-import math
+import os
 import re
 import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from scripts.koalatv_offline_top10 import select_top10
+
 BASE = ROOT / "production" / "music_lyric_videos"
-ASSETS = BASE / "assets"
+ASSETS = BASE / "assets" / "song_backgrounds"
 EVIDENCE = BASE / "background_generation_evidence"
-WIDTH, HEIGHT = 960, 540
-FRAME_COUNT, FRAME_MS = 12, 120
+GEMINI_MODEL = os.environ.get("AION_GEMINI_FREE_MODEL", "gemini-2.5-flash")
+NEGATIVE_PROMPT = (
+    "generic abstract gradient, repeated stock scene, album cover imitation, "
+    "artist likeness, copied music video, copyrighted character, text, logo, watermark, "
+    "lyrics, title lettering, unrelated imagery, static frame"
+)
 
 
-def sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as stream:
-        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
+def sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
 
 
-def palette_for(entry: dict) -> tuple[tuple[int, int, int], tuple[int, int, int]]:
-    identity = "|".join(str(entry.get(k, "")) for k in ("territory", "rank", "artist", "title"))
-    digest = hashlib.sha256(identity.encode("utf-8")).digest()
-    a = (28 + digest[0] // 5, 24 + digest[1] // 5, 48 + digest[2] // 4)
-    b = (18 + digest[3] // 7, 35 + digest[4] // 5, 55 + digest[5] // 4)
-    return a, b
+def sha256_file(path: Path) -> str:
+    return sha256_bytes(path.read_bytes())
 
 
-def make_frame(entry: dict, frame: int) -> Image.Image:
-    a, b = palette_for(entry)
-    image = Image.new("RGB", (WIDTH, HEIGHT))
-    draw_base = ImageDraw.Draw(image)
-    phase = 2 * math.pi * frame / FRAME_COUNT
-    for y in range(HEIGHT):
-        t = y / (HEIGHT - 1)
-        wave = 0.5 + 0.5 * math.sin(phase + t * 2.2)
-        mix = max(0.0, min(1.0, 0.30 + 0.42 * t + 0.10 * wave))
-        color = tuple(int(a[k] * (1 - mix) + b[k] * mix) for k in range(3))
-        draw_base.line((0, y, WIDTH, y), fill=color)
-    haze = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(haze)
-    seed = int(hashlib.sha256(str(entry.get("title", "")).encode()).hexdigest()[:8], 16)
-    for i in range(7):
-        angle = phase + i * (2 * math.pi / 7) + (seed % 31) / 31
-        cx = int(WIDTH * (0.5 + 0.38 * math.cos(angle)))
-        cy = int(HEIGHT * (0.5 + 0.30 * math.sin(angle * 0.83)))
-        radius = 36 + (i * 13) % 58
-        alpha = 25 + (i * 7) % 25
-        draw.ellipse((cx-radius, cy-radius, cx+radius, cy+radius),
-                     fill=(150 + i * 10, 170 + i * 8, 235, alpha))
-    haze = haze.filter(ImageFilter.GaussianBlur(32))
-    image = Image.alpha_composite(image.convert("RGBA"), haze)
-    overlay = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
-    ImageDraw.Draw(overlay).ellipse((210, 105, 750, 435), fill=(8, 12, 24, 34))
-    image = Image.alpha_composite(image, overlay)
-    return image.convert("RGB").quantize(colors=128)
+def http_json(url: str, payload: dict | None = None, timeout: int = 60) -> dict:
+    data = None if payload is None else json.dumps(payload).encode("utf-8")
+    request = urllib.request.Request(
+        url, data=data, headers={"Content-Type": "application/json"},
+        method="GET" if payload is None else "POST",
+    )
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        return json.loads(response.read().decode("utf-8"))
+
+
+def generate_song_prompt(entry: dict, api_key: str) -> str:
+    fields = {
+        "chart_artist": entry.get("artist"),
+        "chart_track_title": entry.get("title"),
+        "chart": entry.get("chart"),
+        "territory": entry.get("territory"),
+        "rank": entry.get("rank"),
+        "chart_week": entry.get("chart_week"),
+        "verified_genre": entry.get("genre") or entry.get("verified_genre") or "unknown",
+        "verified_mood": entry.get("mood") or entry.get("verified_mood") or "unknown",
+        "verified_themes": entry.get("themes") or entry.get("verified_themes") or "unknown",
+        "verified_tempo": entry.get("tempo") or entry.get("verified_tempo") or "unknown",
+    }
+    instruction = (
+        "Create a highly specific visual direction for ONE original animated lyric-video "
+        "background. Use the chart artist/title only to distinguish this track and infer "
+        "visual ideas cautiously; do not imitate the artist, album art, existing music video, "
+        "or copyrighted characters. Use only verified genre/mood/themes/tempo fields; when "
+        "unknown, make a restrained visual interpretation of the title without claiming it "
+        "represents actual lyrics. Return ONLY a detailed image/video-generation prompt for "
+        "a distinctive 16:9 cinematic scene, 960x540 or larger, seamless animated loop, "
+        "clear subject and setting, coherent motion, lyric-safe low-detail centre, no text, "
+        "logos, watermarks or people resembling real artists. It must be visibly different "
+        "from a generic gradient/orb background and from other songs."
+    )
+    url = (
+        "https://generativelanguage.googleapis.com/v1beta/models/"
+        + urllib.parse.quote(GEMINI_MODEL, safe="-._")
+        + ":generateContent?key=" + urllib.parse.quote(api_key, safe="")
+    )
+    result = http_json(url, {
+        "contents": [{"role": "user", "parts": [{
+            "text": instruction + "\n\nVERIFIED TRACK METADATA:\n"
+                    + json.dumps(fields, ensure_ascii=False, sort_keys=True)
+        }]}],
+        "generationConfig": {"temperature": 0.85, "maxOutputTokens": 700},
+    })
+    parts = result.get("candidates", [{}])[0].get("content", {}).get("parts", [])
+    prompt = "\n".join(str(part.get("text", "")) for part in parts).strip()
+    if len(prompt) < 80:
+        raise RuntimeError("Gemini returned no sufficiently detailed song-specific visual prompt.")
+    return prompt
+
+
+def render_comfyui_gif(prompt: str, workflow_template: dict, comfy_url: str,
+                       model_id: str, output_prefix: str) -> tuple[bytes, str]:
+    serialized = json.dumps(workflow_template, ensure_ascii=False)
+    replacements = {
+        "{{PROMPT}}": prompt,
+        "{{NEGATIVE_PROMPT}}": NEGATIVE_PROMPT,
+        "{{OUTPUT_PREFIX}}": output_prefix,
+        "{{MODEL_ID}}": model_id,
+    }
+    for marker, value in replacements.items():
+        serialized = serialized.replace(marker, value)
+    if "{{PROMPT}}" in serialized or "{{NEGATIVE_PROMPT}}" in serialized:
+        raise RuntimeError("ComfyUI workflow is missing required prompt placeholders.")
+    workflow = json.loads(serialized)
+    base = comfy_url.rstrip("/")
+    queued = http_json(base + "/prompt", {"prompt": workflow}, timeout=90)
+    prompt_id = queued.get("prompt_id")
+    if not prompt_id:
+        raise RuntimeError("ComfyUI did not return a prompt_id: " + json.dumps(queued)[:1000])
+
+    history = None
+    for _ in range(240):
+        time.sleep(2)
+        try:
+            result = http_json(base + "/history/" + urllib.parse.quote(str(prompt_id), safe=""), timeout=30)
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError):
+            continue
+        history = result.get(str(prompt_id))
+        if history and history.get("outputs"):
+            break
+    if not history or not history.get("outputs"):
+        raise RuntimeError("ComfyUI generation timed out or returned no output nodes.")
+
+    gif_outputs = []
+    for node in history["outputs"].values():
+        for key in ("gifs", "images", "videos"):
+            for item in node.get(key, []) if isinstance(node, dict) else []:
+                filename = str(item.get("filename", ""))
+                if filename.lower().endswith(".gif"):
+                    gif_outputs.append(item)
+    if not gif_outputs:
+        raise RuntimeError("ComfyUI workflow produced no GIF file; configure an animated GIF output node.")
+    output = gif_outputs[0]
+    query = urllib.parse.urlencode({
+        "filename": output["filename"],
+        "subfolder": output.get("subfolder", ""),
+        "type": output.get("type", "output"),
+    })
+    request = urllib.request.Request(base + "/view?" + query)
+    with urllib.request.urlopen(request, timeout=90) as response:
+        gif_bytes = response.read()
+    if not gif_bytes:
+        raise RuntimeError("ComfyUI returned an empty GIF.")
+    return gif_bytes, str(prompt_id)
+
+
+def validate_gif(data: bytes) -> tuple[int, int, int, int]:
+    import io
+    from PIL import Image
+    with Image.open(io.BytesIO(data)) as gif:
+        if gif.format != "GIF":
+            raise ValueError("ComfyUI output is not an animated GIF.")
+        frames, width, height = int(gif.n_frames), *gif.size
+        duration_ms = 0
+        for index in range(frames):
+            gif.seek(index)
+            gif.convert("RGB").load()
+            duration_ms += int(gif.info.get("duration", 0))
+    if frames < 2 or duration_ms < 1000:
+        raise ValueError("GIF must contain at least two decoded frames and one second of motion.")
+    if width < 640 or height < 360 or not 1.6 <= width / height <= 1.9:
+        raise ValueError("GIF must be at least 640x360 and landscape 16:9-safe.")
+    return frames, width, height, duration_ms
 
 
 def main() -> int:
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    comfy_url = os.environ.get("AION_COMFYUI_URL", "").strip()
+    model_id = os.environ.get("AION_COMFYUI_MODEL_ID", "").strip()
+    workflow_b64 = os.environ.get("AION_COMFYUI_WORKFLOW_JSON_B64", "").strip()
+    missing = [name for name, value in (
+        ("GEMINI_API_KEY", api_key), ("AION_COMFYUI_URL", comfy_url),
+        ("AION_COMFYUI_MODEL_ID", model_id),
+        ("AION_COMFYUI_WORKFLOW_JSON_B64", workflow_b64),
+    ) if not value]
+    if missing:
+        return write_blocked("FREE_BACKGROUND_GENERATION_NOT_CONFIGURED",
+                             "Missing required GitHub secrets/environment: " + ", ".join(missing))
+    try:
+        workflow_template = json.loads(base64.b64decode(workflow_b64, validate=True))
+        if not isinstance(workflow_template, dict):
+            raise ValueError("ComfyUI API workflow must be a JSON object.")
+    except Exception as exc:
+        return write_blocked("INVALID_COMFYUI_WORKFLOW", str(exc))
+
     manifest_path = BASE / "weekly_manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     entries = select_top10(manifest.get("entries", []), "both")
     ASSETS.mkdir(parents=True, exist_ok=True)
     EVIDENCE.mkdir(parents=True, exist_ok=True)
-    failures, generated = [], 0
+    failures, generated, seen_hashes, seen_prompts = [], 0, {}, set()
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
 
     for entry in entries:
         label = "{}-{:02d}-{}".format(
@@ -84,93 +208,102 @@ def main() -> int:
             re.sub(r"[^a-z0-9]+", "-", entry["title"].lower()).strip("-")[:48],
         )
         try:
-            target = ASSETS / (label + ".gif")
-            evidence_path = EVIDENCE / (label + ".json")
-            if target.exists() or evidence_path.exists():
-                if not target.is_file() or not evidence_path.is_file():
-                    raise RuntimeError("Existing background or evidence is incomplete; preserving both for manual reconciliation.")
-                existing = json.loads(evidence_path.read_text(encoding="utf-8"))
-                if existing.get("sha256") != sha256(target):
-                    raise RuntimeError("Existing background hash does not match its evidence; preserving it for manual reconciliation.")
-                if existing.get("track", {}).get("title") != entry.get("title") or existing.get("track", {}).get("rank") != entry.get("rank"):
-                    raise RuntimeError("Existing background belongs to a different chart entry; preserving it.")
-                entry["background_file"] = str(target.relative_to(ROOT))
-                entry["background_generation"] = {
-                    "provider": "pillow_procedural",
-                    "model": existing["model"],
-                    "prompt_provider": "local_template",
-                    "generated_at": existing["generated_at"],
-                    "prompt": existing["prompt"],
-                    "visual_relevance": existing["visual_relevance"],
-                    "response_evidence": str(evidence_path.relative_to(ROOT)),
-                    "frame_count": existing["frame_count"],
-                    "sha256": existing["sha256"],
-                    "status": "GENERATED_AND_VERIFIED",
-                }
-                generated += 1
-                print("GIF_REUSED_VERIFIED", label, existing["sha256"])
-                continue
-            frames = [make_frame(entry, n) for n in range(FRAME_COUNT)]
-            frames[0].save(target, save_all=True, append_images=frames[1:],
-                           duration=FRAME_MS, loop=0, optimize=False, disposal=2)
-            with Image.open(target) as gif:
-                if gif.format != "GIF" or gif.n_frames != FRAME_COUNT:
-                    raise RuntimeError("GIF frame verification failed")
-                width, height = gif.size
-                duration = 0
-                for i in range(gif.n_frames):
-                    gif.seek(i)
-                    gif.convert("RGB").load()
-                    duration += int(gif.info.get("duration", 0))
-            if width < 640 or height < 360 or duration < 1000:
-                raise RuntimeError("GIF failed minimum dimensions or motion duration")
-            stamp = datetime.now(timezone.utc).isoformat()
-            digest = sha256(target)
-            prompt = "Original abstract animated gradient, drifting soft-focus light orbs, seamless loop, lyric-safe uncluttered center; no text, logos, artist likeness, album art, or copied imagery."
-            relevance = "Decorative abstract visual keyed only by a deterministic track identifier; it does not assert or depict the song's lyrics, artist, or official music video."
+            prompt = generate_song_prompt(entry, api_key)
+            prompt_key = hashlib.sha256(prompt.casefold().encode("utf-8")).hexdigest()
+            if prompt_key in seen_prompts:
+                raise RuntimeError("Gemini returned a duplicate visual prompt for another song.")
+            seen_prompts.add(prompt_key)
+            prefix = re.sub(r"[^A-Za-z0-9_-]+", "_", label) + "_" + stamp
+            gif_bytes, comfy_prompt_id = render_comfyui_gif(
+                prompt, workflow_template, comfy_url, model_id, prefix
+            )
+            frames, width, height, duration_ms = validate_gif(gif_bytes)
+            digest = sha256_bytes(gif_bytes)
+            if digest in seen_hashes:
+                raise RuntimeError(
+                    "ComfyUI returned byte-identical GIF already assigned to "
+                    + seen_hashes[digest] + "; duplicate backgrounds are prohibited."
+                )
+            seen_hashes[digest] = label
+            target = ASSETS / (prefix + "_" + digest[:12] + ".gif")
+            target.write_bytes(gif_bytes)
+            evidence_path = EVIDENCE / (prefix + ".json")
             record = {
-                "track": {k: entry.get(k) for k in ("territory", "rank", "artist", "title", "chart_week")},
-                "provider": "pillow_procedural",
-                "model": "Pillow 10-compatible procedural renderer",
+                "track": {k: entry.get(k) for k in (
+                    "territory", "rank", "artist", "title", "chart", "chart_week"
+                )},
+                "provider": "comfyui",
+                "model": model_id,
+                "prompt_provider": "gemini",
+                "prompt_model": GEMINI_MODEL,
                 "prompt": prompt,
-                "visual_relevance": relevance,
+                "visual_relevance": (
+                    "Song-specific visual prompt derived from the verified track metadata; "
+                    "see prompt and evidence. No chart artwork or artist likeness was copied."
+                ),
+                "comfyui_prompt_id": comfy_prompt_id,
                 "gif_path": str(target.relative_to(ROOT)),
                 "sha256": digest,
-                "frame_count": FRAME_COUNT,
+                "frame_count": frames,
                 "width": width,
                 "height": height,
-                "duration_ms": duration,
-                "generated_at": stamp,
+                "duration_ms": duration_ms,
+                "generated_at": datetime.now(timezone.utc).isoformat(),
                 "paid_api_used": False,
             }
-            evidence_path.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            evidence_path.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n",
+                                     encoding="utf-8")
             entry["background_file"] = str(target.relative_to(ROOT))
             entry["background_generation"] = {
-                "provider": "pillow_procedural",
-                "model": record["model"],
-                "prompt_provider": "local_template",
-                "generated_at": stamp,
+                "provider": "comfyui",
+                "model": model_id,
+                "prompt_provider": "gemini",
+                "prompt_model": GEMINI_MODEL,
+                "generated_at": record["generated_at"],
                 "prompt": prompt,
-                "visual_relevance": relevance,
+                "visual_relevance": record["visual_relevance"],
                 "response_evidence": str(evidence_path.relative_to(ROOT)),
-                "frame_count": FRAME_COUNT,
+                "frame_count": frames,
                 "sha256": digest,
                 "status": "GENERATED_AND_VERIFIED",
             }
             generated += 1
-            print("GIF_GENERATED", label, digest)
+            print("SONG_SPECIFIC_GIF_GENERATED", label, digest, comfy_prompt_id)
         except Exception as exc:
             failures.append({"track": label, "error": f"{type(exc).__name__}: {exc}"})
-            print("GIF_BLOCKED", label, str(exc))
+            print("SONG_SPECIFIC_GIF_BLOCKED", label, str(exc))
 
-    manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    report = {"status": "GENERATED" if not failures and generated == 20 else "PARTIAL_OR_BLOCKED",
-              "generated_count": generated, "target_count": 20, "failures": failures,
-              "provider": "pillow_procedural", "paid_api_used": False}
+    manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
+                             encoding="utf-8")
+    report = {
+        "status": "GENERATED_AND_UNIQUE" if generated == len(entries) and not failures
+                  else "PARTIAL_OR_BLOCKED",
+        "provider": "comfyui",
+        "prompt_provider": "gemini",
+        "generated_count": generated,
+        "unique_hash_count": len(seen_hashes),
+        "target_count": len(entries),
+        "failures": failures,
+        "paid_api_used": False,
+    }
     (BASE / "LATEST_BACKGROUND_GENERATION_RUN.json").write_text(
-        json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
     print(json.dumps(report, indent=2, ensure_ascii=False))
-    return 0 if generated == 20 and not failures else 2
+    return 0 if generated == len(entries) and not failures else 2
+
+
+def write_blocked(status: str, reason: str) -> int:
+    BASE.mkdir(parents=True, exist_ok=True)
+    report = {
+        "status": status, "generated_count": 0, "target_count": 20,
+        "failures": [{"error": reason}], "paid_api_used": False,
+    }
+    (BASE / "LATEST_BACKGROUND_GENERATION_RUN.json").write_text(
+        json.dumps(report, indent=2) + "\n", encoding="utf-8"
+    )
+    print(json.dumps(report, indent=2))
+    return 2
 
 
 if __name__ == "__main__":
