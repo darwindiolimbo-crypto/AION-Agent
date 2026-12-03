@@ -13,6 +13,7 @@ on:
       - "scripts/ai_video_generator.py"
       - "scripts/generate_koalatv_backgrounds.py"
       - "scripts/generate_koalatv_original_assets.py"
+      - "scripts/request_gemini_koalatv_release.py"
       - "scripts/queue_weekly_music.py"
       - "modules/departments/manager.py"
       - "memory/KOALATV_MUSIC_VIDEO_BACKGROUND_STANDARD.md"
@@ -88,6 +89,17 @@ jobs:
         id: generate_original_assets
         if: github.event_name != 'pull_request'
         run: python3 scripts/generate_koalatv_original_assets.py
+
+      - name: Ask live Gemini Brain to diagnose and dispatch concrete KoalaTV release actions
+        id: gemini_release_command
+        if: always() && github.event_name != 'pull_request' && steps.generate_original_assets.outcome == 'success'
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
+          AION_GEMINI_FREE_MODEL: gemini-2.5-flash
+          AION_TASK_ID: "4"
+          GITHUB_RUN_ID: ${{ github.run_id }}
+        run: python3 scripts/request_gemini_koalatv_release.py --task-id 4
 
       - name: Render exact Philippines + Global Top 10 using offline FFmpeg; rights remain a separate release gate
         id: render_videos
