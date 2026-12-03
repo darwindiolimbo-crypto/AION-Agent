@@ -9,11 +9,11 @@ from scripts.request_gemini_koalatv_release import (
 class GeminiDispatchParsingTests(unittest.TestCase):
     def test_parses_structured_agent_dispatches(self):
         response = (
-            'Diagnosis complete.\\n'
+            'Diagnosis complete.\n'
             '{"status":"blocked","agent_dispatches":['
             '{"agent_id":"aion_developer_repair","action":"Verify the Lyria API preflight."},'
             '{"agent_id":"music_chart_researcher","action":"Refresh chart metadata."}'
-            ']}\\n'
+            ']}\n'
             'GEMINI_BRAIN_RESPONSE: awaiting provider verification'
         )
         self.assertEqual(
@@ -26,8 +26,8 @@ class GeminiDispatchParsingTests(unittest.TestCase):
 
     def test_preserves_legacy_line_dispatch_format(self):
         response = (
-            "GEMINI_DISPATCH_TO: aion_developer_repair\\n"
-            "ACTION: Verify the provider preflight and record the exact result.\\n"
+            "GEMINI_DISPATCH_TO: aion_developer_repair\n"
+            "ACTION: Verify the provider preflight and record the exact result.\n"
         )
         self.assertEqual(
             extract_agent_dispatches(response),
@@ -40,8 +40,8 @@ class GeminiDispatchParsingTests(unittest.TestCase):
     def test_deduplicates_json_and_legacy_representation(self):
         response = (
             '{"agent_dispatches":[{"agent_id":"music_chart_researcher",'
-            '"action":"Refresh chart metadata."}]}\\n'
-            "GEMINI_DISPATCH_TO: music_chart_researcher\\n"
+            '"action":"Refresh chart metadata."}]}\n'
+            "GEMINI_DISPATCH_TO: music_chart_researcher\n"
             "ACTION: Refresh chart metadata."
         )
         self.assertEqual(len(extract_agent_dispatches(response)), 1)
