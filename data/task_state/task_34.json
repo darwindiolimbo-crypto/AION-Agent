@@ -2,7 +2,7 @@
   "id": 34,
   "department": "marketing",
   "priority": "P1",
-  "status": "pending",
+  "status": "blocked",
   "assigned_agents": [
     "seo_specialist",
     "thumbnail_designer",
@@ -111,5 +111,9 @@
   },
   "agent_cycle_complete": false,
   "processed_at": "2026-11-30T19:10:01.475879Z",
-  "last_error": "Agent handoff cycle incomplete; waiting for: thumbnail_designer, content_strategist, marketing_analyst, audience_growth_agent, community_manager, youtube_analyst, youtube_publisher, creator_partnerships_agent"
+  "last_error": "Agent handoff cycle incomplete; waiting for: thumbnail_designer, content_strategist, marketing_analyst, audience_growth_agent, community_manager, youtube_analyst, youtube_publisher, creator_partnerships_agent",
+  "paused_previous_status": "pending",
+  "paused_by_owner_directive": "2026-12-03: weekly Top 10 music lyric-video pipeline is the sole active department until upload repair is verified.",
+  "blocked_reason": "PAUSED_BY_OWNER_SCOPE: no non-Top-10 AI-agent work may dispatch until the weekly Top 10 music upload pipeline is repaired and verified.",
+  "resume_condition": "Owner confirms the Top 10 upload pipeline is repaired, with genuine YouTube API upload receipts and public-visibility read-back for the intended releases."
 }
