@@ -19,7 +19,7 @@ from modules.communication.gemini import process_gemini_request
 AGENT_ALLOWLIST = {
     "music_chart_researcher", "music_rights_clearance", "lyric_video_producer",
     "aion_developer_repair", "youtube_publisher", "youtube_account_manager",
-    "gemini_monitor", "task_supervisor",
+    "music_producer", "music_video_editor", "gemini_monitor", "task_supervisor",
 }
 
 EVIDENCE_FILES = (
@@ -76,7 +76,10 @@ DO THESE ACTIONS IN ORDER
 6. Return a machine-readable JSON object with keys: status, verified_counts, first_blocker, root_cause, immediate_actions, agent_dispatches, owner_only_requirements, verification_commands, and gemini_model. Then provide a concise GEMINI_BRAIN_RESPONSE summary.
 
 HARD RULES
-- Free-tier Gemini only. Never switch to another provider.
+- Free-tier Gemini only for reasoning and text prompts. Gemini text chat is NOT an audio-generation provider.
+- Music/vocals: use only an actually configured, verified genuine free music-and-vocal provider with documented output provenance and terms. If none exists, return NO_GENUINE_AUDIO_PROVIDER and create NO audio, lyrics, LRC, SRT, artwork or placeholder files.
+- Never instruct an agent to synthesize oscillator/procedural instrumental audio, pad loops, use template lyrics, or invent evenly spaced LRC/SRT timestamps. Vocal timing must come from forced alignment to the actual vocal recording or documented human review.
+- GIFs: ComfyUI must have a real configured endpoint, open model and workflow. If AION_COMFYUI_URL, AION_COMFYUI_MODEL_ID or AION_COMFYUI_WORKFLOW_JSON_B64 is missing, report the exact missing configuration; do not claim a GIF exists or substitute a generic background.
 - No paid service, no smoke test, no demo MP4, no third-party copyrighted content.
 - Preserve runtime data and existing work.
 - Never claim a dispatch happened merely because you recommended it. Dispatch lines are instructions for AION's router to execute.
@@ -117,6 +120,39 @@ HARD RULES
             if not action or len(action) > 3000:
                 dispatch_receipts.append({"agent": agent_id, "status": "REJECTED_INVALID_ACTION"})
                 continue
+            # Gemini output is untrusted. Do not let a vague or unsafe response
+            # dispatch fake music/lyrics work that bypasses the production contract.
+            if agent_id in {"music_producer", "lyric_video_producer"}:
+                lowered = action.casefold()
+                unsafe_terms = (
+                    "oscillator", "procedural audio", "evenly spaced",
+                    "template lyrics", "placeholder audio", "synthetic instrumental",
+                )
+                if any(term in lowered for term in unsafe_terms):
+                    dispatch_receipts.append({
+                        "agent": agent_id, "status": "REJECTED_UNSAFE_PLACEHOLDER_AUDIO_DIRECTIVE"
+                    })
+                    continue
+                provider_guard = (
+                    "no_genuine_audio_provider" in lowered
+                    and ("no placeholder" in lowered or "do not create" in lowered or "create no" in lowered)
+                )
+                provider_requirement = any(term in lowered for term in (
+                    "genuine free provider", "verified free provider",
+                    "configured genuine provider", "real audio-generation provider",
+                ))
+                if not (provider_guard and provider_requirement):
+                    dispatch_receipts.append({
+                        "agent": agent_id, "status": "REJECTED_MISSING_GENUINE_PROVIDER_GUARD"
+                    })
+                    continue
+                if agent_id == "lyric_video_producer" and not any(
+                    term in lowered for term in ("vocal-aligned", "forced alignment", "human-reviewed")
+                ):
+                    dispatch_receipts.append({
+                        "agent": agent_id, "status": "REJECTED_MISSING_VOCAL_ALIGNMENT_REQUIREMENT"
+                    })
+                    continue
             dispatched = send_message(
                 sender="gemini", recipient=agent_id, task_id=args.task_id,
                 message_type="gemini_dispatch",
