@@ -2,6 +2,8 @@ import json
 import tempfile
 import hashlib
 import unittest
+import wave
+from array import array
 from datetime import date
 from pathlib import Path
 from PIL import Image
@@ -162,9 +164,22 @@ class MusicLyricPipelineTests(unittest.TestCase):
             assets = root / "production" / "music_lyric_videos" / "assets"
             assets.mkdir(parents=True)
             for name, content in (("master.txt", "license"), ("composition.txt", "license"),
-                                  ("audio.mp3", "audio"), ("lyrics.lrc", "[00:01.00]line"),
+                                  ("audio.wav", "audio"), ("lyrics.lrc", "[00:01.00]line"),
                                   ("background.gif", "gifplaceholder")):
                 (assets / name).write_text(content, encoding="utf-8")
+            # The validator decodes every supplied audio asset. Use real PCM WAV
+            # bytes here so this test isolates derivative-edit permission logic.
+            audio_path = assets / "audio.wav"
+            sample_rate = 8000
+            samples = array("h", (
+                int(6000 * __import__("math").sin(2 * __import__("math").pi * 440 * i / sample_rate))
+                for i in range(sample_rate * 3)
+            ))
+            with wave.open(str(audio_path), "wb") as audio:
+                audio.setnchannels(1)
+                audio.setsampwidth(2)
+                audio.setframerate(sample_rate)
+                audio.writeframes(samples.tobytes())
             permission = {
                 "evidence_file": "production/music_lyric_videos/assets/master.txt",
                 "status": "CLEARED", "rights_holder": "Verified Rights Holder",
@@ -177,7 +192,7 @@ class MusicLyricPipelineTests(unittest.TestCase):
                 "chart": "Example Chart", "chart_week": "2026-11-23", "source_url": "https://example.com/chart",
                 "rights": {"master": permission, "composition": dict(permission,
                     evidence_file="production/music_lyric_videos/assets/composition.txt")},
-                "audio_file": "production/music_lyric_videos/assets/audio.mp3",
+                "audio_file": "production/music_lyric_videos/assets/audio.wav",
                 "lyrics_file": "production/music_lyric_videos/assets/lyrics.lrc",
                 "background_file": "production/music_lyric_videos/assets/background.gif",
             }
