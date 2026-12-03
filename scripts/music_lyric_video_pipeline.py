@@ -562,6 +562,7 @@ def render_entry(entry, out_dir):
         "-movflags", "+faststart", str(video)
     ])
     av_report = inspect_av(video, tolerance=0.20)
+    audio_quality_report = inspect_audio_quality(audio)
     probe = json.loads(_run([
         "ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(video)
     ]))
@@ -597,7 +598,7 @@ def render_entry(entry, out_dir):
         "artwork_path": entry.get("artwork_file"), "artwork_sha256": entry.get("original_media_generation", {}).get("artwork_sha256"),
         "width": 1920, "height": 1080, "fps": 30,
         "duration_seconds": round(float(probe["format"]["duration"]), 3),
-        "av_sync": av_report, "lyric_cues": len(rows),
+        "av_sync": av_report, "audio_quality": audio_quality_report, "lyric_cues": len(rows),
         "visual_method": f"song-specific {entry['background_generation']['provider']}-generated animated GIF loop with timed lyric overlays",
         "watermark": "© KoalaTV 2026",
         "publisher_approval": "NOT_CREATED: independent hash-bound reviews are still required",
