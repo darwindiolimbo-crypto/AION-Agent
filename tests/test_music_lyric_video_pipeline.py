@@ -217,7 +217,8 @@ class MusicLyricPipelineTests(unittest.TestCase):
             evidence_path.parent.mkdir(parents=True)
             evidence_path.write_text(json.dumps({
                 "provider": "comfyui", "model": "verified-open-video-model",
-                "prompt_provider": "gemini", "prompt": entry["background_generation"]["prompt"],
+                "prompt_provider": "gemini", "prompt_model": "gemini-2.5-flash",
+                "prompt": entry["background_generation"]["prompt"],
                 "sha256": digest, "gif_path": entry["background_file"],
                 "track": {"territory": "global", "rank": 1, "artist": "Artist",
                           "title": "Track", "chart_week": "2026-11-28"},
