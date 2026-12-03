@@ -16,12 +16,12 @@
   ],
   "schedule": "SOLE ACTIVE AION TASK — immediately repair, produce and publish the weekly Philippines Top 10 + Billboard Global 200 Top 10 lyric videos. All other department task dispatch is paused until verified upload recovery.",
   "description": "OWNER DIRECTIVE — IMMEDIATE TOP 10 LOCAL + TOP 10 INTERNATIONAL VIDEO PRODUCTION AND RELEASE.\n\nGOAL: Produce and publish up to 20 DISTINCT, lawful, full-length landscape lyric videos for the current chart week: Top 10 Billboard Philippines Hot 100 and Top 10 Billboard Global 200. Re-verify each rank, title, artist, chart week and official source URL immediately before work. The current manifest has 20 chart slots but only 18 distinct artist/title pairs. Do not upload duplicates. Preserve both chart placements as metadata where one track appears in both charts, then research the next unreviewed ranks (11 onward) to replace duplicates and blocked entries until 20 distinct eligible tracks are found or the chart list is exhausted.\n\nEXECUTION: Work immediately; no smoke tests, placeholder videos, synthetic upload receipts or test releases. One active worker; process specialists sequentially. Rights Clearance must verify that all generated music, vocals, lyrics and artwork are genuinely original to KoalaTV or covered by explicit provider terms granting the intended YouTube use and monetization. Chart position and metadata are trend references only; do not use chart masters, compositions, lyrics, artist likenesses or album art. Record provider terms and generation provenance; block any uncertain or third-party material without permission.\n\nASSETS + RENDER: Create KoalaTV-original music and vocals only; chart entries are trend references, never a source of masters, compositions, lyrics or artwork. Each song must be a complete 2:30–4:00 original recording with full lyrics and vocal-aligned LRC/SRT. Require real provider/source provenance, rights evidence for any third-party generation service and checksums. Do not use oscillator WAVs, procedural beeps, loops, template lyrics or evenly spaced fake timestamps. Render each complete song as a separate 1920x1080 landscape 16:9 lyric video using the FFmpeg renderer (not Shorts), with visible © KoalaTV 2026 throughout, vocal-synchronized captions, a 1280x720 thumbnail, complete FFprobe/full-decode/audio-video QA and SHA-256 evidence. MP4 duration must match source audio within 0.20 seconds and be at least 150 seconds. Do not use the AI video generator as a music-rights workaround. Never render an entry until all required source assets and permissions are present.\n\nRELEASE: Publisher alone uploads to the verified KoalaTV channel after exact-file hash-bound reviews, all four required independent approvals, child-safety/privacy/Made-for-Kids settings, thumbnail, idempotency and channel identity gates pass. Verify the exact YouTube video ID and public visibility by read-back. Upload each lawful, fully approved video immediately when ready; do not wait for the other candidates. Report research, rights, assets, render, review, upload and public visibility separately per unique track. The task stays pending until the weekly quota is achieved or every available candidate is exhausted, with exact evidence and blockers recorded. No paid AI/API calls. If no genuine free audio/vocal generation provider is available, report NO_GENUINE_AUDIO_PROVIDER and stop without creating assets or videos.\n\nFULL-LENGTH NO-TEST HARD GATE (OWNER DIRECTIVE 2026-12-03): Each finished song and video must be a complete 2:30–4:00 release (minimum 150 seconds). Reject every 1:01/60-second render, short loop, placeholder, smoke test or demo. Producer must supply genuine original full-length audio and complete original lyrics; lyric_video_producer must prove full package; music_video_editor must render the entire source and provide FFprobe duration, stream-start/duration match within 0.20s, full-decode result, hashes and vocal-alignment evidence. LRC/SRT timing must come from actual vocals via forced alignment or documented human review, never evenly distributed placeholder timestamps. A successful task response without actual files and evidence is FAILED, not successful. If no genuine free music/vocal provider is available, report NO_GENUINE_AUDIO_PROVIDER and stop; do not substitute oscillators, one-minute instrumentals or test videos. Publisher remains disabled until all gates pass.\n\nUNIQUE SONG-SPECIFIC GIF HARD GATE: Every lyric video MUST have its own original animated GIF background whose scene and visual concept are specific to that song. Gemini must write a fresh prompt from verified track metadata; ComfyUI must render the actual GIF using the configured open model. Never use the previous Pillow gradient/orb generator, stock/generic abstract loops, reused files, or byte-identical GIFs. Every entry must have a unique path AND unique SHA-256 across the full slate; manifest validation rejects duplicates for both affected songs. Evidence must bind the exact track metadata, prompt, ComfyUI model, GIF path and hash. No configured free Gemini/ComfyUI backend means BLOCKED_NO_UNIQUE_GIF; do not render a lyric video with a substitute background.\n\nDISTORTION-FREE AUDIO + EXACT VOCAL-LYRIC SYNC HARD GATE (OWNER DIRECTIVE 2026-12-03): Before any render, decode and measure the complete source audio. Reject clipped samples, sample peak above -1.0 dBFS, RMS outside -28 to -7 dBFS, absolute DC offset above 0.01, or unexplained silence lasting 2.5 seconds or longer. Record measured metrics. Objective metrics alone cannot rule out audible distortion: require hash-bound human listening approval for the exact audio SHA-256, with reviewer, timestamp, notes, and explicit distortion_free=true and clipping_free=true. For lyrics, require one verified alignment record for EVERY LRC cue, exact matched lyric text, start/end times, and start offset no greater than 0.35 seconds. Forced alignment requires model ID and confidence >=0.80 on every cue; human-reviewed alignment requires reviewer, timestamp and notes. Evidence must bind the exact audio and LRC hashes. A generic VERIFIED flag, evenly spaced timestamps, missing cues, low confidence, distortion, clipping, or stale evidence must block render and release. Publisher stays disabled until every gate passes.\n\nOWNER SCOPE DIRECTIVE — 2026-12-03: THIS IS THE ONLY ACTIVE AI-AGENT TASK. Focus exclusively on repairing the weekly Top 10 music lyric-video production and YouTube upload pipeline. Work on both Philippines Top 10 and Billboard Global 200 Top 10 only. Keep every specialist, Gemini Monitor, Developer Repair, Account Manager, Publisher, Supervisor and Auditor attached to this task; no separate marketing, audience-growth, children’s animation, episode, or unrelated engineering tasks may run. Resolve actual production and publishing failures, preserve the existing no-test/no-smoke-test rule, and verify genuine YouTube API upload receipts plus public-visibility read-back. Do not declare the focus period complete from workflow success, agent text, upload attempts, or stale ledger entries. Resume other departments only after the owner’s stated resume condition is met.",
-  "status": "pending",
+  "status": "blocked_external",
   "cadence": "weekly",
   "created": "2026-11-29T00:00:00Z",
   "week_key": "2026-W49",
   "priority": "P0",
-  "started_at": "2026-12-03T07:41:37.200797Z",
+  "started_at": "2026-12-03T11:31:54.435470Z",
   "agent_statuses": {
     "music_chart_researcher": {
       "status": "successful",
@@ -65,49 +65,69 @@
       ]
     },
     "youtube_account_manager": {
-      "status": "failed",
-      "updated_at": "2026-12-03T07:42:16+00:00",
-      "log_path": "reports/agent_runs/task_4/20261203T074216781524Z_youtube_account_manager_failed.md",
-      "provider": null,
-      "model": null,
-      "repair_attempt": 1,
-      "error": "RuntimeError: Gemini Brain dispatch failed; weekly music execution is gated. UNAVAILABLE: live Gemini request failed. RuntimeError: rate limit or free-tier quota reached (HTTP 429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 43.238643267s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.H"
+      "status": "successful",
+      "updated_at": "2026-12-03T11:32:51+00:00",
+      "log_path": "reports/agent_runs/task_4/20261203T113251042789Z_youtube_account_manager_successful.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null,
+      "communication_message_ids": [
+        "c67dcc9e-44ed-40aa-9a98-3eb1c3216757",
+        "07057172-da30-4c69-b768-84d4a6784ee9",
+        "8744018f-206c-41fc-b52a-b4516876e79d",
+        "1daff848-f144-4645-a1dc-b0d5b36ec949"
+      ]
     },
     "youtube_publisher": {
-      "status": "failed",
-      "updated_at": "2026-12-03T07:42:17+00:00",
-      "log_path": "reports/agent_runs/task_4/20261203T074217054922Z_youtube_publisher_failed.md",
-      "provider": null,
-      "model": null,
-      "repair_attempt": 1,
-      "error": "RuntimeError: All configured providers failed:\ngemini: RuntimeError: rate limit or free-tier quota reached (HTTP 429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede\nResponsible-agent repair failed: RuntimeError: All configured providers failed:\ngemini: RuntimeError: rate limit or free-tier quota reached (HTTP 429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+      "status": "successful",
+      "updated_at": "2026-12-03T11:33:07+00:00",
+      "log_path": "reports/agent_runs/task_4/20261203T113307412394Z_youtube_publisher_successful.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null,
+      "communication_message_ids": [
+        "647e7c33-016e-46ae-8985-03d57cfd11f4",
+        "0c624084-cf75-4d77-84a3-3e9d6660d74d"
+      ]
     },
     "gemini_monitor": {
-      "status": "failed",
-      "updated_at": "2026-12-03T07:42:13+00:00",
-      "log_path": "reports/agent_runs/task_4/20261203T074213241789Z_gemini_monitor_failed.md",
-      "provider": null,
-      "model": null,
-      "repair_attempt": 1,
-      "error": "RuntimeError: All configured providers failed:\ngemini: RuntimeError: rate limit or free-tier quota reached (HTTP 429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede\nResponsible-agent repair failed: RuntimeError: All configured providers failed:\ngemini: RuntimeError: rate limit or free-tier quota reached (HTTP 429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+      "status": "successful",
+      "updated_at": "2026-12-03T11:32:15+00:00",
+      "log_path": "reports/agent_runs/task_4/20261203T113215638002Z_gemini_monitor_successful.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null,
+      "communication_message_ids": [
+        "81cbafec-c522-4cbf-ae3a-3642f79f5233",
+        "fef1020c-8853-4842-9c6b-400500d29ab9"
+      ]
     },
     "aion_developer_repair": {
-      "status": "failed",
-      "updated_at": "2026-12-03T07:42:15+00:00",
-      "log_path": "reports/agent_runs/task_4/20261203T074215191829Z_aion_developer_repair_failed.md",
-      "provider": null,
-      "model": null,
-      "repair_attempt": 1,
-      "error": "RuntimeError: Gemini Brain dispatch failed; weekly music execution is gated. UNAVAILABLE: live Gemini request failed. RuntimeError: rate limit or free-tier quota reached (HTTP 429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 44.828825389s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.H"
+      "status": "successful",
+      "updated_at": "2026-12-03T11:32:30+00:00",
+      "log_path": "reports/agent_runs/task_4/20261203T113230516000Z_aion_developer_repair_successful.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null,
+      "communication_message_ids": [
+        "8e82afa1-8b25-4410-bc0a-0440089d52bb",
+        "66b5bbbd-d0f6-414e-b754-b39b47f3e902",
+        "76712433-9041-4f5e-be72-295c53f9864c",
+        "9da57a2a-d176-4f67-b9e6-7118fa1617da"
+      ]
     },
     "task_supervisor": {
-      "status": "failed",
-      "updated_at": "2026-12-03T07:42:17+00:00",
-      "log_path": "reports/agent_runs/task_4/20261203T074217301445Z_task_supervisor_failed.md",
-      "provider": null,
-      "model": null,
-      "repair_attempt": 1,
-      "error": "RuntimeError: All configured providers failed:\ngemini: RuntimeError: rate limit or free-tier quota reached (HTTP 429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede\nResponsible-agent repair failed: RuntimeError: All configured providers failed:\ngemini: RuntimeError: rate limit or free-tier quota reached (HTTP 429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+      "status": "successful",
+      "updated_at": "2026-12-03T11:33:33+00:00",
+      "log_path": "reports/agent_runs/task_4/20261203T113333153568Z_task_supervisor_successful.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null
     },
     "task_completion_auditor": {
       "status": "successful",
@@ -119,13 +139,19 @@
       "error": null
     },
     "music_video_editor": {
-      "status": "failed",
-      "updated_at": "2026-12-03T07:42:07+00:00",
-      "log_path": "reports/agent_runs/task_4/20261203T074207471155Z_music_video_editor_failed.md",
-      "provider": null,
-      "model": null,
-      "repair_attempt": 1,
-      "error": "RuntimeError: All configured providers failed:\ngemini: RuntimeError: rate limit or free-tier quota reached (HTTP 429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede\nResponsible-agent repair failed: RuntimeError: All configured providers failed:\ngemini: RuntimeError: rate limit or free-tier quota reached (HTTP 429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+      "status": "successful",
+      "updated_at": "2026-12-03T11:32:01+00:00",
+      "log_path": "reports/agent_runs/task_4/20261203T113201748946Z_music_video_editor_successful.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null,
+      "communication_message_ids": [
+        "c8223dc0-9d5b-4286-b601-8b4d40d7177c",
+        "b31c050f-af4a-4bb8-ab6b-ef375475def9",
+        "9f57360c-8979-4c4a-86e7-cb0cdd737fee",
+        "d3b14639-95ab-49a1-92d2-216be79d0cfd"
+      ]
     },
     "music_producer": {
       "status": "successful",
@@ -142,15 +168,15 @@
       ]
     }
   },
-  "agent_cycle_complete": false,
-  "report": "reports/task_4_20261203T074217Z.md",
+  "agent_cycle_complete": true,
+  "report": "reports/task_4_20261203T113333Z.md",
   "previous_processed_at": "2026-11-30T19:38:19.656015Z",
   "previous_last_error": "Recovery continues: ranks 4–10 are now recorded from Billboard sources; rights/assets are not cleared. Continue the next unreviewed chart candidates and lawful fallback production.",
   "immediate_execution": true,
   "dispatch_requested_at": "2026-12-03T11:00:00+08:00",
   "last_attempt_at": "2026-12-01T18:49:01Z",
   "latest_report": "reports/task_4_global_top10_rights_holder_map_20261202.md",
-  "processed_at": "2026-12-03T07:42:17.309980Z",
+  "processed_at": "2026-12-03T11:33:33.154505Z",
   "chart_refresh_report": "reports/task_4_global_top10_refresh_20261202.md",
   "rights_leads_report": "reports/task_4_global_top10_rights_leads_20261202.md",
   "chart_verified_at": "2026-12-02",
@@ -159,18 +185,16 @@
     "owner": "KoalaTV channel owner / rights holders",
     "action": "Provide verifiable master-use, composition/synchronization and asset permissions; then supply actual audio, timed lyrics and artwork paths or approve independently verified original assets.",
     "reason": "Weekly release quota cannot pass: media files, independent rights proof and YouTube read-back receipts are not present.",
-    "recheck_at": "2026-12-03T13:26:00.465011+00:00",
-    "recheck_requested": true,
-    "set_at": "2026-12-02T13:26:00+00:00",
-    "recheck_requested_at": "2026-12-02T14:26:00Z",
-    "recheck_requested_by": "owner_directive"
+    "recheck_at": "2026-12-04T11:33:33.154738+00:00",
+    "recheck_requested": false,
+    "set_at": "2026-12-03T11:33:33+00:00"
   },
   "gemini_preflight": {
     "status": "passed",
     "provider": "gemini",
     "model": "gemini-3.5-flash-lite",
     "request_id": null,
-    "verified_at": "2026-12-03T07:41:37.813844Z"
+    "verified_at": "2026-12-03T11:31:55.041957Z"
   },
   "skill_usage": {
     "music_chart_researcher": {
@@ -246,7 +270,7 @@
         "requesting-code-review",
         "verification-before-completion"
       ],
-      "selected_at": "2026-12-03T07:41:37.838067Z"
+      "selected_at": "2026-12-03T11:31:55.053107Z"
     },
     "gemini_monitor": {
       "selected": [
@@ -261,7 +285,7 @@
         "requesting-code-review",
         "verification-before-completion"
       ],
-      "selected_at": "2026-12-03T07:41:37.841050Z"
+      "selected_at": "2026-12-03T11:31:55.056985Z"
     },
     "aion_developer_repair": {
       "selected": [
@@ -276,7 +300,7 @@
         "requesting-code-review",
         "verification-before-completion"
       ],
-      "selected_at": "2026-12-03T07:41:37.844093Z"
+      "selected_at": "2026-12-03T11:31:55.060921Z"
     },
     "youtube_account_manager": {
       "selected": [
@@ -291,7 +315,7 @@
         "requesting-code-review",
         "verification-before-completion"
       ],
-      "selected_at": "2026-12-03T07:41:37.847331Z"
+      "selected_at": "2026-12-03T11:31:55.064942Z"
     },
     "youtube_publisher": {
       "selected": [
@@ -306,7 +330,7 @@
         "requesting-code-review",
         "verification-before-completion"
       ],
-      "selected_at": "2026-12-03T07:41:37.850504Z"
+      "selected_at": "2026-12-03T11:31:55.068887Z"
     },
     "task_supervisor": {
       "selected": [
@@ -321,8 +345,8 @@
         "requesting-code-review",
         "verification-before-completion"
       ],
-      "selected_at": "2026-12-03T07:41:37.853734Z"
+      "selected_at": "2026-12-03T11:31:55.072734Z"
     }
   },
-  "last_error": "Agent handoff cycle incomplete; waiting for: music_video_editor, gemini_monitor, aion_developer_repair, youtube_account_manager, youtube_publisher, task_supervisor"
+  "last_error": "External production and rights evidence required; no release success claimed."
 }
