@@ -63,6 +63,7 @@ def generate_song_prompt(entry: dict, api_key: str) -> str:
         "territory": entry.get("territory"),
         "rank": entry.get("rank"),
         "chart_week": entry.get("chart_week"),
+        "official_chart_source": entry.get("source_url"),
         "verified_genre": entry.get("genre") or entry.get("verified_genre") or "unknown",
         "verified_mood": entry.get("mood") or entry.get("verified_mood") or "unknown",
         "verified_themes": entry.get("themes") or entry.get("verified_themes") or "unknown",
