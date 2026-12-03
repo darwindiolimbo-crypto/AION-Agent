@@ -94,7 +94,7 @@ Separate measured results, actions actually completed, proposed actions, and blo
             "assignment_key": f"weekly-music-top10-{week_key}",
             "department": "weekly_music",
             "assigned_agents": [
-                "music_chart_researcher", "music_rights_clearance", "lyric_video_producer",
+                "music_chart_researcher", "music_rights_clearance", "music_producer", "lyric_video_producer", "music_video_editor", "gemini_monitor", "aion_developer_repair", "youtube_account_manager", "youtube_publisher",
             ],
             "schedule": "Monday 08:30 Asia/Manila",
             "not_before": datetime(monday.year, monday.month, monday.day, 8, 30, tzinfo=TZ).isoformat(),
