@@ -90,3 +90,57 @@ def verify_episode_av(clips, final_video, report_path=None, tolerance=0.20):
     if report_path:
         Path(report_path).write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     return report
+
+
+def inspect_audio_quality(path):
+    """Measure decoded audio for clipping, unsafe peaks, silence and DC offset.
+
+    These objective checks cannot detect every perceptual artifact; the release
+    validator also requires a hash-bound human listening approval.
+    """
+    path = Path(path)
+    if not path.is_file() or path.stat().st_size <= 0:
+        raise AVSyncError(f"Missing or empty audio file: {path}")
+    _, stats = _run([
+        "ffmpeg", "-hide_banner", "-nostats", "-i", str(path),
+        "-map", "0:a:0", "-af", "astats=metadata=0:reset=0",
+        "-f", "null", "-",
+    ])
+    def metric(pattern, label):
+        match = re.search(pattern, stats, re.IGNORECASE)
+        if not match:
+            raise AVSyncError(f"{path.name}: could not measure {label}")
+        return float(match.group(1))
+    peak = metric(r"Peak level dB:\\s*(-?[0-9.]+)", "sample peak")
+    rms = metric(r"RMS level dB:\\s*(-?[0-9.]+)", "RMS level")
+    dc = abs(metric(r"DC offset:\\s*(-?[0-9.]+)", "DC offset"))
+    clipped_match = re.search(r"Number of clipped samples:\\s*(\\d+)", stats, re.IGNORECASE)
+    if not clipped_match:
+        raise AVSyncError(f"{path.name}: could not measure clipped sample count")
+    clipped = int(clipped_match.group(1))
+    if clipped:
+        raise AVSyncError(f"{path.name}: {clipped} clipped samples detected")
+    if peak > -1.0:
+        raise AVSyncError(f"{path.name}: peak {peak:.2f} dBFS is too close to digital full scale")
+    if rms < -28.0:
+        raise AVSyncError(f"{path.name}: RMS {rms:.2f} dBFS is too quiet")
+    if rms > -7.0:
+        raise AVSyncError(f"{path.name}: RMS {rms:.2f} dBFS is excessively hot")
+    if dc > 0.01:
+        raise AVSyncError(f"{path.name}: DC offset {dc:.4f} exceeds 0.01")
+    _, silence_log = _run([
+        "ffmpeg", "-hide_banner", "-nostats", "-i", str(path),
+        "-map", "0:a:0", "-af", "silencedetect=noise=-50dB:d=2.5",
+        "-f", "null", "-",
+    ])
+    long_silences = re.findall(r"silence_duration:\\s*([0-9.]+)", silence_log)
+    if any(float(value) >= 2.5 for value in long_silences):
+        raise AVSyncError(f"{path.name}: unexpected silence of at least 2.5 seconds detected")
+    return {
+        "sample_peak_dbfs": round(peak, 3),
+        "rms_dbfs": round(rms, 3),
+        "dc_offset": round(dc, 6),
+        "clipped_samples": clipped,
+        "long_silence_events": len(long_silences),
+        "status": "passed",
+    }
