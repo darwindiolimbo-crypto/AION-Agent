@@ -46,7 +46,9 @@ def listed_names(binary: str, option: str, flag_pattern: str) -> set[str]:
     for line in output.splitlines():
         columns = line.split()
         if len(columns) >= 2 and re.fullmatch(flag_pattern, columns[0]):
-            names.add(columns[1])
+            # FFmpeg demuxer/muxer listings expose comma-separated aliases
+            # (for example mov,mp4,m4a,...); normalize them individually.
+            names.update(part for part in columns[1].split(",") if part)
     return names
 
 
@@ -84,7 +86,7 @@ def main() -> int:
             if ffmpeg_version.split(".")[0] != ffprobe_version.split(".")[0]:
                 errors.append("ffmpeg and ffprobe major versions do not match")
             encoders = listed_names(ffmpeg, "-encoders", r"[A-Z.]{6}")
-            filters = listed_names(ffmpeg, "-filters", r"[A-Z.]{3}")
+            filters = listed_names(ffmpeg, "-filters", r"[A-Za-z.]{3}")
             demuxers = listed_names(ffmpeg, "-demuxers", r"D")
             muxers = listed_names(ffmpeg, "-muxers", r"E")
             missing = {
