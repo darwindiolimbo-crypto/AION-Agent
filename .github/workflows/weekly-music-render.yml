@@ -60,12 +60,12 @@ permissions:
 
 concurrency:
   group: aion-weekly-music-render
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   render-weekly-chart-videos:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 45
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
       AION_GEMINI_FREE_MODEL: gemini-2.5-flash
