@@ -1,6 +1,6 @@
 # KoalaTV Hourly Supervisor Audit
 
-- Checked: 2026-12-03T20:48:10.004325+08:00
+- Checked: 2026-12-04T00:49:47.184913+08:00
 - Timezone: Asia/Manila
 - Animation: legacy daily slot production retired; Episode 5 is the only active animation task.
 - Growth objective: genuine viewers, subscribers, likes, shares, watch time and returning audience
@@ -42,8 +42,8 @@
 - Current lifetime view counter: 5808
 - Estimated campaign views from counter delta: 41
 - Target: 15,000 genuine views
-- Elapsed days: 3; remaining days: 27
-- Remaining daily pace required: 554.0 views/day
+- Elapsed days: 4; remaining days: 26
+- Remaining daily pace required: 575.3 views/day
 - Note: campaign views are the change in the channel lifetime counter since the saved baseline; this is not a Studio campaign metric and can be affected by counter adjustments.
 ## Verified channel baseline
 
@@ -57,7 +57,7 @@
 
 - Channel-level Made-for-Kids: UNAVAILABLE
 - Public videos verified for promotion: 18
-- Koala and the Camper 🐨🏕️ | A Fun Camping Adventure! | Episode 6 | KoalaTV | https://www.youtube.com/watch?v=vsSdJ9O1KoQ | Made-for-Kids: True | Views: 5
+- Koala and the Camper 🐨🏕️ | A Fun Camping Adventure! | Episode 6 | KoalaTV | https://www.youtube.com/watch?v=vsSdJ9O1KoQ | Made-for-Kids: True | Views: 6
 - Koala and the Bees 🐨🐝 | A Cute Koala Adventure | Episode 5 | https://www.youtube.com/watch?v=HbWF5QV2Rhk | Made-for-Kids: True | Views: 6
 - The Missing Cookie! 🍪 Koko & Bubu's Great Detective Mystery | Episode 4 | https://www.youtube.com/watch?v=m3AfI71SmEI | Made-for-Kids: True | Views: 2
 - 🐨 MEET MY NEW BEST FRIEND! ❤️ | KoalaTV Episode 3 | The New Friend | https://www.youtube.com/watch?v=Wsx29GcDWBQ | Made-for-Kids: True | Views: 1
@@ -76,19 +76,19 @@
 
 ## Last 7 complete days of YouTube Analytics
 
-- Period: 2026-11-26 to 2026-12-02
+- Period: 2026-11-27 to 2026-12-03
 
 ### Period summary
-- views: 64, estimatedMinutesWatched: 22, averageViewDuration: 37, averageViewPercentage: 89.95, subscribersGained: 0, subscribersLost: 0, likes: 2, shares: 6, comments: 0
+- views: 57, estimatedMinutesWatched: 7, averageViewDuration: 13, averageViewPercentage: 47.3, subscribersGained: 0, subscribersLost: 0, likes: 2, shares: 6, comments: 0
 
 ### Daily unique viewers (do not sum these rows)
 - No rows returned or metric unavailable for this period.
 
 ### Subscribed vs unsubscribed activity
-- subscribedStatus: UNSUBSCRIBED, views: 64, estimatedMinutesWatched: 22, averageViewDuration: 37, averageViewPercentage: 89.95
+- subscribedStatus: UNSUBSCRIBED, views: 57, estimatedMinutesWatched: 7, averageViewDuration: 13, averageViewPercentage: 47.3
 
 ### Traffic sources
-- insightTrafficSourceType: YT_SEARCH, views: 42, estimatedMinutesWatched: 17
+- insightTrafficSourceType: YT_SEARCH, views: 35, estimatedMinutesWatched: 3
 - insightTrafficSourceType: YT_CHANNEL, views: 8, estimatedMinutesWatched: 2
 - insightTrafficSourceType: RELATED_VIDEO, views: 8, estimatedMinutesWatched: 0
 - insightTrafficSourceType: EXT_URL, views: 4, estimatedMinutesWatched: 1
@@ -101,14 +101,14 @@
 - insightTrafficSourceDetail: Google Search, views: 1, estimatedMinutesWatched: 0
 
 ### Shorts vs long-form vs other content types
-- creatorContentType: shorts, views: 43, engagedViews: 14, estimatedMinutesWatched: 3, averageViewDuration: 11
-- creatorContentType: videoOnDemand, views: 21, engagedViews: 21, estimatedMinutesWatched: 19, averageViewDuration: 54
+- creatorContentType: shorts, views: 37, engagedViews: 14, estimatedMinutesWatched: 3, averageViewDuration: 11
+- creatorContentType: videoOnDemand, views: 20, engagedViews: 20, estimatedMinutesWatched: 4, averageViewDuration: 13
 
 ### Analytics arithmetic sanity check
 - Status: inconsistent
-- Views: 64.0
-- Reported watch minutes: 22.0
-- Watch minutes implied by views × average duration: 39.47
+- Views: 57.0
+- Reported watch minutes: 7.0
+- Watch minutes implied by views × average duration: 12.35
 - Check: Reported watch time differs from views × average view duration by more than 25%; flag this period for verification before using it to rank experiments.
 
 ### Metric caveats
