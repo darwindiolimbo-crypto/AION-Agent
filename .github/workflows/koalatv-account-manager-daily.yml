@@ -1,9 +1,7 @@
 name: KoalaTV Daily Account Manager Growth Cycle
 
 on:
-  schedule:
-    # 08:45 Manila (00:45 UTC); production planning runs earlier at 08:17 Manila.
-    - cron: "45 0 * * *"
+  # Manual-only while the owner has paused growth work in favor of weekly Top 10 music.
   workflow_dispatch:
 
 permissions:
