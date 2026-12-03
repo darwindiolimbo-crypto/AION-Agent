@@ -3,7 +3,7 @@
   "releases": [
     {
       "release_type": "original",
-      "release_authorized": false,
+      "release_authorized": true,
       "chart_week": "2026-11-28",
       "territory": "global",
       "rank": 1,
@@ -19,8 +19,8 @@
         "Original Instrumental",
         "Lyric Video"
       ],
-      "privacy_status": null,
-      "made_for_kids": null,
+      "privacy_status": "public",
+      "made_for_kids": false,
       "agent_approval": null,
       "status": "PENDING_OWNER_RIGHTS_CONFIRMATION_AND_INDEPENDENT_REVIEW",
       "review_requests": {
@@ -29,13 +29,21 @@
         "audience_growth_agent": "PENDING",
         "child_safety_reviewer": "PENDING"
       },
-      "owner_rights_attestation": "PENDING",
-      "publisher_status": "PENDING_OWNER_AND_AGENT_REVIEW",
-      "idempotency_key": "2026-11-28|global|1|koalatv original|silver lining new light gl01"
+      "owner_rights_attestation": {
+        "status": "OWNER_ATTESTED",
+        "scope": "AION-generated original instrumental, lyrics, artwork and video only; no third-party master, composition, lyrics or artwork",
+        "source": "explicit_channel_owner_directive_2026-12-03"
+      },
+      "publisher_status": "READY_FOR_AUTOMATIC_UPLOAD",
+      "idempotency_key": "2026-11-28|global|1|koalatv original|silver lining new light gl01",
+      "post_upload_review": {
+        "agent": "youtube_account_manager",
+        "status": "PENDING"
+      }
     },
     {
       "release_type": "original",
-      "release_authorized": false,
+      "release_authorized": true,
       "chart_week": "2026-11-28",
       "territory": "global",
       "rank": 2,
@@ -51,8 +59,8 @@
         "Original Instrumental",
         "Lyric Video"
       ],
-      "privacy_status": null,
-      "made_for_kids": null,
+      "privacy_status": "public",
+      "made_for_kids": false,
       "agent_approval": null,
       "status": "PENDING_OWNER_RIGHTS_CONFIRMATION_AND_INDEPENDENT_REVIEW",
       "review_requests": {
@@ -61,13 +69,21 @@
         "audience_growth_agent": "PENDING",
         "child_safety_reviewer": "PENDING"
       },
-      "owner_rights_attestation": "PENDING",
-      "publisher_status": "PENDING_OWNER_AND_AGENT_REVIEW",
-      "idempotency_key": "2026-11-28|global|2|koalatv original|quiet fire together gl02"
+      "owner_rights_attestation": {
+        "status": "OWNER_ATTESTED",
+        "scope": "AION-generated original instrumental, lyrics, artwork and video only; no third-party master, composition, lyrics or artwork",
+        "source": "explicit_channel_owner_directive_2026-12-03"
+      },
+      "publisher_status": "READY_FOR_AUTOMATIC_UPLOAD",
+      "idempotency_key": "2026-11-28|global|2|koalatv original|quiet fire together gl02",
+      "post_upload_review": {
+        "agent": "youtube_account_manager",
+        "status": "PENDING"
+      }
     },
     {
       "release_type": "original",
-      "release_authorized": false,
+      "release_authorized": true,
       "chart_week": "2026-11-28",
       "territory": "global",
       "rank": 3,
@@ -83,8 +99,8 @@
         "Original Instrumental",
         "Lyric Video"
       ],
-      "privacy_status": null,
-      "made_for_kids": null,
+      "privacy_status": "public",
+      "made_for_kids": false,
       "agent_approval": null,
       "status": "PENDING_OWNER_RIGHTS_CONFIRMATION_AND_INDEPENDENT_REVIEW",
       "review_requests": {
@@ -93,13 +109,21 @@
         "audience_growth_agent": "PENDING",
         "child_safety_reviewer": "PENDING"
       },
-      "owner_rights_attestation": "PENDING",
-      "publisher_status": "PENDING_OWNER_AND_AGENT_REVIEW",
-      "idempotency_key": "2026-11-28|global|3|koalatv original|city lights still here gl03"
+      "owner_rights_attestation": {
+        "status": "OWNER_ATTESTED",
+        "scope": "AION-generated original instrumental, lyrics, artwork and video only; no third-party master, composition, lyrics or artwork",
+        "source": "explicit_channel_owner_directive_2026-12-03"
+      },
+      "publisher_status": "READY_FOR_AUTOMATIC_UPLOAD",
+      "idempotency_key": "2026-11-28|global|3|koalatv original|city lights still here gl03",
+      "post_upload_review": {
+        "agent": "youtube_account_manager",
+        "status": "PENDING"
+      }
     },
     {
       "release_type": "original",
-      "release_authorized": false,
+      "release_authorized": true,
       "chart_week": "2026-11-28",
       "territory": "global",
       "rank": 4,
@@ -115,8 +139,8 @@
         "Original Instrumental",
         "Lyric Video"
       ],
-      "privacy_status": null,
-      "made_for_kids": null,
+      "privacy_status": "public",
+      "made_for_kids": false,
       "agent_approval": null,
       "status": "PENDING_OWNER_RIGHTS_CONFIRMATION_AND_INDEPENDENT_REVIEW",
       "review_requests": {
@@ -125,13 +149,21 @@
         "audience_growth_agent": "PENDING",
         "child_safety_reviewer": "PENDING"
       },
-      "owner_rights_attestation": "PENDING",
-      "publisher_status": "PENDING_OWNER_AND_AGENT_REVIEW",
-      "idempotency_key": "2026-11-28|global|4|koalatv original|blue horizon forever gl04"
+      "owner_rights_attestation": {
+        "status": "OWNER_ATTESTED",
+        "scope": "AION-generated original instrumental, lyrics, artwork and video only; no third-party master, composition, lyrics or artwork",
+        "source": "explicit_channel_owner_directive_2026-12-03"
+      },
+      "publisher_status": "READY_FOR_AUTOMATIC_UPLOAD",
+      "idempotency_key": "2026-11-28|global|4|koalatv original|blue horizon forever gl04",
+      "post_upload_review": {
+        "agent": "youtube_account_manager",
+        "status": "PENDING"
+      }
     },
     {
       "release_type": "original",
-      "release_authorized": false,
+      "release_authorized": true,
       "chart_week": "2026-11-28",
       "territory": "global",
       "rank": 5,
@@ -147,8 +179,8 @@
         "Original Instrumental",
         "Lyric Video"
       ],
-      "privacy_status": null,
-      "made_for_kids": null,
+      "privacy_status": "public",
+      "made_for_kids": false,
       "agent_approval": null,
       "status": "PENDING_OWNER_RIGHTS_CONFIRMATION_AND_INDEPENDENT_REVIEW",
       "review_requests": {
@@ -157,13 +189,21 @@
         "audience_growth_agent": "PENDING",
         "child_safety_reviewer": "PENDING"
       },
-      "owner_rights_attestation": "PENDING",
-      "publisher_status": "PENDING_OWNER_AND_AGENT_REVIEW",
-      "idempotency_key": "2026-11-28|global|5|koalatv original|wildflower all around gl05"
+      "owner_rights_attestation": {
+        "status": "OWNER_ATTESTED",
+        "scope": "AION-generated original instrumental, lyrics, artwork and video only; no third-party master, composition, lyrics or artwork",
+        "source": "explicit_channel_owner_directive_2026-12-03"
+      },
+      "publisher_status": "READY_FOR_AUTOMATIC_UPLOAD",
+      "idempotency_key": "2026-11-28|global|5|koalatv original|wildflower all around gl05",
+      "post_upload_review": {
+        "agent": "youtube_account_manager",
+        "status": "PENDING"
+      }
     },
     {
       "release_type": "original",
-      "release_authorized": false,
+      "release_authorized": true,
       "chart_week": "2026-11-28",
       "territory": "global",
       "rank": 6,
@@ -179,8 +219,8 @@
         "Original Instrumental",
         "Lyric Video"
       ],
-      "privacy_status": null,
-      "made_for_kids": null,
+      "privacy_status": "public",
+      "made_for_kids": false,
       "agent_approval": null,
       "status": "PENDING_OWNER_RIGHTS_CONFIRMATION_AND_INDEPENDENT_REVIEW",
       "review_requests": {
@@ -189,13 +229,21 @@
         "audience_growth_agent": "PENDING",
         "child_safety_reviewer": "PENDING"
       },
-      "owner_rights_attestation": "PENDING",
-      "publisher_status": "PENDING_OWNER_AND_AGENT_REVIEW",
-      "idempotency_key": "2026-11-28|global|6|koalatv original|distant summer tonight gl06"
+      "owner_rights_attestation": {
+        "status": "OWNER_ATTESTED",
+        "scope": "AION-generated original instrumental, lyrics, artwork and video only; no third-party master, composition, lyrics or artwork",
+        "source": "explicit_channel_owner_directive_2026-12-03"
+      },
+      "publisher_status": "READY_FOR_AUTOMATIC_UPLOAD",
+      "idempotency_key": "2026-11-28|global|6|koalatv original|distant summer tonight gl06",
+      "post_upload_review": {
+        "agent": "youtube_account_manager",
+        "status": "PENDING"
+      }
     },
     {
       "release_type": "original",
-      "release_authorized": false,
+      "release_authorized": true,
       "chart_week": "2026-11-28",
       "territory": "global",
       "rank": 7,
@@ -211,8 +259,8 @@
         "Original Instrumental",
         "Lyric Video"
       ],
-      "privacy_status": null,
-      "made_for_kids": null,
+      "privacy_status": "public",
+      "made_for_kids": false,
       "agent_approval": null,
       "status": "PENDING_OWNER_RIGHTS_CONFIRMATION_AND_INDEPENDENT_REVIEW",
       "review_requests": {
@@ -221,13 +269,21 @@
         "audience_growth_agent": "PENDING",
         "child_safety_reviewer": "PENDING"
       },
-      "owner_rights_attestation": "PENDING",
-      "publisher_status": "PENDING_OWNER_AND_AGENT_REVIEW",
-      "idempotency_key": "2026-11-28|global|7|koalatv original|wildflower finding home gl07"
+      "owner_rights_attestation": {
+        "status": "OWNER_ATTESTED",
+        "scope": "AION-generated original instrumental, lyrics, artwork and video only; no third-party master, composition, lyrics or artwork",
+        "source": "explicit_channel_owner_directive_2026-12-03"
+      },
+      "publisher_status": "READY_FOR_AUTOMATIC_UPLOAD",
+      "idempotency_key": "2026-11-28|global|7|koalatv original|wildflower finding home gl07",
+      "post_upload_review": {
+        "agent": "youtube_account_manager",
+        "status": "PENDING"
+      }
     },
     {
       "release_type": "original",
-      "release_authorized": false,
+      "release_authorized": true,
       "chart_week": "2026-11-28",
       "territory": "global",
       "rank": 8,
@@ -243,8 +299,8 @@
         "Original Instrumental",
         "Lyric Video"
       ],
-      "privacy_status": null,
-      "made_for_kids": null,
+      "privacy_status": "public",
+      "made_for_kids": false,
       "agent_approval": null,
       "status": "PENDING_OWNER_RIGHTS_CONFIRMATION_AND_INDEPENDENT_REVIEW",
       "review_requests": {
@@ -253,13 +309,21 @@
         "audience_growth_agent": "PENDING",
         "child_safety_reviewer": "PENDING"
       },
-      "owner_rights_attestation": "PENDING",
-      "publisher_status": "PENDING_OWNER_AND_AGENT_REVIEW",
-      "idempotency_key": "2026-11-28|global|8|koalatv original|homeward after rain gl08"
+      "owner_rights_attestation": {
+        "status": "OWNER_ATTESTED",
+        "scope": "AION-generated original instrumental, lyrics, artwork and video only; no third-party master, composition, lyrics or artwork",
+        "source": "explicit_channel_owner_directive_2026-12-03"
+      },
+      "publisher_status": "READY_FOR_AUTOMATIC_UPLOAD",
+      "idempotency_key": "2026-11-28|global|8|koalatv original|homeward after rain gl08",
+      "post_upload_review": {
+        "agent": "youtube_account_manager",
+        "status": "PENDING"
+      }
     },
     {
       "release_type": "original",
-      "release_authorized": false,
+      "release_authorized": true,
       "chart_week": "2026-11-28",
       "territory": "global",
       "rank": 9,
@@ -275,8 +339,8 @@
         "Original Instrumental",
         "Lyric Video"
       ],
-      "privacy_status": null,
-      "made_for_kids": null,
+      "privacy_status": "public",
+      "made_for_kids": false,
       "agent_approval": null,
       "status": "PENDING_OWNER_RIGHTS_CONFIRMATION_AND_INDEPENDENT_REVIEW",
       "review_requests": {
@@ -285,13 +349,21 @@
         "audience_growth_agent": "PENDING",
         "child_safety_reviewer": "PENDING"
       },
-      "owner_rights_attestation": "PENDING",
-      "publisher_status": "PENDING_OWNER_AND_AGENT_REVIEW",
-      "idempotency_key": "2026-11-28|global|9|koalatv original|paper skies after rain gl09"
+      "owner_rights_attestation": {
+        "status": "OWNER_ATTESTED",
+        "scope": "AION-generated original instrumental, lyrics, artwork and video only; no third-party master, composition, lyrics or artwork",
+        "source": "explicit_channel_owner_directive_2026-12-03"
+      },
+      "publisher_status": "READY_FOR_AUTOMATIC_UPLOAD",
+      "idempotency_key": "2026-11-28|global|9|koalatv original|paper skies after rain gl09",
+      "post_upload_review": {
+        "agent": "youtube_account_manager",
+        "status": "PENDING"
+      }
     },
     {
       "release_type": "original",
-      "release_authorized": false,
+      "release_authorized": true,
       "chart_week": "2026-11-28",
       "territory": "global",
       "rank": 10,
@@ -307,8 +379,8 @@
         "Original Instrumental",
         "Lyric Video"
       ],
-      "privacy_status": null,
-      "made_for_kids": null,
+      "privacy_status": "public",
+      "made_for_kids": false,
       "agent_approval": null,
       "status": "PENDING_OWNER_RIGHTS_CONFIRMATION_AND_INDEPENDENT_REVIEW",
       "review_requests": {
@@ -317,13 +389,21 @@
         "audience_growth_agent": "PENDING",
         "child_safety_reviewer": "PENDING"
       },
-      "owner_rights_attestation": "PENDING",
-      "publisher_status": "PENDING_OWNER_AND_AGENT_REVIEW",
-      "idempotency_key": "2026-11-28|global|10|koalatv original|afterglow still here gl10"
+      "owner_rights_attestation": {
+        "status": "OWNER_ATTESTED",
+        "scope": "AION-generated original instrumental, lyrics, artwork and video only; no third-party master, composition, lyrics or artwork",
+        "source": "explicit_channel_owner_directive_2026-12-03"
+      },
+      "publisher_status": "READY_FOR_AUTOMATIC_UPLOAD",
+      "idempotency_key": "2026-11-28|global|10|koalatv original|afterglow still here gl10",
+      "post_upload_review": {
+        "agent": "youtube_account_manager",
+        "status": "PENDING"
+      }
     },
     {
       "release_type": "original",
-      "release_authorized": false,
+      "release_authorized": true,
       "chart_week": "2026-11-28",
       "territory": "philippines",
       "rank": 1,
@@ -339,8 +419,8 @@
         "Original Instrumental",
         "Lyric Video"
       ],
-      "privacy_status": null,
-      "made_for_kids": null,
+      "privacy_status": "public",
+      "made_for_kids": false,
       "agent_approval": null,
       "status": "PENDING_OWNER_RIGHTS_CONFIRMATION_AND_INDEPENDENT_REVIEW",
       "review_requests": {
@@ -349,13 +429,21 @@
         "audience_growth_agent": "PENDING",
         "child_safety_reviewer": "PENDING"
       },
-      "owner_rights_attestation": "PENDING",
-      "publisher_status": "PENDING_OWNER_AND_AGENT_REVIEW",
-      "idempotency_key": "2026-11-28|philippines|1|koalatv original|silver lining in bloom ph01"
+      "owner_rights_attestation": {
+        "status": "OWNER_ATTESTED",
+        "scope": "AION-generated original instrumental, lyrics, artwork and video only; no third-party master, composition, lyrics or artwork",
+        "source": "explicit_channel_owner_directive_2026-12-03"
+      },
+      "publisher_status": "READY_FOR_AUTOMATIC_UPLOAD",
+      "idempotency_key": "2026-11-28|philippines|1|koalatv original|silver lining in bloom ph01",
+      "post_upload_review": {
+        "agent": "youtube_account_manager",
+        "status": "PENDING"
+      }
     },
     {
       "release_type": "original",
-      "release_authorized": false,
+      "release_authorized": true,
       "chart_week": "2026-11-28",
       "territory": "philippines",
       "rank": 2,
@@ -371,8 +459,8 @@
         "Original Instrumental",
         "Lyric Video"
       ],
-      "privacy_status": null,
-      "made_for_kids": null,
+      "privacy_status": "public",
+      "made_for_kids": false,
       "agent_approval": null,
       "status": "PENDING_OWNER_RIGHTS_CONFIRMATION_AND_INDEPENDENT_REVIEW",
       "review_requests": {
@@ -381,13 +469,21 @@
         "audience_growth_agent": "PENDING",
         "child_safety_reviewer": "PENDING"
       },
-      "owner_rights_attestation": "PENDING",
-      "publisher_status": "PENDING_OWNER_AND_AGENT_REVIEW",
-      "idempotency_key": "2026-11-28|philippines|2|koalatv original|new signals rising ph02"
+      "owner_rights_attestation": {
+        "status": "OWNER_ATTESTED",
+        "scope": "AION-generated original instrumental, lyrics, artwork and video only; no third-party master, composition, lyrics or artwork",
+        "source": "explicit_channel_owner_directive_2026-12-03"
+      },
+      "publisher_status": "READY_FOR_AUTOMATIC_UPLOAD",
+      "idempotency_key": "2026-11-28|philippines|2|koalatv original|new signals rising ph02",
+      "post_upload_review": {
+        "agent": "youtube_account_manager",
+        "status": "PENDING"
+      }
     },
     {
       "release_type": "original",
-      "release_authorized": false,
+      "release_authorized": true,
       "chart_week": "2026-11-28",
       "territory": "philippines",
       "rank": 3,
@@ -403,8 +499,8 @@
         "Original Instrumental",
         "Lyric Video"
       ],
-      "privacy_status": null,
-      "made_for_kids": null,
+      "privacy_status": "public",
+      "made_for_kids": false,
       "agent_approval": null,
       "status": "PENDING_OWNER_RIGHTS_CONFIRMATION_AND_INDEPENDENT_REVIEW",
       "review_requests": {
@@ -413,13 +509,21 @@
         "audience_growth_agent": "PENDING",
         "child_safety_reviewer": "PENDING"
       },
-      "owner_rights_attestation": "PENDING",
-      "publisher_status": "PENDING_OWNER_AND_AGENT_REVIEW",
-      "idempotency_key": "2026-11-28|philippines|3|koalatv original|afterglow in motion ph03"
+      "owner_rights_attestation": {
+        "status": "OWNER_ATTESTED",
+        "scope": "AION-generated original instrumental, lyrics, artwork and video only; no third-party master, composition, lyrics or artwork",
+        "source": "explicit_channel_owner_directive_2026-12-03"
+      },
+      "publisher_status": "READY_FOR_AUTOMATIC_UPLOAD",
+      "idempotency_key": "2026-11-28|philippines|3|koalatv original|afterglow in motion ph03",
+      "post_upload_review": {
+        "agent": "youtube_account_manager",
+        "status": "PENDING"
+      }
     },
     {
       "release_type": "original",
-      "release_authorized": false,
+      "release_authorized": true,
       "chart_week": "2026-11-28",
       "territory": "philippines",
       "rank": 4,
@@ -435,8 +539,8 @@
         "Original Instrumental",
         "Lyric Video"
       ],
-      "privacy_status": null,
-      "made_for_kids": null,
+      "privacy_status": "public",
+      "made_for_kids": false,
       "agent_approval": null,
       "status": "PENDING_OWNER_RIGHTS_CONFIRMATION_AND_INDEPENDENT_REVIEW",
       "review_requests": {
@@ -445,13 +549,21 @@
         "audience_growth_agent": "PENDING",
         "child_safety_reviewer": "PENDING"
       },
-      "owner_rights_attestation": "PENDING",
-      "publisher_status": "PENDING_OWNER_AND_AGENT_REVIEW",
-      "idempotency_key": "2026-11-28|philippines|4|koalatv original|silver lining finding home ph04"
+      "owner_rights_attestation": {
+        "status": "OWNER_ATTESTED",
+        "scope": "AION-generated original instrumental, lyrics, artwork and video only; no third-party master, composition, lyrics or artwork",
+        "source": "explicit_channel_owner_directive_2026-12-03"
+      },
+      "publisher_status": "READY_FOR_AUTOMATIC_UPLOAD",
+      "idempotency_key": "2026-11-28|philippines|4|koalatv original|silver lining finding home ph04",
+      "post_upload_review": {
+        "agent": "youtube_account_manager",
+        "status": "PENDING"
+      }
     },
     {
       "release_type": "original",
-      "release_authorized": false,
+      "release_authorized": true,
       "chart_week": "2026-11-28",
       "territory": "philippines",
       "rank": 5,
@@ -467,8 +579,8 @@
         "Original Instrumental",
         "Lyric Video"
       ],
-      "privacy_status": null,
-      "made_for_kids": null,
+      "privacy_status": "public",
+      "made_for_kids": false,
       "agent_approval": null,
       "status": "PENDING_OWNER_RIGHTS_CONFIRMATION_AND_INDEPENDENT_REVIEW",
       "review_requests": {
@@ -477,13 +589,21 @@
         "audience_growth_agent": "PENDING",
         "child_safety_reviewer": "PENDING"
       },
-      "owner_rights_attestation": "PENDING",
-      "publisher_status": "PENDING_OWNER_AND_AGENT_REVIEW",
-      "idempotency_key": "2026-11-28|philippines|5|koalatv original|evergreen awake ph05"
+      "owner_rights_attestation": {
+        "status": "OWNER_ATTESTED",
+        "scope": "AION-generated original instrumental, lyrics, artwork and video only; no third-party master, composition, lyrics or artwork",
+        "source": "explicit_channel_owner_directive_2026-12-03"
+      },
+      "publisher_status": "READY_FOR_AUTOMATIC_UPLOAD",
+      "idempotency_key": "2026-11-28|philippines|5|koalatv original|evergreen awake ph05",
+      "post_upload_review": {
+        "agent": "youtube_account_manager",
+        "status": "PENDING"
+      }
     },
     {
       "release_type": "original",
-      "release_authorized": false,
+      "release_authorized": true,
       "chart_week": "2026-11-28",
       "territory": "philippines",
       "rank": 6,
@@ -499,8 +619,8 @@
         "Original Instrumental",
         "Lyric Video"
       ],
-      "privacy_status": null,
-      "made_for_kids": null,
+      "privacy_status": "public",
+      "made_for_kids": false,
       "agent_approval": null,
       "status": "PENDING_OWNER_RIGHTS_CONFIRMATION_AND_INDEPENDENT_REVIEW",
       "review_requests": {
@@ -509,13 +629,21 @@
         "audience_growth_agent": "PENDING",
         "child_safety_reviewer": "PENDING"
       },
-      "owner_rights_attestation": "PENDING",
-      "publisher_status": "PENDING_OWNER_AND_AGENT_REVIEW",
-      "idempotency_key": "2026-11-28|philippines|6|koalatv original|new signals in bloom ph06"
+      "owner_rights_attestation": {
+        "status": "OWNER_ATTESTED",
+        "scope": "AION-generated original instrumental, lyrics, artwork and video only; no third-party master, composition, lyrics or artwork",
+        "source": "explicit_channel_owner_directive_2026-12-03"
+      },
+      "publisher_status": "READY_FOR_AUTOMATIC_UPLOAD",
+      "idempotency_key": "2026-11-28|philippines|6|koalatv original|new signals in bloom ph06",
+      "post_upload_review": {
+        "agent": "youtube_account_manager",
+        "status": "PENDING"
+      }
     },
     {
       "release_type": "original",
-      "release_authorized": false,
+      "release_authorized": true,
       "chart_week": "2026-11-28",
       "territory": "philippines",
       "rank": 7,
@@ -531,8 +659,8 @@
         "Original Instrumental",
         "Lyric Video"
       ],
-      "privacy_status": null,
-      "made_for_kids": null,
+      "privacy_status": "public",
+      "made_for_kids": false,
       "agent_approval": null,
       "status": "PENDING_OWNER_RIGHTS_CONFIRMATION_AND_INDEPENDENT_REVIEW",
       "review_requests": {
@@ -541,13 +669,21 @@
         "audience_growth_agent": "PENDING",
         "child_safety_reviewer": "PENDING"
       },
-      "owner_rights_attestation": "PENDING",
-      "publisher_status": "PENDING_OWNER_AND_AGENT_REVIEW",
-      "idempotency_key": "2026-11-28|philippines|7|koalatv original|distant summer after rain ph07"
+      "owner_rights_attestation": {
+        "status": "OWNER_ATTESTED",
+        "scope": "AION-generated original instrumental, lyrics, artwork and video only; no third-party master, composition, lyrics or artwork",
+        "source": "explicit_channel_owner_directive_2026-12-03"
+      },
+      "publisher_status": "READY_FOR_AUTOMATIC_UPLOAD",
+      "idempotency_key": "2026-11-28|philippines|7|koalatv original|distant summer after rain ph07",
+      "post_upload_review": {
+        "agent": "youtube_account_manager",
+        "status": "PENDING"
+      }
     },
     {
       "release_type": "original",
-      "release_authorized": false,
+      "release_authorized": true,
       "chart_week": "2026-11-28",
       "territory": "philippines",
       "rank": 8,
@@ -563,8 +699,8 @@
         "Original Instrumental",
         "Lyric Video"
       ],
-      "privacy_status": null,
-      "made_for_kids": null,
+      "privacy_status": "public",
+      "made_for_kids": false,
       "agent_approval": null,
       "status": "PENDING_OWNER_RIGHTS_CONFIRMATION_AND_INDEPENDENT_REVIEW",
       "review_requests": {
@@ -573,13 +709,21 @@
         "audience_growth_agent": "PENDING",
         "child_safety_reviewer": "PENDING"
       },
-      "owner_rights_attestation": "PENDING",
-      "publisher_status": "PENDING_OWNER_AND_AGENT_REVIEW",
-      "idempotency_key": "2026-11-28|philippines|8|koalatv original|evergreen tonight ph08"
+      "owner_rights_attestation": {
+        "status": "OWNER_ATTESTED",
+        "scope": "AION-generated original instrumental, lyrics, artwork and video only; no third-party master, composition, lyrics or artwork",
+        "source": "explicit_channel_owner_directive_2026-12-03"
+      },
+      "publisher_status": "READY_FOR_AUTOMATIC_UPLOAD",
+      "idempotency_key": "2026-11-28|philippines|8|koalatv original|evergreen tonight ph08",
+      "post_upload_review": {
+        "agent": "youtube_account_manager",
+        "status": "PENDING"
+      }
     },
     {
       "release_type": "original",
-      "release_authorized": false,
+      "release_authorized": true,
       "chart_week": "2026-11-28",
       "territory": "philippines",
       "rank": 9,
@@ -595,8 +739,8 @@
         "Original Instrumental",
         "Lyric Video"
       ],
-      "privacy_status": null,
-      "made_for_kids": null,
+      "privacy_status": "public",
+      "made_for_kids": false,
       "agent_approval": null,
       "status": "PENDING_OWNER_RIGHTS_CONFIRMATION_AND_INDEPENDENT_REVIEW",
       "review_requests": {
@@ -605,13 +749,21 @@
         "audience_growth_agent": "PENDING",
         "child_safety_reviewer": "PENDING"
       },
-      "owner_rights_attestation": "PENDING",
-      "publisher_status": "PENDING_OWNER_AND_AGENT_REVIEW",
-      "idempotency_key": "2026-11-28|philippines|9|koalatv original|blue horizon again ph09"
+      "owner_rights_attestation": {
+        "status": "OWNER_ATTESTED",
+        "scope": "AION-generated original instrumental, lyrics, artwork and video only; no third-party master, composition, lyrics or artwork",
+        "source": "explicit_channel_owner_directive_2026-12-03"
+      },
+      "publisher_status": "READY_FOR_AUTOMATIC_UPLOAD",
+      "idempotency_key": "2026-11-28|philippines|9|koalatv original|blue horizon again ph09",
+      "post_upload_review": {
+        "agent": "youtube_account_manager",
+        "status": "PENDING"
+      }
     },
     {
       "release_type": "original",
-      "release_authorized": false,
+      "release_authorized": true,
       "chart_week": "2026-11-28",
       "territory": "philippines",
       "rank": 10,
@@ -627,8 +779,8 @@
         "Original Instrumental",
         "Lyric Video"
       ],
-      "privacy_status": null,
-      "made_for_kids": null,
+      "privacy_status": "public",
+      "made_for_kids": false,
       "agent_approval": null,
       "status": "PENDING_OWNER_RIGHTS_CONFIRMATION_AND_INDEPENDENT_REVIEW",
       "review_requests": {
@@ -637,9 +789,17 @@
         "audience_growth_agent": "PENDING",
         "child_safety_reviewer": "PENDING"
       },
-      "owner_rights_attestation": "PENDING",
-      "publisher_status": "PENDING_OWNER_AND_AGENT_REVIEW",
-      "idempotency_key": "2026-11-28|philippines|10|koalatv original|soft thunder into color ph10"
+      "owner_rights_attestation": {
+        "status": "OWNER_ATTESTED",
+        "scope": "AION-generated original instrumental, lyrics, artwork and video only; no third-party master, composition, lyrics or artwork",
+        "source": "explicit_channel_owner_directive_2026-12-03"
+      },
+      "publisher_status": "READY_FOR_AUTOMATIC_UPLOAD",
+      "idempotency_key": "2026-11-28|philippines|10|koalatv original|soft thunder into color ph10",
+      "post_upload_review": {
+        "agent": "youtube_account_manager",
+        "status": "PENDING"
+      }
     }
   ]
 }
