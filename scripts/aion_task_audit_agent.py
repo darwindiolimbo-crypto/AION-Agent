@@ -91,10 +91,18 @@ def main():
     tasks = read_json(TASKS_PATH, [])
     if not isinstance(tasks, list):
         raise ValueError("data/tasks.json must be a JSON list")
+    active_scope = read_json(ROOT / "data" / "active_task_scope.json", {})
+    allowed_departments = set(active_scope.get("active_departments", []))
+    allowed_task_ids = {int(value) for value in active_scope.get("allowed_task_ids", [])}
+    scope_lock = bool(active_scope.get("pause_all_other_departments", False))
 
+    # Audit only the active owner-authorized scope; paused department work is not sent to Gemini.
     # Include all active backlog tasks even when legacy entries lack created timestamps.
     selected = []
     for task in tasks:
+        task_id = int(task.get("id", 0) or 0)
+        if scope_lock and task_id not in allowed_task_ids and task.get("department") not in allowed_departments:
+            continue
         stamp = task.get("created") or task.get("updated") or task.get("processed_at") or task.get("started_at")
         in_window = False
         if stamp:
