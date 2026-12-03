@@ -562,13 +562,23 @@ def render_entry(entry, out_dir):
         "-movflags", "+faststart", str(video)
     ])
     av_report = inspect_av(video, tolerance=0.20)
-    audio_quality_report = inspect_audio_quality(audio)
+    # Validate both the source master and the actual AAC audio decoded from the
+    # finished MP4. Source-only checks cannot detect encoder/normalizer artifacts.
+    source_audio_quality_report = inspect_audio_quality(audio)
+    rendered_audio_quality_report = inspect_audio_quality(video)
     probe = json.loads(_run([
         "ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(video)
     ]))
     video_stream = next(s for s in probe["streams"] if s.get("codec_type") == "video")
+    audio_stream = next(s for s in probe["streams"] if s.get("codec_type") == "audio")
     if (int(video_stream.get("width", 0)), int(video_stream.get("height", 0))) != (1920, 1080):
         raise RuntimeError("Rendered MP4 is not 1920x1080 landscape.")
+    if video_stream.get("codec_name") != "h264" or audio_stream.get("codec_name") != "aac":
+        raise RuntimeError("Rendered MP4 must contain H.264 video and AAC audio.")
+    from fractions import Fraction
+    frame_rate = Fraction(str(video_stream.get("avg_frame_rate", "0/1")))
+    if frame_rate != 30:
+        raise RuntimeError(f"Rendered MP4 frame rate is {frame_rate}, expected exactly 30 fps.")
     rendered_duration = float(probe["format"]["duration"])
     if abs(rendered_duration - duration) > 0.20:
         raise RuntimeError(
@@ -598,7 +608,7 @@ def render_entry(entry, out_dir):
         "artwork_path": entry.get("artwork_file"), "artwork_sha256": entry.get("original_media_generation", {}).get("artwork_sha256"),
         "width": 1920, "height": 1080, "fps": 30,
         "duration_seconds": round(float(probe["format"]["duration"]), 3),
-        "av_sync": av_report, "audio_quality": audio_quality_report, "lyric_cues": len(rows),
+        "av_sync": av_report, "source_audio_quality": source_audio_quality_report, "rendered_audio_quality": rendered_audio_quality_report, "lyric_cues": len(rows),
         "visual_method": f"song-specific {entry['background_generation']['provider']}-generated animated GIF loop with timed lyric overlays",
         "watermark": "© KoalaTV 2026",
         "publisher_approval": "NOT_CREATED: independent hash-bound reviews are still required",
