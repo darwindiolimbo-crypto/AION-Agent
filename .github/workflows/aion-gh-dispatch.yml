@@ -1,0 +1,89 @@
+name: AION GH CLI Task Dispatcher
+
+on:
+  workflow_dispatch:
+    inputs:
+      task_ids:
+        description: "Comma-separated AION task IDs to process (for example: 4)"
+        required: false
+        type: string
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: aion-gh-task-dispatch
+  cancel-in-progress: false
+
+jobs:
+  dispatch-and-monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Validate GitHub CLI and task selection
+        env:
+          TASK_IDS: ${{ inputs.task_ids }}
+        run: |
+          set -euo pipefail
+          gh --version
+          if [[ -n "${TASK_IDS//[[:space:]]/}" ]] && [[ ! "$TASK_IDS" =~ ^[0-9]+(,[[:space:]]*[0-9]+)*$ ]]; then
+            echo "::error::task_ids must be comma-separated numeric task IDs."
+            exit 2
+          fi
+
+      - name: Dispatch AION Cloud Worker with gh
+        id: dispatch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TASK_IDS: ${{ inputs.task_ids }}
+          DISPATCHED_AT: ${{ github.run_started_at }}
+        run: |
+          set -euo pipefail
+          args=(workflow run aion-cloud-worker.yml --ref main)
+          if [[ -n "${TASK_IDS//[[:space:]]/}" ]]; then
+            args+=(--field "task_ids=$TASK_IDS")
+          fi
+          gh "${args[@]}"
+          echo "Dispatched AION Cloud Worker through GitHub CLI."
+
+      - name: Find dispatched worker run
+        id: find-run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TASK_IDS: ${{ inputs.task_ids }}
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 30); do
+            runs="$(gh run list --workflow aion-cloud-worker.yml --event workflow_dispatch --branch main --limit 20 --json databaseId,status,createdAt,headSha)"
+            run_id="$(jq -r --arg sha "$GITHUB_SHA" '
+              [.[] | select(.headSha == $sha) | select(.status != "completed")]
+              | sort_by(.createdAt) | last | .databaseId // empty
+            ' <<< "$runs")"
+            if [[ -n "$run_id" ]]; then
+              echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
+              echo "Monitoring AION Cloud Worker run $run_id."
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "::error::gh dispatched the worker, but its run ID was not visible in the Actions API."
+          gh run list --workflow aion-cloud-worker.yml --event workflow_dispatch --branch main --limit 10
+          exit 1
+
+      - name: Wait for AION Cloud Worker result
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          WORKER_RUN_ID: ${{ steps.find-run.outputs.run_id }}
+        run: |
+          set -euo pipefail
+          gh run watch "$WORKER_RUN_ID" --exit-status
