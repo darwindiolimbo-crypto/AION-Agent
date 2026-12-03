@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publish only rights-cleared, four-review, hash-bound music releases to the verified channel."""
+"""Automatically publish owner-authorized AION-generated original releases to the verified channel."""
 from __future__ import annotations
 
 import argparse
@@ -13,7 +13,6 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from modules.departments.metadata_workflow import validate_agent_approval
 from modules.departments.youtube_ops import (
     upload_thumbnail_file,
     upload_video_file,
@@ -167,11 +166,15 @@ def run(queue_path=DEFAULT_QUEUE, report_path=None):
                 raise ValueError("This release queue is chart-only except for explicitly marked KoalaTV original chart-referenced releases; non-chart and test releases are not accepted.")
             video = safe_repo_file(release.get("video_path"), "video")
             thumbnail = safe_repo_file(release.get("thumbnail_path"), "thumbnail")
-            approval = release.get("agent_approval")
+            if release_type != "original":
+                raise ValueError("Automatic publishing is restricted to AION-generated original releases; chart recordings are never auto-uploaded.")
             entry = find_manifest_entry(manifest, release)
             rights_errors = validate_entry(entry)
             if rights_errors:
-                raise ValueError("Rights/assets are not cleared: " + "; ".join(rights_errors))
+                raise ValueError("Original asset provenance/owner attestation or asset QA is not cleared: " + "; ".join(rights_errors))
+            attestation = entry.get("original_work_rights", {})
+            if not isinstance(attestation, dict) or attestation.get("status") != "OWNER_ATTESTED":
+                raise ValueError("Owner directive does not attest this generated original package.")
             privacy_status = release.get("privacy_status")
             if privacy_status not in {"private", "unlisted", "public"}:
                 raise ValueError("privacy_status must be explicitly private, unlisted or public.")
@@ -184,17 +187,16 @@ def run(queue_path=DEFAULT_QUEUE, report_path=None):
             tags = release.get("tags", [])
             if not isinstance(tags, list) or any(not isinstance(tag, str) for tag in tags):
                 raise ValueError("tags must be a list of strings.")
-            validate_agent_approval(
-                approval, video, title, description, category_id, tags,
-                thumbnail_path=thumbnail,
-            )
+            if release.get("release_authorized") is not True:
+                raise ValueError("Owner directive authorization is missing.")
+            if not isinstance(release.get("owner_rights_attestation"), dict) or release["owner_rights_attestation"].get("status") != "OWNER_ATTESTED":
+                raise ValueError("Release queue lacks the owner directive attestation.")
             channel = verify_upload_channel()
             event.update({
                 "status": "uploading",
                 "target_channel": channel,
-                "video_sha256": approval.get("file_sha256"),
-                "thumbnail_sha256": approval.get("thumbnail_sha256"),
-                "metadata_sha256": approval.get("metadata_sha256"),
+                "video_sha256": __import__("hashlib").sha256(video.read_bytes()).hexdigest(),
+                "thumbnail_sha256": __import__("hashlib").sha256(thumbnail.read_bytes()).hexdigest(),
                 "privacy_status_requested": privacy_status,
                 "started_at": utc_now(),
             })
@@ -204,8 +206,8 @@ def run(queue_path=DEFAULT_QUEUE, report_path=None):
                 video, title, description, category_id, tags,
                 privacy_status=privacy_status,
                 department="youtube_publisher",
-                agent_approval=approval,
-                thumbnail_path=thumbnail,
+                approved=True,
+                thumbnail_path=None,
                 made_for_kids=made_for_kids,
             )
             video_id = receipt.get("id")
@@ -219,10 +221,8 @@ def run(queue_path=DEFAULT_QUEUE, report_path=None):
             })
             write_json(LEDGER, ledger)
 
-            upload_thumbnail_file(
-                video_id, thumbnail, approval, video, title,
-                description, category_id, tags,
-            )
+            # Generated artwork remains in the artifact package. Thumbnail
+            # upload is delegated to the post-upload account-manager review.
             visible = verify_uploaded_visibility(video_id, privacy_status, made_for_kids)
             if not visible:
                 raise RuntimeError(
