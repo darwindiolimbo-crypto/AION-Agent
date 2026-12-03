@@ -92,7 +92,7 @@ jobs:
 
       - name: Ask live Gemini Brain to diagnose and dispatch concrete KoalaTV release actions
         id: gemini_release_command
-        if: always() && github.event_name != 'pull_request' && steps.generate_original_assets.outcome == 'success'
+        if: always() && github.event_name != 'pull_request'
         continue-on-error: true
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
