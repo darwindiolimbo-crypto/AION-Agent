@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -14,6 +15,12 @@ if str(ROOT) not in sys.path:
 
 from modules.communication.store import send_message
 from modules.communication.gemini import process_gemini_request
+
+AGENT_ALLOWLIST = {
+    "music_chart_researcher", "music_rights_clearance", "lyric_video_producer",
+    "aion_developer_repair", "youtube_publisher", "youtube_account_manager",
+    "gemini_monitor", "task_supervisor",
+}
 
 EVIDENCE_FILES = (
     "production/music_lyric_videos/weekly_manifest.json",
@@ -91,6 +98,41 @@ HARD RULES
         idempotency_key="koalatv-gemini-release-" + str(args.task_id) + "-" + str(os.getenv("GITHUB_RUN_ID", "manual")),
     )
     result = process_gemini_request(message["message_id"])
+    dispatch_receipts = []
+    if result.get("status") == "answered":
+        answer = str(result.get("response", ""))
+        matches = list(re.finditer(r"(?m)^GEMINI_DISPATCH_TO:\\s*([A-Za-z0-9_]+)\\s*$", answer))
+        for index, match in enumerate(matches):
+            agent_id = match.group(1)
+            if agent_id not in AGENT_ALLOWLIST:
+                dispatch_receipts.append({"agent": agent_id, "status": "REJECTED_NOT_ALLOWLISTED"})
+                continue
+            end = matches[index + 1].start() if index + 1 < len(matches) else len(answer)
+            instruction = answer[match.end():end].strip()
+            action_match = re.search(r"(?im)^ACTION:\\s*(.+)", instruction)
+            if not action_match:
+                dispatch_receipts.append({"agent": agent_id, "status": "REJECTED_MISSING_ACTION"})
+                continue
+            action = action_match.group(1).strip()
+            if not action or len(action) > 3000:
+                dispatch_receipts.append({"agent": agent_id, "status": "REJECTED_INVALID_ACTION"})
+                continue
+            dispatched = send_message(
+                sender="gemini", recipient=agent_id, task_id=args.task_id,
+                message_type="gemini_dispatch",
+                subject="Gemini Brain: KoalaTV release recovery action",
+                body=("GEMINI DIRECTIVE — execute this bounded action, inspect current state first, "
+                      "preserve data, and return evidence plus exact status. Do not claim completion "
+                      "without a verified artifact.\\n\\n" + action),
+                correlation_id="koalatv-gemini-release-" + str(args.task_id),
+                idempotency_key="koalatv-gemini-release-" + str(args.task_id) + "-" +
+                                str(os.getenv("GITHUB_RUN_ID", "manual")) + "-" + agent_id,
+                metadata={"source": "live_gemini_response",
+                          "gemini_response_message_id": result.get("response_message_id")},
+            )
+            dispatch_receipts.append({"agent": agent_id, "status": "QUEUED",
+                                      "message_id": dispatched.get("message_id")})
+    result["dispatch_receipts"] = dispatch_receipts
     result["request_message_id"] = message["message_id"]
     result["task_id"] = args.task_id
     result["evidence_files"] = list(EVIDENCE_FILES)
