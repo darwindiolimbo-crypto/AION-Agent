@@ -1,7 +1,7 @@
 {
   "id": 3,
   "description": "Design and implement a safe cloud-backed AION operating system using GitHub Actions, free-first AI routing, independent review, and verified task reporting. Do not claim always-on uptime from scheduled Actions.",
-  "status": "approved",
+  "status": "blocked",
   "processed_at": "2026-11-29T01:16:16.275083Z",
   "report": "reports/task_3_20261129T011616Z.md",
   "human_review": {
@@ -10,5 +10,10 @@
     "note": "Reviewed in AION Workplace",
     "reviewed_by": "kupal",
     "reviewed_at": "2026-11-30T06:13:47+00:00"
-  }
+  },
+  "paused_previous_status": "approved",
+  "paused_by_owner_directive": "2026-12-03: weekly Top 10 music lyric-video pipeline is the sole active department until upload repair is verified.",
+  "blocked_reason": "PAUSED_BY_OWNER_SCOPE: no non-Top-10 AI-agent work may dispatch until the weekly Top 10 music upload pipeline is repaired and verified.",
+  "resume_condition": "Owner confirms the Top 10 upload pipeline is repaired, with genuine YouTube API upload receipts and public-visibility read-back for the intended releases.",
+  "agent_cycle_complete": false
 }
