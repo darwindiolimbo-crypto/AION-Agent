@@ -11,7 +11,15 @@ class AVSyncError(RuntimeError):
 
 
 def _run(args):
-    result = subprocess.run(args, check=True, capture_output=True, text=True)
+    try:
+        result = subprocess.run(args, check=True, capture_output=True, text=True)
+    except subprocess.CalledProcessError as exc:
+        detail = (exc.stderr or exc.stdout or "").strip()
+        command = Path(args[0]).name if args else "media tool"
+        excerpt = detail[-800:] if detail else "no diagnostic output"
+        raise AVSyncError(
+            f"{command} inspection failed (exit {exc.returncode}): {excerpt}"
+        ) from exc
     return result.stdout, result.stderr
 
 
