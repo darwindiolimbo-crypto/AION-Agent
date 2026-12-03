@@ -2,7 +2,7 @@
   "id": 35,
   "department": "production_quality",
   "priority": "P0",
-  "status": "review_required",
+  "status": "blocked",
   "created": "2026-11-29T09:03:00Z",
   "assigned_agents": [
     "brain_memory",
@@ -192,7 +192,11 @@
     }
   },
   "started_at": "2026-12-01T20:50:53.567831Z",
-  "agent_cycle_complete": true,
+  "agent_cycle_complete": false,
   "processed_at": "2026-12-01T20:51:27.825303Z",
-  "report": "reports/task_35_20261201T205127Z.md"
+  "report": "reports/task_35_20261201T205127Z.md",
+  "paused_previous_status": "review_required",
+  "paused_by_owner_directive": "2026-12-03: weekly Top 10 music lyric-video pipeline is the sole active department until upload repair is verified.",
+  "blocked_reason": "PAUSED_BY_OWNER_SCOPE: no non-Top-10 AI-agent work may dispatch until the weekly Top 10 music upload pipeline is repaired and verified.",
+  "resume_condition": "Owner confirms the Top 10 upload pipeline is repaired, with genuine YouTube API upload receipts and public-visibility read-back for the intended releases."
 }
