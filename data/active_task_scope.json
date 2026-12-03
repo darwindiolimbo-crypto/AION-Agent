@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "mode": "single_department_focus",
+  "active_departments": [
+    "weekly_music"
+  ],
+  "allowed_task_ids": [
+    4
+  ],
+  "pause_all_other_departments": true,
+  "owner_directive": "Until the KoalaTV weekly Top 10 lyric-video upload pipeline is repaired and verified, all AION AI-agent task dispatch is restricted to weekly_music: Philippines Top 10 + Billboard Global 200 Top 10 lyric-video production and verified YouTube publishing.",
+  "resume_condition": "Owner confirms the Top 10 upload pipeline is repaired, with genuine YouTube API upload receipts and public-visibility read-back for the intended releases.",
+  "rules": [
+    "No Children’s Animation, episode production, marketing, audience-growth, general YouTube growth, unrelated engineering, or other department task dispatch.",
+    "youtube_account_manager and youtube_publisher may work only as specialists assigned within the weekly_music Top 10 task.",
+    "Engineering and Gemini monitoring work is allowed only when directly required to repair or verify the weekly Top 10 production/upload pipeline and must be attached to that task.",
+    "Do not create, render, or upload test/demo/smoke-test media.",
+    "Keep FFmpeg exclusive to weekly Top 10 music lyric-video rendering.",
+    "Preserve existing task records, reports, uploads, local/runtime data, and uncommitted work."
+  ]
+}
