@@ -16,7 +16,7 @@
   ],
   "schedule": "SOLE ACTIVE AION TASK — immediately repair, produce and publish the weekly Philippines Top 10 + Billboard Global 200 Top 10 lyric videos. All other department task dispatch is paused until verified upload recovery.",
   "description": "OWNER DIRECTIVE — IMMEDIATE TOP 10 LOCAL + TOP 10 INTERNATIONAL VIDEO PRODUCTION AND RELEASE.\n\nGOAL: Produce and publish up to 20 DISTINCT, lawful, full-length landscape lyric videos for the current chart week: Top 10 Billboard Philippines Hot 100 and Top 10 Billboard Global 200. Re-verify each rank, title, artist, chart week and official source URL immediately before work. The current manifest has 20 chart slots but only 18 distinct artist/title pairs. Do not upload duplicates. Preserve both chart placements as metadata where one track appears in both charts, then research the next unreviewed ranks (11 onward) to replace duplicates and blocked entries until 20 distinct eligible tracks are found or the chart list is exhausted.\n\nEXECUTION: Work immediately; no smoke tests, placeholder videos, synthetic upload receipts or test releases. One active worker; process specialists sequentially. Rights Clearance must verify that all generated music, vocals, lyrics and artwork are genuinely original to KoalaTV or covered by explicit provider terms granting the intended YouTube use and monetization. Chart position and metadata are trend references only; do not use chart masters, compositions, lyrics, artist likenesses or album art. Record provider terms and generation provenance; block any uncertain or third-party material without permission.\n\nASSETS + RENDER: Create KoalaTV-original music and vocals only; chart entries are trend references, never a source of masters, compositions, lyrics or artwork. Each song must be a complete 2:30–4:00 original recording with full lyrics and vocal-aligned LRC/SRT. Require real provider/source provenance, rights evidence for any third-party generation service and checksums. Do not use oscillator WAVs, procedural beeps, loops, template lyrics or evenly spaced fake timestamps. Render each complete song as a separate 1920x1080 landscape 16:9 lyric video using the FFmpeg renderer (not Shorts), with visible © KoalaTV 2026 throughout, vocal-synchronized captions, a 1280x720 thumbnail, complete FFprobe/full-decode/audio-video QA and SHA-256 evidence. MP4 duration must match source audio within 0.20 seconds and be at least 150 seconds. Do not use the AI video generator as a music-rights workaround. Never render an entry until all required source assets and permissions are present.\n\nRELEASE: Publisher alone uploads to the verified KoalaTV channel after exact-file hash-bound reviews, all four required independent approvals, child-safety/privacy/Made-for-Kids settings, thumbnail, idempotency and channel identity gates pass. Verify the exact YouTube video ID and public visibility by read-back. Upload each lawful, fully approved video immediately when ready; do not wait for the other candidates. Report research, rights, assets, render, review, upload and public visibility separately per unique track. The task stays pending until the weekly quota is achieved or every available candidate is exhausted, with exact evidence and blockers recorded. No paid AI/API calls. If no genuine free audio/vocal generation provider is available, report NO_GENUINE_AUDIO_PROVIDER and stop without creating assets or videos.\n\nFULL-LENGTH NO-TEST HARD GATE (OWNER DIRECTIVE 2026-12-03): Each finished song and video must be a complete 2:30–4:00 release (minimum 150 seconds). Reject every 1:01/60-second render, short loop, placeholder, smoke test or demo. Producer must supply genuine original full-length audio and complete original lyrics; lyric_video_producer must prove full package; music_video_editor must render the entire source and provide FFprobe duration, stream-start/duration match within 0.20s, full-decode result, hashes and vocal-alignment evidence. LRC/SRT timing must come from actual vocals via forced alignment or documented human review, never evenly distributed placeholder timestamps. A successful task response without actual files and evidence is FAILED, not successful. If no genuine free music/vocal provider is available, report NO_GENUINE_AUDIO_PROVIDER and stop; do not substitute oscillators, one-minute instrumentals or test videos. Publisher remains disabled until all gates pass.\n\nUNIQUE SONG-SPECIFIC GIF HARD GATE: Every lyric video MUST have its own original animated GIF background whose scene and visual concept are specific to that song. Gemini must write a fresh prompt from verified track metadata; ComfyUI must render the actual GIF using the configured open model. Never use the previous Pillow gradient/orb generator, stock/generic abstract loops, reused files, or byte-identical GIFs. Every entry must have a unique path AND unique SHA-256 across the full slate; manifest validation rejects duplicates for both affected songs. Evidence must bind the exact track metadata, prompt, ComfyUI model, GIF path and hash. No configured free Gemini/ComfyUI backend means BLOCKED_NO_UNIQUE_GIF; do not render a lyric video with a substitute background.\n\nDISTORTION-FREE AUDIO + EXACT VOCAL-LYRIC SYNC HARD GATE (OWNER DIRECTIVE 2026-12-03): Before any render, decode and measure the complete source audio. Reject clipped samples, sample peak above -1.0 dBFS, RMS outside -28 to -7 dBFS, absolute DC offset above 0.01, or unexplained silence lasting 2.5 seconds or longer. Record measured metrics. Objective metrics alone cannot rule out audible distortion: require hash-bound human listening approval for the exact audio SHA-256, with reviewer, timestamp, notes, and explicit distortion_free=true and clipping_free=true. For lyrics, require one verified alignment record for EVERY LRC cue, exact matched lyric text, start/end times, and start offset no greater than 0.35 seconds. Forced alignment requires model ID and confidence >=0.80 on every cue; human-reviewed alignment requires reviewer, timestamp and notes. Evidence must bind the exact audio and LRC hashes. A generic VERIFIED flag, evenly spaced timestamps, missing cues, low confidence, distortion, clipping, or stale evidence must block render and release. Publisher stays disabled until every gate passes.\n\nOWNER SCOPE DIRECTIVE — 2026-12-03: THIS IS THE ONLY ACTIVE AI-AGENT TASK. Focus exclusively on repairing the weekly Top 10 music lyric-video production and YouTube upload pipeline. Work on both Philippines Top 10 and Billboard Global 200 Top 10 only. Keep every specialist, Gemini Monitor, Developer Repair, Account Manager, Publisher, Supervisor and Auditor attached to this task; no separate marketing, audience-growth, children’s animation, episode, or unrelated engineering tasks may run. Resolve actual production and publishing failures, preserve the existing no-test/no-smoke-test rule, and verify genuine YouTube API upload receipts plus public-visibility read-back. Do not declare the focus period complete from workflow success, agent text, upload attempts, or stale ledger entries. Resume other departments only after the owner’s stated resume condition is met.",
-  "status": "blocked_external",
+  "status": "pending",
   "cadence": "weekly",
   "created": "2026-11-29T00:00:00Z",
   "week_key": "2026-W49",
@@ -24,93 +24,121 @@
   "started_at": "2026-12-02T13:25:54.613287Z",
   "agent_statuses": {
     "music_chart_researcher": {
-      "status": "successful",
-      "updated_at": "2026-12-02T07:20:36+00:00",
+      "status": "pending",
+      "updated_at": "2026-12-03T03:00:00Z",
       "log_path": "reports/agent_runs/task_4/20261202T072036950498Z_music_chart_researcher_successful.md",
       "provider": "gemini",
       "model": "gemini-3.5-flash-lite",
       "repair_attempt": 0,
-      "error": null
+      "error": null,
+      "previous_status": "successful",
+      "next_action": "Resume only the weekly Philippines + Billboard Global Top 10 lyric-video pipeline; produce verifiable output and evidence for this specialist role."
     },
     "music_rights_clearance": {
-      "status": "successful",
-      "updated_at": "2026-12-02T07:20:41+00:00",
+      "status": "pending",
+      "updated_at": "2026-12-03T03:00:00Z",
       "log_path": "reports/agent_runs/task_4/20261202T072041800740Z_music_rights_clearance_successful.md",
       "provider": "gemini",
       "model": "gemini-3.5-flash-lite",
       "repair_attempt": 0,
-      "error": null
+      "error": null,
+      "previous_status": "successful",
+      "next_action": "Resume only the weekly Philippines + Billboard Global Top 10 lyric-video pipeline; produce verifiable output and evidence for this specialist role."
     },
     "lyric_video_producer": {
-      "status": "successful",
-      "updated_at": "2026-12-02T07:20:45+00:00",
-      "log_path": "reports/agent_runs/task_4/20261202T072045250500Z_lyric_video_producer_successful.md",
-      "provider": "gemini",
-      "model": "gemini-3.5-flash-lite",
-      "repair_attempt": 0,
-      "error": null
+      "status": "pending",
+      "error": null,
+      "updated_at": "2026-12-03T03:00:00Z",
+      "previous_status": "failed",
+      "next_action": "Resume only the weekly Philippines + Billboard Global Top 10 lyric-video pipeline; produce verifiable output and evidence for this specialist role."
     },
     "youtube_account_manager": {
-      "status": "successful",
-      "updated_at": "2026-12-02T07:20:49+00:00",
+      "status": "pending",
+      "updated_at": "2026-12-03T03:00:00Z",
       "log_path": "reports/agent_runs/task_4/20261202T072049009901Z_youtube_account_manager_successful.md",
       "provider": "gemini",
       "model": "gemini-3.5-flash-lite",
       "repair_attempt": 0,
-      "error": null
+      "error": null,
+      "previous_status": "successful",
+      "next_action": "Resume only the weekly Philippines + Billboard Global Top 10 lyric-video pipeline; produce verifiable output and evidence for this specialist role."
     },
     "youtube_publisher": {
-      "status": "successful",
-      "updated_at": "2026-12-02T07:20:51+00:00",
+      "status": "pending",
+      "updated_at": "2026-12-03T03:00:00Z",
       "log_path": "reports/agent_runs/task_4/20261202T072051886096Z_youtube_publisher_successful.md",
       "provider": "gemini",
       "model": "gemini-3.5-flash-lite",
       "repair_attempt": 0,
-      "error": null
+      "error": null,
+      "previous_status": "successful",
+      "next_action": "Resume only the weekly Philippines + Billboard Global Top 10 lyric-video pipeline; produce verifiable output and evidence for this specialist role."
     },
     "gemini_monitor": {
-      "status": "successful",
-      "updated_at": "2026-12-02T07:20:55+00:00",
+      "status": "pending",
+      "updated_at": "2026-12-03T03:00:00Z",
       "log_path": "reports/agent_runs/task_4/20261202T072055591935Z_gemini_monitor_successful.md",
       "provider": "gemini",
       "model": "gemini-3.5-flash-lite",
       "repair_attempt": 0,
-      "error": null
+      "error": null,
+      "previous_status": "successful",
+      "next_action": "Resume only the weekly Philippines + Billboard Global Top 10 lyric-video pipeline; produce verifiable output and evidence for this specialist role."
     },
     "aion_developer_repair": {
-      "status": "successful",
-      "updated_at": "2026-12-02T07:20:59+00:00",
+      "status": "pending",
+      "updated_at": "2026-12-03T03:00:00Z",
       "log_path": "reports/agent_runs/task_4/20261202T072059562865Z_aion_developer_repair_successful.md",
       "provider": "gemini",
       "model": "gemini-3.5-flash-lite",
       "repair_attempt": 0,
-      "error": null
+      "error": null,
+      "previous_status": "successful",
+      "next_action": "Resume only the weekly Philippines + Billboard Global Top 10 lyric-video pipeline; produce verifiable output and evidence for this specialist role."
     },
     "task_supervisor": {
-      "status": "successful",
-      "updated_at": "2026-12-02T13:26:00+00:00",
+      "status": "pending",
+      "updated_at": "2026-12-03T03:00:00Z",
       "log_path": "reports/agent_runs/task_4/20261202T132600464409Z_task_supervisor_successful.md",
       "provider": "gemini",
       "model": "gemini-3.5-flash-lite",
       "repair_attempt": 0,
-      "error": null
+      "error": null,
+      "previous_status": "successful",
+      "next_action": "Resume only the weekly Philippines + Billboard Global Top 10 lyric-video pipeline; produce verifiable output and evidence for this specialist role."
     },
     "task_completion_auditor": {
-      "status": "successful",
-      "updated_at": "2026-12-02T21:09:38+00:00",
+      "status": "pending",
+      "updated_at": "2026-12-03T03:00:00Z",
       "log_path": "reports/agent_runs/task_4/20261202T210938034938Z_task_completion_auditor_successful.md",
       "provider": "gemini",
       "model": "gemini-3.1-flash-lite",
       "repair_attempt": 0,
+      "error": null,
+      "previous_status": "successful",
+      "next_action": "Resume only the weekly Philippines + Billboard Global Top 10 lyric-video pipeline; produce verifiable output and evidence for this specialist role."
+    },
+    "music_video_editor": {
+      "status": "pending",
+      "next_action": "Resume only the weekly Philippines + Billboard Global Top 10 lyric-video pipeline; produce verifiable output and evidence for this specialist role.",
+      "previous_status": "pending",
+      "updated_at": "2026-12-03T03:00:00Z",
+      "error": null
+    },
+    "music_producer": {
+      "status": "pending",
+      "next_action": "Resume only the weekly Philippines + Billboard Global Top 10 lyric-video pipeline; produce verifiable output and evidence for this specialist role.",
+      "previous_status": "pending",
+      "updated_at": "2026-12-03T03:00:00Z",
       "error": null
     }
   },
-  "agent_cycle_complete": true,
+  "agent_cycle_complete": false,
   "report": "reports/task_4_20261202T132600Z.md",
   "previous_processed_at": "2026-11-30T19:38:19.656015Z",
   "previous_last_error": "Recovery continues: ranks 4–10 are now recorded from Billboard sources; rights/assets are not cleared. Continue the next unreviewed chart candidates and lawful fallback production.",
   "immediate_execution": true,
-  "dispatch_requested_at": "2026-12-02T03:57:00+08:00",
+  "dispatch_requested_at": "2026-12-03T11:00:00+08:00",
   "last_attempt_at": "2026-12-01T18:49:01Z",
   "latest_report": "reports/task_4_global_top10_rights_holder_map_20261202.md",
   "processed_at": "2026-12-02T13:26:00.464892Z",
@@ -128,5 +156,5 @@
     "recheck_requested_at": "2026-12-02T14:26:00Z",
     "recheck_requested_by": "owner_directive"
   },
-  "last_error": "Owner requested immediate recheck. Re-verify chart schedule, rights evidence, asset availability and actual production capability; do not claim render or upload without files and YouTube read-back."
+  "last_error": "Owner focus directive: resume immediately. Only weekly Top 10 music production and upload repair is active."
 }
