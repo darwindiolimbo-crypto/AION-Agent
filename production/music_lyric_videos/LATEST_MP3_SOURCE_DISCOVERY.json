@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-04T06:28:22.283374+00:00",
+  "checked_at": "2026-12-04T07:09:30.191804+00:00",
   "adapter": "internet_archive",
   "entries": [
     {
@@ -8,16 +8,6 @@
       "artist": "Wham!",
       "title": "Last Christmas",
       "candidates": [
-        {
-          "identifier": "lost-christmas-wglyxx",
-          "details_url": "https://archive.org/details/lost-christmas-wglyxx",
-          "title": "Lost Christmas",
-          "creator": "Electra Diamond, Wham!",
-          "licenseurl": null,
-          "description": "",
-          "mp3_files": [],
-          "warning": "Archive metadata is uploader-supplied and is not proof that the uploader owns the recording or can grant synchronization/monetization rights."
-        },
         {
           "identifier": "last-christmas_202410",
           "details_url": "https://archive.org/details/last-christmas_202410",
@@ -35,6 +25,16 @@
               "source": "original"
             }
           ],
+          "warning": "Archive metadata is uploader-supplied and is not proof that the uploader owns the recording or can grant synchronization/monetization rights."
+        },
+        {
+          "identifier": "lost-christmas-wglyxx",
+          "details_url": "https://archive.org/details/lost-christmas-wglyxx",
+          "title": "Lost Christmas",
+          "creator": "Electra Diamond, Wham!",
+          "licenseurl": null,
+          "description": "",
+          "mp3_files": [],
           "warning": "Archive metadata is uploader-supplied and is not proof that the uploader owns the recording or can grant synchronization/monetization rights."
         }
       ]
@@ -156,31 +156,12 @@
       "title": "Jingle Bell Rock",
       "candidates": [
         {
-          "identifier": "jingle-bell-rock-instrumental-version",
-          "details_url": "https://archive.org/details/jingle-bell-rock-instrumental-version",
-          "title": "Jingle Bell Rock (Instrumental Version)",
+          "identifier": "78_jingle-bell-rock_bobby-helms_joe-beal_jim-boothe_gbia10499455_item",
+          "details_url": "https://archive.org/details/78_jingle-bell-rock_bobby-helms_joe-beal_jim-boothe_gbia10499455_item",
+          "title": "Jingle Bell Rock",
           "creator": "Bobby Helms",
           "licenseurl": null,
-          "description": "Original version of Jingle Bell Rock but instrumental",
-          "mp3_files": [
-            {
-              "filename": "Jingle Bell Rock (Instrumental Version).mp3",
-              "size": 2984969,
-              "download_url": "https://archive.org/download/jingle-bell-rock-instrumental-version/Jingle%20Bell%20Rock%20%28Instrumental%20Version%29.mp3",
-              "md5": "591e2956f3f338a68193b4702e78afde",
-              "length": "121.44",
-              "source": "original"
-            }
-          ],
-          "warning": "Archive metadata is uploader-supplied and is not proof that the uploader owns the recording or can grant synchronization/monetization rights."
-        },
-        {
-          "identifier": "bobby-helms-jingle-bell-rock-vinyl-rip",
-          "details_url": "https://archive.org/details/bobby-helms-jingle-bell-rock-vinyl-rip",
-          "title": "Bobby Helms - Jingle Bell Rock (VINYL RIP)",
-          "creator": "Bobby Helms",
-          "licenseurl": "https://creativecommons.org/licenses/by-nd/4.0/",
-          "description": "<div style=\"color:rgb(44,44,44);font-family:'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:14px;background-color:rgb(255,255,255);\"><span style=\"white-space:pre-wrap;color:rgb(15,15,15);font-family:Roboto, Arial, sans-serif;font-size:16px;\">(DO NOT TAKE THIS DOWN!)</span><span style=\"white-space:pre-wrap;color:rgb(15,15,15);font-family:Roboto, Arial, sans-serif;font-size:16px;\">\n</span><span style=\"white-space:pre-wrap;color:rgb(15,15,15);font-family:Roboto, Arial, sans-serif;font-size:16px;\">\n</span><span style=\"white-space:pre-wrap;color:rgb(15,15,15);font-family:Roboto, Arial, sans-serif;font-size:16px;\">Copyright Disclaimer Under Section 107 of the Copyright Act 1976, allowance is made for \"fair use\" for purposes such as criticism, comment, news reporting, teaching, scholarship, and research. Fair use is a use permitted by copyright statute that might otherwise be infringing. Non-profit, educational or personal use tips the balance in favor of fair use.</span><span style=\"white-space:pre-wrap;color:rgb(15,15,15);font-family:Roboto, Arial, sans-serif;font-size:16px;\">\n</span><span style=\"white-space:pre-wrap;color:rgb(15,15,15);font-family:Roboto, Arial, sans-serif;fon",
+          "description": "<div>Written by Joe Beal, Jim Boothe</div><div>Performed by Bobby Helms</div>",
           "mp3_files": [],
           "warning": "Archive metadata is uploader-supplied and is not proof that the uploader owns the recording or can grant synchronization/monetization rights."
         },
@@ -204,13 +185,32 @@
           "warning": "Archive metadata is uploader-supplied and is not proof that the uploader owns the recording or can grant synchronization/monetization rights."
         },
         {
-          "identifier": "78_jingle-bell-rock_bobby-helms_joe-beal_jim-boothe_gbia10499455_item",
-          "details_url": "https://archive.org/details/78_jingle-bell-rock_bobby-helms_joe-beal_jim-boothe_gbia10499455_item",
-          "title": "Jingle Bell Rock",
+          "identifier": "bobby-helms-jingle-bell-rock-vinyl-rip",
+          "details_url": "https://archive.org/details/bobby-helms-jingle-bell-rock-vinyl-rip",
+          "title": "Bobby Helms - Jingle Bell Rock (VINYL RIP)",
+          "creator": "Bobby Helms",
+          "licenseurl": "https://creativecommons.org/licenses/by-nd/4.0/",
+          "description": "<div style=\"color:rgb(44,44,44);font-family:'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:14px;background-color:rgb(255,255,255);\"><span style=\"white-space:pre-wrap;color:rgb(15,15,15);font-family:Roboto, Arial, sans-serif;font-size:16px;\">(DO NOT TAKE THIS DOWN!)</span><span style=\"white-space:pre-wrap;color:rgb(15,15,15);font-family:Roboto, Arial, sans-serif;font-size:16px;\">\n</span><span style=\"white-space:pre-wrap;color:rgb(15,15,15);font-family:Roboto, Arial, sans-serif;font-size:16px;\">\n</span><span style=\"white-space:pre-wrap;color:rgb(15,15,15);font-family:Roboto, Arial, sans-serif;font-size:16px;\">Copyright Disclaimer Under Section 107 of the Copyright Act 1976, allowance is made for \"fair use\" for purposes such as criticism, comment, news reporting, teaching, scholarship, and research. Fair use is a use permitted by copyright statute that might otherwise be infringing. Non-profit, educational or personal use tips the balance in favor of fair use.</span><span style=\"white-space:pre-wrap;color:rgb(15,15,15);font-family:Roboto, Arial, sans-serif;font-size:16px;\">\n</span><span style=\"white-space:pre-wrap;color:rgb(15,15,15);font-family:Roboto, Arial, sans-serif;fon",
+          "mp3_files": [],
+          "warning": "Archive metadata is uploader-supplied and is not proof that the uploader owns the recording or can grant synchronization/monetization rights."
+        },
+        {
+          "identifier": "jingle-bell-rock-instrumental-version",
+          "details_url": "https://archive.org/details/jingle-bell-rock-instrumental-version",
+          "title": "Jingle Bell Rock (Instrumental Version)",
           "creator": "Bobby Helms",
           "licenseurl": null,
-          "description": "<div>Written by Joe Beal, Jim Boothe</div><div>Performed by Bobby Helms</div>",
-          "mp3_files": [],
+          "description": "Original version of Jingle Bell Rock but instrumental",
+          "mp3_files": [
+            {
+              "filename": "Jingle Bell Rock (Instrumental Version).mp3",
+              "size": 2984969,
+              "download_url": "https://archive.org/download/jingle-bell-rock-instrumental-version/Jingle%20Bell%20Rock%20%28Instrumental%20Version%29.mp3",
+              "md5": "591e2956f3f338a68193b4702e78afde",
+              "length": "121.44",
+              "source": "original"
+            }
+          ],
           "warning": "Archive metadata is uploader-supplied and is not proof that the uploader owns the recording or can grant synchronization/monetization rights."
         },
         {
