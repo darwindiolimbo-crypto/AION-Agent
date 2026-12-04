@@ -193,9 +193,9 @@
   "chart_verified_at": "2026-12-02",
   "rights_holder_map_report": "reports/task_4_global_top10_rights_holder_map_20261202.md",
   "external_blocker": {
-    "owner": "KoalaTV channel owner / rights holders",
-    "action": "Provide verifiable master-use, composition/synchronization and asset permissions; then supply actual audio, timed lyrics and artwork paths or approve independently verified original assets.",
-    "reason": "Weekly release quota cannot pass: media files, independent rights proof and YouTube read-back receipts are not present.",
+    "owner": "AION developer/repair, music_producer and visual-generation runtime owner",
+    "action": "Verify and configure a genuinely free full-length original vocal/audio provider and an accessible ComfyUI runtime. Generate the 20 original song packages sequentially: vocal audio, audio-derived LRC/SRT, unique song-specific ComfyUI GIF, artwork/thumbnail and complete MP4; persist exact provider/job provenance and SHA-256 hashes. Then complete four distinct hash-bound independent reviews before any upload.",
+    "reason": "The blocker is production capability/evidence, not a requirement to license chart recordings: chart titles/ranks are trend references only and chart masters/lyrics must not be used. The 20-entry manifest currently lacks source media assets; no genuine vocal-generation provider or ComfyUI output evidence is configured; no full validated 20-video render set or four-party hash-bound approval package exists. The 10 historical Global YouTube uploads have real API receipts but are invalidated for bad media quality; the 10 Philippines entries remain upload_uncertain with no verified video ID. No release currently qualifies.",
     "recheck_at": "2026-12-04T11:33:33.154738+00:00",
     "recheck_requested": false,
     "set_at": "2026-12-03T11:33:33+00:00"
