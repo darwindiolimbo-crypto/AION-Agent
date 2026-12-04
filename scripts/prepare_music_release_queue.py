@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare verified chart-recording lyric videos for independent review."""
+"""Prepare verified chart-recording lyric videos for independent review.
 
 Queue preparation never grants upload authorization. The publisher revalidates
 recording, lyric, artwork and exact-file permissions from the weekly manifest.
