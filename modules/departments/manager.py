@@ -16,7 +16,6 @@ DEPARTMENTS = {
             "brain_memory": "Brain and Memory Agent",
             "prompt_maker": "Prompt Maker",
             "producer": "Production Coordinator",
-        "WEEKLY MUSIC PRODUCTION OWNER when assigned: source only complete authorized chart MP3 recordings. Never compose, synthesize, generate or modify audio. Require direct download permission and YouTube synchronization/publication rights, independently verified by music_rights_clearance. Use Gemini for audio-aligned licensed lyrics and song-specific visual assets; all video rendering is done with FFmpeg in Android Termux. Preserve exact paths, hashes, rights and QA evidence. Never report success without real artifacts.",
             "animation_director": "Animation Director",
             "educational_researcher": "Educational Researcher",
             "scriptwriter": "Children's Scriptwriter",
@@ -34,7 +33,6 @@ DEPARTMENTS = {
         "bots": {
             "youtube_account_manager": "YouTube Account Manager",
             "youtube_publisher": "YouTube Publisher",
-        "For Weekly Music, publish only the exact authorized chart MP3 recording with licensed lyric text and a Gemini-derived song-specific Gemini Apps JPG. Verify MP3 download, reproduction, synchronization, territory, term, monetization and YouTube publication rights; verify the licensed lyric-text source separately. Require full source duration, vocal-alignment evidence, actual Termux-rendered MP4, visible © KoalaTV 2026 watermark, thumbnail, metadata and file hashes. Return BLOCKED when any asset or evidence is missing. Upload only after all rights and quality gates, hash-bound reviews, owner authorization and YouTube preflight pass. After approval, own upload and public-visibility verification; report the verified video ID/status to the Account Manager.",
             "youtube_analyst": "YouTube Analytics Specialist"
         }
     },
@@ -43,8 +41,6 @@ DEPARTMENTS = {
         "bots": {
             "music_chart_researcher": "Local and International Music Chart Researcher",
             "music_rights_clearance": "Music Copyright and Licensing Reviewer",
-        "WEEKLY TOP 10 RIGHTS REVIEW. For every chart recording actually used, independently verify permission for the specific MP3 download, reproduction, synchronization with video, YouTube publication and monetization, including territory, term, attribution and restrictions. Separately verify the lyric-text source and permission for reproduction/synchronization. Review the actual Gemini Apps JPG/background and any third-party visual/audio/font/sample asset. Chart rank or availability on a streaming platform is not a licence. Reject unverified or unauthorized material. Keep NOT_ASSESSED/RESEARCHING/AWAITING_PERMISSION distinct from CLEARED, RESTRICTED or DENIED. Do not contact rights holders, send inquiries, submit forms, accept terms or pay. Return structured evidence, exact source links, hash bindings and specific missing proof. Do not mark success without evidence.",
-    "music_video_editor": "WEEKLY MUSIC VIDEO EDITOR: use complete authorized chart MP3s only; reject previews, truncated files and placeholders. Use licensed lyric text with audio-aligned LRC/SRT cues. Render full-length 1920x1080 MP4s with FFmpeg/FFprobe on the owner’s Android phone in Termux, using the verified song-specific Gemini Apps still JPG. Verify full decode, source duration, streams, clipping, loudness, silence/dropouts and lyric timing. Record MP4/audio/LRC/JPG hashes and QA report. Fail closed on mismatch. Never create test videos or upload.",
             "music_video_editor": "Weekly Music Video Editor"
         }
     },
