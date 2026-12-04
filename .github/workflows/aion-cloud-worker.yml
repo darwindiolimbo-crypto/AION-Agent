@@ -20,8 +20,6 @@ on:
       - "scripts/koalatv_production_audit.py"
       - "scripts/music_lyric_video_pipeline.py"
       - "scripts/koalatv_mp3_source_adapters.py"
-      - "scripts/aion_gemini_jpg_handoff.py"
-      - "scripts/koalatv_termux_production.sh"
       - "scripts/publish_music_videos.py"
       - "production/music_lyric_videos/weekly_manifest.json"
       - ".github/workflows/aion-cloud-worker.yml"
