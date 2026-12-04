@@ -800,15 +800,31 @@ AION_GEMINI_AGENT_REQUEST_PROTOCOL = """AION GEMINI BRAIN ↔ SPECIALIST REQUEST
 8. Use free-tier configured providers only. Never trigger paid services or endpoints.
 REQUIRED SECTIONS: SPECIALIST_REQUEST_TO_GEMINI (need, why_needed, required_format_or_evidence); GEMINI_BRAIN_RESPONSE (supplied_guidance, verified_context, unavailable_resources, recommended_next_actions); SPECIALIST_DECISION_AND_EXECUTION (accepted_guidance, corrections_or_disputes, actions_actually_performed, artifacts_and_evidence, unresolved_needs_and_next_owner).
 """
-def _agent_result_status(agent_id, output):
-    """Separate successful execution from an independent QA pass."""
-    lowered = str(output or "").lower()
-    if re.search(r"(?im)^\s*(?:\*\*)?status\s*:\s*(?:blocked|failed|revisions required)", lowered):
+def _agent_result_status(agent_id, output, *, response_is_deliverable=False):
+    """Classify model output without confusing a reply with verified production.
+
+    Weekly-music specialists only produce a response receipt here. Successful or
+    passed states require a separate deterministic validator or independent QA
+    workflow; free-form model text cannot grant either state.
+    """
+    text = str(output or "").strip()
+    if not text:
         return "failed"
+    explicit_failure = re.search(
+        r"(?im)^\s*(?:[-*]\s*)?(?:\*\*)?status(?:\*\*)?\s*:\s*(?:\*\*)?\s*(?:`)?(?:blocked|failed|revisions required)\\b",
+        text,
+    )
+    if explicit_failure:
+        return "failed"
+    if not response_is_deliverable:
+        return "responded"
     if agent_id in {"quality_reviewer", "tester", "child_safety_reviewer", "music_rights_clearance"}:
-        if re.search(r"(?im)^\s*(?:\*\*)?status\s*:\s*(?:pass|passed|approved)", lowered):
+        if re.search(
+            r"(?im)^\s*(?:[-*]\s*)?(?:\*\*)?status(?:\*\*)?\s*:\s*(?:`)?(?:pass|passed|approved)\\b",
+            text,
+        ):
             return "passed"
-    return "successful" if str(output or "").strip() else "failed"
+    return "successful"
 
 
 def _repair_agent_once(task, agent_id, original_prompt, failure_text):
@@ -927,8 +943,8 @@ def process_growth_team_task(task):
                     if "Gemini Brain dispatch failed" not in failure_text and configured("gemini"):
                         repair = _repair_agent_once(task, agent_id, prompt, failure_text)
                         repaired_output = str(repair.get("text", "")).strip()
-                        if repaired_output and _agent_result_status(agent_id, repaired_output) != "failed":
-                            repaired_status = _agent_result_status(agent_id, repaired_output)
+                        if repaired_output and _agent_result_status(agent_id, repaired_output, response_is_deliverable=True) != "failed":
+                            repaired_status = _agent_result_status(agent_id, repaired_output, response_is_deliverable=True)
                             record_agent_event(
                                 task, agent_id, repaired_status, output=repaired_output,
                                 provider=repair.get("provider"), model=repair.get("model"),
@@ -1377,7 +1393,7 @@ def process_independent_task_team(task, description, growth_team_context=""):
     # persist the incomplete state before dispatching any specialist.
     task["agent_cycle_complete"] = False
     specialists_complete = bool(assigned) and all(
-        statuses.get(name, {}).get("status") in {"successful", "passed"}
+        statuses.get(name, {}).get("status") in {"responded", "successful", "passed"}
         for name in assigned
     )
     record_agent_event(
@@ -1397,19 +1413,19 @@ def process_independent_task_team(task, description, growth_team_context=""):
             make_prompt(int(task.get("id", 0)), description, task, growth_team_context),
             provider="auto", history=[],
         )
-        record_agent_event(task, "task_supervisor", "successful", output=receipt["text"],
+        record_agent_event(task, "task_supervisor", "responded", output=receipt["text"],
                            provider=receipt.get("provider"), model=receipt.get("model"))
         task["agent_cycle_complete"] = True
         return receipt["text"]
 
     for agent_id in assigned:
-        if statuses.get(agent_id, {}).get("status") not in {"successful", "passed"}:
+        if statuses.get(agent_id, {}).get("status") not in {"responded", "successful", "passed"}:
             record_agent_event(task, agent_id, "pending",
                                reason="Assigned specialist is waiting for its bounded dispatch slot.")
 
     selected = [
         name for name in assigned
-        if statuses.get(name, {}).get("status") not in {"successful", "passed"}
+        if statuses.get(name, {}).get("status") not in {"responded", "successful", "passed"}
     ]
     specialist_prompts = {}
     from modules.skills.engine import render_skill_context, select_skills
@@ -1484,7 +1500,7 @@ def process_independent_task_team(task, description, growth_team_context=""):
                 if communication_ids:
                     task.setdefault("agent_statuses", {}).setdefault(agent_id, {})["communication_message_ids"] = communication_ids
                 record_event(task.get("id"), agent_id, receipt.get("provider"), receipt.get("model"),
-                             "completed", output[:1200])
+                             "response_saved", output[:1200])
                 if agent_id == "music_rights_clearance":
                     rights_queue_status = save_music_rights_outreach_queue(output)
                     print("AION: music rights outreach queue: " + json.dumps(rights_queue_status, ensure_ascii=False), flush=True)
@@ -1524,7 +1540,7 @@ def process_independent_task_team(task, description, growth_team_context=""):
 
         executor.shutdown(wait=True)
     latest = latest_agent_outputs(task, assigned)
-    completed = all(statuses.get(name, {}).get("status") in {"successful", "passed"} for name in assigned)
+    completed = all(statuses.get(name, {}).get("status") in {"responded", "successful", "passed"} for name in assigned)
     task["agent_cycle_complete"] = completed
     scorecard = [
         f"- {name}: {statuses.get(name, {}).get('status', 'pending').upper()} "
@@ -1538,7 +1554,7 @@ def process_independent_task_team(task, description, growth_team_context=""):
     if not completed:
         pending_agents = [
             name for name in assigned
-            if statuses.get(name, {}).get("status") not in {"successful", "passed"}
+            if statuses.get(name, {}).get("status") not in {"responded", "successful", "passed"}
         ]
         return (
             f"# AION Task #{task.get('id')} — Specialist Progress\n\n"
@@ -1563,12 +1579,12 @@ def process_independent_task_team(task, description, growth_team_context=""):
         if not final_text:
             raise RuntimeError("task supervisor returned an empty synthesis")
         record_agent_event(
-            task, "task_supervisor", "successful", output=final_text,
+            task, "task_supervisor", "responded", output=final_text,
             provider=final.get("provider"), model=final.get("model"),
             reason="All assigned specialist outputs received; supervisor synthesis completed.",
         )
         record_event(task.get("id"), "task_supervisor", final.get("provider"), final.get("model"),
-                     "completed", final_text[:1200])
+                     "response_saved", final_text[:1200])
         task["agent_cycle_complete"] = True
         return (
             f"**Independent specialists dispatched:** {len(assigned)} / {len(assigned)} assigned.\n\n"
