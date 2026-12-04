@@ -288,10 +288,10 @@ def validate_entry(entry, today=None, include_rights=True):
             errors.append("background: media generation provenance missing")
         else:
             provider = str(generation.get("provider", "")).lower()
-            if provider != "comfyui":
-                errors.append("background: actual GIF provider must be ComfyUI; generic Pillow/procedural and prompt-only Gemini backgrounds are prohibited")
+            if provider != "gemini_image":
+                errors.append("background: actual image source must be Gemini image output; prompt-only text, stock, Pillow or procedural substitutes are prohibited")
             if not str(generation.get("model", "")).strip():
-                errors.append("background: actual ComfyUI model identifier missing")
+                errors.append("background: exact Gemini image model identifier missing")
             if str(generation.get("prompt_provider", "")).lower() != "gemini":
                 errors.append("background: every song requires a Gemini-authored visual prompt")
             if not str(generation.get("prompt_model", "")).strip():
@@ -336,8 +336,8 @@ def validate_entry(entry, today=None, include_rights=True):
             try:
                 evidence_path = safe_asset(generation.get("response_evidence"), {".json"})
                 evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
-                if evidence.get("provider") != "comfyui":
-                    errors.append("background: evidence must identify ComfyUI as the actual GIF provider")
+                if evidence.get("provider") != "gemini_image":
+                    errors.append("background: evidence must identify Gemini image output as the actual image provider")
                 if evidence.get("model") != generation.get("model"):
                     errors.append("background: evidence model does not match manifest provenance")
                 if evidence.get("prompt_provider") != "gemini":
@@ -353,7 +353,7 @@ def validate_entry(entry, today=None, include_rights=True):
                     if track.get(key) != entry.get(key):
                         errors.append(f"background: evidence is not bound to this song ({key} mismatch)")
             except (ValueError, OSError, json.JSONDecodeError) as exc:
-                errors.append(f"background: song-specific ComfyUI evidence verification failed ({exc})")
+                errors.append(f"background: song-specific Gemini image evidence verification failed ({exc})")
     except ValueError as exc:
         errors.append(f"background: {exc}")
     return errors
