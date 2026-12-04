@@ -24,7 +24,13 @@
       "background_file": "",
       "chart_evidence_url": "https://ca.billboard.com/charts/billboard-global-200/2026-12-05",
       "chart_verified_at": "2026-12-04",
-      "chart_supplemental_evidence_url": null
+      "chart_supplemental_evidence_url": null,
+      "owner_supplied_audio": {
+        "directory": "/storage/emulated/0/Music",
+        "filename": "Wham! - Last Christmas (Official Video)_256k.mp3",
+        "owner_playback_tested": true,
+        "status": "OWNER_TESTED_PENDING_DEVICE_FFPROBE_AND_SHA256"
+      }
     },
     {
       "territory": "global",
@@ -49,7 +55,13 @@
       "background_file": "",
       "chart_evidence_url": "https://ca.billboard.com/charts/billboard-global-200/2026-12-05",
       "chart_verified_at": "2026-12-04",
-      "chart_supplemental_evidence_url": null
+      "chart_supplemental_evidence_url": null,
+      "owner_supplied_audio": {
+        "directory": "/storage/emulated/0/Music",
+        "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+        "owner_playback_tested": true,
+        "status": "OWNER_TESTED_PENDING_DEVICE_FFPROBE_AND_SHA256"
+      }
     },
     {
       "territory": "global",
@@ -74,7 +86,13 @@
       "background_file": "",
       "chart_evidence_url": "https://ca.billboard.com/charts/billboard-global-200/2026-12-05",
       "chart_verified_at": "2026-12-04",
-      "chart_supplemental_evidence_url": null
+      "chart_supplemental_evidence_url": null,
+      "owner_supplied_audio": {
+        "directory": "/storage/emulated/0/Music",
+        "filename": "Mariah Carey - All I Want For Christmas Is You (Lyrics)_256k.mp3",
+        "owner_playback_tested": true,
+        "status": "OWNER_TESTED_PENDING_DEVICE_FFPROBE_AND_SHA256"
+      }
     },
     {
       "territory": "global",
@@ -99,7 +117,13 @@
       "background_file": "",
       "chart_verified_at": "2026-12-04",
       "chart_evidence_url": "https://ca.billboard.com/charts/billboard-global-200/2026-12-05",
-      "chart_supplemental_evidence_url": null
+      "chart_supplemental_evidence_url": null,
+      "owner_supplied_audio": {
+        "directory": "/storage/emulated/0/Music",
+        "filename": "BbY WOW – KAROL G, Judeline & Rusowsky _ Lyrics_256k.mp3",
+        "owner_playback_tested": true,
+        "status": "OWNER_TESTED_PENDING_DEVICE_FFPROBE_AND_SHA256"
+      }
     },
     {
       "territory": "global",
@@ -124,7 +148,13 @@
       "audio_file": "",
       "lyrics_file": "",
       "background_file": "",
-      "chart_supplemental_evidence_url": null
+      "chart_supplemental_evidence_url": null,
+      "owner_supplied_audio": {
+        "directory": "/storage/emulated/0/Music",
+        "filename": "Stop The Wedding! - Ashe (Lirik)_256k.mp3",
+        "owner_playback_tested": true,
+        "status": "OWNER_TESTED_PENDING_DEVICE_FFPROBE_AND_SHA256"
+      }
     },
     {
       "territory": "global",
@@ -149,7 +179,13 @@
       "audio_file": "",
       "lyrics_file": "",
       "background_file": "",
-      "chart_supplemental_evidence_url": null
+      "chart_supplemental_evidence_url": null,
+      "owner_supplied_audio": {
+        "directory": "/storage/emulated/0/Music",
+        "filename": "Brenda Lee - Rockin' Around The Christmas Tree (Official Music Video)_256k.mp3",
+        "owner_playback_tested": true,
+        "status": "OWNER_TESTED_PENDING_DEVICE_FFPROBE_AND_SHA256"
+      }
     },
     {
       "territory": "global",
@@ -174,7 +210,13 @@
       "audio_file": "",
       "lyrics_file": "",
       "background_file": "",
-      "chart_supplemental_evidence_url": null
+      "chart_supplemental_evidence_url": null,
+      "owner_supplied_audio": {
+        "directory": "/storage/emulated/0/Music",
+        "filename": "Tate McRae - Housewife (Official Video)_256k.mp3",
+        "owner_playback_tested": true,
+        "status": "OWNER_TESTED_PENDING_DEVICE_FFPROBE_AND_SHA256"
+      }
     },
     {
       "territory": "global",
@@ -199,7 +241,13 @@
       "audio_file": "",
       "lyrics_file": "",
       "background_file": "",
-      "chart_supplemental_evidence_url": null
+      "chart_supplemental_evidence_url": null,
+      "owner_supplied_audio": {
+        "directory": "/storage/emulated/0/Music",
+        "filename": "Bobby Helms - Jingle Bell Rock_256k.mp3",
+        "owner_playback_tested": true,
+        "status": "OWNER_TESTED_PENDING_DEVICE_FFPROBE_AND_SHA256"
+      }
     },
     {
       "territory": "global",
@@ -224,7 +272,13 @@
       "audio_file": "",
       "lyrics_file": "",
       "background_file": "",
-      "chart_supplemental_evidence_url": null
+      "chart_supplemental_evidence_url": null,
+      "owner_supplied_audio": {
+        "directory": "/storage/emulated/0/Music",
+        "filename": "Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
+        "owner_playback_tested": true,
+        "status": "OWNER_TESTED_PENDING_DEVICE_FFPROBE_AND_SHA256"
+      }
     },
     {
       "territory": "global",
@@ -249,7 +303,13 @@
       "audio_file": "",
       "lyrics_file": "",
       "background_file": "",
-      "chart_supplemental_evidence_url": null
+      "chart_supplemental_evidence_url": null,
+      "owner_supplied_audio": {
+        "directory": "/storage/emulated/0/Music",
+        "filename": "Jamie Miller - Babydoll (Lyrics)_256k.mp3",
+        "owner_playback_tested": true,
+        "status": "OWNER_TESTED_PENDING_DEVICE_FFPROBE_AND_SHA256"
+      }
     },
     {
       "territory": "philippines",
