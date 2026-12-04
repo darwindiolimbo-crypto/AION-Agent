@@ -60,9 +60,10 @@ class WeeklyMusicDepartmentTests(unittest.TestCase):
         publisher = manager.BOT_INSTRUCTIONS["youtube_publisher"]
         workflow = open("projects/music_lyric_videos/WORKFLOW.md", encoding="utf-8").read()
         queue = open("scripts/queue_weekly_music.py", encoding="utf-8").read()
-        self.assertIn("master", rights)
-        self.assertIn("composition", rights)
-        self.assertIn("youtube synchronization", rights)
+        self.assertIn("original composition", rights)
+        self.assertIn("provider/model/job provenance", rights)
+        self.assertIn("chart recordings", rights)
+        self.assertIn("third-party visual/audio", rights)
         self.assertIn("youtube_publisher", producer)
         self.assertIn("youtube_account_manager", producer)
         self.assertIn("GitHub-hosted Actions", producer)
