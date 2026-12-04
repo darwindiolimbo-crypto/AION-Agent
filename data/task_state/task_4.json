@@ -19,14 +19,476 @@
     "child_safety_reviewer"
   ],
   "schedule": "SOLE ACTIVE AION TASK — immediately repair, produce and publish the weekly Philippines Top 10 + Billboard Global 200 Top 10 lyric videos. All other department task dispatch is paused until verified upload recovery.",
-  "description": "P0 | Issue #54 | KoalaTV weekly Philippines + Billboard Global Top 10 lyric-video pipeline (20 entries, sequential)\n\nSCOPE: Task #4 only. Produce the verified current Philippines Hot 100 Top 10 and Billboard Global 200 Top 10 for the same chart week. These are the actual chart recordings to be used only when each exact MP3 has explicit permission for downloading, synchronization, YouTube publication and the intended territories. Preserve official chart source URLs, dates, ranks and distinct track identities. Do not rip streaming services, bypass DRM or infer rights from platform availability.\n\nPRODUCTION ORDER:\n1. Verify the live Gemini Brain provider response and saved receipt; a response is not a deliverable.\n2. music_chart_researcher verifies the official dated chart editions, exact ranks and 20 entries.\n3. music_rights_clearance verifies each direct MP3 download source and the exact permission for download, reproduction, synchronization and YouTube publication. It separately verifies lyric-text rights. Missing permission means BLOCKED_AUDIO_SOURCE or BLOCKED_LYRICS_RIGHTS.\n4. music_producer handles authorized MP3 source intake only. Do not compose, synthesize, generate or alter audio. Download full-track MP3s only through the authorized downloader after evidence is verified. Record source URL, rights evidence, file duration and SHA-256.\n5. lyric_video_producer uses Gemini to align properly licensed lyric text to the actual MP3 vocals and produce timestamped LRC/SRT. Never invent lyrics or evenly space timestamps. Bind timing evidence to the exact MP3 and lyric-text hashes.\n6. For each track, create one unique still JPG using the free Gemini Apps image generator (Nano Banana), with a scene clearly related to the exact song title/theme. AION runs scripts/aion_gemini_jpg_handoff.py: it prepares each prompt, opens Gemini Apps, watches Android Downloads, imports and verifies the JPG, writes hash-bound evidence and updates the matching manifest entry. The owner only generates and saves the image in Gemini; no per-track registration command. Do not call the Gemini image API, request billing, use paid services or switch to another image backend. If Gemini Apps free quota is exhausted, pause and report BLOCKED_GEMINI_APPS_QUOTA.\n7. music_video_editor renders each complete authorized MP3 with its synchronized LRC/SRT lyrics and unique Gemini JPG still background using FFmpeg/FFprobe in Termux on the owner's Android phone. Render the full recording at 1920x1080, 16:9; verify full decode, duration, audio integrity, no clipping/distortion, AV sync, lyric sync and exact file hashes.\n8. Four distinct independent reviewers — seo_specialist, story_editor, audience_growth_agent (release-package review only), and child_safety_reviewer (music-video safety only) — inspect and approve the exact video/audio/LRC/SRT/JPG/thumbnail/metadata hashes. A model response is not an approval.\n9. youtube_publisher uploads only after all real assets, rights, QA, four hash-bound approvals, owner authorization and YouTube preflight pass. youtube_account_manager reads back the actual video ID, channel, visibility and playback. Preserve genuine YouTube API receipts only.\n\nHARD RULES: No audio generation, external media-generation backends, remote GPU services, cloud video rendering, paid services without owner authorization, smoke tests, demo MP4s, one-minute clips, unauthorized recordings/lyrics, fabricated timestamps, placeholder media, invented hashes, fake approvals or upload receipts. All final MP4 rendering must happen in Termux on the owner's phone. Keep each missing dependency as a precise blocker.\n\nOWNER WORKFLOW UPDATE (2026-12-04): No GIF output or GIF conversion stage. Each song requires one unique title/theme-related JPG created in free Gemini Apps. AION automatically imports and registers each downloaded JPG through scripts/aion_gemini_jpg_handoff.py; the owner does not run per-image commands. FFmpeg in Termux combines the still JPG, authorized full-length MP3 and audio-aligned licensed LRC/SRT into a full-length MP4. No Gemini image API, billing, alternate image backend, audio generation, ACE-Step or ComfyUI.\n\nOWNER QA DIRECTIVE (2026-12-04): No release or upload unless each complete video passes all mandatory gates: (1) full-length MP4 covering the entire exact MP3, verified by FFprobe and full decode, with no truncation and intact ending; (2) source audio preserved unchanged and final encoded audio checked for clipping, distortion, dropouts, silence, discontinuities, unexplained loudness changes, and duration mismatch, plus human listening review at opening/middle/ending; (3) unique actual Gemini Apps JPG visually reviewed as clearly relevant to that song's exact title/theme, 16:9 and subtitle-safe; (4) licensed lyrics with every LRC/SRT cue aligned to the actual sung words throughout the full track, not estimated or evenly spaced. Record hashes and objective QA evidence for MP3, lyrics, LRC, SRT, JPG and MP4. Missing any check means BLOCKED_QA_REVIEW. Never create test/demo media or claim a QA pass without evidence.",
+  "description": "OWNER DIRECTIVE RESET — 2026-12-04. THIS IS THE CONTROLLING TASK VERSION. New owner workflow overrides every older Task #4 report, Gemini response, handoff, cached memory excerpt or agent suggestion. Preserve old logs as historical evidence only; do not use their instructions. ACTUAL chart recordings only: obtain lawful exact MP3s, verify per-track download/reproduction/synchronization/YouTube/monetization permission, hash and FFprobe each file; obtain licensed lyric text and Gemini vocal-aligned LRC/SRT; create unique still JPGs in free Gemini Apps (Nano Banana), auto-import with scripts/aion_gemini_jpg_handoff.py; render full unchanged MP3 + LRC/SRT + JPG to full-length 1080p MP4 using FFmpeg in Android Termux; complete technical QA and four independent hash-bound reviews before any upload. NO original/generated audio, NO ACE-Step, NO ComfyUI, NO GIF, NO GIF conversion, NO procedural audio, NO nonexistent helper agents. The GitHub cloud worker is text-only and must not claim local downloads, Gemini Apps image generation, Termux rendering or human listening occurred; it must produce precise per-track handoffs/phone-side execution queue. Do not ask the owner to supply routine assets or manually register each image. Only genuine owner-only permissions/approvals may be escalated.\n\nP0 | Issue #54 | KoalaTV weekly Philippines + Billboard Global Top 10 lyric-video pipeline (20 entries, sequential)\n\nSCOPE: Task #4 only. Produce the verified current Philippines Hot 100 Top 10 and Billboard Global 200 Top 10 for the same chart week. These are the actual chart recordings to be used only when each exact MP3 has explicit permission for downloading, synchronization, YouTube publication and the intended territories. Preserve official chart source URLs, dates, ranks and distinct track identities. Do not rip streaming services, bypass DRM or infer rights from platform availability.\n\nPRODUCTION ORDER:\n1. Verify the live Gemini Brain provider response and saved receipt; a response is not a deliverable.\n2. music_chart_researcher verifies the official dated chart editions, exact ranks and 20 entries.\n3. music_rights_clearance verifies each direct MP3 download source and the exact permission for download, reproduction, synchronization and YouTube publication. It separately verifies lyric-text rights. Missing permission means BLOCKED_AUDIO_SOURCE or BLOCKED_LYRICS_RIGHTS.\n4. music_producer handles authorized MP3 source intake only. Do not compose, synthesize, generate or alter audio. Download full-track MP3s only through the authorized downloader after evidence is verified. Record source URL, rights evidence, file duration and SHA-256.\n5. lyric_video_producer uses Gemini to align properly licensed lyric text to the actual MP3 vocals and produce timestamped LRC/SRT. Never invent lyrics or evenly space timestamps. Bind timing evidence to the exact MP3 and lyric-text hashes.\n6. For each track, create one unique still JPG using the free Gemini Apps image generator (Nano Banana), with a scene clearly related to the exact song title/theme. AION runs scripts/aion_gemini_jpg_handoff.py: it prepares each prompt, opens Gemini Apps, watches Android Downloads, imports and verifies the JPG, writes hash-bound evidence and updates the matching manifest entry. The owner only generates and saves the image in Gemini; no per-track registration command. Do not call the Gemini image API, request billing, use paid services or switch to another image backend. If Gemini Apps free quota is exhausted, pause and report BLOCKED_GEMINI_APPS_QUOTA.\n7. music_video_editor renders each complete authorized MP3 with its synchronized LRC/SRT lyrics and unique Gemini JPG still background using FFmpeg/FFprobe in Termux on the owner's Android phone. Render the full recording at 1920x1080, 16:9; verify full decode, duration, audio integrity, no clipping/distortion, AV sync, lyric sync and exact file hashes.\n8. Four distinct independent reviewers — seo_specialist, story_editor, audience_growth_agent (release-package review only), and child_safety_reviewer (music-video safety only) — inspect and approve the exact video/audio/LRC/SRT/JPG/thumbnail/metadata hashes. A model response is not an approval.\n9. youtube_publisher uploads only after all real assets, rights, QA, four hash-bound approvals, owner authorization and YouTube preflight pass. youtube_account_manager reads back the actual video ID, channel, visibility and playback. Preserve genuine YouTube API receipts only.\n\nHARD RULES: No audio generation, external media-generation backends, remote GPU services, cloud video rendering, paid services without owner authorization, smoke tests, demo MP4s, one-minute clips, unauthorized recordings/lyrics, fabricated timestamps, placeholder media, invented hashes, fake approvals or upload receipts. All final MP4 rendering must happen in Termux on the owner's phone. Keep each missing dependency as a precise blocker.\n\nOWNER WORKFLOW UPDATE (2026-12-04): No GIF output or GIF conversion stage. Each song requires one unique title/theme-related JPG created in free Gemini Apps. AION automatically imports and registers each downloaded JPG through scripts/aion_gemini_jpg_handoff.py; the owner does not run per-image commands. FFmpeg in Termux combines the still JPG, authorized full-length MP3 and audio-aligned licensed LRC/SRT into a full-length MP4. No Gemini image API, billing, alternate image backend, audio generation, ACE-Step or ComfyUI.\n\nOWNER QA DIRECTIVE (2026-12-04): No release or upload unless each complete video passes all mandatory gates: (1) full-length MP4 covering the entire exact MP3, verified by FFprobe and full decode, with no truncation and intact ending; (2) source audio preserved unchanged and final encoded audio checked for clipping, distortion, dropouts, silence, discontinuities, unexplained loudness changes, and duration mismatch, plus human listening review at opening/middle/ending; (3) unique actual Gemini Apps JPG visually reviewed as clearly relevant to that song's exact title/theme, 16:9 and subtitle-safe; (4) licensed lyrics with every LRC/SRT cue aligned to the actual sung words throughout the full track, not estimated or evenly spaced. Record hashes and objective QA evidence for MP3, lyrics, LRC, SRT, JPG and MP4. Missing any check means BLOCKED_QA_REVIEW. Never create test/demo media or claim a QA pass without evidence.",
   "status": "blocked_external",
   "cadence": "weekly",
   "created": "2026-11-29T00:00:00Z",
   "week_key": "2026-W49",
   "priority": "P0",
-  "started_at": "2026-12-04T05:41:22.409314Z",
   "agent_statuses": {
+    "music_chart_researcher": {
+      "status": "responded",
+      "updated_at": "2026-12-04T05:51:37+00:00",
+      "log_path": "reports/agent_runs/task_4/20261204T055137727756Z_music_chart_researcher_responded.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null,
+      "communication_message_ids": [
+        "fbf71e85-20d2-45c2-93f5-d00431da66b5",
+        "34172912-0974-410b-a9ca-a122952f9201",
+        "3d781c54-035a-4f0a-87af-73896841e366"
+      ]
+    },
+    "music_rights_clearance": {
+      "status": "responded",
+      "updated_at": "2026-12-04T05:52:02+00:00",
+      "log_path": "reports/agent_runs/task_4/20261204T055202298064Z_music_rights_clearance_responded.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null,
+      "communication_message_ids": [
+        "68aa9e50-fbc9-4e65-a7da-5bde630aa2ca",
+        "00267e65-7a6d-4ab5-871c-f1d096c72125",
+        "1c9969d1-ba29-4e6b-ac5f-05f95577bc9c",
+        "a326de61-d520-46cf-a4f8-1cd46c2b8f67"
+      ]
+    },
+    "music_producer": {
+      "status": "responded",
+      "updated_at": "2026-12-04T05:52:14+00:00",
+      "log_path": "reports/agent_runs/task_4/20261204T055214974832Z_music_producer_responded.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null,
+      "communication_message_ids": [
+        "7b9d6145-71ad-4bca-9a18-86b8ecc5f33c",
+        "589540d7-1935-4a34-b773-9d8fdc6a4b47",
+        "f8013f5f-e3a8-4307-abaa-b2eabbeb6e48",
+        "4f0bbda0-5d5d-4711-801c-177159de00bf"
+      ]
+    },
+    "lyric_video_producer": {
+      "status": "responded",
+      "updated_at": "2026-12-04T05:53:30+00:00",
+      "log_path": "reports/agent_runs/task_4/20261204T055330210578Z_lyric_video_producer_responded.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null,
+      "communication_message_ids": [
+        "0a48225b-53bd-49ba-a467-1b832cbbd77c",
+        "cc7107be-8938-4d3a-8697-a96121d98002",
+        "31db5424-5a50-485f-b1ea-e34a993bc410",
+        "e81b87aa-b971-4064-9f9e-b7f4794d1edb"
+      ]
+    },
+    "music_video_editor": {
+      "status": "responded",
+      "updated_at": "2026-12-04T05:53:41+00:00",
+      "log_path": "reports/agent_runs/task_4/20261204T055341223220Z_music_video_editor_responded.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null,
+      "communication_message_ids": [
+        "622f23d6-7648-4a95-a2cd-fb28bf7b4fdd",
+        "9bef6ac3-5e76-4eff-8875-5dba02d61fd8",
+        "1678b874-acd0-47f9-9730-8ea343c21194",
+        "13739919-07ae-4660-a050-a8c7cde4731c"
+      ]
+    },
+    "gemini_monitor": {
+      "status": "responded",
+      "updated_at": "2026-12-04T05:53:47+00:00",
+      "log_path": "reports/agent_runs/task_4/20261204T055347912301Z_gemini_monitor_responded.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null,
+      "communication_message_ids": [
+        "3d443194-dfb7-4ab0-982f-3d02e4a6cc5d",
+        "4e146fe7-d76e-44d6-a348-0b792a29ca11",
+        "82ba72e2-d9c4-4dcc-91f3-7fcb447ad5c6",
+        "fa907ebb-7ce1-4021-b114-f42e04e93c1b"
+      ]
+    },
+    "aion_developer_repair": {
+      "status": "responded",
+      "updated_at": "2026-12-04T05:54:00+00:00",
+      "log_path": "reports/agent_runs/task_4/20261204T055400201462Z_aion_developer_repair_responded.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null,
+      "communication_message_ids": [
+        "6e7a56d8-2921-4da7-86c0-e5ba0f31345b",
+        "729a320f-d647-4b3a-ab63-36f0696e7905",
+        "8774d727-5f93-4cd5-84fc-39b52f927208"
+      ]
+    },
+    "youtube_account_manager": {
+      "status": "responded",
+      "updated_at": "2026-12-04T05:55:21+00:00",
+      "log_path": "reports/agent_runs/task_4/20261204T055521713459Z_youtube_account_manager_responded.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null,
+      "communication_message_ids": [
+        "e1709cc2-90d0-4858-985e-3b74942cef24",
+        "db64aac0-f1c1-47f3-b9c6-7bb8da638b24",
+        "be612291-3c99-49e1-9e6e-b8994bd376e7"
+      ]
+    },
+    "youtube_publisher": {
+      "status": "responded",
+      "updated_at": "2026-12-04T05:55:32+00:00",
+      "log_path": "reports/agent_runs/task_4/20261204T055532400617Z_youtube_publisher_responded.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null,
+      "communication_message_ids": [
+        "a219e9ed-4815-45c6-9378-a4c3dde518d6",
+        "d0c72446-5481-45d3-bbd9-0458fb9ff26d",
+        "7e5aed73-645b-42f0-ad03-e7b4c81ccf6b",
+        "3f4ee0b8-f642-47fb-a5ff-7a3d9ba1c59c"
+      ]
+    },
+    "task_supervisor": {
+      "status": "responded",
+      "updated_at": "2026-12-04T05:57:18+00:00",
+      "log_path": "reports/agent_runs/task_4/20261204T055718427788Z_task_supervisor_responded.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null
+    },
+    "task_completion_auditor": {
+      "status": "responded",
+      "updated_at": "2026-12-04T05:51:24+00:00",
+      "log_path": "reports/agent_runs/task_4/20261204T055124863464Z_task_completion_auditor_responded.md",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "repair_attempt": 0,
+      "error": null
+    },
+    "seo_specialist": {
+      "status": "responded",
+      "updated_at": "2026-12-04T05:56:13+00:00",
+      "log_path": "reports/agent_runs/task_4/20261204T055613917128Z_seo_specialist_responded.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null,
+      "communication_message_ids": [
+        "d1ae7cee-2b96-40b2-b633-43baf21dfbe3",
+        "87563861-bf63-43d1-a766-2c2a9a9646b4",
+        "826a7297-4408-4587-a505-63d239ff1e30"
+      ]
+    },
+    "story_editor": {
+      "status": "responded",
+      "updated_at": "2026-12-04T05:56:55+00:00",
+      "log_path": "reports/agent_runs/task_4/20261204T055655677159Z_story_editor_responded.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null,
+      "communication_message_ids": [
+        "244cf8f7-7d64-404e-a2f9-9f50848e6208",
+        "536d83b2-c656-4560-8008-99f3857cfa89",
+        "81e72cd8-265f-40b8-bac2-c19bc6d05050",
+        "3dbc9cc2-be29-4713-babd-b52937a23ac4"
+      ]
+    },
+    "audience_growth_agent": {
+      "status": "responded",
+      "updated_at": "2026-12-04T05:57:03+00:00",
+      "log_path": "reports/agent_runs/task_4/20261204T055703525112Z_audience_growth_agent_responded.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null,
+      "communication_message_ids": [
+        "f514a7b6-46bc-48e6-8545-9bdd4af836ab",
+        "66791002-3b8b-48cb-8ca6-6e83b0e66551"
+      ]
+    },
+    "child_safety_reviewer": {
+      "status": "responded",
+      "updated_at": "2026-12-04T05:57:11+00:00",
+      "log_path": "reports/agent_runs/task_4/20261204T055711141549Z_child_safety_reviewer_responded.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null,
+      "communication_message_ids": [
+        "2a8c8085-a350-4d47-bc49-af84444d52fb",
+        "93f065d3-9042-4eca-8a77-de8e9715ffb6",
+        "fa598e1e-0f6f-458d-b272-13d18162d032",
+        "0d6a5ef1-b21e-46cc-ba74-8081d0674b36"
+      ]
+    }
+  },
+  "agent_cycle_complete": true,
+  "report": "reports/task_4_20261204T055718Z.md",
+  "previous_processed_at": "2026-12-04T05:43:05.548341Z",
+  "previous_last_error": "Recovery continues: ranks 4–10 are now recorded from Billboard sources; rights/assets are not cleared. Continue the next unreviewed chart candidates and lawful fallback production.",
+  "immediate_execution": true,
+  "dispatch_requested_at": "2026-12-04T06:00:00Z",
+  "latest_report": "reports/task_4/OWNER_DIRECTIVE_RESET_20261204.md",
+  "chart_refresh_report": "reports/task_4_global_top10_refresh_20261202.md",
+  "rights_leads_report": "reports/task_4_global_top10_rights_leads_20261202.md",
+  "chart_verified_at": "2026-12-02",
+  "rights_holder_map_report": "reports/task_4_global_top10_rights_holder_map_20261202.md",
+  "gemini_preflight": {
+    "status": "passed",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "request_id": null,
+    "verified_at": "2026-12-04T05:51:26.065008Z"
+  },
+  "skill_usage": {
+    "music_chart_researcher": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "test-driven-development",
+        "executing-plans",
+        "subagent-driven-development",
+        "dispatching-parallel-agents",
+        "requesting-code-review",
+        "verification-before-completion",
+        "main-only-git-workflow"
+      ],
+      "selected_at": "2026-12-04T05:51:26.076883Z"
+    },
+    "music_rights_clearance": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "test-driven-development",
+        "executing-plans",
+        "subagent-driven-development",
+        "dispatching-parallel-agents",
+        "requesting-code-review",
+        "verification-before-completion",
+        "main-only-git-workflow"
+      ],
+      "selected_at": "2026-12-04T05:51:26.079789Z"
+    },
+    "music_producer": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "test-driven-development",
+        "executing-plans",
+        "subagent-driven-development",
+        "dispatching-parallel-agents",
+        "requesting-code-review",
+        "verification-before-completion",
+        "main-only-git-workflow"
+      ],
+      "selected_at": "2026-12-04T05:51:26.082482Z"
+    },
+    "lyric_video_producer": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "test-driven-development",
+        "executing-plans",
+        "subagent-driven-development",
+        "dispatching-parallel-agents",
+        "requesting-code-review",
+        "verification-before-completion",
+        "main-only-git-workflow"
+      ],
+      "selected_at": "2026-12-04T05:51:26.085114Z"
+    },
+    "music_video_editor": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "test-driven-development",
+        "executing-plans",
+        "subagent-driven-development",
+        "dispatching-parallel-agents",
+        "requesting-code-review",
+        "verification-before-completion",
+        "main-only-git-workflow"
+      ],
+      "selected_at": "2026-12-04T05:51:26.087638Z"
+    },
+    "gemini_monitor": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "test-driven-development",
+        "executing-plans",
+        "subagent-driven-development",
+        "dispatching-parallel-agents",
+        "requesting-code-review",
+        "verification-before-completion",
+        "main-only-git-workflow"
+      ],
+      "selected_at": "2026-12-04T05:51:26.090241Z"
+    },
+    "aion_developer_repair": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "systematic-debugging",
+        "test-driven-development",
+        "executing-plans",
+        "subagent-driven-development",
+        "dispatching-parallel-agents",
+        "requesting-code-review",
+        "verification-before-completion"
+      ],
+      "selected_at": "2026-12-04T05:51:26.092820Z"
+    },
+    "youtube_account_manager": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "test-driven-development",
+        "executing-plans",
+        "subagent-driven-development",
+        "dispatching-parallel-agents",
+        "requesting-code-review",
+        "verification-before-completion",
+        "main-only-git-workflow"
+      ],
+      "selected_at": "2026-12-04T05:51:26.095400Z"
+    },
+    "youtube_publisher": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "test-driven-development",
+        "executing-plans",
+        "subagent-driven-development",
+        "dispatching-parallel-agents",
+        "requesting-code-review",
+        "verification-before-completion",
+        "main-only-git-workflow"
+      ],
+      "selected_at": "2026-12-04T05:51:26.098038Z"
+    },
+    "task_supervisor": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "test-driven-development",
+        "executing-plans",
+        "subagent-driven-development",
+        "dispatching-parallel-agents",
+        "requesting-code-review",
+        "verification-before-completion",
+        "main-only-git-workflow"
+      ],
+      "selected_at": "2026-12-04T05:51:26.100595Z"
+    },
+    "seo_specialist": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "test-driven-development",
+        "executing-plans",
+        "subagent-driven-development",
+        "dispatching-parallel-agents",
+        "requesting-code-review",
+        "verification-before-completion",
+        "main-only-git-workflow"
+      ],
+      "selected_at": "2026-12-04T05:51:26.103195Z"
+    },
+    "story_editor": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "test-driven-development",
+        "executing-plans",
+        "subagent-driven-development",
+        "dispatching-parallel-agents",
+        "requesting-code-review",
+        "verification-before-completion",
+        "main-only-git-workflow"
+      ],
+      "selected_at": "2026-12-04T05:51:26.105773Z"
+    },
+    "audience_growth_agent": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "test-driven-development",
+        "executing-plans",
+        "subagent-driven-development",
+        "dispatching-parallel-agents",
+        "requesting-code-review",
+        "verification-before-completion",
+        "main-only-git-workflow"
+      ],
+      "selected_at": "2026-12-04T05:51:26.108323Z"
+    },
+    "child_safety_reviewer": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "test-driven-development",
+        "executing-plans",
+        "subagent-driven-development",
+        "dispatching-parallel-agents",
+        "requesting-code-review",
+        "verification-before-completion",
+        "main-only-git-workflow"
+      ],
+      "selected_at": "2026-12-04T05:51:26.110948Z"
+    }
+  },
+  "agent_cycle_semantics": "fresh_owner_directive_dispatch_required; prior specialist responses superseded",
+  "review_board": {
+    "required_roles": [
+      "seo_specialist",
+      "story_editor",
+      "audience_growth_agent",
+      "child_safety_reviewer"
+    ],
+    "independent": true,
+    "status": "PENDING",
+    "requirement": "Each reviewer must inspect the exact media/metadata package independently and approve with reviewer identity, timestamp, notes and exact asset/metadata SHA-256 hashes. A response is not an approval."
+  },
+  "owner_recheck_requested_at": "2026-12-04T06:00:00Z",
+  "owner_recheck_reason": "Fresh Task #4 dispatch after explicit owner correction; discard stale instructions, preserve old logs, and require concrete per-track evidence.",
+  "previous_external_blocker": {
+    "owner": "KoalaTV channel owner / rights holders",
+    "action": "Provide verifiable master-use, composition/synchronization and asset permissions; then supply actual audio, timed lyrics and artwork paths or approve independently verified original assets.",
+    "reason": "Weekly release quota cannot pass: media files, independent rights proof and YouTube read-back receipts are not present.",
+    "recheck_at": "2026-12-05T05:43:05.548593+00:00",
+    "recheck_requested": false,
+    "set_at": "2026-12-04T05:43:05+00:00",
+    "superseded_at": "2026-12-04T06:00:00Z",
+    "superseded_reason": "This incorrectly escalated routine asset discovery/intake to the owner; AION agents own lawful research, acquisition and production. Only genuine owner-only permissions may be escalated."
+  },
+  "superseded_agent_statuses": {
     "music_chart_researcher": {
       "status": "responded",
       "updated_at": "2026-12-03T07:41:43+00:00",
@@ -237,267 +699,20 @@
       ]
     }
   },
-  "agent_cycle_complete": true,
-  "report": "reports/task_4_20261204T054305Z.md",
-  "previous_processed_at": "2026-11-30T19:38:19.656015Z",
-  "previous_last_error": "Recovery continues: ranks 4–10 are now recorded from Billboard sources; rights/assets are not cleared. Continue the next unreviewed chart candidates and lawful fallback production.",
-  "immediate_execution": true,
-  "dispatch_requested_at": "2026-12-04T05:39:01.223Z",
-  "last_attempt_at": "2026-12-01T18:49:01Z",
-  "latest_report": "reports/task_4_global_top10_rights_holder_map_20261202.md",
-  "processed_at": "2026-12-04T05:43:05.548341Z",
-  "chart_refresh_report": "reports/task_4_global_top10_refresh_20261202.md",
-  "rights_leads_report": "reports/task_4_global_top10_rights_leads_20261202.md",
-  "chart_verified_at": "2026-12-02",
-  "rights_holder_map_report": "reports/task_4_global_top10_rights_holder_map_20261202.md",
-  "gemini_preflight": {
-    "status": "passed",
-    "provider": "gemini",
-    "model": "gemini-3.5-flash-lite",
-    "request_id": null,
-    "verified_at": "2026-12-04T05:41:23.480005Z"
-  },
-  "skill_usage": {
-    "music_chart_researcher": {
-      "selected": [
-        "using-superpowers",
-        "brainstorming",
-        "writing-plans",
-        "systematic-debugging",
-        "test-driven-development",
-        "executing-plans",
-        "subagent-driven-development",
-        "dispatching-parallel-agents",
-        "requesting-code-review",
-        "verification-before-completion"
-      ],
-      "selected_at": "2026-12-03T07:41:37.825939Z"
-    },
-    "music_rights_clearance": {
-      "selected": [
-        "using-superpowers",
-        "brainstorming",
-        "writing-plans",
-        "systematic-debugging",
-        "test-driven-development",
-        "executing-plans",
-        "subagent-driven-development",
-        "dispatching-parallel-agents",
-        "requesting-code-review",
-        "verification-before-completion"
-      ],
-      "selected_at": "2026-12-03T07:41:37.829201Z"
-    },
-    "music_producer": {
-      "selected": [
-        "using-superpowers",
-        "brainstorming",
-        "writing-plans",
-        "systematic-debugging",
-        "test-driven-development",
-        "executing-plans",
-        "subagent-driven-development",
-        "dispatching-parallel-agents",
-        "requesting-code-review",
-        "verification-before-completion"
-      ],
-      "selected_at": "2026-12-03T07:41:37.832204Z"
-    },
-    "lyric_video_producer": {
-      "selected": [
-        "using-superpowers",
-        "brainstorming",
-        "writing-plans",
-        "systematic-debugging",
-        "test-driven-development",
-        "executing-plans",
-        "subagent-driven-development",
-        "dispatching-parallel-agents",
-        "requesting-code-review",
-        "verification-before-completion"
-      ],
-      "selected_at": "2026-12-03T07:41:37.835130Z"
-    },
-    "music_video_editor": {
-      "selected": [
-        "using-superpowers",
-        "brainstorming",
-        "writing-plans",
-        "systematic-debugging",
-        "test-driven-development",
-        "executing-plans",
-        "subagent-driven-development",
-        "dispatching-parallel-agents",
-        "requesting-code-review",
-        "verification-before-completion"
-      ],
-      "selected_at": "2026-12-03T11:31:55.053107Z"
-    },
-    "gemini_monitor": {
-      "selected": [
-        "using-superpowers",
-        "brainstorming",
-        "writing-plans",
-        "systematic-debugging",
-        "test-driven-development",
-        "executing-plans",
-        "subagent-driven-development",
-        "dispatching-parallel-agents",
-        "requesting-code-review",
-        "verification-before-completion"
-      ],
-      "selected_at": "2026-12-03T11:31:55.056985Z"
-    },
-    "aion_developer_repair": {
-      "selected": [
-        "using-superpowers",
-        "brainstorming",
-        "writing-plans",
-        "systematic-debugging",
-        "test-driven-development",
-        "executing-plans",
-        "subagent-driven-development",
-        "dispatching-parallel-agents",
-        "requesting-code-review",
-        "verification-before-completion"
-      ],
-      "selected_at": "2026-12-03T11:31:55.060921Z"
-    },
-    "youtube_account_manager": {
-      "selected": [
-        "using-superpowers",
-        "brainstorming",
-        "writing-plans",
-        "systematic-debugging",
-        "test-driven-development",
-        "executing-plans",
-        "subagent-driven-development",
-        "dispatching-parallel-agents",
-        "requesting-code-review",
-        "verification-before-completion"
-      ],
-      "selected_at": "2026-12-03T11:31:55.064942Z"
-    },
-    "youtube_publisher": {
-      "selected": [
-        "using-superpowers",
-        "brainstorming",
-        "writing-plans",
-        "systematic-debugging",
-        "test-driven-development",
-        "executing-plans",
-        "subagent-driven-development",
-        "dispatching-parallel-agents",
-        "requesting-code-review",
-        "verification-before-completion"
-      ],
-      "selected_at": "2026-12-03T11:31:55.068887Z"
-    },
-    "task_supervisor": {
-      "selected": [
-        "using-superpowers",
-        "brainstorming",
-        "writing-plans",
-        "test-driven-development",
-        "executing-plans",
-        "subagent-driven-development",
-        "dispatching-parallel-agents",
-        "requesting-code-review",
-        "verification-before-completion",
-        "main-only-git-workflow"
-      ],
-      "selected_at": "2026-12-04T05:41:23.489201Z"
-    },
-    "seo_specialist": {
-      "selected": [
-        "using-superpowers",
-        "brainstorming",
-        "writing-plans",
-        "test-driven-development",
-        "executing-plans",
-        "subagent-driven-development",
-        "dispatching-parallel-agents",
-        "requesting-code-review",
-        "verification-before-completion",
-        "main-only-git-workflow"
-      ],
-      "selected_at": "2026-12-04T05:41:23.492413Z"
-    },
-    "story_editor": {
-      "selected": [
-        "using-superpowers",
-        "brainstorming",
-        "writing-plans",
-        "test-driven-development",
-        "executing-plans",
-        "subagent-driven-development",
-        "dispatching-parallel-agents",
-        "requesting-code-review",
-        "verification-before-completion",
-        "main-only-git-workflow"
-      ],
-      "selected_at": "2026-12-04T05:41:23.495544Z"
-    },
-    "audience_growth_agent": {
-      "selected": [
-        "using-superpowers",
-        "brainstorming",
-        "writing-plans",
-        "test-driven-development",
-        "executing-plans",
-        "subagent-driven-development",
-        "dispatching-parallel-agents",
-        "requesting-code-review",
-        "verification-before-completion",
-        "main-only-git-workflow"
-      ],
-      "selected_at": "2026-12-04T05:41:23.498814Z"
-    },
-    "child_safety_reviewer": {
-      "selected": [
-        "using-superpowers",
-        "brainstorming",
-        "writing-plans",
-        "test-driven-development",
-        "executing-plans",
-        "subagent-driven-development",
-        "dispatching-parallel-agents",
-        "requesting-code-review",
-        "verification-before-completion",
-        "main-only-git-workflow"
-      ],
-      "selected_at": "2026-12-04T05:41:23.501993Z"
-    }
-  },
-  "agent_cycle_semantics": "assigned production and independent review responses are separate from artifact verification and release authorization",
-  "review_board": {
-    "required_roles": [
-      "seo_specialist",
-      "story_editor",
-      "audience_growth_agent",
-      "child_safety_reviewer"
-    ],
-    "independent": true,
-    "status": "PENDING",
-    "requirement": "Each reviewer must inspect the exact media/metadata package independently and approve with reviewer identity, timestamp, notes and exact asset/metadata SHA-256 hashes. A response is not an approval."
-  },
-  "owner_recheck_requested_at": "2026-12-04T05:39:01.223Z",
-  "owner_recheck_reason": "Owner explicitly requested immediate AION re-dispatch after pinning stricter full-video, audio-integrity, artwork-relevance and lyric-synchronization QA gates.",
-  "previous_external_blocker": {
-    "owner": "AION agents, Gemini and Termux production pipeline",
-    "action": "Run Task #4 using the free-only Gemini Apps JPG + authorized full-length MP3 + licensed audio-aligned LRC/SRT workflow; render complete MP4s with FFmpeg/FFprobe in Android Termux and preserve exact artifacts and evidence.",
-    "reason": "Owner's current production format: no GIF. Each song requires a unique Gemini Apps JPG related to its exact title/theme, a lawful full MP3, licensed lyrics with audio-derived timestamps, and a full-length FFmpeg MP4. No paid Gemini image API, audio generation, ACE-Step, ComfyUI or alternate image backend.",
-    "recheck_at": "2026-12-04T11:33:33.154738+00:00",
-    "recheck_requested": true,
-    "set_at": "2026-12-03T11:33:33+00:00"
-  },
+  "superseded_reports": [
+    "reports/task_4_20261204T054305Z.md",
+    "reports/task_4_global_top10_rights_holder_map_20261202.md"
+  ],
+  "previous_last_attempt_at": "2026-12-01T18:49:01Z",
+  "started_at": "2026-12-04T05:51:24.958882Z",
+  "processed_at": "2026-12-04T05:57:18.428435Z",
   "external_blocker": {
     "owner": "KoalaTV channel owner / rights holders",
     "action": "Provide verifiable master-use, composition/synchronization and asset permissions; then supply actual audio, timed lyrics and artwork paths or approve independently verified original assets.",
     "reason": "Weekly release quota cannot pass: media files, independent rights proof and YouTube read-back receipts are not present.",
-    "recheck_at": "2026-12-05T05:43:05.548593+00:00",
+    "recheck_at": "2026-12-05T05:57:18.428594+00:00",
     "recheck_requested": false,
-    "set_at": "2026-12-04T05:43:05+00:00"
+    "set_at": "2026-12-04T05:57:18+00:00"
   },
   "last_error": "External production and rights evidence required; no release success claimed."
 }
