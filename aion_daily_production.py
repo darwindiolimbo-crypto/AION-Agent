@@ -9,9 +9,8 @@ from modules.free_video_pipeline import render_episode_video
 
 def run_daily_pipeline() -> None:
     run_id = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
-    topic = os.getenv(
-        "AION_TOPIC_PROMPT",
-        "Practical AI automation, tech tips, and productivity workflows",
+    topic = os.getenv("AION_TOPIC_PROMPT") or (
+        "Practical AI automation, tech tips, and productivity workflows"
     )
     brain = AionBrain()
     plan = brain.plan_episode(niche_prompt=topic, namespace="production")
