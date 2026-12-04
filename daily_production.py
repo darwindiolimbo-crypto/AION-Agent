@@ -3,6 +3,7 @@ import os
 
 from brain import AionBrain
 from modules.free_video_pipeline import render_episode_video
+from modules.option2_free_pipeline import render_free_video
 
 
 def run_daily_pipeline() -> None:
@@ -19,6 +20,10 @@ def run_daily_pipeline() -> None:
     video_path = brain.execute_with_retry(
         "render_episode_video",
         lambda: render_episode_video(plan, output_mp4=output_mp4),
+        fallback_fn=lambda: render_free_video(
+            script=plan.full_narration,
+            output_mp4=output_mp4,
+        ),
         retries=2,
     )
 
