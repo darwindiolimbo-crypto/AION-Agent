@@ -18,7 +18,7 @@ permissions:
   actions: write
 
 concurrency:
-  group: koalatv-hourly-supervisor
+  group: koalatv-hourly-supervisor-${{ github.event_name }}
   cancel-in-progress: false
 
 jobs:
@@ -92,7 +92,7 @@ jobs:
             rmdir "$PUSH_WORKTREE"
             if git fetch origin main \
               && git worktree add --detach "$PUSH_WORKTREE" origin/main \
-              && git -C "$PUSH_WORKTREE" -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" cherry-pick "$SUPERVISOR_COMMIT" \
+              && git -C "$PUSH_WORKTREE" -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" cherry-pick -X ours "$SUPERVISOR_COMMIT" \
               && git -C "$PUSH_WORKTREE" push origin HEAD:refs/heads/main; then
               echo "Supervisor reports and recovery state committed to main."
             else
