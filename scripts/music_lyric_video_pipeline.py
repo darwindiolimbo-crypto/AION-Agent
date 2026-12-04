@@ -43,43 +43,37 @@ def safe_asset(value: str, extensions: set[str]) -> Path:
 
 
 def _permission_ok(permission, label, today):
+    """Require track-specific, hash-bound grants for every operation we perform."""
     if not isinstance(permission, dict):
         return False, f"{label}: written permission record missing"
     status = str(permission.get("status", "")).upper()
     if status not in {"CLEARED", "PUBLIC_DOMAIN_VERIFIED"}:
         return False, f"{label}: status must be CLEARED or PUBLIC_DOMAIN_VERIFIED (found {status or 'missing'})"
-    rights_holder = str(permission.get("rights_holder", "")).strip()
-    if not rights_holder:
-        return False, f"{label}: rights_holder missing"
-    license_reference = str(permission.get("license_reference", "")).strip()
-    if not license_reference:
-        return False, f"{label}: license_reference missing"
-    evidence = permission.get("evidence_file")
+    for field in ("rights_holder", "license_reference", "territory", "term_start", "term_end", "evidence_file"):
+        if not str(permission.get(field, "")).strip():
+            return False, f"{label}: {field} missing"
+    for field in ("download_authorized", "reproduction_authorized", "youtube_sync", "monetization", "derivative_edits"):
+        if permission.get(field) is not True:
+            return False, f"{label}: explicit {field} permission is required"
     try:
-        evidence_path = safe_asset(evidence, {".pdf", ".txt", ".md", ".eml"})
-    except ValueError as exc:
-        return False, f"{label}: {exc}"
-    territory = str(permission.get("territory", "")).strip()
-    term_start = str(permission.get("term_start", "")).strip()
-    term_end = str(permission.get("term_end", "")).strip()
-    try:
-        if term_start and date.fromisoformat(term_start) > today:
+        if date.fromisoformat(permission["term_start"]) > today:
             return False, f"{label}: permission term has not started"
-    except ValueError:
-        return False, f"{label}: term_start must be YYYY-MM-DD"
-    if not territory:
-        return False, f"{label}: territory missing"
-    try:
-        if date.fromisoformat(term_end) < today:
+        if date.fromisoformat(permission["term_end"]) < today:
             return False, f"{label}: permission term expired"
     except ValueError:
-        return False, f"{label}: term_end must be YYYY-MM-DD"
-    if permission.get("youtube_sync") is not True:
-        return False, f"{label}: YouTube synchronization permission not confirmed"
-    if permission.get("monetization") is not True:
-        return False, f"{label}: monetization permission not confirmed"
-    if permission.get("derivative_edits") is not True:
-        return False, f"{label}: derivative-edit permission not confirmed"
+        return False, f"{label}: term_start and term_end must be YYYY-MM-DD"
+    territory = str(permission.get("territory", "")).strip().casefold()
+    if territory not in {"global", "worldwide", "world-wide", "philippines"}:
+        return False, f"{label}: permission territory does not cover the release"
+    try:
+        evidence_path = safe_asset(permission.get("evidence_file"), {".pdf", ".txt", ".md", ".eml"})
+    except ValueError as exc:
+        return False, f"{label}: {exc}"
+    evidence_hash = str(permission.get("evidence_sha256", "")).lower()
+    if not re.fullmatch(r"[0-9a-f]{64}", evidence_hash):
+        return False, f"{label}: evidence_sha256 missing or invalid"
+    if evidence_hash != _sha256(evidence_path):
+        return False, f"{label}: permission evidence SHA-256 mismatch"
     if not evidence_path.read_bytes().strip():
         return False, f"{label}: permission evidence file is empty"
     return True, ""
@@ -107,38 +101,16 @@ def validate_entry(entry, today=None, include_rights=True):
         errors.append("source_url must be a verifiable HTTPS URL")
 
     if include_rights:
-        creative_for_rights = entry.get("creative_work")
-        if isinstance(creative_for_rights, dict) and creative_for_rights.get("is_original") is True:
-            attestation = entry.get("original_work_rights")
-            if not isinstance(attestation, dict) or attestation.get("status") != "OWNER_ATTESTED":
-                errors.append("original work ownership: OWNER_ATTESTED channel-owner confirmation is required")
-            else:
-                if attestation.get("rights_holder") != "KoalaTV":
-                    errors.append("original work ownership: rights_holder must be KoalaTV for owner-directed AION originals")
-                if attestation.get("attestation_source") != "explicit_channel_owner_directive_2026-12-03":
-                    errors.append("original work ownership: explicit channel-owner directive reference missing")
-                if attestation.get("youtube_upload_authorized") is not True:
-                    errors.append("original work ownership: YouTube upload authorization missing")
-                scope = str(attestation.get("scope", "")).casefold()
-                if "aion-generated original" not in scope or "third-party" not in scope:
-                    errors.append("original work ownership: scope must limit the attestation to AION originals and exclude third-party materials")
-                try:
-                    evidence_path = safe_asset(attestation.get("evidence_file"), {".json"})
-                    evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
-                    evidence_owner = evidence.get("owner_attestation", {})
-                    if evidence_owner.get("rights_holder") != "KoalaTV" or evidence_owner.get("youtube_upload_authorized") is not True:
-                        errors.append("original work ownership: generation evidence does not contain the matching owner attestation")
-                    if evidence.get("generation", {}).get("status") != "GENERATED_AND_VERIFIED":
-                        errors.append("original work ownership: generated-media evidence is not verified")
-                except (ValueError, OSError, json.JSONDecodeError) as exc:
-                    errors.append(f"original work ownership: owner-attestation evidence invalid ({exc})")
-        else:
-            rights = entry.get("rights", {})
-            for key, label in (("master", "master recording"), ("composition", "composition/lyrics"), ("lyrics", "lyrics/synchronization"), ("artwork", "artwork")):
-                ok, reason = _permission_ok(rights.get(key) if isinstance(rights, dict) else None,
-                                            label, today)
-                if not ok:
-                    errors.append(reason)
+        # Task #4 is explicitly third-party chart recordings only. An "original"
+        # declaration must never bypass third-party master/composition clearance.
+        if entry.get("creative_work") is not None or entry.get("original_work_rights") is not None:
+            errors.append("owner directive: generated/original audio is prohibited for this chart-recording task")
+        rights = entry.get("rights", {})
+        for key, label in (("master", "master recording"), ("composition", "composition synchronization"), ("lyrics", "licensed lyric reproduction/synchronization")):
+            ok, reason = _permission_ok(rights.get(key) if isinstance(rights, dict) else None,
+                                        label, today)
+            if not ok:
+                errors.append(reason)
     try:
         safe_asset(entry.get("audio_file"), AUDIO_EXTS)
     except ValueError as exc:
@@ -529,7 +501,7 @@ def render_entry(entry, out_dir):
         "-vf", ",".join(filters), "-t", f"{duration:.3f}",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
         "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-b:a", "256k",
-        "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-shortest",
+         "-shortest",
         "-movflags", "+faststart", str(video)
     ])
     av_report = inspect_av(video, tolerance=0.20)
