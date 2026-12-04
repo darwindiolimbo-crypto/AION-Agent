@@ -5,7 +5,7 @@ import subprocess
 import sys
 
 from daily_production import run_daily_pipeline
-from modules.lyric_agent_resolver import resolve_manifest_with_brain
+from modules.lyric_blocker_audit import audit_lyric_blockers
 
 
 def main() -> None:
@@ -15,9 +15,9 @@ def main() -> None:
     )
     os.environ["AION_TOPIC_PROMPT"] = topic
 
-    print("[AION WORKFLOW] Resolving lyric manifest & assets via production brain...")
-    res = resolve_manifest_with_brain()
-    print(f"[AION WORKFLOW] Lyric manifest resolver result: {res}")
+    print("[AION WORKFLOW] Auditing lyric manifest blockers (read-only)...")
+    audit_summary = audit_lyric_blockers()
+    print(f"[AION WORKFLOW] Lyric audit summary: {audit_summary}")
 
     print(f"[AION WORKFLOW] Starting actual production run -> {topic}")
     run_daily_pipeline()
