@@ -42,6 +42,19 @@ def safe_asset(value: str, extensions: set[str]) -> Path:
     return path
 
 
+def safe_audio_asset(value: str) -> Path:
+    """Accept project assets or owner-supplied MP3s from Android Music only."""
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError("Missing audio path.")
+    path = (ROOT / value).resolve()
+    allowed_roots = (ASSETS.resolve(), Path("/storage/emulated/0/Music").resolve())
+    if not any(root == path or root in path.parents for root in allowed_roots):
+        raise ValueError("Audio must be inside project assets or /storage/emulated/0/Music.")
+    if path.suffix.lower() not in AUDIO_EXTS or not path.is_file() or path.stat().st_size == 0:
+        raise ValueError(f"Missing, empty or unsupported audio file: {value}")
+    return path
+
+
 def validate_entry(entry, today=None, include_rights=True):
     today = today or date.today()
     errors = []
@@ -98,7 +111,7 @@ def validate_entry(entry, today=None, include_rights=True):
     # through the configured YouTube flow and record only actual platform
     # processing, claims, restrictions, blocks or takedowns.
     try:
-        safe_asset(entry.get("audio_file"), AUDIO_EXTS)
+        safe_audio_asset(entry.get("audio_file"))
     except ValueError as exc:
         errors.append(f"audio: {exc}")
     try:
@@ -402,7 +415,7 @@ def render_entry(entry, out_dir):
     production_errors = validate_entry(entry, include_rights=True)
     if production_errors:
         raise ValueError("Entry failed production validation: " + "; ".join(production_errors))
-    audio = safe_asset(entry["audio_file"], AUDIO_EXTS)
+    audio = safe_audio_asset(entry["audio_file"])
     lyrics = safe_asset(entry["lyrics_file"], {".lrc"})
     source_background = safe_asset(entry["background_file"], BACKGROUND_EXTS)
     rows = parse_lrc(lyrics)
