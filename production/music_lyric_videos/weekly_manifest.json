@@ -20,7 +20,7 @@
         }
       },
       "audio_file": "production/music_lyric_videos/audio/Wham! - Last Christmas (Official Video)_256k.mp3",
-      "lyrics_file": "",
+      "lyrics_file": "production/music_lyric_videos/assets/gemini_lyrics/global_01_Last_Christmas.lrc",
       "background_file": "",
       "chart_evidence_url": "https://ca.billboard.com/charts/billboard-global-200/2026-12-05",
       "chart_verified_at": "2026-12-04",
@@ -33,7 +33,18 @@
       },
       "audio_source": "owner_supplied_repository",
       "audio_sha256": "e38cfafcd553d5f2fe9193f58e24226ac276155714f524ad8b2cc6f5743c2522",
-      "audio_duration_seconds": 278.43
+      "audio_duration_seconds": 278.43,
+      "lyrics_text_file": "production/music_lyric_videos/assets/gemini_lyrics/global_01_Last_Christmas.lyrics.txt",
+      "srt_file": "production/music_lyric_videos/assets/gemini_lyrics/global_01_Last_Christmas.srt",
+      "lyric_alignment": {
+        "status": "VERIFIED",
+        "method": "gemini_audio_alignment",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "audio_sha256": "e38cfafcd553d5f2fe9193f58e24226ac276155714f524ad8b2cc6f5743c2522",
+        "lyrics_sha256": "1b9d26444c7cb5dfe3831cb18818e49596249f641dc8ff86e638c67277898719",
+        "evidence_file": "production/music_lyric_videos/assets/gemini_lyrics/global_01_Last_Christmas.alignment.json"
+      }
     },
     {
       "territory": "global",

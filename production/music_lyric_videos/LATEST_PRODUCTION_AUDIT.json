@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "audited_at": "2026-12-04T13:14:39.527156+00:00",
+  "audited_at": "2026-12-04T14:44:18.257244+00:00",
   "status": "PRODUCTION_BLOCKED",
   "completion_is_based_on": "actual files, hashes, technical QA, review records and YouTube receipts; AION does not pre-classify source-use permission or predict Content ID; never agent text/status",
   "counts": {
@@ -60,8 +60,8 @@
         "platform_evaluation": "AWAITING_YOUTUBE"
       },
       "audio_sha256": "e38cfafcd553d5f2fe9193f58e24226ac276155714f524ad8b2cc6f5743c2522",
-      "lrc_sha256": null,
-      "srt_sha256": null,
+      "lrc_sha256": "1b9d26444c7cb5dfe3831cb18818e49596249f641dc8ff86e638c67277898719",
+      "srt_sha256": "9d107d22f5bebea9891a68d99f9581a108341b0ae63793299f246f0999e41a8e",
       "background_sha256": null,
       "video_sha256": null,
       "blockers": [
@@ -69,9 +69,7 @@
         "FULL_RENDERED_MP4_MISSING_OR_HASH_MISMATCH",
         "HASH_BOUND_FINAL_MP4_LISTENING_REVIEW_MISSING",
         "HASH_BOUND_HUMAN_AUDIO_LISTENING_REVIEW_MISSING",
-        "LYRIC_ALIGNMENT_EVIDENCE_FILE_MISSING",
         "OWNER_RELEASE_AUTHORIZATION_MISSING",
-        "TIMED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING",
         "UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED",
         "YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING"
       ],
@@ -592,8 +590,8 @@
         "platform_evaluation": "AWAITING_YOUTUBE"
       },
       "audio_sha256": "e38cfafcd553d5f2fe9193f58e24226ac276155714f524ad8b2cc6f5743c2522",
-      "lrc_sha256": null,
-      "srt_sha256": null,
+      "lrc_sha256": "1b9d26444c7cb5dfe3831cb18818e49596249f641dc8ff86e638c67277898719",
+      "srt_sha256": "9d107d22f5bebea9891a68d99f9581a108341b0ae63793299f246f0999e41a8e",
       "background_sha256": null,
       "video_sha256": null,
       "blockers": [
@@ -601,9 +599,7 @@
         "FULL_RENDERED_MP4_MISSING_OR_HASH_MISMATCH",
         "HASH_BOUND_FINAL_MP4_LISTENING_REVIEW_MISSING",
         "HASH_BOUND_HUMAN_AUDIO_LISTENING_REVIEW_MISSING",
-        "LYRIC_ALIGNMENT_EVIDENCE_FILE_MISSING",
         "OWNER_RELEASE_AUTHORIZATION_MISSING",
-        "TIMED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING",
         "UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED",
         "YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING"
       ],

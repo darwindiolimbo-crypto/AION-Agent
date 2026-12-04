@@ -1,0 +1,233 @@
+{
+  "status": "VERIFIED",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "request_receipt": {
+    "http_status": 200,
+    "request_id": null,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "generated_at": "2026-12-04T14:42:43.175709+00:00",
+    "raw_response_file": "production/music_lyric_videos/assets/gemini_lyrics/global_01_Last_Christmas.gemini_raw_response.json"
+  },
+  "transcription_basis": "direct listening to the supplied MP3",
+  "language": "English",
+  "coverage_notes": "The transcription covers the complete track from the opening through the fade out ending at 277.53 seconds.",
+  "uncertain_cues": [
+    {
+      "index": 25,
+      "reason": "Background vocals and ad-libs overlap clearly near the end of the line.",
+      "text": "A face on a lover with a fire in his heart, a man under cover, but you torn me apart."
+    }
+  ],
+  "track": {
+    "territory": "global",
+    "rank": 1,
+    "artist": "Wham!",
+    "title": "Last Christmas",
+    "chart_week": "2026-12-05"
+  },
+  "audio_sha256": "e38cfafcd553d5f2fe9193f58e24226ac276155714f524ad8b2cc6f5743c2522",
+  "audio_duration_seconds": 278.430476,
+  "audio_media": {
+    "codec": "mp3",
+    "bytes": 7590418
+  },
+  "lyrics_text_file": "production/music_lyric_videos/assets/gemini_lyrics/global_01_Last_Christmas.lyrics.txt",
+  "lyrics_text_sha256": "1c90889bc63e09758bf0a048f12a7ee00aed8f66b880c08d8bd946b3c1b96ddf",
+  "lyrics_lrc_file": "production/music_lyric_videos/assets/gemini_lyrics/global_01_Last_Christmas.lrc",
+  "lyrics_sha256": "1b9d26444c7cb5dfe3831cb18818e49596249f641dc8ff86e638c67277898719",
+  "lyrics_srt_file": "production/music_lyric_videos/assets/gemini_lyrics/global_01_Last_Christmas.srt",
+  "srt_sha256": "9d107d22f5bebea9891a68d99f9581a108341b0ae63793299f246f0999e41a8e",
+  "cues": [
+    {
+      "index": 1,
+      "start_seconds": 18.23,
+      "end_seconds": 21.63,
+      "matched_text": "Last Christmas, I gave you my heart,",
+      "confidence": 1.0
+    },
+    {
+      "index": 2,
+      "start_seconds": 21.63,
+      "end_seconds": 26.69,
+      "matched_text": "but the very next day you gave it away.",
+      "confidence": 1.0
+    },
+    {
+      "index": 3,
+      "start_seconds": 26.69,
+      "end_seconds": 31.33,
+      "matched_text": "This year, to save me from tears,",
+      "confidence": 1.0
+    },
+    {
+      "index": 4,
+      "start_seconds": 31.33,
+      "end_seconds": 35.79,
+      "matched_text": "I'll give it to someone special.",
+      "confidence": 1.0
+    },
+    {
+      "index": 5,
+      "start_seconds": 36.63,
+      "end_seconds": 40.09,
+      "matched_text": "Last Christmas, I gave you my heart,",
+      "confidence": 1.0
+    },
+    {
+      "index": 6,
+      "start_seconds": 40.09,
+      "end_seconds": 44.59,
+      "matched_text": "but the very next day you gave it away.",
+      "confidence": 1.0
+    },
+    {
+      "index": 7,
+      "start_seconds": 44.59,
+      "end_seconds": 49.33,
+      "matched_text": "This year, to save me from tears,",
+      "confidence": 1.0
+    },
+    {
+      "index": 8,
+      "start_seconds": 49.33,
+      "end_seconds": 54.19,
+      "matched_text": "I'll give it to someone special.",
+      "confidence": 1.0
+    },
+    {
+      "index": 9,
+      "start_seconds": 112.59,
+      "end_seconds": 116.73,
+      "matched_text": "Once bitten and twice shy,",
+      "confidence": 1.0
+    },
+    {
+      "index": 10,
+      "start_seconds": 116.73,
+      "end_seconds": 121.39,
+      "matched_text": "I keep my distance, but you still catch my eye.",
+      "confidence": 1.0
+    },
+    {
+      "index": 11,
+      "start_seconds": 121.39,
+      "end_seconds": 126.13,
+      "matched_text": "Tell me, baby, do you recognize me?",
+      "confidence": 1.0
+    },
+    {
+      "index": 12,
+      "start_seconds": 126.13,
+      "end_seconds": 130.63,
+      "matched_text": "Well, it's been a year, it doesn't surprise me.",
+      "confidence": 1.0
+    },
+    {
+      "index": 13,
+      "start_seconds": 130.63,
+      "end_seconds": 138.93,
+      "matched_text": "(Merry Christmas) I wrapped it up and sent it, with a note saying, \"I love you,\" I meant it.",
+      "confidence": 1.0
+    },
+    {
+      "index": 14,
+      "start_seconds": 138.93,
+      "end_seconds": 147.53,
+      "matched_text": "Now I know what a fool I've been, but if you kissed me now, I know you'd fool me again.",
+      "confidence": 1.0
+    },
+    {
+      "index": 15,
+      "start_seconds": 147.53,
+      "end_seconds": 151.37,
+      "matched_text": "Last Christmas, I gave you my heart,",
+      "confidence": 1.0
+    },
+    {
+      "index": 16,
+      "start_seconds": 151.37,
+      "end_seconds": 155.87,
+      "matched_text": "but the very next day you gave it away.",
+      "confidence": 1.0
+    },
+    {
+      "index": 17,
+      "start_seconds": 155.87,
+      "end_seconds": 160.71,
+      "matched_text": "This year, to save me from tears,",
+      "confidence": 1.0
+    },
+    {
+      "index": 18,
+      "start_seconds": 160.71,
+      "end_seconds": 165.73,
+      "matched_text": "I'll give it to someone special.",
+      "confidence": 1.0
+    },
+    {
+      "index": 19,
+      "start_seconds": 206.13,
+      "end_seconds": 209.61,
+      "matched_text": "Last Christmas, I gave you my heart,",
+      "confidence": 1.0
+    },
+    {
+      "index": 20,
+      "start_seconds": 209.61,
+      "end_seconds": 214.21,
+      "matched_text": "but the very next day you gave it away.",
+      "confidence": 1.0
+    },
+    {
+      "index": 21,
+      "start_seconds": 214.21,
+      "end_seconds": 218.99,
+      "matched_text": "This year, to save me from tears,",
+      "confidence": 1.0
+    },
+    {
+      "index": 22,
+      "start_seconds": 218.99,
+      "end_seconds": 224.23,
+      "matched_text": "I'll give it to someone special.",
+      "confidence": 1.0
+    },
+    {
+      "index": 23,
+      "start_seconds": 242.09,
+      "end_seconds": 251.05,
+      "matched_text": "A crowded room, friends with tired eyes, I'm hiding from you and your soul of ice.",
+      "confidence": 1.0
+    },
+    {
+      "index": 24,
+      "start_seconds": 251.05,
+      "end_seconds": 259.97,
+      "matched_text": "My God, I thought you were someone to rely on, me? I guess I was a shoulder to cry on.",
+      "confidence": 1.0
+    },
+    {
+      "index": 25,
+      "start_seconds": 259.97,
+      "end_seconds": 269.83,
+      "matched_text": "A face on a lover with a fire in his heart, a man under cover, but you torn me apart.",
+      "confidence": 0.85
+    },
+    {
+      "index": 26,
+      "start_seconds": 269.83,
+      "end_seconds": 272.55,
+      "matched_text": "Ooh, ooh.",
+      "confidence": 0.95
+    },
+    {
+      "index": 27,
+      "start_seconds": 272.55,
+      "end_seconds": 277.53,
+      "matched_text": "Now I found a real love, you'll never fool me again.",
+      "confidence": 1.0
+    }
+  ]
+}
