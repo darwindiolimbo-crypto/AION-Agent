@@ -11,8 +11,8 @@ TERRITORY="${1:-global}"
 DOWNLOADS="/storage/emulated/0/Download"
 
 case "$TERRITORY" in
-  global|philippines|both) ;;
-  *) echo "Usage: bash scripts/koalatv_termux_production.sh [global|philippines|both]"; exit 2 ;;
+  global|philippines) ;;
+  *) echo "Usage: bash scripts/koalatv_termux_production.sh [global|philippines]"; exit 2 ;;
 esac
 
 if ! command -v pkg >/dev/null 2>&1; then
@@ -36,7 +36,7 @@ pkg install -y python ffmpeg python-pillow git
 python3 --version
 ffmpeg -version | head -n 1
 ffprobe -version | head -n 1
-python3 -c 'from PIL import Image; print("Pillow:", Image.__version__)'
+python3 -c 'import PIL; print("Pillow:", PIL.__version__)'
 
 if [ ! -d "$DOWNLOADS" ]; then
   echo "Requesting Android shared-storage permission..."
