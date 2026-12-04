@@ -810,9 +810,11 @@ def _agent_result_status(agent_id, output, *, response_is_deliverable=False):
     text = str(output or "").strip()
     if not text:
         return "failed"
+    # Normalize common Markdown forms such as "- **Status:** \`BLOCKED\`".
+    normalized = re.sub(r"[*\x60]", "", text)
     explicit_failure = re.search(
-        r"(?im)^\s*(?:[-*]\s*)?(?:\*\*)?status(?:\*\*)?\s*:\s*(?:\*\*)?\s*(?:`)?(?:blocked|failed|revisions required)\\b",
-        text,
+        r"(?im)^\s*[-*]?\s*status\s*:\s*(?:blocked|failed|revisions required)\b",
+        normalized,
     )
     if explicit_failure:
         return "failed"
@@ -820,12 +822,11 @@ def _agent_result_status(agent_id, output, *, response_is_deliverable=False):
         return "responded"
     if agent_id in {"quality_reviewer", "tester", "child_safety_reviewer", "music_rights_clearance"}:
         if re.search(
-            r"(?im)^\s*(?:[-*]\s*)?(?:\*\*)?status(?:\*\*)?\s*:\s*(?:`)?(?:pass|passed|approved)\\b",
-            text,
+            r"(?im)^\s*[-*]?\s*status\s*:\s*(?:pass|passed|approved)\b",
+            normalized,
         ):
             return "passed"
     return "successful"
-
 
 def _repair_agent_once(task, agent_id, original_prompt, failure_text):
     """Send the failure log back to its responsible specialist for one bounded repair."""
