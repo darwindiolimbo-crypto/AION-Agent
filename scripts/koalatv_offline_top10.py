@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Offline FFmpeg renderer for KoalaTV weekly Top 10 lyric videos.
 
-All video assembly runs locally in the GitHub Actions Ubuntu runner. It makes no
+All video assembly runs locally on the owner's Android phone in Termux. It makes no
 video-generation API calls and never uploads. Audio, timed LRC lyrics and
 background artwork must already exist under the production assets directory.
 """
