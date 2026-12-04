@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-04T10:25:11.014819+00:00",
+  "checked_at": "2026-12-04T10:51:11.516111+00:00",
   "adapter": "owner_supplied_mp3_filename_similarity_match",
   "match_rule": "recursive MP3 inventory; fuzzy filename comparison against chart title and artist; no filename convention or network search",
   "intake_dir": "/storage/emulated/0/Music",
