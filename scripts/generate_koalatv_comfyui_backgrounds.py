@@ -31,7 +31,7 @@ from scripts.koalatv_offline_top10 import selection_plan
 BASE = ROOT / "production" / "music_lyric_videos"
 MANIFEST = BASE / "weekly_manifest.json"
 ASSETS = BASE / "assets" / "song_backgrounds"
-REPORT = BASE / "LATEST_BACKGROUND_GENERATION_RUN.json"
+REPORT = BASE / "LATEST_COMFYUI_BACKGROUND_GENERATION_RUN.json"
 NEGATIVE_PROMPT = (
     "static image, still frame, text, lyrics, captions, logo, watermark, "
     "album cover, artist likeness, copyrighted character, existing music video frame, "
