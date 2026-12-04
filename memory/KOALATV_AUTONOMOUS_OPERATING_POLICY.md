@@ -14,7 +14,7 @@ This file is persistent AION brain/memory. Every worker, planner, reviewer and s
 - Create each song-specific still JPG in the free Gemini Apps image generator (Nano Banana), then download it to the owner's phone. A prompt alone is not an image asset. AION registers the downloaded JPG and its hash/evidence; FFmpeg uses it as a still background for the complete MP3 duration. Do not call the Gemini image API, enable billing, or use another image backend. If Gemini Apps free quota is unavailable, pause with BLOCKED_GEMINI_APPS_QUOTA.
 - Free-first. Do not invoke paid APIs, paid credits or paid editors without explicit owner authorization. Never assume a provider is free or available without a real provider response.
 - Render only after the authorized full MP3, licensed lyrics, audio-derived LRC/SRT and unique Gemini JPG pass deterministic checks. Inspect the actual complete encoded MP4 and audio before considering the entry QA-ready. No release is authorized until independent hash-bound approvals pass and the publisher records real YouTube API receipts and public-visibility read-back.
-- If an entry cannot meet these requirements, mark it BLOCKED with the exact missing dependency. Do not replace original-content requirements with a chart recording, generic background, demo, test render or fabricated receipt.
+- If an entry cannot meet these requirements, mark it BLOCKED with the exact missing dependency. Do not replace the requested chart recording, licensed lyrics or song-specific Gemini JPG with a generic background, demo, test render or fabricated receipt.
 
 ### B. Children's animation and channel growth
 - Active animation production follows only the current owner-approved episode task. Create platform-appropriate exports and metadata from the approved episode master; do not upload identical files as separate renditions. Preserve child-directed/Made for Kids settings, music/asset rights, safety review and idempotent upload verification.
@@ -28,7 +28,7 @@ This file is persistent AION brain/memory. Every worker, planner, reviewer and s
 - music_producer: handle authorized full-track MP3 intake only after rights clearance; record direct source URL, permission evidence, duration and SHA-256. Never create or alter audio.
 - music_rights_clearance: independently verify master-recording, composition/lyrics, synchronization, reproduction, monetization and artwork permissions for each track and territory.
 - lyric_video_producer: obtain lyrics only from authorized sources and align every line to the actual MP3 vocals; produce LRC/SRT plus hash-bound alignment evidence. Never invent lyrics or evenly space timestamps.
-- music_video_editor: edit/render the full-length original track into the required 1080p lyric video using the approved FFmpeg weekly-music pipeline; verify audio integrity, lyric timing and full duration.
+- music_video_editor: edit/render the authorized full-length MP3 into the required 1080p lyric video using the approved FFmpeg weekly-music pipeline; verify audio integrity, lyric timing and full duration.
 - seo_specialist: independently review title, description, tags, thumbnail text and discoverability metadata for the exact release.
 - story_editor: independently review the complete encoded video against the actual vocal/audio and timed lyrics; verify full-track coverage, timing, readability and ending.
 - audience_growth_agent: independently review audience fit, packaging and thumbnail for the exact KoalaTV release; no separate channel-growth campaign or outreach.
@@ -42,10 +42,9 @@ This file is persistent AION brain/memory. Every worker, planner, reviewer and s
 - For code/configuration defects, the AION developer/repair agent must reproduce the failure and make the smallest safe correction directly on the owner-required `main` branch. Preserve uncommitted/runtime data; never create or switch to another branch. Do not run smoke tests. Never weaken safety/release gates.
 - Account Manager owns coordination; Publisher alone owns approved video uploads.
 
-## 3. Original music and visual-provider policy
+## 3. MP3, lyric and visual-provider policy
 - Free-first; paid spending is disabled unless the owner explicitly authorizes it.
-- Do not treat Gemini text generation as audio or video generation. A real full-length vocal/audio provider response is mandatory before timed lyrics or a lyric video can be produced.
-- If no approved free vocal provider is configured or available, record the exact provider error and BLOCKED_NO_GENUINE_VOCAL_PROVIDER. Do not synthesize placeholder instrumentals, invent vocal performances, create template lyrics or render a demo.
+- No audio provider is used: AION must acquire an authorized full-length MP3 from the internet. If a direct authorized source is unavailable, record BLOCKED_AUDIO_SOURCE. Do not synthesize placeholder instrumentals, invent vocal performances, alter audio, create template lyrics or render a demo.
 - Each entry requires a different title/theme-related Gemini Apps JPG with its prompt, track identity, dimensions, source attestation and SHA-256. GIFs, stock images, Pillow/procedural stills and repeated generic images are prohibited.
 - FFmpeg is only the rendering/technical-QA tool for weekly Top 10 music lyric videos. It combines the authorized MP3, licensed timed lyrics and Gemini JPG; it never creates audio or lyrics.
 - Never silently incur charges, use unauthorized copyrighted assets, or claim a paid/AI provider was used without evidence.
