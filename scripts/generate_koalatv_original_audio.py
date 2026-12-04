@@ -19,7 +19,6 @@ import wave
 import io
 from datetime import datetime, timezone
 from pathlib import Path
-from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -273,21 +272,17 @@ def inspect_wav(raw: bytes) -> dict:
 
 def build_payload(model_id: str, prompt: str, lyrics: str, language: str,
                   duration: int, seed: int) -> dict:
-    user_content = (
-        f"<prompt>{escape(prompt)}</prompt>"
-        f"<lyrics>{escape(lyrics)}</lyrics>"
-    )
-    return {
+    payload = {
         "model": model_id,
-        "messages": [{"role": "user", "content": user_content}],
+        "messages": [{"role": "user", "content": prompt}],
         "modalities": ["audio"],
         "stream": False,
         "task_type": "text2music",
         "thinking": True,
         "temperature": 0.85,
         "top_p": 0.9,
-        "use_cot_caption": False,
-        "use_cot_language": False,
+        "use_cot_caption": True,
+        "use_cot_language": True,
         "use_cot_metas": False,
         "audio_config": {
             "format": "wav",
@@ -296,8 +291,10 @@ def build_payload(model_id: str, prompt: str, lyrics: str, language: str,
             "instrumental": False,
         },
         "lyrics": lyrics,
-        "seed": seed,
     }
+    if seed >= 0:
+        payload["seed"] = seed
+    return payload
 
 
 def write_report(report: dict) -> None:
