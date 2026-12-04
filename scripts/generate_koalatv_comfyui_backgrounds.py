@@ -57,6 +57,15 @@ def safe_evidence_path(value: str) -> Path:
     return path
 
 
+def safe_asset_path(value: str, label: str) -> Path:
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"{label} is missing from the weekly manifest.")
+    path = (ROOT / value).resolve()
+    if ROOT.resolve() not in path.parents or not path.is_file() or path.stat().st_size <= 0:
+        raise ValueError(f"{label} must be a non-empty file inside the repository.")
+    return path
+
+
 def validate_gemini_prompt(entry: dict) -> tuple[str, Path, dict]:
     prompt = str(entry.get("background_prompt", "")).strip()
     if len(prompt) < 80:
@@ -64,6 +73,10 @@ def validate_gemini_prompt(entry: dict) -> tuple[str, Path, dict]:
     if str(entry.get("background_prompt_provider", "")).casefold() != "gemini":
         raise ValueError("background_prompt_provider must be gemini.")
     evidence_path = safe_evidence_path(entry.get("background_prompt_evidence_file"))
+    audio_path = safe_asset_path(entry.get("audio_file"), "Original vocal audio")
+    lyrics_path = safe_asset_path(entry.get("lyrics_file"), "Original lyrics")
+    audio_sha256 = hashlib.sha256(audio_path.read_bytes()).hexdigest()
+    lyrics_sha256 = hashlib.sha256(lyrics_path.read_bytes()).hexdigest()
     evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
     if not isinstance(evidence, dict):
         raise ValueError("Gemini background prompt evidence must be a JSON object.")
@@ -71,6 +84,12 @@ def validate_gemini_prompt(entry: dict) -> tuple[str, Path, dict]:
         raise ValueError("Prompt evidence does not identify Gemini as the prompt provider.")
     if evidence.get("prompt") != prompt:
         raise ValueError("Manifest background prompt does not match its Gemini evidence file.")
+    if str(evidence.get("source_basis", "")).casefold() != "original_vocal_audio_and_lyrics":
+        raise ValueError("Gemini prompt must be grounded in the actual original vocal audio and lyrics.")
+    if evidence.get("audio_sha256") != audio_sha256:
+        raise ValueError("Gemini prompt evidence is not bound to the current original audio SHA-256.")
+    if evidence.get("lyrics_sha256") != lyrics_sha256:
+        raise ValueError("Gemini prompt evidence is not bound to the current original lyrics SHA-256.")
     for key in ("territory", "rank", "artist", "title", "chart_week"):
         if str(evidence.get(key, "")) != str(entry.get(key, "")):
             raise ValueError(f"Gemini prompt evidence is not bound to this track field: {key}.")
@@ -252,6 +271,9 @@ def main() -> int:
                 "prompt_model": evidence["model"],
                 "prompt_evidence_file": str(evidence_path.resolve().relative_to(ROOT.resolve())),
                 "prompt_sha256": hashlib.sha256(prompt.encode("utf-8")).hexdigest(),
+                "source_basis": "original_vocal_audio_and_lyrics",
+                "audio_sha256": hashlib.sha256((ROOT / entry["audio_file"]).read_bytes()).hexdigest(),
+                "lyrics_sha256": hashlib.sha256((ROOT / entry["lyrics_file"]).read_bytes()).hexdigest(),
                 "sha256": output["sha256"],
                 "frame_count": output["frame_count"],
                 "width": output["width"],
