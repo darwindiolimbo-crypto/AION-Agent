@@ -107,11 +107,11 @@ class AionScheduleMonitorTests(unittest.TestCase):
         with TemporaryDirectory() as temp:
             Path(temp, "weekly-music-render.yml").write_text('on:\\n  schedule:\\n    - cron: "30 1 * * 1"\\n')
             with patch("scripts.aion_schedule_monitor.WORKFLOWS_DIR", Path(temp)):
-                events = collect_overdue_scheduled_events({}, now, [])
+                events = collect_overdue_scheduled_events({}, now, [], workflow_runs=[])
         self.assertEqual(len(events), 1)
         self.assertEqual(events[0]["name"], "weekly-music-render.yml")
         self.assertEqual(events[0]["due_at"], "2026-11-30T01:30:00+00:00")
-        self.assertEqual(events[0]["schedule_status"], "overdue")
+        self.assertEqual(events[0]["schedule_status"], "overdue_unobserved")
 
     def test_task_not_before_is_shown_as_upcoming_eligibility(self):
         now = datetime(2026, 11, 30, 0, 0, tzinfo=timezone.utc)
