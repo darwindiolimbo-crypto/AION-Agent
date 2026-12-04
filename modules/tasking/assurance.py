@@ -18,6 +18,26 @@ NON_DISPATCHABLE = {"completed", "cancelled", "rejected", "review_required", "aw
 TASK_STATES = ACTIVE | NON_DISPATCHABLE | {"blocked_external"}
 
 
+def task_in_active_scope(task, scope):
+    """Apply owner scope. Strict focus mode is exact-task-ID-only, never department-wide."""
+    if not isinstance(task, dict):
+        return False
+    if not isinstance(scope, dict) or not scope:
+        return True
+    try:
+        task_id = str(int(task.get("id")))
+    except (TypeError, ValueError):
+        task_id = ""
+    allowed_ids = {str(value) for value in scope.get("allowed_task_ids", [])}
+    if scope.get("pause_all_other_departments") is True:
+        return bool(task_id and task_id in allowed_ids)
+    allowed_departments = {str(value) for value in scope.get("active_departments", [])}
+    return bool(
+        (task_id and task_id in allowed_ids)
+        or str(task.get("department", "")) in allowed_departments
+    )
+
+
 def parse_time(value):
     if not value:
         return None
