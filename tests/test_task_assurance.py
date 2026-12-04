@@ -6,8 +6,8 @@ from pathlib import Path
 
 from modules.tasking.assurance import (
     verify_evidence_item, verify_completion_evidence, deterministic_metrics,
-    task_is_dispatchable, block_on_external, record_failure, persist_task_snapshot,
-    write_structured_handoff,
+    task_is_dispatchable, task_in_active_scope, block_on_external,
+    record_failure, persist_task_snapshot, write_structured_handoff,
 )
 
 
@@ -62,6 +62,22 @@ class TaskAssuranceTests(unittest.TestCase):
         self.assertFalse(task_is_dispatchable(task, datetime(2026,12,3,tzinfo=timezone.utc)))
         task["external_blocker"]["recheck_requested"] = True
         self.assertTrue(task_is_dispatchable(task, datetime(2026,12,3,tzinfo=timezone.utc)))
+
+    def test_strict_owner_focus_allows_only_explicit_task_ids(self):
+        scope = {
+            "pause_all_other_departments": True,
+            "active_departments": ["weekly_music"],
+            "allowed_task_ids": [4],
+        }
+        self.assertTrue(task_in_active_scope(
+            {"id": 4, "department": "weekly_music"}, scope
+        ))
+        self.assertFalse(task_in_active_scope(
+            {"id": 41, "department": "weekly_music"}, scope
+        ))
+        self.assertFalse(task_in_active_scope(
+            {"id": 5, "department": "youtube"}, scope
+        ))
 
     def test_awaiting_approval_is_not_dispatchable(self):
         self.assertFalse(task_is_dispatchable({"status":"awaiting_approval"}, datetime.now(timezone.utc)))
