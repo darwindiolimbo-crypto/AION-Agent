@@ -59,7 +59,7 @@ class AionScheduleMonitorTests(unittest.TestCase):
     def test_hourly_workflow_cron_lists_all_occurrences_in_window(self):
         now = datetime(2026, 11, 30, 16, 0, tzinfo=timezone.utc)
         with TemporaryDirectory() as temp:
-            Path(temp, "hourly.yml").write_text('on:\n  schedule:\n    - cron: "17 * * * *"\n')
+            Path(temp, "aion-ci.yml").write_text('on:\n  schedule:\n    - cron: "17 * * * *"\n')
             with patch("scripts.aion_schedule_monitor.WORKFLOWS_DIR", Path(temp)):
                 events = collect_scheduled_events({}, now, [])
         hourly = [item for item in events if item.get("cron") == "17 * * * *"]
@@ -76,12 +76,12 @@ class AionScheduleMonitorTests(unittest.TestCase):
     def test_workflow_cron_supports_weekly_non_midnight_and_daily_schedules(self):
         now = datetime(2026, 11, 30, 0, 0, tzinfo=timezone.utc)
         with TemporaryDirectory() as temp:
-            Path(temp, "weekly-render.yml").write_text('on:\\n  schedule:\\n    - cron: "30 1 * * 1"\\n')
-            Path(temp, "daily.yml").write_text('on:\\n  schedule:\\n    - cron: "45 0 * * *"\\n')
+            Path(temp, "weekly-music-render.yml").write_text('on:\\n  schedule:\\n    - cron: "30 1 * * 1"\\n')
+            Path(temp, "koalatv-hourly-supervisor.yml").write_text('on:\\n  schedule:\\n    - cron: "45 0 * * *"\\n')
             with patch("scripts.aion_schedule_monitor.WORKFLOWS_DIR", Path(temp)):
                 events = collect_scheduled_events({}, now, [])
-        weekly = [item for item in events if item["name"] == "weekly-render.yml"]
-        daily = [item for item in events if item["name"] == "daily.yml"]
+        weekly = [item for item in events if item["name"] == "weekly-music-render.yml"]
+        daily = [item for item in events if item["name"] == "koalatv-hourly-supervisor.yml"]
         self.assertEqual(len(weekly), 1)
         self.assertEqual(weekly[0]["due_at"], "2026-11-30T01:30:00+00:00")
         self.assertEqual(len(daily), 1)
@@ -96,11 +96,11 @@ class AionScheduleMonitorTests(unittest.TestCase):
     def test_reports_missed_workflow_cron_occurrence(self):
         now = datetime(2026, 11, 30, 2, 0, tzinfo=timezone.utc)
         with TemporaryDirectory() as temp:
-            Path(temp, "weekly-render.yml").write_text('on:\\n  schedule:\\n    - cron: "30 1 * * 1"\\n')
+            Path(temp, "weekly-music-render.yml").write_text('on:\\n  schedule:\\n    - cron: "30 1 * * 1"\\n')
             with patch("scripts.aion_schedule_monitor.WORKFLOWS_DIR", Path(temp)):
                 events = collect_overdue_scheduled_events({}, now, [])
         self.assertEqual(len(events), 1)
-        self.assertEqual(events[0]["name"], "weekly-render.yml")
+        self.assertEqual(events[0]["name"], "weekly-music-render.yml")
         self.assertEqual(events[0]["due_at"], "2026-11-30T01:30:00+00:00")
         self.assertEqual(events[0]["schedule_status"], "overdue")
 
