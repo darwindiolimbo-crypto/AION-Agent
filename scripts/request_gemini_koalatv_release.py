@@ -20,6 +20,7 @@ AGENT_ALLOWLIST = {
     "music_chart_researcher", "music_rights_clearance", "lyric_video_producer",
     "aion_developer_repair", "youtube_publisher", "youtube_account_manager",
     "music_producer", "music_video_editor", "gemini_monitor", "task_supervisor",
+    "task_completion_auditor",
 }
 
 EVIDENCE_FILES = (
@@ -99,10 +100,12 @@ def extract_agent_dispatches(answer):
     return dispatches
 
 
-def validate_dispatch(agent_id, action):
-    """Reject unsafe production instructions without brittle magic phrases."""
+def validate_dispatch(agent_id, action, assigned_agents=None):
+    """Reject unassigned or unsafe task instructions before they reach an inbox."""
     if agent_id not in AGENT_ALLOWLIST:
         return "REJECTED_NOT_ALLOWLISTED"
+    if assigned_agents is not None and agent_id not in {str(item) for item in assigned_agents}:
+        return "REJECTED_NOT_ASSIGNED_TO_TASK"
     if not action or len(action) > 3000:
         return "REJECTED_INVALID_ACTION"
     lowered = action.casefold()
@@ -130,6 +133,29 @@ def main():
     parser.add_argument("--task-id", default=os.getenv("AION_TASK_ID", "4"))
     args = parser.parse_args()
 
+    # Fail closed: this workflow may dispatch only to agents explicitly assigned
+    # to the one active weekly_music task recorded in the canonical owner scope.
+    tasks_path = ROOT / "data" / "tasks.json"
+    scope_path = ROOT / "data" / "active_task_scope.json"
+    try:
+        tasks = json.loads(tasks_path.read_text(encoding="utf-8"))
+        scope = json.loads(scope_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise RuntimeError(f"Cannot verify canonical Task #4 dispatch scope: {exc}") from exc
+    if not isinstance(tasks, list) or not isinstance(scope, dict):
+        raise RuntimeError("Canonical task queue/scope has an invalid structure.")
+    task = next((item for item in tasks
+                 if isinstance(item, dict) and str(item.get("id")) == str(args.task_id)), None)
+    allowed_ids = {str(value) for value in scope.get("allowed_task_ids", [])}
+    if task is None or str(args.task_id) not in allowed_ids:
+        raise RuntimeError("Gemini dispatch refused: task ID is not explicitly allowed by active_task_scope.json.")
+    if task.get("department") != "weekly_music":
+        raise RuntimeError("Gemini dispatch refused: only the weekly_music department is in scope.")
+    assigned_agents = task.get("assigned_agents")
+    if not isinstance(assigned_agents, list) or not assigned_agents:
+        raise RuntimeError("Gemini dispatch refused: task has no explicit assigned_agents list.")
+    assigned_agents = {str(item) for item in assigned_agents}
+
     command = """GEMINI EXECUTION COMMAND — KOALATV ORIGINAL TOP 20 RELEASE RECOVERY
 
 Act as AION Gemini Brain. This is an execution-oriented diagnosis and dispatch request, not a generic status summary.
@@ -143,6 +169,7 @@ DO THESE ACTIONS IN ORDER
 3. Issue concrete dispatch instructions using one line per agent in this exact form:
    GEMINI_DISPATCH_TO: <agent_id>
    ACTION: <one imperative command with exact file/report/step and acceptance condition>
+   Dispatch only an agent present in the canonical Task #4 assigned_agents list. Any other requested recipient must be reported as NOT_ASSIGNED and must not be queued.
    Include the relevant owners among music_chart_researcher, music_rights_clearance, lyric_video_producer, aion_developer_repair, youtube_publisher, youtube_account_manager, gemini_monitor, task_supervisor. Do not dispatch a task to an agent that has no actionable work.
 4. Prioritize fixes that can be completed without owner credentials. Do not stop independent generation/render/metadata work because another stage is blocked. For a code defect, specify the smallest safe patch and the exact regression test. Do not ask a human for information already present in the supplied evidence.
 5. If Gemini itself cannot validate a claim, label it UNAVAILABLE and state the exact evidence needed. Do not invent rights ownership, channel identity, approvals, YouTube uploads, video IDs, or successful API calls.
@@ -183,7 +210,7 @@ HARD RULES
         for item in parsed_dispatches:
             agent_id = item["agent"]
             action = item["action"]
-            rejection = validate_dispatch(agent_id, action)
+            rejection = validate_dispatch(agent_id, action, assigned_agents=assigned_agents)
             if rejection:
                 dispatch_receipts.append({"agent": agent_id, "status": rejection})
                 continue
