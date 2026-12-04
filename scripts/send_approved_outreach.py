@@ -82,6 +82,11 @@ def validate_approved_item(item, public_video_urls):
 
 
 def main():
+    scope = load_json(ROOT / "data" / "active_task_scope.json", None)
+    if not isinstance(scope, dict) or "pause_all_other_departments" not in scope:
+        raise SystemExit("SEND BLOCKED: canonical active task scope is unavailable.")
+    if scope.get("pause_all_other_departments") is True:
+        raise SystemExit("SEND BLOCKED: general creator/outreach activity is paused by the active weekly Top 10 owner scope.")
     if os.getenv("AION_SEND_APPROVED_OUTREACH", "").strip().lower() != "true":
         raise SystemExit("SEND BLOCKED: AION_SEND_APPROVED_OUTREACH is not true.")
 
