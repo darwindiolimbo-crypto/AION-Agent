@@ -22,7 +22,7 @@ DESCRIPTION = (
     "produce LRC plus SRT with genuine audio-derived timestamps; never invent lyrics or "
     "evenly space cues. Create one unique still JPG per track in the free Gemini Apps "
     "image generator, with a scene clearly related to the exact song title/theme. The owner "
-    "downloads each JPG and registers it with scripts/register_gemini_song_jpg.py. Do not "
+    "generates and saves each JPG in free Gemini Apps; AION runs scripts/aion_gemini_jpg_handoff.py to watch Downloads, import, verify, hash and register each image automatically. No per-track registration command. Do not "
     "call the Gemini image API, enable billing or use another image backend; if free Gemini "
     "Apps quota is unavailable, mark BLOCKED_GEMINI_APPS_QUOTA. Render the full authorized "
     "MP3 + timed LRC/SRT + still JPG as a complete 1920x1080 16:9 MP4 using FFmpeg/FFprobe "
