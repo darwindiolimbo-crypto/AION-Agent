@@ -619,7 +619,7 @@ def run(render=False):
     for item in entry_results:
         rights_errors = [
             error for error in validate_entry(item["entry"], include_rights=True)
-            if error.startswith(("master recording:", "composition/lyrics:", "licensed lyric-text source:"))
+            if error.startswith(("online-library source-use licence:", "master recording:", "composition/lyrics:", "licensed lyric-text source:"))
         ]
         if rights_errors:
             rights_pending.append({
