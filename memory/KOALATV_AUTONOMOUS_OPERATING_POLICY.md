@@ -70,7 +70,7 @@ When any error, failed run, missing deliverable, invalid JSON, missing artifact,
 Never label planned, queued, rendered, approved, uploaded or public unless evidence confirms that exact stage. Do not fabricate Gemini invocation, hourly execution, agent approvals, provider credits or publication.
 
 ## 6. Release integrity
-- Copyright and license verification precede rendering. A chart rank, streaming subscription or public lyric page is not a license.
+- Use one consolidated, track-specific online-library source-use record when its actual terms cover the required master, composition and lyric scopes; do not require duplicate master/composition/lyrics records for a single comprehensive grant. Verify source identity, licence terms, territory, dates, download/reproduction/synchronization/monetization scope and evidence hash. A public file, free download, chart rank, streaming subscription or public lyric page is not by itself a licence. Missing scope evidence remains a release hold; it must not prevent chart research or independent production preparation.
 - For Task #4 / issue #54, require four distinct independent reviewers. Their approvals must match the exact video, audio, LRC, SRT, JPG, thumbnail and upload-metadata SHA-256 values, with reviewer identity, role, decision, timestamp and review notes. The creator of an asset cannot approve their own work. Owner publication instructions do not waive rights, QA, account or safety requirements.
 - Missing, stale, rejected or mismatched approvals mean DO NOT UPLOAD.
 - Preserve idempotent upload ledger and verify public visibility from YouTube/API evidence.
