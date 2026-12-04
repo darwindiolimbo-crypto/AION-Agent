@@ -8,6 +8,7 @@ and a track-bound music prompt/evidence package.
 from __future__ import annotations
 
 import base64
+import binascii
 import hashlib
 import ipaddress
 import json
@@ -168,7 +169,7 @@ def extract_wav(response: dict) -> bytes:
         raise RuntimeError(f"ACE-Step returned unsupported audio encoding: {header[:80]}. WAV PCM is required.")
     try:
         raw = base64.b64decode(encoded, validate=True)
-    except (ValueError, base64.binascii.Error) as exc:
+    except (ValueError, binascii.Error) as exc:
         raise RuntimeError("ACE-Step returned invalid base64 audio bytes.") from exc
     if not raw.startswith(b"RIFF") or raw[8:12] != b"WAVE":
         raise RuntimeError("ACE-Step audio data is not a RIFF/WAVE file.")
@@ -218,7 +219,6 @@ def inspect_wav(raw: bytes) -> dict:
     for frame_index in range(frame_count):
         frame_offset = frame_index * channels * bytes_per_sample
         frame_peak = 0
-        frame_energy = 0
         for channel in range(channels):
             offset = frame_offset + channel * bytes_per_sample
             chunk = raw_audio[offset:offset + bytes_per_sample]
@@ -226,7 +226,6 @@ def inspect_wav(raw: bytes) -> dict:
             magnitude = abs(sample)
             peak = max(peak, magnitude)
             frame_peak = max(frame_peak, magnitude)
-            frame_energy += sample * sample
             sum_squares += sample * sample
             sum_samples += 1
         if frame_peak <= full_scale * 0.001:
@@ -386,11 +385,21 @@ def main() -> int:
         target = ROOT / relative_path
 
         previous = entry.get("audio_generation")
+        expected_lyrics_hash = file_sha256(ROOT / entry["lyrics_file"])
+        expected_prompt_hash = hashlib.sha256(music_prompt.encode("utf-8")).hexdigest()
         if target.is_file() and isinstance(previous, dict):
             try:
                 existing_raw = target.read_bytes()
                 existing_hash = hashlib.sha256(existing_raw).hexdigest()
-                if existing_hash == previous.get("sha256"):
+                provenance_matches = (
+                    existing_hash == previous.get("sha256")
+                    and previous.get("lyrics_sha256") == expected_lyrics_hash
+                    and previous.get("music_prompt_sha256") == expected_prompt_hash
+                    and previous.get("model_id") == config["model_id"]
+                    and previous.get("mode") == "local"
+                    and previous.get("provider") == "ACE-Step 1.5 (self-hosted local inference)"
+                )
+                if provenance_matches:
                     metrics = inspect_wav(existing_raw)
                     if metrics["technical_checks"] == "PASSED":
                         outputs.append({
@@ -427,7 +436,7 @@ def main() -> int:
             local_token = os.getenv("AION_ACE_STEP_LOCAL_API_KEY", "").strip()
             if local_token:
                 headers["Authorization"] = f"Bearer {local_token}"
-            response = request_json(
+            response, request_meta = request_json(
                 config["server_url"] + "/v1/chat/completions",
                 headers,
                 payload,
@@ -449,12 +458,17 @@ def main() -> int:
                 "model_id": config["model_id"],
                 "model_license": config["model_license"],
                 "model_license_url": config["model_license_url"],
-                "request_id": response.get("id") or response.get("request_id"),
+                "request_id": (
+                    request_meta.get("request_id")
+                    or response.get("id")
+                    or response.get("request_id")
+                ),
+                "http_status": request_meta.get("http_status"),
                 "generated_at": utc_stamp(),
                 "duration_requested_seconds": duration,
                 "vocal_language": language,
-                "lyrics_sha256": file_sha256(ROOT / entry["lyrics_file"]),
-                "music_prompt_sha256": hashlib.sha256(music_prompt.encode("utf-8")).hexdigest(),
+                "lyrics_sha256": expected_lyrics_hash,
+                "music_prompt_sha256": expected_prompt_hash,
                 "gemini_prompt_evidence_file": str(evidence_path.relative_to(ROOT)),
                 "gemini_prompt_model": evidence.get("model"),
                 "sha256": digest,
