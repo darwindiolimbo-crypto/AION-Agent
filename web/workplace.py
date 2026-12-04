@@ -481,7 +481,9 @@ def create_task(payload: TaskCreate, _: str = Depends(require_auth)):
     if payload.department and payload.department not in DEPARTMENTS:
         raise HTTPException(400, "Unknown department.")
     active_scope = read_json(ROOT / "data" / "active_task_scope.json", {})
-    if isinstance(active_scope, dict) and active_scope.get("pause_all_other_departments") is True:
+    if not isinstance(active_scope, dict) or "pause_all_other_departments" not in active_scope:
+        raise HTTPException(503, "Canonical active task scope is unavailable; task creation is disabled.")
+    if active_scope.get("pause_all_other_departments") is True:
         raise HTTPException(
             409,
             "New task creation is paused by the active owner focus. Work must remain attached to an explicitly allowed task ID.",
