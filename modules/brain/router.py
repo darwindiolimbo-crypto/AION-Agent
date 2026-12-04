@@ -17,10 +17,16 @@ from pathlib import Path
 def load_local_env():
     """Load repo-local and persistent runner credentials without overwriting process env."""
     root = Path(__file__).resolve().parents[2]
-    runtime_dir = Path(os.getenv("AION_RUNTIME_DIR", "/home/runner/aion-runtime"))
+    # Prefer an explicit provider file, then the active runtime, then common
+    # Android Termux locations. GitHub-hosted runners use /home/runner; Termux
+    # uses /data/data/com.termux/files/home, so a fixed runner path is not portable.
+    runtime_dir = Path(os.getenv("AION_RUNTIME_DIR", str(Path.home() / "aion-runtime")))
     candidates = [
         Path(os.getenv("AION_PROVIDER_ENV_FILE", str(runtime_dir / "provider.env"))),
         root / ".env",
+        Path.home() / ".config" / "aion" / "provider.env",
+        Path.home() / ".aion" / "provider.env",
+        Path("/home/runner/aion-runtime/provider.env"),
     ]
     for env_file in candidates:
         try:
