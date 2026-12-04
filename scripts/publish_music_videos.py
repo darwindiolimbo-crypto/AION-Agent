@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from modules.departments.metadata_workflow import validate_music_release_approval
 from modules.departments.youtube_ops import (
     upload_thumbnail_file,
     upload_video_file,
@@ -175,6 +176,15 @@ def run(queue_path=DEFAULT_QUEUE, report_path=None):
             attestation = entry.get("original_work_rights", {})
             if not isinstance(attestation, dict) or attestation.get("status") != "OWNER_ATTESTED":
                 raise ValueError("Owner directive does not attest this generated original package.")
+            asset_paths = {
+                "video": video,
+                "audio": safe_repo_file(entry.get("audio_file"), "audio"),
+                "lyrics_lrc": safe_repo_file(entry.get("lyrics_file"), "LRC lyrics"),
+                "lyrics_srt": safe_repo_file(entry.get("srt_file"), "SRT subtitles"),
+                "background_gif": safe_repo_file(entry.get("background_file"), "song-specific GIF background"),
+                "artwork_png": safe_repo_file(entry.get("artwork_file"), "original artwork"),
+                "thumbnail": thumbnail,
+            }
             privacy_status = release.get("privacy_status")
             if privacy_status not in {"private", "unlisted", "public"}:
                 raise ValueError("privacy_status must be explicitly private, unlisted or public.")
@@ -187,6 +197,16 @@ def run(queue_path=DEFAULT_QUEUE, report_path=None):
             tags = release.get("tags", [])
             if not isinstance(tags, list) or any(not isinstance(tag, str) for tag in tags):
                 raise ValueError("tags must be a list of strings.")
+            if not isinstance(title, str) or not title.strip():
+                raise ValueError("A non-empty upload title is required.")
+            approval_summary = validate_music_release_approval(
+                release.get("agent_approval"),
+                asset_paths,
+                title,
+                description,
+                category_id,
+                tags,
+            )
             if release.get("release_authorized") is not True:
                 raise ValueError("Owner directive authorization is missing.")
             if not isinstance(release.get("owner_rights_attestation"), dict) or release["owner_rights_attestation"].get("status") != "OWNER_ATTESTED":
@@ -197,6 +217,9 @@ def run(queue_path=DEFAULT_QUEUE, report_path=None):
                 "target_channel": channel,
                 "video_sha256": __import__("hashlib").sha256(video.read_bytes()).hexdigest(),
                 "thumbnail_sha256": __import__("hashlib").sha256(thumbnail.read_bytes()).hexdigest(),
+                "approved_asset_sha256": approval_summary["asset_sha256"],
+                "approved_metadata_sha256": approval_summary["metadata_sha256"],
+                "independent_reviewer_count": approval_summary["reviewer_count"],
                 "privacy_status_requested": privacy_status,
                 "started_at": utc_now(),
             })
