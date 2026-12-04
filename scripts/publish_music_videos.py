@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 import sys
@@ -32,6 +33,12 @@ REPORT = BASE / "LATEST_PUBLISHER_RUN.json"
 
 def utc_now():
     return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+
+
+def is_definitive_upload_rejection(error):
+    """A 4xx upload-initiation response means YouTube rejected the request before a video ID."""
+    match = re.search(r"YouTube upload initiation\\s+(\\d{3})", str(error))
+    return bool(match and 400 <= int(match.group(1)) < 500)
 
 
 def read_json(path, default):
@@ -293,6 +300,7 @@ def run(queue_path=DEFAULT_QUEUE, report_path=None):
         except Exception as exc:
             event["status"] = (
                 "video_uploaded_thumbnail_pending" if event.get("video_id")
+                else "upload_rejected" if event.get("status") == "uploading" and is_definitive_upload_rejection(exc)
                 else "upload_uncertain" if event.get("status") == "uploading"
                 else "blocked"
             )
