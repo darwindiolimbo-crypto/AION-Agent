@@ -169,9 +169,9 @@ def run(queue_path=DEFAULT_QUEUE, report_path=None):
             video = safe_repo_file(release.get("video_path"), "video")
             thumbnail = safe_repo_file(release.get("thumbnail_path"), "thumbnail")
             entry = find_manifest_entry(manifest, release)
-            rights_errors = validate_entry(entry)
-            if rights_errors:
-                raise ValueError("Manifest asset or technical QA is not cleared: " + "; ".join(rights_errors))
+            validation_errors = validate_entry(entry)
+            if validation_errors:
+                raise ValueError("Manifest asset or technical QA is not cleared: " + "; ".join(validation_errors))
             if release_type == "original":
                 attestation = entry.get("original_work_rights", {})
                 if not isinstance(attestation, dict) or attestation.get("status") != "OWNER_ATTESTED":
