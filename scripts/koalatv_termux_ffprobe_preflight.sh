@@ -21,7 +21,7 @@ ffprobe -version | head -n 1
 ffmpeg -version | head -n 1
 
 echo "Inspecting committed repository MP3s on this Android device..."
-python3 scripts/koalatv_mp3_source_adapters.py --intake-dir production/music_lyric_videos/audio
+python3 scripts/koalatv_mp3_source_adapters.py --intake-dir production/music_lyric_videos/audio --territory global
 
 python3 - <<'PY'
 import hashlib
