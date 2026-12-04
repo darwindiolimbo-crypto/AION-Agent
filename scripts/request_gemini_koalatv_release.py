@@ -20,7 +20,8 @@ AGENT_ALLOWLIST = {
     "music_chart_researcher", "music_rights_clearance", "lyric_video_producer",
     "aion_developer_repair", "youtube_publisher", "youtube_account_manager",
     "music_producer", "music_video_editor", "gemini_monitor", "task_supervisor",
-    "task_completion_auditor",
+    "task_completion_auditor", "seo_specialist", "story_editor",
+    "audience_growth_agent", "child_safety_reviewer",
 }
 
 EVIDENCE_FILES = (
