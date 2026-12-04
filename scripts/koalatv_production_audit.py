@@ -11,6 +11,7 @@ MANIFEST = BASE / "weekly_manifest.json"
 QUEUE = BASE / "release_queue.json"
 LEDGER = BASE / "upload_ledger.json"
 REPORT = BASE / "LATEST_PRODUCTION_AUDIT.json"
+EXPECTED_CHANNEL_ID = "UCi0ZyqLOYt1s5nBp7wQSz3Q"
 REVIEWERS = ("seo_specialist", "story_editor", "audience_growth_agent", "child_safety_reviewer")
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 
@@ -149,7 +150,7 @@ def assess(entry, releases, uploads):
                     raise ValueError("review timestamp must be offset-aware and not in the future")
             except (TypeError, ValueError):
                 blockers.append("REVIEW_TIMESTAMP_INVALID:" + role)
-            reviewer_ids.add(item["reviewer_id"])
+            reviewer_ids.add(str(item["reviewer_id"]).strip())
             if item.get("asset_sha256") != asset_hashes:
                 blockers.append("REVIEW_HASH_MISMATCH:" + role)
         if len(reviewer_ids) != 4:
@@ -161,8 +162,11 @@ def assess(entry, releases, uploads):
                    and str(u.get("track_title", "")).casefold() == str(entry.get("title", "")).casefold()), None)
     if (not upload or upload.get("status") not in {"published", "uploaded_unlisted", "uploaded_private"}
         or not upload.get("video_id") or not upload.get("upload_receipt")
-        or upload.get("visibility_verified") is not True):
-        blockers.append("YOUTUBE_UPLOAD_RECEIPT_OR_READBACK_MISSING")
+        or upload.get("visibility_verified") is not True
+        or upload.get("target_channel") != EXPECTED_CHANNEL_ID):
+        blockers.append("YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING")
+    if not release or release.get("release_authorized") is not True:
+        blockers.append("OWNER_RELEASE_AUTHORIZATION_MISSING")
     return {
         "territory": territory, "rank": entry.get("rank"), "artist": entry.get("artist"), "title": entry.get("title"),
         "rights": rights_state, "audio_sha256": audio_hash, "lrc_sha256": digest(lrc) if lrc else None,
@@ -207,8 +211,20 @@ def main():
         "youtube_uploads_verified": sum("YOUTUBE_UPLOAD_RECEIPT_OR_READBACK_MISSING" not in x["blockers"] for x in results),
     }
     ranks = {t: sorted(x["rank"] for x in results if x["territory"] == t and isinstance(x["rank"], int)) for t in ("philippines", "global")}
-    chart_gaps = {t: {"actual_ranks": r, "missing_1_to_10": sorted(set(range(1, 11)) - set(r)), "outside_top_10": [n for n in r if n not in range(1, 11)]} for t, r in ranks.items()}
-    chart_ok = all(not v["missing_1_to_10"] and not v["outside_top_10"] and len(v["actual_ranks"]) == 10 for v in chart_gaps.values())
+    chart_gaps = {
+        t: {
+            "actual_ranks": r,
+            "missing_1_to_10": sorted(set(range(1, 11)) - set(r)),
+            "outside_top_10": [n for n in r if n not in range(1, 11)],
+            "duplicate_ranks": sorted({n for n in r if r.count(n) > 1}),
+        }
+        for t, r in ranks.items()
+    }
+    chart_ok = all(
+        not v["missing_1_to_10"] and not v["outside_top_10"]
+        and not v["duplicate_ranks"] and len(v["actual_ranks"]) == 10
+        for v in chart_gaps.values()
+    )
     ready = len(results) == 20 and chart_ok and all(x["status"] == "READY" for x in results)
     report = {
         "schema_version": 1, "audited_at": datetime.now(timezone.utc).isoformat(),
