@@ -1,149 +1,169 @@
 {
-  "checked_at": "2026-12-04T09:01:06.001597+00:00",
-  "adapter": "owner_supplied_mp3_intake_by_exact_title_and_artist",
-  "filename_pattern": "<exact song title> - <exact artist>.mp3",
-  "match_rule": "exact title and artist after Unicode normalization, casefold and whitespace normalization; no rank matching or fuzzy matching",
+  "checked_at": "2026-12-04T09:02:37.729404+00:00",
+  "adapter": "owner_supplied_mp3_filename_similarity_match",
+  "match_rule": "recursive MP3 inventory; fuzzy filename comparison against chart title and artist; no filename convention or network search",
   "intake_dir": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/assets/supplied_audio",
+  "file_list": [],
   "entries": [
     {
       "territory": "global",
       "rank": 1,
-      "artist": "Wham!",
       "title": "Last Christmas",
-      "status": "MISSING_OWNER_SUPPLIED_MP3"
+      "artist": "Wham!",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "global",
       "rank": 2,
-      "artist": "Justice, Tame Impala, SZA & King Gizzard & The Lizard Wizard",
       "title": "Flower In A Hurricane",
-      "status": "MISSING_OWNER_SUPPLIED_MP3"
+      "artist": "Justice, Tame Impala, SZA & King Gizzard & The Lizard Wizard",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "global",
       "rank": 3,
-      "artist": "Mariah Carey",
       "title": "All I Want For Christmas Is You",
-      "status": "MISSING_OWNER_SUPPLIED_MP3"
+      "artist": "Mariah Carey",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "global",
       "rank": 4,
-      "artist": "Karol G With Judeline & rusowsky",
       "title": "BbY WOW",
-      "status": "MISSING_OWNER_SUPPLIED_MP3"
+      "artist": "Karol G With Judeline & rusowsky",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "global",
       "rank": 5,
-      "artist": "Ashe",
       "title": "Stop The Wedding!",
-      "status": "MISSING_OWNER_SUPPLIED_MP3"
+      "artist": "Ashe",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "global",
       "rank": 6,
-      "artist": "Brenda Lee",
       "title": "Rockin' Around The Christmas Tree",
-      "status": "MISSING_OWNER_SUPPLIED_MP3"
+      "artist": "Brenda Lee",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "global",
       "rank": 7,
-      "artist": "Tate McRae",
       "title": "Housewife",
-      "status": "MISSING_OWNER_SUPPLIED_MP3"
+      "artist": "Tate McRae",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "global",
       "rank": 8,
-      "artist": "Bobby Helms",
       "title": "Jingle Bell Rock",
-      "status": "MISSING_OWNER_SUPPLIED_MP3"
+      "artist": "Bobby Helms",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "global",
       "rank": 9,
-      "artist": "Ariana Grande",
       "title": "Santa Tell Me",
-      "status": "MISSING_OWNER_SUPPLIED_MP3"
+      "artist": "Ariana Grande",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "global",
       "rank": 10,
-      "artist": "Jamie Miller",
       "title": "Babydoll",
-      "status": "MISSING_OWNER_SUPPLIED_MP3"
+      "artist": "Jamie Miller",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 1,
-      "artist": "SHEAN",
       "title": "ako ang bagyo",
-      "status": "MISSING_OWNER_SUPPLIED_MP3"
+      "artist": "SHEAN",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 2,
-      "artist": "Mariah Deborah",
       "title": "Na Para Bang",
-      "status": "MISSING_OWNER_SUPPLIED_MP3"
+      "artist": "Mariah Deborah",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 3,
-      "artist": "RAPROJECT SIX & MADAM SAUCE",
       "title": "Baby 123",
-      "status": "MISSING_OWNER_SUPPLIED_MP3"
+      "artist": "RAPROJECT SIX & MADAM SAUCE",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 4,
-      "artist": "Ashe",
       "title": "Stop The Wedding!",
-      "status": "MISSING_OWNER_SUPPLIED_MP3"
+      "artist": "Ashe",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 5,
-      "artist": "GEHLEE",
       "title": "Closer",
-      "status": "MISSING_OWNER_SUPPLIED_MP3"
+      "artist": "GEHLEE",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 6,
-      "artist": "RAPROJECT SIX",
       "title": "Alabang",
-      "status": "MISSING_OWNER_SUPPLIED_MP3"
+      "artist": "RAPROJECT SIX",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 7,
-      "artist": "HELLMERRY",
       "title": "Summer Crush",
-      "status": "MISSING_OWNER_SUPPLIED_MP3"
+      "artist": "HELLMERRY",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 8,
-      "artist": "Uncle Dags & Fern.",
       "title": "Buenos Dias",
-      "status": "MISSING_OWNER_SUPPLIED_MP3"
+      "artist": "Uncle Dags & Fern.",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 9,
-      "artist": "Esremborak",
       "title": "Mahal Magmahal",
-      "status": "MISSING_OWNER_SUPPLIED_MP3"
+      "artist": "Esremborak",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 10,
-      "artist": "Uncle Dags & Gaspari",
       "title": "Weng Weng",
-      "status": "MISSING_OWNER_SUPPLIED_MP3"
+      "artist": "Uncle Dags & Gaspari",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     }
   ],
   "verified": [],
@@ -151,146 +171,167 @@
     {
       "territory": "global",
       "rank": 1,
-      "artist": "Wham!",
       "title": "Last Christmas",
-      "status": "MISSING_OWNER_SUPPLIED_MP3"
+      "artist": "Wham!",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "global",
       "rank": 2,
-      "artist": "Justice, Tame Impala, SZA & King Gizzard & The Lizard Wizard",
       "title": "Flower In A Hurricane",
-      "status": "MISSING_OWNER_SUPPLIED_MP3"
+      "artist": "Justice, Tame Impala, SZA & King Gizzard & The Lizard Wizard",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "global",
       "rank": 3,
-      "artist": "Mariah Carey",
       "title": "All I Want For Christmas Is You",
-      "status": "MISSING_OWNER_SUPPLIED_MP3"
+      "artist": "Mariah Carey",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "global",
       "rank": 4,
-      "artist": "Karol G With Judeline & rusowsky",
       "title": "BbY WOW",
-      "status": "MISSING_OWNER_SUPPLIED_MP3"
+      "artist": "Karol G With Judeline & rusowsky",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "global",
       "rank": 5,
-      "artist": "Ashe",
       "title": "Stop The Wedding!",
-      "status": "MISSING_OWNER_SUPPLIED_MP3"
+      "artist": "Ashe",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "global",
       "rank": 6,
-      "artist": "Brenda Lee",
       "title": "Rockin' Around The Christmas Tree",
-      "status": "MISSING_OWNER_SUPPLIED_MP3"
+      "artist": "Brenda Lee",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "global",
       "rank": 7,
-      "artist": "Tate McRae",
       "title": "Housewife",
-      "status": "MISSING_OWNER_SUPPLIED_MP3"
+      "artist": "Tate McRae",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "global",
       "rank": 8,
-      "artist": "Bobby Helms",
       "title": "Jingle Bell Rock",
-      "status": "MISSING_OWNER_SUPPLIED_MP3"
+      "artist": "Bobby Helms",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "global",
       "rank": 9,
-      "artist": "Ariana Grande",
       "title": "Santa Tell Me",
-      "status": "MISSING_OWNER_SUPPLIED_MP3"
+      "artist": "Ariana Grande",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "global",
       "rank": 10,
-      "artist": "Jamie Miller",
       "title": "Babydoll",
-      "status": "MISSING_OWNER_SUPPLIED_MP3"
+      "artist": "Jamie Miller",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 1,
-      "artist": "SHEAN",
       "title": "ako ang bagyo",
-      "status": "MISSING_OWNER_SUPPLIED_MP3"
+      "artist": "SHEAN",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 2,
-      "artist": "Mariah Deborah",
       "title": "Na Para Bang",
-      "status": "MISSING_OWNER_SUPPLIED_MP3"
+      "artist": "Mariah Deborah",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 3,
-      "artist": "RAPROJECT SIX & MADAM SAUCE",
       "title": "Baby 123",
-      "status": "MISSING_OWNER_SUPPLIED_MP3"
+      "artist": "RAPROJECT SIX & MADAM SAUCE",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 4,
-      "artist": "Ashe",
       "title": "Stop The Wedding!",
-      "status": "MISSING_OWNER_SUPPLIED_MP3"
+      "artist": "Ashe",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 5,
-      "artist": "GEHLEE",
       "title": "Closer",
-      "status": "MISSING_OWNER_SUPPLIED_MP3"
+      "artist": "GEHLEE",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 6,
-      "artist": "RAPROJECT SIX",
       "title": "Alabang",
-      "status": "MISSING_OWNER_SUPPLIED_MP3"
+      "artist": "RAPROJECT SIX",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 7,
-      "artist": "HELLMERRY",
       "title": "Summer Crush",
-      "status": "MISSING_OWNER_SUPPLIED_MP3"
+      "artist": "HELLMERRY",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 8,
-      "artist": "Uncle Dags & Fern.",
       "title": "Buenos Dias",
-      "status": "MISSING_OWNER_SUPPLIED_MP3"
+      "artist": "Uncle Dags & Fern.",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 9,
-      "artist": "Esremborak",
       "title": "Mahal Magmahal",
-      "status": "MISSING_OWNER_SUPPLIED_MP3"
+      "artist": "Esremborak",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 10,
-      "artist": "Uncle Dags & Gaspari",
       "title": "Weng Weng",
-      "status": "MISSING_OWNER_SUPPLIED_MP3"
+      "artist": "Uncle Dags & Gaspari",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     }
   ],
+  "review_required": [],
   "errors": [],
   "network_search_performed": false,
   "download_performed": false,
   "status": "OWNER_MP3_INTAKE_INCOMPLETE"
-}\n
+}
