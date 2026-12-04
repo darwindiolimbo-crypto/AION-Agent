@@ -135,11 +135,22 @@ def validate_entry(entry, today=None, include_rights=True):
         errors.append("owner directive: original-work attestation without an original-work declaration is invalid")
     elif include_rights:
         rights = entry.get("rights", {})
-        for key, label in (("master", "master recording"), ("composition", "composition/lyrics"), ("lyrics", "licensed lyric-text source")):
-            ok, reason = _permission_ok(rights.get(key) if isinstance(rights, dict) else None,
-                                        label, today)
+        source_use = entry.get("source_use")
+        if not isinstance(source_use, dict) and isinstance(rights, dict):
+            source_use = rights.get("source_use")
+        required_scopes = {"master", "composition", "lyrics"}
+        covers = set(source_use.get("covers", [])) if isinstance(source_use, dict) else set()
+        if isinstance(source_use, dict) and required_scopes.issubset(covers):
+            ok, reason = _permission_ok(source_use, "online-library source-use licence", today)
             if not ok:
                 errors.append(reason)
+        else:
+            # Backward compatibility for manifests using separate evidence records.
+            for key, label in (("master", "master recording"), ("composition", "composition/lyrics"), ("lyrics", "licensed lyric-text source")):
+                ok, reason = _permission_ok(rights.get(key) if isinstance(rights, dict) else None,
+                                            label, today)
+                if not ok:
+                    errors.append(reason)
     try:
         safe_asset(entry.get("audio_file"), AUDIO_EXTS)
     except ValueError as exc:
