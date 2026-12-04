@@ -21,7 +21,7 @@ on:
       - "scripts/music_lyric_video_pipeline.py"
       - "scripts/koalatv_mp3_source_adapters.py"
       - "scripts/aion_gemini_jpg_handoff.py"
-      - "scripts/aion_gemini_audio_lyrics.py"
+      - "scripts/koalatv_termux_production.sh"
       - "scripts/publish_music_videos.py"
       - "production/music_lyric_videos/weekly_manifest.json"
       - ".github/workflows/aion-cloud-worker.yml"
@@ -51,17 +51,8 @@ jobs:
       - name: Use runner-provided Python
         run: python3 --version
 
-      - name: Install FFmpeg for committed audio inspection
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg
-
-      - name: Generate the next Global Top 10 lyric package with Gemini audio understanding
-        continue-on-error: true
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
-          AION_GEMINI_AUDIO_MODEL: gemini-3.5-flash-lite
-        run: python3 scripts/aion_gemini_audio_lyrics.py --territory global --next
+      # Phone-only Gemini Apps and FFmpeg production runs from Termux.
+      # This cloud worker must not pretend to generate Android artwork or render local MP4s.
 
       - name: Run independent task completion auditor and write specialist handoffs
         timeout-minutes: 3
