@@ -181,7 +181,6 @@ def run(queue_path=DEFAULT_QUEUE, report_path=None):
                 "lyrics_lrc": safe_repo_file(entry.get("lyrics_file"), "LRC lyrics"),
                 "lyrics_srt": safe_repo_file(entry.get("srt_file"), "SRT subtitles"),
                 "background_jpg": safe_repo_file(entry.get("background_file"), "song-specific Gemini JPG background"),
-                "artwork_png": safe_repo_file(entry.get("artwork_file"), "original artwork"),
                 "thumbnail": thumbnail,
             }
             privacy_status = release.get("privacy_status")
@@ -246,8 +245,13 @@ def run(queue_path=DEFAULT_QUEUE, report_path=None):
             })
             write_json(LEDGER, ledger)
 
-            # Generated artwork remains in the artifact package. Thumbnail
-            # upload is delegated to the post-upload account-manager review.
+            thumbnail_receipt = upload_thumbnail_file(
+                video_id, thumbnail, release.get("agent_approval"),
+                video, title, description, category_id, tags,
+                music_approval_validated=True,
+            )
+            if not isinstance(thumbnail_receipt, dict) or not thumbnail_receipt.get("items"):
+                raise RuntimeError("YouTube thumbnail API returned no thumbnail receipt.")
             visible = verify_uploaded_visibility(video_id, privacy_status, made_for_kids)
             if not visible:
                 raise RuntimeError(
@@ -257,6 +261,7 @@ def run(queue_path=DEFAULT_QUEUE, report_path=None):
             event.update({
                 "status": "published" if privacy_status == "public" else "uploaded_" + privacy_status,
                 "thumbnail_status": "uploaded",
+                "thumbnail_receipt": thumbnail_receipt,
                 "visibility_verified": True,
                 "public_url": f"https://www.youtube.com/watch?v={video_id}" if privacy_status == "public" else None,
                 "verified_at": utc_now(),
