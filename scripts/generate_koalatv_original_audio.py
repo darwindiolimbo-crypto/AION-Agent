@@ -83,8 +83,10 @@ def local_provider_config() -> dict:
         raise ValueError("ACE-Step URL must not embed credentials, query strings or fragments.")
     if not model_id:
         raise ValueError("AION_ACE_STEP_MODEL_ID must explicitly name the locally installed model.")
-    if not license_name or not license_url.startswith("https://"):
-        raise ValueError("Model license name and authoritative HTTPS license reference are required.")
+    if license_name.casefold() != "mit":
+        raise ValueError("Only the verified MIT-licensed local ACE-Step model is permitted in this free-first pipeline.")
+    if not license_url.startswith("https://github.com/ACE-Music/ACE-Step-1.5/"):
+        raise ValueError("License evidence must reference the official ACE-Music/ACE-Step-1.5 repository.")
     return {
         "mode": mode,
         "server_url": server,
@@ -201,7 +203,6 @@ def inspect_wav(raw: bytes) -> dict:
     peak = 0
     max_silence_frames = 0
     current_silence_frames = 0
-    frame_samples = [0] * channels
 
     # Iterate interleaved PCM frames without loading audio libraries or silently
     # resampling/re-encoding the generated source.
@@ -227,7 +228,6 @@ def inspect_wav(raw: bytes) -> dict:
 
     peak_linear = peak / full_scale
     rms_linear = math.sqrt(sum_squares / max(1, sum_samples)) / full_scale
-    dc_offset = abs(sum_samples and 0.0 or 0.0)
     # Calculate DC per channel with a separate bounded PCM pass.
     channel_sums = [0] * channels
     for frame_index in range(frame_count):
@@ -280,16 +280,23 @@ def build_payload(model_id: str, prompt: str, lyrics: str, language: str,
     return {
         "model": model_id,
         "messages": [{"role": "user", "content": user_content}],
+        "modalities": ["audio"],
         "stream": False,
+        "task_type": "text2music",
         "thinking": True,
-        "use_format": False,
+        "temperature": 0.85,
+        "top_p": 0.9,
+        "use_cot_caption": False,
+        "use_cot_language": False,
+        "use_cot_metas": False,
         "audio_config": {
             "format": "wav",
             "duration": duration,
             "vocal_language": language,
             "instrumental": False,
-            "seed": seed,
         },
+        "lyrics": lyrics,
+        "seed": seed,
     }
 
 
