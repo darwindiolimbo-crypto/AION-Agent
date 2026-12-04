@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "audited_at": "2026-12-04T07:30:51.869216+00:00",
+  "audited_at": "2026-12-04T07:42:45.688231+00:00",
   "status": "PRODUCTION_BLOCKED",
-  "completion_is_based_on": "actual files, hashes, one consolidated source-use permission assessment, review records and YouTube receipts; never agent text/status",
+  "completion_is_based_on": "actual files, hashes, technical QA, review records and YouTube receipts; AION does not pre-classify source-use permission or predict Content ID; never agent text/status",
   "counts": {
     "chart_entries": 20,
     "gemini_jpgs": 0,
@@ -12,6 +12,7 @@
   },
   "chart_integrity": {
     "passed": true,
+    "scope": "rank structure only; chart source contents and freshness are not independently verified by this artifact audit",
     "gaps": {
       "philippines": {
         "actual_ranks": [
@@ -47,8 +48,7 @@
         "outside_top_10": [],
         "duplicate_ranks": []
       }
-    },
-    "scope": "rank structure only; chart source contents and freshness are not independently verified by this artifact audit"
+    }
   },
   "blocked_tracks": [
     {
@@ -1093,6 +1093,5 @@
       ],
       "status": "BLOCKED"
     }
-  ],
-  "completion_is_based": "actual files, hashes, technical QA, review records and YouTube receipts; AION does not pre-classify source-use permission or predict Content ID; never agent text/status"
+  ]
 }

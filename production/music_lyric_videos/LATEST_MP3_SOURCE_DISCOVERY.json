@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-04T07:30:42.521583+00:00",
+  "checked_at": "2026-12-04T07:42:36.026361+00:00",
   "adapter": "internet_archive",
   "entries": [
     {
@@ -166,44 +166,6 @@
           "warning": "Archive metadata is uploader-supplied and is not proof that the uploader owns the recording or can grant synchronization/monetization rights."
         },
         {
-          "identifier": "jingle-bell-rock-instrumental-version",
-          "details_url": "https://archive.org/details/jingle-bell-rock-instrumental-version",
-          "title": "Jingle Bell Rock (Instrumental Version)",
-          "creator": "Bobby Helms",
-          "licenseurl": null,
-          "description": "Original version of Jingle Bell Rock but instrumental",
-          "mp3_files": [
-            {
-              "filename": "Jingle Bell Rock (Instrumental Version).mp3",
-              "size": 2984969,
-              "download_url": "https://archive.org/download/jingle-bell-rock-instrumental-version/Jingle%20Bell%20Rock%20%28Instrumental%20Version%29.mp3",
-              "md5": "591e2956f3f338a68193b4702e78afde",
-              "length": "121.44",
-              "source": "original"
-            }
-          ],
-          "warning": "Archive metadata is uploader-supplied and is not proof that the uploader owns the recording or can grant synchronization/monetization rights."
-        },
-        {
-          "identifier": "JingleBellRock_201709",
-          "details_url": "https://archive.org/details/JingleBellRock_201709",
-          "title": "Jingle Bell Rock",
-          "creator": "Bobby Helms",
-          "licenseurl": null,
-          "description": "yay",
-          "mp3_files": [
-            {
-              "filename": "Jingle Bell RockBobby Helms 1957.mp3",
-              "size": 3163670,
-              "download_url": "https://archive.org/download/JingleBellRock_201709/Jingle%20Bell%20RockBobby%20Helms%201957.mp3",
-              "md5": "26de41dbb84b2dea5d1fe464812595c8",
-              "length": "131.79",
-              "source": "original"
-            }
-          ],
-          "warning": "Archive metadata is uploader-supplied and is not proof that the uploader owns the recording or can grant synchronization/monetization rights."
-        },
-        {
           "identifier": "jingle-bell-rock_20231224",
           "details_url": "https://archive.org/details/jingle-bell-rock_20231224",
           "title": "Jingle Bell Rock",
@@ -223,6 +185,25 @@
           "warning": "Archive metadata is uploader-supplied and is not proof that the uploader owns the recording or can grant synchronization/monetization rights."
         },
         {
+          "identifier": "jingle-bell-rock-instrumental-version",
+          "details_url": "https://archive.org/details/jingle-bell-rock-instrumental-version",
+          "title": "Jingle Bell Rock (Instrumental Version)",
+          "creator": "Bobby Helms",
+          "licenseurl": null,
+          "description": "Original version of Jingle Bell Rock but instrumental",
+          "mp3_files": [
+            {
+              "filename": "Jingle Bell Rock (Instrumental Version).mp3",
+              "size": 2984969,
+              "download_url": "https://archive.org/download/jingle-bell-rock-instrumental-version/Jingle%20Bell%20Rock%20%28Instrumental%20Version%29.mp3",
+              "md5": "591e2956f3f338a68193b4702e78afde",
+              "length": "121.44",
+              "source": "original"
+            }
+          ],
+          "warning": "Archive metadata is uploader-supplied and is not proof that the uploader owns the recording or can grant synchronization/monetization rights."
+        },
+        {
           "identifier": "78_jingle-bell-rock_bobby-helms_joe-beal_jim-boothe_gbia10499455_item",
           "details_url": "https://archive.org/details/78_jingle-bell-rock_bobby-helms_joe-beal_jim-boothe_gbia10499455_item",
           "title": "Jingle Bell Rock",
@@ -230,6 +211,25 @@
           "licenseurl": null,
           "description": "<div>Written by Joe Beal, Jim Boothe</div><div>Performed by Bobby Helms</div>",
           "mp3_files": [],
+          "warning": "Archive metadata is uploader-supplied and is not proof that the uploader owns the recording or can grant synchronization/monetization rights."
+        },
+        {
+          "identifier": "JingleBellRock_201709",
+          "details_url": "https://archive.org/details/JingleBellRock_201709",
+          "title": "Jingle Bell Rock",
+          "creator": "Bobby Helms",
+          "licenseurl": null,
+          "description": "yay",
+          "mp3_files": [
+            {
+              "filename": "Jingle Bell RockBobby Helms 1957.mp3",
+              "size": 3163670,
+              "download_url": "https://archive.org/download/JingleBellRock_201709/Jingle%20Bell%20RockBobby%20Helms%201957.mp3",
+              "md5": "26de41dbb84b2dea5d1fe464812595c8",
+              "length": "131.79",
+              "source": "original"
+            }
+          ],
           "warning": "Archive metadata is uploader-supplied and is not proof that the uploader owns the recording or can grant synchronization/monetization rights."
         }
       ]
