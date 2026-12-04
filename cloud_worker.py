@@ -267,7 +267,7 @@ def save_music_rights_outreach_queue(agent_output):
     queued = 0
     rejected = 0
     reasons = []
-    for item in requests[:20]:
+    for item in requests[:40]:
         if not isinstance(item, dict):
             rejected += 1
             reasons.append("request is not an object")
@@ -287,9 +287,9 @@ def save_music_rights_outreach_queue(agent_output):
             rejected += 1
             reasons.append("required track, rights-holder, public contact, evidence, subject or body field missing")
             continue
-        if scope not in {"master", "composition", "both"}:
+        if scope not in {"master", "composition", "both", "lyrics"}:
             rejected += 1
-            reasons.append(f"{track}: rights_scope must be master, composition or both")
+            reasons.append(f"{track}: rights_scope must be master, composition, both or lyrics")
             continue
         if method != "public_business_email" or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
             rejected += 1
