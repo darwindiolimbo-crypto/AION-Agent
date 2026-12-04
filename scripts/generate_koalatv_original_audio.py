@@ -427,7 +427,7 @@ def main() -> int:
             local_token = os.getenv("AION_ACE_STEP_LOCAL_API_KEY", "").strip()
             if local_token:
                 headers["Authorization"] = f"Bearer {local_token}"
-            response, request_meta = request_json(
+            response = request_json(
                 config["server_url"] + "/v1/chat/completions",
                 headers,
                 payload,
@@ -449,7 +449,7 @@ def main() -> int:
                 "model_id": config["model_id"],
                 "model_license": config["model_license"],
                 "model_license_url": config["model_license_url"],
-                "request_id": request_meta.get("request_id"),
+                "request_id": response.get("id") or response.get("request_id"),
                 "generated_at": utc_stamp(),
                 "duration_requested_seconds": duration,
                 "vocal_language": language,
