@@ -32,7 +32,7 @@ echo "Renderer: local Termux FFmpeg (not GitHub Actions)"
 
 echo "=== INSTALL LOCAL RUNTIME ==="
 pkg update -y
-pkg install -y python ffmpeg python-pillow git
+pkg install -y python ffmpeg python-pillow git termux-tools termux-api
 python3 --version
 ffmpeg -version | head -n 1
 ffprobe -version | head -n 1
