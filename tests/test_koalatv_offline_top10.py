@@ -11,11 +11,16 @@ class OfflineTop10SelectionTests(unittest.TestCase):
     def setUp(self):
         self.entries = []
         for rank in range(1, 11):
+            artist, title = (
+                ("Ashe", "Stop The Wedding!")
+                if rank == 5
+                else (f"Global Artist {rank}", f"Global Song {rank}")
+            )
             self.entries.append({
                 "territory": "global",
                 "rank": rank,
-                "artist": f"Global Artist {rank}",
-                "title": f"Global Song {rank}",
+                "artist": artist,
+                "title": title,
             })
         for rank in range(1, 11):
             if rank == 4:
