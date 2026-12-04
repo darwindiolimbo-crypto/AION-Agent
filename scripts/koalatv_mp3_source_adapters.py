@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "production/music_lyric_videos"
 MANIFEST = BASE / "weekly_manifest.json"
 REPORT = BASE / "LATEST_MP3_SOURCE_DISCOVERY.json"
-INTAKE = BASE / "assets/supplied_audio"
+INTAKE = Path("/storage/emulated/0/Music")
 MIN_DURATION_SECONDS = 150.0
 MAX_DURATION_SECONDS = 600.0
 AUTO_MATCH_SCORE = 0.84
@@ -181,15 +181,15 @@ def main() -> int:
                     and best["artist_similarity"] >= 0.35
                     and margin >= MIN_MATCH_MARGIN):
                 selected = Path(best["path"])
-                relative = selected.relative_to(ROOT).as_posix()
-                entry["audio_file"] = relative
+                audio_path_value = str(selected)
+                entry["audio_file"] = audio_path_value
                 entry["audio_sha256"] = best["sha256"]
                 entry["audio_duration_seconds"] = best["duration_seconds"]
                 entry["audio_source"] = "owner_supplied"
                 used_files.add(str(selected))
                 row.update({
                     "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
-                    "selected_file": relative,
+                    "selected_file": audio_path_value,
                     "match_score": best["score"],
                     "match_margin": round(margin, 4),
                 })
