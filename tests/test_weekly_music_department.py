@@ -78,7 +78,12 @@ class WeeklyMusicDepartmentTests(unittest.TestCase):
         self.assertIn("synchronization", queue.lower())
         self.assertIn("must discover and retrieve audio", queue)
         self.assertIn("use only authorized audio", queue)
-        self.assertIn("FREE_COMFYUI_BACKGROUND_GENERATION_NOT_CONFIGURED", queue)
+        self.assertIn("BLOCKED_NO_GENUINE_VOCAL_PROVIDER", queue)
+        self.assertIn("original composition", queue)
+        self.assertIn("genuine full-length original vocal performance", queue)
+        self.assertIn("ComfyUI-generated song-specific", queue)
+        self.assertIn("instrumental placeholders", queue)
+        self.assertNotIn("FREE_COMFYUI_BACKGROUND_GENERATION_NOT_CONFIGURED", queue)
         self.assertIn("cloud-rendered MP4", publisher)
         self.assertNotIn("Clipchamp", publisher)
 
