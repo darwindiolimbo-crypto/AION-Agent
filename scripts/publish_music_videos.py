@@ -180,7 +180,7 @@ def run(queue_path=DEFAULT_QUEUE, report_path=None):
                 "audio": safe_repo_file(entry.get("audio_file"), "audio"),
                 "lyrics_lrc": safe_repo_file(entry.get("lyrics_file"), "LRC lyrics"),
                 "lyrics_srt": safe_repo_file(entry.get("srt_file"), "SRT subtitles"),
-                "background_gif": safe_repo_file(entry.get("background_file"), "song-specific GIF background"),
+                "background_jpg": safe_repo_file(entry.get("background_file"), "song-specific Gemini JPG background"),
                 "artwork_png": safe_repo_file(entry.get("artwork_file"), "original artwork"),
                 "thumbnail": thumbnail,
             }
