@@ -8,7 +8,7 @@ from pathlib import Path
 import edge_tts
 from PIL import Image, ImageDraw, ImageFont
 
-from aion_brain import EpisodePlan, SceneCard
+from brain import EpisodePlan, SceneCard
 
 
 async def _synth_tts_with_retry(
