@@ -1,10 +1,6 @@
 name: AION GH CLI Task Dispatcher
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/aion-gh-dispatch.yml"
   workflow_dispatch:
     inputs:
       task_ids:
