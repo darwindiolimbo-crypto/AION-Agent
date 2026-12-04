@@ -91,7 +91,6 @@ class AionBrain:
             except Exception as exc:
                 last_err = exc
                 err_str = str(exc)
-                # Do not retry permanent 404 model/resource errors
                 if "404" in err_str and "NOT_FOUND" in err_str:
                     break
                 if attempt < retries:
