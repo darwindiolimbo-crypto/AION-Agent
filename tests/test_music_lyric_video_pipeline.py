@@ -219,7 +219,7 @@ class MusicLyricPipelineTests(unittest.TestCase):
                 "lyrics_file": "production/music_lyric_videos/assets/lyrics.lrc",
                 "background_file": "production/music_lyric_videos/assets/song_background.gif",
                 "background_generation": {
-                    "provider": "gemini", "model": "gemini-test-model",
+                    "provider": "not_gemini_image", "model": "gemini-test-image-model",
                     "generated_at": "2026-12-02T00:00:00Z",
                     "prompt": "Create a song-specific animated background",
                     "visual_relevance": "A cinematic ocean at blue hour with distant lighthouse beams, based on the track-specific prompt.",
@@ -231,7 +231,7 @@ class MusicLyricPipelineTests(unittest.TestCase):
             evidence_path = root / entry["background_generation"]["response_evidence"]
             evidence_path.parent.mkdir(parents=True)
             evidence_path.write_text(json.dumps({
-                "provider": "comfyui", "model": "verified-open-video-model",
+                "provider": "gemini_image", "model": "gemini-test-image-model",
                 "prompt_provider": "gemini", "prompt_model": "gemini-2.5-flash",
                 "prompt": entry["background_generation"]["prompt"],
                 "sha256": digest, "gif_path": entry["background_file"],
@@ -240,12 +240,12 @@ class MusicLyricPipelineTests(unittest.TestCase):
             }), encoding="utf-8")
             with patch.object(pipeline, "ROOT", root), patch.object(pipeline, "ASSETS", assets):
                 errors = pipeline.validate_entry(entry, include_rights=False)
-            self.assertTrue(any("actual GIF provider must be ComfyUI" in error for error in errors), errors)
+            self.assertTrue(any("actual image source must be Gemini image output" in error for error in errors), errors)
 
-            # Free-only path: Gemini writes a distinct prompt; ComfyUI creates the GIF binary.
+            # Gemini image output supplies the visual asset; FFmpeg in Termux assembles the GIF.
             entry["background_generation"].update({
-                "provider": "comfyui",
-                "model": "verified-open-video-model",
+                "provider": "gemini_image",
+                "model": "gemini-test-image-model",
                 "prompt_provider": "gemini",
                 "prompt_model": "gemini-2.5-flash",
             })
