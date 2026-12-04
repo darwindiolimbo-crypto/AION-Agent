@@ -29,6 +29,10 @@ This file is persistent AION brain/memory. Every worker, planner, reviewer and s
 - music_rights_clearance: verify original-work provenance, provider terms, permitted commercial use and any third-party asset permissions. Do not request chart-master/composition licences when no chart recording, chart lyrics or third-party composition is used.
 - lyric_video_producer: prepare original lyrics, derive LRC/SRT timing from the actual vocal recording, and assemble song-specific visual direction; no template or evenly spaced timing.
 - music_video_editor: edit/render the full-length original track into the required 1080p lyric video using the approved FFmpeg weekly-music pipeline; verify audio integrity, lyric timing and full duration.
+- seo_specialist: independently review title, description, tags, thumbnail text and discoverability metadata for the exact release.
+- story_editor: independently review the complete encoded video against the actual vocal/audio and timed lyrics; verify full-track coverage, timing, readability and ending.
+- audience_growth_agent: independently review audience fit, packaging and thumbnail for the exact KoalaTV release; no separate channel-growth campaign or outreach.
+- child_safety_reviewer: independently inspect the complete video, artwork and metadata for platform suitability and safety; do not dispatch unrelated children's-animation work.
 - youtube_account_manager: independently verify channel targeting and public visibility after upload; retain post-upload review evidence.
 - youtube_publisher: publish only after actual media files, source evidence, hash-bound independent approvals, release authorization and YouTube preflight all pass.
 
