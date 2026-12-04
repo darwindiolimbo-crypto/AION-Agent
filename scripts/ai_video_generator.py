@@ -114,7 +114,7 @@ def validate_animated_gif(raw: bytes, *, expected_ratio=16 / 9, ratio_tolerance=
 def download_outputs(server: str, outputs: dict, output_dir: Path, *,
                      require_gif=False, track_key=""):
     output_dir.mkdir(parents=True, exist_ok=True)
-    saved = []
+    candidates = []
     for node_id, node_output in outputs.items():
         for key in (*VIDEO_KEYS, IMAGE_KEY):
             for item in node_output.get(key, []) or []:
@@ -123,28 +123,38 @@ def download_outputs(server: str, outputs: dict, output_dir: Path, *,
                     raise RuntimeError("ComfyUI returned an unsafe output filename.")
                 if require_gif and Path(filename).suffix.casefold() != ".gif":
                     continue
-                query = urllib.parse.urlencode({
-                    "filename": filename,
-                    "subfolder": item.get("subfolder", ""),
-                    "type": item.get("type", "output"),
-                })
-                raw = _request(server + "/view?" + query, timeout=180)
-                gif_info = validate_animated_gif(raw) if require_gif else None
-                safe_track_key = re.sub(r"[^A-Za-z0-9_-]+", "-", track_key).strip("-")
-                target_name = f"{safe_track_key}_{filename}" if require_gif else filename
-                target = output_dir / target_name
-                if target.exists():
-                    raise RuntimeError(f"Refusing to overwrite an existing ComfyUI output: {target_name}")
-                target.write_bytes(raw)
-                if target.stat().st_size == 0:
-                    raise RuntimeError(f"ComfyUI returned an empty output: {filename}")
-                saved.append({
-                    "node_id": str(node_id),
-                    "kind": key,
-                    "path": str(target),
-                    "bytes": target.stat().st_size,
-                    **(gif_info or {}),
-                })
+                candidates.append((node_id, key, item, filename))
+
+    if require_gif and len(candidates) != 1:
+        raise RuntimeError(
+            "A song-specific ComfyUI workflow must emit exactly one GIF; "
+            f"received {len(candidates)} GIF candidates."
+        )
+
+    saved = []
+    for node_id, key, item, filename in candidates:
+        query = urllib.parse.urlencode({
+            "filename": filename,
+            "subfolder": item.get("subfolder", ""),
+            "type": item.get("type", "output"),
+        })
+        raw = _request(server + "/view?" + query, timeout=180)
+        gif_info = validate_animated_gif(raw) if require_gif else None
+        safe_track_key = re.sub(r"[^A-Za-z0-9_-]+", "-", track_key).strip("-")
+        target_name = f"{safe_track_key}_{filename}" if require_gif else filename
+        target = output_dir / target_name
+        if target.exists():
+            raise RuntimeError(f"Refusing to overwrite an existing ComfyUI output: {target_name}")
+        target.write_bytes(raw)
+        if target.stat().st_size == 0:
+            raise RuntimeError(f"ComfyUI returned an empty output: {filename}")
+        saved.append({
+            "node_id": str(node_id),
+            "kind": key,
+            "path": str(target),
+            "bytes": target.stat().st_size,
+            **(gif_info or {}),
+        })
     if require_gif:
         if not saved:
             raise RuntimeError("ComfyUI completed without a valid song-specific animated GIF output.")
