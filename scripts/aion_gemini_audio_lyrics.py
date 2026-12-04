@@ -168,7 +168,7 @@ def main() -> int:
     if normalized[-1]["end_seconds"] < duration - min(20.0, duration * 0.10):
         raise SystemExit("Gemini transcription does not cover the song ending")
     OUT.mkdir(parents=True, exist_ok=True)
-    stem = f"{args.territory}_{args.rank:02d}_{re.sub(r'[^A-Za-z0-9]+','_',entry['title']).strip('_')}"
+    stem = f"{args.territory}_{int(entry['rank']):02d}_{re.sub(r'[^A-Za-z0-9]+','_',entry['title']).strip('_')}"
     txt_path, lrc_path, srt_path = OUT / f"{stem}.lyrics.txt", OUT / f"{stem}.lrc", OUT / f"{stem}.srt"
     evidence_path = OUT / f"{stem}.alignment.json"
     lyrics_text = "\n".join(c["text"] for c in normalized) + "\n"
