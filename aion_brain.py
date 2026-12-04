@@ -51,7 +51,7 @@ class AionBrain:
     """Memory-aware Gemini planning engine for AION short-form video production."""
 
     def __init__(
-        self, model: str = "gemini-2.5-flash",
+        self, model: str = "gemini-3.5-flash-lite",
         memory_db: str = "memory/aion_canonical.db",
         runs_dir: str = "production/runs",
     ) -> None:
