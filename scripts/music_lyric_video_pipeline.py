@@ -52,7 +52,9 @@ def _permission_ok(permission, label, today):
     for field in ("rights_holder", "license_reference", "territory", "term_start", "term_end", "evidence_file"):
         if not str(permission.get(field, "")).strip():
             return False, f"{label}: {field} missing"
-    for field in ("download_authorized", "reproduction_authorized", "youtube_sync", "monetization", "derivative_edits"):
+    if permission.get("derivative_edits") is not True:
+        return False, f"{label}: derivative-edit permission not confirmed"
+    for field in ("download_authorized", "reproduction_authorized", "youtube_sync", "monetization"):
         if permission.get(field) is not True:
             return False, f"{label}: explicit {field} permission is required"
     try:
@@ -100,13 +102,40 @@ def validate_entry(entry, today=None, include_rights=True):
     if url.scheme != "https" or not url.netloc:
         errors.append("source_url must be a verifiable HTTPS URL")
 
-    # Task #4 is third-party chart recordings only. Enforce this even in render-only
-    # validation so a caller cannot bypass the owner directive with include_rights=False.
-    if entry.get("creative_work") is not None or entry.get("original_work_rights") is not None:
+    creative_for_rights = entry.get("creative_work")
+    is_original = isinstance(creative_for_rights, dict) and creative_for_rights.get("is_original") is True
+    # Preserve detailed ownership diagnostics for legacy original packages, but
+    # Task #4 must still reject all generated/original audio regardless of attestation.
+    if is_original:
+        attestation = entry.get("original_work_rights")
+        if not isinstance(attestation, dict) or attestation.get("status") != "OWNER_ATTESTED":
+            errors.append("original work ownership: OWNER_ATTESTED channel-owner confirmation is required")
+        else:
+            if attestation.get("rights_holder") != "KoalaTV":
+                errors.append("original work ownership: rights_holder must be KoalaTV")
+            if attestation.get("attestation_source") != "explicit_channel_owner_directive_2026-12-03":
+                errors.append("original work ownership: explicit channel-owner directive reference missing")
+            if attestation.get("youtube_upload_authorized") is not True:
+                errors.append("original work ownership: YouTube upload authorization missing")
+            scope = str(attestation.get("scope", "")).casefold()
+            if "aion-generated original" not in scope or "third-party" not in scope:
+                errors.append("original work ownership: scope must be limited to AION originals and exclude third-party materials")
+            try:
+                evidence_path = safe_asset(attestation.get("evidence_file"), {".json"})
+                evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
+                owner = evidence.get("owner_attestation", {})
+                if owner.get("rights_holder") != "KoalaTV" or owner.get("youtube_upload_authorized") is not True:
+                    errors.append("original work ownership: evidence rights_holder/authorization mismatch")
+                if evidence.get("generation", {}).get("status") != "GENERATED_AND_VERIFIED":
+                    errors.append("original work ownership: generation evidence is not verified")
+            except (ValueError, OSError, json.JSONDecodeError) as exc:
+                errors.append(f"original work ownership: evidence invalid ({exc})")
         errors.append("owner directive: generated/original audio is prohibited for this chart-recording task")
-    if include_rights:
+    elif entry.get("original_work_rights") is not None:
+        errors.append("owner directive: original-work attestation without an original-work declaration is invalid")
+    elif include_rights:
         rights = entry.get("rights", {})
-        for key, label in (("master", "master recording"), ("composition", "composition synchronization"), ("lyrics", "licensed lyric reproduction/synchronization")):
+        for key, label in (("master", "master recording"), ("composition", "composition/lyrics"), ("lyrics", "licensed lyric-text source")):
             ok, reason = _permission_ok(rights.get(key) if isinstance(rights, dict) else None,
                                         label, today)
             if not ok:
