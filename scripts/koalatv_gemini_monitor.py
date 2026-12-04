@@ -55,7 +55,7 @@ def call_gemini(prompt):
         history=[],
         system_prompt=(
             "You are AION's hourly KoalaTV production supervisor. Analyze only supplied evidence. "
-            "Never invent facts. Be strict about rights, child safety, hash-bound reviews and upload "
+            "Never invent facts. Do not pre-classify source-use permission or predict Content ID. Be strict about asset integrity, technical QA, hash-bound reviews and upload "
             "authorization. Return JSON only."
         ),
     )
@@ -289,7 +289,7 @@ DETERMINISTIC PRODUCTION EVIDENCE (do not override with model guesses):
 RECOVERY HISTORY (do not retry IDs already present):
 {json.dumps(state, ensure_ascii=False)[:4000]}
 
-Audit only the explicitly allowed owner-scope task IDs, currently Task #4 for weekly Top 10 music. Review chart reference freshness, authorized full-length MP3 assets, licensed lyrics with audio-derived LRC/SRT, unique Gemini Apps JPGs, full-length render outputs, independent approvals, upload authorization, API receipts and public visibility. Do not create, request or recommend unrelated growth, creator-discovery, animation or general-channel work. Verify whether this hourly supervisor workflow has a recent run and its schedule is active. Do not infer Gemini invocation from a cron alone. Identify missing files, missing evidence, failed runs, schedule mismatches, stale/duplicate chart entries and unsafe release attempts.
+Audit only the explicitly allowed owner-scope task IDs, currently Task #4 for weekly Top 10 music. Review chart reference freshness, exact full-length MP3 assets and source provenance, sourced lyrics with audio-derived LRC/SRT, unique Gemini Apps JPGs, full-length render outputs, independent approvals, upload authorization, API receipts and public visibility. Do not create, request or recommend unrelated growth, creator-discovery, animation or general-channel work. Verify whether this hourly supervisor workflow has a recent run and its schedule is active. Do not infer Gemini invocation from a cron alone. Identify missing files, missing evidence, failed runs, schedule mismatches, stale/duplicate chart entries and unsafe release attempts.
 
 Return one JSON object with EXACT keys:
 {{
