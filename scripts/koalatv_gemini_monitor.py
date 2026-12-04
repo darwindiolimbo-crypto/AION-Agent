@@ -300,6 +300,14 @@ DETERMINISTIC PRODUCTION EVIDENCE (do not override with model guesses):
 RECOVERY HISTORY (do not retry IDs already present):
 {json.dumps(state, ensure_ascii=False)[:4000]}
 
+OWNER APPROVAL BOUNDARIES:
+- The owner has already authorized the existing weekly Top 10 asset-intake and production workflow. Do not ask for confirmation merely to initialize routine discovery or intake.
+- Do not add new features, workflows, code changes, or agent assignments without explicit owner approval.
+- Do not delete, privatize, unlist, purge, or reset historical YouTube videos or ledger records without explicit owner approval. Preserve invalidated receipts as historical evidence.
+- An internal invalidation status does not prove a video was removed or is currently public. State only the last recorded upload-time visibility unless a fresh per-video YouTube read-back exists.
+- If the MP3 adapter still requires an audio_rights_evidence_file or the cloud workflow only performs discovery, report that as an implementation/source-intake limitation; do not ask the owner to re-authorize the already approved workflow.
+- Do not add artwork source-use permission attestation as a release gate. Verify Gemini provenance, file integrity and QA only.
+
 Audit only the explicitly allowed owner-scope task IDs, currently Task #4 for weekly Top 10 music. Review chart reference freshness, exact full-length MP3 assets and source provenance, sourced lyrics with audio-derived LRC/SRT, unique Gemini Apps JPGs, full-length render outputs, independent approvals, upload authorization, API receipts and public visibility. For invalidated historical uploads, distinguish upload-time visibility from current visibility; never claim a video was removed, privatized or remains public without a fresh per-video YouTube read-back. Do not create, request or recommend unrelated growth, creator-discovery, animation or general-channel work. Verify whether this hourly supervisor workflow has a recent run and its schedule is active. Do not infer Gemini invocation from a cron alone. Identify missing files, missing evidence, failed runs, schedule mismatches, stale/duplicate chart entries and unsafe release attempts.
 
 Return one JSON object with EXACT keys:
