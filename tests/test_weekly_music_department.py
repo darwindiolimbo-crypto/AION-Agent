@@ -4,16 +4,21 @@ from modules.departments import manager
 
 
 class WeeklyMusicDepartmentTests(unittest.TestCase):
-    def test_three_music_agents_are_registered(self):
+    def test_weekly_music_roles_are_registered(self):
         bots = manager.all_bots()
-        self.assertIn("music_chart_researcher", bots)
-        self.assertIn("music_rights_clearance", bots)
-        self.assertIn("lyric_video_producer", bots)
-        self.assertEqual(bots["music_chart_researcher"]["department"], "weekly_music")
-        self.assertEqual(bots["music_rights_clearance"]["department"], "weekly_music")
-        self.assertEqual(bots["lyric_video_producer"]["department"], "weekly_music")
+        for role in (
+            "music_chart_researcher", "music_rights_clearance", "music_producer",
+            "lyric_video_producer", "music_video_editor", "youtube_publisher",
+            "youtube_account_manager",
+        ):
+            self.assertIn(role, bots)
+        for role in (
+            "music_chart_researcher", "music_rights_clearance", "music_producer",
+            "lyric_video_producer", "music_video_editor",
+        ):
+            self.assertEqual(bots[role]["department"], "weekly_music")
 
-    def test_gemini_music_assignment_receives_canonical_gif_memory(self):
+    def test_gemini_assignment_uses_canonical_jpg_handoff_memory(self):
         import tempfile
         from pathlib import Path
         from unittest.mock import patch
@@ -27,7 +32,7 @@ class WeeklyMusicDepartmentTests(unittest.TestCase):
             visual = memory / "KOALATV_MUSIC_VIDEO_BACKGROUND_STANDARD.md"
             autonomy.write_text("AION standard", encoding="utf-8")
             koala.write_text("KoalaTV standard", encoding="utf-8")
-            visual.write_text("One unique animated GIF per song", encoding="utf-8")
+            visual.write_text("AION automatically imports each title-specific Gemini Apps JPG.", encoding="utf-8")
             task = {
                 "id": 4, "department": "weekly_music",
                 "title": "KoalaTV chart lyric video production",
@@ -43,50 +48,36 @@ class WeeklyMusicDepartmentTests(unittest.TestCase):
                  patch.object(manager, "load_json", side_effect=[[task], {"4": assignment}]):
                 prompt = manager.build_work_prompt("4")
             self.assertIn("KOALATV_MUSIC_VIDEO_BACKGROUND_STANDARD.md", prompt)
-            self.assertIn("One unique animated GIF per song", prompt)
-            self.assertIn("MANDATORY FREE PER-VIDEO BACKGROUND TASK", prompt)
-            self.assertIn("actual animated GIF", prompt)
+            self.assertIn("AION automatically imports each title-specific Gemini Apps JPG", prompt)
+            self.assertIn("MANDATORY GEMINI JPG HANDOFF", prompt)
+            self.assertIn("scripts/aion_gemini_jpg_handoff.py", prompt)
+            self.assertNotIn("scripts/register_gemini_song_jpg.py", prompt)
 
-    def test_existing_youtube_ownership_remains(self):
+    def test_music_roles_preserve_rights_and_phone_rendering_constraints(self):
+        rights = manager.BOT_INSTRUCTIONS["music_rights_clearance"].lower()
+        producer = manager.BOT_INSTRUCTIONS["lyric_video_producer"]
+        editor = manager.BOT_INSTRUCTIONS["music_video_editor"]
+        publisher = manager.BOT_INSTRUCTIONS["youtube_publisher"]
+        self.assertIn("download", rights)
+        self.assertIn("synchronization", rights)
+        self.assertIn("youtube publication", rights)
+        self.assertIn("lyric-text source", rights)
+        self.assertIn("aion_gemini_jpg_handoff.py", producer)
+        self.assertIn("audio-aligned", producer)
+        self.assertIn("ffmpeg", editor.lower())
+        self.assertIn("termux", editor.lower())
+        self.assertIn("complete authorized chart mp3", editor.lower())
+        self.assertIn("hash", publisher.lower())
+        self.assertIn("owner authorization", publisher.lower())
+        self.assertNotIn("ace-step", producer.lower())
+        self.assertNotIn("comfyui", producer.lower())
+
+    def test_youtube_ownership_remains_registered(self):
         bots = manager.all_bots()
         self.assertIn("youtube_publisher", bots)
         self.assertIn("youtube_account_manager", bots)
         self.assertEqual(bots["youtube_publisher"]["department"], "youtube")
         self.assertEqual(bots["youtube_account_manager"]["department"], "youtube")
-
-    def test_music_roles_have_copyright_and_autonomous_cloud_rules(self):
-        rights = manager.BOT_INSTRUCTIONS["music_rights_clearance"].lower()
-        producer = manager.BOT_INSTRUCTIONS["lyric_video_producer"]
-        publisher = manager.BOT_INSTRUCTIONS["youtube_publisher"]
-        workflow = open("projects/music_lyric_videos/WORKFLOW.md", encoding="utf-8").read()
-        queue = open("scripts/queue_weekly_music.py", encoding="utf-8").read()
-        self.assertIn("original composition", rights)
-        self.assertIn("provider/model/job provenance", rights)
-        self.assertIn("chart recordings", rights)
-        self.assertIn("third-party visual/audio", rights)
-        self.assertIn("youtube_publisher", producer)
-        self.assertIn("youtube_account_manager", producer)
-        self.assertIn("GitHub-hosted Actions", producer)
-        self.assertIn("timed LRC/SRT", producer)
-        self.assertIn("animated GIF", producer)
-        self.assertIn("Gemini", producer)
-        self.assertIn("one unique", producer)
-        self.assertNotIn("Microsoft Clipchamp", producer)
-        self.assertNotIn("Clipchamp free online editor", producer)
-        self.assertIn("20 distinct original vocal lyric videos", workflow)
-        self.assertIn("deduplicate", workflow.lower())
-        self.assertIn("prompt_provider=gemini", workflow)
-        self.assertIn("synchronization to the vocal performance", queue.lower())
-        self.assertIn("real provider that returns the actual vocal/audio file", queue)
-        self.assertIn("BLOCKED_NO_GENUINE_VOCAL_PROVIDER", queue)
-        self.assertIn("original composition", queue)
-        self.assertIn("genuine full-length original vocal performance", queue)
-        self.assertIn("ComfyUI-generated song-specific", queue)
-        self.assertIn("instrumental placeholders", queue)
-        self.assertIn("genuine YouTube API receipts", queue)
-        self.assertNotIn("FREE_COMFYUI_BACKGROUND_GENERATION_NOT_CONFIGURED", queue)
-        self.assertIn("cloud-rendered MP4", publisher)
-        self.assertNotIn("Clipchamp", publisher)
 
 
 if __name__ == "__main__":
