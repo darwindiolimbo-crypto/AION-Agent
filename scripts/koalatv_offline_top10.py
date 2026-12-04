@@ -222,7 +222,7 @@ def run(territory: str, week: str | None = None) -> int:
     candidates = []
     for video in rendered:
         candidates.append({
-            "release_type": "original",
+            "release_type": "chart_recording",
             "release_authorized": False,
             "chart_week": video.get("chart_week"),
             "territory": video.get("territory"),
@@ -231,17 +231,16 @@ def run(territory: str, week: str | None = None) -> int:
             "track_title": video.get("title"),
             "video_path": video.get("video"),
             "thumbnail_path": video.get("thumbnail"),
-            "title": f"{video.get('title')} | KoalaTV Original Lyric Video",
+            "title": f"{video.get('artist')} - {video.get('title')} | KoalaTV Lyric Video",
             "description": (
-                "A KoalaTV Original full-length vocal song with original lyrics and original artwork. "
-                "This is not the chart-listed recording and does not use the chart artist's master "
-                "recording or lyrics. The chart is identified only as a trend reference. "
-                f"Trend reference: {video.get('chart')} rank {video.get('rank')}, "
-                f"week {video.get('chart_week')}. Owner rights confirmation and independent "
-                "release reviews are required before upload."
+                f"Lyric video for {video.get('title')} by {video.get('artist')}. "
+                f"Chart reference: {video.get('chart')} rank {video.get('rank')}, "
+                f"week {video.get('chart_week')}. Recording and lyric permissions, "
+                "owner authorization and independent release reviews must be verified "
+                "before upload."
             ),
             "category_id": "10",
-            "tags": ["KoalaTV Original", "Original Vocal Song", "Lyric Video"],
+            "tags": ["KoalaTV", "Lyric Video", "Music Lyrics"],
             "privacy_status": None,
             "made_for_kids": None,
             "agent_approval": None,
