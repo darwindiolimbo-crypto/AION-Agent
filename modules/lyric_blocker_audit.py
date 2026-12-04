@@ -18,14 +18,16 @@ def audit_lyric_blockers(
     report_path: Path = REPORT_PATH,
     db_path: str = "memory/aion_canonical.db",
 ) -> dict[str, Any]:
-    """Read-only audit of lyric manifest blockers logged to AionMemory without fabricating data."""
+    """Read-only diagnostic of lyric manifest blockers; does not establish release readiness."""
     today = date.today()
     summary: dict[str, Any] = {
         "audit_date": today.isoformat(),
+        "release_ready": False,
         "manifest_exists": manifest_path.exists(),
         "report_exists": report_path.exists(),
         "total_entries": 0,
         "future_chart_week_count": 0,
+        "invalid_chart_week_count": 0,
         "path_or_missing_asset_count": 0,
         "unverified_alignment_count": 0,
     }
@@ -39,11 +41,14 @@ def audit_lyric_blockers(
                 if not isinstance(entry, dict):
                     continue
                 cw_raw = str(entry.get("chart_week") or "").strip()
-                try:
-                    if cw_raw and date.fromisoformat(cw_raw) > today:
-                        summary["future_chart_week_count"] += 1
-                except ValueError:
-                    summary["future_chart_week_count"] += 1
+                if not cw_raw:
+                    summary["invalid_chart_week_count"] += 1
+                else:
+                    try:
+                        if date.fromisoformat(cw_raw) > today:
+                            summary["future_chart_week_count"] += 1
+                    except ValueError:
+                        summary["invalid_chart_week_count"] += 1
 
                 audio_val = str(entry.get("audio_file") or "").strip()
                 if not audio_val or not (ROOT / audio_val).is_file():
@@ -59,11 +64,12 @@ def audit_lyric_blockers(
         namespace="production",
         key="lyric_lane_blocker_audit",
         content=(
-            f"Lyric audit ({today.isoformat()}): {summary['total_entries']} entries, "
-            f"{summary['future_chart_week_count']} chart_week issues, "
-            f"{summary['path_or_missing_asset_count']} audio/path issues, "
-            f"{summary['unverified_alignment_count']} unverified alignments. "
-            "No synthetic lyrics or spoofed alignment records generated."
+            f"Lyric diagnostic ({today.isoformat()}, release_ready=False): "
+            f"{summary['total_entries']} entries, "
+            f"{summary['future_chart_week_count']} future chart_week, "
+            f"{summary['invalid_chart_week_count']} invalid chart_week, "
+            f"{summary['path_or_missing_asset_count']} missing/unverified audio paths, "
+            f"{summary['unverified_alignment_count']} unverified alignments."
         ),
         importance=8,
         metadata=summary,
