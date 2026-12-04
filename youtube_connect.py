@@ -18,7 +18,6 @@ RETRIABLE_STATUS = {500, 502, 503, 504}
 
 
 def _get_credentials(token_file: str = "token.json") -> Credentials:
-    """Loads OAuth credentials from GitHub Secrets / env vars or local token.json."""
     client_id = os.environ.get("YT_CLIENT_ID", "").strip()
     client_secret = os.environ.get("YT_CLIENT_SECRET", "").strip()
     refresh_token = os.environ.get("YT_REFRESH_TOKEN", "").strip()
@@ -80,7 +79,6 @@ def upload_video(
     contains_synthetic_media: bool = True,
     max_retries: int = 5,
 ) -> dict[str, Any]:
-    """Uploads an MP4 to YouTube via resumable videos.insert and returns ID + watch URL."""
     src = Path(file_path)
     if not src.exists() or src.stat().st_size == 0:
         raise FileNotFoundError(f"Video file missing or empty: {file_path}")
