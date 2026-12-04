@@ -158,7 +158,7 @@ def cron_occurrences(expression, start_utc, end_utc):
         cursor += timedelta(minutes=1)
 
 
-def collect_overdue_scheduled_events(inventory, now_utc, tasks=None):
+def collect_overdue_scheduled_events(inventory, now_utc, tasks=None, workflow_runs=None):
     """Return scheduled occurrences missed in the rolling 24-hour lookback."""
     start = now_utc - timedelta(hours=WINDOW_HOURS)
     events = []
@@ -199,7 +199,7 @@ def collect_overdue_scheduled_events(inventory, now_utc, tasks=None):
     for task in tasks or []:
         if not task_in_active_scope(task, scope):
             continue
-        if task.get("status") in {"blocked", "cancelled", "completed", "rejected"}:
+        if task.get("status") in {"blocked", "blocked_external", "cancelled", "completed", "rejected"}:
             continue
         schedule = str(task.get("schedule", ""))
         timezone_match = re.search(r"([A-Za-z_]+/[A-Za-z_]+)", schedule)
@@ -220,10 +220,27 @@ def collect_overdue_scheduled_events(inventory, now_utc, tasks=None):
         for cron in re.findall(r"""cron:\s*["']([^"']+)["']""", content):
             expression = cron.strip()
             for due in cron_occurrences(expression, start, now_utc):
-                events.append({
-                    "name": path.name, "cron": expression, "due_at": due.isoformat(),
-                    "timezone": "UTC", "schedule_status": "overdue",
-                })
+                matching_runs = []
+                for run in workflow_runs if isinstance(workflow_runs, list) else []:
+                    if (str(run.get("path", "")).split("/")[-1] != path.name
+                            or run.get("event") != "schedule"):
+                        continue
+                    try:
+                        created = datetime.fromisoformat(str(run.get("created_at", "")).replace("Z", "+00:00"))
+                        if created.tzinfo is None:
+                            continue
+                    except (TypeError, ValueError):
+                        continue
+                    if abs((created.astimezone(timezone.utc) - due).total_seconds()) <= 30 * 60:
+                        matching_runs.append(run)
+                # Only report a missed cron occurrence when the Actions API was
+                # successfully queried and no scheduled run exists near its due time.
+                if isinstance(workflow_runs, list) and not matching_runs and due <= now_utc - timedelta(minutes=15):
+                    events.append({
+                        "name": path.name, "cron": expression, "due_at": due.isoformat(),
+                        "timezone": "UTC", "schedule_status": "overdue_unobserved",
+                        "evidence": "No matching GitHub Actions event=schedule run was found within 30 minutes of this occurrence.",
+                    })
 
     events.sort(key=lambda item: item["due_at"])
     return events
@@ -259,7 +276,7 @@ def collect_scheduled_events(inventory, now_utc, tasks=None):
     for task in tasks or []:
         if not task_in_active_scope(task, scope):
             continue
-        if task.get("status") in {"blocked", "cancelled", "completed", "rejected"}:
+        if task.get("status") in {"blocked", "blocked_external", "cancelled", "completed", "rejected"}:
             continue
         not_before = task.get("not_before")
         if not_before:
@@ -352,6 +369,7 @@ def collect_workflow_runs(now_utc):
                 "id": item.get("id"),
                 "name": item.get("name"),
                 "path": item.get("path"),
+                "event": item.get("event"),
                 "status": item.get("status"),
                 "conclusion": item.get("conclusion"),
                 "created_at": item.get("created_at"),
@@ -463,7 +481,7 @@ def build_snapshot(now_utc):
         if not task_in_active_scope(task, scope):
             continue
         status = str(task.get("status", "")).lower()
-        if status in {"pending", "failed", "in_progress", "blocked"}:
+        if status in {"pending", "failed", "in_progress", "blocked", "blocked_external"}:
             active_tasks.append({
                 "id": task.get("id"),
                 "title": task.get("title"),
@@ -477,6 +495,7 @@ def build_snapshot(now_utc):
                 "last_attempt_at": task.get("last_attempt_at"),
                 "started_at": task.get("started_at"),
             })
+    workflow_runs = collect_workflow_runs(now_utc)
     return {
         "checked_at": now_utc.isoformat(),
         "window_start": now_utc.isoformat(),
@@ -486,9 +505,11 @@ def build_snapshot(now_utc):
         "active_scope": scope,
         "active_scope_status": scope_status,
         "schedule_events_next_24h": collect_scheduled_events(inventory, now_utc, tasks if isinstance(tasks, list) else []),
-        "missed_schedules_last_24h": collect_overdue_scheduled_events(inventory, now_utc, tasks if isinstance(tasks, list) else []),
+        "missed_schedules_last_24h": collect_overdue_scheduled_events(
+            inventory, now_utc, tasks if isinstance(tasks, list) else [], workflow_runs
+        ),
         "pending_or_failed_tasks": active_tasks,
-        "workflow_runs_last_24h": collect_workflow_runs(now_utc),
+        "workflow_runs_last_24h": workflow_runs,
         "inventory_daily_cycle": inventory.get("daily_cycle", {}),
     }
 
