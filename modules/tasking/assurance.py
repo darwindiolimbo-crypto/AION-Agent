@@ -23,7 +23,7 @@ def task_in_active_scope(task, scope):
     if not isinstance(task, dict):
         return False
     if not isinstance(scope, dict) or not scope:
-        return True
+        return False
     try:
         task_id = str(int(task.get("id")))
     except (TypeError, ValueError):
