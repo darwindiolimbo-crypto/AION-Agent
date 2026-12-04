@@ -7,6 +7,7 @@ import difflib
 import hashlib
 import json
 import re
+import shutil
 import subprocess
 import unicodedata
 from datetime import datetime, timezone
@@ -17,6 +18,7 @@ BASE = ROOT / "production/music_lyric_videos"
 MANIFEST = BASE / "weekly_manifest.json"
 REPORT = BASE / "LATEST_MP3_SOURCE_DISCOVERY.json"
 INTAKE = BASE / "audio"
+PHONE_MUSIC = Path("/storage/emulated/0/Music")
 MIN_DURATION_SECONDS = 120.0
 MAX_DURATION_SECONDS = 600.0
 AUTO_MATCH_SCORE = 0.84
@@ -92,11 +94,81 @@ def main() -> int:
         description="List supplied MP3s and suggest similar chart title/artist matches from filenames."
     )
     parser.add_argument("--intake-dir", default=str(INTAKE))
+    parser.add_argument("--phone-source-dir", default=str(PHONE_MUSIC),
+                        help="Optional Android Music folder used only to import exact owner-supplied filenames into repository intake")
     parser.add_argument("--territory", choices=("global", "philippines"),
                         help="Limit this intake report to one chart territory")
     args = parser.parse_args()
     intake = Path(args.intake_dir).expanduser().resolve()
+    phone_source = Path(args.phone_source_dir).expanduser().resolve()
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    INTAKE.mkdir(parents=True, exist_ok=True)
+
+    # Phone is an intake source only. Copy exact owner-listed filenames into
+    # the repository audio folder; never rename, transcode, download, or
+    # substitute tracks. A recorded SHA-256 must match before import.
+    phone_imports = []
+    phone_import_errors = []
+    for entry in manifest.get("entries", []):
+        if entry.get("territory") not in {"global", "philippines"}:
+            continue
+        owner_meta = entry.get("owner_supplied_audio") or {}
+        filename = owner_meta.get("filename") or Path(str(entry.get("audio_file") or "")).name
+        if not filename:
+            # The Philippines chart repeats the same Ashe track already
+            # supplied for Global. Reuse that exact owner-supplied audio file.
+            duplicate = next((other for other in manifest.get("entries", [])
+                              if other is not entry
+                              and normalize(other.get("title", "")) == normalize(entry.get("title", ""))
+                              and normalize(other.get("artist", "")) == normalize(entry.get("artist", ""))
+                              and other.get("audio_file")), None)
+            if duplicate:
+                for key in ("audio_file", "audio_sha256", "audio_duration_seconds", "audio_source"):
+                    if duplicate.get(key):
+                        entry[key] = duplicate[key]
+                filename = Path(str(entry.get("audio_file") or "")).name
+        if not filename:
+            continue
+        source = phone_source / filename
+        destination = intake / filename
+        expected_sha = entry.get("audio_sha256")
+        if source.is_file() and not destination.exists():
+            try:
+                source_metrics = inspect_mp3(source)
+                if expected_sha and source_metrics["sha256"] != expected_sha:
+                    raise ValueError("phone MP3 SHA-256 does not match the manifest owner-supplied hash")
+                shutil.copy2(source, destination)
+                copied_metrics = inspect_mp3(destination)
+                if copied_metrics["sha256"] != source_metrics["sha256"]:
+                    raise ValueError("copied MP3 SHA-256 differs from the phone source")
+                phone_imports.append({
+                    "filename": filename,
+                    "source": str(source),
+                    "destination": destination.relative_to(ROOT).as_posix()
+                        if destination.is_relative_to(ROOT) else str(destination),
+                    **copied_metrics,
+                })
+            except Exception as exc:
+                phone_import_errors.append({
+                    "filename": filename,
+                    "source": str(source),
+                    "error": f"{type(exc).__name__}: {exc}",
+                })
+        elif source.is_file() and destination.is_file():
+            # Never overwrite an existing repository asset. Verify that both
+            # copies are identical before treating the phone file as synced.
+            try:
+                source_metrics = inspect_mp3(source)
+                destination_metrics = inspect_mp3(destination)
+                if source_metrics["sha256"] != destination_metrics["sha256"]:
+                    raise ValueError("repository file differs from the exact phone source; refusing overwrite")
+            except Exception as exc:
+                phone_import_errors.append({
+                    "filename": filename,
+                    "source": str(source),
+                    "error": f"{type(exc).__name__}: {exc}",
+                })
+
     files = sorted(
         path.resolve() for path in intake.rglob("*")
         if path.is_file() and path.suffix.casefold() == ".mp3"
@@ -105,9 +177,11 @@ def main() -> int:
     report = {
         "checked_at": datetime.now(timezone.utc).isoformat(),
         "adapter": "owner_supplied_mp3_filename_similarity_match",
-        "match_rule": "recursive MP3 inventory; fuzzy filename comparison against chart title and artist; no filename convention or network search",
+        "match_rule": "exact owner filename and SHA-256 first; fuzzy filename comparison only for unassigned files; no network search",
         "intake_dir": str(intake),
         "file_list": [],
+        "phone_imports": phone_imports,
+        "phone_import_errors": phone_import_errors,
         "entries": [],
         "verified": [],
         "missing": [],
@@ -157,6 +231,9 @@ def main() -> int:
             report["errors"].append(row)
             report["entries"].append(row)
             continue
+
+        existing_value = entry.get("audio_file")
+        existing_hash = entry.get("audio_sha256")
 
         # Legacy Android paths are metadata, not files available to a
         # GitHub-hosted runner. Resolve by exact basename inside the committed
