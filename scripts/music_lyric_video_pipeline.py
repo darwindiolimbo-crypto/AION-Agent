@@ -91,8 +91,8 @@ def validate_entry(entry, today=None, include_rights=True):
             errors.append(f"{field} missing")
     if entry.get("territory") not in EXPECTED:
         errors.append("territory must be philippines or global")
-    if not isinstance(entry.get("rank"), int) or not 1 <= entry["rank"] <= 200:
-        errors.append("rank must be an integer from 1 to 200; replacement ranks beyond the Top 10 are allowed")
+    if not isinstance(entry.get("rank"), int) or not 1 <= entry["rank"] <= 10:
+        errors.append("rank must be an integer from 1 to 10; ranks outside the official Top 10 are prohibited")
     try:
         if date.fromisoformat(str(entry.get("chart_week", ""))) > today:
             errors.append("chart_week cannot be in the future")
@@ -391,11 +391,15 @@ def validate_manifest(data, today=None, include_rights=True):
                 pass  # validate_entry already reports missing/invalid background paths.
         results.append(result_item)
     for territory, count in EXPECTED.items():
-        if counts[territory] > count:
-            results.append({"index": 0, "entry": {"territory": territory},
-                            "errors": [f"maximum {count} {territory} tracks allowed; found {counts[territory]}"]})
-    # Partial manifests are valid during the owner's staged catch-up schedule.
-    # Missing ranks remain a target gap, not a reason to block independently cleared entries.
+        missing = sorted(set(range(1, count + 1)) - ranks[territory])
+        outside = sorted(rank for rank in ranks[territory] if not isinstance(rank, int) or rank not in range(1, count + 1))
+        if counts[territory] != count or missing or outside:
+            results.append({
+                "index": 0, "entry": {"territory": territory},
+                "errors": [
+                    f"{territory} chart must contain exactly ranks 1–{count}; found {counts[territory]} entries, missing={missing}, outside_top_10={outside}"
+                ],
+            })
     return results
 
 
