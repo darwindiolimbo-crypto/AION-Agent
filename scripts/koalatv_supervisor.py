@@ -325,7 +325,7 @@ def main():
         # Only pitch videos whose public visibility is verified from YouTube.
         public_promo_videos = []
         seen_promo_ids = set()
-        for upload in uploads[:20]:
+        for upload in (uploads[:20] if not strict_music_focus else []):
             video_id = upload.get("contentDetails", {}).get("videoId")
             if not video_id or video_id in seen_promo_ids:
                 continue
@@ -339,17 +339,18 @@ def main():
                     f"- Promotion catalog: {video_id} could not be verified "
                     f"({type(exc).__name__}: {str(exc)[:180]})."
                 )
-        promotion_catalog = ROOT / "promotion" / "verified_public_videos.json"
-        promotion_catalog.parent.mkdir(parents=True, exist_ok=True)
-        promotion_catalog.write_text(
-            json.dumps({
-                "checked_at": now.isoformat(),
-                "channel_title": snippet.get("title"),
-                "channel_made_for_kids": channel.get("status", {}).get("madeForKids"),
-                "videos": public_promo_videos,
-            }, indent=2, ensure_ascii=False) + "\\n",
-            encoding="utf-8",
-        )
+        if not strict_music_focus:
+            promotion_catalog = ROOT / "promotion" / "verified_public_videos.json"
+            promotion_catalog.parent.mkdir(parents=True, exist_ok=True)
+            promotion_catalog.write_text(
+                json.dumps({
+                    "checked_at": now.isoformat(),
+                    "channel_title": snippet.get("title"),
+                    "channel_made_for_kids": channel.get("status", {}).get("madeForKids"),
+                    "videos": public_promo_videos,
+                }, indent=2, ensure_ascii=False) + "\\n",
+                encoding="utf-8",
+            )
         # Do not reconstruct or dispatch retired daily episode-slot IDs.
         # The owner has explicitly retired all prior episode production/remediation work.
         missing = []
@@ -372,7 +373,11 @@ def main():
                 "- Note: campaign views are the change in the channel lifetime counter since the saved baseline; this is not a Studio campaign metric and can be affected by counter adjustments.",
             ]
         else:
-            lines.append("- Campaign baseline unavailable; the 30-day pace cannot be calculated until a verified lifetime-view counter is captured.")
+            lines.append(
+                "- 30-day growth campaign is paused by the active Top 10 owner scope."
+                if strict_music_focus else
+                "- Campaign baseline unavailable; the 30-day pace cannot be calculated until a verified lifetime-view counter is captured."
+            )
         lines += [
             "## Verified channel baseline",
             "",
@@ -408,6 +413,8 @@ def main():
         start = (now.date() - timedelta(days=7)).isoformat()
         end = (now.date() - timedelta(days=1)).isoformat()
         try:
+            if strict_music_focus:
+                raise RuntimeError("Growth analytics are disabled by the active Top 10 owner scope.")
             analytics = growth_analytics_bundle("youtube_analyst", start, end)
             lines += ["", "## Last 7 complete days of YouTube Analytics", "", f"- Period: {start} to {end}"]
 
@@ -492,21 +499,38 @@ def main():
                 except Exception as exc:
                     lines.append(f"- {video_id}: retention unavailable ({type(exc).__name__}: {str(exc)[:250]}).")
         except Exception as exc:
-            lines += ["", "## Analytics access blocker", "", f"- {type(exc).__name__}: {str(exc)[:500]}"]
+            if strict_music_focus:
+                lines += [
+                    "",
+                    "## Growth analytics paused by owner scope",
+                    "",
+                    "- No audience-growth analytics, creator discovery, collaboration candidate or campaign work was performed.",
+                ]
+            else:
+                lines += ["", "## Analytics access blocker", "", f"- {type(exc).__name__}: {str(exc)[:500]}"]
 
-        lines += [
-            "",
-            "## Account Manager actions",
-            "",
-            "- Completed by this audit: read channel statistics, scan recent uploads, verify due releases, and retrieve analytics where authorized.",
-            "- Primary objective: 15,000 genuine YouTube views in 30 days; views are the target, and unique viewers/subscribers/watch time/retention are separate supporting metrics.",
-            "- Use the saved 30-day campaign counter delta and pace calculation above. Do not use lifetime views as campaign views or promise a growth rate.",
-            "- Segment discovery by verified traffic sources and subscribedStatus; identify one acquisition opportunity and one retention issue from measured evidence.",
-            "- Made-for-Kids restrictions apply: do not rely on video comments, cards, end screens or channel posts when the channel/video audience setting disables them.",
-            "- Draft next-video requests and collaboration pitches for adult parents, educators and creators through verified public business contacts; drafts only, no messages sent.",
-            "- Use the Creator Collaborations feature for up to 10 eligible collaborators when the channel/video and owner approval permit it. Use Shorts Related Video links to route a teaser to the public full episode where eligible.",
-            "- Support requests must use official Help Community/Send feedback routes; do not invent a support email or send unsolicited mass email.",
-        ]
+        if strict_music_focus:
+            lines += [
+                "",
+                "## Account Manager actions",
+                "",
+                "- This supervisor performs read-only checks only; weekly Top 10 release QA and post-upload channel review remain attached to Task #4.",
+                "- No subscriber-growth campaign, recommendations campaign, creator discovery, collaboration preparation or outreach is active.",
+            ]
+        else:
+            lines += [
+                "",
+                "## Account Manager actions",
+                "",
+                "- Completed by this audit: read channel statistics, scan recent uploads, verify due releases, and retrieve analytics where authorized.",
+                "- Primary objective: 15,000 genuine YouTube views in 30 days; views are the target, and unique viewers/subscribers/watch time/retention are separate supporting metrics.",
+                "- Use the saved 30-day campaign counter delta and pace calculation above. Do not use lifetime views as campaign views or promise a growth rate.",
+                "- Segment discovery by verified traffic sources and subscribedStatus; identify one acquisition opportunity and one retention issue from measured evidence.",
+                "- Made-for-Kids restrictions apply: do not rely on video comments, cards, end screens or channel posts when the channel/video audience setting disables them.",
+                "- Draft next-video requests and collaboration pitches for adult parents, educators and creators through verified public business contacts; drafts only, no messages sent.",
+                "- Use the Creator Collaborations feature for up to 10 eligible collaborators when the channel/video and owner approval permit it. Use Shorts Related Video links to route a teaser to the public full episode where eligible.",
+                "- Support requests must use official Help Community/Send feedback routes; do not invent a support email or send unsolicited mass email.",
+            ]
 
         dispatch = None
         if missing:
