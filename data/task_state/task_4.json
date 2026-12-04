@@ -138,13 +138,14 @@
       "status_semantics": "response_received_deliverable_not_verified"
     },
     "task_completion_auditor": {
-      "status": "successful",
+      "status": "responded",
       "updated_at": "2026-12-04T01:36:41+00:00",
       "log_path": "reports/agent_runs/task_4/20261204T013641606213Z_task_completion_auditor_successful.md",
       "provider": "gemini",
       "model": "gemini-3.1-flash-lite",
       "repair_attempt": 0,
-      "error": null
+      "error": null,
+      "status_semantics": "response_received_deliverable_not_verified"
     },
     "music_video_editor": {
       "status": "responded",
