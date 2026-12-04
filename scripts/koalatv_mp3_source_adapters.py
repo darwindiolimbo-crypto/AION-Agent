@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Intake owner-supplied KoalaTV chart MP3s by exact song title and artist."""
+"""Inventory supplied KoalaTV MP3s and suggest chart matches from filenames."""
 from __future__ import annotations
 
 import argparse
+import difflib
 import hashlib
 import json
 import re
@@ -18,11 +19,46 @@ REPORT = BASE / "LATEST_MP3_SOURCE_DISCOVERY.json"
 INTAKE = BASE / "assets/supplied_audio"
 MIN_DURATION_SECONDS = 150.0
 MAX_DURATION_SECONDS = 600.0
+AUTO_MATCH_SCORE = 0.84
+MIN_MATCH_MARGIN = 0.08
 
 
-def normalize_label(value: str) -> str:
-    """Case/spacing-insensitive exact text match; retain words and punctuation."""
-    return re.sub(r"\\s+", " ", unicodedata.normalize("NFKC", str(value)).strip()).casefold()
+def normalize(value: str) -> str:
+    value = unicodedata.normalize("NFKD", str(value)).casefold()
+    value = "".join(ch for ch in value if not unicodedata.combining(ch))
+    return " ".join(re.findall(r"[a-z0-9]+", value))
+
+
+def similarity(expected: str, filename: str) -> float:
+    expected_norm, file_norm = normalize(expected), normalize(filename)
+    if not expected_norm or not file_norm:
+        return 0.0
+    if expected_norm in file_norm:
+        return 1.0
+    seq = difflib.SequenceMatcher(None, expected_norm, file_norm).ratio()
+    expected_tokens, file_tokens = set(expected_norm.split()), set(file_norm.split())
+    containment = len(expected_tokens & file_tokens) / max(1, len(expected_tokens))
+    return max(seq, containment)
+
+
+def match_score(title: str, artist: str, filename: str) -> dict:
+    title_score = similarity(title, filename)
+    artist_norm = normalize(artist)
+    filename_norm = normalize(Path(filename).stem)
+    artist_tokens = set(artist_norm.split())
+    filename_tokens = set(filename_norm.split())
+    artist_score = (
+        len(artist_tokens & filename_tokens) / len(artist_tokens)
+        if artist_tokens else 0.0
+    )
+    # A title is the primary identifier. Artist words improve ranking but are
+    # not mandatory because filenames often omit or abbreviate artist names.
+    overall = 0.82 * title_score + 0.18 * (artist_score if artist_score else 0.5)
+    return {
+        "title_similarity": round(title_score, 4),
+        "artist_similarity": round(artist_score, 4),
+        "score": round(overall, 4),
+    }
 
 
 def inspect_mp3(path: Path) -> dict:
@@ -44,93 +80,137 @@ def inspect_mp3(path: Path) -> dict:
     with path.open("rb") as source:
         for chunk in iter(lambda: source.read(1024 * 1024), b""):
             digest.update(chunk)
-    return {"bytes": path.stat().st_size, "duration_seconds": round(duration, 3),
-            "sha256": digest.hexdigest()}
-
-
-def index_supplied_files(intake: Path) -> dict:
-    """Index only '<exact title> - <exact artist>.mp3'; never guess or fuzzy-match."""
-    index = {}
-    if not intake.is_dir():
-        return index
-    for path in intake.iterdir():
-        if not path.is_file() or path.suffix.casefold() != ".mp3":
-            continue
-        parts = path.stem.split(" - ")
-        if len(parts) != 2 or not all(part.strip() for part in parts):
-            continue
-        key = (normalize_label(parts[0]), normalize_label(parts[1]))
-        index.setdefault(key, []).append(path.resolve())
-    return index
+    return {
+        "bytes": path.stat().st_size,
+        "duration_seconds": round(duration, 3),
+        "sha256": digest.hexdigest(),
+    }
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Verify owner-supplied MP3s matched by exact title and artist; no search/download."
+        description="List supplied MP3s and suggest similar chart title/artist matches from filenames."
     )
     parser.add_argument("--intake-dir", default=str(INTAKE))
     args = parser.parse_args()
     intake = Path(args.intake_dir).expanduser().resolve()
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    supplied = index_supplied_files(intake)
+    files = sorted(
+        path.resolve() for path in intake.rglob("*")
+        if path.is_file() and path.suffix.casefold() == ".mp3"
+    ) if intake.is_dir() else []
+
     report = {
         "checked_at": datetime.now(timezone.utc).isoformat(),
-        "adapter": "owner_supplied_mp3_intake_by_exact_title_and_artist",
-        "filename_pattern": "<exact song title> - <exact artist>.mp3",
-        "match_rule": "exact title and artist after Unicode normalization, casefold and whitespace normalization; no rank matching or fuzzy matching",
+        "adapter": "owner_supplied_mp3_filename_similarity_match",
+        "match_rule": "recursive MP3 inventory; fuzzy filename comparison against chart title and artist; no filename convention or network search",
         "intake_dir": str(intake),
-        "entries": [], "verified": [], "missing": [], "errors": [],
-        "network_search_performed": False, "download_performed": False,
+        "file_list": [],
+        "entries": [],
+        "verified": [],
+        "missing": [],
+        "review_required": [],
+        "errors": [],
+        "network_search_performed": False,
+        "download_performed": False,
     }
+
+    usable_files = []
+    for path in files:
+        item = {"filename": path.name, "path": str(path)}
+        try:
+            path.relative_to(intake)
+            metrics = inspect_mp3(path)
+            item.update(metrics)
+            item["status"] = "MP3_INTEGRITY_VERIFIED"
+            usable_files.append((path, item))
+        except Exception as exc:
+            item["status"] = "INVALID_MP3"
+            item["error"] = f"{type(exc).__name__}: {exc}"
+            report["errors"].append(item)
+        report["file_list"].append(item)
+
     for entry in manifest.get("entries", []):
-        territory = entry.get("territory")
-        if territory not in {"philippines", "global"}:
+        if entry.get("territory") not in {"philippines", "global"}:
             continue
-        title, artist = str(entry.get("title", "")).strip(), str(entry.get("artist", "")).strip()
-        row = {"territory": territory, "rank": entry.get("rank"),
-               "artist": artist, "title": title}
-        if not title or not artist:
-            row["status"] = "MISSING_TITLE_OR_ARTIST"
+        title = str(entry.get("title", "")).strip()
+        artist = str(entry.get("artist", "")).strip()
+        row = {
+            "territory": entry.get("territory"),
+            "rank": entry.get("rank"),
+            "title": title,
+            "artist": artist,
+        }
+        if not title:
+            row["status"] = "MISSING_CHART_TITLE"
             report["errors"].append(row)
             report["entries"].append(row)
             continue
-        matches = supplied.get((normalize_label(title), normalize_label(artist)), [])
-        if not matches:
-            row["status"] = "MISSING_OWNER_SUPPLIED_MP3"
+
+        candidates = []
+        for path, inventory_item in usable_files:
+            scores = match_score(title, artist, path.stem)
+            candidates.append({
+                "filename": path.name,
+                "path": str(path),
+                **scores,
+                "duration_seconds": inventory_item["duration_seconds"],
+                "sha256": inventory_item["sha256"],
+            })
+        candidates.sort(key=lambda candidate: candidate["score"], reverse=True)
+        row["candidates"] = candidates[:5]
+
+        if not candidates:
+            row["status"] = "NO_SUPPLIED_MP3_FILES_FOUND"
             report["missing"].append(row)
-        elif len(matches) > 1:
-            row["status"] = "AMBIGUOUS_DUPLICATE_TITLE_ARTIST_FILES"
-            row["matching_files"] = [p.name for p in matches]
-            report["errors"].append(row)
         else:
-            path = matches[0]
-            try:
-                # Do not accept files outside the explicitly selected intake directory.
-                path.relative_to(intake)
-                metrics = inspect_mp3(path)
-                relative = path.relative_to(ROOT).as_posix()
+            best = candidates[0]
+            runner_up = candidates[1]["score"] if len(candidates) > 1 else 0.0
+            margin = best["score"] - runner_up
+            if best["title_similarity"] >= AUTO_MATCH_SCORE and best["score"] >= AUTO_MATCH_SCORE and margin >= MIN_MATCH_MARGIN:
+                selected = Path(best["path"])
+                relative = selected.relative_to(ROOT).as_posix()
                 entry["audio_file"] = relative
-                entry["audio_sha256"] = metrics["sha256"]
-                entry["audio_duration_seconds"] = metrics["duration_seconds"]
+                entry["audio_sha256"] = best["sha256"]
+                entry["audio_duration_seconds"] = best["duration_seconds"]
                 entry["audio_source"] = "owner_supplied"
-                row.update({"status": "VERIFIED_FILE_INTEGRITY", "filename": path.name,
-                            "path": relative, **metrics})
+                row.update({
+                    "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
+                    "selected_file": relative,
+                    "match_score": best["score"],
+                    "match_margin": round(margin, 4),
+                })
                 report["verified"].append(row)
-            except Exception as exc:
-                row.update({"status": "INVALID_MP3", "error": f"{type(exc).__name__}: {exc}"})
-                report["errors"].append(row)
+            else:
+                row["status"] = "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW"
+                row["match_margin"] = round(margin, 4)
+                report["review_required"].append(row)
         report["entries"].append(row)
 
-    MANIFEST.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
-    report["status"] = (
-        "ALL_SUPPLIED_MP3S_VERIFIED" if len(report["verified"]) == 20 and
-        not report["missing"] and not report["errors"] else "OWNER_MP3_INTAKE_INCOMPLETE"
+    MANIFEST.write_text(
+        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
     )
-    REPORT.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
-    print(json.dumps({"status": report["status"], "verified": len(report["verified"]),
-                      "missing": len(report["missing"]), "invalid_or_ambiguous": len(report["errors"]),
-                      "intake_dir": str(intake),
-                      "report": str(REPORT.relative_to(ROOT))}, indent=2))
+    report["status"] = (
+        "ALL_20_MATCHED_AND_VERIFIED"
+        if len(report["verified"]) == 20 and not report["errors"]
+        and not report["review_required"] and not report["missing"]
+        else "OWNER_MP3_INTAKE_INCOMPLETE"
+    )
+    REPORT.write_text(
+        json.dumps(report, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    print(json.dumps({
+        "status": report["status"],
+        "mp3_files_found": len(report["file_list"]),
+        "auto_matched": len(report["verified"]),
+        "needs_review": len(report["review_required"]),
+        "missing": len(report["missing"]),
+        "invalid": len(report["errors"]),
+        "intake_dir": str(intake),
+        "report": str(REPORT.relative_to(ROOT)),
+    }, indent=2))
     return 0 if not report["errors"] else 2
 
 
