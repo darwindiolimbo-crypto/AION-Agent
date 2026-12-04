@@ -63,15 +63,24 @@ def run_daily_pipeline() -> None:
     video_url = ""
     if os.getenv("AION_AUTO_UPLOAD", "false").lower() == "true":
         try:
-            import youtube_connect  # type: ignore
+            import youtube_connect
 
-            if hasattr(youtube_connect, "upload_video"):
-                video_url = youtube_connect.upload_video(
-                    file_path=video_path,
-                    title=plan.title,
-                    description=plan.description,
-                    tags=plan.tags,
-                ) or ""
+            upload_res = youtube_connect.upload_video(
+                file_path=video_path,
+                title=plan.title,
+                description=plan.description,
+                tags=plan.tags,
+            )
+            video_url = upload_res.get("watch_url", "") if isinstance(upload_res, dict) else str(upload_res or "")
+            brain.memory.remember(
+                tier="handoff",
+                namespace="promotion",
+                key=f"uploaded_{run_id}",
+                content=f"Uploaded '{plan.title}' to YouTube -> {video_url}",
+                importance=8,
+                metadata={"run_id": run_id, "upload": upload_res},
+                ttl_hours=72,
+            )
         except Exception as exc:
             brain.memory.remember(
                 tier="handoff",
@@ -79,10 +88,12 @@ def run_daily_pipeline() -> None:
                 key=f"pending_upload_{run_id}",
                 content=f"Video rendered at {video_path} but upload deferred: {exc}",
                 importance=9,
+                metadata={"run_id": run_id, "video_path": video_path, "error": str(exc)},
+                ttl_hours=96,
             )
 
     brain.record_completion(run_id, plan, video_path=video_path, video_url=video_url)
-    print(f"[AION] Run {run_id} complete ({renderer_used}) -> {video_path}")
+    print(f"[AION] Run {run_id} complete ({renderer_used}) -> {video_path} | url={video_url or 'none'}")
 
 
 if __name__ == "__main__":
