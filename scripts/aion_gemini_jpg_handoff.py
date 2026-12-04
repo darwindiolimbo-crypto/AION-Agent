@@ -144,8 +144,19 @@ def import_image(source: Path, entry: dict, prompt: str) -> dict:
         evidence["dimensions"] = {"width": final_image.width, "height": final_image.height}
     evidence_path.write_text(json.dumps(evidence, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     prompt_path.write_text(prompt + "\n", encoding="utf-8")
-    entry["background_file"] = relative_image
-    entry["background_generation"] = {
+    current_manifest = load_manifest()
+    current_entry = next(
+        (row for row in current_manifest["entries"]
+         if row.get("territory") == entry.get("territory")
+         and row.get("rank") == entry.get("rank")
+         and row.get("title") == entry.get("title")
+         and row.get("artist") == entry.get("artist")),
+        None,
+    )
+    if current_entry is None:
+        raise ValueError("Manifest track changed while waiting for Gemini image; refusing to register")
+    current_entry["background_file"] = relative_image
+    current_entry["background_generation"] = {
         "status": "GENERATED_AND_VERIFIED",
         "provider": "gemini_image",
         "model": "Gemini Apps (free)",
@@ -157,7 +168,7 @@ def import_image(source: Path, entry: dict, prompt: str) -> dict:
         "response_evidence": relative_evidence,
         "sha256": digest,
     }
-    MANIFEST.write_text(json.dumps(load_manifest(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    MANIFEST.write_text(json.dumps(current_manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return {"image": relative_image, "evidence": relative_evidence, "prompt_file": relative_prompt, "sha256": digest}
 
 
