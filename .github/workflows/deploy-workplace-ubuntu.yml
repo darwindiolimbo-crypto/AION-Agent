@@ -24,6 +24,7 @@ jobs:
           fetch-depth: 1
 
       - name: Validate Ubuntu host and access configuration
+        id: validate_config
         env:
           SSH_HOST: ${{ secrets.AION_WORKPLACE_SSH_HOST }}
           SSH_USER: ${{ secrets.AION_WORKPLACE_SSH_USER }}
@@ -39,12 +40,15 @@ jobs:
             if [[ -z "${!name:-}" ]]; then missing+=("$name"); fi
           done
           if (( ${#missing[@]} )); then
-            echo "::error::Ubuntu Workplace deployment is not configured. Missing GitHub Actions secrets: ${missing[*]}"
-            exit 1
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Workplace deployment skipped; configure these GitHub Actions secrets to enable it: ${missing[*]}"
+            exit 0
           fi
           case "$PUBLIC_URL" in https://*) ;; *) echo "::error::AION_WORKPLACE_PUBLIC_URL must be an HTTPS URL"; exit 1;; esac
+          echo "configured=true" >> "$GITHUB_OUTPUT"
 
       - name: Configure verified SSH access
+        if: steps.validate_config.outputs.configured == 'true'
         env:
           SSH_KEY: ${{ secrets.AION_WORKPLACE_SSH_PRIVATE_KEY }}
           SSH_KNOWN_HOSTS: ${{ secrets.AION_WORKPLACE_SSH_KNOWN_HOSTS }}
@@ -69,6 +73,7 @@ jobs:
           ssh -o BatchMode=yes aion-workplace 'test "$(uname -s)" = Linux && . /etc/os-release && test "$ID" = ubuntu && printf "Ubuntu host reachable: %s\n" "$PRETTY_NAME"'
 
       - name: Install private Workplace credentials on host
+        if: steps.validate_config.outputs.configured == 'true'
         env:
           WEB_USER: ${{ secrets.AION_WEB_USERNAME }}
           WEB_PASSWORD: ${{ secrets.AION_WEB_PASSWORD }}
@@ -79,6 +84,7 @@ jobs:
 
 
       - name: Transfer immutable source release to Ubuntu
+        if: steps.validate_config.outputs.configured == 'true'
         env:
           RELEASE_ID: ${{ github.sha }}
         run: |
@@ -88,6 +94,7 @@ jobs:
             ssh aion-workplace "tar -xzf - -C \"\$HOME/AION-Agent/releases/$RELEASE_ID\""
 
       - name: Activate persistent Workplace service
+        if: steps.validate_config.outputs.configured == 'true'
         env:
           RELEASE_ID: ${{ github.sha }}
         run: |
@@ -95,6 +102,7 @@ jobs:
           ssh aion-workplace "set -euo pipefail; set -a; . \"\$HOME/aion-runtime/workplace-auth.env\"; set +a; AION_RELEASE_ID='$RELEASE_ID' bash \"\$HOME/AION-Agent/releases/$RELEASE_ID/scripts/deploy_workplace_ubuntu.sh\""
 
       - name: Verify public HTTPS Workplace endpoint
+        if: steps.validate_config.outputs.configured == 'true'
         env:
           WEB_USER: ${{ secrets.AION_WEB_USERNAME }}
           WEB_PASSWORD: ${{ secrets.AION_WEB_PASSWORD }}
