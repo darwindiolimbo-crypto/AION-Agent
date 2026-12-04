@@ -1,14 +1,15 @@
 # KoalaTV Gemini Hourly Supervisor
 
-- Checked: 2026-12-04T07:47:20.623356+00:00
+- Checked: 2026-12-04T07:49:17.638797+00:00
 - AI supervisor: Gemini/gemini-3.1-flash-lite
 - Overall status: blocked
-- Summary: Task #4 is completely blocked by the absence of all required media assets and technical QA evidence for the 20 scheduled entries. While previous upload receipts exist, they are marked as invalidated due to poor media quality; no valid, verified releases have been recorded for the current week.
+- Summary: Task #4 is completely blocked due to lack of source media, technical QA failures, and non-compliance with the current owner-mandated rendering and review pipeline. No assets (MP3, lyrics, JPGs, renders) exist for the 20 required chart entries. Previous uploads were invalidated due to quality issues.
 
 ## Findings
-- [critical] asset_integrity: All 20 manifest entries lack audio, lyrics, SRT, background, and artwork files. Entry rendering count is 0. — Action: Execute source acquisition for MP3s and Gemini Apps background generation following the 2026-12-04 policy.
-- [critical] release_integrity: 10 existing YouTube uploads were invalidated due to 'bad_media_quality'. No current valid releases verified. — Action: Do not re-upload invalidated content. Proceed with full-cycle production for each track sequentially, ensuring 4 independent hash-bound approvals are obtained per track before publishing.
-- [high] engineering: GitHub issue #54 notes that the requested /task-run command is not implemented and current worker logic removes task targeting. — Action: Implement targeted Task #4 dispatch endpoint on main; do not rely on generic queue processing.
+- [critical] Asset Pipeline: Manifest entries show 0% completion for 20 required songs; no MP3s, lyrics, or artwork files located. — Action: music_producer must locate valid full-track MP3s and music_chart_researcher must verify chart data before any rendering begins.
+- [critical] Technical QA: 10 previously uploaded videos were invalidated due to 'bad_media_quality'. — Action: Strict adherence to the 1080p Termux FFmpeg pipeline and human-listening QA before re-uploading.
+- [high] Engineering/Dispatch: Inspection of code shows no `/task-run` implementation; the current system relies on generic batch processing that violates Task #4 targeting. — Action: Implement targeted dispatch endpoint per issue #54 requirements; do not use generic queue batching.
+- [medium] Review Workflow: No independent hash-bound reviews recorded for any entry. — Action: Enforce the 4-reviewer gate; each asset must have verifiable SHA-256 hashes matched to approval records.
 
 ## Automatic recovery attempts
 - No safe transient retry was justified.
@@ -22,7 +23,8 @@
 - Historical API receipts: 10
 - Valid release receipts: 0
 - Invalidated uploads with API receipts: 10
-- Upload-uncertain events without API receipts: 10
+- Definitively rejected upload attempts without API receipts: 10
+- Upload-uncertain events without API receipts: 0
 - Missing media fields: 100
 - entry 1 audio_file missing
 - entry 1 lyrics_file missing
@@ -76,12 +78,13 @@
 - entry 10 artwork_file missing
 
 ## Blockers
-- BLOCKED_ASSET_INTAKE: All 20 entries missing mandatory media assets (MP3, Lyrics, LRC/SRT, Gemini JPG).
-- BLOCKED_QA_REVIEW: No technical QA or hash-bound approvals performed for any entry.
-- ENGINEERING_LIMITATION: Missing targeted dispatch implementation for Task #4.
+- Missing all source media (MP3, Lyrics, JPGs) for 20 entries.
+- No authenticated/targeted task dispatch system implemented.
+- Lack of verified hash-bound technical QA and independent reviewer records.
+- Previous uploads invalidated; content currently removed/unsuitable.
 
 ## Next actions
-- AION developer must implement the targeted Task #4 dispatch endpoint as specified in Issue #54.
-- Music producers must acquire verified full-track MP3s and record source provenance and SHA-256 for all 20 entries.
-- Execute scripts/aion_gemini_jpg_handoff.py to import unique Gemini Apps imagery.
-- Do not proceed with any upload until the technical QA and four-reviewer approval gate is passed.
+- AION developer must implement the targeted Task #4 dispatch endpoint on 'main'.
+- music_chart_researcher and music_producer must sequentially acquire and verify assets for Entry #1.
+- music_video_editor must perform local Termux renders of Entry #1 for QA.
+- Independent reviewers must record approval of Entry #1 assets before publisher triggers YouTube API upload.
