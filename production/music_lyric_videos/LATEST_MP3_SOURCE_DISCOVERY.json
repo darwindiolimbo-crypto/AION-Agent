@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-04T07:47:03.865526+00:00",
+  "checked_at": "2026-12-04T07:50:32.871791+00:00",
   "adapter": "internet_archive",
   "entries": [
     {
@@ -156,6 +156,16 @@
       "title": "Jingle Bell Rock",
       "candidates": [
         {
+          "identifier": "78_jingle-bell-rock_bobby-helms_joe-beal_jim-boothe_gbia10499455_item",
+          "details_url": "https://archive.org/details/78_jingle-bell-rock_bobby-helms_joe-beal_jim-boothe_gbia10499455_item",
+          "title": "Jingle Bell Rock",
+          "creator": "Bobby Helms",
+          "licenseurl": null,
+          "description": "<div>Written by Joe Beal, Jim Boothe</div><div>Performed by Bobby Helms</div>",
+          "mp3_files": [],
+          "warning": "Archive metadata is uploader-supplied and is not proof that the uploader owns the recording or can grant synchronization/monetization rights."
+        },
+        {
           "identifier": "bobby-helms-jingle-bell-rock-vinyl-rip",
           "details_url": "https://archive.org/details/bobby-helms-jingle-bell-rock-vinyl-rip",
           "title": "Bobby Helms - Jingle Bell Rock (VINYL RIP)",
@@ -163,25 +173,6 @@
           "licenseurl": "https://creativecommons.org/licenses/by-nd/4.0/",
           "description": "<div style=\"color:rgb(44,44,44);font-family:'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:14px;background-color:rgb(255,255,255);\"><span style=\"white-space:pre-wrap;color:rgb(15,15,15);font-family:Roboto, Arial, sans-serif;font-size:16px;\">(DO NOT TAKE THIS DOWN!)</span><span style=\"white-space:pre-wrap;color:rgb(15,15,15);font-family:Roboto, Arial, sans-serif;font-size:16px;\">\n</span><span style=\"white-space:pre-wrap;color:rgb(15,15,15);font-family:Roboto, Arial, sans-serif;font-size:16px;\">\n</span><span style=\"white-space:pre-wrap;color:rgb(15,15,15);font-family:Roboto, Arial, sans-serif;font-size:16px;\">Copyright Disclaimer Under Section 107 of the Copyright Act 1976, allowance is made for \"fair use\" for purposes such as criticism, comment, news reporting, teaching, scholarship, and research. Fair use is a use permitted by copyright statute that might otherwise be infringing. Non-profit, educational or personal use tips the balance in favor of fair use.</span><span style=\"white-space:pre-wrap;color:rgb(15,15,15);font-family:Roboto, Arial, sans-serif;font-size:16px;\">\n</span><span style=\"white-space:pre-wrap;color:rgb(15,15,15);font-family:Roboto, Arial, sans-serif;fon",
           "mp3_files": [],
-          "warning": "Archive metadata is uploader-supplied and is not proof that the uploader owns the recording or can grant synchronization/monetization rights."
-        },
-        {
-          "identifier": "jingle-bell-rock_20231224",
-          "details_url": "https://archive.org/details/jingle-bell-rock_20231224",
-          "title": "Jingle Bell Rock",
-          "creator": "Bobby Helms",
-          "licenseurl": null,
-          "description": "Villancico Navideño creado por Bobby Hellms en 1957",
-          "mp3_files": [
-            {
-              "filename": "Jingle Bell Rock.mp3",
-              "size": 260749,
-              "download_url": "https://archive.org/download/jingle-bell-rock_20231224/Jingle%20Bell%20Rock.mp3",
-              "md5": "4676a1aec16d53945fceb20b19e77df9",
-              "length": "130.22",
-              "source": "original"
-            }
-          ],
           "warning": "Archive metadata is uploader-supplied and is not proof that the uploader owns the recording or can grant synchronization/monetization rights."
         },
         {
@@ -204,16 +195,6 @@
           "warning": "Archive metadata is uploader-supplied and is not proof that the uploader owns the recording or can grant synchronization/monetization rights."
         },
         {
-          "identifier": "78_jingle-bell-rock_bobby-helms_joe-beal_jim-boothe_gbia10499455_item",
-          "details_url": "https://archive.org/details/78_jingle-bell-rock_bobby-helms_joe-beal_jim-boothe_gbia10499455_item",
-          "title": "Jingle Bell Rock",
-          "creator": "Bobby Helms",
-          "licenseurl": null,
-          "description": "<div>Written by Joe Beal, Jim Boothe</div><div>Performed by Bobby Helms</div>",
-          "mp3_files": [],
-          "warning": "Archive metadata is uploader-supplied and is not proof that the uploader owns the recording or can grant synchronization/monetization rights."
-        },
-        {
           "identifier": "JingleBellRock_201709",
           "details_url": "https://archive.org/details/JingleBellRock_201709",
           "title": "Jingle Bell Rock",
@@ -227,6 +208,25 @@
               "download_url": "https://archive.org/download/JingleBellRock_201709/Jingle%20Bell%20RockBobby%20Helms%201957.mp3",
               "md5": "26de41dbb84b2dea5d1fe464812595c8",
               "length": "131.79",
+              "source": "original"
+            }
+          ],
+          "warning": "Archive metadata is uploader-supplied and is not proof that the uploader owns the recording or can grant synchronization/monetization rights."
+        },
+        {
+          "identifier": "jingle-bell-rock_20231224",
+          "details_url": "https://archive.org/details/jingle-bell-rock_20231224",
+          "title": "Jingle Bell Rock",
+          "creator": "Bobby Helms",
+          "licenseurl": null,
+          "description": "Villancico Navideño creado por Bobby Hellms en 1957",
+          "mp3_files": [
+            {
+              "filename": "Jingle Bell Rock.mp3",
+              "size": 260749,
+              "download_url": "https://archive.org/download/jingle-bell-rock_20231224/Jingle%20Bell%20Rock.mp3",
+              "md5": "4676a1aec16d53945fceb20b19e77df9",
+              "length": "130.22",
               "source": "original"
             }
           ],
