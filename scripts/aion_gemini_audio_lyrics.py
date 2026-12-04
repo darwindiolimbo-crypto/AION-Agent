@@ -51,9 +51,9 @@ def api_call(audio: Path, entry: dict, duration: float, *, chunk_index: int, chu
     if not key:
         raise RuntimeError("GEMINI_API_KEY is not configured for this Termux session")
     if audio.stat().st_size > 19 * 1024 * 1024:
-        raise RuntimeError("MP3 exceeds the safe inline-audio request limit; use Gemini Files API workflow instead")
+        raise RuntimeError("Audio segment exceeds the safe inline-audio request limit")
     model = os.getenv("AION_GEMINI_AUDIO_MODEL") or os.getenv("AION_GEMINI_MODEL") or "gemini-3.5-flash-lite"
-    prompt = f"""You are transcribing the actual supplied MP3 audio for a private lyric-video production workflow.
+    prompt = f"""You are transcribing an audio segment from the actual supplied MP3 for a private lyric-video production workflow.
 Track: {entry.get('title')} — {entry.get('artist')}; chart rank {entry.get('rank')} ({entry.get('territory')}).
 Audio segment duration: {duration:.3f} seconds. Segment {chunk_index}/{chunk_count}; this segment begins at full-track offset {track_offset:.3f} seconds.
 Return timestamps relative to the beginning of THIS SEGMENT only (0 to {duration:.3f} seconds), not full-track timestamps.
