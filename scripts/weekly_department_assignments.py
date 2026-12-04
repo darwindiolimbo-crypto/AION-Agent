@@ -16,6 +16,20 @@ def main():
     monday = now.date() - timedelta(days=now.weekday())
     week_key = monday.strftime("%G-W%V")
     tasks = json.loads(TASKS.read_text(encoding="utf-8")) if TASKS.exists() else []
+    scope_path = ROOT / "data" / "active_task_scope.json"
+    try:
+        active_scope = json.loads(scope_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        active_scope = {}
+    if isinstance(active_scope, dict) and active_scope.get("pause_all_other_departments") is True:
+        permitted_ids = {str(value) for value in active_scope.get("allowed_task_ids", [])}
+        print(json.dumps({
+            "status": "NO_NEW_TASKS_OWNER_FOCUS_LOCK",
+            "allowed_task_ids": sorted(permitted_ids),
+            "created": [],
+            "reason": "Strict owner focus permits only the existing explicitly allowed task IDs; weekly rollover is paused until the owner changes active_task_scope.json.",
+        }, indent=2))
+        return
     existing = {
         (task.get("assignment_key") or (f"weekly-music-{task.get('week_key')}" if task.get("department") == "weekly_music" else ""))
         for task in tasks
