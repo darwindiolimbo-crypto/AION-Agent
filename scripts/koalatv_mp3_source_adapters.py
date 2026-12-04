@@ -135,7 +135,7 @@ def main():
             row["error"]=f"{type(exc).__name__}: {exc}"; report["errors"].append({"track":row,"error":row["error"]})
         report["entries"].append(row)
     MANIFEST.write_text(json.dumps(manifest,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
-    report["status"]="DISCOVERY_COMPLETE_WITH_DOWNLOADS" if report["downloaded"] else "DISCOVERY_COMPLETE_NO_AUTHORIZED_DOWNLOADS"
+    report["status"]="DISCOVERY_COMPLETE_WITH_DOWNLOADS" if report["downloaded"] else "DISCOVERY_COMPLETE_NO_DOWNLOADS"
     REPORT.write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     print(json.dumps({"status":report["status"],"entries_checked":len(report["entries"]),"candidate_count":sum(len(x.get("candidates",[])) for x in report["entries"]),"downloaded_count":len(report["downloaded"]),"errors":report["errors"],"report":str(REPORT.relative_to(ROOT))},indent=2))
     return 0
