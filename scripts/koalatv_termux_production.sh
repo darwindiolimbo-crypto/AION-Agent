@@ -65,8 +65,15 @@ echo "=== GENERATE MISSING AUDIO-ALIGNED LYRICS WITH GEMINI ==="
 # If quota is reached, the run stops safely; rerunning resumes at the next missing track.
 while true; do
   RESULT="$(python3 scripts/aion_gemini_audio_lyrics.py --territory "$TERRITORY" --next 2>&1)" || {
-    printf '%s\n' "$RESULT"
-    echo "GEMINI_LYRICS_PAUSED: rerun this same command after the Gemini quota/rate limit resets."
+    printf '%s\\n' "$RESULT"
+    case "$RESULT" in
+      *HTTP*429*|*RESOURCE_EXHAUSTED*|*quota*|*rate*limit*)
+        echo "GEMINI_LYRICS_PAUSED: Gemini quota/rate limit was reached; retry after it resets."
+        ;;
+      *)
+        echo "GEMINI_LYRICS_FAILED: see the exact error above; this was not classified as a quota failure."
+        ;;
+    esac
     exit 3
   }
   printf '%s\n' "$RESULT"
