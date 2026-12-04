@@ -50,6 +50,7 @@ def _build_scene_image(
     bg_color: tuple[int, int, int] = (15, 23, 42),
     accent_color: tuple[int, int, int] = (56, 189, 248),
 ) -> None:
+    # Oversized slightly so subtle zoom/pan in FFmpeg avoids black edges
     w, h = int(width * 1.15), int(height * 1.15)
     img = Image.new("RGB", (w, h), color=bg_color)
     draw = ImageDraw.Draw(img)
@@ -66,6 +67,7 @@ def render_free_video(
     bg_color: tuple[int, int, int] = (15, 23, 42),
     accent_color: tuple[int, int, int] = (56, 189, 248),
 ) -> str:
+    """100% free pipeline: edge-tts voiceover + Pillow scene + FFmpeg zoom & captions."""
     out_path = Path(output_mp4)
     work_dir = out_path.parent / f"opt2_{out_path.stem}"
     work_dir.mkdir(parents=True, exist_ok=True)
