@@ -70,10 +70,17 @@ jobs:
           AION_WORKER_LOCK_PATH: /tmp/aion-worker.lock
         run: python3 cloud_worker.py
 
-      - name: Discover direct MP3 source candidates without downloading
+      - name: Install FFprobe for committed MP3 metadata inspection
         if: always()
         continue-on-error: true
-        run: python3 scripts/koalatv_mp3_source_adapters.py
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+
+      - name: Verify committed MP3 inventory without downloading or rendering
+        if: always()
+        continue-on-error: true
+        run: python3 scripts/koalatv_mp3_source_adapters.py --intake-dir production/music_lyric_videos/audio
       - name: Audit real KoalaTV production artifacts and release gates
         if: always()
         run: python3 scripts/koalatv_production_audit.py
