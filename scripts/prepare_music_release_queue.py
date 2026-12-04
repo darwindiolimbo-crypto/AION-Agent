@@ -134,7 +134,7 @@ def prepare(candidates_path=CANDIDATES, queue_path=QUEUE, report_path=REPORT):
         "pending_authorization_count": pending,
         "post_upload_reviewer": POST_UPLOAD_REVIEWER,
         "uploads_attempted": 0,
-        "note": "Queue preparation never authorizes uploads. The publisher revalidates manifest rights and requires explicit release authorization plus four distinct, timestamped approvals bound to the exact video, audio, LRC, SRT, GIF, artwork, thumbnail and metadata hashes. Account-manager post-upload review remains separate."
+        "note": "Queue preparation never authorizes uploads. The publisher revalidates manifest rights and requires explicit release authorization plus four distinct, timestamped approvals bound to the exact video, audio, LRC, SRT, JPG, thumbnail and metadata hashes. Account-manager post-upload review remains separate."
     }
     _write(report_path, report)
     print(json.dumps(report, indent=2))
