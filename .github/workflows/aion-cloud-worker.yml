@@ -68,6 +68,10 @@ jobs:
           AION_WORKER_LOCK_PATH: /tmp/aion-worker.lock
         run: python3 cloud_worker.py
 
+      - name: Discover direct MP3 source candidates without downloading
+        if: always()
+        continue-on-error: true
+        run: python3 scripts/koalatv_mp3_source_adapters.py
       - name: Audit real KoalaTV production artifacts and release gates
         if: always()
         run: python3 scripts/koalatv_production_audit.py
@@ -98,6 +102,7 @@ jobs:
             assets/memory/episodes.jsonl
             production/music_lyric_videos/rights_outreach_queue.json
             production/music_lyric_videos/LATEST_PRODUCTION_AUDIT.json
+            production/music_lyric_videos/LATEST_MP3_SOURCE_DISCOVERY.json
             production/koalatv/story_bank.json
             production/koalatv/story_history.json
             promotion/seed_prospects.json
@@ -115,7 +120,7 @@ jobs:
           # Keep mutable task state in the normal commit when possible. Avoid committing
           # append-only runtime ledgers here; concurrent workers/owner updates may write them.
           git add -f data/tasks.json data/task_state/ reports/agent_runs/ reports/handoffs/ 'reports/task_*.md'
-          for path in assets/memory/episodes.jsonl production/music_lyric_videos/rights_outreach_queue.json production/koalatv/story_bank.json production/koalatv/story_history.json production/music_lyric_videos/LATEST_PRODUCTION_AUDIT.json promotion/seed_prospects.json promotion/outreach_queue.json promotion/verified_public_videos.json promotion/youtube_collab_candidates.json; do
+          for path in assets/memory/episodes.jsonl production/music_lyric_videos/rights_outreach_queue.json production/koalatv/story_bank.json production/koalatv/story_history.json production/music_lyric_videos/LATEST_PRODUCTION_AUDIT.json production/music_lyric_videos/LATEST_MP3_SOURCE_DISCOVERY.json promotion/seed_prospects.json promotion/outreach_queue.json promotion/verified_public_videos.json promotion/youtube_collab_candidates.json; do
             if [ -f "$path" ]; then git add -f -- "$path"; fi
           done
           if ! git diff --cached --quiet; then
