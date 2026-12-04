@@ -235,7 +235,7 @@ def verify_partner_contact_source(prospect):
     return True, "official public contact route fetched and matched"
 
 def save_music_rights_outreach_queue(agent_output):
-    """Queue up to three owner-authorized, source-verified, non-binding music rights inquiries."""
+    """Queue source-verified rights inquiry drafts; never infer owner authorization or send."""
     start_marker = "AION_MUSIC_RIGHTS_OUTREACH_JSON_BEGIN"
     end_marker = "AION_MUSIC_RIGHTS_OUTREACH_JSON_END"
     start_at = agent_output.find(start_marker)
@@ -267,7 +267,7 @@ def save_music_rights_outreach_queue(agent_output):
     queued = 0
     rejected = 0
     reasons = []
-    for item in requests[:3]:
+    for item in requests[:20]:
         if not isinstance(item, dict):
             rejected += 1
             reasons.append("request is not an object")
@@ -296,7 +296,7 @@ def save_music_rights_outreach_queue(agent_output):
             reasons.append(f"{track}: only a verified public business email can be queued for automatic sending")
             continue
         lowered_body = body.casefold()
-        required_terms = (track.casefold(), artist.casefold(), "50/50", "non-binding", "negotiable", "written permission", "content id")
+        required_terms = (track.casefold(), artist.casefold(), "shared revenue", "non-binding", "negotiable", "written permission", "content id")
         if any(term not in lowered_body for term in required_terms):
             rejected += 1
             reasons.append(f"{track}: inquiry must identify the track and artist and include the negotiable shared-revenue, non-binding, written-permission and Content ID terms")
@@ -331,9 +331,10 @@ def save_music_rights_outreach_queue(agent_output):
             "source_verified_at": iso_utc(utc_now()),
             "subject": subject,
             "body": body,
-            "status": "ready_to_send",
-            "owner_authorized": True,
-            "authorization_basis": "Owner explicitly directed AION to request shared monetization terms for music lyric-video use.",
+            "status": "draft_owner_approval",
+            "owner_authorized": False,
+            "authorization_basis": None,
+            "send_blocker": "Explicit channel-owner approval is required before any inquiry is sent.",
             "created_at": iso_utc(utc_now()),
             "reply_status": "not_contacted",
         })
