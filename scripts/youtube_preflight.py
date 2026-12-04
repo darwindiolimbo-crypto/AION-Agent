@@ -4,6 +4,8 @@ from __future__ import annotations
 import json
 import os
 import sys
+import urllib.parse
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -40,8 +42,26 @@ def main():
         }, indent=2))
         return 2
     try:
-        from modules.departments.youtube_ops import verify_upload_channel
+        from modules.departments.youtube_ops import _token, verify_upload_channel
         channel = verify_upload_channel()
+        access_token = _token(force_refresh=True)
+        tokeninfo_url = "https://oauth2.googleapis.com/tokeninfo?" + urllib.parse.urlencode({
+            "access_token": access_token,
+        })
+        request = urllib.request.Request(tokeninfo_url, headers={"Accept": "application/json"})
+        with urllib.request.urlopen(request, timeout=20) as response:
+            token_info = json.loads(response.read().decode("utf-8"))
+        granted_scopes = set(str(token_info.get("scope", "")).split())
+        upload_scope = "https://www.googleapis.com/auth/youtube.upload"
+        if upload_scope not in granted_scopes:
+            print(json.dumps({
+                "status": "BLOCKED_YOUTUBE_UPLOAD_SCOPE_MISSING",
+                "channel": channel,
+                "required_scope": upload_scope,
+                "granted_scopes": sorted(granted_scopes),
+                "next_action": "Re-authorize the intended channel with the YouTube upload scope and update YOUTUBE_TOKEN_JSON.",
+            }, indent=2))
+            return 2
     except Exception as exc:
         print(json.dumps({
             "status": "BLOCKED_CHANNEL_AUTH_CHECK",
@@ -49,7 +69,12 @@ def main():
             "next_action": "Correct OAuth scopes/token refresh or YOUTUBE_CHANNEL_ID, then rerun preflight.",
         }, indent=2))
         return 2
-    print(json.dumps({"status": "YOUTUBE_CHANNEL_AUTHENTICATED", "channel": channel, "upload_scope": "verified"}, indent=2))
+    print(json.dumps({
+        "status": "YOUTUBE_CHANNEL_AND_UPLOAD_SCOPE_VERIFIED",
+        "channel": channel,
+        "upload_scope": "https://www.googleapis.com/auth/youtube.upload",
+        "quota_or_account_upload_limit": "NOT_TESTED_NO_UPLOAD_ATTEMPTED",
+    }, indent=2))
     return 0
 
 
