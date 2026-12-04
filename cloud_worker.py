@@ -1888,8 +1888,8 @@ def _main_without_worker_lock():
             if task.get("department") == "weekly_music" and not task.get("weekly_release_quota_complete", False):
                 block_on_external(
                     task, owner="KoalaTV channel owner / rights holders",
-                    action="Provide verifiable master-use, composition/synchronization and asset permissions; then supply actual audio, timed lyrics and artwork paths or approve independently verified original assets.",
-                    reason="Weekly release quota cannot pass: media files, independent rights proof and YouTube read-back receipts are not present.",
+                    action="AION must identify the exact master, publisher and lyric rights holders; prepare track-specific, non-binding permission requests and keep them unsent until the owner explicitly authorizes outreach. After written grants arrive, AION must execute the available phone-side intake/render/review stages. Do not ask the owner to supply routine MP3, lyric, JPG or MP4 assets; do not use or download unlicensed material.",
+                    reason="The exact third-party master, composition/synchronization and lyric permissions are not evidenced. This is a rights-holder grant dependency, not a request for the owner to create or upload routine production assets.",
                     recheck_at=(utc_now() + timedelta(days=1)).isoformat(),
                 )
                 task["last_error"] = "External production and rights evidence required; no release success claimed."
