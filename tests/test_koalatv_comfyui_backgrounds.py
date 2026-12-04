@@ -6,6 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from scripts import generate_koalatv_comfyui_backgrounds as generator
+from scripts.ai_video_generator import download_outputs
 
 
 class KoalaTVComfyUIPromptTests(unittest.TestCase):
