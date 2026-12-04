@@ -201,7 +201,8 @@
         "status": "REPOSITORY_SHA256_VERIFIED_PENDING_DEVICE_FFPROBE"
       },
       "audio_source": "owner_supplied_repository",
-      "audio_sha256": "8fbf368eedb45828ba6e1e508d10d18eaec7f1f5de555a33229224573bdbfb8c"
+      "audio_sha256": "8fbf368eedb45828ba6e1e508d10d18eaec7f1f5de555a33229224573bdbfb8c",
+      "audio_duration_seconds": 128.848
     },
     {
       "territory": "global",
@@ -268,7 +269,8 @@
         "status": "REPOSITORY_SHA256_VERIFIED_PENDING_DEVICE_FFPROBE"
       },
       "audio_source": "owner_supplied_repository",
-      "audio_sha256": "236499996aee6df715d899ebcf950ff324271276297de753d3ace7cdcfdb646c"
+      "audio_sha256": "236499996aee6df715d899ebcf950ff324271276297de753d3ace7cdcfdb646c",
+      "audio_duration_seconds": 130.287
     },
     {
       "territory": "global",
