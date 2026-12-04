@@ -13,6 +13,7 @@ on:
       - "scripts/koalatv_offline_top10.py"
       - "scripts/ai_video_generator.py"
       - "scripts/generate_koalatv_backgrounds.py"
+      - "scripts/generate_koalatv_comfyui_backgrounds.py"
       - "scripts/generate_koalatv_original_assets.py"
       - "scripts/request_gemini_koalatv_release.py"
       - "scripts/queue_weekly_music.py"
@@ -28,6 +29,7 @@ on:
       - "tests/test_music_lyric_video_pipeline.py"
       - "tests/test_koalatv_offline_top10.py"
       - "tests/test_ai_video_generator.py"
+      - "tests/test_koalatv_comfyui_backgrounds.py"
       - "tests/test_publish_music_videos.py"
       - "tests/test_prepare_music_release_queue.py"
       - "tests/test_koalatv_original_assets.py"
@@ -80,15 +82,10 @@ jobs:
       - name: Inspect FFmpeg and FFprobe runtime capabilities
         run: python3 scripts/check_ffmpeg_capabilities.py
       - name: Compile renderer and run manifest validation tests
+        id: validation
         run: |
-          python3 -m py_compile scripts/music_lyric_video_pipeline.py scripts/koalatv_offline_top10.py scripts/publish_music_videos.py scripts/prepare_music_release_queue.py scripts/dispatch_post_upload_review.py scripts/ai_video_generator.py scripts/generate_koalatv_backgrounds.py scripts/generate_koalatv_original_assets.py scripts/youtube_preflight.py
-          python3 -m unittest tests.test_music_lyric_video_pipeline tests.test_koalatv_offline_top10 tests.test_publish_music_videos tests.test_prepare_music_release_queue tests.test_ai_video_generator tests.test_koalatv_original_assets -v
-      - name: DISABLED — non-ComfyUI Pillow GIFs are not release-eligible
-        id: generate_backgrounds
-        if: false
-        run: |
-          echo "BLOCKED_NO_UNIQUE_GIF: only the owner-required ComfyUI song-specific GIF provider is accepted."
-          exit 2
+          python3 -m py_compile scripts/music_lyric_video_pipeline.py scripts/koalatv_offline_top10.py scripts/publish_music_videos.py scripts/prepare_music_release_queue.py scripts/dispatch_post_upload_review.py scripts/ai_video_generator.py scripts/generate_koalatv_backgrounds.py scripts/generate_koalatv_comfyui_backgrounds.py scripts/generate_koalatv_original_assets.py scripts/youtube_preflight.py
+          python3 -m unittest tests.test_music_lyric_video_pipeline tests.test_koalatv_offline_top10 tests.test_publish_music_videos tests.test_prepare_music_release_queue tests.test_ai_video_generator tests.test_koalatv_comfyui_backgrounds tests.test_koalatv_original_assets -v
 
       - name: Require genuine original vocal assets (fail closed; never synthesize placeholders)
         id: generate_original_assets
@@ -105,6 +102,15 @@ jobs:
           AION_TASK_ID: "4"
           GITHUB_RUN_ID: ${{ github.run_id }}
         run: python3 scripts/request_gemini_koalatv_release.py --task-id 4
+
+      - name: Generate unique song-specific 16:9 GIFs through ComfyUI (no Pillow fallback)
+        id: generate_backgrounds
+        if: always() && github.event_name != 'pull_request' && steps.validation.outcome == 'success'
+        env:
+          AION_COMFYUI_URL: ${{ secrets.AION_COMFYUI_URL }}
+          AION_COMFYUI_WORKFLOW_JSON_B64: ${{ secrets.AION_COMFYUI_WORKFLOW_JSON_B64 }}
+          AION_COMFYUI_MODEL_ID: ${{ vars.AION_COMFYUI_MODEL_ID }}
+        run: python3 scripts/generate_koalatv_comfyui_backgrounds.py
 
       - name: Render exact Philippines + Global Top 10 using offline FFmpeg; rights remain a separate release gate
         id: render_videos
@@ -256,6 +262,7 @@ jobs:
             production/music_lyric_videos/assets/
             production/music_lyric_videos/background_generation_evidence/
             production/music_lyric_videos/LATEST_BACKGROUND_GENERATION_RUN.json
+            production/music_lyric_videos/LATEST_COMFYUI_BACKGROUND_GENERATION_RUN.json
             production/music_lyric_videos/LATEST_OFFLINE_TOP10_RUN.json
             production/music_lyric_videos/LATEST_PUBLISHER_RUN.json
             production/music_lyric_videos/upload_ledger.json
