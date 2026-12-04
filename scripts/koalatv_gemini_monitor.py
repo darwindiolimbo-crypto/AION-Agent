@@ -300,6 +300,13 @@ DETERMINISTIC PRODUCTION EVIDENCE (do not override with model guesses):
 RECOVERY HISTORY (do not retry IDs already present):
 {json.dumps(state, ensure_ascii=False)[:4000]}
 
+TARGETED DISPATCH FACTS — verified in current main:
+- Workplace already implements authenticated POST /api/tasks/{task_id}/run in web/workplace.py.
+- That route validates the task ID, active scope, pending status and dependencies; requires the local worker and Gemini; performs a live Gemini preflight; and starts the worker with the single task ID filter.
+- cloud_worker.py supports AION_TASK_IDS. The generic POST /api/worker/start route is not the only dispatch path.
+- The literal chat slash command /task-run with --owner/--peers/--scope parsing is not implemented. If reporting a gap, name only that command/parser gap; never claim the targeted API endpoint is absent.
+- Do not recommend implementing an API endpoint that already exists.
+
 OWNER APPROVAL BOUNDARIES:
 - The owner has already authorized the existing weekly Top 10 asset-intake and production workflow. Do not ask for confirmation merely to initialize routine discovery or intake.
 - Do not add new features, workflows, code changes, or agent assignments without explicit owner approval.
