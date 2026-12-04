@@ -100,11 +100,11 @@ def validate_entry(entry, today=None, include_rights=True):
     if url.scheme != "https" or not url.netloc:
         errors.append("source_url must be a verifiable HTTPS URL")
 
+    # Task #4 is third-party chart recordings only. Enforce this even in render-only
+    # validation so a caller cannot bypass the owner directive with include_rights=False.
+    if entry.get("creative_work") is not None or entry.get("original_work_rights") is not None:
+        errors.append("owner directive: generated/original audio is prohibited for this chart-recording task")
     if include_rights:
-        # Task #4 is explicitly third-party chart recordings only. An "original"
-        # declaration must never bypass third-party master/composition clearance.
-        if entry.get("creative_work") is not None or entry.get("original_work_rights") is not None:
-            errors.append("owner directive: generated/original audio is prohibited for this chart-recording task")
         rights = entry.get("rights", {})
         for key, label in (("master", "master recording"), ("composition", "composition synchronization"), ("lyrics", "licensed lyric reproduction/synchronization")):
             ok, reason = _permission_ok(rights.get(key) if isinstance(rights, dict) else None,
@@ -408,7 +408,7 @@ def _font(size, bold=False):
 
 def render_entry(entry, out_dir):
     """Render one fully validated chart entry as a 16:9 landscape lyric video."""
-    production_errors = validate_entry(entry, include_rights=False)
+    production_errors = validate_entry(entry, include_rights=True)
     if production_errors:
         raise ValueError("Entry failed production validation: " + "; ".join(production_errors))
     audio = safe_asset(entry["audio_file"], AUDIO_EXTS)
@@ -567,7 +567,7 @@ def run(render=False):
     # Production preparation/rendering is evaluated independently of release rights.
     # Pending evidence must never stop research, asset acquisition, or QA of available
     # files; it remains a separate hard gate for release authorization and publishing.
-    results = validate_manifest(data, include_rights=False)
+    results = validate_manifest(data, include_rights=True)
     entry_results = [item for item in results if item["index"] != 0]
     manifest_errors = [error for item in results if item["index"] == 0 for error in item["errors"]]
     rights_pending = []
