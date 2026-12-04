@@ -70,10 +70,10 @@ def validate_music_release_approval(record, asset_paths, title, description,
         raise ValueError("Music release approval is missing or not approved.")
     required_assets = {
         "video", "audio", "lyrics_lrc", "lyrics_srt",
-        "background_gif", "artwork_png", "thumbnail",
+        "background_jpg", "thumbnail",
     }
     if not isinstance(asset_paths, dict) or set(asset_paths) != required_assets:
-        raise ValueError("Publisher must provide the exact video/audio/LRC/SRT/GIF/artwork/thumbnail asset set.")
+        raise ValueError("Publisher must provide the exact video/audio/LRC/SRT/Gemini-JPG/thumbnail asset set.")
     expected_assets = {}
     for name in sorted(required_assets):
         path = Path(asset_paths[name])
