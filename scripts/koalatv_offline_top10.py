@@ -29,50 +29,107 @@ EXPECTED_PER_TERRITORY = 10
 TERRITORIES = ("global", "philippines")
 
 
-def select_top10(entries: list, territory: str) -> list:
-    """Select chart ranks 1–10; 'both' means ten per territory (twenty total)."""
-    selected = []
+def _song_identity(entry: dict) -> tuple[str, str]:
+    """Canonical chart identity used to prevent duplicate songs across territories."""
+    import unicodedata
+
+    artist = unicodedata.normalize(
+        "NFKC", " ".join(str(entry.get("artist", "")).casefold().split())
+    )
+    title = unicodedata.normalize(
+        "NFKC", " ".join(str(entry.get("title", "")).casefold().split())
+    )
+    return artist, title
+
+
+def selection_plan(entries: list, territory: str):
+    """Select 10 unique songs per territory, replacing cross-chart duplicates by next rank."""
+    selected, replacements, issues = [], [], []
     territories = TERRITORIES if territory == "both" else (territory,)
+    selected_identities = {}
+
     for region in territories:
         rows = [
             entry for entry in entries
             if isinstance(entry, dict)
             and entry.get("territory") == region
-            and isinstance(entry.get("rank"), int)
-            and 1 <= entry["rank"] <= EXPECTED_PER_TERRITORY
+            and type(entry.get("rank")) is int
+            and 1 <= entry["rank"] <= 200
         ]
         rows.sort(key=lambda entry: entry["rank"])
-        seen = set()
+        seen_ranks = set()
+        region_selected = []
         for entry in rows:
             rank = entry["rank"]
-            if rank not in seen:
-                selected.append(entry)
-                seen.add(rank)
-    return selected
+            if rank in seen_ranks:
+                issues.append({
+                    "track": f"{region} chart rank {rank}",
+                    "reasons": ["duplicate chart rank in the manifest"],
+                })
+                continue
+            seen_ranks.add(rank)
+
+            identity = _song_identity(entry)
+            if not all(identity):
+                issues.append({
+                    "track": f"{region} chart rank {rank}",
+                    "reasons": ["artist/title identity is incomplete"],
+                })
+                continue
+            previous = selected_identities.get(identity)
+            if previous:
+                replacements.append({
+                    "territory": region,
+                    "skipped_rank": rank,
+                    "artist": entry.get("artist"),
+                    "title": entry.get("title"),
+                    "duplicate_of": previous,
+                    "replacement_rank": None,
+                })
+                continue
+
+            selected.append(entry)
+            region_selected.append(entry)
+            selected_identities[identity] = {
+                "territory": region,
+                "rank": rank,
+                "artist": entry.get("artist"),
+                "title": entry.get("title"),
+            }
+            if len(region_selected) == EXPECTED_PER_TERRITORY:
+                break
+
+        if len(region_selected) < EXPECTED_PER_TERRITORY:
+            issues.append({
+                "track": f"{region} unique Top 10 selection",
+                "reasons": [
+                    f"only {len(region_selected)} distinct songs available; "
+                    f"{EXPECTED_PER_TERRITORY} are required"
+                ],
+            })
+
+    # Link each duplicate to the first unused higher-ranked unique entry chosen
+    # in that territory, so the report makes the replacement auditable.
+    for duplicate in replacements:
+        territory_entries = [
+            entry for entry in selected
+            if entry.get("territory") == duplicate["territory"]
+            and entry.get("rank", 0) > duplicate["skipped_rank"]
+        ]
+        if territory_entries:
+            duplicate["replacement_rank"] = min(
+                entry["rank"] for entry in territory_entries
+            )
+
+    return selected, replacements, issues
+
+
+def select_top10(entries: list, territory: str) -> list:
+    return selection_plan(entries, territory)[0]
 
 
 def selection_issues(entries: list, territory: str) -> list:
-    """Report missing and duplicate chart ranks instead of silently filling gaps."""
-    issues = []
-    territories = TERRITORIES if territory == "both" else (territory,)
-    for region in territories:
-        ranks = [
-            entry.get("rank") for entry in entries
-            if isinstance(entry, dict) and entry.get("territory") == region
-            and isinstance(entry.get("rank"), int)
-            and 1 <= entry["rank"] <= EXPECTED_PER_TERRITORY
-        ]
-        missing = sorted(set(range(1, EXPECTED_PER_TERRITORY + 1)) - set(ranks))
-        duplicates = sorted({rank for rank in ranks if ranks.count(rank) > 1})
-        if missing or duplicates:
-            details = []
-            if missing:
-                details.append("missing ranks: " + ", ".join(map(str, missing)))
-            if duplicates:
-                details.append("duplicate ranks: " + ", ".join(map(str, duplicates)))
-            issues.append({"track": f"{region} Top 10 chart selection",
-                           "reasons": details})
-    return issues
+    return selection_plan(entries, territory)[2]
 
 
 def _sha256(path: Path) -> str:
@@ -93,11 +150,11 @@ def run(territory: str, week: str | None = None) -> int:
         raise ValueError("weekly_manifest.json must contain an entries array.")
 
     week_key = str(manifest.get("week_key") or date.today().strftime("%G-W%V"))
-    selected = select_top10(entries, territory)
+    selected, deduplication_replacements, selection_blockers = selection_plan(entries, territory)
     territories = TERRITORIES if territory == "both" else (territory,)
     expected = EXPECTED_PER_TERRITORY * len(territories)
     output_dir = OUTPUT / (week or week_key)
-    rendered, blocked, rights_pending = [], selection_issues(entries, territory), []
+    rendered, blocked, rights_pending = [], selection_blockers, []
 
     for entry in selected:
         creative = entry.get("creative_work", {})
@@ -145,6 +202,7 @@ def run(territory: str, week: str | None = None) -> int:
         "territory_selection": territory,
         "target_count": expected,
         "selected_count": len(selected),
+        "deduplication_replacements": deduplication_replacements,
         "rendered_count": len(rendered),
         "blocked": blocked,
         "rights_pending": rights_pending,
@@ -175,7 +233,7 @@ def run(territory: str, week: str | None = None) -> int:
             "thumbnail_path": video.get("thumbnail"),
             "title": f"{video.get('title')} | KoalaTV Original Lyric Video",
             "description": (
-                "A KoalaTV Original instrumental with original timed lyrics and original artwork. "
+                "A KoalaTV Original full-length vocal song with original lyrics and original artwork. "
                 "This is not the chart-listed recording and does not use the chart artist's master "
                 "recording or lyrics. The chart is identified only as a trend reference. "
                 f"Trend reference: {video.get('chart')} rank {video.get('rank')}, "
@@ -183,7 +241,7 @@ def run(territory: str, week: str | None = None) -> int:
                 "release reviews are required before upload."
             ),
             "category_id": "10",
-            "tags": ["KoalaTV Original", "Original Instrumental", "Lyric Video"],
+            "tags": ["KoalaTV Original", "Original Vocal Song", "Lyric Video"],
             "privacy_status": None,
             "made_for_kids": None,
             "agent_approval": None,
