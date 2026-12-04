@@ -329,6 +329,31 @@
     {
       "territory": "philippines",
       "chart": "Billboard Philippines Hot 100",
+      "rank": 4,
+      "artist": "Ashe",
+      "title": "Stop The Wedding!",
+      "chart_week": "2026-12-05",
+      "source_url": "https://billboardphilippines.com/chart/philippines-hot-100/12-05-2026/",
+      "chart_evidence_url": "https://billboardphilippines.com/chart/philippines-hot-100/12-05-2026/",
+      "chart_verified_at": "2026-12-04",
+      "chart_supplemental_evidence_url": "https://billboardphilippines.com/market/chart-beat/la-mave-chinay-enters-top-philippine-songs-chart-no-21/",
+      "rights": {
+        "master": {
+          "status": "NOT_ASSESSED",
+          "assessment_note": "No affirmative denial or restriction recorded. Rights evidence has not yet been assessed; this is not a copyright-blocked finding."
+        },
+        "composition": {
+          "status": "NOT_ASSESSED",
+          "assessment_note": "No affirmative denial or restriction recorded. Rights evidence has not yet been assessed; this is not a copyright-blocked finding."
+        }
+      },
+      "audio_file": "",
+      "lyrics_file": "",
+      "background_file": ""
+    },
+    {
+      "territory": "philippines",
+      "chart": "Billboard Philippines Hot 100",
       "rank": 5,
       "artist": "GEHLEE",
       "title": "Closer",
@@ -475,32 +500,6 @@
       "lyrics_file": "",
       "background_file": "",
       "chart_supplemental_evidence_url": "https://billboardphilippines.com/market/chart-beat/hellmerry-summer-crush-top-10-philippines-hot-100/"
-    },
-    {
-      "territory": "philippines",
-      "chart": "Billboard Philippines Hot 100",
-      "rank": 11,
-      "artist": "ADÉLA",
-      "title": "Ain't In LA",
-      "chart_week": "2026-12-05",
-      "source_url": "https://billboardphilippines.com/chart/philippines-hot-100/12-05-2026/",
-      "rights": {
-        "master": {
-          "status": "NOT_ASSESSED",
-          "assessment_note": "No affirmative denial or restriction recorded. Rights evidence has not yet been assessed; this is not a copyright-blocked finding."
-        },
-        "composition": {
-          "status": "NOT_ASSESSED",
-          "assessment_note": "No affirmative denial or restriction recorded. Rights evidence has not yet been assessed; this is not a copyright-blocked finding."
-        }
-      },
-      "audio_file": "",
-      "lyrics_file": "",
-      "background_file": "",
-      "chart_verified_at": "2026-12-04",
-      "chart_evidence_url": "https://billboardphilippines.com/chart/philippines-hot-100/12-05-2026/",
-      "chart_supplemental_evidence_url": "https://billboardphilippines.com/market/chart-beat/hellmerry-summer-crush-top-10-philippines-hot-100/",
-      "selection_note": "Unique replacement for the duplicate rank-4 Ashe / Stop The Wedding! reference, which also appears at Global 200 rank 5. Next unique Philippines Hot 100 entry after the Top 10."
     }
   ],
   "rights_status_schema": {
