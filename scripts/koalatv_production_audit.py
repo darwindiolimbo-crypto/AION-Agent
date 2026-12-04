@@ -36,6 +36,15 @@ def local_file(value, roots=(BASE / "assets", BASE / "rendered")):
         return None
     return path if path.is_file() and path.stat().st_size > 0 else None
 
+def local_audio_file(value):
+    if not isinstance(value, str) or not value.strip():
+        return None
+    path = (ROOT / value).resolve()
+    allowed_roots = ((BASE / "assets").resolve(), Path("/storage/emulated/0/Music").resolve())
+    if not any(root == path or root in path.parents for root in allowed_roots):
+        return None
+    return path if path.is_file() and path.stat().st_size > 0 else None
+
 def assess(entry, releases, uploads):
     blockers = []
     territory = str(entry.get("territory", ""))
@@ -44,7 +53,7 @@ def assess(entry, releases, uploads):
     # AION records actual platform outcomes; it does not pre-classify or gate
     # chart entries on a separate source-use permission score.
     rights_state = {"platform_evaluation": "AWAITING_YOUTUBE"}
-    audio = local_file(entry.get("audio_file"))
+    audio = local_audio_file(entry.get("audio_file"))
     audio_hash = digest(audio) if audio else None
     if not audio or not HEX64.fullmatch(str(entry.get("audio_sha256", "")).lower()) or entry.get("audio_sha256") != audio_hash:
         blockers.append("CHART_MP3_FILE_MISSING_OR_HASH_MISMATCH")
