@@ -23,7 +23,7 @@ Persist the exact Gemini provider/model/request receipt and prompt/response refe
 
 Preferred free-first order:
 1. A genuinely available free video-generation quota, if verified at runtime.
-2. Self-hosted ComfyUI using a model/workflow whose licence permits the intended YouTube use. The existing adapter is `scripts/ai_video_generator.py`; it requires an available GPU host and exported API workflow.
+2. Gemini image output only when actual image bytes are returned under verified free access or explicitly owner-authorized spend. FFmpeg in Android Termux assembles Gemini output into the animated GIF and final MP4.
 3. Original still artwork plus FFmpeg camera motion, parallax, transitions and timed text when no video model is available.
 
 Google Veo generation is not a free default. The Google Gemini API pricing page currently lists Veo 3.1 with no free-tier generation price and paid per-second rates. AION must therefore block Veo API calls unless free quota is actually confirmed or the owner authorizes a spend cap. Gemini text reasoning can remain free-first and separate from Veo generation.
@@ -81,7 +81,7 @@ Never create placeholder files or fictional asset paths. Never use the rejected 
 ## WeVideo adapter usage\n\nAfter confirming an authorized API account and configuring the secret in the runner environment (never in Git), AION can render a timeline with:\n\n```bash\nexport WEVIDEO_API_SECRET='(configure securely in runner environment)'\npython3 scripts/wevideo_renderer.py \\\n  --timeline-xml production/video_jobs/episode/timeline.xml \\\n  --resolution 1080p --fps 30 \\\n  --output-dir production/wevideo_exports/episode\n```\n\nThe adapter returns `RENDERED_UNVERIFIED`; technical QC and complete human playback/listening review are still mandatory.\n\n## Current verified implementation boundary
 
 - Gemini reasoning adapter exists in `modules/brain/router.py`.
-- ComfyUI generation adapter exists in `scripts/ai_video_generator.py`.
+- KoalaTV music-video assets are Gemini-derived; FFmpeg renders locally in Termux. No ComfyUI or ACE-Step integration is used.
 - FFmpeg render/assembly exists in the music and animation pipelines.
 - Clipchamp handoff package builder exists, but browser editing/export is not automated.
 - The WeVideo renderer adapter is implemented, but no WeVideo credentials, plan, account permission, or free quota are confirmed in this repository.
