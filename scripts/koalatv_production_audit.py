@@ -1,0 +1,183 @@
+#!/usr/bin/env python3
+"""Deterministic, read-only KoalaTV release audit. Text responses never count as assets."""
+from __future__ import annotations
+import argparse, hashlib, json, re
+from datetime import date, datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = ROOT / "production" / "music_lyric_videos"
+MANIFEST = BASE / "weekly_manifest.json"
+QUEUE = BASE / "release_queue.json"
+LEDGER = BASE / "upload_ledger.json"
+REPORT = BASE / "LATEST_PRODUCTION_AUDIT.json"
+REVIEWERS = ("seo_specialist", "story_editor", "audience_growth_agent", "child_safety_reviewer")
+HEX64 = re.compile(r"^[0-9a-f]{64}$")
+
+def read_json(path, default):
+    try:
+        return json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return default
+
+def digest(path):
+    h = hashlib.sha256()
+    with Path(path).open("rb") as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+def local_file(value, roots=(BASE / "assets", BASE / "rendered")):
+    if not isinstance(value, str) or not value.strip():
+        return None
+    path = (ROOT / value).resolve()
+    if not any(root.resolve() == path or root.resolve() in path.parents for root in roots):
+        return None
+    return path if path.is_file() and path.stat().st_size > 0 else None
+
+def permission_ok(record, expected_territory):
+    if not isinstance(record, dict) or str(record.get("status", "")).upper() not in {"CLEARED", "PUBLIC_DOMAIN_VERIFIED"}:
+        return False
+    if not all(str(record.get(k, "")).strip() for k in ("rights_holder", "license_reference", "territory", "term_start", "term_end", "evidence_file")):
+        return False
+    if not all(record.get(k) is True for k in ("download_authorized", "reproduction_authorized", "youtube_sync", "monetization", "derivative_edits")):
+        return False
+    territory = str(record.get("territory", "")).casefold()
+    if territory not in {"global", "worldwide", "world-wide", expected_territory.casefold()}:
+        return False
+    try:
+        start = date.fromisoformat(record["term_start"])
+        end = date.fromisoformat(record["term_end"])
+        today = datetime.now(timezone.utc).date()
+        if start > today or end < today or end < start:
+            return False
+    except (TypeError, ValueError):
+        return False
+    evidence = local_file(record.get("evidence_file"))
+    if not evidence:
+        return False
+    declared = str(record.get("evidence_sha256", "")).lower()
+    return bool(HEX64.fullmatch(declared) and digest(evidence) == declared)
+
+def assess(entry, releases, uploads):
+    blockers = []
+    territory = str(entry.get("territory", ""))
+    rights = entry.get("rights") if isinstance(entry.get("rights"), dict) else {}
+    rights_state = {}
+    for key in ("master", "composition", "lyrics"):
+        ok = permission_ok(rights.get(key), territory)
+        rights_state[key] = "CLEARED" if ok else "BLOCKED_RIGHTS"
+        if not ok:
+            blockers.append(key.upper() + "_RIGHTS_NOT_VERIFIED")
+    audio = local_file(entry.get("audio_file"))
+    audio_hash = digest(audio) if audio else None
+    if not audio or not HEX64.fullmatch(str(entry.get("audio_sha256", "")).lower()) or entry.get("audio_sha256") != audio_hash:
+        blockers.append("AUTHORIZED_MP3_MISSING_OR_HASH_MISMATCH")
+    lrc = local_file(entry.get("lyrics_file"))
+    srt = local_file(entry.get("srt_file"))
+    alignment = entry.get("lyric_alignment") if isinstance(entry.get("lyric_alignment"), dict) else {}
+    if not lrc or not srt or alignment.get("status") != "VERIFIED" or alignment.get("audio_sha256") != audio_hash:
+        blockers.append("LICENSED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING")
+    background = local_file(entry.get("background_file"))
+    bg_meta = entry.get("background_generation") if isinstance(entry.get("background_generation"), dict) else {}
+    bg_hash = digest(background) if background else None
+    if (not background or bg_meta.get("status") != "GENERATED_AND_VERIFIED"
+        or bg_meta.get("provider") != "gemini_image" or bg_meta.get("sha256") != bg_hash):
+        blockers.append("UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED")
+    release = next((r for r in releases if isinstance(r, dict)
+                    and str(r.get("territory")) == territory
+                    and str(r.get("rank")) == str(entry.get("rank"))
+                    and str(r.get("artist", "")).casefold() == str(entry.get("artist", "")).casefold()
+                    and str(r.get("track_title", r.get("title", ""))).casefold() == str(entry.get("title", "")).casefold()), None)
+    video = local_file(release.get("video_path")) if release else None
+    video_hash = digest(video) if video else None
+    if not video or not HEX64.fullmatch(str((release or {}).get("video_sha256", "")).lower()) or (release or {}).get("video_sha256") != video_hash:
+        blockers.append("FULL_RENDERED_MP4_MISSING_OR_HASH_MISMATCH")
+    approval = (release or {}).get("agent_approval") if release else None
+    approvals = approval.get("approvals") if isinstance(approval, dict) else None
+    if not isinstance(approvals, dict) or approval.get("status") != "approved":
+        blockers.append("FOUR_INDEPENDENT_REVIEWS_MISSING")
+    else:
+        reviewer_ids = set()
+        asset_hashes = (approval.get("asset_sha256") or {})
+        expected = {
+            "video": video_hash,
+            "audio": audio_hash,
+            "lyrics_lrc": digest(lrc) if lrc else None,
+            "lyrics_srt": digest(srt) if srt else None,
+            "background_jpg": bg_hash,
+        }
+        if any(asset_hashes.get(k) != v or not v for k, v in expected.items()):
+            blockers.append("REVIEW_ASSET_HASHES_STALE_OR_INCOMPLETE")
+        for role in REVIEWERS:
+            item = approvals.get(role)
+            if not isinstance(item, dict) or item.get("status") != "approved" or item.get("approver_role") != role or item.get("independent") is not True or not item.get("notes") or not item.get("reviewed_at") or not item.get("reviewer_id"):
+                blockers.append("REVIEW_MISSING:" + role)
+                continue
+            reviewer_ids.add(item["reviewer_id"])
+            if item.get("asset_sha256") != asset_hashes:
+                blockers.append("REVIEW_HASH_MISMATCH:" + role)
+        if len(reviewer_ids) != 4:
+            blockers.append("REVIEWERS_NOT_DISTINCT")
+    upload = next((u for u in uploads if isinstance(u, dict)
+                   and str(u.get("territory")) == territory
+                   and str(u.get("rank")) == str(entry.get("rank"))
+                   and str(u.get("artist", "")).casefold() == str(entry.get("artist", "")).casefold()
+                   and str(u.get("track_title", "")).casefold() == str(entry.get("title", "")).casefold()), None)
+    if not upload or upload.get("status") not in {"published", "uploaded_unlisted", "uploaded_private"} or not upload.get("video_id") or not upload.get("upload_receipt"):
+        blockers.append("YOUTUBE_UPLOAD_RECEIPT_OR_READBACK_MISSING")
+    return {
+        "territory": territory, "rank": entry.get("rank"), "artist": entry.get("artist"), "title": entry.get("title"),
+        "rights": rights_state, "audio_sha256": audio_hash, "lrc_sha256": digest(lrc) if lrc else None,
+        "srt_sha256": digest(srt) if srt else None, "background_sha256": bg_hash,
+        "video_sha256": video_hash, "blockers": sorted(set(blockers)),
+        "status": "READY" if not blockers else "BLOCKED",
+    }
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", default=str(REPORT))
+    args = parser.parse_args()
+    manifest = read_json(MANIFEST, {})
+    entries = manifest.get("entries", []) if isinstance(manifest, dict) else []
+    queue = read_json(QUEUE, {"releases": []})
+    ledger = read_json(LEDGER, {"events": []})
+    releases = queue.get("releases", []) if isinstance(queue, dict) else []
+    uploads = ledger.get("events", []) if isinstance(ledger, dict) else []
+    results = [assess(e, releases, uploads) for e in entries if isinstance(e, dict)]
+    counts = {
+        "chart_entries": len(results),
+        "master_rights_cleared": sum(x["rights"]["master"] == "CLEARED" for x in results),
+        "composition_rights_cleared": sum(x["rights"]["composition"] == "CLEARED" for x in results),
+        "lyric_rights_cleared": sum(x["rights"]["lyrics"] == "CLEARED" for x in results),
+        "authorized_mp3s": sum(bool(x["audio_sha256"]) and "AUTHORIZED_MP3_MISSING_OR_HASH_MISMATCH" not in x["blockers"] for x in results),
+        "licensed_lyric_sets": sum("LICENSED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING" not in x["blockers"] for x in results),
+        "gemini_jpgs": sum("UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED" not in x["blockers"] for x in results),
+        "rendered_mp4s": sum("FULL_RENDERED_MP4_MISSING_OR_HASH_MISMATCH" not in x["blockers"] for x in results),
+        "independently_approved": sum("FOUR_INDEPENDENT_REVIEWS_MISSING" not in x["blockers"] and not any(b.startswith("REVIEW_") for b in x["blockers"]) and "REVIEWERS_NOT_DISTINCT" not in x["blockers"] for x in results),
+        "youtube_uploads_verified": sum("YOUTUBE_UPLOAD_RECEIPT_OR_READBACK_MISSING" not in x["blockers"] for x in results),
+    }
+    ranks = {t: sorted(x["rank"] for x in results if x["territory"] == t and isinstance(x["rank"], int)) for t in ("philippines", "global")}
+    chart_gaps = {t: {"actual_ranks": r, "missing_1_to_10": sorted(set(range(1, 11)) - set(r)), "outside_top_10": [n for n in r if n not in range(1, 11)]} for t, r in ranks.items()}
+    chart_ok = all(not v["missing_1_to_10"] and not v["outside_top_10"] and len(v["actual_ranks"]) == 10 for v in chart_gaps.values())
+    ready = len(results) == 20 and chart_ok and all(x["status"] == "READY" for x in results)
+    report = {
+        "schema_version": 1, "audited_at": datetime.now(timezone.utc).isoformat(),
+        "status": "READY_FOR_RELEASE" if ready else "PRODUCTION_BLOCKED",
+        "completion_is_based_on": "actual files, hashes, rights evidence, review records and YouTube receipts; never agent text/status",
+        "counts": counts, "chart_integrity": {"passed": chart_ok, "gaps": chart_gaps},
+        "blocked_tracks": [x for x in results if x["status"] != "READY"],
+        "tracks": results,
+    }
+    output = Path(args.output)
+    if not output.is_absolute():
+        output = ROOT / output
+    output.parent.mkdir(parents=True, exist_ok=True)
+    tmp = output.with_suffix(output.suffix + ".tmp")
+    tmp.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    tmp.replace(output)
+    print(json.dumps({"status": report["status"], "counts": counts, "chart_integrity": report["chart_integrity"], "report": str(output.relative_to(ROOT) if ROOT in output.parents else output)}, indent=2, ensure_ascii=False))
+    return 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())
