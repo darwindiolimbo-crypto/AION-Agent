@@ -5,6 +5,7 @@ import subprocess
 import sys
 
 from daily_production import run_daily_pipeline
+from modules.lyric_agent_resolver import resolve_manifest_with_brain
 
 
 def main() -> None:
@@ -13,6 +14,10 @@ def main() -> None:
         "Koala animated adventure and Top 10 creative production insights",
     )
     os.environ["AION_TOPIC_PROMPT"] = topic
+
+    print("[AION WORKFLOW] Resolving lyric manifest & assets via production brain...")
+    res = resolve_manifest_with_brain()
+    print(f"[AION WORKFLOW] Lyric manifest resolver result: {res}")
 
     print(f"[AION WORKFLOW] Starting actual production run -> {topic}")
     run_daily_pipeline()
