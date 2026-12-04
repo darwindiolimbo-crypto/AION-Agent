@@ -176,9 +176,15 @@ def main() -> int:
             best = candidates[0]
             runner_up = candidates[1]["score"] if len(candidates) > 1 else 0.0
             margin = best["score"] - runner_up
+            # An exact title match is sufficient when the artist string is
+            # abbreviated in the filename (for example, long featured-artist
+            # lists). Keep the score and runner-up margin safeguards so a
+            # coincidental title fragment cannot silently select an MP3.
+            artist_confirmed = best["artist_similarity"] >= 0.35
+            exact_title_confirmed = best["title_similarity"] == 1.0
             if (best["title_similarity"] >= AUTO_MATCH_SCORE
                     and best["score"] >= AUTO_MATCH_SCORE
-                    and best["artist_similarity"] >= 0.35
+                    and (artist_confirmed or exact_title_confirmed)
                     and margin >= MIN_MATCH_MARGIN):
                 selected = Path(best["path"])
                 try:
