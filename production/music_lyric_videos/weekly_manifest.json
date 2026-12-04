@@ -145,7 +145,7 @@
           "assessment_note": "Rights evidence not yet verified; not a finding of infringement or denial."
         }
       },
-      "audio_file": "",
+      "audio_file": "/storage/emulated/0/Music/Stop The Wedding! - Ashe (Lirik)_256k.mp3",
       "lyrics_file": "",
       "background_file": "",
       "chart_supplemental_evidence_url": null,
@@ -154,7 +154,10 @@
         "filename": "Stop The Wedding! - Ashe (Lirik)_256k.mp3",
         "owner_playback_tested": true,
         "status": "OWNER_TESTED_PENDING_DEVICE_FFPROBE_AND_SHA256"
-      }
+      },
+"audio_sha256": "21e1bb0f60c2b299805d267b39745e99cf9bee6044535f47b9a9daaf71b7a5cf",
+      "audio_duration_seconds": 198.856,
+      "audio_source": "owner_supplied"
     },
     {
       "territory": "global",
@@ -329,12 +332,15 @@
           "assessment_note": "No affirmative denial or restriction recorded. Rights evidence has not yet been assessed; this is not a copyright-blocked finding."
         }
       },
-      "audio_file": "",
+      "audio_file": "/storage/emulated/0/Music/SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
       "lyrics_file": "",
       "background_file": "",
       "chart_evidence_url": "https://billboardphilippines.com/chart/philippines-hot-100/12-05-2026/",
       "chart_verified_at": "2026-12-04",
-      "chart_supplemental_evidence_url": "https://billboardphilippines.com/market/chart-beat/hellmerry-summer-crush-top-10-philippines-hot-100/"
+      "chart_supplemental_evidence_url": "https://billboardphilippines.com/market/chart-beat/hellmerry-summer-crush-top-10-philippines-hot-100/",
+      "audio_sha256": "f4bdfa2092d3be6de26b3ef8cda920db553589f426419b9495fe32e7f6e32924",
+      "audio_duration_seconds": 273.299,
+      "audio_source": "owner_supplied"
     },
     {
       "territory": "philippines",
@@ -354,12 +360,15 @@
           "assessment_note": "No affirmative denial or restriction recorded. Rights evidence has not yet been assessed; this is not a copyright-blocked finding."
         }
       },
-      "audio_file": "",
+      "audio_file": "/storage/emulated/0/Music/Na Para Bang - Mariah Deborah (Lyrics)_256k.mp3",
       "lyrics_file": "",
       "background_file": "",
       "chart_evidence_url": "https://billboardphilippines.com/chart/philippines-hot-100/12-05-2026/",
       "chart_verified_at": "2026-12-04",
-      "chart_supplemental_evidence_url": "https://billboardphilippines.com/market/chart-beat/hellmerry-summer-crush-top-10-philippines-hot-100/"
+      "chart_supplemental_evidence_url": "https://billboardphilippines.com/market/chart-beat/hellmerry-summer-crush-top-10-philippines-hot-100/",
+      "audio_sha256": "79a641a22bd586d6dc2c1b78961e9b761a5b2e9d5dddd61c8af7e2f7a441d9ea",
+      "audio_duration_seconds": 228.252,
+      "audio_source": "owner_supplied"
     },
     {
       "territory": "philippines",
@@ -379,12 +388,21 @@
           "assessment_note": "No affirmative denial or restriction recorded. Rights evidence has not yet been assessed; this is not a copyright-blocked finding."
         }
       },
-      "audio_file": "",
+      "audio_file": "/storage/emulated/0/Music/GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
       "lyrics_file": "",
       "background_file": "",
       "chart_evidence_url": "https://billboardphilippines.com/chart/philippines-hot-100/12-05-2026/",
       "chart_verified_at": "2026-12-04",
-      "chart_supplemental_evidence_url": "https://billboardphilippines.com/market/chart-beat/hellmerry-summer-crush-top-10-philippines-hot-100/"
+      "chart_supplemental_evidence_url": "https://billboardphilippines.com/market/chart-beat/hellmerry-summer-crush-top-10-philippines-hot-100/",
+      "audio_sha256": "7e5e0b5989980251dead4a66e993d123889fd4f322b4021a5e245d1d8c8624a5",
+      "audio_duration_seconds": 194.026,
+      "audio_source": "owner_supplied",
+      "audio_match_approval": {
+        "status": "OWNER_APPROVED",
+        "approved_at": "2026-12-04T09:20:01.568256+00:00",
+        "match_score": 0.91,
+        "filename": "GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3"
+      }
     },
     {
       "territory": "philippines",
@@ -431,10 +449,13 @@
           "assessment_note": "No affirmative denial or restriction recorded. Rights evidence has not yet been assessed; this is not a copyright-blocked finding."
         }
       },
-      "audio_file": "",
+      "audio_file": "/storage/emulated/0/Music/GEHLEE - Closer (Lyrics)_256k.mp3",
       "lyrics_file": "",
       "background_file": "",
-      "chart_supplemental_evidence_url": "https://billboardphilippines.com/market/chart-beat/hellmerry-summer-crush-top-10-philippines-hot-100/"
+      "chart_supplemental_evidence_url": "https://billboardphilippines.com/market/chart-beat/hellmerry-summer-crush-top-10-philippines-hot-100/",
+      "audio_sha256": "124b00a72ac3bc107329a3520d5c158352fabd0e7865566575cbbb9a36f82d2e",
+      "audio_duration_seconds": 162.307,
+      "audio_source": "owner_supplied"
     },
     {
       "territory": "philippines",
@@ -456,10 +477,13 @@
           "assessment_note": "Rights evidence not yet verified; not a finding of infringement or denial."
         }
       },
-      "audio_file": "",
+      "audio_file": "/storage/emulated/0/Music/RAPROJECT SIX - ALABANG (Official Lyric Visualizer)_256k.mp3",
       "lyrics_file": "",
       "background_file": "",
-      "chart_supplemental_evidence_url": "https://billboardphilippines.com/market/chart-beat/hellmerry-summer-crush-top-10-philippines-hot-100/"
+      "chart_supplemental_evidence_url": "https://billboardphilippines.com/market/chart-beat/hellmerry-summer-crush-top-10-philippines-hot-100/",
+      "audio_sha256": "20f47bc412dde22f15abc91b0027b08033614a38f658ebfcc41d587b38096b14",
+      "audio_duration_seconds": 276.039,
+      "audio_source": "owner_supplied"
     },
     {
       "territory": "philippines",
@@ -481,10 +505,13 @@
           "assessment_note": "No affirmative denial or restriction recorded. Rights evidence has not yet been assessed; this is not a copyright-blocked finding."
         }
       },
-      "audio_file": "",
+      "audio_file": "/storage/emulated/0/Music/HELLMERRY - Summer Crush (Lyrics)_256k.mp3",
       "lyrics_file": "",
       "background_file": "",
-      "chart_supplemental_evidence_url": "https://billboardphilippines.com/market/chart-beat/hellmerry-summer-crush-top-10-philippines-hot-100/"
+      "chart_supplemental_evidence_url": "https://billboardphilippines.com/market/chart-beat/hellmerry-summer-crush-top-10-philippines-hot-100/",
+      "audio_sha256": "8d36d0046c984b6d12ed9342c2169bd70df0cd57c1f0e8281c304d429f859383",
+      "audio_duration_seconds": 194.258,
+      "audio_source": "owner_supplied"
     },
     {
       "territory": "philippines",
@@ -506,10 +533,13 @@
           "assessment_note": "No affirmative denial or restriction recorded. Rights evidence has not yet been assessed; this is not a copyright-blocked finding."
         }
       },
-      "audio_file": "",
+      "audio_file": "/storage/emulated/0/Music/UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
       "lyrics_file": "",
       "background_file": "",
-      "chart_supplemental_evidence_url": "https://billboardphilippines.com/market/chart-beat/hellmerry-summer-crush-top-10-philippines-hot-100/"
+      "chart_supplemental_evidence_url": "https://billboardphilippines.com/market/chart-beat/hellmerry-summer-crush-top-10-philippines-hot-100/",
+      "audio_sha256": "9963bcaba5f5eaf4d02ad7a19ef0f36a00ec623270d2d4bb76784f5c300c97c8",
+      "audio_duration_seconds": 225.048,
+      "audio_source": "owner_supplied"
     },
     {
       "territory": "philippines",
@@ -531,10 +561,13 @@
           "assessment_note": "Rights evidence not yet verified; not a finding of infringement or denial."
         }
       },
-      "audio_file": "",
+      "audio_file": "/storage/emulated/0/Music/Esremborak - Mahal Magmahal_256k.mp3",
       "lyrics_file": "",
       "background_file": "",
-      "chart_supplemental_evidence_url": "https://billboardphilippines.com/market/chart-beat/hellmerry-summer-crush-top-10-philippines-hot-100/"
+      "chart_supplemental_evidence_url": "https://billboardphilippines.com/market/chart-beat/hellmerry-summer-crush-top-10-philippines-hot-100/",
+      "audio_sha256": "4922052e8681e8edb7403fd5f3ad65cbb9e3ade1670b59c3c654ddf822319cac",
+      "audio_duration_seconds": 295.242,
+      "audio_source": "owner_supplied"
     },
     {
       "territory": "philippines",
@@ -556,10 +589,13 @@
           "assessment_note": "No affirmative denial or restriction recorded. Rights evidence has not yet been assessed; this is not a copyright-blocked finding."
         }
       },
-      "audio_file": "",
+      "audio_file": "/storage/emulated/0/Music/Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
       "lyrics_file": "",
       "background_file": "",
-      "chart_supplemental_evidence_url": "https://billboardphilippines.com/market/chart-beat/hellmerry-summer-crush-top-10-philippines-hot-100/"
+      "chart_supplemental_evidence_url": "https://billboardphilippines.com/market/chart-beat/hellmerry-summer-crush-top-10-philippines-hot-100/",
+      "audio_sha256": "393744aa50e01852e0befc7354e5d58b9194557b61dfe167e5b87f3a51299f47",
+      "audio_duration_seconds": 219.22,
+      "audio_source": "owner_supplied"
     }
   ],
   "rights_status_schema": {
