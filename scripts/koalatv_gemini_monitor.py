@@ -153,7 +153,8 @@ def collect_production_evidence():
             elif (
                 visibility_verified
                 and uploaded_at
-                and status != "upload_uncertain"
+                and status in {"published", "uploaded_private", "uploaded_unlisted"}
+                and release_validity != "INVALID"
             ):
                 valid_release_receipts.append(row)
         elif status == "upload_uncertain":
@@ -166,9 +167,11 @@ def collect_production_evidence():
                 "video_id": video_id,
             })
 
-    assets_complete = bool(checked) and not missing
-    renders_complete = bool(checked) and len(mp4_files) >= len(checked)
+    expected_entry_count = 20
+    assets_complete = len(checked) == expected_entry_count and not missing
+    renders_complete = len(mp4_files) >= expected_entry_count
     return {
+        "expected_manifest_entries": expected_entry_count,
         "manifest_entries": len(entries),
         "entries": checked,
         "missing_media": missing,
@@ -201,7 +204,19 @@ def collect_production_evidence():
 
 
 def collect():
-    tasks = read_json(ROOT / "data" / "tasks.json", [])
+    scope = read_json(ROOT / "data" / "active_task_scope.json", None)
+    if (
+        not isinstance(scope, dict)
+        or "pause_all_other_departments" not in scope
+        or not isinstance(scope.get("allowed_task_ids"), list)
+    ):
+        raise RuntimeError("Canonical active task scope is unavailable or invalid; Gemini monitor cannot audit or recover.")
+    allowed_task_ids = {str(value) for value in scope["allowed_task_ids"]}
+    all_tasks = read_json(ROOT / "data" / "tasks.json", [])
+    tasks = [
+        item for item in all_tasks
+        if isinstance(item, dict) and str(item.get("id")) in allowed_task_ids
+    ]
     policy_path = ROOT / "memory" / "KOALATV_AUTONOMOUS_OPERATING_POLICY.md"
     policy = policy_path.read_text(encoding="utf-8") if policy_path.exists() else "MISSING: canonical KoalaTV policy"
     workflows = {}
@@ -228,7 +243,7 @@ def collect():
             workflows[filename] = {"collection_error": f"{type(exc).__name__}: {str(exc)[:300]}"}
     issue = {}
     try:
-        issue = gh("issues/11")
+        issue = gh("issues/54")
         comments = api("GET", issue.get("comments_url")) if issue.get("comments_url") else []
         issue["recent_comments"] = [
             {"created_at": c.get("created_at"), "body": (c.get("body") or "")[:3500]}
@@ -236,7 +251,7 @@ def collect():
         ]
     except Exception as exc:
         issue = {"collection_error": f"{type(exc).__name__}: {str(exc)[:300]}"}
-    return tasks, policy, workflows, issue
+    return tasks, scope, policy, workflows, issue
 
 
 def main():
@@ -244,22 +259,25 @@ def main():
         raise RuntimeError("GITHUB_REPOSITORY and GITHUB_TOKEN are required")
     now = datetime.now(timezone.utc).astimezone()
     REPORTS.mkdir(parents=True, exist_ok=True)
-    tasks, policy, workflows, issue = collect()
+    tasks, active_scope, policy, workflows, issue = collect()
     production_evidence = collect_production_evidence()
     state = read_json(STATE_PATH, {"retried_run_ids": []})
     prompt = f"""
 AUDIT TIME: {now.isoformat()}
 REPOSITORY: {REPO}
+CANONICAL ACTIVE OWNER SCOPE:
+{json.dumps(active_scope, ensure_ascii=False)[:3000]}
+
 CANONICAL OPERATING POLICY:
 {policy[:14000]}
 
-CURRENT TASK QUEUE (full task objects):
-{json.dumps(tasks, ensure_ascii=False)[:18000]}
+CURRENT TASKS (filtered to explicitly allowed task IDs only):
+{json.dumps(tasks, ensure_ascii=False)[:12000]}
 
 GITHUB ACTIONS WORKFLOW STATES AND RECENT RUNS:
 {json.dumps(workflows, ensure_ascii=False)[:14000]}
 
-FIRST CHART VIDEO ISSUE #11, INCLUDING RECENT COMMENTS:
+TASK #4 ISSUE #54, INCLUDING RECENT COMMENTS:
 {json.dumps(issue, ensure_ascii=False)[:10000]}
 
 DETERMINISTIC PRODUCTION EVIDENCE (do not override with model guesses):
@@ -268,7 +286,7 @@ DETERMINISTIC PRODUCTION EVIDENCE (do not override with model guesses):
 RECOVERY HISTORY (do not retry IDs already present):
 {json.dumps(state, ensure_ascii=False)[:4000]}
 
-Audit every objective, task, agent assignment, cadence, workflow health, music chart/rights/render/review/publish stage using the deterministic production evidence above, Episode 5 task queue (legacy daily episode-slot automation is retired), and channel-growth reporting. Verify whether this very hourly supervisor workflow has a recent run and whether its schedule is active. Do not infer that Gemini was invoked from a cron alone. Identify missing files, missing evidence, failed runs, schedule mismatches, stale/duplicate tasks and unsafe release attempts.
+Audit only the explicitly allowed owner-scope task IDs, currently Task #4 for weekly Top 10 music. Review chart reference freshness, original vocal/audio assets, timed LRC/SRT, unique animated GIFs, artwork, full-length render outputs, independent approvals, upload authorization, API receipts and public visibility. Do not create, request or recommend unrelated growth, creator-discovery, animation or general-channel work. Verify whether this hourly supervisor workflow has a recent run and its schedule is active. Do not infer Gemini invocation from a cron alone. Identify missing files, missing evidence, failed runs, schedule mismatches, stale/duplicate chart entries and unsafe release attempts.
 
 Return one JSON object with EXACT keys:
 {{
