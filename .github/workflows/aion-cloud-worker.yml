@@ -135,7 +135,7 @@ jobs:
             rmdir "$PUSH_WORKTREE"
             if git fetch origin main \
               && git worktree add --detach "$PUSH_WORKTREE" origin/main \
-              && git -C "$PUSH_WORKTREE" -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" cherry-pick "$WORKER_COMMIT" \
+              && git -C "$PUSH_WORKTREE" -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" cherry-pick -X ours "$WORKER_COMMIT" \
               && git -C "$PUSH_WORKTREE" push origin HEAD:refs/heads/main; then
               echo "Task state, specialist reports and production handoffs committed to main."
             else
