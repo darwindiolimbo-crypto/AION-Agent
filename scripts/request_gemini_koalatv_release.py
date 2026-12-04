@@ -117,7 +117,10 @@ def validate_dispatch(agent_id, action, assigned_agents=None):
     )
     if any(term in lowered for term in unsafe_terms):
         return "REJECTED_UNSAFE_PLACEHOLDER_AUDIO_DIRECTIVE"
-    if agent_id == "music_producer":
+    if agent_id == "music_producer" and not any(term in lowered for term in (
+        "authorized mp3 intake", "rights-cleared mp3", "authorized full-track mp3",
+        "mp3 download after rights clearance",
+    )):
         return "REJECTED_AUDIO_GENERATION_DISABLED_USE_AUTHORIZED_MP3_INTAKE"
     if agent_id == "lyric_video_producer" and not any(term in lowered for term in (
         "actual vocal", "actual vocals", "forced alignment",
