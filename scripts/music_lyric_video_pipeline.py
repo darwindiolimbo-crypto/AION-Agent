@@ -25,7 +25,7 @@ MANIFEST = BASE / "weekly_manifest.json"
 ASSETS = BASE / "assets"
 OUTPUT = BASE / "rendered"
 EXPECTED = {"philippines": 10, "global": 10}
-AUDIO_EXTS = {".mp3", ".wav", ".m4a", ".aac", ".flac", ".ogg"}
+AUDIO_EXTS = {".mp3"}
 BACKGROUND_EXTS = {".jpg"}
 MIN_TRACK_DURATION_SECONDS = 150.0
 MAX_TRACK_DURATION_SECONDS = 600.0
@@ -146,7 +146,11 @@ def validate_entry(entry, today=None, include_rights=True):
     try:
         safe_asset(entry.get("lyrics_file"), {".lrc"})
     except ValueError as exc:
-        errors.append(f"timed lyrics: {exc}")
+        errors.append(f"timed lyrics LRC: {exc}")
+    try:
+        safe_asset(entry.get("srt_file"), {".srt"})
+    except ValueError as exc:
+        errors.append(f"timed lyrics SRT: {exc}")
 
     creative = entry.get("creative_work")
     # Reject truncated tracks and synthetic/placeholder provenance before rendering.
