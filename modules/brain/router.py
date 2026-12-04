@@ -152,8 +152,38 @@ def provider_status():
     return result
 
 
+class RetryAfterDeferredError(RuntimeError):
+    """Provider asked for a retry delay longer than this process may safely wait."""
+
+    def __init__(self, status: int, retry_after_seconds: float, max_wait_seconds: float):
+        self.status = status
+        self.retry_after_seconds = retry_after_seconds
+        self.max_wait_seconds = max_wait_seconds
+        super().__init__(
+            f"HTTP {status}; Retry-After={retry_after_seconds:.1f}s exceeds "
+            f"the configured in-process wait budget ({max_wait_seconds:.1f}s). "
+            "Stopped rather than retrying before the provider's requested time."
+        )
+
+
+def parse_retry_after(value):
+    """Parse either Retry-After delta-seconds or an HTTP date."""
+    if value is None:
+        return None
+    try:
+        return max(0.0, float(value.strip()))
+    except (AttributeError, TypeError, ValueError):
+        try:
+            target = parsedate_to_datetime(str(value))
+            if target.tzinfo is None:
+                target = target.replace(tzinfo=timezone.utc)
+            return max(0.0, (target - datetime.now(timezone.utc)).total_seconds())
+        except (TypeError, ValueError, OverflowError):
+            return None
+
+
 def request_json(url, headers, payload, retries=2, timeout=120):
-    """POST JSON with bounded transient retries and Retry-After support."""
+    """POST JSON with bounded transient retries and exact Retry-After handling."""
     data = json.dumps(payload).encode("utf-8")
     request_headers = dict(headers)
     request_headers["User-Agent"] = "AION/1.1 (Python)"
@@ -173,6 +203,7 @@ def request_json(url, headers, payload, retries=2, timeout=120):
                 }
         except urllib.error.HTTPError as error:
             detail = error.read().decode("utf-8", errors="replace")
+            retry_after_header = error.headers.get("Retry-After") if error.headers else None
             if error.code not in retryable or attempt >= retries:
                 labels = {
                     401: "authentication failed; check the API key",
@@ -181,22 +212,31 @@ def request_json(url, headers, payload, retries=2, timeout=120):
                     429: "rate limit or free-tier quota reached",
                 }
                 hint = labels.get(error.code, "provider request failed")
-                raise RuntimeError(f"{hint} (HTTP {error.code}): {detail[:700]}") from error
-            retry_after = error.headers.get("Retry-After")
-            delay = None
-            if retry_after:
-                try:
-                    delay = float(retry_after)
-                except ValueError:
-                    try:
-                        delay = max(0.0, (parsedate_to_datetime(retry_after) -
-                                          datetime.now(timezone.utc)).total_seconds())
-                    except (TypeError, ValueError, OverflowError):
-                        delay = None
-            if delay is None:
-                delay = min((2 ** attempt) + random.uniform(0.2, 0.9), 12)
-            delay = min(max(delay, 0.2), 30)
-            print(f"AION provider retry {attempt + 1}/{retries}: HTTP {error.code}; waiting {delay:.1f}s", flush=True)
+                suffix = f"; Retry-After={retry_after_header}" if retry_after_header else ""
+                raise RuntimeError(
+                    f"{hint} (HTTP {error.code}){suffix}: {detail[:700]}"
+                ) from error
+
+            try:
+                max_wait = float(os.getenv("AION_PROVIDER_MAX_RETRY_WAIT_SECONDS", "120"))
+            except ValueError:
+                max_wait = 120.0
+            max_wait = min(max(1.0, max_wait), 600.0)
+            delay = parse_retry_after(retry_after_header)
+            if delay is not None:
+                if delay > max_wait:
+                    raise RetryAfterDeferredError(error.code, delay, max_wait) from error
+                # Never shorten a server-supplied Retry-After value.
+                delay = max(delay, 0.2)
+            else:
+                # Quota responses need deliberately slower pacing than transient 5xx.
+                base_delay = 30.0 if error.code == 429 else 4.0
+                delay = min(base_delay * (2 ** attempt) + random.uniform(0.5, 2.0), max_wait)
+            print(
+                f"AION provider retry {attempt + 1}/{retries}: HTTP {error.code}; "
+                f"waiting {delay:.1f}s",
+                flush=True,
+            )
             time.sleep(delay)
         except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as error:
             if attempt >= retries:
@@ -290,7 +330,7 @@ def gemini_chat(message, history, system_prompt=None):
     for index, candidate_model in enumerate(model_candidates):
         try:
             request_timeout = max(15, min(int(os.getenv("AION_GEMINI_TIMEOUT_SECONDS", "60")), 180))
-            request_retries = max(0, min(int(os.getenv("AION_GEMINI_RETRIES", "0")), 2))
+            request_retries = max(0, min(int(os.getenv("AION_GEMINI_RETRIES", "2")), 2))
             result, meta = request_json(
                 cfg["url"].format(model=candidate_model),
                 {"x-goog-api-key": key, "Content-Type": "application/json"},
@@ -302,6 +342,8 @@ def gemini_chat(message, history, system_prompt=None):
             break
         except RuntimeError as error:
             last_error = error
+            if isinstance(error, RetryAfterDeferredError):
+                raise
             if "(HTTP 503)" not in str(error) or index == len(model_candidates) - 1:
                 raise
             print(
