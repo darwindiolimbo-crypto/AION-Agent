@@ -55,9 +55,10 @@ def api_call(audio: Path, entry: dict, duration: float, *, chunk_index: int, chu
     model = os.getenv("AION_GEMINI_AUDIO_MODEL") or os.getenv("AION_GEMINI_MODEL") or "gemini-3.5-flash-lite"
     prompt = f"""You are transcribing the actual supplied MP3 audio for a private lyric-video production workflow.
 Track: {entry.get('title')} — {entry.get('artist')}; chart rank {entry.get('rank')} ({entry.get('territory')}).
-Audio duration: {duration:.3f} seconds.
+Audio segment duration: {duration:.3f} seconds. Segment {chunk_index}/{chunk_count}; this segment begins at full-track offset {track_offset:.3f} seconds.
+Return timestamps relative to the beginning of THIS SEGMENT only (0 to {duration:.3f} seconds), not full-track timestamps.
 
-Listen to the supplied audio itself. Transcribe only words that are audibly sung. Preserve the exact language and wording. Do not complete, guess, paraphrase, normalize, or invent unclear words. Omit instrumental sections and non-lyrical vocalizations. Split into short readable subtitle phrases (normally 2-8 words), preserving every audible repetition and the full song from opening through ending. For EVERY cue, provide start_seconds and end_seconds measured against the audio, not evenly spaced estimates. End each cue before the next phrase begins. Do not put the whole song in one cue. If any phrase or timing is uncertain, set confidence below 0.80 and explain it in uncertain_cues.
+Listen to the supplied audio segment itself. Transcribe only words that are audibly sung. Preserve the exact language and wording. Do not complete, guess, paraphrase, normalize, or invent unclear words. Omit instrumental sections and non-lyrical vocalizations. Split into short readable subtitle phrases (normally 2-8 words), preserving every audible repetition and the full song from opening through ending. For EVERY cue, provide start_seconds and end_seconds measured against this segment, not evenly spaced estimates. End each cue before the next phrase begins. Do not put the whole song in one cue. If any phrase or timing is uncertain, set confidence below 0.80 and explain it in uncertain_cues.
 
 Return ONLY valid JSON with this schema:
 {{
@@ -67,7 +68,7 @@ Return ONLY valid JSON with this schema:
  "uncertain_cues": [{{"index":1,"reason":"...","text":"..."}}],
  "coverage_notes": "brief note confirming opening, middle, ending coverage or identifying gaps"
 }}
-The final cue must cover the final sung lyric, not the audio tail. Every timestamp must be within 0 and {duration:.3f} seconds. Do not extrapolate beyond this segment. Return no markdown fences."""
+The final cue must cover the final sung lyric audible in this segment, not the audio tail. Every timestamp must be within 0 and {duration:.3f} seconds. Do not extrapolate beyond this segment. Return no markdown fences."""
     payload = {
         "contents": [{"parts": [
             {"text": prompt},
