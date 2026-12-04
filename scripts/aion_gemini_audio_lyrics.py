@@ -95,7 +95,7 @@ The final cue must cover the final sung lyric, not the audio tail. Every timesta
     OUT.mkdir(parents=True, exist_ok=True)
     raw_stem = f"{entry.get('territory', 'unknown')}_{int(entry.get('rank', 0)):02d}_{re.sub(r'[^A-Za-z0-9]+', '_', str(entry.get('title', 'track'))).strip('_')}"
     raw_path = OUT / f"{raw_stem}.gemini_raw_response.json"
-    raw_path.write_text(text + "\\n", encoding="utf-8")
+    raw_path.write_text(text + "\n", encoding="utf-8")
     receipt.update({"provider": "gemini", "model": model,
                     "generated_at": datetime.now(timezone.utc).isoformat(),
                     "raw_response_file": str(raw_path.relative_to(ROOT))})
@@ -167,7 +167,7 @@ def main() -> int:
                 f"Invalid Gemini cue {i}: expected an object, got {type(cue).__name__}; "
                 f"raw response: {receipt.get('raw_response_file')}"
             )
-        text = re.sub(r"\\s+", " ", str(cue.get("text", "")).strip())
+        text = re.sub(r"\s+", " ", str(cue.get("text", "")).strip())
         try:
             start = float(cue.get("start_seconds", -1))
             end = float(cue.get("end_seconds", -1))
