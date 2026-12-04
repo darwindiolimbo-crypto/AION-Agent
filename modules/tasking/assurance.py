@@ -28,10 +28,16 @@ def task_in_active_scope(task, scope):
         task_id = str(int(task.get("id")))
     except (TypeError, ValueError):
         task_id = ""
-    allowed_ids = {str(value) for value in scope.get("allowed_task_ids", [])}
+    raw_allowed_ids = scope.get("allowed_task_ids", [])
+    raw_allowed_departments = scope.get("active_departments", [])
+    if not isinstance(raw_allowed_ids, (list, tuple, set)):
+        return False
+    if not isinstance(raw_allowed_departments, (list, tuple, set)):
+        return False
+    allowed_ids = {str(value) for value in raw_allowed_ids}
     if scope.get("pause_all_other_departments") is True:
         return bool(task_id and task_id in allowed_ids)
-    allowed_departments = {str(value) for value in scope.get("active_departments", [])}
+    allowed_departments = {str(value) for value in raw_allowed_departments}
     return bool(
         (task_id and task_id in allowed_ids)
         or str(task.get("department", "")) in allowed_departments
