@@ -8,6 +8,17 @@ TASKS = ROOT / "data" / "tasks.json"
 TARGET_ID = 5
 
 def main():
+    scope_path = ROOT / "data" / "active_task_scope.json"
+    try:
+        scope = json.loads(scope_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise SystemExit("Task #5 queue blocked: cannot verify active owner scope.") from exc
+    if not isinstance(scope, dict) or "pause_all_other_departments" not in scope:
+        raise SystemExit("Task #5 queue blocked: active owner scope is invalid.")
+    if scope.get("pause_all_other_departments") is True:
+        print("Task #5 remains paused by the strict weekly Top 10 owner scope; no queue state was changed.")
+        return
+
     tasks = json.loads(TASKS.read_text(encoding="utf-8"))
     task = next((t for t in tasks if int(t.get("id", -1)) == TARGET_ID), None)
     if task is None:
