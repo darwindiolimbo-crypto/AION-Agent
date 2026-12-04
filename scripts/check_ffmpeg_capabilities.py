@@ -67,8 +67,8 @@ def inspect_filter(binary: str, name: str) -> dict:
     )
     output = (completed.stdout or "") + (completed.stderr or "")
     registered = bool(
-        re.search(rf"(?im)^\\s*Filter\\s+{re.escape(name)}(?:\\s|$)", output)
-        or re.search(rf"(?im)^\\s*{re.escape(name)}\\s+AVOptions\\s*:", output)
+        re.search(rf"(?im)^\s*Filter\s+{re.escape(name)}(?:\s|$)", output)
+        or re.search(rf"(?im)^\s*{re.escape(name)}\s+AVOptions\s*:", output)
     )
     explicitly_unknown = bool(
         re.search(r"(?i)unknown filter|filter not found|no such filter", output)
