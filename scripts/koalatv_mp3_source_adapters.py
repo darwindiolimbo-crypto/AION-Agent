@@ -130,6 +130,13 @@ def main() -> int:
             report["errors"].append(item)
         report["file_list"].append(item)
 
+    used_files = set()
+    title_counts = {}
+    for chart_entry in manifest.get("entries", []):
+        if chart_entry.get("territory") in {"philippines", "global"}:
+            key = normalize(str(chart_entry.get("title", "")))
+            title_counts[key] = title_counts.get(key, 0) + 1
+
     for entry in manifest.get("entries", []):
         if entry.get("territory") not in {"philippines", "global"}:
             continue
@@ -149,6 +156,8 @@ def main() -> int:
 
         candidates = []
         for path, inventory_item in usable_files:
+            if str(path) in used_files:
+                continue
             scores = match_score(title, artist, path.stem)
             candidates.append({
                 "filename": path.name,
@@ -167,13 +176,17 @@ def main() -> int:
             best = candidates[0]
             runner_up = candidates[1]["score"] if len(candidates) > 1 else 0.0
             margin = best["score"] - runner_up
-            if best["title_similarity"] >= AUTO_MATCH_SCORE and best["score"] >= AUTO_MATCH_SCORE and margin >= MIN_MATCH_MARGIN:
+            if (best["title_similarity"] >= AUTO_MATCH_SCORE
+                    and best["score"] >= AUTO_MATCH_SCORE
+                    and best["artist_similarity"] >= 0.35
+                    and margin >= MIN_MATCH_MARGIN):
                 selected = Path(best["path"])
                 relative = selected.relative_to(ROOT).as_posix()
                 entry["audio_file"] = relative
                 entry["audio_sha256"] = best["sha256"]
                 entry["audio_duration_seconds"] = best["duration_seconds"]
                 entry["audio_source"] = "owner_supplied"
+                used_files.add(str(selected))
                 row.update({
                     "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
                     "selected_file": relative,
