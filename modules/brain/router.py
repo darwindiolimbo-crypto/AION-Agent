@@ -110,8 +110,8 @@ def _model(provider):
     cfg = CONFIG[provider]
     configured_model = os.getenv(cfg["model_env"], cfg["model"]).strip()
     # Ignore the retired Gemini model even if an old local .env overrides it.
-    if provider == "gemini" and configured_model in ("gemini-2.5-flash", "models/gemini-2.5-flash"):
-        return "gemini-3.8-flash"
+    if provider == "gemini" and configured_model.removeprefix("models/").startswith("gemini-2."):
+        return "gemini-3.5-flash-lite"
     return configured_model
 
 
