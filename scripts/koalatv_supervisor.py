@@ -175,19 +175,17 @@ def main():
     REPORTS.mkdir(parents=True, exist_ok=True)
     tasks = _read_json(ROOT / "data" / "tasks.json", [])
     scope = _read_json(ROOT / "data" / "active_task_scope.json", {})
-    allowed_task_ids = {str(value) for value in scope.get("allowed_task_ids", [])} if isinstance(scope, dict) else set()
-    strict_music_focus = (
-        isinstance(scope, dict)
-        and scope.get("pause_all_other_departments") is True
-        and allowed_task_ids == {"4"}
-    )
+    if not isinstance(scope, dict) or "pause_all_other_departments" not in scope:
+        raise RuntimeError("Canonical active task scope is unavailable; hourly supervisor actions are disabled.")
+    allowed_task_ids = {str(value) for value in scope.get("allowed_task_ids", [])}
+    strict_music_focus = scope.get("pause_all_other_departments") is True
     lines = [
         "# KoalaTV Hourly Supervisor Audit",
         "",
         f"- Checked: {now.isoformat()}",
         "- Timezone: Asia/Manila",
         (
-            "- Owner focus: weekly Top 10 music Task #4 only; animation, growth campaigns, creator discovery and unrelated work are paused."
+            "- Owner focus: strict task-ID allowlist " + ", ".join(sorted(allowed_task_ids)) + "; animation, growth campaigns, creator discovery and unrelated work are paused."
             if strict_music_focus else
             "- Owner focus: canonical active task scope governs dispatch and reporting."
         ),
@@ -202,16 +200,17 @@ def main():
     task4 = next((t for t in tasks if str(t.get("id")) == "4"), None)
     if strict_music_focus:
         weekly_tasks = [
-            {"id": task4.get("id"), "department": task4.get("department"),
-             "status": task4.get("status"), "assignment_key": task4.get("assignment_key")}
-        ] if task4 else []
+            {"id": task.get("id"), "department": task.get("department"),
+             "status": task.get("status"), "assignment_key": task.get("assignment_key")}
+            for task in tasks if str(task.get("id")) in allowed_task_ids
+        ]
     else:
         weekly_tasks = [
             {"id": t.get("id"), "department": t.get("department"), "status": t.get("status"), "assignment_key": t.get("assignment_key")}
             for t in tasks if t.get("week_key") == week_key and t.get("schedule") == "weekly"
         ]
     pending_weekly = [t for t in weekly_tasks if t.get("status") == "pending"]
-    task4_pending = bool(task4 and task4.get("status") == "pending")
+    task4_pending = bool(task4 and "4" in allowed_task_ids and task4.get("status") == "pending")
     lines += ["## Weekly department assignment audit", "",
               f"- ISO week: {week_key}",
               f"- Assigned tasks: {len(weekly_tasks)}",
