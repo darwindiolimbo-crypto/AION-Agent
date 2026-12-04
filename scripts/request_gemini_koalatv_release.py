@@ -174,7 +174,7 @@ DO THESE ACTIONS IN ORDER
 6. Return a machine-readable JSON object with keys: status, verified_counts, first_blocker, root_cause, immediate_actions, agent_dispatches, owner_only_requirements, verification_commands, and gemini_model. Then provide a concise GEMINI_BRAIN_RESPONSE summary.
 
 HARD RULES
-- DO NOT create, compose, synthesize, or generate audio. ACE-Step, Lyria, music-generation APIs, instrumental generators and synthetic audio fallbacks are prohibited. Do not add audio-generation services, settings, secrets, or infrastructure.
+- DO NOT create, compose, synthesize, or generate audio. music-generation APIs, instrumental generators and synthetic audio fallbacks are prohibited. Do not add audio-generation services, settings, secrets, or infrastructure.
 - Obtain each full-track MP3 only from a direct, authorized download source with evidence that the recording may be downloaded and used in the intended YouTube video. Do not rip YouTube/Spotify/streaming audio, bypass DRM, or guess download URLs. If no authorized free source exists, report the exact track as BLOCKED_AUDIO_SOURCE; do not substitute a preview or instrumental.
 - Gemini's lyric-video work is limited to processing properly licensed lyric text and aligning timestamps against the actual supplied/downloaded MP3. Do not invent lyrics or evenly space timestamps. Generate a unique song-specific visual prompt with Gemini; render a genuinely animated GIF through the existing approved background pipeline. Do not add a new image/audio provider.
 - Dispatch aion_developer_repair only for the authorized MP3 intake, validation, Gemini timing, GIF evidence, and FFmpeg pipeline. Do not dispatch music_producer to create audio or original replacement songs. Dispatch lyric_video_producer to align licensed lyrics against the actual MP3.
@@ -234,13 +234,6 @@ MANDATORY TASK #4 DELIVERABLE CONTRACT (do not replace with status-only reports)
                 "Pillow/procedural substitutes are prohibited. Do not mark work complete without exact artifact paths "
                 "and verifiable evidence.\n\n"
             )
-            if agent_id == "music_producer":
-                guardrails += (
-                    "PROVIDER GATE: do not generate or claim audio until a genuine free "
-                    "music/vocal provider has passed an actual API preflight using existing "
-                    "credentials and free quota. If unavailable or paid, report the exact "
-                    "provider error and stop audio production.\n\n"
-                )
             if agent_id == "lyric_video_producer":
                 guardrails += (
                     "ALIGNMENT GATE: work only from actual generated vocal audio; derive "
