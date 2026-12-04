@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Deprecated guard: local Pillow/procedural GIF generation is not release-eligible.
+"""Fail-closed guard when Gemini has not supplied real image output.
 
-Weekly KoalaTV backgrounds must come from a real ComfyUI workflow with a
-song-specific Gemini-authored prompt and verifiable animated GIF output.
-This module intentionally creates no media and does not mutate the manifest.
+This module creates no media. Gemini must return actual image bytes; FFmpeg in
+Android Termux can then assemble those bytes into a song-specific animated GIF.
 """
 from __future__ import annotations
 
@@ -19,23 +18,22 @@ REPORT = BASE / "LATEST_BACKGROUND_GENERATION_RUN.json"
 def main() -> int:
     BASE.mkdir(parents=True, exist_ok=True)
     report = {
-        "status": "BLOCKED_COMFYUI_GIF_PROVIDER_NOT_CONFIGURED",
+        "status": "BLOCKED_GEMINI_IMAGE_OUTPUT_NOT_CONFIGURED",
         "checked_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
-        "provider_required": "ComfyUI with an approved open-source animation workflow",
-        "prompt_provider_required": "Gemini",
+        "provider_required": "Gemini image output",
+        "gif_assembly_provider": "FFmpeg in Android Termux",
         "generated_count": 0,
         "target_count": 20,
         "files_created": [],
         "manifest_modified": False,
         "paid_api_used": False,
-        "comfyui_used": False,
         "reason": (
-            "Pillow/procedural GIF generation is disabled for weekly KoalaTV releases. "
-            "A reachable ComfyUI endpoint, valid API-format workflow, song-specific "
-            "Gemini-authored prompt and real multi-frame GIF output are required."
+            "No Gemini image-output response was supplied. A text prompt is not "
+            "an image asset. Do not call a paid image model without explicit owner "
+            "authorization or verified free access; do not substitute another backend."
         ),
     }
-    REPORT.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    REPORT.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
     print(json.dumps(report, indent=2, ensure_ascii=False))
     return 2
 
