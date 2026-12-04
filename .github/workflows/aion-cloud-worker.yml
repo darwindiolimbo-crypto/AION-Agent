@@ -32,7 +32,7 @@ permissions:
 # Recovery namespace: bypass any stale lock held by an older queued/cancelled worker run.
 # The worker still processes one task per run and keeps cancellation disabled.
 concurrency:
-  group: aion-cloud-worker-recovery
+  group: aion-cloud-worker-recovery-${{ github.event_name }}
   cancel-in-progress: false
 
 jobs:
