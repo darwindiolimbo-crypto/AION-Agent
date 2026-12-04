@@ -45,7 +45,11 @@ def parse_listed_names(output: str, flag_pattern: str) -> set[str]:
     names: set[str] = set()
     for line in output.splitlines():
         columns = line.split()
-        if len(columns) < 2 or not re.fullmatch(flag_pattern, columns[0]):
+        if (
+            len(columns) < 2
+            or not re.fullmatch(flag_pattern, columns[0])
+            or columns[1] == "="
+        ):
             continue
         # FFmpeg demuxer/muxer listings expose comma-separated aliases
         # (for example mov,mp4,m4a,...); normalize them individually.
