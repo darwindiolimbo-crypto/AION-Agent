@@ -3,8 +3,6 @@ from __future__ import annotations
 import json
 import os
 import urllib.request
-import urllib.error
-import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -13,7 +11,6 @@ REPORTS = ROOT / "reports"
 STATE_PATH = ROOT / "production" / "koalatv" / "gemini_monitor_state.json"
 REPO = os.getenv("GITHUB_REPOSITORY", "")
 TOKEN = os.getenv("GITHUB_TOKEN", "")
-GEMINI_MODEL = os.getenv("AION_GEMINI_MODEL", "gemini-3.1-flash-lite")
 ALLOWED_RETRY_WORKFLOWS = {"aion-cloud-worker.yml"}
 
 
