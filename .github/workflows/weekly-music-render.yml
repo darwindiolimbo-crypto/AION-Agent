@@ -32,7 +32,6 @@ on:
       - "tests/test_koalatv_comfyui_backgrounds.py"
       - "tests/test_publish_music_videos.py"
       - "tests/test_prepare_music_release_queue.py"
-      - "tests/test_koalatv_original_assets.py"
       - "tests/__init__.py"
       - "modules/departments/youtube_ops.py"
       - "modules/departments/metadata_workflow.py"
@@ -46,7 +45,6 @@ on:
       - "scripts/ai_video_generator.py"
       - "scripts/generate_koalatv_backgrounds.py"
       - "scripts/generate_koalatv_comfyui_backgrounds.py"
-      - "scripts/generate_koalatv_original_assets.py"
       - "scripts/publish_music_videos.py"
       - "scripts/youtube_preflight.py"
       - "tests/test_music_lyric_video_pipeline.py"
@@ -54,7 +52,6 @@ on:
       - "tests/test_ai_video_generator.py"
       - "tests/test_koalatv_comfyui_backgrounds.py"
       - "tests/test_publish_music_videos.py"
-      - "tests/test_koalatv_original_assets.py"
       - "modules/departments/youtube_ops.py"
       - "modules/departments/metadata_workflow.py"
       - ".github/workflows/weekly-music-render.yml"
@@ -86,7 +83,7 @@ jobs:
       - name: Compile renderer and run manifest validation tests
         id: validation
         run: |
-          python3 -m py_compile scripts/music_lyric_video_pipeline.py scripts/koalatv_offline_top10.py scripts/publish_music_videos.py scripts/prepare_music_release_queue.py scripts/dispatch_post_upload_review.py scripts/ai_video_generator.py scripts/generate_koalatv_backgrounds.py scripts/generate_koalatv_comfyui_backgrounds.py scripts/generate_koalatv_original_assets.py scripts/youtube_preflight.py
+          python3 -m py_compile scripts/music_lyric_video_pipeline.py scripts/koalatv_offline_top10.py scripts/publish_music_videos.py scripts/prepare_music_release_queue.py scripts/dispatch_post_upload_review.py scripts/ai_video_generator.py scripts/generate_koalatv_backgrounds.py scripts/generate_koalatv_comfyui_backgrounds.py scripts/youtube_preflight.py
           python3 -m unittest tests.test_music_lyric_video_pipeline tests.test_koalatv_offline_top10 tests.test_publish_music_videos tests.test_prepare_music_release_queue tests.test_ai_video_generator tests.test_koalatv_comfyui_backgrounds tests.test_koalatv_comfyui_backgrounds -v
 
       - name: Download only rights-cleared full-track chart MP3s
