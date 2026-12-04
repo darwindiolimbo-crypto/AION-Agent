@@ -7,7 +7,7 @@ from scripts.prepare_music_release_queue import prepare, POST_UPLOAD_REVIEWER
 
 
 class PrepareMusicReleaseQueueTests(unittest.TestCase):
-    def test_candidates_are_owner_authorized_for_upload_and_reviewed_afterward(self):
+    def test_new_candidates_are_never_authorized_by_queue_preparation(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             candidates = root / "candidates.json"
@@ -25,14 +25,24 @@ class PrepareMusicReleaseQueueTests(unittest.TestCase):
             queue.write_text(json.dumps({"version": 1, "releases": []}), encoding="utf-8")
             self.assertEqual(prepare(candidates, queue, report), 0)
             result = json.loads(queue.read_text(encoding="utf-8"))["releases"][0]
-            self.assertIs(result["release_authorized"], True)
+            self.assertIs(result["release_authorized"], False)
             self.assertIsNone(result["agent_approval"])
+            self.assertEqual(result["publisher_status"], "PENDING_HASH_BOUND_INDEPENDENT_APPROVALS")
+            self.assertEqual(
+                result["review_requests"],
+                {
+                    "seo_specialist": "PENDING",
+                    "story_editor": "PENDING",
+                    "audience_growth_agent": "PENDING",
+                    "child_safety_reviewer": "PENDING",
+                },
+            )
             self.assertEqual(result["owner_rights_attestation"]["status"], "OWNER_ATTESTED")
             self.assertEqual(result["post_upload_review"]["agent"], POST_UPLOAD_REVIEWER)
             self.assertEqual(result["post_upload_review"]["status"], "PENDING")
             self.assertEqual(json.loads(report.read_text())["uploads_attempted"], 0)
 
-    def test_idempotent_and_preserves_existing_authorized_records(self):
+    def test_idempotent_and_downgrades_authorization_without_schema_two_approval(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             candidates, queue, report = root / "c.json", root / "q.json", root / "r.json"
@@ -43,12 +53,18 @@ class PrepareMusicReleaseQueueTests(unittest.TestCase):
                 "title": "Song", "description": "Original.",
             }
             candidates.write_text(json.dumps({"releases": [item]}))
-            authorized = dict(item, release_authorized=True, owner_rights_attestation="OWNER_ATTESTED")
-            queue.write_text(json.dumps({"releases": [authorized]}))
+            previously_authorized = dict(
+                item,
+                release_authorized=True,
+                agent_approval={"status": "approved"},
+                owner_rights_attestation={"status": "OWNER_ATTESTED"},
+            )
+            queue.write_text(json.dumps({"releases": [previously_authorized]}))
             self.assertEqual(prepare(candidates, queue, report), 0)
             result = json.loads(queue.read_text())["releases"]
             self.assertEqual(len(result), 1)
-            self.assertIs(result[0]["release_authorized"], True)
+            self.assertIs(result[0]["release_authorized"], False)
+            self.assertEqual(result[0]["publisher_status"], "PENDING_HASH_BOUND_INDEPENDENT_APPROVALS")
             self.assertEqual(json.loads(report.read_text())["added_to_review_queue"], 0)
 
 
