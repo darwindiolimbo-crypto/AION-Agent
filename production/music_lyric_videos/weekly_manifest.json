@@ -19,7 +19,7 @@
           "assessment_note": "Rights evidence not yet verified; not a finding of infringement or denial."
         }
       },
-      "audio_file": "",
+      "audio_file": "production/music_lyric_videos/audio/Wham! - Last Christmas (Official Video)_256k.mp3",
       "lyrics_file": "",
       "background_file": "",
       "chart_evidence_url": "https://ca.billboard.com/charts/billboard-global-200/2026-12-05",
@@ -29,8 +29,9 @@
         "directory": "/storage/emulated/0/Music",
         "filename": "Wham! - Last Christmas (Official Video)_256k.mp3",
         "owner_playback_tested": true,
-        "status": "OWNER_TESTED_PENDING_DEVICE_FFPROBE_AND_SHA256"
-      }
+        "status": "REPOSITORY_COMMITTED_PENDING_DEVICE_FFPROBE_AND_SHA256"
+      },
+      "audio_source": "owner_supplied_repository"
     },
     {
       "territory": "global",
@@ -50,7 +51,7 @@
           "assessment_note": "Rights evidence not yet verified; not a finding of infringement or denial."
         }
       },
-      "audio_file": "",
+      "audio_file": "production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
       "lyrics_file": "",
       "background_file": "",
       "chart_evidence_url": "https://ca.billboard.com/charts/billboard-global-200/2026-12-05",
@@ -60,8 +61,9 @@
         "directory": "/storage/emulated/0/Music",
         "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
         "owner_playback_tested": true,
-        "status": "OWNER_TESTED_PENDING_DEVICE_FFPROBE_AND_SHA256"
-      }
+        "status": "REPOSITORY_COMMITTED_PENDING_DEVICE_FFPROBE_AND_SHA256"
+      },
+      "audio_source": "owner_supplied_repository"
     },
     {
       "territory": "global",
@@ -81,7 +83,7 @@
           "assessment_note": "Rights evidence not yet verified; not a finding of infringement or denial."
         }
       },
-      "audio_file": "",
+      "audio_file": "production/music_lyric_videos/audio/Mariah Carey - All I Want For Christmas Is You (Lyrics)_256k.mp3",
       "lyrics_file": "",
       "background_file": "",
       "chart_evidence_url": "https://ca.billboard.com/charts/billboard-global-200/2026-12-05",
@@ -91,8 +93,9 @@
         "directory": "/storage/emulated/0/Music",
         "filename": "Mariah Carey - All I Want For Christmas Is You (Lyrics)_256k.mp3",
         "owner_playback_tested": true,
-        "status": "OWNER_TESTED_PENDING_DEVICE_FFPROBE_AND_SHA256"
-      }
+        "status": "REPOSITORY_COMMITTED_PENDING_DEVICE_FFPROBE_AND_SHA256"
+      },
+      "audio_source": "owner_supplied_repository"
     },
     {
       "territory": "global",
@@ -112,7 +115,7 @@
           "assessment_note": "Rights evidence not yet verified; not a finding of infringement or denial."
         }
       },
-      "audio_file": "",
+      "audio_file": "production/music_lyric_videos/audio/BbY WOW – KAROL G, Judeline & Rusowsky _ Lyrics_256k.mp3",
       "lyrics_file": "",
       "background_file": "",
       "chart_verified_at": "2026-12-04",
@@ -122,8 +125,9 @@
         "directory": "/storage/emulated/0/Music",
         "filename": "BbY WOW – KAROL G, Judeline & Rusowsky _ Lyrics_256k.mp3",
         "owner_playback_tested": true,
-        "status": "OWNER_TESTED_PENDING_DEVICE_FFPROBE_AND_SHA256"
-      }
+        "status": "REPOSITORY_COMMITTED_PENDING_DEVICE_FFPROBE_AND_SHA256"
+      },
+      "audio_source": "owner_supplied_repository"
     },
     {
       "territory": "global",
@@ -145,7 +149,7 @@
           "assessment_note": "Rights evidence not yet verified; not a finding of infringement or denial."
         }
       },
-      "audio_file": "/storage/emulated/0/Music/Stop The Wedding! - Ashe (Lirik)_256k.mp3",
+      "audio_file": "production/music_lyric_videos/audio/Stop The Wedding! - Ashe (Lirik)_256k.mp3",
       "lyrics_file": "",
       "background_file": "",
       "chart_supplemental_evidence_url": null,
@@ -153,11 +157,9 @@
         "directory": "/storage/emulated/0/Music",
         "filename": "Stop The Wedding! - Ashe (Lirik)_256k.mp3",
         "owner_playback_tested": true,
-        "status": "OWNER_TESTED_PENDING_DEVICE_FFPROBE_AND_SHA256"
+        "status": "REPOSITORY_COMMITTED_PENDING_DEVICE_FFPROBE_AND_SHA256"
       },
-"audio_sha256": "21e1bb0f60c2b299805d267b39745e99cf9bee6044535f47b9a9daaf71b7a5cf",
-      "audio_duration_seconds": 198.856,
-      "audio_source": "owner_supplied"
+      "audio_source": "owner_supplied_repository"
     },
     {
       "territory": "global",
@@ -179,7 +181,7 @@
           "assessment_note": "Rights evidence not yet verified; not a finding of infringement or denial."
         }
       },
-      "audio_file": "",
+      "audio_file": "production/music_lyric_videos/audio/Brenda Lee - Rockin' Around The Christmas Tree (Official Music Video)_256k.mp3",
       "lyrics_file": "",
       "background_file": "",
       "chart_supplemental_evidence_url": null,
@@ -187,8 +189,9 @@
         "directory": "/storage/emulated/0/Music",
         "filename": "Brenda Lee - Rockin' Around The Christmas Tree (Official Music Video)_256k.mp3",
         "owner_playback_tested": true,
-        "status": "OWNER_TESTED_PENDING_DEVICE_FFPROBE_AND_SHA256"
-      }
+        "status": "REPOSITORY_COMMITTED_PENDING_DEVICE_FFPROBE_AND_SHA256"
+      },
+      "audio_source": "owner_supplied_repository"
     },
     {
       "territory": "global",
@@ -210,7 +213,7 @@
           "assessment_note": "Rights evidence not yet verified; not a finding of infringement or denial."
         }
       },
-      "audio_file": "",
+      "audio_file": "production/music_lyric_videos/audio/Tate McRae - Housewife (Official Video)_256k.mp3",
       "lyrics_file": "",
       "background_file": "",
       "chart_supplemental_evidence_url": null,
@@ -218,8 +221,9 @@
         "directory": "/storage/emulated/0/Music",
         "filename": "Tate McRae - Housewife (Official Video)_256k.mp3",
         "owner_playback_tested": true,
-        "status": "OWNER_TESTED_PENDING_DEVICE_FFPROBE_AND_SHA256"
-      }
+        "status": "REPOSITORY_COMMITTED_PENDING_DEVICE_FFPROBE_AND_SHA256"
+      },
+      "audio_source": "owner_supplied_repository"
     },
     {
       "territory": "global",
@@ -241,7 +245,7 @@
           "assessment_note": "Rights evidence not yet verified; not a finding of infringement or denial."
         }
       },
-      "audio_file": "",
+      "audio_file": "production/music_lyric_videos/audio/Bobby Helms - Jingle Bell Rock_256k.mp3",
       "lyrics_file": "",
       "background_file": "",
       "chart_supplemental_evidence_url": null,
@@ -249,8 +253,9 @@
         "directory": "/storage/emulated/0/Music",
         "filename": "Bobby Helms - Jingle Bell Rock_256k.mp3",
         "owner_playback_tested": true,
-        "status": "OWNER_TESTED_PENDING_DEVICE_FFPROBE_AND_SHA256"
-      }
+        "status": "REPOSITORY_COMMITTED_PENDING_DEVICE_FFPROBE_AND_SHA256"
+      },
+      "audio_source": "owner_supplied_repository"
     },
     {
       "territory": "global",
@@ -272,7 +277,7 @@
           "assessment_note": "Rights evidence not yet verified; not a finding of infringement or denial."
         }
       },
-      "audio_file": "",
+      "audio_file": "production/music_lyric_videos/audio/Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
       "lyrics_file": "",
       "background_file": "",
       "chart_supplemental_evidence_url": null,
@@ -280,8 +285,9 @@
         "directory": "/storage/emulated/0/Music",
         "filename": "Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
         "owner_playback_tested": true,
-        "status": "OWNER_TESTED_PENDING_DEVICE_FFPROBE_AND_SHA256"
-      }
+        "status": "REPOSITORY_COMMITTED_PENDING_DEVICE_FFPROBE_AND_SHA256"
+      },
+      "audio_source": "owner_supplied_repository"
     },
     {
       "territory": "global",
@@ -303,7 +309,7 @@
           "assessment_note": "Rights evidence not yet verified; not a finding of infringement or denial."
         }
       },
-      "audio_file": "",
+      "audio_file": "production/music_lyric_videos/audio/Jamie Miller - Babydoll (Lyrics)_256k.mp3",
       "lyrics_file": "",
       "background_file": "",
       "chart_supplemental_evidence_url": null,
@@ -311,8 +317,9 @@
         "directory": "/storage/emulated/0/Music",
         "filename": "Jamie Miller - Babydoll (Lyrics)_256k.mp3",
         "owner_playback_tested": true,
-        "status": "OWNER_TESTED_PENDING_DEVICE_FFPROBE_AND_SHA256"
-      }
+        "status": "REPOSITORY_COMMITTED_PENDING_DEVICE_FFPROBE_AND_SHA256"
+      },
+      "audio_source": "owner_supplied_repository"
     },
     {
       "territory": "philippines",
