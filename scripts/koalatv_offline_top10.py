@@ -114,7 +114,7 @@ def selection_plan(entries: list, territory: str):
         territory_entries = [
             entry for entry in selected
             if entry.get("territory") == duplicate["territory"]
-            and entry.get("rank", 0) > duplicate["skipped_rank"]
+            and entry.get("rank", 0) > EXPECTED_PER_TERRITORY
         ]
         if territory_entries:
             duplicate["replacement_rank"] = min(
