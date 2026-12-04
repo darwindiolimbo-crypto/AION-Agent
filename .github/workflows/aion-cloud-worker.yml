@@ -141,10 +141,13 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # Keep mutable task state in the normal commit when possible. Avoid committing
           # append-only runtime ledgers here; concurrent workers/owner updates may write them.
-          git add -f data/tasks.json data/task_state/ reports/agent_runs/ reports/handoffs/ 'reports/task_*.md' production/music_lyric_videos/weekly_manifest.json production/music_lyric_videos/assets/gemini_lyrics/
+          git add -f data/tasks.json data/task_state/ reports/agent_runs/ reports/handoffs/ 'reports/task_*.md' production/music_lyric_videos/weekly_manifest.json
           for path in assets/memory/episodes.jsonl production/music_lyric_videos/rights_outreach_queue.json production/koalatv/story_bank.json production/koalatv/story_history.json production/music_lyric_videos/LATEST_PRODUCTION_AUDIT.json production/music_lyric_videos/LATEST_MP3_SOURCE_DISCOVERY.json promotion/seed_prospects.json promotion/outreach_queue.json promotion/verified_public_videos.json promotion/youtube_collab_candidates.json; do
             if [ -f "$path" ]; then git add -f -- "$path"; fi
           done
+          if [ -d production/music_lyric_videos/assets/gemini_lyrics ]; then
+            git add -f production/music_lyric_videos/assets/gemini_lyrics/
+          fi
           if ! git diff --cached --quiet; then
             git commit -m "AION cloud worker: save task and agent reports"
             WORKER_COMMIT="$(git rev-parse HEAD)"
