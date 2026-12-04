@@ -1,72 +1,197 @@
-from modules.brain.router import ask, PROVIDERS
-from modules.brain.memory import save, load, clear
+from __future__ import annotations
 
-provider = "auto"
+import json
+import os
+import re
+import time
+from dataclasses import asdict, dataclass, field
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Callable, TypeVar
 
-print("""
-===================================
-       AION MULTI-MODEL BRAIN
-===================================
-Providers: auto, groq, openrouter, gemini, openai
+from google import genai
+from google.genai import types
 
-Commands:
-  /provider auto
-  /provider groq
-  /provider openrouter
-  /provider gemini
-  /provider openai
-  /providers
-  /memory
-  /clear
-  /exit
-===================================
-""")
+from modules.aion_memory import AionMemory
 
-while True:
-    try:
-        message = input(f"AION[{provider}]> ").strip()
+T = TypeVar("T")
 
-        if not message:
-            continue
 
-        if message == "/exit":
-            print("AION brain offline.")
-            break
+@dataclass
+class SceneCard:
+    narration: str
+    headline: str
+    accent_color: str = "#38BDF8"
 
-        if message == "/providers":
-            print("Available:", ", ".join(PROVIDERS))
-            continue
 
-        if message == "/memory":
-            for item in load(12):
-                print(f"{item['role']}: {item['content']}")
-            continue
+@dataclass
+class EpisodePlan:
+    topic_slug: str
+    title: str
+    description: str
+    tags: list[str]
+    scenes: list[SceneCard] = field(default_factory=list)
 
-        if message == "/clear":
-            if input("Erase conversation history? (y/N): ").lower() == "y":
-                clear()
-                print("Conversation history cleared.")
-            continue
+    @property
+    def full_narration(self) -> str:
+        return " ".join(s.narration.strip() for s in self.scenes if s.narration.strip())
 
-        if message.startswith("/provider "):
-            selected = message.split(maxsplit=1)[1].lower()
-            if selected in PROVIDERS:
-                provider = selected
-                print("Provider selected:", provider)
-            else:
-                print("Unknown provider. Use /providers.")
-            continue
+    def validate(self) -> None:
+        if not self.title.strip():
+            raise ValueError("EpisodePlan missing title.")
+        if not self.scenes:
+            raise ValueError("EpisodePlan must contain at least 1 scene.")
+        if len(self.full_narration) < 40:
+            raise ValueError("EpisodePlan narration is too short (<40 chars).")
 
-        history = load(12)
-        save("user", message, provider)
 
-        try:
-            response = ask(message, provider, history)
-            print("\nAION:", response, "\n")
-            save("assistant", response, provider)
-        except Exception as error:
-            print("\nAION ERROR:", error, "\n")
+class AionBrain:
+    """Core reasoning, memory-aware planning, and resilient execution engine for AION."""
 
-    except (KeyboardInterrupt, EOFError):
-        print("\nAION brain offline.")
-        break
+    def __init__(
+        self,
+        model: str = "gemini-2.5-flash",
+        memory_db: str = "memory/aion_canonical.db",
+        runs_dir: str = "production/runs",
+    ) -> None:
+        self.model = model
+        self.memory = AionMemory(db_path=memory_db)
+        self.runs_dir = Path(runs_dir)
+        self.runs_dir.mkdir(parents=True, exist_ok=True)
+        self.client = genai.Client(api_key=os.environ.get("GEMINI_API_KEY"))
+
+        self.memory.remember(
+            tier="canonical",
+            key="on_time_video_rule",
+            content="Always inspect canonical memory, task state, and prior handoffs; produce and upload videos on time without duplicate topics.",
+            importance=10,
+        )
+
+    def execute_with_retry(
+        self,
+        step_name: str,
+        fn: Callable[[], T],
+        *,
+        fallback_fn: Callable[[], T] | None = None,
+        retries: int = 3,
+        delay_sec: float = 2.0,
+    ) -> T:
+        last_err: Exception | None = None
+        for attempt in range(1, retries + 1):
+            try:
+                return fn()
+            except Exception as exc:
+                last_err = exc
+                if attempt < retries:
+                    time.sleep(delay_sec * attempt)
+
+        if fallback_fn is not None:
+            return fallback_fn()
+
+        raise RuntimeError(f"[{step_name}] failed after {retries} retries: {last_err}")
+
+    def plan_episode(self, niche_prompt: str, namespace: str = "production") -> EpisodePlan:
+        context_block = self.memory.build_prompt_context(niche_prompt, namespace=namespace)
+
+        system_instruction = (
+            "You are AION's executive production brain. "
+            "Follow all CANONICAL RULES and ACTIVE DEPARTMENT HANDOFFS strictly. "
+            "Produce a tight, high-retention 35-55 second vertical video script broken into 4 to 6 punchy scenes. "
+            "Return ONLY valid JSON matching the requested schema."
+        )
+
+        prompt = f"""{context_block}
+
+## TASK
+Create an original episode plan for: {niche_prompt}
+
+JSON Schema:
+{{
+  "topic_slug": "kebab-case-unique-slug",
+  "title": "Catchy under-70-char title",
+  "description": "2-sentence SEO description with hashtags",
+  "tags": ["tag1", "tag2", "tag3"],
+  "scenes": [
+    {{
+      "headline": "3-6 word on-screen hook/title",
+      "narration": "1-2 spoken sentences for this scene",
+      "accent_color": "#38BDF8"
+    }}
+  ]
+}}
+"""
+
+        def _call_gemini() -> EpisodePlan:
+            resp = self.client.models.generate_content(
+                model=self.model,
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    system_instruction=system_instruction,
+                    response_mime_type="application/json",
+                    temperature=0.7,
+                ),
+            )
+            raw = json.loads(resp.text)
+            slug = re.sub(r"[^a-z0-9-]+", "-", raw["topic_slug"].lower()).strip("-")
+            if self.memory.is_topic_covered(slug):
+                slug = f"{slug}-{datetime.now(timezone.utc).strftime('%Y%m%d%H%M')}"
+
+            scenes = [
+                SceneCard(
+                    narration=s["narration"],
+                    headline=s.get("headline", raw["title"]),
+                    accent_color=s.get("accent_color", "#38BDF8"),
+                )
+                for s in raw.get("scenes", [])
+            ]
+            plan = EpisodePlan(
+                topic_slug=slug,
+                title=raw["title"],
+                description=raw.get("description", raw["title"]),
+                tags=raw.get("tags", ["AION", "Shorts"]),
+                scenes=scenes,
+            )
+            plan.validate()
+            return plan
+
+        plan = self.execute_with_retry("plan_episode", _call_gemini, retries=3)
+
+        self.memory.remember(
+            tier="handoff",
+            namespace=namespace,
+            key="latest_planned_episode",
+            content=f"Planned '{plan.title}' ({plan.topic_slug}) with {len(plan.scenes)} scenes.",
+            metadata=asdict(plan),
+            ttl_hours=48,
+        )
+        return plan
+
+    def record_completion(self, run_id: str, plan: EpisodePlan, video_path: str, video_url: str = "") -> Path:
+        self.memory.mark_topic_published(
+            topic_slug=plan.topic_slug,
+            title=plan.title,
+            platform="youtube",
+            video_url=video_url,
+        )
+        self.memory.remember(
+            tier="episodic",
+            namespace="production",
+            key=f"run_{run_id}",
+            content=f"Produced '{plan.title}' -> {video_path} ({video_url or 'artifact-only'})",
+            importance=7,
+        )
+        manifest = self.runs_dir / f"{run_id}.json"
+        manifest.write_text(
+            json.dumps(
+                {
+                    "run_id": run_id,
+                    "completed_at": datetime.now(timezone.utc).isoformat(),
+                    "video_path": video_path,
+                    "video_url": video_url,
+                    "plan": asdict(plan),
+                },
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+        return manifest
