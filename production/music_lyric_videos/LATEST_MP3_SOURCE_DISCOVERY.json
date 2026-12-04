@@ -1,2225 +1,335 @@
 {
-  "checked_at": "2026-12-04T09:14:33.762623+00:00",
+  "checked_at": "2026-12-04T09:43:50.652706+00:00",
   "adapter": "owner_supplied_mp3_filename_similarity_match",
   "match_rule": "recursive MP3 inventory; fuzzy filename comparison against chart title and artist; no filename convention or network search",
   "intake_dir": "/storage/emulated/0/Music",
-  "file_list": [
-    {
-      "filename": "Esremborak - Mahal Magmahal_256k.mp3",
-      "path": "/storage/emulated/0/Music/Esremborak - Mahal Magmahal_256k.mp3",
-      "bytes": 8209413,
-      "duration_seconds": 295.242,
-      "sha256": "4922052e8681e8edb7403fd5f3ad65cbb9e3ade1670b59c3c654ddf822319cac",
-      "status": "MP3_INTEGRITY_VERIFIED"
-    },
-    {
-      "filename": "GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-      "path": "/storage/emulated/0/Music/GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-      "bytes": 5005842,
-      "duration_seconds": 194.026,
-      "sha256": "7e5e0b5989980251dead4a66e993d123889fd4f322b4021a5e245d1d8c8624a5",
-      "status": "MP3_INTEGRITY_VERIFIED"
-    },
-    {
-      "filename": "GEHLEE - Closer (Lyrics)_256k.mp3",
-      "path": "/storage/emulated/0/Music/GEHLEE - Closer (Lyrics)_256k.mp3",
-      "bytes": 4756286,
-      "duration_seconds": 162.307,
-      "sha256": "124b00a72ac3bc107329a3520d5c158352fabd0e7865566575cbbb9a36f82d2e",
-      "status": "MP3_INTEGRITY_VERIFIED"
-    },
-    {
-      "filename": "HELLMERRY - Summer Crush (Lyrics)_256k.mp3",
-      "path": "/storage/emulated/0/Music/HELLMERRY - Summer Crush (Lyrics)_256k.mp3",
-      "bytes": 5794425,
-      "duration_seconds": 194.258,
-      "sha256": "8d36d0046c984b6d12ed9342c2169bd70df0cd57c1f0e8281c304d429f859383",
-      "status": "MP3_INTEGRITY_VERIFIED"
-    },
-    {
-      "filename": "Na Para Bang - Mariah Deborah (Lyrics)_256k.mp3",
-      "path": "/storage/emulated/0/Music/Na Para Bang - Mariah Deborah (Lyrics)_256k.mp3",
-      "bytes": 6246761,
-      "duration_seconds": 228.252,
-      "sha256": "79a641a22bd586d6dc2c1b78961e9b761a5b2e9d5dddd61c8af7e2f7a441d9ea",
-      "status": "MP3_INTEGRITY_VERIFIED"
-    },
-    {
-      "filename": "RAPROJECT SIX - ALABANG (Official Lyric Visualizer)_256k.mp3",
-      "path": "/storage/emulated/0/Music/RAPROJECT SIX - ALABANG (Official Lyric Visualizer)_256k.mp3",
-      "bytes": 8038230,
-      "duration_seconds": 276.039,
-      "sha256": "20f47bc412dde22f15abc91b0027b08033614a38f658ebfcc41d587b38096b14",
-      "status": "MP3_INTEGRITY_VERIFIED"
-    },
-    {
-      "filename": "SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
-      "path": "/storage/emulated/0/Music/SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
-      "bytes": 7589250,
-      "duration_seconds": 273.299,
-      "sha256": "f4bdfa2092d3be6de26b3ef8cda920db553589f426419b9495fe32e7f6e32924",
-      "status": "MP3_INTEGRITY_VERIFIED"
-    },
-    {
-      "filename": "Stop The Wedding! - Ashe (Lirik)_256k.mp3",
-      "path": "/storage/emulated/0/Music/Stop The Wedding! - Ashe (Lirik)_256k.mp3",
-      "bytes": 5639579,
-      "duration_seconds": 198.856,
-      "sha256": "21e1bb0f60c2b299805d267b39745e99cf9bee6044535f47b9a9daaf71b7a5cf",
-      "status": "MP3_INTEGRITY_VERIFIED"
-    },
-    {
-      "filename": "UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-      "path": "/storage/emulated/0/Music/UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-      "bytes": 5588291,
-      "duration_seconds": 225.048,
-      "sha256": "9963bcaba5f5eaf4d02ad7a19ef0f36a00ec623270d2d4bb76784f5c300c97c8",
-      "status": "MP3_INTEGRITY_VERIFIED"
-    },
-    {
-      "filename": "Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-      "path": "/storage/emulated/0/Music/Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-      "bytes": 6128159,
-      "duration_seconds": 219.22,
-      "sha256": "393744aa50e01852e0befc7354e5d58b9194557b61dfe167e5b87f3a51299f47",
-      "status": "MP3_INTEGRITY_VERIFIED"
-    }
-  ],
+  "file_list": [],
   "entries": [
     {
       "territory": "global",
       "rank": 1,
       "title": "Last Christmas",
       "artist": "Wham!",
-      "candidates": [
-        {
-          "filename": "HELLMERRY - Summer Crush (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/HELLMERRY - Summer Crush (Lyrics)_256k.mp3",
-          "title_similarity": 0.3333,
-          "artist_similarity": 0.0,
-          "score": 0.3633,
-          "duration_seconds": 194.258,
-          "sha256": "8d36d0046c984b6d12ed9342c2169bd70df0cd57c1f0e8281c304d429f859383"
-        },
-        {
-          "filename": "GEHLEE - Closer (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GEHLEE - Closer (Lyrics)_256k.mp3",
-          "title_similarity": 0.3077,
-          "artist_similarity": 0.0,
-          "score": 0.3423,
-          "duration_seconds": 162.307,
-          "sha256": "124b00a72ac3bc107329a3520d5c158352fabd0e7865566575cbbb9a36f82d2e"
-        },
-        {
-          "filename": "UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "title_similarity": 0.2917,
-          "artist_similarity": 0.0,
-          "score": 0.3292,
-          "duration_seconds": 225.048,
-          "sha256": "9963bcaba5f5eaf4d02ad7a19ef0f36a00ec623270d2d4bb76784f5c300c97c8"
-        },
-        {
-          "filename": "RAPROJECT SIX - ALABANG (Official Lyric Visualizer)_256k.mp3",
-          "path": "/storage/emulated/0/Music/RAPROJECT SIX - ALABANG (Official Lyric Visualizer)_256k.mp3",
-          "title_similarity": 0.2424,
-          "artist_similarity": 0.0,
-          "score": 0.2888,
-          "duration_seconds": 276.039,
-          "sha256": "20f47bc412dde22f15abc91b0027b08033614a38f658ebfcc41d587b38096b14"
-        },
-        {
-          "filename": "GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "title_similarity": 0.2264,
-          "artist_similarity": 0.0,
-          "score": 0.2757,
-          "duration_seconds": 194.026,
-          "sha256": "7e5e0b5989980251dead4a66e993d123889fd4f322b4021a5e245d1d8c8624a5"
-        }
-      ],
-      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
-      "match_margin": 0.021
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "global",
       "rank": 2,
       "title": "Flower In A Hurricane",
       "artist": "Justice, Tame Impala, SZA & King Gizzard & The Lizard Wizard",
-      "candidates": [
-        {
-          "filename": "GEHLEE - Closer (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GEHLEE - Closer (Lyrics)_256k.mp3",
-          "title_similarity": 0.3478,
-          "artist_similarity": 0.0,
-          "score": 0.3752,
-          "duration_seconds": 162.307,
-          "sha256": "124b00a72ac3bc107329a3520d5c158352fabd0e7865566575cbbb9a36f82d2e"
-        },
-        {
-          "filename": "Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "path": "/storage/emulated/0/Music/Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "title_similarity": 0.3125,
-          "artist_similarity": 0.0,
-          "score": 0.3462,
-          "duration_seconds": 219.22,
-          "sha256": "393744aa50e01852e0befc7354e5d58b9194557b61dfe167e5b87f3a51299f47"
-        },
-        {
-          "filename": "SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
-          "title_similarity": 0.3077,
-          "artist_similarity": 0.0,
-          "score": 0.3423,
-          "duration_seconds": 273.299,
-          "sha256": "f4bdfa2092d3be6de26b3ef8cda920db553589f426419b9495fe32e7f6e32924"
-        },
-        {
-          "filename": "Stop The Wedding! - Ashe (Lirik)_256k.mp3",
-          "path": "/storage/emulated/0/Music/Stop The Wedding! - Ashe (Lirik)_256k.mp3",
-          "title_similarity": 0.3774,
-          "artist_similarity": 0.1111,
-          "score": 0.3294,
-          "duration_seconds": 198.856,
-          "sha256": "21e1bb0f60c2b299805d267b39745e99cf9bee6044535f47b9a9daaf71b7a5cf"
-        },
-        {
-          "filename": "HELLMERRY - Summer Crush (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/HELLMERRY - Summer Crush (Lyrics)_256k.mp3",
-          "title_similarity": 0.2909,
-          "artist_similarity": 0.0,
-          "score": 0.3285,
-          "duration_seconds": 194.258,
-          "sha256": "8d36d0046c984b6d12ed9342c2169bd70df0cd57c1f0e8281c304d429f859383"
-        }
-      ],
-      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
-      "match_margin": 0.029
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "global",
       "rank": 3,
       "title": "All I Want For Christmas Is You",
       "artist": "Mariah Carey",
-      "candidates": [
-        {
-          "filename": "Na Para Bang - Mariah Deborah (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/Na Para Bang - Mariah Deborah (Lyrics)_256k.mp3",
-          "title_similarity": 0.3714,
-          "artist_similarity": 0.5,
-          "score": 0.3946,
-          "duration_seconds": 228.252,
-          "sha256": "79a641a22bd586d6dc2c1b78961e9b761a5b2e9d5dddd61c8af7e2f7a441d9ea"
-        },
-        {
-          "filename": "HELLMERRY - Summer Crush (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/HELLMERRY - Summer Crush (Lyrics)_256k.mp3",
-          "title_similarity": 0.3385,
-          "artist_similarity": 0.0,
-          "score": 0.3675,
-          "duration_seconds": 194.258,
-          "sha256": "8d36d0046c984b6d12ed9342c2169bd70df0cd57c1f0e8281c304d429f859383"
-        },
-        {
-          "filename": "GEHLEE - Closer (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GEHLEE - Closer (Lyrics)_256k.mp3",
-          "title_similarity": 0.3214,
-          "artist_similarity": 0.0,
-          "score": 0.3536,
-          "duration_seconds": 162.307,
-          "sha256": "124b00a72ac3bc107329a3520d5c158352fabd0e7865566575cbbb9a36f82d2e"
-        },
-        {
-          "filename": "SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
-          "title_similarity": 0.2903,
-          "artist_similarity": 0.0,
-          "score": 0.3281,
-          "duration_seconds": 273.299,
-          "sha256": "f4bdfa2092d3be6de26b3ef8cda920db553589f426419b9495fe32e7f6e32924"
-        },
-        {
-          "filename": "UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "title_similarity": 0.2769,
-          "artist_similarity": 0.0,
-          "score": 0.3171,
-          "duration_seconds": 225.048,
-          "sha256": "9963bcaba5f5eaf4d02ad7a19ef0f36a00ec623270d2d4bb76784f5c300c97c8"
-        }
-      ],
-      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
-      "match_margin": 0.0271
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "global",
       "rank": 4,
       "title": "BbY WOW",
       "artist": "Karol G With Judeline & rusowsky",
-      "candidates": [
-        {
-          "filename": "GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "title_similarity": 0.1739,
-          "artist_similarity": 0.0,
-          "score": 0.2326,
-          "duration_seconds": 194.026,
-          "sha256": "7e5e0b5989980251dead4a66e993d123889fd4f322b4021a5e245d1d8c8624a5"
-        },
-        {
-          "filename": "Na Para Bang - Mariah Deborah (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/Na Para Bang - Mariah Deborah (Lyrics)_256k.mp3",
-          "title_similarity": 0.1739,
-          "artist_similarity": 0.0,
-          "score": 0.2326,
-          "duration_seconds": 228.252,
-          "sha256": "79a641a22bd586d6dc2c1b78961e9b761a5b2e9d5dddd61c8af7e2f7a441d9ea"
-        },
-        {
-          "filename": "SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
-          "title_similarity": 0.1579,
-          "artist_similarity": 0.0,
-          "score": 0.2195,
-          "duration_seconds": 273.299,
-          "sha256": "f4bdfa2092d3be6de26b3ef8cda920db553589f426419b9495fe32e7f6e32924"
-        },
-        {
-          "filename": "UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "title_similarity": 0.1463,
-          "artist_similarity": 0.0,
-          "score": 0.21,
-          "duration_seconds": 225.048,
-          "sha256": "9963bcaba5f5eaf4d02ad7a19ef0f36a00ec623270d2d4bb76784f5c300c97c8"
-        },
-        {
-          "filename": "GEHLEE - Closer (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GEHLEE - Closer (Lyrics)_256k.mp3",
-          "title_similarity": 0.125,
-          "artist_similarity": 0.0,
-          "score": 0.1925,
-          "duration_seconds": 162.307,
-          "sha256": "124b00a72ac3bc107329a3520d5c158352fabd0e7865566575cbbb9a36f82d2e"
-        }
-      ],
-      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
-      "match_margin": 0.0
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "global",
       "rank": 5,
       "title": "Stop The Wedding!",
       "artist": "Ashe",
-      "candidates": [
-        {
-          "filename": "Stop The Wedding! - Ashe (Lirik)_256k.mp3",
-          "path": "/storage/emulated/0/Music/Stop The Wedding! - Ashe (Lirik)_256k.mp3",
-          "title_similarity": 1.0,
-          "artist_similarity": 1.0,
-          "score": 1.0,
-          "duration_seconds": 198.856,
-          "sha256": "21e1bb0f60c2b299805d267b39745e99cf9bee6044535f47b9a9daaf71b7a5cf"
-        },
-        {
-          "filename": "Esremborak - Mahal Magmahal_256k.mp3",
-          "path": "/storage/emulated/0/Music/Esremborak - Mahal Magmahal_256k.mp3",
-          "title_similarity": 0.2609,
-          "artist_similarity": 0.0,
-          "score": 0.3039,
-          "duration_seconds": 295.242,
-          "sha256": "4922052e8681e8edb7403fd5f3ad65cbb9e3ade1670b59c3c654ddf822319cac"
-        },
-        {
-          "filename": "SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
-          "title_similarity": 0.2553,
-          "artist_similarity": 0.0,
-          "score": 0.2994,
-          "duration_seconds": 273.299,
-          "sha256": "f4bdfa2092d3be6de26b3ef8cda920db553589f426419b9495fe32e7f6e32924"
-        },
-        {
-          "filename": "GEHLEE - Closer (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GEHLEE - Closer (Lyrics)_256k.mp3",
-          "title_similarity": 0.2439,
-          "artist_similarity": 0.0,
-          "score": 0.29,
-          "duration_seconds": 162.307,
-          "sha256": "124b00a72ac3bc107329a3520d5c158352fabd0e7865566575cbbb9a36f82d2e"
-        },
-        {
-          "filename": "Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "path": "/storage/emulated/0/Music/Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "title_similarity": 0.2034,
-          "artist_similarity": 0.0,
-          "score": 0.2568,
-          "duration_seconds": 219.22,
-          "sha256": "393744aa50e01852e0befc7354e5d58b9194557b61dfe167e5b87f3a51299f47"
-        }
-      ],
-      "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
-      "selected_file": "/storage/emulated/0/Music/Stop The Wedding! - Ashe (Lirik)_256k.mp3",
-      "match_score": 1.0,
-      "match_margin": 0.6961
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "global",
       "rank": 6,
       "title": "Rockin' Around The Christmas Tree",
       "artist": "Brenda Lee",
-      "candidates": [
-        {
-          "filename": "SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
-          "title_similarity": 0.3492,
-          "artist_similarity": 0.0,
-          "score": 0.3763,
-          "duration_seconds": 273.299,
-          "sha256": "f4bdfa2092d3be6de26b3ef8cda920db553589f426419b9495fe32e7f6e32924"
-        },
-        {
-          "filename": "Na Para Bang - Mariah Deborah (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/Na Para Bang - Mariah Deborah (Lyrics)_256k.mp3",
-          "title_similarity": 0.3099,
-          "artist_similarity": 0.0,
-          "score": 0.3441,
-          "duration_seconds": 228.252,
-          "sha256": "79a641a22bd586d6dc2c1b78961e9b761a5b2e9d5dddd61c8af7e2f7a441d9ea"
-        },
-        {
-          "filename": "RAPROJECT SIX - ALABANG (Official Lyric Visualizer)_256k.mp3",
-          "path": "/storage/emulated/0/Music/RAPROJECT SIX - ALABANG (Official Lyric Visualizer)_256k.mp3",
-          "title_similarity": 0.3095,
-          "artist_similarity": 0.0,
-          "score": 0.3438,
-          "duration_seconds": 276.039,
-          "sha256": "20f47bc412dde22f15abc91b0027b08033614a38f658ebfcc41d587b38096b14"
-        },
-        {
-          "filename": "GEHLEE - Closer (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GEHLEE - Closer (Lyrics)_256k.mp3",
-          "title_similarity": 0.2807,
-          "artist_similarity": 0.0,
-          "score": 0.3202,
-          "duration_seconds": 162.307,
-          "sha256": "124b00a72ac3bc107329a3520d5c158352fabd0e7865566575cbbb9a36f82d2e"
-        },
-        {
-          "filename": "HELLMERRY - Summer Crush (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/HELLMERRY - Summer Crush (Lyrics)_256k.mp3",
-          "title_similarity": 0.2727,
-          "artist_similarity": 0.0,
-          "score": 0.3136,
-          "duration_seconds": 194.258,
-          "sha256": "8d36d0046c984b6d12ed9342c2169bd70df0cd57c1f0e8281c304d429f859383"
-        }
-      ],
-      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
-      "match_margin": 0.0322
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "global",
       "rank": 7,
       "title": "Housewife",
       "artist": "Tate McRae",
-      "candidates": [
-        {
-          "filename": "GEHLEE - Closer (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GEHLEE - Closer (Lyrics)_256k.mp3",
-          "title_similarity": 0.2941,
-          "artist_similarity": 0.0,
-          "score": 0.3312,
-          "duration_seconds": 162.307,
-          "sha256": "124b00a72ac3bc107329a3520d5c158352fabd0e7865566575cbbb9a36f82d2e"
-        },
-        {
-          "filename": "Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "path": "/storage/emulated/0/Music/Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "title_similarity": 0.2308,
-          "artist_similarity": 0.0,
-          "score": 0.2792,
-          "duration_seconds": 219.22,
-          "sha256": "393744aa50e01852e0befc7354e5d58b9194557b61dfe167e5b87f3a51299f47"
-        },
-        {
-          "filename": "HELLMERRY - Summer Crush (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/HELLMERRY - Summer Crush (Lyrics)_256k.mp3",
-          "title_similarity": 0.186,
-          "artist_similarity": 0.0,
-          "score": 0.2426,
-          "duration_seconds": 194.258,
-          "sha256": "8d36d0046c984b6d12ed9342c2169bd70df0cd57c1f0e8281c304d429f859383"
-        },
-        {
-          "filename": "SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
-          "title_similarity": 0.15,
-          "artist_similarity": 0.0,
-          "score": 0.213,
-          "duration_seconds": 273.299,
-          "sha256": "f4bdfa2092d3be6de26b3ef8cda920db553589f426419b9495fe32e7f6e32924"
-        },
-        {
-          "filename": "UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "title_similarity": 0.1395,
-          "artist_similarity": 0.0,
-          "score": 0.2044,
-          "duration_seconds": 225.048,
-          "sha256": "9963bcaba5f5eaf4d02ad7a19ef0f36a00ec623270d2d4bb76784f5c300c97c8"
-        }
-      ],
-      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
-      "match_margin": 0.052
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "global",
       "rank": 8,
       "title": "Jingle Bell Rock",
       "artist": "Bobby Helms",
-      "candidates": [
-        {
-          "filename": "GEHLEE - Closer (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GEHLEE - Closer (Lyrics)_256k.mp3",
-          "title_similarity": 0.3902,
-          "artist_similarity": 0.0,
-          "score": 0.41,
-          "duration_seconds": 162.307,
-          "sha256": "124b00a72ac3bc107329a3520d5c158352fabd0e7865566575cbbb9a36f82d2e"
-        },
-        {
-          "filename": "UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "title_similarity": 0.36,
-          "artist_similarity": 0.0,
-          "score": 0.3852,
-          "duration_seconds": 225.048,
-          "sha256": "9963bcaba5f5eaf4d02ad7a19ef0f36a00ec623270d2d4bb76784f5c300c97c8"
-        },
-        {
-          "filename": "Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "path": "/storage/emulated/0/Music/Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "title_similarity": 0.3051,
-          "artist_similarity": 0.0,
-          "score": 0.3402,
-          "duration_seconds": 219.22,
-          "sha256": "393744aa50e01852e0befc7354e5d58b9194557b61dfe167e5b87f3a51299f47"
-        },
-        {
-          "filename": "SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
-          "title_similarity": 0.2979,
-          "artist_similarity": 0.0,
-          "score": 0.3343,
-          "duration_seconds": 273.299,
-          "sha256": "f4bdfa2092d3be6de26b3ef8cda920db553589f426419b9495fe32e7f6e32924"
-        },
-        {
-          "filename": "RAPROJECT SIX - ALABANG (Official Lyric Visualizer)_256k.mp3",
-          "path": "/storage/emulated/0/Music/RAPROJECT SIX - ALABANG (Official Lyric Visualizer)_256k.mp3",
-          "title_similarity": 0.2941,
-          "artist_similarity": 0.0,
-          "score": 0.3312,
-          "duration_seconds": 276.039,
-          "sha256": "20f47bc412dde22f15abc91b0027b08033614a38f658ebfcc41d587b38096b14"
-        }
-      ],
-      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
-      "match_margin": 0.0248
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "global",
       "rank": 9,
       "title": "Santa Tell Me",
       "artist": "Ariana Grande",
-      "candidates": [
-        {
-          "filename": "SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
-          "title_similarity": 0.3182,
-          "artist_similarity": 0.0,
-          "score": 0.3509,
-          "duration_seconds": 273.299,
-          "sha256": "f4bdfa2092d3be6de26b3ef8cda920db553589f426419b9495fe32e7f6e32924"
-        },
-        {
-          "filename": "Esremborak - Mahal Magmahal_256k.mp3",
-          "path": "/storage/emulated/0/Music/Esremborak - Mahal Magmahal_256k.mp3",
-          "title_similarity": 0.2791,
-          "artist_similarity": 0.0,
-          "score": 0.3188,
-          "duration_seconds": 295.242,
-          "sha256": "4922052e8681e8edb7403fd5f3ad65cbb9e3ade1670b59c3c654ddf822319cac"
-        },
-        {
-          "filename": "GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "title_similarity": 0.2308,
-          "artist_similarity": 0.0,
-          "score": 0.2792,
-          "duration_seconds": 194.026,
-          "sha256": "7e5e0b5989980251dead4a66e993d123889fd4f322b4021a5e245d1d8c8624a5"
-        },
-        {
-          "filename": "RAPROJECT SIX - ALABANG (Official Lyric Visualizer)_256k.mp3",
-          "path": "/storage/emulated/0/Music/RAPROJECT SIX - ALABANG (Official Lyric Visualizer)_256k.mp3",
-          "title_similarity": 0.2154,
-          "artist_similarity": 0.0,
-          "score": 0.2666,
-          "duration_seconds": 276.039,
-          "sha256": "20f47bc412dde22f15abc91b0027b08033614a38f658ebfcc41d587b38096b14"
-        },
-        {
-          "filename": "HELLMERRY - Summer Crush (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/HELLMERRY - Summer Crush (Lyrics)_256k.mp3",
-          "title_similarity": 0.2128,
-          "artist_similarity": 0.0,
-          "score": 0.2645,
-          "duration_seconds": 194.258,
-          "sha256": "8d36d0046c984b6d12ed9342c2169bd70df0cd57c1f0e8281c304d429f859383"
-        }
-      ],
-      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
-      "match_margin": 0.0321
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "global",
       "rank": 10,
       "title": "Babydoll",
       "artist": "Jamie Miller",
-      "candidates": [
-        {
-          "filename": "SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
-          "title_similarity": 0.2564,
-          "artist_similarity": 0.0,
-          "score": 0.3003,
-          "duration_seconds": 273.299,
-          "sha256": "f4bdfa2092d3be6de26b3ef8cda920db553589f426419b9495fe32e7f6e32924"
-        },
-        {
-          "filename": "GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "title_similarity": 0.2128,
-          "artist_similarity": 0.0,
-          "score": 0.2645,
-          "duration_seconds": 194.026,
-          "sha256": "7e5e0b5989980251dead4a66e993d123889fd4f322b4021a5e245d1d8c8624a5"
-        },
-        {
-          "filename": "Esremborak - Mahal Magmahal_256k.mp3",
-          "path": "/storage/emulated/0/Music/Esremborak - Mahal Magmahal_256k.mp3",
-          "title_similarity": 0.2105,
-          "artist_similarity": 0.0,
-          "score": 0.2626,
-          "duration_seconds": 295.242,
-          "sha256": "4922052e8681e8edb7403fd5f3ad65cbb9e3ade1670b59c3c654ddf822319cac"
-        },
-        {
-          "filename": "Na Para Bang - Mariah Deborah (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/Na Para Bang - Mariah Deborah (Lyrics)_256k.mp3",
-          "title_similarity": 0.1702,
-          "artist_similarity": 0.0,
-          "score": 0.2296,
-          "duration_seconds": 228.252,
-          "sha256": "79a641a22bd586d6dc2c1b78961e9b761a5b2e9d5dddd61c8af7e2f7a441d9ea"
-        },
-        {
-          "filename": "UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "title_similarity": 0.1429,
-          "artist_similarity": 0.0,
-          "score": 0.2071,
-          "duration_seconds": 225.048,
-          "sha256": "9963bcaba5f5eaf4d02ad7a19ef0f36a00ec623270d2d4bb76784f5c300c97c8"
-        }
-      ],
-      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
-      "match_margin": 0.0358
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 1,
       "title": "ako ang bagyo",
       "artist": "SHEAN",
-      "candidates": [
-        {
-          "filename": "SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
-          "title_similarity": 1.0,
-          "artist_similarity": 1.0,
-          "score": 1.0,
-          "duration_seconds": 273.299,
-          "sha256": "f4bdfa2092d3be6de26b3ef8cda920db553589f426419b9495fe32e7f6e32924"
-        },
-        {
-          "filename": "Na Para Bang - Mariah Deborah (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/Na Para Bang - Mariah Deborah (Lyrics)_256k.mp3",
-          "title_similarity": 0.3462,
-          "artist_similarity": 0.0,
-          "score": 0.3738,
-          "duration_seconds": 228.252,
-          "sha256": "79a641a22bd586d6dc2c1b78961e9b761a5b2e9d5dddd61c8af7e2f7a441d9ea"
-        },
-        {
-          "filename": "Esremborak - Mahal Magmahal_256k.mp3",
-          "path": "/storage/emulated/0/Music/Esremborak - Mahal Magmahal_256k.mp3",
-          "title_similarity": 0.3256,
-          "artist_similarity": 0.0,
-          "score": 0.357,
-          "duration_seconds": 295.242,
-          "sha256": "4922052e8681e8edb7403fd5f3ad65cbb9e3ade1670b59c3c654ddf822319cac"
-        },
-        {
-          "filename": "RAPROJECT SIX - ALABANG (Official Lyric Visualizer)_256k.mp3",
-          "path": "/storage/emulated/0/Music/RAPROJECT SIX - ALABANG (Official Lyric Visualizer)_256k.mp3",
-          "title_similarity": 0.2769,
-          "artist_similarity": 0.0,
-          "score": 0.3171,
-          "duration_seconds": 276.039,
-          "sha256": "20f47bc412dde22f15abc91b0027b08033614a38f658ebfcc41d587b38096b14"
-        },
-        {
-          "filename": "GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "title_similarity": 0.2692,
-          "artist_similarity": 0.0,
-          "score": 0.3108,
-          "duration_seconds": 194.026,
-          "sha256": "7e5e0b5989980251dead4a66e993d123889fd4f322b4021a5e245d1d8c8624a5"
-        }
-      ],
-      "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
-      "selected_file": "/storage/emulated/0/Music/SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
-      "match_score": 1.0,
-      "match_margin": 0.6262
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 2,
       "title": "Na Para Bang",
       "artist": "Mariah Deborah",
-      "candidates": [
-        {
-          "filename": "Na Para Bang - Mariah Deborah (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/Na Para Bang - Mariah Deborah (Lyrics)_256k.mp3",
-          "title_similarity": 1.0,
-          "artist_similarity": 1.0,
-          "score": 1.0,
-          "duration_seconds": 228.252,
-          "sha256": "79a641a22bd586d6dc2c1b78961e9b761a5b2e9d5dddd61c8af7e2f7a441d9ea"
-        },
-        {
-          "filename": "Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "path": "/storage/emulated/0/Music/Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "title_similarity": 0.2545,
-          "artist_similarity": 0.0,
-          "score": 0.2987,
-          "duration_seconds": 219.22,
-          "sha256": "393744aa50e01852e0befc7354e5d58b9194557b61dfe167e5b87f3a51299f47"
-        },
-        {
-          "filename": "Esremborak - Mahal Magmahal_256k.mp3",
-          "path": "/storage/emulated/0/Music/Esremborak - Mahal Magmahal_256k.mp3",
-          "title_similarity": 0.2381,
-          "artist_similarity": 0.0,
-          "score": 0.2852,
-          "duration_seconds": 295.242,
-          "sha256": "4922052e8681e8edb7403fd5f3ad65cbb9e3ade1670b59c3c654ddf822319cac"
-        },
-        {
-          "filename": "GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "title_similarity": 0.2353,
-          "artist_similarity": 0.0,
-          "score": 0.2829,
-          "duration_seconds": 194.026,
-          "sha256": "7e5e0b5989980251dead4a66e993d123889fd4f322b4021a5e245d1d8c8624a5"
-        },
-        {
-          "filename": "RAPROJECT SIX - ALABANG (Official Lyric Visualizer)_256k.mp3",
-          "path": "/storage/emulated/0/Music/RAPROJECT SIX - ALABANG (Official Lyric Visualizer)_256k.mp3",
-          "title_similarity": 0.2188,
-          "artist_similarity": 0.0,
-          "score": 0.2694,
-          "duration_seconds": 276.039,
-          "sha256": "20f47bc412dde22f15abc91b0027b08033614a38f658ebfcc41d587b38096b14"
-        }
-      ],
-      "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
-      "selected_file": "/storage/emulated/0/Music/Na Para Bang - Mariah Deborah (Lyrics)_256k.mp3",
-      "match_score": 1.0,
-      "match_margin": 0.7013
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 3,
       "title": "Baby 123",
       "artist": "RAPROJECT SIX & MADAM SAUCE",
-      "candidates": [
-        {
-          "filename": "GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "title_similarity": 1.0,
-          "artist_similarity": 0.0,
-          "score": 0.91,
-          "duration_seconds": 194.026,
-          "sha256": "7e5e0b5989980251dead4a66e993d123889fd4f322b4021a5e245d1d8c8624a5"
-        },
-        {
-          "filename": "UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "title_similarity": 0.2381,
-          "artist_similarity": 0.0,
-          "score": 0.2852,
-          "duration_seconds": 225.048,
-          "sha256": "9963bcaba5f5eaf4d02ad7a19ef0f36a00ec623270d2d4bb76784f5c300c97c8"
-        },
-        {
-          "filename": "Esremborak - Mahal Magmahal_256k.mp3",
-          "path": "/storage/emulated/0/Music/Esremborak - Mahal Magmahal_256k.mp3",
-          "title_similarity": 0.2105,
-          "artist_similarity": 0.0,
-          "score": 0.2626,
-          "duration_seconds": 295.242,
-          "sha256": "4922052e8681e8edb7403fd5f3ad65cbb9e3ade1670b59c3c654ddf822319cac"
-        },
-        {
-          "filename": "GEHLEE - Closer (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GEHLEE - Closer (Lyrics)_256k.mp3",
-          "title_similarity": 0.1818,
-          "artist_similarity": 0.0,
-          "score": 0.2391,
-          "duration_seconds": 162.307,
-          "sha256": "124b00a72ac3bc107329a3520d5c158352fabd0e7865566575cbbb9a36f82d2e"
-        },
-        {
-          "filename": "RAPROJECT SIX - ALABANG (Official Lyric Visualizer)_256k.mp3",
-          "path": "/storage/emulated/0/Music/RAPROJECT SIX - ALABANG (Official Lyric Visualizer)_256k.mp3",
-          "title_similarity": 0.1667,
-          "artist_similarity": 0.5,
-          "score": 0.2267,
-          "duration_seconds": 276.039,
-          "sha256": "20f47bc412dde22f15abc91b0027b08033614a38f658ebfcc41d587b38096b14"
-        }
-      ],
-      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
-      "match_margin": 0.6248
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 4,
       "title": "Stop The Wedding!",
       "artist": "Ashe",
-      "candidates": [
-        {
-          "filename": "Esremborak - Mahal Magmahal_256k.mp3",
-          "path": "/storage/emulated/0/Music/Esremborak - Mahal Magmahal_256k.mp3",
-          "title_similarity": 0.2609,
-          "artist_similarity": 0.0,
-          "score": 0.3039,
-          "duration_seconds": 295.242,
-          "sha256": "4922052e8681e8edb7403fd5f3ad65cbb9e3ade1670b59c3c654ddf822319cac"
-        },
-        {
-          "filename": "GEHLEE - Closer (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GEHLEE - Closer (Lyrics)_256k.mp3",
-          "title_similarity": 0.2439,
-          "artist_similarity": 0.0,
-          "score": 0.29,
-          "duration_seconds": 162.307,
-          "sha256": "124b00a72ac3bc107329a3520d5c158352fabd0e7865566575cbbb9a36f82d2e"
-        },
-        {
-          "filename": "Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "path": "/storage/emulated/0/Music/Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "title_similarity": 0.2034,
-          "artist_similarity": 0.0,
-          "score": 0.2568,
-          "duration_seconds": 219.22,
-          "sha256": "393744aa50e01852e0befc7354e5d58b9194557b61dfe167e5b87f3a51299f47"
-        },
-        {
-          "filename": "HELLMERRY - Summer Crush (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/HELLMERRY - Summer Crush (Lyrics)_256k.mp3",
-          "title_similarity": 0.2,
-          "artist_similarity": 0.0,
-          "score": 0.254,
-          "duration_seconds": 194.258,
-          "sha256": "8d36d0046c984b6d12ed9342c2169bd70df0cd57c1f0e8281c304d429f859383"
-        },
-        {
-          "filename": "UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "title_similarity": 0.2,
-          "artist_similarity": 0.0,
-          "score": 0.254,
-          "duration_seconds": 225.048,
-          "sha256": "9963bcaba5f5eaf4d02ad7a19ef0f36a00ec623270d2d4bb76784f5c300c97c8"
-        }
-      ],
-      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
-      "match_margin": 0.0139
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 5,
       "title": "Closer",
       "artist": "GEHLEE",
-      "candidates": [
-        {
-          "filename": "GEHLEE - Closer (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GEHLEE - Closer (Lyrics)_256k.mp3",
-          "title_similarity": 1.0,
-          "artist_similarity": 1.0,
-          "score": 1.0,
-          "duration_seconds": 162.307,
-          "sha256": "124b00a72ac3bc107329a3520d5c158352fabd0e7865566575cbbb9a36f82d2e"
-        },
-        {
-          "filename": "UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "title_similarity": 0.25,
-          "artist_similarity": 0.0,
-          "score": 0.295,
-          "duration_seconds": 225.048,
-          "sha256": "9963bcaba5f5eaf4d02ad7a19ef0f36a00ec623270d2d4bb76784f5c300c97c8"
-        },
-        {
-          "filename": "RAPROJECT SIX - ALABANG (Official Lyric Visualizer)_256k.mp3",
-          "path": "/storage/emulated/0/Music/RAPROJECT SIX - ALABANG (Official Lyric Visualizer)_256k.mp3",
-          "title_similarity": 0.2069,
-          "artist_similarity": 0.0,
-          "score": 0.2597,
-          "duration_seconds": 276.039,
-          "sha256": "20f47bc412dde22f15abc91b0027b08033614a38f658ebfcc41d587b38096b14"
-        },
-        {
-          "filename": "Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "path": "/storage/emulated/0/Music/Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "title_similarity": 0.2041,
-          "artist_similarity": 0.0,
-          "score": 0.2573,
-          "duration_seconds": 219.22,
-          "sha256": "393744aa50e01852e0befc7354e5d58b9194557b61dfe167e5b87f3a51299f47"
-        },
-        {
-          "filename": "HELLMERRY - Summer Crush (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/HELLMERRY - Summer Crush (Lyrics)_256k.mp3",
-          "title_similarity": 0.15,
-          "artist_similarity": 0.0,
-          "score": 0.213,
-          "duration_seconds": 194.258,
-          "sha256": "8d36d0046c984b6d12ed9342c2169bd70df0cd57c1f0e8281c304d429f859383"
-        }
-      ],
-      "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
-      "selected_file": "/storage/emulated/0/Music/GEHLEE - Closer (Lyrics)_256k.mp3",
-      "match_score": 1.0,
-      "match_margin": 0.705
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 6,
       "title": "Alabang",
       "artist": "RAPROJECT SIX",
-      "candidates": [
-        {
-          "filename": "RAPROJECT SIX - ALABANG (Official Lyric Visualizer)_256k.mp3",
-          "path": "/storage/emulated/0/Music/RAPROJECT SIX - ALABANG (Official Lyric Visualizer)_256k.mp3",
-          "title_similarity": 1.0,
-          "artist_similarity": 1.0,
-          "score": 1.0,
-          "duration_seconds": 276.039,
-          "sha256": "20f47bc412dde22f15abc91b0027b08033614a38f658ebfcc41d587b38096b14"
-        },
-        {
-          "filename": "Esremborak - Mahal Magmahal_256k.mp3",
-          "path": "/storage/emulated/0/Music/Esremborak - Mahal Magmahal_256k.mp3",
-          "title_similarity": 0.2162,
-          "artist_similarity": 0.0,
-          "score": 0.2673,
-          "duration_seconds": 295.242,
-          "sha256": "4922052e8681e8edb7403fd5f3ad65cbb9e3ade1670b59c3c654ddf822319cac"
-        },
-        {
-          "filename": "GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "title_similarity": 0.1304,
-          "artist_similarity": 0.0,
-          "score": 0.197,
-          "duration_seconds": 194.026,
-          "sha256": "7e5e0b5989980251dead4a66e993d123889fd4f322b4021a5e245d1d8c8624a5"
-        },
-        {
-          "filename": "Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "path": "/storage/emulated/0/Music/Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "title_similarity": 0.12,
-          "artist_similarity": 0.0,
-          "score": 0.1884,
-          "duration_seconds": 219.22,
-          "sha256": "393744aa50e01852e0befc7354e5d58b9194557b61dfe167e5b87f3a51299f47"
-        },
-        {
-          "filename": "UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "title_similarity": 0.0976,
-          "artist_similarity": 0.0,
-          "score": 0.17,
-          "duration_seconds": 225.048,
-          "sha256": "9963bcaba5f5eaf4d02ad7a19ef0f36a00ec623270d2d4bb76784f5c300c97c8"
-        }
-      ],
-      "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
-      "selected_file": "/storage/emulated/0/Music/RAPROJECT SIX - ALABANG (Official Lyric Visualizer)_256k.mp3",
-      "match_score": 1.0,
-      "match_margin": 0.7327
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 7,
       "title": "Summer Crush",
       "artist": "HELLMERRY",
-      "candidates": [
-        {
-          "filename": "HELLMERRY - Summer Crush (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/HELLMERRY - Summer Crush (Lyrics)_256k.mp3",
-          "title_similarity": 1.0,
-          "artist_similarity": 1.0,
-          "score": 1.0,
-          "duration_seconds": 194.258,
-          "sha256": "8d36d0046c984b6d12ed9342c2169bd70df0cd57c1f0e8281c304d429f859383"
-        },
-        {
-          "filename": "Esremborak - Mahal Magmahal_256k.mp3",
-          "path": "/storage/emulated/0/Music/Esremborak - Mahal Magmahal_256k.mp3",
-          "title_similarity": 0.2381,
-          "artist_similarity": 0.0,
-          "score": 0.2852,
-          "duration_seconds": 295.242,
-          "sha256": "4922052e8681e8edb7403fd5f3ad65cbb9e3ade1670b59c3c654ddf822319cac"
-        },
-        {
-          "filename": "UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "title_similarity": 0.2174,
-          "artist_similarity": 0.0,
-          "score": 0.2683,
-          "duration_seconds": 225.048,
-          "sha256": "9963bcaba5f5eaf4d02ad7a19ef0f36a00ec623270d2d4bb76784f5c300c97c8"
-        },
-        {
-          "filename": "GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "title_similarity": 0.1961,
-          "artist_similarity": 0.0,
-          "score": 0.2508,
-          "duration_seconds": 194.026,
-          "sha256": "7e5e0b5989980251dead4a66e993d123889fd4f322b4021a5e245d1d8c8624a5"
-        },
-        {
-          "filename": "Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "path": "/storage/emulated/0/Music/Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "title_similarity": 0.1818,
-          "artist_similarity": 0.0,
-          "score": 0.2391,
-          "duration_seconds": 219.22,
-          "sha256": "393744aa50e01852e0befc7354e5d58b9194557b61dfe167e5b87f3a51299f47"
-        }
-      ],
-      "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
-      "selected_file": "/storage/emulated/0/Music/HELLMERRY - Summer Crush (Lyrics)_256k.mp3",
-      "match_score": 1.0,
-      "match_margin": 0.7148
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 8,
       "title": "Buenos Dias",
       "artist": "Uncle Dags & Fern.",
-      "candidates": [
-        {
-          "filename": "UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "title_similarity": 1.0,
-          "artist_similarity": 0.6667,
-          "score": 0.94,
-          "duration_seconds": 225.048,
-          "sha256": "9963bcaba5f5eaf4d02ad7a19ef0f36a00ec623270d2d4bb76784f5c300c97c8"
-        },
-        {
-          "filename": "Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "path": "/storage/emulated/0/Music/Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "title_similarity": 0.2593,
-          "artist_similarity": 0.6667,
-          "score": 0.3326,
-          "duration_seconds": 219.22,
-          "sha256": "393744aa50e01852e0befc7354e5d58b9194557b61dfe167e5b87f3a51299f47"
-        },
-        {
-          "filename": "Esremborak - Mahal Magmahal_256k.mp3",
-          "path": "/storage/emulated/0/Music/Esremborak - Mahal Magmahal_256k.mp3",
-          "title_similarity": 0.1951,
-          "artist_similarity": 0.0,
-          "score": 0.25,
-          "duration_seconds": 295.242,
-          "sha256": "4922052e8681e8edb7403fd5f3ad65cbb9e3ade1670b59c3c654ddf822319cac"
-        },
-        {
-          "filename": "GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "title_similarity": 0.12,
-          "artist_similarity": 0.0,
-          "score": 0.1884,
-          "duration_seconds": 194.026,
-          "sha256": "7e5e0b5989980251dead4a66e993d123889fd4f322b4021a5e245d1d8c8624a5"
-        }
-      ],
-      "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
-      "selected_file": "/storage/emulated/0/Music/UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-      "match_score": 0.94,
-      "match_margin": 0.6074
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 9,
       "title": "Mahal Magmahal",
       "artist": "Esremborak",
-      "candidates": [
-        {
-          "filename": "Esremborak - Mahal Magmahal_256k.mp3",
-          "path": "/storage/emulated/0/Music/Esremborak - Mahal Magmahal_256k.mp3",
-          "title_similarity": 1.0,
-          "artist_similarity": 1.0,
-          "score": 1.0,
-          "duration_seconds": 295.242,
-          "sha256": "4922052e8681e8edb7403fd5f3ad65cbb9e3ade1670b59c3c654ddf822319cac"
-        },
-        {
-          "filename": "GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "title_similarity": 0.2642,
-          "artist_similarity": 0.0,
-          "score": 0.3066,
-          "duration_seconds": 194.026,
-          "sha256": "7e5e0b5989980251dead4a66e993d123889fd4f322b4021a5e245d1d8c8624a5"
-        },
-        {
-          "filename": "Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "path": "/storage/emulated/0/Music/Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "title_similarity": 0.2105,
-          "artist_similarity": 0.0,
-          "score": 0.2626,
-          "duration_seconds": 219.22,
-          "sha256": "393744aa50e01852e0befc7354e5d58b9194557b61dfe167e5b87f3a51299f47"
-        }
-      ],
-      "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
-      "selected_file": "/storage/emulated/0/Music/Esremborak - Mahal Magmahal_256k.mp3",
-      "match_score": 1.0,
-      "match_margin": 0.6934
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 10,
       "title": "Weng Weng",
       "artist": "Uncle Dags & Gaspari",
-      "candidates": [
-        {
-          "filename": "Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "path": "/storage/emulated/0/Music/Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "title_similarity": 1.0,
-          "artist_similarity": 0.6667,
-          "score": 0.94,
-          "duration_seconds": 219.22,
-          "sha256": "393744aa50e01852e0befc7354e5d58b9194557b61dfe167e5b87f3a51299f47"
-        },
-        {
-          "filename": "GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "title_similarity": 0.0833,
-          "artist_similarity": 0.0,
-          "score": 0.1583,
-          "duration_seconds": 194.026,
-          "sha256": "7e5e0b5989980251dead4a66e993d123889fd4f322b4021a5e245d1d8c8624a5"
-        }
-      ],
-      "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
-      "selected_file": "/storage/emulated/0/Music/Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-      "match_score": 0.94,
-      "match_margin": 0.7817
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     }
   ],
-  "verified": [
-    {
-      "territory": "global",
-      "rank": 5,
-      "title": "Stop The Wedding!",
-      "artist": "Ashe",
-      "candidates": [
-        {
-          "filename": "Stop The Wedding! - Ashe (Lirik)_256k.mp3",
-          "path": "/storage/emulated/0/Music/Stop The Wedding! - Ashe (Lirik)_256k.mp3",
-          "title_similarity": 1.0,
-          "artist_similarity": 1.0,
-          "score": 1.0,
-          "duration_seconds": 198.856,
-          "sha256": "21e1bb0f60c2b299805d267b39745e99cf9bee6044535f47b9a9daaf71b7a5cf"
-        },
-        {
-          "filename": "Esremborak - Mahal Magmahal_256k.mp3",
-          "path": "/storage/emulated/0/Music/Esremborak - Mahal Magmahal_256k.mp3",
-          "title_similarity": 0.2609,
-          "artist_similarity": 0.0,
-          "score": 0.3039,
-          "duration_seconds": 295.242,
-          "sha256": "4922052e8681e8edb7403fd5f3ad65cbb9e3ade1670b59c3c654ddf822319cac"
-        },
-        {
-          "filename": "SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
-          "title_similarity": 0.2553,
-          "artist_similarity": 0.0,
-          "score": 0.2994,
-          "duration_seconds": 273.299,
-          "sha256": "f4bdfa2092d3be6de26b3ef8cda920db553589f426419b9495fe32e7f6e32924"
-        },
-        {
-          "filename": "GEHLEE - Closer (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GEHLEE - Closer (Lyrics)_256k.mp3",
-          "title_similarity": 0.2439,
-          "artist_similarity": 0.0,
-          "score": 0.29,
-          "duration_seconds": 162.307,
-          "sha256": "124b00a72ac3bc107329a3520d5c158352fabd0e7865566575cbbb9a36f82d2e"
-        },
-        {
-          "filename": "Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "path": "/storage/emulated/0/Music/Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "title_similarity": 0.2034,
-          "artist_similarity": 0.0,
-          "score": 0.2568,
-          "duration_seconds": 219.22,
-          "sha256": "393744aa50e01852e0befc7354e5d58b9194557b61dfe167e5b87f3a51299f47"
-        }
-      ],
-      "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
-      "selected_file": "/storage/emulated/0/Music/Stop The Wedding! - Ashe (Lirik)_256k.mp3",
-      "match_score": 1.0,
-      "match_margin": 0.6961
-    },
-    {
-      "territory": "philippines",
-      "rank": 1,
-      "title": "ako ang bagyo",
-      "artist": "SHEAN",
-      "candidates": [
-        {
-          "filename": "SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
-          "title_similarity": 1.0,
-          "artist_similarity": 1.0,
-          "score": 1.0,
-          "duration_seconds": 273.299,
-          "sha256": "f4bdfa2092d3be6de26b3ef8cda920db553589f426419b9495fe32e7f6e32924"
-        },
-        {
-          "filename": "Na Para Bang - Mariah Deborah (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/Na Para Bang - Mariah Deborah (Lyrics)_256k.mp3",
-          "title_similarity": 0.3462,
-          "artist_similarity": 0.0,
-          "score": 0.3738,
-          "duration_seconds": 228.252,
-          "sha256": "79a641a22bd586d6dc2c1b78961e9b761a5b2e9d5dddd61c8af7e2f7a441d9ea"
-        },
-        {
-          "filename": "Esremborak - Mahal Magmahal_256k.mp3",
-          "path": "/storage/emulated/0/Music/Esremborak - Mahal Magmahal_256k.mp3",
-          "title_similarity": 0.3256,
-          "artist_similarity": 0.0,
-          "score": 0.357,
-          "duration_seconds": 295.242,
-          "sha256": "4922052e8681e8edb7403fd5f3ad65cbb9e3ade1670b59c3c654ddf822319cac"
-        },
-        {
-          "filename": "RAPROJECT SIX - ALABANG (Official Lyric Visualizer)_256k.mp3",
-          "path": "/storage/emulated/0/Music/RAPROJECT SIX - ALABANG (Official Lyric Visualizer)_256k.mp3",
-          "title_similarity": 0.2769,
-          "artist_similarity": 0.0,
-          "score": 0.3171,
-          "duration_seconds": 276.039,
-          "sha256": "20f47bc412dde22f15abc91b0027b08033614a38f658ebfcc41d587b38096b14"
-        },
-        {
-          "filename": "GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "title_similarity": 0.2692,
-          "artist_similarity": 0.0,
-          "score": 0.3108,
-          "duration_seconds": 194.026,
-          "sha256": "7e5e0b5989980251dead4a66e993d123889fd4f322b4021a5e245d1d8c8624a5"
-        }
-      ],
-      "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
-      "selected_file": "/storage/emulated/0/Music/SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
-      "match_score": 1.0,
-      "match_margin": 0.6262
-    },
-    {
-      "territory": "philippines",
-      "rank": 2,
-      "title": "Na Para Bang",
-      "artist": "Mariah Deborah",
-      "candidates": [
-        {
-          "filename": "Na Para Bang - Mariah Deborah (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/Na Para Bang - Mariah Deborah (Lyrics)_256k.mp3",
-          "title_similarity": 1.0,
-          "artist_similarity": 1.0,
-          "score": 1.0,
-          "duration_seconds": 228.252,
-          "sha256": "79a641a22bd586d6dc2c1b78961e9b761a5b2e9d5dddd61c8af7e2f7a441d9ea"
-        },
-        {
-          "filename": "Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "path": "/storage/emulated/0/Music/Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "title_similarity": 0.2545,
-          "artist_similarity": 0.0,
-          "score": 0.2987,
-          "duration_seconds": 219.22,
-          "sha256": "393744aa50e01852e0befc7354e5d58b9194557b61dfe167e5b87f3a51299f47"
-        },
-        {
-          "filename": "Esremborak - Mahal Magmahal_256k.mp3",
-          "path": "/storage/emulated/0/Music/Esremborak - Mahal Magmahal_256k.mp3",
-          "title_similarity": 0.2381,
-          "artist_similarity": 0.0,
-          "score": 0.2852,
-          "duration_seconds": 295.242,
-          "sha256": "4922052e8681e8edb7403fd5f3ad65cbb9e3ade1670b59c3c654ddf822319cac"
-        },
-        {
-          "filename": "GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "title_similarity": 0.2353,
-          "artist_similarity": 0.0,
-          "score": 0.2829,
-          "duration_seconds": 194.026,
-          "sha256": "7e5e0b5989980251dead4a66e993d123889fd4f322b4021a5e245d1d8c8624a5"
-        },
-        {
-          "filename": "RAPROJECT SIX - ALABANG (Official Lyric Visualizer)_256k.mp3",
-          "path": "/storage/emulated/0/Music/RAPROJECT SIX - ALABANG (Official Lyric Visualizer)_256k.mp3",
-          "title_similarity": 0.2188,
-          "artist_similarity": 0.0,
-          "score": 0.2694,
-          "duration_seconds": 276.039,
-          "sha256": "20f47bc412dde22f15abc91b0027b08033614a38f658ebfcc41d587b38096b14"
-        }
-      ],
-      "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
-      "selected_file": "/storage/emulated/0/Music/Na Para Bang - Mariah Deborah (Lyrics)_256k.mp3",
-      "match_score": 1.0,
-      "match_margin": 0.7013
-    },
-    {
-      "territory": "philippines",
-      "rank": 5,
-      "title": "Closer",
-      "artist": "GEHLEE",
-      "candidates": [
-        {
-          "filename": "GEHLEE - Closer (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GEHLEE - Closer (Lyrics)_256k.mp3",
-          "title_similarity": 1.0,
-          "artist_similarity": 1.0,
-          "score": 1.0,
-          "duration_seconds": 162.307,
-          "sha256": "124b00a72ac3bc107329a3520d5c158352fabd0e7865566575cbbb9a36f82d2e"
-        },
-        {
-          "filename": "UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "title_similarity": 0.25,
-          "artist_similarity": 0.0,
-          "score": 0.295,
-          "duration_seconds": 225.048,
-          "sha256": "9963bcaba5f5eaf4d02ad7a19ef0f36a00ec623270d2d4bb76784f5c300c97c8"
-        },
-        {
-          "filename": "RAPROJECT SIX - ALABANG (Official Lyric Visualizer)_256k.mp3",
-          "path": "/storage/emulated/0/Music/RAPROJECT SIX - ALABANG (Official Lyric Visualizer)_256k.mp3",
-          "title_similarity": 0.2069,
-          "artist_similarity": 0.0,
-          "score": 0.2597,
-          "duration_seconds": 276.039,
-          "sha256": "20f47bc412dde22f15abc91b0027b08033614a38f658ebfcc41d587b38096b14"
-        },
-        {
-          "filename": "Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "path": "/storage/emulated/0/Music/Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "title_similarity": 0.2041,
-          "artist_similarity": 0.0,
-          "score": 0.2573,
-          "duration_seconds": 219.22,
-          "sha256": "393744aa50e01852e0befc7354e5d58b9194557b61dfe167e5b87f3a51299f47"
-        },
-        {
-          "filename": "HELLMERRY - Summer Crush (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/HELLMERRY - Summer Crush (Lyrics)_256k.mp3",
-          "title_similarity": 0.15,
-          "artist_similarity": 0.0,
-          "score": 0.213,
-          "duration_seconds": 194.258,
-          "sha256": "8d36d0046c984b6d12ed9342c2169bd70df0cd57c1f0e8281c304d429f859383"
-        }
-      ],
-      "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
-      "selected_file": "/storage/emulated/0/Music/GEHLEE - Closer (Lyrics)_256k.mp3",
-      "match_score": 1.0,
-      "match_margin": 0.705
-    },
-    {
-      "territory": "philippines",
-      "rank": 6,
-      "title": "Alabang",
-      "artist": "RAPROJECT SIX",
-      "candidates": [
-        {
-          "filename": "RAPROJECT SIX - ALABANG (Official Lyric Visualizer)_256k.mp3",
-          "path": "/storage/emulated/0/Music/RAPROJECT SIX - ALABANG (Official Lyric Visualizer)_256k.mp3",
-          "title_similarity": 1.0,
-          "artist_similarity": 1.0,
-          "score": 1.0,
-          "duration_seconds": 276.039,
-          "sha256": "20f47bc412dde22f15abc91b0027b08033614a38f658ebfcc41d587b38096b14"
-        },
-        {
-          "filename": "Esremborak - Mahal Magmahal_256k.mp3",
-          "path": "/storage/emulated/0/Music/Esremborak - Mahal Magmahal_256k.mp3",
-          "title_similarity": 0.2162,
-          "artist_similarity": 0.0,
-          "score": 0.2673,
-          "duration_seconds": 295.242,
-          "sha256": "4922052e8681e8edb7403fd5f3ad65cbb9e3ade1670b59c3c654ddf822319cac"
-        },
-        {
-          "filename": "GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "title_similarity": 0.1304,
-          "artist_similarity": 0.0,
-          "score": 0.197,
-          "duration_seconds": 194.026,
-          "sha256": "7e5e0b5989980251dead4a66e993d123889fd4f322b4021a5e245d1d8c8624a5"
-        },
-        {
-          "filename": "Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "path": "/storage/emulated/0/Music/Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "title_similarity": 0.12,
-          "artist_similarity": 0.0,
-          "score": 0.1884,
-          "duration_seconds": 219.22,
-          "sha256": "393744aa50e01852e0befc7354e5d58b9194557b61dfe167e5b87f3a51299f47"
-        },
-        {
-          "filename": "UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "title_similarity": 0.0976,
-          "artist_similarity": 0.0,
-          "score": 0.17,
-          "duration_seconds": 225.048,
-          "sha256": "9963bcaba5f5eaf4d02ad7a19ef0f36a00ec623270d2d4bb76784f5c300c97c8"
-        }
-      ],
-      "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
-      "selected_file": "/storage/emulated/0/Music/RAPROJECT SIX - ALABANG (Official Lyric Visualizer)_256k.mp3",
-      "match_score": 1.0,
-      "match_margin": 0.7327
-    },
-    {
-      "territory": "philippines",
-      "rank": 7,
-      "title": "Summer Crush",
-      "artist": "HELLMERRY",
-      "candidates": [
-        {
-          "filename": "HELLMERRY - Summer Crush (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/HELLMERRY - Summer Crush (Lyrics)_256k.mp3",
-          "title_similarity": 1.0,
-          "artist_similarity": 1.0,
-          "score": 1.0,
-          "duration_seconds": 194.258,
-          "sha256": "8d36d0046c984b6d12ed9342c2169bd70df0cd57c1f0e8281c304d429f859383"
-        },
-        {
-          "filename": "Esremborak - Mahal Magmahal_256k.mp3",
-          "path": "/storage/emulated/0/Music/Esremborak - Mahal Magmahal_256k.mp3",
-          "title_similarity": 0.2381,
-          "artist_similarity": 0.0,
-          "score": 0.2852,
-          "duration_seconds": 295.242,
-          "sha256": "4922052e8681e8edb7403fd5f3ad65cbb9e3ade1670b59c3c654ddf822319cac"
-        },
-        {
-          "filename": "UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "title_similarity": 0.2174,
-          "artist_similarity": 0.0,
-          "score": 0.2683,
-          "duration_seconds": 225.048,
-          "sha256": "9963bcaba5f5eaf4d02ad7a19ef0f36a00ec623270d2d4bb76784f5c300c97c8"
-        },
-        {
-          "filename": "GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "title_similarity": 0.1961,
-          "artist_similarity": 0.0,
-          "score": 0.2508,
-          "duration_seconds": 194.026,
-          "sha256": "7e5e0b5989980251dead4a66e993d123889fd4f322b4021a5e245d1d8c8624a5"
-        },
-        {
-          "filename": "Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "path": "/storage/emulated/0/Music/Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "title_similarity": 0.1818,
-          "artist_similarity": 0.0,
-          "score": 0.2391,
-          "duration_seconds": 219.22,
-          "sha256": "393744aa50e01852e0befc7354e5d58b9194557b61dfe167e5b87f3a51299f47"
-        }
-      ],
-      "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
-      "selected_file": "/storage/emulated/0/Music/HELLMERRY - Summer Crush (Lyrics)_256k.mp3",
-      "match_score": 1.0,
-      "match_margin": 0.7148
-    },
-    {
-      "territory": "philippines",
-      "rank": 8,
-      "title": "Buenos Dias",
-      "artist": "Uncle Dags & Fern.",
-      "candidates": [
-        {
-          "filename": "UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "title_similarity": 1.0,
-          "artist_similarity": 0.6667,
-          "score": 0.94,
-          "duration_seconds": 225.048,
-          "sha256": "9963bcaba5f5eaf4d02ad7a19ef0f36a00ec623270d2d4bb76784f5c300c97c8"
-        },
-        {
-          "filename": "Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "path": "/storage/emulated/0/Music/Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "title_similarity": 0.2593,
-          "artist_similarity": 0.6667,
-          "score": 0.3326,
-          "duration_seconds": 219.22,
-          "sha256": "393744aa50e01852e0befc7354e5d58b9194557b61dfe167e5b87f3a51299f47"
-        },
-        {
-          "filename": "Esremborak - Mahal Magmahal_256k.mp3",
-          "path": "/storage/emulated/0/Music/Esremborak - Mahal Magmahal_256k.mp3",
-          "title_similarity": 0.1951,
-          "artist_similarity": 0.0,
-          "score": 0.25,
-          "duration_seconds": 295.242,
-          "sha256": "4922052e8681e8edb7403fd5f3ad65cbb9e3ade1670b59c3c654ddf822319cac"
-        },
-        {
-          "filename": "GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "title_similarity": 0.12,
-          "artist_similarity": 0.0,
-          "score": 0.1884,
-          "duration_seconds": 194.026,
-          "sha256": "7e5e0b5989980251dead4a66e993d123889fd4f322b4021a5e245d1d8c8624a5"
-        }
-      ],
-      "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
-      "selected_file": "/storage/emulated/0/Music/UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-      "match_score": 0.94,
-      "match_margin": 0.6074
-    },
-    {
-      "territory": "philippines",
-      "rank": 9,
-      "title": "Mahal Magmahal",
-      "artist": "Esremborak",
-      "candidates": [
-        {
-          "filename": "Esremborak - Mahal Magmahal_256k.mp3",
-          "path": "/storage/emulated/0/Music/Esremborak - Mahal Magmahal_256k.mp3",
-          "title_similarity": 1.0,
-          "artist_similarity": 1.0,
-          "score": 1.0,
-          "duration_seconds": 295.242,
-          "sha256": "4922052e8681e8edb7403fd5f3ad65cbb9e3ade1670b59c3c654ddf822319cac"
-        },
-        {
-          "filename": "GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "title_similarity": 0.2642,
-          "artist_similarity": 0.0,
-          "score": 0.3066,
-          "duration_seconds": 194.026,
-          "sha256": "7e5e0b5989980251dead4a66e993d123889fd4f322b4021a5e245d1d8c8624a5"
-        },
-        {
-          "filename": "Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "path": "/storage/emulated/0/Music/Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "title_similarity": 0.2105,
-          "artist_similarity": 0.0,
-          "score": 0.2626,
-          "duration_seconds": 219.22,
-          "sha256": "393744aa50e01852e0befc7354e5d58b9194557b61dfe167e5b87f3a51299f47"
-        }
-      ],
-      "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
-      "selected_file": "/storage/emulated/0/Music/Esremborak - Mahal Magmahal_256k.mp3",
-      "match_score": 1.0,
-      "match_margin": 0.6934
-    },
-    {
-      "territory": "philippines",
-      "rank": 10,
-      "title": "Weng Weng",
-      "artist": "Uncle Dags & Gaspari",
-      "candidates": [
-        {
-          "filename": "Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "path": "/storage/emulated/0/Music/Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "title_similarity": 1.0,
-          "artist_similarity": 0.6667,
-          "score": 0.94,
-          "duration_seconds": 219.22,
-          "sha256": "393744aa50e01852e0befc7354e5d58b9194557b61dfe167e5b87f3a51299f47"
-        },
-        {
-          "filename": "GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "title_similarity": 0.0833,
-          "artist_similarity": 0.0,
-          "score": 0.1583,
-          "duration_seconds": 194.026,
-          "sha256": "7e5e0b5989980251dead4a66e993d123889fd4f322b4021a5e245d1d8c8624a5"
-        }
-      ],
-      "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
-      "selected_file": "/storage/emulated/0/Music/Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-      "match_score": 0.94,
-      "match_margin": 0.7817
-    }
-  ],
-  "missing": [],
-  "review_required": [
+  "verified": [],
+  "missing": [
     {
       "territory": "global",
       "rank": 1,
       "title": "Last Christmas",
       "artist": "Wham!",
-      "candidates": [
-        {
-          "filename": "HELLMERRY - Summer Crush (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/HELLMERRY - Summer Crush (Lyrics)_256k.mp3",
-          "title_similarity": 0.3333,
-          "artist_similarity": 0.0,
-          "score": 0.3633,
-          "duration_seconds": 194.258,
-          "sha256": "8d36d0046c984b6d12ed9342c2169bd70df0cd57c1f0e8281c304d429f859383"
-        },
-        {
-          "filename": "GEHLEE - Closer (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GEHLEE - Closer (Lyrics)_256k.mp3",
-          "title_similarity": 0.3077,
-          "artist_similarity": 0.0,
-          "score": 0.3423,
-          "duration_seconds": 162.307,
-          "sha256": "124b00a72ac3bc107329a3520d5c158352fabd0e7865566575cbbb9a36f82d2e"
-        },
-        {
-          "filename": "UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "title_similarity": 0.2917,
-          "artist_similarity": 0.0,
-          "score": 0.3292,
-          "duration_seconds": 225.048,
-          "sha256": "9963bcaba5f5eaf4d02ad7a19ef0f36a00ec623270d2d4bb76784f5c300c97c8"
-        },
-        {
-          "filename": "RAPROJECT SIX - ALABANG (Official Lyric Visualizer)_256k.mp3",
-          "path": "/storage/emulated/0/Music/RAPROJECT SIX - ALABANG (Official Lyric Visualizer)_256k.mp3",
-          "title_similarity": 0.2424,
-          "artist_similarity": 0.0,
-          "score": 0.2888,
-          "duration_seconds": 276.039,
-          "sha256": "20f47bc412dde22f15abc91b0027b08033614a38f658ebfcc41d587b38096b14"
-        },
-        {
-          "filename": "GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "title_similarity": 0.2264,
-          "artist_similarity": 0.0,
-          "score": 0.2757,
-          "duration_seconds": 194.026,
-          "sha256": "7e5e0b5989980251dead4a66e993d123889fd4f322b4021a5e245d1d8c8624a5"
-        }
-      ],
-      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
-      "match_margin": 0.021
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "global",
       "rank": 2,
       "title": "Flower In A Hurricane",
       "artist": "Justice, Tame Impala, SZA & King Gizzard & The Lizard Wizard",
-      "candidates": [
-        {
-          "filename": "GEHLEE - Closer (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GEHLEE - Closer (Lyrics)_256k.mp3",
-          "title_similarity": 0.3478,
-          "artist_similarity": 0.0,
-          "score": 0.3752,
-          "duration_seconds": 162.307,
-          "sha256": "124b00a72ac3bc107329a3520d5c158352fabd0e7865566575cbbb9a36f82d2e"
-        },
-        {
-          "filename": "Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "path": "/storage/emulated/0/Music/Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "title_similarity": 0.3125,
-          "artist_similarity": 0.0,
-          "score": 0.3462,
-          "duration_seconds": 219.22,
-          "sha256": "393744aa50e01852e0befc7354e5d58b9194557b61dfe167e5b87f3a51299f47"
-        },
-        {
-          "filename": "SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
-          "title_similarity": 0.3077,
-          "artist_similarity": 0.0,
-          "score": 0.3423,
-          "duration_seconds": 273.299,
-          "sha256": "f4bdfa2092d3be6de26b3ef8cda920db553589f426419b9495fe32e7f6e32924"
-        },
-        {
-          "filename": "Stop The Wedding! - Ashe (Lirik)_256k.mp3",
-          "path": "/storage/emulated/0/Music/Stop The Wedding! - Ashe (Lirik)_256k.mp3",
-          "title_similarity": 0.3774,
-          "artist_similarity": 0.1111,
-          "score": 0.3294,
-          "duration_seconds": 198.856,
-          "sha256": "21e1bb0f60c2b299805d267b39745e99cf9bee6044535f47b9a9daaf71b7a5cf"
-        },
-        {
-          "filename": "HELLMERRY - Summer Crush (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/HELLMERRY - Summer Crush (Lyrics)_256k.mp3",
-          "title_similarity": 0.2909,
-          "artist_similarity": 0.0,
-          "score": 0.3285,
-          "duration_seconds": 194.258,
-          "sha256": "8d36d0046c984b6d12ed9342c2169bd70df0cd57c1f0e8281c304d429f859383"
-        }
-      ],
-      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
-      "match_margin": 0.029
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "global",
       "rank": 3,
       "title": "All I Want For Christmas Is You",
       "artist": "Mariah Carey",
-      "candidates": [
-        {
-          "filename": "Na Para Bang - Mariah Deborah (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/Na Para Bang - Mariah Deborah (Lyrics)_256k.mp3",
-          "title_similarity": 0.3714,
-          "artist_similarity": 0.5,
-          "score": 0.3946,
-          "duration_seconds": 228.252,
-          "sha256": "79a641a22bd586d6dc2c1b78961e9b761a5b2e9d5dddd61c8af7e2f7a441d9ea"
-        },
-        {
-          "filename": "HELLMERRY - Summer Crush (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/HELLMERRY - Summer Crush (Lyrics)_256k.mp3",
-          "title_similarity": 0.3385,
-          "artist_similarity": 0.0,
-          "score": 0.3675,
-          "duration_seconds": 194.258,
-          "sha256": "8d36d0046c984b6d12ed9342c2169bd70df0cd57c1f0e8281c304d429f859383"
-        },
-        {
-          "filename": "GEHLEE - Closer (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GEHLEE - Closer (Lyrics)_256k.mp3",
-          "title_similarity": 0.3214,
-          "artist_similarity": 0.0,
-          "score": 0.3536,
-          "duration_seconds": 162.307,
-          "sha256": "124b00a72ac3bc107329a3520d5c158352fabd0e7865566575cbbb9a36f82d2e"
-        },
-        {
-          "filename": "SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
-          "title_similarity": 0.2903,
-          "artist_similarity": 0.0,
-          "score": 0.3281,
-          "duration_seconds": 273.299,
-          "sha256": "f4bdfa2092d3be6de26b3ef8cda920db553589f426419b9495fe32e7f6e32924"
-        },
-        {
-          "filename": "UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "title_similarity": 0.2769,
-          "artist_similarity": 0.0,
-          "score": 0.3171,
-          "duration_seconds": 225.048,
-          "sha256": "9963bcaba5f5eaf4d02ad7a19ef0f36a00ec623270d2d4bb76784f5c300c97c8"
-        }
-      ],
-      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
-      "match_margin": 0.0271
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "global",
       "rank": 4,
       "title": "BbY WOW",
       "artist": "Karol G With Judeline & rusowsky",
-      "candidates": [
-        {
-          "filename": "GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "title_similarity": 0.1739,
-          "artist_similarity": 0.0,
-          "score": 0.2326,
-          "duration_seconds": 194.026,
-          "sha256": "7e5e0b5989980251dead4a66e993d123889fd4f322b4021a5e245d1d8c8624a5"
-        },
-        {
-          "filename": "Na Para Bang - Mariah Deborah (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/Na Para Bang - Mariah Deborah (Lyrics)_256k.mp3",
-          "title_similarity": 0.1739,
-          "artist_similarity": 0.0,
-          "score": 0.2326,
-          "duration_seconds": 228.252,
-          "sha256": "79a641a22bd586d6dc2c1b78961e9b761a5b2e9d5dddd61c8af7e2f7a441d9ea"
-        },
-        {
-          "filename": "SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
-          "title_similarity": 0.1579,
-          "artist_similarity": 0.0,
-          "score": 0.2195,
-          "duration_seconds": 273.299,
-          "sha256": "f4bdfa2092d3be6de26b3ef8cda920db553589f426419b9495fe32e7f6e32924"
-        },
-        {
-          "filename": "UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "title_similarity": 0.1463,
-          "artist_similarity": 0.0,
-          "score": 0.21,
-          "duration_seconds": 225.048,
-          "sha256": "9963bcaba5f5eaf4d02ad7a19ef0f36a00ec623270d2d4bb76784f5c300c97c8"
-        },
-        {
-          "filename": "GEHLEE - Closer (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GEHLEE - Closer (Lyrics)_256k.mp3",
-          "title_similarity": 0.125,
-          "artist_similarity": 0.0,
-          "score": 0.1925,
-          "duration_seconds": 162.307,
-          "sha256": "124b00a72ac3bc107329a3520d5c158352fabd0e7865566575cbbb9a36f82d2e"
-        }
-      ],
-      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
-      "match_margin": 0.0
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+    },
+    {
+      "territory": "global",
+      "rank": 5,
+      "title": "Stop The Wedding!",
+      "artist": "Ashe",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "global",
       "rank": 6,
       "title": "Rockin' Around The Christmas Tree",
       "artist": "Brenda Lee",
-      "candidates": [
-        {
-          "filename": "SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
-          "title_similarity": 0.3492,
-          "artist_similarity": 0.0,
-          "score": 0.3763,
-          "duration_seconds": 273.299,
-          "sha256": "f4bdfa2092d3be6de26b3ef8cda920db553589f426419b9495fe32e7f6e32924"
-        },
-        {
-          "filename": "Na Para Bang - Mariah Deborah (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/Na Para Bang - Mariah Deborah (Lyrics)_256k.mp3",
-          "title_similarity": 0.3099,
-          "artist_similarity": 0.0,
-          "score": 0.3441,
-          "duration_seconds": 228.252,
-          "sha256": "79a641a22bd586d6dc2c1b78961e9b761a5b2e9d5dddd61c8af7e2f7a441d9ea"
-        },
-        {
-          "filename": "RAPROJECT SIX - ALABANG (Official Lyric Visualizer)_256k.mp3",
-          "path": "/storage/emulated/0/Music/RAPROJECT SIX - ALABANG (Official Lyric Visualizer)_256k.mp3",
-          "title_similarity": 0.3095,
-          "artist_similarity": 0.0,
-          "score": 0.3438,
-          "duration_seconds": 276.039,
-          "sha256": "20f47bc412dde22f15abc91b0027b08033614a38f658ebfcc41d587b38096b14"
-        },
-        {
-          "filename": "GEHLEE - Closer (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GEHLEE - Closer (Lyrics)_256k.mp3",
-          "title_similarity": 0.2807,
-          "artist_similarity": 0.0,
-          "score": 0.3202,
-          "duration_seconds": 162.307,
-          "sha256": "124b00a72ac3bc107329a3520d5c158352fabd0e7865566575cbbb9a36f82d2e"
-        },
-        {
-          "filename": "HELLMERRY - Summer Crush (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/HELLMERRY - Summer Crush (Lyrics)_256k.mp3",
-          "title_similarity": 0.2727,
-          "artist_similarity": 0.0,
-          "score": 0.3136,
-          "duration_seconds": 194.258,
-          "sha256": "8d36d0046c984b6d12ed9342c2169bd70df0cd57c1f0e8281c304d429f859383"
-        }
-      ],
-      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
-      "match_margin": 0.0322
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "global",
       "rank": 7,
       "title": "Housewife",
       "artist": "Tate McRae",
-      "candidates": [
-        {
-          "filename": "GEHLEE - Closer (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GEHLEE - Closer (Lyrics)_256k.mp3",
-          "title_similarity": 0.2941,
-          "artist_similarity": 0.0,
-          "score": 0.3312,
-          "duration_seconds": 162.307,
-          "sha256": "124b00a72ac3bc107329a3520d5c158352fabd0e7865566575cbbb9a36f82d2e"
-        },
-        {
-          "filename": "Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "path": "/storage/emulated/0/Music/Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "title_similarity": 0.2308,
-          "artist_similarity": 0.0,
-          "score": 0.2792,
-          "duration_seconds": 219.22,
-          "sha256": "393744aa50e01852e0befc7354e5d58b9194557b61dfe167e5b87f3a51299f47"
-        },
-        {
-          "filename": "HELLMERRY - Summer Crush (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/HELLMERRY - Summer Crush (Lyrics)_256k.mp3",
-          "title_similarity": 0.186,
-          "artist_similarity": 0.0,
-          "score": 0.2426,
-          "duration_seconds": 194.258,
-          "sha256": "8d36d0046c984b6d12ed9342c2169bd70df0cd57c1f0e8281c304d429f859383"
-        },
-        {
-          "filename": "SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
-          "title_similarity": 0.15,
-          "artist_similarity": 0.0,
-          "score": 0.213,
-          "duration_seconds": 273.299,
-          "sha256": "f4bdfa2092d3be6de26b3ef8cda920db553589f426419b9495fe32e7f6e32924"
-        },
-        {
-          "filename": "UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "title_similarity": 0.1395,
-          "artist_similarity": 0.0,
-          "score": 0.2044,
-          "duration_seconds": 225.048,
-          "sha256": "9963bcaba5f5eaf4d02ad7a19ef0f36a00ec623270d2d4bb76784f5c300c97c8"
-        }
-      ],
-      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
-      "match_margin": 0.052
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "global",
       "rank": 8,
       "title": "Jingle Bell Rock",
       "artist": "Bobby Helms",
-      "candidates": [
-        {
-          "filename": "GEHLEE - Closer (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GEHLEE - Closer (Lyrics)_256k.mp3",
-          "title_similarity": 0.3902,
-          "artist_similarity": 0.0,
-          "score": 0.41,
-          "duration_seconds": 162.307,
-          "sha256": "124b00a72ac3bc107329a3520d5c158352fabd0e7865566575cbbb9a36f82d2e"
-        },
-        {
-          "filename": "UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "title_similarity": 0.36,
-          "artist_similarity": 0.0,
-          "score": 0.3852,
-          "duration_seconds": 225.048,
-          "sha256": "9963bcaba5f5eaf4d02ad7a19ef0f36a00ec623270d2d4bb76784f5c300c97c8"
-        },
-        {
-          "filename": "Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "path": "/storage/emulated/0/Music/Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "title_similarity": 0.3051,
-          "artist_similarity": 0.0,
-          "score": 0.3402,
-          "duration_seconds": 219.22,
-          "sha256": "393744aa50e01852e0befc7354e5d58b9194557b61dfe167e5b87f3a51299f47"
-        },
-        {
-          "filename": "SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
-          "title_similarity": 0.2979,
-          "artist_similarity": 0.0,
-          "score": 0.3343,
-          "duration_seconds": 273.299,
-          "sha256": "f4bdfa2092d3be6de26b3ef8cda920db553589f426419b9495fe32e7f6e32924"
-        },
-        {
-          "filename": "RAPROJECT SIX - ALABANG (Official Lyric Visualizer)_256k.mp3",
-          "path": "/storage/emulated/0/Music/RAPROJECT SIX - ALABANG (Official Lyric Visualizer)_256k.mp3",
-          "title_similarity": 0.2941,
-          "artist_similarity": 0.0,
-          "score": 0.3312,
-          "duration_seconds": 276.039,
-          "sha256": "20f47bc412dde22f15abc91b0027b08033614a38f658ebfcc41d587b38096b14"
-        }
-      ],
-      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
-      "match_margin": 0.0248
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "global",
       "rank": 9,
       "title": "Santa Tell Me",
       "artist": "Ariana Grande",
-      "candidates": [
-        {
-          "filename": "SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
-          "title_similarity": 0.3182,
-          "artist_similarity": 0.0,
-          "score": 0.3509,
-          "duration_seconds": 273.299,
-          "sha256": "f4bdfa2092d3be6de26b3ef8cda920db553589f426419b9495fe32e7f6e32924"
-        },
-        {
-          "filename": "Esremborak - Mahal Magmahal_256k.mp3",
-          "path": "/storage/emulated/0/Music/Esremborak - Mahal Magmahal_256k.mp3",
-          "title_similarity": 0.2791,
-          "artist_similarity": 0.0,
-          "score": 0.3188,
-          "duration_seconds": 295.242,
-          "sha256": "4922052e8681e8edb7403fd5f3ad65cbb9e3ade1670b59c3c654ddf822319cac"
-        },
-        {
-          "filename": "GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "title_similarity": 0.2308,
-          "artist_similarity": 0.0,
-          "score": 0.2792,
-          "duration_seconds": 194.026,
-          "sha256": "7e5e0b5989980251dead4a66e993d123889fd4f322b4021a5e245d1d8c8624a5"
-        },
-        {
-          "filename": "RAPROJECT SIX - ALABANG (Official Lyric Visualizer)_256k.mp3",
-          "path": "/storage/emulated/0/Music/RAPROJECT SIX - ALABANG (Official Lyric Visualizer)_256k.mp3",
-          "title_similarity": 0.2154,
-          "artist_similarity": 0.0,
-          "score": 0.2666,
-          "duration_seconds": 276.039,
-          "sha256": "20f47bc412dde22f15abc91b0027b08033614a38f658ebfcc41d587b38096b14"
-        },
-        {
-          "filename": "HELLMERRY - Summer Crush (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/HELLMERRY - Summer Crush (Lyrics)_256k.mp3",
-          "title_similarity": 0.2128,
-          "artist_similarity": 0.0,
-          "score": 0.2645,
-          "duration_seconds": 194.258,
-          "sha256": "8d36d0046c984b6d12ed9342c2169bd70df0cd57c1f0e8281c304d429f859383"
-        }
-      ],
-      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
-      "match_margin": 0.0321
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "global",
       "rank": 10,
       "title": "Babydoll",
       "artist": "Jamie Miller",
-      "candidates": [
-        {
-          "filename": "SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
-          "title_similarity": 0.2564,
-          "artist_similarity": 0.0,
-          "score": 0.3003,
-          "duration_seconds": 273.299,
-          "sha256": "f4bdfa2092d3be6de26b3ef8cda920db553589f426419b9495fe32e7f6e32924"
-        },
-        {
-          "filename": "GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "title_similarity": 0.2128,
-          "artist_similarity": 0.0,
-          "score": 0.2645,
-          "duration_seconds": 194.026,
-          "sha256": "7e5e0b5989980251dead4a66e993d123889fd4f322b4021a5e245d1d8c8624a5"
-        },
-        {
-          "filename": "Esremborak - Mahal Magmahal_256k.mp3",
-          "path": "/storage/emulated/0/Music/Esremborak - Mahal Magmahal_256k.mp3",
-          "title_similarity": 0.2105,
-          "artist_similarity": 0.0,
-          "score": 0.2626,
-          "duration_seconds": 295.242,
-          "sha256": "4922052e8681e8edb7403fd5f3ad65cbb9e3ade1670b59c3c654ddf822319cac"
-        },
-        {
-          "filename": "Na Para Bang - Mariah Deborah (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/Na Para Bang - Mariah Deborah (Lyrics)_256k.mp3",
-          "title_similarity": 0.1702,
-          "artist_similarity": 0.0,
-          "score": 0.2296,
-          "duration_seconds": 228.252,
-          "sha256": "79a641a22bd586d6dc2c1b78961e9b761a5b2e9d5dddd61c8af7e2f7a441d9ea"
-        },
-        {
-          "filename": "UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "title_similarity": 0.1429,
-          "artist_similarity": 0.0,
-          "score": 0.2071,
-          "duration_seconds": 225.048,
-          "sha256": "9963bcaba5f5eaf4d02ad7a19ef0f36a00ec623270d2d4bb76784f5c300c97c8"
-        }
-      ],
-      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
-      "match_margin": 0.0358
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+    },
+    {
+      "territory": "philippines",
+      "rank": 1,
+      "title": "ako ang bagyo",
+      "artist": "SHEAN",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+    },
+    {
+      "territory": "philippines",
+      "rank": 2,
+      "title": "Na Para Bang",
+      "artist": "Mariah Deborah",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 3,
       "title": "Baby 123",
       "artist": "RAPROJECT SIX & MADAM SAUCE",
-      "candidates": [
-        {
-          "filename": "GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
-          "title_similarity": 1.0,
-          "artist_similarity": 0.0,
-          "score": 0.91,
-          "duration_seconds": 194.026,
-          "sha256": "7e5e0b5989980251dead4a66e993d123889fd4f322b4021a5e245d1d8c8624a5"
-        },
-        {
-          "filename": "UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "title_similarity": 0.2381,
-          "artist_similarity": 0.0,
-          "score": 0.2852,
-          "duration_seconds": 225.048,
-          "sha256": "9963bcaba5f5eaf4d02ad7a19ef0f36a00ec623270d2d4bb76784f5c300c97c8"
-        },
-        {
-          "filename": "Esremborak - Mahal Magmahal_256k.mp3",
-          "path": "/storage/emulated/0/Music/Esremborak - Mahal Magmahal_256k.mp3",
-          "title_similarity": 0.2105,
-          "artist_similarity": 0.0,
-          "score": 0.2626,
-          "duration_seconds": 295.242,
-          "sha256": "4922052e8681e8edb7403fd5f3ad65cbb9e3ade1670b59c3c654ddf822319cac"
-        },
-        {
-          "filename": "GEHLEE - Closer (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GEHLEE - Closer (Lyrics)_256k.mp3",
-          "title_similarity": 0.1818,
-          "artist_similarity": 0.0,
-          "score": 0.2391,
-          "duration_seconds": 162.307,
-          "sha256": "124b00a72ac3bc107329a3520d5c158352fabd0e7865566575cbbb9a36f82d2e"
-        },
-        {
-          "filename": "RAPROJECT SIX - ALABANG (Official Lyric Visualizer)_256k.mp3",
-          "path": "/storage/emulated/0/Music/RAPROJECT SIX - ALABANG (Official Lyric Visualizer)_256k.mp3",
-          "title_similarity": 0.1667,
-          "artist_similarity": 0.5,
-          "score": 0.2267,
-          "duration_seconds": 276.039,
-          "sha256": "20f47bc412dde22f15abc91b0027b08033614a38f658ebfcc41d587b38096b14"
-        }
-      ],
-      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
-      "match_margin": 0.6248
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 4,
       "title": "Stop The Wedding!",
       "artist": "Ashe",
-      "candidates": [
-        {
-          "filename": "Esremborak - Mahal Magmahal_256k.mp3",
-          "path": "/storage/emulated/0/Music/Esremborak - Mahal Magmahal_256k.mp3",
-          "title_similarity": 0.2609,
-          "artist_similarity": 0.0,
-          "score": 0.3039,
-          "duration_seconds": 295.242,
-          "sha256": "4922052e8681e8edb7403fd5f3ad65cbb9e3ade1670b59c3c654ddf822319cac"
-        },
-        {
-          "filename": "GEHLEE - Closer (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/GEHLEE - Closer (Lyrics)_256k.mp3",
-          "title_similarity": 0.2439,
-          "artist_similarity": 0.0,
-          "score": 0.29,
-          "duration_seconds": 162.307,
-          "sha256": "124b00a72ac3bc107329a3520d5c158352fabd0e7865566575cbbb9a36f82d2e"
-        },
-        {
-          "filename": "Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "path": "/storage/emulated/0/Music/Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
-          "title_similarity": 0.2034,
-          "artist_similarity": 0.0,
-          "score": 0.2568,
-          "duration_seconds": 219.22,
-          "sha256": "393744aa50e01852e0befc7354e5d58b9194557b61dfe167e5b87f3a51299f47"
-        },
-        {
-          "filename": "HELLMERRY - Summer Crush (Lyrics)_256k.mp3",
-          "path": "/storage/emulated/0/Music/HELLMERRY - Summer Crush (Lyrics)_256k.mp3",
-          "title_similarity": 0.2,
-          "artist_similarity": 0.0,
-          "score": 0.254,
-          "duration_seconds": 194.258,
-          "sha256": "8d36d0046c984b6d12ed9342c2169bd70df0cd57c1f0e8281c304d429f859383"
-        },
-        {
-          "filename": "UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "path": "/storage/emulated/0/Music/UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
-          "title_similarity": 0.2,
-          "artist_similarity": 0.0,
-          "score": 0.254,
-          "duration_seconds": 225.048,
-          "sha256": "9963bcaba5f5eaf4d02ad7a19ef0f36a00ec623270d2d4bb76784f5c300c97c8"
-        }
-      ],
-      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
-      "match_margin": 0.0139
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+    },
+    {
+      "territory": "philippines",
+      "rank": 5,
+      "title": "Closer",
+      "artist": "GEHLEE",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+    },
+    {
+      "territory": "philippines",
+      "rank": 6,
+      "title": "Alabang",
+      "artist": "RAPROJECT SIX",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+    },
+    {
+      "territory": "philippines",
+      "rank": 7,
+      "title": "Summer Crush",
+      "artist": "HELLMERRY",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+    },
+    {
+      "territory": "philippines",
+      "rank": 8,
+      "title": "Buenos Dias",
+      "artist": "Uncle Dags & Fern.",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+    },
+    {
+      "territory": "philippines",
+      "rank": 9,
+      "title": "Mahal Magmahal",
+      "artist": "Esremborak",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+    },
+    {
+      "territory": "philippines",
+      "rank": 10,
+      "title": "Weng Weng",
+      "artist": "Uncle Dags & Gaspari",
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     }
   ],
+  "review_required": [],
   "errors": [],
   "network_search_performed": false,
   "download_performed": false,
