@@ -59,7 +59,6 @@ class AionBrain:
             or os.environ.get("AION_GEMINI_MODEL", "").strip()
             or "gemini-3.5-flash-lite"
         )
-        # Normalize accidental 'models/' prefix if passed
         if resolved_model.startswith("models/"):
             resolved_model = resolved_model.split("models/", 1)[1]
 
