@@ -68,7 +68,8 @@ def assess(entry, releases, uploads):
     # actually grants each listed use. Legacy per-right records remain supported.
     source_use = entry.get("source_use") if isinstance(entry.get("source_use"), dict) else rights.get("source_use")
     required_scopes = {"master", "composition", "lyrics"}
-    covered_scopes = set(source_use.get("covers", [])) if isinstance(source_use, dict) else set()
+    covered_values = source_use.get("covers", []) if isinstance(source_use, dict) else []
+    covered_scopes = set(covered_values) if isinstance(covered_values, list) else set()
     if source_use and required_scopes.issubset(covered_scopes):
         source_use_ok = permission_ok(source_use, territory)
     else:
