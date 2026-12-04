@@ -37,8 +37,8 @@ def probe(path: Path) -> tuple[float, dict]:
     if len(streams) != 1 or streams[0].get("codec_name") != "mp3":
         raise ValueError("FFprobe must confirm exactly one MP3 audio stream")
     duration = float(data.get("format", {}).get("duration") or 0)
-    if not 150 <= duration <= 600:
-        raise ValueError(f"Not a full-track MP3: {duration:.3f}s")
+    if not 120 <= duration <= 600:
+        raise ValueError(f"Track is shorter than the 120-second full-track minimum: {duration:.3f}s")
     return duration, {"codec": streams[0]["codec_name"], "bytes": path.stat().st_size}
 
 def api_call(audio: Path, entry: dict, duration: float) -> tuple[dict, dict]:
