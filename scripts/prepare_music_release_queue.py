@@ -80,8 +80,20 @@ def prepare(candidates_path=CANDIDATES, queue_path=QUEUE, report_path=REPORT):
                 )
                 # Queue preparation never grants release authorization. A prior
                 # approval may be preserved for exact-hash revalidation only.
+                preserved_approval = release.get("agent_approval")
+                complete_approval_structure = (
+                    isinstance(preserved_approval, dict)
+                    and preserved_approval.get("schema_version") == 2
+                    and preserved_approval.get("status") == "approved"
+                    and isinstance(preserved_approval.get("approvals"), dict)
+                    and all(
+                        isinstance(preserved_approval["approvals"].get(role), dict)
+                        and preserved_approval["approvals"][role].get("status") == "approved"
+                        for role in REQUIRED_REVIEWERS
+                    )
+                )
                 release["release_authorized"] = bool(
-                    prior_authorized and isinstance(release.get("agent_approval"), dict)
+                    prior_authorized and complete_approval_structure
                 )
                 release.update({
                     "privacy_status": "public",
