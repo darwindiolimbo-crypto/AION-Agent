@@ -78,6 +78,12 @@ def validate_gemini_prompt(entry: dict) -> tuple[str, Path, dict]:
     generated_at = str(evidence.get("generated_at", "")).strip()
     if not model or not generated_at:
         raise ValueError("Gemini prompt evidence must include model and generated_at.")
+    try:
+        parsed_time = datetime.fromisoformat(generated_at.replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise ValueError("Gemini prompt evidence generated_at must be an ISO 8601 timestamp.") from exc
+    if parsed_time.tzinfo is None:
+        raise ValueError("Gemini prompt evidence generated_at must include a timezone.")
     return prompt, evidence_path, evidence
 
 
@@ -166,11 +172,17 @@ def main() -> int:
         write_report(base_report)
         return 2
 
-    prompts, prompt_errors = {}, []
+    prompts, prompt_errors, prompt_hashes = {}, [], set()
     for entry in selected:
         key = track_key(entry)
         try:
-            prompts[key] = validate_gemini_prompt(entry)
+            prompt_record = validate_gemini_prompt(entry)
+            prompt = prompt_record[0]
+            prompt_hash = hashlib.sha256(prompt.encode("utf-8")).hexdigest()
+            if prompt_hash in prompt_hashes:
+                raise ValueError("This song reuses another entry's background prompt; every track needs its own prompt.")
+            prompt_hashes.add(prompt_hash)
+            prompts[key] = prompt_record
         except Exception as exc:
             prompt_errors.append({
                 "track": f"{entry.get('territory')}#{entry.get('rank')} {entry.get('artist')} - {entry.get('title')}",
@@ -188,7 +200,7 @@ def main() -> int:
     existing_hashes = set()
     for entry in selected:
         generation = entry.get("background_generation")
-        if isinstance(generation, dict) and generation.get("provider") == "comfyui":
+        if isinstance(generation, dict):
             digest = str(generation.get("sha256", ""))
             if digest:
                 existing_hashes.add(digest)
