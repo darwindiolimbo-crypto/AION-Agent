@@ -5,7 +5,7 @@
   "inputs": [
     {
       "task_id": 4,
-      "agent_status": "successful"
+      "agent_status": "responded"
     }
   ],
   "outputs": [
@@ -15,5 +15,6 @@
   ],
   "evidence": [],
   "next_owner": "task_supervisor",
-  "created_at": "2026-12-04T01:36:41+00:00"
+  "created_at": "2026-12-04T01:36:41+00:00",
+  "status_semantics": "response_received_deliverable_not_verified"
 }
