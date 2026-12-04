@@ -14,11 +14,11 @@ class PrepareMusicReleaseQueueTests(unittest.TestCase):
             queue = root / "queue.json"
             report = root / "report.json"
             item = {
-                "release_type": "original", "chart_week": "2026-11-28",
-                "territory": "global", "rank": 1, "artist": "KoalaTV Original",
-                "track_title": "Paper Skies GL01", "video_path": "video.mp4",
-                "thumbnail_path": "cover.png", "title": "Paper Skies | KoalaTV Original",
-                "description": "Original instrumental; chart is trend reference only.",
+                "release_type": "chart", "chart_week": "2026-11-28",
+                "territory": "global", "rank": 1, "artist": "Chart Artist",
+                "track_title": "Chart Song", "video_path": "video.mp4",
+                "thumbnail_path": "cover.png", "title": "Chart Artist - Chart Song | KoalaTV Lyric Video",
+                "description": "Authorized chart recording lyric video; rights verified separately.",
                 "release_authorized": False,
             }
             candidates.write_text(json.dumps({"releases": [item]}), encoding="utf-8")
@@ -37,7 +37,7 @@ class PrepareMusicReleaseQueueTests(unittest.TestCase):
                     "child_safety_reviewer": "PENDING",
                 },
             )
-            self.assertEqual(result["owner_rights_attestation"]["status"], "OWNER_ATTESTED")
+            self.assertEqual(result["rights_validation_source"], "weekly_manifest.json")
             self.assertEqual(result["post_upload_review"]["agent"], POST_UPLOAD_REVIEWER)
             self.assertEqual(result["post_upload_review"]["status"], "PENDING")
             self.assertEqual(json.loads(report.read_text())["uploads_attempted"], 0)
@@ -50,14 +50,14 @@ class PrepareMusicReleaseQueueTests(unittest.TestCase):
                 "release_type": "original", "chart_week": "2026-11-28",
                 "territory": "global", "rank": 1, "artist": "KoalaTV Original",
                 "track_title": "Song", "video_path": "v.mp4", "thumbnail_path": "t.png",
-                "title": "Song", "description": "Original.",
+                "title": "Song", "description": "Chart recording.",
             }
             candidates.write_text(json.dumps({"releases": [item]}))
             previously_authorized = dict(
                 item,
                 release_authorized=True,
                 agent_approval={"status": "approved"},
-                owner_rights_attestation={"status": "OWNER_ATTESTED"},
+                rights_validation_source="weekly_manifest.json",
             )
             queue.write_text(json.dumps({"releases": [previously_authorized]}))
             self.assertEqual(prepare(candidates, queue, report), 0)
