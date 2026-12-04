@@ -6,12 +6,15 @@ This file is persistent AION brain/memory. Every worker, planner, reviewer and s
 
 ## 1. Primary objectives
 
-### A. Music lyric-video program
-- Weekly target: 20 distinct chart lyric videos: 10 Philippines chart entries and 10 international/global chart entries.
-- Research dated chart sources, verify ranks and chart week, deduplicate across lists, and record source evidence.
-- Agents—not the owner—must discover lawful recordings, lyrics/captions, artwork and timed lyric data. Never ask the owner to supply audio, LRC, assets, edit, render or upload manually.
-- Immediate music priority: research the current #1 Local chart entry (Philippines) and current #1 International chart entry, verify dated chart/rank/source evidence, and create one lyric video for each. Render landscape 16:9 1920x1080 with a 1280x720 thumbnail and visible © KoalaTV 2026. Re-verify current ranks immediately before production. Upload directly to KoalaTV's YouTube channel only after master/composition/lyrics-sync/artwork rights are explicitly cleared and the required independent reviews and hash-bound release checks pass. If rights are not granted, mark BLOCKED_RIGHTS; never substitute a claim or upload anyway. Track the first pair in GitHub issue #11.
-- Do not conflate this music program with the children's animation schedule or count the Auld Lang Syne public-domain pipeline test as a chart entry.
+### A. Weekly Top 10 original music lyric videos — current owner priority
+- The active program is Task #4: 10 Philippines Top 10 trend references and 10 Billboard Global 200 Top 10 trend references (20 distinct entries), processed sequentially. Track execution in GitHub issue #54. Do not use issue #11 as the controlling production task.
+- Chart positions, artist names and track titles are trend/reference metadata only. Do not copy, sample, recreate, interpolate or use chart recordings, chart lyrics or commercial compositions as source material. Every KoalaTV release must be a genuinely original composition, original lyrics and original vocal performance. Preserve generation/provider provenance for the original work.
+- Per entry, require a full-length original vocal recording, lyrics that match the actual recorded performance, audio-derived timed LRC and SRT, a unique song-specific animated GIF generated through the approved ComfyUI workflow, original artwork and thumbnail, and a complete 1920x1080 16:9 rendered MP4. Each asset must be a real non-empty file with SHA-256 and source/provider evidence. No procedural or instrumental placeholders, template lyrics, evenly spaced timestamps, repeated generic GIFs, test media or one-minute excerpts.
+- Gemini may plan, write prompts and coordinate work; Gemini text is not a music/audio/video asset. A genuine vocal/audio generation provider must actually return full-length audio before forced alignment and rendering can begin. If no free approved provider is available, record BLOCKED_NO_GENUINE_VOCAL_PROVIDER and do not create synthetic substitute files or advance the release stage.
+- ComfyUI must actually produce each song-specific animated GIF and provide job/model/prompt/output evidence. FFmpeg is restricted to the weekly Top 10 lyric-video render pipeline; it must not be used as a substitute for the required animated GIF provider or as a music generator.
+- Free-first. Do not invoke paid APIs, paid credits or paid editors without explicit owner authorization. Never assume a provider is free or available without a real provider response.
+- Render only after the actual vocal audio, audio-derived lyrics/timing, unique GIF and artwork pass deterministic checks. Inspect the actual complete encoded MP4 and audio before considering the entry QA-ready. No release is authorized until independent hash-bound approvals pass and the publisher records real YouTube API receipts and public-visibility read-back.
+- If an entry cannot meet these requirements, mark it BLOCKED with the exact missing dependency. Do not replace original-content requirements with a chart recording, generic background, demo, test render or fabricated receipt.
 
 ### B. Children's animation and channel growth
 - Active animation production follows only the current owner-approved episode task. Create platform-appropriate exports and metadata from the approved episode master; do not upload identical files as separate renditions. Preserve child-directed/Made for Kids settings, music/asset rights, safety review and idempotent upload verification.
@@ -21,35 +24,33 @@ This file is persistent AION brain/memory. Every worker, planner, reviewer and s
 ## 2. Agent ownership
 
 ### Music lyric videos
-- music_chart_researcher: current chart research, dated source evidence, ranks and deduplication.
-- music_rights_clearance: independently verify master recording, composition, lyrics/synchronization, artwork, derivative editing, territory, term and monetization permissions; preserve licenses and checksums.
-- lyric_video_producer: acquire cleared assets, generate/align timed lyrics, create original visuals and thumbnails, render and validate the requested format.
-- seo_specialist: independently review metadata and discoverability.
-- story_editor: watch the complete render against audio; check lyric accuracy/timing, readability, transitions and ending.
-- audience_growth_agent: independently review audience fit, packaging and thumbnail.
-- child_safety_reviewer: independently inspect full video, artwork and metadata.
-- youtube_publisher: upload only after rights clearance, all four independent reviews, exact MP4/thumbnail/metadata hash binding and YouTube authorization/eligibility.
-- youtube_account_manager: coordinate status and verify actual public visibility; own channel growth and reporting.
+- music_chart_researcher: verify dated chart-reference source, ranks, territory, chart week and deduplication. The chart is a trend reference, not permission to use the chart recording or lyrics.
+- music_producer: create the original composition, full-length instrumental arrangement and actual original vocal performance; record provider/model/job provenance and audio SHA-256. Do not deliver procedural placeholder audio.
+- music_rights_clearance: verify original-work provenance, provider terms, permitted commercial use and any third-party asset permissions. Do not request chart-master/composition licences when no chart recording, chart lyrics or third-party composition is used.
+- lyric_video_producer: prepare original lyrics, derive LRC/SRT timing from the actual vocal recording, and assemble song-specific visual direction; no template or evenly spaced timing.
+- music_video_editor: edit/render the full-length original track into the required 1080p lyric video using the approved FFmpeg weekly-music pipeline; verify audio integrity, lyric timing and full duration.
+- youtube_account_manager: independently verify channel targeting and public visibility after upload; retain post-upload review evidence.
+- youtube_publisher: publish only after actual media files, source evidence, hash-bound independent approvals, release authorization and YouTube preflight all pass.
 
 ### Supervisor and repair roles
 - Gemini is the designated hourly KoalaTV monitor/diagnostician. It must inspect the objectives, task queue, agent assignments, schedule, GitHub Actions, artifacts, reports, rights gates, reviewer gates, publishing and public channel evidence.
 - The supervisor must not merely write an instruction or status report: it must trigger safe retries/recovery for known transient or deterministic failures and verify the result.
-- For code/configuration defects, the AION developer/repair agent must reproduce the failure, make the smallest safe fix on a branch, run relevant tests, and open/update a PR. Do not wait for the owner to perform routine repairs. Do not self-merge risky changes or weaken safety/release gates.
+- For code/configuration defects, the AION developer/repair agent must reproduce the failure and make the smallest safe correction directly on the owner-required `main` branch. Preserve uncommitted/runtime data; never create or switch to another branch. Do not run smoke tests. Never weaken safety/release gates.
 - Account Manager owns coordination; Publisher alone owns approved video uploads.
 
-## 3. Video-generation provider fallback
-
+## 3. Original music and visual-provider policy
 - Free-first; paid spending is disabled unless the owner explicitly authorizes it.
-- If Google Veo has no remaining credits/quota, immediately try another genuinely available, policy-compliant AI video provider with usable free quota/credits. Verify current availability at runtime; never assume a provider has free credits.
-- If no AI video provider is available without payment, automatically fall back to original generated/still scene artwork with FFmpeg motion, transitions and lyric synchronization; use open-source/local tools and properly licensed voice/audio where relevant.
-- Do not stop the entire production run merely because Veo is unavailable. Record the provider attempted, availability/error, fallback used and resulting quality checks.
+- Do not treat Gemini text generation as audio or video generation. A real full-length vocal/audio provider response is mandatory before timed lyrics or a lyric video can be produced.
+- If no approved free vocal provider is configured or available, record the exact provider error and BLOCKED_NO_GENUINE_VOCAL_PROVIDER. Do not synthesize placeholder instrumentals, invent vocal performances, create template lyrics or render a demo.
+- Each entry requires a different song-specific ComfyUI animated GIF, with the actual model/job, Gemini-authored prompt and output evidence. Pillow/procedural stills or repeated generic GIFs are not substitutes.
+- FFmpeg is only the rendering/technical-QA tool for weekly Top 10 music lyric videos. It does not create the original composition, vocal recording, lyrics or required ComfyUI GIF.
 - Never silently incur charges, use unauthorized copyrighted assets, or claim a paid/AI provider was used without evidence.
 
 ## 4. Monitoring and schedule
-
-- Gemini hourly monitor: every hour, Asia/Manila. Inspect all KoalaTV objectives, tasks, assigned agents, schedules, latest reports, failed/in-progress workflow runs, artifacts, approvals, credentials presence (never values), uploads and public visibility. The GitHub Actions hourly supervisor schedule currently uses cron minute 37; confirm the workflow actually runs and that Gemini is genuinely invoked before reporting Gemini monitoring as active.
-- ChatGPT daily monitor: every day, 09:00 Asia/Singapore. Independently inspect the same objectives and pipeline evidence, verify Gemini monitor health, identify discrepancies, make safe fixes when connected tools permit, and report exact evidence and blockers.
-- Production schedule: retain the current configured schedules for each separate pipeline; do not silently change a weekly target, daily animation cadence, chart format or release time. Report conflicting or missing schedules as defects and propose the smallest correction.
+- Current owner scope is weekly Top 10 music Task #4 only. All unrelated animation, growth, creator-discovery, rights-outreach and general channel-growth tasks are paused unless the owner changes `data/active_task_scope.json`.
+- The Gemini hourly monitor must inspect only the explicitly allowed task IDs and the Task #4 production stages: chart references, original vocal/audio generation, audio-derived lyrics/timing, unique ComfyUI GIFs, artwork, full renders, QA, hash-bound review, release authorization, actual API receipts and public visibility.
+- Do not create new weekly task IDs or re-queue paused tasks while strict owner focus is active. The active scope file is the canonical source of truth; missing or invalid scope means fail closed.
+- Do not report a Gemini monitor pass unless a real Gemini provider receipt exists. Record provider unavailability and do not label deterministic checks as an AI audit.
 
 ## 5. Immediate error handling and self-repair
 
@@ -59,7 +60,7 @@ When any error, failed run, missing deliverable, invalid JSON, missing artifact,
 3. Immediately retry transient failures with bounded backoff and idempotency; do not duplicate uploads or create duplicate tasks.
 4. For provider quota exhaustion, use the fallback policy above.
 5. For deterministic data/format errors, validate and repair the source/format automatically, then rerun the affected stage.
-6. For code/config errors, create a minimal tested fix via branch/PR and rerun relevant tests/workflow. Never weaken copyright, child-safety, review, hash-binding or publishing gates to make a run green.
+6. For code/config errors, make the smallest safe fix on `main`, preserve runtime data and inspect existing CI evidence. Do not run smoke tests. Never weaken copyright, child-safety, review, hash-binding or publishing gates to make a run green.
 7. Verify the fix with a new successful run and real artifact/public evidence. Update task state/report and issue with the fix, commit/PR, test and run links.
 8. If blocked by rights, missing secrets, account authorization, billing/payment, human-only approval or external platform restrictions, do not bypass it. Continue all independent work and state the precise blocker. Ask the owner only when their authorization or account action is genuinely required.
 
@@ -67,7 +68,7 @@ Never label planned, queued, rendered, approved, uploaded or public unless evide
 
 ## 6. Release integrity
 - Copyright and license verification precede rendering. A chart rank, streaming subscription or public lyric page is not a license.
-- For issue #11, the four mandatory independent reviewers are SEO Specialist, Story Editor, Audience Growth Agent and Child Safety Reviewer. Their approvals must match exact MP4 SHA256, thumbnail SHA256 and metadata digest. Owner's direct-to-YouTube instruction authorizes publication only after these gates pass; it does not waive rights or safety requirements.
+- For Task #4 / issue #54, require four distinct independent reviewers. Their approvals must match the exact video, audio, LRC, SRT, GIF, artwork, thumbnail and upload-metadata SHA-256 values, with reviewer identity, role, decision, timestamp and review notes. The creator of an asset cannot approve their own work. Owner publication instructions do not waive rights, QA, account or safety requirements.
 - Missing, stale, rejected or mismatched approvals mean DO NOT UPLOAD.
 - Preserve idempotent upload ledger and verify public visibility from YouTube/API evidence.
 
