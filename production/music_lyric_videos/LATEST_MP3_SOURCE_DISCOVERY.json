@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-04T07:09:30.191804+00:00",
+  "checked_at": "2026-12-04T07:26:25.656986+00:00",
   "adapter": "internet_archive",
   "entries": [
     {
@@ -8,6 +8,16 @@
       "artist": "Wham!",
       "title": "Last Christmas",
       "candidates": [
+        {
+          "identifier": "lost-christmas-wglyxx",
+          "details_url": "https://archive.org/details/lost-christmas-wglyxx",
+          "title": "Lost Christmas",
+          "creator": "Electra Diamond, Wham!",
+          "licenseurl": null,
+          "description": "",
+          "mp3_files": [],
+          "warning": "Archive metadata is uploader-supplied and is not proof that the uploader owns the recording or can grant synchronization/monetization rights."
+        },
         {
           "identifier": "last-christmas_202410",
           "details_url": "https://archive.org/details/last-christmas_202410",
@@ -25,16 +35,6 @@
               "source": "original"
             }
           ],
-          "warning": "Archive metadata is uploader-supplied and is not proof that the uploader owns the recording or can grant synchronization/monetization rights."
-        },
-        {
-          "identifier": "lost-christmas-wglyxx",
-          "details_url": "https://archive.org/details/lost-christmas-wglyxx",
-          "title": "Lost Christmas",
-          "creator": "Electra Diamond, Wham!",
-          "licenseurl": null,
-          "description": "",
-          "mp3_files": [],
           "warning": "Archive metadata is uploader-supplied and is not proof that the uploader owns the recording or can grant synchronization/monetization rights."
         }
       ]
@@ -156,35 +156,6 @@
       "title": "Jingle Bell Rock",
       "candidates": [
         {
-          "identifier": "78_jingle-bell-rock_bobby-helms_joe-beal_jim-boothe_gbia10499455_item",
-          "details_url": "https://archive.org/details/78_jingle-bell-rock_bobby-helms_joe-beal_jim-boothe_gbia10499455_item",
-          "title": "Jingle Bell Rock",
-          "creator": "Bobby Helms",
-          "licenseurl": null,
-          "description": "<div>Written by Joe Beal, Jim Boothe</div><div>Performed by Bobby Helms</div>",
-          "mp3_files": [],
-          "warning": "Archive metadata is uploader-supplied and is not proof that the uploader owns the recording or can grant synchronization/monetization rights."
-        },
-        {
-          "identifier": "jingle-bell-rock_20231224",
-          "details_url": "https://archive.org/details/jingle-bell-rock_20231224",
-          "title": "Jingle Bell Rock",
-          "creator": "Bobby Helms",
-          "licenseurl": null,
-          "description": "Villancico Navideño creado por Bobby Hellms en 1957",
-          "mp3_files": [
-            {
-              "filename": "Jingle Bell Rock.mp3",
-              "size": 260749,
-              "download_url": "https://archive.org/download/jingle-bell-rock_20231224/Jingle%20Bell%20Rock.mp3",
-              "md5": "4676a1aec16d53945fceb20b19e77df9",
-              "length": "130.22",
-              "source": "original"
-            }
-          ],
-          "warning": "Archive metadata is uploader-supplied and is not proof that the uploader owns the recording or can grant synchronization/monetization rights."
-        },
-        {
           "identifier": "bobby-helms-jingle-bell-rock-vinyl-rip",
           "details_url": "https://archive.org/details/bobby-helms-jingle-bell-rock-vinyl-rip",
           "title": "Bobby Helms - Jingle Bell Rock (VINYL RIP)",
@@ -230,6 +201,35 @@
               "source": "original"
             }
           ],
+          "warning": "Archive metadata is uploader-supplied and is not proof that the uploader owns the recording or can grant synchronization/monetization rights."
+        },
+        {
+          "identifier": "jingle-bell-rock_20231224",
+          "details_url": "https://archive.org/details/jingle-bell-rock_20231224",
+          "title": "Jingle Bell Rock",
+          "creator": "Bobby Helms",
+          "licenseurl": null,
+          "description": "Villancico Navideño creado por Bobby Hellms en 1957",
+          "mp3_files": [
+            {
+              "filename": "Jingle Bell Rock.mp3",
+              "size": 260749,
+              "download_url": "https://archive.org/download/jingle-bell-rock_20231224/Jingle%20Bell%20Rock.mp3",
+              "md5": "4676a1aec16d53945fceb20b19e77df9",
+              "length": "130.22",
+              "source": "original"
+            }
+          ],
+          "warning": "Archive metadata is uploader-supplied and is not proof that the uploader owns the recording or can grant synchronization/monetization rights."
+        },
+        {
+          "identifier": "78_jingle-bell-rock_bobby-helms_joe-beal_jim-boothe_gbia10499455_item",
+          "details_url": "https://archive.org/details/78_jingle-bell-rock_bobby-helms_joe-beal_jim-boothe_gbia10499455_item",
+          "title": "Jingle Bell Rock",
+          "creator": "Bobby Helms",
+          "licenseurl": null,
+          "description": "<div>Written by Joe Beal, Jim Boothe</div><div>Performed by Bobby Helms</div>",
+          "mp3_files": [],
           "warning": "Archive metadata is uploader-supplied and is not proof that the uploader owns the recording or can grant synchronization/monetization rights."
         }
       ]
