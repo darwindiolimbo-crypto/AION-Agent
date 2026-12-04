@@ -18,6 +18,7 @@ if str(ROOT) not in sys.path:
 from zoneinfo import ZoneInfo
 
 from modules.agent_ops import record_agent_event
+from modules.tasking.assurance import task_in_active_scope
 from modules.brain.router import ask_with_metadata, configured
 from modules.departments.manager import BOT_INSTRUCTIONS, GLOBAL_AGENT_OPERATING_RULES
 from modules.brain.memory import context_for as memory_context
@@ -195,11 +196,8 @@ def collect_overdue_scheduled_events(inventory, now_utc, tasks=None):
             add_if_overdue(agent.get("title", agent.get("id")), previous_weekday_occurrence(weekly.group(1), weekly.group(2), tz, now_utc), tz, agent_id=agent.get("id"))
 
     scope = inventory.get("active_scope", {})
-    allowed_departments = set(scope.get("active_departments", []))
-    allowed_ids = {int(value) for value in scope.get("allowed_task_ids", [])}
-    scope_lock = bool(scope.get("pause_all_other_departments", False))
     for task in tasks or []:
-        if scope_lock and int(task.get("id", 0) or 0) not in allowed_ids and task.get("department") not in allowed_departments:
+        if not task_in_active_scope(task, scope):
             continue
         if task.get("status") in {"blocked", "cancelled", "completed", "rejected"}:
             continue
@@ -258,11 +256,8 @@ def collect_scheduled_events(inventory, now_utc, tasks=None):
                 events.append({"name": agent.get("title", agent.get("id")), "agent_id": agent.get("id"), "due_at": due.isoformat(), "timezone": weekly.group(3)})
 
     scope = inventory.get("active_scope", {})
-    allowed_departments = set(scope.get("active_departments", []))
-    allowed_ids = {int(value) for value in scope.get("allowed_task_ids", [])}
-    scope_lock = bool(scope.get("pause_all_other_departments", False))
     for task in tasks or []:
-        if scope_lock and int(task.get("id", 0) or 0) not in allowed_ids and task.get("department") not in allowed_departments:
+        if not task_in_active_scope(task, scope):
             continue
         if task.get("status") in {"blocked", "cancelled", "completed", "rejected"}:
             continue
@@ -456,13 +451,16 @@ def dispatch_failed_workflow_repair(snapshot):
 def build_snapshot(now_utc):
     tasks = read_json(TASKS_PATH, [])
     inventory = read_json(INVENTORY_PATH, {})
+    scope = read_json(ROOT / "data" / "active_task_scope.json", None)
+    if not isinstance(scope, dict) or "pause_all_other_departments" not in scope:
+        scope = {"pause_all_other_departments": True, "active_departments": [], "allowed_task_ids": []}
+        scope_status = "unavailable_fail_closed"
+    else:
+        scope_status = "verified"
+    inventory["active_scope"] = scope
     active_tasks = []
-    scope = inventory.get("active_scope", {})
-    allowed_departments = set(scope.get("active_departments", []))
-    allowed_ids = {int(value) for value in scope.get("allowed_task_ids", [])}
-    scope_lock = bool(scope.get("pause_all_other_departments", False))
     for task in tasks if isinstance(tasks, list) else []:
-        if scope_lock and int(task.get("id", 0) or 0) not in allowed_ids and task.get("department") not in allowed_departments:
+        if not task_in_active_scope(task, scope):
             continue
         status = str(task.get("status", "")).lower()
         if status in {"pending", "failed", "in_progress", "blocked"}:
@@ -485,6 +483,8 @@ def build_snapshot(now_utc):
         "window_end": (now_utc + timedelta(hours=WINDOW_HOURS)).isoformat(),
         "workflow_history_start": (now_utc - timedelta(hours=WINDOW_HOURS)).isoformat(),
         "window_hours": WINDOW_HOURS,
+        "active_scope": scope,
+        "active_scope_status": scope_status,
         "schedule_events_next_24h": collect_scheduled_events(inventory, now_utc, tasks if isinstance(tasks, list) else []),
         "missed_schedules_last_24h": collect_overdue_scheduled_events(inventory, now_utc, tasks if isinstance(tasks, list) else []),
         "pending_or_failed_tasks": active_tasks,
