@@ -261,8 +261,8 @@ def run(territory: str, week: str | None = None) -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--territory", choices=("global", "philippines", "both"),
-                        default="global",
-                        help="Render one Top 10 chart, or both charts (20 videos total).")
+                        default="both",
+                        help="Render both chart Top 10s (20 videos total) unless a territory is specified.")
     parser.add_argument("--week", default=None,
                         help="Optional output folder label; defaults to manifest week_key.")
     args = parser.parse_args()
