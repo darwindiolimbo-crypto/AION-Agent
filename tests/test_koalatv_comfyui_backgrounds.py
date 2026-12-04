@@ -101,7 +101,7 @@ class KoalaTVComfyUIPromptTests(unittest.TestCase):
                 ]
             }
         }
-        with tempfile.TemporaryDirectory() as directory, \\
+        with tempfile.TemporaryDirectory() as directory, \
              patch("scripts.ai_video_generator._request") as request:
             with self.assertRaisesRegex(RuntimeError, "exactly one GIF"):
                 download_outputs(
