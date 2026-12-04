@@ -46,13 +46,13 @@ This file is persistent AION brain/memory. Every worker, planner, reviewer and s
 - Free-first; paid spending is disabled unless the owner explicitly authorizes it.
 - Do not treat Gemini text generation as audio or video generation. A real full-length vocal/audio provider response is mandatory before timed lyrics or a lyric video can be produced.
 - If no approved free vocal provider is configured or available, record the exact provider error and BLOCKED_NO_GENUINE_VOCAL_PROVIDER. Do not synthesize placeholder instrumentals, invent vocal performances, create template lyrics or render a demo.
-- Each entry requires a different song-specific ComfyUI animated GIF, with the actual model/job, Gemini-authored prompt and output evidence. Pillow/procedural stills or repeated generic GIFs are not substitutes.
-- FFmpeg is only the rendering/technical-QA tool for weekly Top 10 music lyric videos. It does not create the original composition, vocal recording, lyrics or required ComfyUI GIF.
+- Each entry requires a different song-specific Gemini image-derived animated GIF, with actual model/request and output evidence. Pillow/procedural stills or repeated generic GIFs are not substitutes.
+- FFmpeg is only the rendering/technical-QA tool for weekly Top 10 music lyric videos. It does not create the original composition, vocal recording, lyrics or Gemini image-derived GIF.
 - Never silently incur charges, use unauthorized copyrighted assets, or claim a paid/AI provider was used without evidence.
 
 ## 4. Monitoring and schedule
 - Current owner scope is weekly Top 10 music Task #4 only. All unrelated animation, growth, creator-discovery, rights-outreach and general channel-growth tasks are paused unless the owner changes `data/active_task_scope.json`.
-- The Gemini hourly monitor must inspect only the explicitly allowed task IDs and the Task #4 production stages: chart references, original vocal/audio generation, audio-derived lyrics/timing, unique ComfyUI GIFs, artwork, full renders, QA, hash-bound review, release authorization, actual API receipts and public visibility.
+- The Gemini hourly monitor must inspect only the explicitly allowed task IDs and the Task #4 production stages: chart references, original vocal/audio generation, audio-derived lyrics/timing, unique Gemini image-derived GIFs, artwork, full renders, QA, hash-bound review, release authorization, actual API receipts and public visibility.
 - Do not create new weekly task IDs or re-queue paused tasks while strict owner focus is active. The active scope file is the canonical source of truth; missing or invalid scope means fail closed.
 - Do not report a Gemini monitor pass unless a real Gemini provider receipt exists. Record provider unavailability and do not label deterministic checks as an AI audit.
 
@@ -153,7 +153,7 @@ This section applies to all KoalaTV video tasks and every assigned agent. It is 
 - Gemini must be used as the reasoning/creative director for story, script, shot list, scene prompts, continuity, subtitle timing plan, edit decision list, metadata, and failure diagnosis. Record actual provider/model/request receipts. A Gemini text response is not a generated scene or finished video.
 - Generation and editing are separate verified stages. For each scene, produce a real media file and record its path, byte size, SHA-256, provider/model/version, generation job ID, prompt, and asset/model licence evidence.
 - Use Veo only if the current account has confirmed free quota or the owner has explicitly approved a maximum spend. Veo is not presumed free. Do not silently switch to paid services.
-- The current ComfyUI adapter is a self-hosted visual generator requiring an available GPU endpoint and a model licence compatible with the planned use. GitHub-hosted CPU runners are not video diffusion GPUs.
+- The music-video visual pipeline uses Gemini image output and FFmpeg in Android Termux; no remote visual-generation service or GPU endpoint is part of the workflow.
 - Online editing: Clipchamp packages are only preparation handoffs. The current Clipchamp handoff script does not sign in, create a browser timeline, or export an MP4. Do not mark editing/export complete without the actual editor project/session receipt and downloaded MP4. A WeVideo Video Creation API adapter now exists at scripts/wevideo_renderer.py for timeline submission, job polling, MP4/thumbnail download and hash receipts. It is not an editor UI. Activate it only after verifying API account access, price/quota, terms, public-HTTPS source hosting and supported features. No account or free access is assumed.
 - If an online editor API is unavailable or paid, use AION's existing FFmpeg renderer to create the actual video and produce a portable edit decision list/project handoff. Continue eligible work; do not leave a task idle waiting for a browser editor.
 - Never create placeholder assets, imaginary file paths, mock editor receipts, fabricated approvals, or false completion reports. A specialist report marked SUCCESSFUL means only the model response was saved. It is not a production milestone.
