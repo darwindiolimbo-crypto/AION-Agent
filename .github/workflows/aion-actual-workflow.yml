@@ -1,0 +1,57 @@
+name: AION Actual Workflow
+
+on:
+  schedule:
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+    inputs:
+      topic_prompt:
+        description: "Topic prompt for actual AION run"
+        required: false
+        default: "Koala animated adventure and Top 10 creative production insights"
+      auto_upload:
+        description: "Set true to call youtube_connect.upload_video"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+jobs:
+  actual-production:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout AION-Agent
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install runtime dependencies
+        run: |
+          pip install --upgrade pip
+          pip install google-genai edge-tts pillow
+
+      - name: Run Actual AION Workflow
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AION_TOPIC_PROMPT: ${{ github.event.inputs.topic_prompt }}
+          AION_AUTO_UPLOAD: ${{ github.event.inputs.auto_upload }}
+        run: python run_actual_workflow.py
+
+      - name: Upload Produced Video Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: aion-actual-video-${{ github.run_id }}
+          path: production/video_out/*.mp4
+          retention-days: 7
+
+      - name: Commit Updated Memory & Run Manifests
+        run: |
+          git config user.name "AION-Bot"
+          git config user.email "aion-bot@users.noreply.github.com"
+          git add memory/ production/runs/
+          git diff --cached --quiet || git commit -m "chore(aion): persist memory and manifest from actual workflow"
+          git push
