@@ -312,7 +312,11 @@ You may place in retry_run_ids ONLY IDs in the supplied workflow runs whose conc
             f"- Checked: {now.isoformat()}\n"
             f"- Error: {type(exc).__name__}: {str(exc)[:1200]}\n"
             "- No Gemini analysis or automated recovery was performed in this run.\n"
-            "- Configure GEMINI_API_KEY as a GitHub Actions secret.\n"
+            + (
+                "- GEMINI_API_KEY is missing; configure it as a GitHub Actions secret.\n"
+                if not os.getenv("GEMINI_API_KEY")
+                else "- GEMINI_API_KEY is present; this is a Gemini provider/service failure, not a missing-secret error. Retry after the provider recovers.\n"
+            )
         )
         (REPORTS / "koalatv_gemini_hourly_latest.md").write_text(failure_report, encoding="utf-8")
         print(failure_report)
