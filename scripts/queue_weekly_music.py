@@ -61,8 +61,10 @@ def main():
     scope_path = ROOT / "data" / "active_task_scope.json"
     try:
         active_scope = json.loads(scope_path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        active_scope = {}
+    except (OSError, json.JSONDecodeError) as exc:
+        raise RuntimeError("Cannot verify active_task_scope.json; refusing to create weekly work.") from exc
+    if not isinstance(active_scope, dict) or "pause_all_other_departments" not in active_scope:
+        raise RuntimeError("active_task_scope.json is invalid; refusing to create weekly work.")
     if isinstance(active_scope, dict) and active_scope.get("pause_all_other_departments") is True:
         print(json.dumps({
             "status": "NO_NEW_WEEKLY_TASK_OWNER_FOCUS_LOCK",
