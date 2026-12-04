@@ -36,30 +36,6 @@ def local_file(value, roots=(BASE / "assets", BASE / "rendered")):
         return None
     return path if path.is_file() and path.stat().st_size > 0 else None
 
-def permission_ok(record, expected_territory):
-    if not isinstance(record, dict) or str(record.get("status", "")).upper() not in {"CLEARED", "PUBLIC_DOMAIN_VERIFIED"}:
-        return False
-    if not all(str(record.get(k, "")).strip() for k in ("rights_holder", "license_reference", "territory", "term_start", "term_end", "evidence_file")):
-        return False
-    if not all(record.get(k) is True for k in ("download_authorized", "reproduction_authorized", "youtube_sync", "monetization", "derivative_edits")):
-        return False
-    territory = str(record.get("territory", "")).casefold()
-    if territory not in {"global", "worldwide", "world-wide", expected_territory.casefold()}:
-        return False
-    try:
-        start = date.fromisoformat(record["term_start"])
-        end = date.fromisoformat(record["term_end"])
-        today = datetime.now(timezone.utc).date()
-        if start > today or end < today or end < start:
-            return False
-    except (TypeError, ValueError):
-        return False
-    evidence = local_file(record.get("evidence_file"))
-    if not evidence:
-        return False
-    declared = str(record.get("evidence_sha256", "")).lower()
-    return bool(HEX64.fullmatch(declared) and digest(evidence) == declared)
-
 def assess(entry, releases, uploads):
     blockers = []
     territory = str(entry.get("territory", ""))
