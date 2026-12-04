@@ -66,7 +66,7 @@ class WeeklyMusicDepartmentTests(unittest.TestCase):
         self.assertIn("audio-aligned", producer)
         self.assertIn("ffmpeg", editor.lower())
         self.assertIn("termux", editor.lower())
-        self.assertIn("complete authorized chart mp3", editor.lower())
+        self.assertIn("exact chart mp3 unchanged", editor.lower())
         self.assertIn("hash", publisher.lower())
         self.assertIn("owner authorization", publisher.lower())
         self.assertNotIn("ace-step", producer.lower())
