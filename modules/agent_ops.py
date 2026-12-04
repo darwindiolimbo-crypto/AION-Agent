@@ -42,6 +42,14 @@ def record_agent_event(
     reason=None,
 ):
     """Write a complete Markdown output log and append a machine-readable JSONL event."""
+    if (
+        isinstance(task, dict)
+        and task.get("department") == "weekly_music"
+        and status == "successful"
+    ):
+        # A model response or execution receipt is never weekly-music production
+        # success. Only independent artifact/QA verification may use "passed".
+        status = "responded"
     if status not in VALID_STATUSES:
         raise ValueError(f"Unsupported agent status: {status}")
     task_id = task.get("id", "unknown") if isinstance(task, dict) else task
