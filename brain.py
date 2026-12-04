@@ -50,11 +50,20 @@ class AionBrain:
 
     def __init__(
         self,
-        model: str = "gemini-2.5-flash",
+        model: str | None = None,
         memory_db: str = "memory/aion_canonical.db",
         runs_dir: str = "production/runs",
     ) -> None:
-        self.model = model
+        resolved_model = (
+            model
+            or os.environ.get("AION_GEMINI_MODEL", "").strip()
+            or "gemini-3.5-flash-lite"
+        )
+        # Normalize accidental 'models/' prefix if passed
+        if resolved_model.startswith("models/"):
+            resolved_model = resolved_model.split("models/", 1)[1]
+
+        self.model = resolved_model
         self.memory = AionMemory(db_path=memory_db)
         self.runs_dir = Path(runs_dir)
         self.runs_dir.mkdir(parents=True, exist_ok=True)
@@ -128,7 +137,6 @@ JSON Schema:
                 config=types.GenerateContentConfig(
                     system_instruction=system_instruction,
                     response_mime_type="application/json",
-                    temperature=0.7,
                 ),
             )
             raw = json.loads(resp.text)
