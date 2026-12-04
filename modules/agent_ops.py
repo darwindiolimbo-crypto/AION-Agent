@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REPORTS = ROOT / "reports"
 RUNS_DIR = REPORTS / "agent_runs"
 LEDGER_PATH = REPORTS / "agent_execution_ledger.jsonl"
-VALID_STATUSES = {"pending", "in_progress", "failed", "successful", "passed"}
+VALID_STATUSES = {"pending", "in_progress", "failed", "responded", "successful", "passed"}
 
 
 def utc_stamp():
@@ -52,12 +52,18 @@ def record_agent_event(
     folder.mkdir(parents=True, exist_ok=True)
     log_path = folder / f"{stamp}_{agent}_{status}.md"
     safe_error = _safe_error(error)
+    status_semantics = (
+        "response persisted; deliverable not independently verified"
+        if status == "responded"
+        else "independent QA gate passed" if status == "passed"
+        else "execution receipt only; not proof of task completion"
+    )
     body = [
         f"# Agent execution: {agent_id}",
         "",
         f"- Task: {task_id}",
         f"- Status: {status.upper()}",
-        "- Status meaning: agent invocation/report persistence only; not proof of deliverable completion.",
+        f"- Status meaning: {status_semantics}.",
         f"- Timestamp: {datetime.now(timezone.utc).isoformat(timespec='seconds')}",
         f"- Provider: {provider or 'not called'}",
         f"- Model: {model or 'not available'}",
@@ -75,7 +81,9 @@ def record_agent_event(
         "task_id": task_id,
         "agent_id": str(agent_id),
         "status": status,
-        "status_semantics": "agent_invocation_saved_not_deliverable_verified",
+        "status_semantics": ("response_received_deliverable_not_verified" if status == "responded" else
+                            "independent_qa_gate_passed" if status == "passed" else
+                            "execution_receipt_not_task_completion"),
         "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "provider": provider,
         "model": model,
@@ -137,7 +145,7 @@ def build_handoff_context(task, current_agent, max_chars=9000):
     outputs = latest_agent_outputs(task)
     sections = []
     for agent_id, item in outputs.items():
-        if agent_id == str(current_agent) or item["status"] not in {"successful", "passed"}:
+        if agent_id == str(current_agent) or item["status"] not in {"responded", "successful", "passed"}:
             continue
         snippet = item["output"][-2500:]
         safe_task = _safe_agent_id(task.get("id", "unknown"))
@@ -171,7 +179,7 @@ def preflight_pending_agent_logs(tasks, reason):
             continue
         for agent_id in task.get("assigned_agents", []):
             prior = task.get("agent_statuses", {}).get(str(agent_id), {})
-            if prior.get("status") in {"successful", "passed"}:
+            if prior.get("status") in {"responded", "successful", "passed"}:
                 continue
             record_agent_event(
                 task, agent_id, "pending",
