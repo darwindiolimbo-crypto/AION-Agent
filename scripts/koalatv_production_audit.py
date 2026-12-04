@@ -208,7 +208,7 @@ def main():
         "gemini_jpgs": sum("UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED" not in x["blockers"] for x in results),
         "rendered_mp4s": sum("FULL_RENDERED_MP4_MISSING_OR_HASH_MISMATCH" not in x["blockers"] for x in results),
         "independently_approved": sum("FOUR_INDEPENDENT_REVIEWS_MISSING" not in x["blockers"] and not any(b.startswith("REVIEW_") for b in x["blockers"]) and "REVIEWERS_NOT_DISTINCT" not in x["blockers"] for x in results),
-        "youtube_uploads_verified": sum("YOUTUBE_UPLOAD_RECEIPT_OR_READBACK_MISSING" not in x["blockers"] for x in results),
+        "youtube_uploads_verified": sum("YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING" not in x["blockers"] for x in results),
     }
     ranks = {t: sorted(x["rank"] for x in results if x["territory"] == t and isinstance(x["rank"], int)) for t in ("philippines", "global")}
     chart_gaps = {
