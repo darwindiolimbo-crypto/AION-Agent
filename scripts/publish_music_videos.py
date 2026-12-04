@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publish rights-cleared chart lyric videos only after exact-file approvals and owner authorization."""
+"""Publish verified chart lyric videos only after exact-file approvals and owner authorization."""
 from __future__ import annotations
 
 import argparse
@@ -171,7 +171,7 @@ def run(queue_path=DEFAULT_QUEUE, report_path=None):
             entry = find_manifest_entry(manifest, release)
             rights_errors = validate_entry(entry)
             if rights_errors:
-                raise ValueError("Manifest rights or asset QA is not cleared: " + "; ".join(rights_errors))
+                raise ValueError("Manifest asset or technical QA is not cleared: " + "; ".join(rights_errors))
             if release_type == "original":
                 attestation = entry.get("original_work_rights", {})
                 if not isinstance(attestation, dict) or attestation.get("status") != "OWNER_ATTESTED":
