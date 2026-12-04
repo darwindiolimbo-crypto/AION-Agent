@@ -381,7 +381,7 @@ def main() -> int:
         "intake_dir": str(intake),
         "report": str(REPORT.relative_to(ROOT)),
     }, indent=2))
-    return 0 if not report["errors"] else 2
+    return 0 if report["status"] == f"ALL_{expected_entries}_MATCHED_AND_VERIFIED" else 2
 
 
 if __name__ == "__main__":
