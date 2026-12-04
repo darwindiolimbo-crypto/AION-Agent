@@ -58,6 +58,20 @@ def main():
     if not isinstance(tasks, list):
         raise ValueError("data/tasks.json must contain a JSON list")
 
+    scope_path = ROOT / "data" / "active_task_scope.json"
+    try:
+        active_scope = json.loads(scope_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        active_scope = {}
+    if isinstance(active_scope, dict) and active_scope.get("pause_all_other_departments") is True:
+        print(json.dumps({
+            "status": "NO_NEW_WEEKLY_TASK_OWNER_FOCUS_LOCK",
+            "allowed_task_ids": active_scope.get("allowed_task_ids", []),
+            "created": [],
+            "reason": "Strict owner focus allows only existing task IDs; do not create a new weekly_music task until the owner changes active_task_scope.json.",
+        }, indent=2))
+        return
+
     for task in tasks:
         if task.get("department") == "weekly_music" and task.get("week_key") == week_key:
             print(f"Weekly music task already queued: #{task.get('id')} ({week_key})")
