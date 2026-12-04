@@ -359,9 +359,10 @@ def validate_manifest(data, today=None, include_rights=True):
         if territory in EXPECTED:
             counts[territory] += 1
             rank = entry.get("rank")
-            if rank in ranks[territory]:
-                errors.append(f"duplicate {territory} chart rank {rank}")
-            ranks[territory].add(rank)
+            if isinstance(rank, int):
+                if rank in ranks[territory]:
+                    errors.append(f"duplicate {territory} chart rank {rank}")
+                ranks[territory].add(rank)
         identity = _recording_identity(entry.get("artist", ""), entry.get("title", "")) if isinstance(entry, dict) else None
         if identity and all(identity) and territory in EXPECTED:
             chart_identity = (territory, *identity)
