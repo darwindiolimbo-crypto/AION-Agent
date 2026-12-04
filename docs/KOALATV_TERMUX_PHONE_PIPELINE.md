@@ -7,7 +7,7 @@ All KoalaTV Top 10 production is coordinated by AION agents and Gemini, with fin
 1. `music_chart_researcher` verifies the current dated Philippines Top 10 and Billboard Global 200 Top 10 chart entries.
 2. `music_rights_clearance` independently verifies that each MP3 source explicitly permits downloading and the intended YouTube synchronization/publication. The downloader accepts only direct HTTPS MP3 URLs with matching evidence; it never rips streams.
 3. `lyric_video_producer` obtains licensed lyric text and uses Gemini to align each line to the actual vocal recording. LRC/SRT timing must be audio-derived, never evenly spaced.
-4. Gemini must return actual song-specific image bytes or frames. A prompt is not an image. FFmpeg in Termux assembles Gemini's output into a unique animated GIF. If Gemini image output is unavailable without paid access, stop at `BLOCKED_GEMINI_IMAGE_OUTPUT`; do not call paid models without explicit owner approval and do not use another backend.
+4. SAMPLE GATE FIRST: before any batch, run `python scripts/generate_gemini_sample_gif.py`. This makes one Gemini image for the Wham! "Last Christmas" visual mood reference (no lyrics or audio), then FFmpeg in Termux creates a 6-second animated GIF. Inspect the actual GIF and receipt in `production/music_lyric_videos/sample_gif/`. Stop all batch image/GIF generation until the owner approves the sample. Gemini image generation is authorized for this one sample and song-specific images after sample approval only; do not use another image backend.
 5. `music_video_editor` validates the source audio and renders the complete MP3 + timed lyrics + animated GIF into a full-length MP4 using FFmpeg/FFprobe in Termux.
 6. QA and rights approvals remain independent hard gates. Do not upload without exact-file approvals, a genuine YouTube API receipt and public visibility read-back.
 
@@ -24,7 +24,7 @@ python -m pip install --upgrade pip
 
 Install the Python dependencies declared by the repository's existing requirements file if they are not already installed. Do not install or configure GPU drivers, a remote server or an online editor.
 
-## Local rendering command
+## One-sample Gemini image + FFmpeg GIF command\n\nSet the Gemini API key in the Termux session without pasting it into chat or committing it:\n\n```sh\nexport GEMINI_API_KEY='YOUR_GEMINI_API_KEY'\npython scripts/generate_gemini_sample_gif.py\n```\n\nThe script saves the original Gemini PNG, prompt, animated GIF and a hash/FFprobe receipt under `production/music_lyric_videos/sample_gif/`. It requires `pkg install ffmpeg`. It fails closed if Gemini returns text but no actual image bytes. It creates no audio and no MP4.\n\n## Local rendering command
 
 After the agents have produced all required assets and the manifest validates:
 
