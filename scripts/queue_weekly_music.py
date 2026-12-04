@@ -8,45 +8,41 @@ ROOT = Path(__file__).resolve().parents[1]
 TASKS = ROOT / "data" / "tasks.json"
 
 DESCRIPTION = (
-    "WEEKLY MUSIC DEPARTMENT ASSIGNMENT — Research exactly two dated chart lists: "
-    "Philippines Top 10 and Billboard Global 200 Top 10. Record exact chart week, "
-    "publisher, territory, rank, artist, title and official source URL. Preserve a "
-    "song's placement on both territory charts; deduplicate only within each territory. "
-    "Never invent chart data or replace an official chart rank with a guess. "
-    "For every chart entry, research the exact master recording, composition and lyrics "
-    "rights independently. Keep NOT_ASSESSED distinct from DENIED. Do not publish or "
-    "upload until all required written rights and YouTube synchronization permissions "
-    "are verified for the exact use, territory, term and monetization. "
-    "FREE-ONLY VISUAL PIPELINE: Gemini's free-tier text API writes a distinct, "
-    "evidence-grounded visual prompt for each song. ComfyUI with open-source models "
-    "generates the actual unique animated GIF. Gemini is prompt_provider; ComfyUI is "
-    "provider. Never call paid image/video APIs, enable billing, or fall back to paid "
-    "models. If the free Gemini quota or ComfyUI endpoint/model/workflow is unavailable, "
-    "record FREE_COMFYUI_BACKGROUND_GENERATION_NOT_CONFIGURED and continue other tracks. "
-    "The prompt and GIF must match verified genre, mood, lyrical themes, tempo/energy "
-    "and chart metadata; unknown details remain unknown. Never reuse a generic GIF, "
-    "random image, stock visual, album cover, artist likeness or music-video frame. "
-    "Use a seamless 16:9 lyric-safe composition with no embedded text, logos or watermark. "
-    "Save each actual GIF under production/music_lyric_videos/assets/ and record its "
-    "path, ComfyUI model, Gemini prompt model, full prompt, visual relevance, generation "
-    "timestamp, prompt and ComfyUI evidence references, frame count and actual SHA-256. "
-    "Verify GIF format, multiple frames, full-frame decode, duration, landscape ratio "
-    "and song-specific relevance. "
-    "The producer must must discover and retrieve audio and timed lyrics/captions; use only authorized audio. "
-    "Generate timed LRC/SRT and validate them against the exact audio. Update the weekly "
-    "manifest with real asset paths and evidence. The offline FFmpeg renderer on "
-    "GitHub-hosted Actions must use the actual animated GIF as a looping background "
-    "and combine it with exact authorized audio, synchronized lyrics, verified metadata "
-    "and visible © KoalaTV 2026 watermark, then create 1920x1080 MP4 plus thumbnail. "
-    "Run full decode, FFprobe, AV-sync, lyric-timing, frame-sample and SHA-256 QA. "
-    "A missing GIF is a per-track visual-asset blocker; continue other independent tracks. "
-    "Do not fabricate Gemini calls, generated files, audio, lyrics, approvals or MP4s. "
-    "Do not create smoke tests, placeholder videos or non-chart substitute releases. "
-    "Keep rights, technical QA, human review and YouTube publication as separate stages. "
-    "Only Publisher may upload after all independent hash-bound approvals and YouTube "
-    "OAuth/API/channel eligibility pass; verify the returned video ID and public/read-back "
-    "status. Keep Task #4 pending until actual chart deliverables and release receipts "
-    "are proven. Follow memory/KOALATV_MUSIC_VIDEO_BACKGROUND_STANDARD.md."
+    "WEEKLY TOP 10 ORIGINAL MUSIC LYRIC-VIDEO TASK. Research the dated Philippines Hot 100 "
+    "Top 10 and Billboard Global 200 Top 10 as trend references only. Preserve exact official "
+    "chart weeks, ranks, artists, titles and source URLs. Produce 20 distinct song references "
+    "across both territories: when a song appears on both lists, keep the first territory's "
+    "rank and replace the duplicate in the second list with the next unique ranked entry; "
+    "record the duplicate and replacement explicitly. Never alter a verified rank without "
+    "recording why the replacement was needed. Do not copy or use chart recordings, lyrics, "
+    "samples or commercial compositions. Each KoalaTV release must be an original composition, "
+    "original lyrics and a genuine full-length original vocal performance. "
+    "music_producer must use a real provider that returns the actual vocal/audio file and "
+    "retain provider/model/job provenance, terms and SHA-256. Do not treat Gemini text as audio. "
+    "Free-first: if no genuine free vocal provider is configured, record "
+    "BLOCKED_NO_GENUINE_VOCAL_PROVIDER and stop that entry; do not create procedural or "
+    "instrumental placeholders, template lyrics, synthetic timestamps or demos. "
+    "Derive LRC and SRT from the actual original vocal recording, verify lyric/audio alignment, "
+    "and retain timing evidence. Each entry must have a different ComfyUI-generated song-specific "
+    "animated GIF plus original artwork/thumbnail, with prompt/model/job/output evidence and "
+    "SHA-256. Never substitute Pillow/procedural stills or a repeated generic GIF. "
+    "Only after actual source media passes deterministic checks may music_video_editor use "
+    "FFmpeg for the weekly Top 10 lyric-video render: complete song duration, 1920x1080 16:9, "
+    "true audio playback, clean/no distorted audio, synchronized lyrics, unique animated "
+    "background, readable typography and © KoalaTV 2026 watermark. FFmpeg is not an audio "
+    "generator or GIF provider. Verify full decode, FFprobe duration/codecs, audio loudness/"
+    "clipping, AV sync, lyric timing, actual GIF frames, thumbnail and video SHA-256. "
+    "Require the four independent assigned reviewers (SEO Specialist, Story Editor, Audience "
+    "Growth Agent and Child Safety Reviewer) to approve the exact video/audio/LRC/SRT/GIF/"
+    "artwork/thumbnail and metadata hashes with distinct reviewer identities, timestamps and "
+    "notes. The creator cannot approve their own assets. youtube_account_manager performs "
+    "post-upload public-readback review. youtube_publisher must not upload until every real "
+    "asset, hash-bound approval, owner authorization and YouTube API/channel preflight passes. "
+    "Record genuine YouTube API receipts and public visibility read-back only. No smoke tests, "
+    "test uploads, placeholder media, fabricated files, receipts or approvals. Keep every "
+    "missing provider, source asset, review or receipt as a specific blocker; never mark a "
+    "Gemini response as a completed production deliverable. Follow the active Task #4 owner "
+    "scope and memory/KOALATV_AUTONOMOUS_OPERATING_POLICY.md."
 )
 
 
@@ -97,6 +93,11 @@ def main():
             "aion_developer_repair",
             "youtube_account_manager",
             "youtube_publisher",
+            "seo_specialist",
+            "story_editor",
+            "audience_growth_agent",
+            "child_safety_reviewer",
+            "task_completion_auditor",
         ],
         "cadence": "weekly",
         "not_before": not_before,
