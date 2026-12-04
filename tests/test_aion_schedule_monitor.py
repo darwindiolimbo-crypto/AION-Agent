@@ -102,6 +102,35 @@ class AionScheduleMonitorTests(unittest.TestCase):
         self.assertTrue(cron_matches(datetime(2026, 12, 7, 0, 0, tzinfo=timezone.utc), "0 0 1 * 1"))
         self.assertFalse(cron_matches(datetime(2026, 12, 8, 0, 0, tzinfo=timezone.utc), "0 0 1 * 1"))
 
+    def test_collect_workflow_runs_fetches_schedule_events_separately(self):
+        from scripts.aion_schedule_monitor import collect_workflow_runs
+
+        now = datetime(2026, 12, 4, 8, 0, tzinfo=timezone.utc)
+        push_run = {
+            "id": 1, "name": "AION CI", "path": ".github/workflows/aion-ci.yml",
+            "event": "push", "status": "completed", "conclusion": "success",
+            "created_at": "2026-12-04T07:50:00Z", "updated_at": "2026-12-04T07:51:00Z",
+            "html_url": "https://github.com/example/repo/actions/runs/1",
+        }
+        scheduled_run = {
+            "id": 2, "name": "AION Cloud Worker", "path": ".github/workflows/aion-cloud-worker.yml",
+            "event": "schedule", "status": "completed", "conclusion": "success",
+            "created_at": "2026-12-04T07:17:00Z", "updated_at": "2026-12-04T07:18:00Z",
+            "html_url": "https://github.com/example/repo/actions/runs/2",
+        }
+        with patch(
+            "scripts.aion_schedule_monitor.github_get",
+            side_effect=[
+                {"workflow_runs": [push_run]},
+                {"workflow_runs": [scheduled_run]},
+            ],
+        ) as get:
+            runs = collect_workflow_runs(now)
+
+        self.assertEqual({item["id"] for item in runs}, {1, 2})
+        self.assertEqual(next(item for item in runs if item["id"] == 2)["event"], "schedule")
+        self.assertIn("event=schedule", get.call_args_list[1].args[0])
+
     def test_reports_missed_workflow_cron_occurrence(self):
         now = datetime(2026, 11, 30, 2, 0, tzinfo=timezone.utc)
         with TemporaryDirectory() as temp:
