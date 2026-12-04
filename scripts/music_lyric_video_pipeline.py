@@ -134,26 +134,14 @@ def validate_entry(entry, today=None, include_rights=True):
     except (ValueError, OSError, KeyError, subprocess.CalledProcessError, json.JSONDecodeError) as exc:
         errors.append(f"audio duration: FFprobe verification failed ({exc})")
 
-    # Objective audio integrity plus a hash-bound human listening sign-off.
+    # Objective source-audio integrity is a pre-render gate. Human listening
+    # must happen AFTER the final MP4 exists; the release audit enforces a
+    # review bound to both the source MP3 hash and final MP4 hash.
     try:
         audio_path = safe_audio_asset(entry.get("audio_file"))
         audio_quality = inspect_audio_quality(audio_path)
     except (ValueError, OSError, RuntimeError) as exc:
         errors.append(f"audio quality: {exc}")
-    review = entry.get("audio_quality_review")
-    if not isinstance(review, dict) or review.get("status") != "APPROVED":
-        errors.append("audio quality: independent human listening approval is required to rule out audible distortion")
-    else:
-        try:
-            audio_path = safe_audio_asset(entry.get("audio_file"))
-            if review.get("audio_sha256") != _sha256(audio_path):
-                errors.append("audio quality: listening approval is not bound to the current audio file")
-            if review.get("distortion_free") is not True or review.get("clipping_free") is not True:
-                errors.append("audio quality: reviewer did not affirm distortion-free and clipping-free audio")
-            if not str(review.get("reviewer", "")).strip() or not str(review.get("reviewed_at", "")).strip() or not str(review.get("review_notes", "")).strip():
-                errors.append("audio quality: reviewer, review timestamp and listening notes are required")
-        except (ValueError, OSError) as exc:
-            errors.append(f"audio quality: review verification failed ({exc})")
 
     alignment = entry.get("lyric_alignment")
     if not isinstance(alignment, dict) or alignment.get("status") != "VERIFIED":
