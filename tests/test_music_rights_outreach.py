@@ -19,7 +19,7 @@ class MusicRightsOutreachValidationTests(unittest.TestCase):
             "body": (
                 "This is a non-binding, negotiable request for written permission "
                 "to make a lyric video for Example Song by Example Artist. "
-                "We propose a 50/50 shared monetization split. Please clarify "
+                "We propose a negotiable shared revenue arrangement. Please clarify "
                 "Content ID handling and provide written permission."
             ),
             "owner_authorized": True,
