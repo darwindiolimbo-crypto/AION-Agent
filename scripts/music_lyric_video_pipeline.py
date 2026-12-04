@@ -1,4 +1,4 @@
-"""Weekly rights-gated manifest validator and native FFmpeg lyric-video renderer."""
+"""Weekly Top 10 manifest validator and native FFmpeg lyric-video renderer."""
 from __future__ import annotations
 
 import argparse
