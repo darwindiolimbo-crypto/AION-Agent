@@ -29,9 +29,10 @@
         "directory": "/storage/emulated/0/Music",
         "filename": "Wham! - Last Christmas (Official Video)_256k.mp3",
         "owner_playback_tested": true,
-        "status": "REPOSITORY_COMMITTED_PENDING_DEVICE_FFPROBE_AND_SHA256"
+        "status": "REPOSITORY_SHA256_VERIFIED_PENDING_DEVICE_FFPROBE"
       },
-      "audio_source": "owner_supplied_repository"
+      "audio_source": "owner_supplied_repository",
+      "audio_sha256": "e38cfafcd553d5f2fe9193f58e24226ac276155714f524ad8b2cc6f5743c2522"
     },
     {
       "territory": "global",
@@ -61,9 +62,10 @@
         "directory": "/storage/emulated/0/Music",
         "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
         "owner_playback_tested": true,
-        "status": "REPOSITORY_COMMITTED_PENDING_DEVICE_FFPROBE_AND_SHA256"
+        "status": "REPOSITORY_SHA256_VERIFIED_PENDING_DEVICE_FFPROBE"
       },
-      "audio_source": "owner_supplied_repository"
+      "audio_source": "owner_supplied_repository",
+      "audio_sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
     },
     {
       "territory": "global",
@@ -93,9 +95,10 @@
         "directory": "/storage/emulated/0/Music",
         "filename": "Mariah Carey - All I Want For Christmas Is You (Lyrics)_256k.mp3",
         "owner_playback_tested": true,
-        "status": "REPOSITORY_COMMITTED_PENDING_DEVICE_FFPROBE_AND_SHA256"
+        "status": "REPOSITORY_SHA256_VERIFIED_PENDING_DEVICE_FFPROBE"
       },
-      "audio_source": "owner_supplied_repository"
+      "audio_source": "owner_supplied_repository",
+      "audio_sha256": "164b2e9a26c90ef02392ee77606c81b2dcd30febacbc9ceb1a0b435d5459b489"
     },
     {
       "territory": "global",
@@ -125,9 +128,10 @@
         "directory": "/storage/emulated/0/Music",
         "filename": "BbY WOW – KAROL G, Judeline & Rusowsky _ Lyrics_256k.mp3",
         "owner_playback_tested": true,
-        "status": "REPOSITORY_COMMITTED_PENDING_DEVICE_FFPROBE_AND_SHA256"
+        "status": "REPOSITORY_SHA256_VERIFIED_PENDING_DEVICE_FFPROBE"
       },
-      "audio_source": "owner_supplied_repository"
+      "audio_source": "owner_supplied_repository",
+      "audio_sha256": "b5dc80057d5f8f2937f7e12ccd0e0d7df723ebd21656591df18b416ec047af55"
     },
     {
       "territory": "global",
@@ -157,9 +161,10 @@
         "directory": "/storage/emulated/0/Music",
         "filename": "Stop The Wedding! - Ashe (Lirik)_256k.mp3",
         "owner_playback_tested": true,
-        "status": "REPOSITORY_COMMITTED_PENDING_DEVICE_FFPROBE_AND_SHA256"
+        "status": "REPOSITORY_SHA256_VERIFIED_PENDING_DEVICE_FFPROBE"
       },
-      "audio_source": "owner_supplied_repository"
+      "audio_source": "owner_supplied_repository",
+      "audio_sha256": "21e1bb0f60c2b299805d267b39745e99cf9bee6044535f47b9a9daaf71b7a5cf"
     },
     {
       "territory": "global",
@@ -189,9 +194,10 @@
         "directory": "/storage/emulated/0/Music",
         "filename": "Brenda Lee - Rockin' Around The Christmas Tree (Official Music Video)_256k.mp3",
         "owner_playback_tested": true,
-        "status": "REPOSITORY_COMMITTED_PENDING_DEVICE_FFPROBE_AND_SHA256"
+        "status": "REPOSITORY_SHA256_VERIFIED_PENDING_DEVICE_FFPROBE"
       },
-      "audio_source": "owner_supplied_repository"
+      "audio_source": "owner_supplied_repository",
+      "audio_sha256": "8fbf368eedb45828ba6e1e508d10d18eaec7f1f5de555a33229224573bdbfb8c"
     },
     {
       "territory": "global",
@@ -221,9 +227,10 @@
         "directory": "/storage/emulated/0/Music",
         "filename": "Tate McRae - Housewife (Official Video)_256k.mp3",
         "owner_playback_tested": true,
-        "status": "REPOSITORY_COMMITTED_PENDING_DEVICE_FFPROBE_AND_SHA256"
+        "status": "REPOSITORY_SHA256_VERIFIED_PENDING_DEVICE_FFPROBE"
       },
-      "audio_source": "owner_supplied_repository"
+      "audio_source": "owner_supplied_repository",
+      "audio_sha256": "5a58630bd6f35633edd277d26c5a92a4398569e2c1eb3cb90b7e006ce9a6f71f"
     },
     {
       "territory": "global",
@@ -253,9 +260,10 @@
         "directory": "/storage/emulated/0/Music",
         "filename": "Bobby Helms - Jingle Bell Rock_256k.mp3",
         "owner_playback_tested": true,
-        "status": "REPOSITORY_COMMITTED_PENDING_DEVICE_FFPROBE_AND_SHA256"
+        "status": "REPOSITORY_SHA256_VERIFIED_PENDING_DEVICE_FFPROBE"
       },
-      "audio_source": "owner_supplied_repository"
+      "audio_source": "owner_supplied_repository",
+      "audio_sha256": "236499996aee6df715d899ebcf950ff324271276297de753d3ace7cdcfdb646c"
     },
     {
       "territory": "global",
@@ -285,9 +293,10 @@
         "directory": "/storage/emulated/0/Music",
         "filename": "Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
         "owner_playback_tested": true,
-        "status": "REPOSITORY_COMMITTED_PENDING_DEVICE_FFPROBE_AND_SHA256"
+        "status": "REPOSITORY_SHA256_VERIFIED_PENDING_DEVICE_FFPROBE"
       },
-      "audio_source": "owner_supplied_repository"
+      "audio_source": "owner_supplied_repository",
+      "audio_sha256": "1c107c2202cdc651f38af38f9bac120e82e1e9d5747ece2a1e3dcc2e28b50d20"
     },
     {
       "territory": "global",
@@ -317,9 +326,10 @@
         "directory": "/storage/emulated/0/Music",
         "filename": "Jamie Miller - Babydoll (Lyrics)_256k.mp3",
         "owner_playback_tested": true,
-        "status": "REPOSITORY_COMMITTED_PENDING_DEVICE_FFPROBE_AND_SHA256"
+        "status": "REPOSITORY_SHA256_VERIFIED_PENDING_DEVICE_FFPROBE"
       },
-      "audio_source": "owner_supplied_repository"
+      "audio_source": "owner_supplied_repository",
+      "audio_sha256": "285096acbe49193f58c85c677073dd2b5c401e890d88a296cbfff710eac41138"
     },
     {
       "territory": "philippines",
