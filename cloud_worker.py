@@ -22,7 +22,10 @@ from modules.departments.manager import GLOBAL_AGENT_OPERATING_RULES
 from modules.agent_ops import record_agent_event, latest_agent_outputs, build_handoff_context, preflight_pending_agent_logs
 from modules.time_config import utc_now, iso_utc
 from modules.tasking.policy import dependencies_ready
-from modules.tasking.assurance import (task_is_dispatchable, capability_preflight, block_on_external, persist_task_snapshot, deterministic_metrics)
+from modules.tasking.assurance import (
+    task_is_dispatchable, task_in_active_scope, capability_preflight,
+    block_on_external, persist_task_snapshot, deterministic_metrics,
+)
 
 ROOT = Path(__file__).resolve().parent
 TASKS = ROOT / "data" / "tasks.json"
@@ -1703,13 +1706,10 @@ def _main_without_worker_lock():
     # tasks may reach Gemini. This also catches tasks created later by other schedulers.
     scope_path = ROOT / "data" / "active_task_scope.json"
     active_scope = _read_json_file(scope_path, {})
-    allowed_departments = set(active_scope.get("active_departments", []))
-    allowed_task_ids = {int(value) for value in active_scope.get("allowed_task_ids", [])}
     scope_lock = bool(active_scope.get("pause_all_other_departments", False))
     if scope_lock:
         for queued_task in tasks:
-            task_id = int(queued_task.get("id", 0) or 0)
-            allowed = task_id in allowed_task_ids or queued_task.get("department") in allowed_departments
+            allowed = task_in_active_scope(queued_task, active_scope)
             if not allowed and queued_task.get("status") in {"pending", "failed", "in_progress"}:
                 queued_task.setdefault("paused_previous_status", queued_task.get("status"))
                 queued_task["status"] = "blocked"
@@ -1717,7 +1717,12 @@ def _main_without_worker_lock():
                 queued_task["blocked_reason"] = "PAUSED_BY_OWNER_SCOPE: only weekly Top 10 music lyric-video work may dispatch."
                 queued_task["resume_condition"] = active_scope.get("resume_condition", "")
         save_tasks(tasks)
-    music_pending = [t for t in tasks if t.get("status") == "pending" and t.get("department") == "weekly_music"]
+    music_pending = [
+        task for task in tasks
+        if task.get("status") == "pending"
+        and task.get("department") == "weekly_music"
+        and task_in_active_scope(task, active_scope)
+    ]
     task_filter = parse_task_id_filter(os.getenv("AION_TASK_IDS", ""))
     excluded_task_ids = parse_task_id_filter(os.getenv("AION_EXCLUDE_TASK_IDS", ""))
     # Recover abandoned in_progress tasks after a bounded lease. A killed PRoot/runner
@@ -1748,11 +1753,7 @@ def _main_without_worker_lock():
         (
             t for t in tasks
             if task_is_dispatchable(t, now)
-            and (
-                not scope_lock
-                or int(t.get("id", 0)) in allowed_task_ids
-                or t.get("department") in allowed_departments
-            )
+            and task_in_active_scope(t, active_scope)
             and (task_filter is None or int(t.get("id", 0)) in task_filter)
             and (excluded_task_ids is None or int(t.get("id", 0)) not in excluded_task_ids)
             and task_is_due(t, now)
