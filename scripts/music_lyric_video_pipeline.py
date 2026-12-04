@@ -139,7 +139,8 @@ def validate_entry(entry, today=None, include_rights=True):
         if not isinstance(source_use, dict) and isinstance(rights, dict):
             source_use = rights.get("source_use")
         required_scopes = {"master", "composition", "lyrics"}
-        covers = set(source_use.get("covers", [])) if isinstance(source_use, dict) else set()
+        cover_values = source_use.get("covers", []) if isinstance(source_use, dict) else []
+        covers = set(cover_values) if isinstance(cover_values, list) else set()
         if isinstance(source_use, dict) and required_scopes.issubset(covers):
             ok, reason = _permission_ok(source_use, "online-library source-use licence", today)
             if not ok:
