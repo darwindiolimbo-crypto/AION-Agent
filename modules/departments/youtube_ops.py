@@ -849,14 +849,19 @@ def verify_public_video(video_id, require_made_for_kids=False):
 
 def upload_thumbnail_file(video_id, thumbnail_path, approval, video_path,
                           title, description, category_id, tags,
-                          music_approval_validated=False):
+                          music_asset_paths=None):
     """Set the hash-approved thumbnail after all four release reviews pass."""
     perms = _department_permissions("youtube_publisher")
     if "video_upload" not in perms.get("write", []):
         raise YouTubePermissionError("Publisher lacks video upload permission for thumbnail.")
-    if music_approval_validated is True:
-        if not isinstance(approval, dict) or approval.get("schema_version") != 2 or approval.get("status") != "approved":
-            raise ValueError("Hash-bound music approval is required for thumbnail upload.")
+    if music_asset_paths is not None:
+        from modules.departments.metadata_workflow import validate_music_release_approval
+        validate_music_release_approval(
+            approval, music_asset_paths, title, description, category_id, tags
+        )
+        approved_thumbnail = Path(music_asset_paths["thumbnail"]).resolve()
+        if approved_thumbnail != Path(thumbnail_path).resolve():
+            raise ValueError("Thumbnail upload path does not match the independently approved music package.")
     else:
         validate_agent_approval(
             approval, video_path, title, description, category_id, tags,
