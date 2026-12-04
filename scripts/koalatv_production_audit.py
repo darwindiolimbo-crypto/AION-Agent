@@ -123,6 +123,8 @@ def assess(entry, releases, uploads):
             "background_jpg": bg_hash,
         }
         expected["thumbnail"] = thumbnail_hash
+        metadata = local_file((release or {}).get("metadata_path"))
+        expected["metadata"] = digest(metadata) if metadata else None
         if any(asset_hashes.get(k) != v or not v for k, v in expected.items()):
             blockers.append("REVIEW_ASSET_HASHES_STALE_OR_INCOMPLETE")
         for role in REVIEWERS:
@@ -151,7 +153,10 @@ def assess(entry, releases, uploads):
         or upload.get("visibility_verified") is not True
         or upload.get("target_channel") != EXPECTED_CHANNEL_ID):
         blockers.append("YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING")
-    if not release or release.get("release_authorized") is not True:
+    owner_auth = (release or {}).get("owner_authorization") if release else None
+    if (not release or release.get("release_authorized") is not True
+        or not isinstance(owner_auth, dict) or owner_auth.get("status") != "AUTHORIZED"
+        or owner_auth.get("video_sha256") != video_hash):
         blockers.append("OWNER_RELEASE_AUTHORIZATION_MISSING")
     return {
         "territory": territory, "rank": entry.get("rank"), "artist": entry.get("artist"), "title": entry.get("title"),
