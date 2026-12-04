@@ -12,15 +12,12 @@ def main():
     scope_path = ROOT / "data" / "active_task_scope.json"
     try:
         scope = json.loads(scope_path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        scope = {}
-    allowed_departments = set(scope.get("active_departments", []))
-    allowed_ids = {int(value) for value in scope.get("allowed_task_ids", [])}
-    if scope.get("pause_all_other_departments") and not (
-        "youtube" in allowed_departments or "marketing" in allowed_departments
-        or DAILY_IDS[0] in allowed_ids or DAILY_IDS[1] in allowed_ids
-    ):
-        print("Growth queue paused by owner scope: only weekly Top 10 music lyric-video work is active; no growth tasks were re-queued.")
+    except (OSError, json.JSONDecodeError) as exc:
+        raise SystemExit("Growth queue blocked: cannot verify active owner scope.") from exc
+    if not isinstance(scope, dict) or "pause_all_other_departments" not in scope:
+        raise SystemExit("Growth queue blocked: active owner scope is invalid.")
+    if scope.get("pause_all_other_departments") is True:
+        print("Growth queue paused by strict owner focus; Task #5 and Task #34 were not modified.")
         return
     tasks = json.loads(TASKS.read_text(encoding="utf-8"))
     targets = json.loads(TARGETS.read_text(encoding="utf-8"))
