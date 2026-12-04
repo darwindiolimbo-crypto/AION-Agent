@@ -1,325 +1,334 @@
 {
-  "checked_at": "2026-12-04T07:55:01.139238+00:00",
-  "adapter": "internet_archive",
+  "checked_at": "2026-12-04T08:56:21.528391+00:00",
+  "adapter": "owner_supplied_mp3_intake",
+  "intake_dir": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/assets/supplied_audio",
   "entries": [
     {
       "territory": "global",
       "rank": 1,
       "artist": "Wham!",
       "title": "Last Christmas",
-      "candidates": [
-        {
-          "identifier": "lost-christmas-wglyxx",
-          "details_url": "https://archive.org/details/lost-christmas-wglyxx",
-          "title": "Lost Christmas",
-          "creator": "Electra Diamond, Wham!",
-          "licenseurl": null,
-          "description": "",
-          "mp3_files": [],
-          "warning": "Archive metadata is uploader-supplied and is not proof that the uploader owns the recording or can grant synchronization/monetization rights."
-        },
-        {
-          "identifier": "last-christmas_202410",
-          "details_url": "https://archive.org/details/last-christmas_202410",
-          "title": "Last Christmas",
-          "creator": "Wham!",
-          "licenseurl": null,
-          "description": "Last christmas Wham! complete",
-          "mp3_files": [
-            {
-              "filename": "Last Christmas.mp3",
-              "size": 4213566,
-              "download_url": "https://archive.org/download/last-christmas_202410/Last%20Christmas.mp3",
-              "md5": "58eb7e5c726140e566aece34b642dc75",
-              "length": "263.05",
-              "source": "original"
-            }
-          ],
-          "warning": "Archive metadata is uploader-supplied and is not proof that the uploader owns the recording or can grant synchronization/monetization rights."
-        }
-      ]
+      "filename": "global_01.mp3",
+      "status": "MISSING_OWNER_SUPPLIED_MP3"
     },
     {
       "territory": "global",
       "rank": 2,
       "artist": "Justice, Tame Impala, SZA & King Gizzard & The Lizard Wizard",
       "title": "Flower In A Hurricane",
-      "candidates": []
+      "filename": "global_02.mp3",
+      "status": "MISSING_OWNER_SUPPLIED_MP3"
     },
     {
       "territory": "global",
       "rank": 3,
       "artist": "Mariah Carey",
       "title": "All I Want For Christmas Is You",
-      "candidates": [
-        {
-          "identifier": "mariah-carey",
-          "details_url": "https://archive.org/details/mariah-carey",
-          "title": "All I want for Christmas is you (8-Bit) Mariah Carey",
-          "creator": "Mariah Carey",
-          "licenseurl": null,
-          "description": "Great 8 bit song",
-          "mp3_files": [
-            {
-              "filename": "Mariah Carey.mp3",
-              "size": 8056619,
-              "download_url": "https://archive.org/download/mariah-carey/Mariah%20Carey.mp3",
-              "md5": "46faed7aa400134934c39640f374dceb",
-              "length": "247.99",
-              "source": "original"
-            }
-          ],
-          "warning": "Archive metadata is uploader-supplied and is not proof that the uploader owns the recording or can grant synchronization/monetization rights."
-        },
-        {
-          "identifier": "all-i-want-for-christmas-is-you-mariah-carey",
-          "details_url": "https://archive.org/details/all-i-want-for-christmas-is-you-mariah-carey",
-          "title": "All I Want For Christmas Is You Mariah Carey",
-          "creator": "Mariah Carey",
-          "licenseurl": null,
-          "description": "Christmas Song",
-          "mp3_files": [],
-          "warning": "Archive metadata is uploader-supplied and is not proof that the uploader owns the recording or can grant synchronization/monetization rights."
-        }
-      ]
+      "filename": "global_03.mp3",
+      "status": "MISSING_OWNER_SUPPLIED_MP3"
     },
     {
       "territory": "global",
       "rank": 4,
       "artist": "Karol G With Judeline & rusowsky",
       "title": "BbY WOW",
-      "candidates": []
+      "filename": "global_04.mp3",
+      "status": "MISSING_OWNER_SUPPLIED_MP3"
     },
     {
       "territory": "global",
       "rank": 5,
       "artist": "Ashe",
       "title": "Stop The Wedding!",
-      "candidates": []
+      "filename": "global_05.mp3",
+      "status": "MISSING_OWNER_SUPPLIED_MP3"
     },
     {
       "territory": "global",
       "rank": 6,
       "artist": "Brenda Lee",
       "title": "Rockin' Around The Christmas Tree",
-      "candidates": [
-        {
-          "identifier": "brenda-lee-rockin-around-the-christmas-tree-vinyl-rip",
-          "details_url": "https://archive.org/details/brenda-lee-rockin-around-the-christmas-tree-vinyl-rip",
-          "title": "Brenda Lee - Rockin' Around the Christmas Tree (VINYL RIP)",
-          "creator": "Brenda Lee",
-          "licenseurl": "https://creativecommons.org/licenses/by-nd/4.0/",
-          "description": "<div style=\"color:rgb(44,44,44);font-family:'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:14px;background-color:rgb(255,255,255);\"><span style=\"white-space:pre-wrap;color:rgb(15,15,15);font-family:Roboto, Arial, sans-serif;font-size:16px;\">(DO NOT TAKE THIS DOWN!)</span><span style=\"white-space:pre-wrap;color:rgb(15,15,15);font-family:Roboto, Arial, sans-serif;font-size:16px;\">\n</span><span style=\"white-space:pre-wrap;color:rgb(15,15,15);font-family:Roboto, Arial, sans-serif;font-size:16px;\">\n</span><span style=\"white-space:pre-wrap;color:rgb(15,15,15);font-family:Roboto, Arial, sans-serif;font-size:16px;\">Copyright Disclaimer Under Section 107 of the Copyright Act 1976, allowance is made for \"fair use\" for purposes such as criticism, comment, news reporting, teaching, scholarship, and research. Fair use is a use permitted by copyright statute that might otherwise be infringing. Non-profit, educational or personal use tips the balance in favor of fair use.</span><span style=\"white-space:pre-wrap;color:rgb(15,15,15);font-family:Roboto, Arial, sans-serif;font-size:16px;\">\n</span><span style=\"white-space:pre-wrap;color:rgb(15,15,15);font-family:Roboto, Arial, sans-serif;fon",
-          "mp3_files": [],
-          "warning": "Archive metadata is uploader-supplied and is not proof that the uploader owns the recording or can grant synchronization/monetization rights."
-        },
-        {
-          "identifier": "RockinAroundTheChristmasTreeBySexypurple2",
-          "details_url": "https://archive.org/details/RockinAroundTheChristmasTreeBySexypurple2",
-          "title": "Rockin' Around The Christmas Tree By Sexypurple",
-          "creator": "Brenda Lee",
-          "licenseurl": null,
-          "description": "<p class=\"MsoNormal\" align=\"center\" style=\"margin:0px 0px 0.0001pt;color:rgb(51,51,51);font-family:'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:14px;background-color:rgb(0,0,0);text-align:center;line-height:normal;\"><br /></p><p class=\"MsoNormal\" align=\"center\" style=\"margin:0px 0px 0.0001pt;color:rgb(51,51,51);font-family:'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:14px;background-color:rgb(0,0,0);text-align:center;line-height:normal;\"><a class=\"carousel-image-wrapper\" href=\"https://archive.org/download/sexypurple0509_gmail_B/b.gif\" title=\"Open full sized image\" style=\"color:rgb(42,100,150);width:1150px;height:380px;\" rel=\"ugc nofollow\"><img class=\"rot carousel-image\" alt=\"item image #1\" src=\"https://archive.org/download/sexypurple0509_gmail_B/b.gif\" style=\"border:0px;vertical-align:middle;height:auto;line-height:1;\" /></a></p><p class=\"MsoNormal\" align=\"center\" style=\"margin:0px 0px 0.0001pt;color:rgb(51,51,51);font-family:'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:14px;background-color:rgb(0,0,0);text-align:center;line-height:normal;\"><font color=\"#ffff64\" face=\"Arial, sans-serif\"><span style=\"font-size:36px;\"><b><small><small><small><big><",
-          "mp3_files": [
-            {
-              "filename": "Rockin' Around The Christmas Tree by Sexypurple2.mp3",
-              "size": 2109656,
-              "download_url": "https://archive.org/download/RockinAroundTheChristmasTreeBySexypurple2/Rockin%27%20Around%20The%20Christmas%20Tree%20by%20Sexypurple2.mp3",
-              "md5": "d7a99b45867b739646b6ab54acfee1d6",
-              "length": "131.57",
-              "source": "original"
-            },
-            {
-              "filename": "RockinAroundTheChristmasTreeBySexypurple201.mp3",
-              "size": 2108694,
-              "download_url": "https://archive.org/download/RockinAroundTheChristmasTreeBySexypurple2/RockinAroundTheChristmasTreeBySexypurple201.mp3",
-              "md5": "56db0b0deeeb4d3201da86ced5b1c419",
-              "length": "131.51",
-              "source": "original"
-            }
-          ],
-          "warning": "Archive metadata is uploader-supplied and is not proof that the uploader owns the recording or can grant synchronization/monetization rights."
-        }
-      ]
+      "filename": "global_06.mp3",
+      "status": "MISSING_OWNER_SUPPLIED_MP3"
     },
     {
       "territory": "global",
       "rank": 7,
       "artist": "Tate McRae",
       "title": "Housewife",
-      "candidates": []
+      "filename": "global_07.mp3",
+      "status": "MISSING_OWNER_SUPPLIED_MP3"
     },
     {
       "territory": "global",
       "rank": 8,
       "artist": "Bobby Helms",
       "title": "Jingle Bell Rock",
-      "candidates": [
-        {
-          "identifier": "bobby-helms-jingle-bell-rock-vinyl-rip",
-          "details_url": "https://archive.org/details/bobby-helms-jingle-bell-rock-vinyl-rip",
-          "title": "Bobby Helms - Jingle Bell Rock (VINYL RIP)",
-          "creator": "Bobby Helms",
-          "licenseurl": "https://creativecommons.org/licenses/by-nd/4.0/",
-          "description": "<div style=\"color:rgb(44,44,44);font-family:'Helvetica Neue', Helvetica, Arial, sans-serif;font-size:14px;background-color:rgb(255,255,255);\"><span style=\"white-space:pre-wrap;color:rgb(15,15,15);font-family:Roboto, Arial, sans-serif;font-size:16px;\">(DO NOT TAKE THIS DOWN!)</span><span style=\"white-space:pre-wrap;color:rgb(15,15,15);font-family:Roboto, Arial, sans-serif;font-size:16px;\">\n</span><span style=\"white-space:pre-wrap;color:rgb(15,15,15);font-family:Roboto, Arial, sans-serif;font-size:16px;\">\n</span><span style=\"white-space:pre-wrap;color:rgb(15,15,15);font-family:Roboto, Arial, sans-serif;font-size:16px;\">Copyright Disclaimer Under Section 107 of the Copyright Act 1976, allowance is made for \"fair use\" for purposes such as criticism, comment, news reporting, teaching, scholarship, and research. Fair use is a use permitted by copyright statute that might otherwise be infringing. Non-profit, educational or personal use tips the balance in favor of fair use.</span><span style=\"white-space:pre-wrap;color:rgb(15,15,15);font-family:Roboto, Arial, sans-serif;font-size:16px;\">\n</span><span style=\"white-space:pre-wrap;color:rgb(15,15,15);font-family:Roboto, Arial, sans-serif;fon",
-          "mp3_files": [],
-          "warning": "Archive metadata is uploader-supplied and is not proof that the uploader owns the recording or can grant synchronization/monetization rights."
-        },
-        {
-          "identifier": "jingle-bell-rock_20231224",
-          "details_url": "https://archive.org/details/jingle-bell-rock_20231224",
-          "title": "Jingle Bell Rock",
-          "creator": "Bobby Helms",
-          "licenseurl": null,
-          "description": "Villancico Navideño creado por Bobby Hellms en 1957",
-          "mp3_files": [
-            {
-              "filename": "Jingle Bell Rock.mp3",
-              "size": 260749,
-              "download_url": "https://archive.org/download/jingle-bell-rock_20231224/Jingle%20Bell%20Rock.mp3",
-              "md5": "4676a1aec16d53945fceb20b19e77df9",
-              "length": "130.22",
-              "source": "original"
-            }
-          ],
-          "warning": "Archive metadata is uploader-supplied and is not proof that the uploader owns the recording or can grant synchronization/monetization rights."
-        },
-        {
-          "identifier": "jingle-bell-rock-instrumental-version",
-          "details_url": "https://archive.org/details/jingle-bell-rock-instrumental-version",
-          "title": "Jingle Bell Rock (Instrumental Version)",
-          "creator": "Bobby Helms",
-          "licenseurl": null,
-          "description": "Original version of Jingle Bell Rock but instrumental",
-          "mp3_files": [
-            {
-              "filename": "Jingle Bell Rock (Instrumental Version).mp3",
-              "size": 2984969,
-              "download_url": "https://archive.org/download/jingle-bell-rock-instrumental-version/Jingle%20Bell%20Rock%20%28Instrumental%20Version%29.mp3",
-              "md5": "591e2956f3f338a68193b4702e78afde",
-              "length": "121.44",
-              "source": "original"
-            }
-          ],
-          "warning": "Archive metadata is uploader-supplied and is not proof that the uploader owns the recording or can grant synchronization/monetization rights."
-        },
-        {
-          "identifier": "78_jingle-bell-rock_bobby-helms_joe-beal_jim-boothe_gbia10499455_item",
-          "details_url": "https://archive.org/details/78_jingle-bell-rock_bobby-helms_joe-beal_jim-boothe_gbia10499455_item",
-          "title": "Jingle Bell Rock",
-          "creator": "Bobby Helms",
-          "licenseurl": null,
-          "description": "<div>Written by Joe Beal, Jim Boothe</div><div>Performed by Bobby Helms</div>",
-          "mp3_files": [],
-          "warning": "Archive metadata is uploader-supplied and is not proof that the uploader owns the recording or can grant synchronization/monetization rights."
-        },
-        {
-          "identifier": "JingleBellRock_201709",
-          "details_url": "https://archive.org/details/JingleBellRock_201709",
-          "title": "Jingle Bell Rock",
-          "creator": "Bobby Helms",
-          "licenseurl": null,
-          "description": "yay",
-          "mp3_files": [
-            {
-              "filename": "Jingle Bell RockBobby Helms 1957.mp3",
-              "size": 3163670,
-              "download_url": "https://archive.org/download/JingleBellRock_201709/Jingle%20Bell%20RockBobby%20Helms%201957.mp3",
-              "md5": "26de41dbb84b2dea5d1fe464812595c8",
-              "length": "131.79",
-              "source": "original"
-            }
-          ],
-          "warning": "Archive metadata is uploader-supplied and is not proof that the uploader owns the recording or can grant synchronization/monetization rights."
-        }
-      ]
+      "filename": "global_08.mp3",
+      "status": "MISSING_OWNER_SUPPLIED_MP3"
     },
     {
       "territory": "global",
       "rank": 9,
       "artist": "Ariana Grande",
       "title": "Santa Tell Me",
-      "candidates": []
+      "filename": "global_09.mp3",
+      "status": "MISSING_OWNER_SUPPLIED_MP3"
     },
     {
       "territory": "global",
       "rank": 10,
       "artist": "Jamie Miller",
       "title": "Babydoll",
-      "candidates": []
+      "filename": "global_10.mp3",
+      "status": "MISSING_OWNER_SUPPLIED_MP3"
     },
     {
       "territory": "philippines",
       "rank": 1,
       "artist": "SHEAN",
       "title": "ako ang bagyo",
-      "candidates": []
+      "filename": "philippines_01.mp3",
+      "status": "MISSING_OWNER_SUPPLIED_MP3"
     },
     {
       "territory": "philippines",
       "rank": 2,
       "artist": "Mariah Deborah",
       "title": "Na Para Bang",
-      "candidates": []
+      "filename": "philippines_02.mp3",
+      "status": "MISSING_OWNER_SUPPLIED_MP3"
     },
     {
       "territory": "philippines",
       "rank": 3,
       "artist": "RAPROJECT SIX & MADAM SAUCE",
       "title": "Baby 123",
-      "candidates": []
+      "filename": "philippines_03.mp3",
+      "status": "MISSING_OWNER_SUPPLIED_MP3"
     },
     {
       "territory": "philippines",
       "rank": 4,
       "artist": "Ashe",
       "title": "Stop The Wedding!",
-      "candidates": []
+      "filename": "philippines_04.mp3",
+      "status": "MISSING_OWNER_SUPPLIED_MP3"
     },
     {
       "territory": "philippines",
       "rank": 5,
       "artist": "GEHLEE",
       "title": "Closer",
-      "candidates": []
+      "filename": "philippines_05.mp3",
+      "status": "MISSING_OWNER_SUPPLIED_MP3"
     },
     {
       "territory": "philippines",
       "rank": 6,
       "artist": "RAPROJECT SIX",
       "title": "Alabang",
-      "candidates": []
+      "filename": "philippines_06.mp3",
+      "status": "MISSING_OWNER_SUPPLIED_MP3"
     },
     {
       "territory": "philippines",
       "rank": 7,
       "artist": "HELLMERRY",
       "title": "Summer Crush",
-      "candidates": []
+      "filename": "philippines_07.mp3",
+      "status": "MISSING_OWNER_SUPPLIED_MP3"
     },
     {
       "territory": "philippines",
       "rank": 8,
       "artist": "Uncle Dags & Fern.",
       "title": "Buenos Dias",
-      "candidates": []
+      "filename": "philippines_08.mp3",
+      "status": "MISSING_OWNER_SUPPLIED_MP3"
     },
     {
       "territory": "philippines",
       "rank": 9,
       "artist": "Esremborak",
       "title": "Mahal Magmahal",
-      "candidates": []
+      "filename": "philippines_09.mp3",
+      "status": "MISSING_OWNER_SUPPLIED_MP3"
     },
     {
       "territory": "philippines",
       "rank": 10,
       "artist": "Uncle Dags & Gaspari",
       "title": "Weng Weng",
-      "candidates": []
+      "filename": "philippines_10.mp3",
+      "status": "MISSING_OWNER_SUPPLIED_MP3"
     }
   ],
-  "downloaded": [],
+  "verified": [],
+  "missing": [
+    {
+      "territory": "global",
+      "rank": 1,
+      "artist": "Wham!",
+      "title": "Last Christmas",
+      "filename": "global_01.mp3",
+      "status": "MISSING_OWNER_SUPPLIED_MP3"
+    },
+    {
+      "territory": "global",
+      "rank": 2,
+      "artist": "Justice, Tame Impala, SZA & King Gizzard & The Lizard Wizard",
+      "title": "Flower In A Hurricane",
+      "filename": "global_02.mp3",
+      "status": "MISSING_OWNER_SUPPLIED_MP3"
+    },
+    {
+      "territory": "global",
+      "rank": 3,
+      "artist": "Mariah Carey",
+      "title": "All I Want For Christmas Is You",
+      "filename": "global_03.mp3",
+      "status": "MISSING_OWNER_SUPPLIED_MP3"
+    },
+    {
+      "territory": "global",
+      "rank": 4,
+      "artist": "Karol G With Judeline & rusowsky",
+      "title": "BbY WOW",
+      "filename": "global_04.mp3",
+      "status": "MISSING_OWNER_SUPPLIED_MP3"
+    },
+    {
+      "territory": "global",
+      "rank": 5,
+      "artist": "Ashe",
+      "title": "Stop The Wedding!",
+      "filename": "global_05.mp3",
+      "status": "MISSING_OWNER_SUPPLIED_MP3"
+    },
+    {
+      "territory": "global",
+      "rank": 6,
+      "artist": "Brenda Lee",
+      "title": "Rockin' Around The Christmas Tree",
+      "filename": "global_06.mp3",
+      "status": "MISSING_OWNER_SUPPLIED_MP3"
+    },
+    {
+      "territory": "global",
+      "rank": 7,
+      "artist": "Tate McRae",
+      "title": "Housewife",
+      "filename": "global_07.mp3",
+      "status": "MISSING_OWNER_SUPPLIED_MP3"
+    },
+    {
+      "territory": "global",
+      "rank": 8,
+      "artist": "Bobby Helms",
+      "title": "Jingle Bell Rock",
+      "filename": "global_08.mp3",
+      "status": "MISSING_OWNER_SUPPLIED_MP3"
+    },
+    {
+      "territory": "global",
+      "rank": 9,
+      "artist": "Ariana Grande",
+      "title": "Santa Tell Me",
+      "filename": "global_09.mp3",
+      "status": "MISSING_OWNER_SUPPLIED_MP3"
+    },
+    {
+      "territory": "global",
+      "rank": 10,
+      "artist": "Jamie Miller",
+      "title": "Babydoll",
+      "filename": "global_10.mp3",
+      "status": "MISSING_OWNER_SUPPLIED_MP3"
+    },
+    {
+      "territory": "philippines",
+      "rank": 1,
+      "artist": "SHEAN",
+      "title": "ako ang bagyo",
+      "filename": "philippines_01.mp3",
+      "status": "MISSING_OWNER_SUPPLIED_MP3"
+    },
+    {
+      "territory": "philippines",
+      "rank": 2,
+      "artist": "Mariah Deborah",
+      "title": "Na Para Bang",
+      "filename": "philippines_02.mp3",
+      "status": "MISSING_OWNER_SUPPLIED_MP3"
+    },
+    {
+      "territory": "philippines",
+      "rank": 3,
+      "artist": "RAPROJECT SIX & MADAM SAUCE",
+      "title": "Baby 123",
+      "filename": "philippines_03.mp3",
+      "status": "MISSING_OWNER_SUPPLIED_MP3"
+    },
+    {
+      "territory": "philippines",
+      "rank": 4,
+      "artist": "Ashe",
+      "title": "Stop The Wedding!",
+      "filename": "philippines_04.mp3",
+      "status": "MISSING_OWNER_SUPPLIED_MP3"
+    },
+    {
+      "territory": "philippines",
+      "rank": 5,
+      "artist": "GEHLEE",
+      "title": "Closer",
+      "filename": "philippines_05.mp3",
+      "status": "MISSING_OWNER_SUPPLIED_MP3"
+    },
+    {
+      "territory": "philippines",
+      "rank": 6,
+      "artist": "RAPROJECT SIX",
+      "title": "Alabang",
+      "filename": "philippines_06.mp3",
+      "status": "MISSING_OWNER_SUPPLIED_MP3"
+    },
+    {
+      "territory": "philippines",
+      "rank": 7,
+      "artist": "HELLMERRY",
+      "title": "Summer Crush",
+      "filename": "philippines_07.mp3",
+      "status": "MISSING_OWNER_SUPPLIED_MP3"
+    },
+    {
+      "territory": "philippines",
+      "rank": 8,
+      "artist": "Uncle Dags & Fern.",
+      "title": "Buenos Dias",
+      "filename": "philippines_08.mp3",
+      "status": "MISSING_OWNER_SUPPLIED_MP3"
+    },
+    {
+      "territory": "philippines",
+      "rank": 9,
+      "artist": "Esremborak",
+      "title": "Mahal Magmahal",
+      "filename": "philippines_09.mp3",
+      "status": "MISSING_OWNER_SUPPLIED_MP3"
+    },
+    {
+      "territory": "philippines",
+      "rank": 10,
+      "artist": "Uncle Dags & Gaspari",
+      "title": "Weng Weng",
+      "filename": "philippines_10.mp3",
+      "status": "MISSING_OWNER_SUPPLIED_MP3"
+    }
+  ],
   "errors": [],
-  "status": "DISCOVERY_COMPLETE_NO_DOWNLOADS"
+  "network_search_performed": false,
+  "download_performed": false,
+  "status": "OWNER_MP3_INTAKE_INCOMPLETE"
 }
