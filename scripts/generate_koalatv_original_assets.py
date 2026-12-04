@@ -44,7 +44,7 @@ def main() -> int:
         ],
     }
     REPORT.write_text(
-        json.dumps(report, indent=2, ensure_ascii=False) + "\\n",
+        json.dumps(report, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
     print(json.dumps(report, indent=2, ensure_ascii=False))
