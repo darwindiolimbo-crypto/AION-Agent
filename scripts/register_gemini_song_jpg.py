@@ -110,6 +110,9 @@ def main() -> int:
     entry["background_generation"] = {
         "status": "GENERATED_AND_VERIFIED",
         "provider": "gemini_image",
+        "model": "Gemini Apps Nano Banana",
+        "prompt_provider": "gemini_apps",
+        "prompt_model": "Gemini Apps",
         "generated_at": evidence["created_at"],
         "prompt": prompt,
         "visual_relevance": args.visual_relevance,
