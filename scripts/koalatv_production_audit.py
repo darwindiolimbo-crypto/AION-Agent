@@ -174,7 +174,7 @@ def main():
                 seen_backgrounds[bg] = results.index(item)
     counts = {
         "chart_entries": len(results),
-        "gemini_jpgs": sum("UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED" not in x["blockers"] for x in results),
+        "gemini_jpgs": sum(not any(b.startswith(("UNIQUE_GEMINI_JPG_", "GEMINI_JPG_")) or b == "DUPLICATE_GEMINI_JPG_REUSED" for b in x["blockers"]) for x in results),
         "rendered_mp4s": sum("FULL_RENDERED_MP4_MISSING_OR_HASH_MISMATCH" not in x["blockers"] for x in results),
         "independently_approved": sum("FOUR_INDEPENDENT_REVIEWS_MISSING" not in x["blockers"] and not any(b.startswith("REVIEW_") for b in x["blockers"]) and "REVIEWERS_NOT_DISTINCT" not in x["blockers"] for x in results),
         "youtube_uploads_verified": sum("YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING" not in x["blockers"] for x in results),
@@ -198,8 +198,8 @@ def main():
     report = {
         "schema_version": 1, "audited_at": datetime.now(timezone.utc).isoformat(),
         "status": "READY_FOR_RELEASE" if ready else "PRODUCTION_BLOCKED",
-        "completion_is_based_on": "actual files, hashes, one consolidated source-use permission assessment, review records and YouTube receipts; never agent text/status",
-        "counts": counts, "chart_integrity": {"passed": chart_ok, "gaps": chart_gaps},
+        "completion_is_based_on": "actual files, hashes, technical QA, review records and YouTube receipts; AION does not pre-classify source-use permission or predict Content ID; never agent text/status",
+        "counts": counts, "chart_integrity": {"passed": chart_ok, "scope": "rank structure only; chart source contents and freshness are not independently verified by this artifact audit", "gaps": chart_gaps},
         "blocked_tracks": [x for x in results if x["status"] != "READY"],
         "tracks": results,
     }
