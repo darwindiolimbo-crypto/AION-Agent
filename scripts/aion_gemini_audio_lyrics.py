@@ -99,7 +99,10 @@ The final cue must cover the final sung lyric audible in this segment, not the a
     raw_path.write_text(text + "\n", encoding="utf-8")
     receipt.update({"provider": "gemini", "model": model,
                     "generated_at": datetime.now(timezone.utc).isoformat(),
-                    "raw_response_file": str(raw_path.relative_to(ROOT)),\n                    "chunk_index": chunk_index, "chunk_count": chunk_count,\n                    "track_offset_seconds": round(track_offset, 3),\n                    "segment_duration_seconds": round(duration, 3)})
+                    "raw_response_file": str(raw_path.relative_to(ROOT)),
+                    "chunk_index": chunk_index, "chunk_count": chunk_count,
+                    "track_offset_seconds": round(track_offset, 3),
+                    "segment_duration_seconds": round(duration, 3)})
     try:
         result = json.loads(text)
     except json.JSONDecodeError as exc:
