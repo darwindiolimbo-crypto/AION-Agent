@@ -1,6 +1,6 @@
 # KoalaTV Hourly Supervisor Audit
 
-- Checked: 2026-12-04T17:17:24.769632+08:00
+- Checked: 2026-12-05T02:18:51.137580+08:00
 - Timezone: Asia/Manila
 - Owner focus: strict task-ID allowlist 4; animation, growth campaigns, creator discovery and unrelated work are paused.
 - Account Manager activity is limited to KoalaTV Top 10 release verification.
@@ -26,9 +26,9 @@
 
 - Channel: KoalaTV
 - Subscribers: 38
-- Lifetime channel views: 5815
-- Public video count: 29
-- Recent uploads scanned: 33
+- Lifetime channel views: 5820
+- Public video count: 34
+- Recent uploads scanned: 38
 
 ## Promotion-ready public video catalog
 
