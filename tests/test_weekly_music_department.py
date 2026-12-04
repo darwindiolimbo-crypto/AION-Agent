@@ -82,7 +82,7 @@ class WeeklyMusicDepartmentTests(unittest.TestCase):
         self.assertIn("genuine full-length original vocal performance", queue)
         self.assertIn("ComfyUI-generated song-specific", queue)
         self.assertIn("instrumental placeholders", queue)
-        self.assertIn("audio/video upload receipt", queue.lower())
+        self.assertIn("genuine YouTube API receipts", queue)
         self.assertNotIn("FREE_COMFYUI_BACKGROUND_GENERATION_NOT_CONFIGURED", queue)
         self.assertIn("cloud-rendered MP4", publisher)
         self.assertNotIn("Clipchamp", publisher)
