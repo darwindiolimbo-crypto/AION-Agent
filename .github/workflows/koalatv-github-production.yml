@@ -1,0 +1,152 @@
+name: KoalaTV GitHub Production
+
+on:
+  workflow_dispatch:
+    inputs:
+      territory:
+        description: Chart territory to produce
+        required: true
+        type: choice
+        options:
+          - global
+          - philippines
+          - both
+        default: global
+  schedule:
+    # Sunday 00:17 Manila time (Saturday 16:17 UTC), after the weekly chart update.
+    - cron: "17 16 * * 6"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: koalatv-github-production-${ github.event.inputs.territory || 'global' }
+  cancel-in-progress: false
+
+jobs:
+  produce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+
+      - name: Install FFmpeg and Python image support
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          python3 -m pip install --upgrade pillow
+
+      - name: Verify committed chart MP3 inventory
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, subprocess, hashlib
+          root = pathlib.Path.cwd()
+          manifest = json.loads(pathlib.Path("production/music_lyric_videos/weekly_manifest.json").read_text())
+          territory = "${ github.event.inputs.territory || 'global' }"
+          regions = ("global", "philippines") if territory == "both" else (territory,)
+          for region in regions:
+              rows = sorted((x for x in manifest["entries"] if x.get("territory") == region and 1 <= int(x.get("rank", 999)) <= 10), key=lambda x: x["rank"])
+              if len(rows) != 10 or [x["rank"] for x in rows] != list(range(1, 11)):
+                  raise SystemExit(f"{region}: expected exactly ranks 1-10, found {len(rows)}")
+              for row in rows:
+                  p = (root / row["audio_file"]).resolve()
+                  if root not in p.parents or not p.is_file() or p.stat().st_size == 0:
+                      raise SystemExit(f"Missing/unsafe MP3: {row.get('territory')} #{row.get('rank')}")
+                  probe = json.loads(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration:stream=codec_name,codec_type","-of","json",str(p)]))
+                  streams = [s for s in probe.get("streams",[]) if s.get("codec_type")=="audio"]
+                  duration = float(probe.get("format",{}).get("duration") or 0)
+                  digest = hashlib.sha256(p.read_bytes()).hexdigest()
+                  if len(streams)!=1 or streams[0].get("codec_name")!="mp3" or not 120<=duration<=600:
+                      raise SystemExit(f"Invalid full-track MP3: {p.name}")
+                  if row.get("audio_sha256") and row["audio_sha256"] != digest:
+                      raise SystemExit(f"MP3 hash mismatch: {p.name}")
+                  print(f"VERIFIED {region} #{row['rank']}: {duration:.2f}s {digest}")
+          PY
+
+      - name: Generate audio-aligned LRC and SRT with Gemini
+        id: lyrics
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }
+          AION_GEMINI_AUDIO_MODEL: gemini-3.5-flash-lite
+        run: |
+          set +e
+          territory="${ github.event.inputs.territory || 'global' }"
+          regions="global philippines"
+          if [ "$territory" != "both" ]; then regions="$territory"; fi
+          mkdir -p production/music_lyric_videos/assets/gemini_lyrics
+          for region in $regions; do
+            while true; do
+              output="$(python3 scripts/aion_gemini_audio_lyrics.py --territory "$region" --next 2>&1)"
+              status=$?
+              printf '%s\n' "$output"
+              if [ "$status" -ne 0 ]; then
+                echo "::warning::Gemini lyric generation paused for $region; exact provider/validation error is recorded above."
+                break
+              fi
+              case "$output" in
+                *ALL_TRACKS_HAVE_GEMINI_LYRIC_PACKAGES*) break ;;
+              esac
+            done
+          done
+
+      - name: Render full-length videos with GitHub-hosted FFmpeg
+        id: render
+        continue-on-error: true
+        run: |
+          set +e
+          python3 scripts/koalatv_offline_top10.py --territory "${ github.event.inputs.territory || 'global' }"
+          code=$?
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Run deterministic production audit
+        if: always()
+        continue-on-error: true
+        run: python3 scripts/koalatv_production_audit.py
+
+      - name: Upload production outputs and evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: koalatv-production-${ github.run_number }
+          path: |
+            production/music_lyric_videos/assets/gemini_lyrics/
+            production/music_lyric_videos/rendered_offline_top10/
+            production/music_lyric_videos/LATEST_OFFLINE_TOP10_RUN.json
+            production/music_lyric_videos/original_release_candidates.json
+            production/music_lyric_videos/LATEST_PRODUCTION_AUDIT.json
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Commit generated lyric packages and manifest to main
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f production/music_lyric_videos/weekly_manifest.json
+          if [ -d production/music_lyric_videos/assets/gemini_lyrics ]; then
+            git add -f production/music_lyric_videos/assets/gemini_lyrics/
+          fi
+          for path in production/music_lyric_videos/LATEST_OFFLINE_TOP10_RUN.json production/music_lyric_videos/original_release_candidates.json production/music_lyric_videos/LATEST_PRODUCTION_AUDIT.json; do
+            if [ -f "$path" ]; then git add -f "$path"; fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "KoalaTV GitHub production: save generated assets and evidence"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          else
+            echo "No generated files changed."
+          fi
+
+      - name: Report incomplete production as a failed workflow
+        if: always()
+        run: |
+          if [ "${ steps.render.outputs.exit_code || '2' }" != "0" ]; then
+            echo "::error::Production is incomplete. Inspect the uploaded artifact and LATEST_OFFLINE_TOP10_RUN.json; missing assets are not represented as completed videos."
+            exit 1
+          fi
