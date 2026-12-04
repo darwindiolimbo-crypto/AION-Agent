@@ -398,13 +398,12 @@
       "rights": {
         "platform_evaluation": "AWAITING_YOUTUBE"
       },
-      "audio_sha256": null,
+      "audio_sha256": "21e1bb0f60c2b299805d267b39745e99cf9bee6044535f47b9a9daaf71b7a5cf",
       "lrc_sha256": null,
       "srt_sha256": null,
       "background_sha256": null,
       "video_sha256": null,
       "blockers": [
-        "CHART_MP3_FILE_MISSING_OR_HASH_MISMATCH",
         "FOUR_INDEPENDENT_REVIEWS_MISSING",
         "FULL_RENDERED_MP4_MISSING_OR_HASH_MISMATCH",
         "HASH_BOUND_FINAL_MP4_LISTENING_REVIEW_MISSING",
@@ -928,13 +927,12 @@
       "rights": {
         "platform_evaluation": "AWAITING_YOUTUBE"
       },
-      "audio_sha256": null,
+      "audio_sha256": "21e1bb0f60c2b299805d267b39745e99cf9bee6044535f47b9a9daaf71b7a5cf",
       "lrc_sha256": null,
       "srt_sha256": null,
       "background_sha256": null,
       "video_sha256": null,
       "blockers": [
-        "CHART_MP3_FILE_MISSING_OR_HASH_MISMATCH",
         "FOUR_INDEPENDENT_REVIEWS_MISSING",
         "FULL_RENDERED_MP4_MISSING_OR_HASH_MISMATCH",
         "HASH_BOUND_FINAL_MP4_LISTENING_REVIEW_MISSING",

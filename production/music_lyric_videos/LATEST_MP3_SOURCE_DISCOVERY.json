@@ -1,7 +1,7 @@
 {
-  "checked_at": "2026-12-04T15:35:57.563964+00:00",
+  "checked_at": "2026-12-04T15:54:34.785109+00:00",
   "adapter": "owner_supplied_mp3_filename_similarity_match",
-  "match_rule": "recursive MP3 inventory; fuzzy filename comparison against chart title and artist; no filename convention or network search",
+  "match_rule": "exact owner filename and SHA-256 first; fuzzy filename comparison only for unassigned files; no network search",
   "intake_dir": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio",
   "file_list": [
     {
@@ -85,6 +85,8 @@
       "status": "MP3_INTEGRITY_VERIFIED"
     }
   ],
+  "phone_imports": [],
+  "phone_import_errors": [],
   "entries": [
     {
       "territory": "global",
@@ -191,80 +193,91 @@
       "rank": 1,
       "title": "ako ang bagyo",
       "artist": "SHEAN",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "status": "PHONE_ONLY_MP3_NOT_PRESENT_IN_GITHUB_REPOSITORY",
+      "device_path": "/storage/emulated/0/Music/SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
+      "expected_repository_path": "production/music_lyric_videos/audio/SHEAN - ako ang bagyo (Lyrics)_256k.mp3"
     },
     {
       "territory": "philippines",
       "rank": 2,
       "title": "Na Para Bang",
       "artist": "Mariah Deborah",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "status": "PHONE_ONLY_MP3_NOT_PRESENT_IN_GITHUB_REPOSITORY",
+      "device_path": "/storage/emulated/0/Music/Na Para Bang - Mariah Deborah (Lyrics)_256k.mp3",
+      "expected_repository_path": "production/music_lyric_videos/audio/Na Para Bang - Mariah Deborah (Lyrics)_256k.mp3"
     },
     {
       "territory": "philippines",
       "rank": 3,
       "title": "Baby 123",
       "artist": "RAPROJECT SIX & MADAM SAUCE",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "status": "PHONE_ONLY_MP3_NOT_PRESENT_IN_GITHUB_REPOSITORY",
+      "device_path": "/storage/emulated/0/Music/GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
+      "expected_repository_path": "production/music_lyric_videos/audio/GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3"
     },
     {
       "territory": "philippines",
       "rank": 4,
       "title": "Stop The Wedding!",
       "artist": "Ashe",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "status": "EXISTING_HASH_VERIFIED_MATCH",
+      "selected_file": "production/music_lyric_videos/audio/Stop The Wedding! - Ashe (Lirik)_256k.mp3",
+      "match_score": 1.0,
+      "match_margin": 1.0
     },
     {
       "territory": "philippines",
       "rank": 5,
       "title": "Closer",
       "artist": "GEHLEE",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "status": "PHONE_ONLY_MP3_NOT_PRESENT_IN_GITHUB_REPOSITORY",
+      "device_path": "/storage/emulated/0/Music/GEHLEE - Closer (Lyrics)_256k.mp3",
+      "expected_repository_path": "production/music_lyric_videos/audio/GEHLEE - Closer (Lyrics)_256k.mp3"
     },
     {
       "territory": "philippines",
       "rank": 6,
       "title": "Alabang",
       "artist": "RAPROJECT SIX",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "status": "PHONE_ONLY_MP3_NOT_PRESENT_IN_GITHUB_REPOSITORY",
+      "device_path": "/storage/emulated/0/Music/RAPROJECT SIX - ALABANG (Official Lyric Visualizer)_256k.mp3",
+      "expected_repository_path": "production/music_lyric_videos/audio/RAPROJECT SIX - ALABANG (Official Lyric Visualizer)_256k.mp3"
     },
     {
       "territory": "philippines",
       "rank": 7,
       "title": "Summer Crush",
       "artist": "HELLMERRY",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "status": "PHONE_ONLY_MP3_NOT_PRESENT_IN_GITHUB_REPOSITORY",
+      "device_path": "/storage/emulated/0/Music/HELLMERRY - Summer Crush (Lyrics)_256k.mp3",
+      "expected_repository_path": "production/music_lyric_videos/audio/HELLMERRY - Summer Crush (Lyrics)_256k.mp3"
     },
     {
       "territory": "philippines",
       "rank": 8,
       "title": "Buenos Dias",
       "artist": "Uncle Dags & Fern.",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "status": "PHONE_ONLY_MP3_NOT_PRESENT_IN_GITHUB_REPOSITORY",
+      "device_path": "/storage/emulated/0/Music/UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
+      "expected_repository_path": "production/music_lyric_videos/audio/UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3"
     },
     {
       "territory": "philippines",
       "rank": 9,
       "title": "Mahal Magmahal",
       "artist": "Esremborak",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "status": "PHONE_ONLY_MP3_NOT_PRESENT_IN_GITHUB_REPOSITORY",
+      "device_path": "/storage/emulated/0/Music/Esremborak - Mahal Magmahal_256k.mp3",
+      "expected_repository_path": "production/music_lyric_videos/audio/Esremborak - Mahal Magmahal_256k.mp3"
     },
     {
       "territory": "philippines",
       "rank": 10,
       "title": "Weng Weng",
       "artist": "Uncle Dags & Gaspari",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "status": "PHONE_ONLY_MP3_NOT_PRESENT_IN_GITHUB_REPOSITORY",
+      "device_path": "/storage/emulated/0/Music/Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
+      "expected_repository_path": "production/music_lyric_videos/audio/Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3"
     }
   ],
   "verified": [
@@ -367,6 +380,16 @@
       "selected_file": "production/music_lyric_videos/audio/Jamie Miller - Babydoll (Lyrics)_256k.mp3",
       "match_score": 1.0,
       "match_margin": 1.0
+    },
+    {
+      "territory": "philippines",
+      "rank": 4,
+      "title": "Stop The Wedding!",
+      "artist": "Ashe",
+      "status": "EXISTING_HASH_VERIFIED_MATCH",
+      "selected_file": "production/music_lyric_videos/audio/Stop The Wedding! - Ashe (Lirik)_256k.mp3",
+      "match_score": 1.0,
+      "match_margin": 1.0
     }
   ],
   "missing": [
@@ -375,80 +398,81 @@
       "rank": 1,
       "title": "ako ang bagyo",
       "artist": "SHEAN",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "status": "PHONE_ONLY_MP3_NOT_PRESENT_IN_GITHUB_REPOSITORY",
+      "device_path": "/storage/emulated/0/Music/SHEAN - ako ang bagyo (Lyrics)_256k.mp3",
+      "expected_repository_path": "production/music_lyric_videos/audio/SHEAN - ako ang bagyo (Lyrics)_256k.mp3"
     },
     {
       "territory": "philippines",
       "rank": 2,
       "title": "Na Para Bang",
       "artist": "Mariah Deborah",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "status": "PHONE_ONLY_MP3_NOT_PRESENT_IN_GITHUB_REPOSITORY",
+      "device_path": "/storage/emulated/0/Music/Na Para Bang - Mariah Deborah (Lyrics)_256k.mp3",
+      "expected_repository_path": "production/music_lyric_videos/audio/Na Para Bang - Mariah Deborah (Lyrics)_256k.mp3"
     },
     {
       "territory": "philippines",
       "rank": 3,
       "title": "Baby 123",
       "artist": "RAPROJECT SIX & MADAM SAUCE",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
-    },
-    {
-      "territory": "philippines",
-      "rank": 4,
-      "title": "Stop The Wedding!",
-      "artist": "Ashe",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "status": "PHONE_ONLY_MP3_NOT_PRESENT_IN_GITHUB_REPOSITORY",
+      "device_path": "/storage/emulated/0/Music/GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3",
+      "expected_repository_path": "production/music_lyric_videos/audio/GDK FT. MADAM SAUCE - BABY 123 (LYRICS)_256k.mp3"
     },
     {
       "territory": "philippines",
       "rank": 5,
       "title": "Closer",
       "artist": "GEHLEE",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "status": "PHONE_ONLY_MP3_NOT_PRESENT_IN_GITHUB_REPOSITORY",
+      "device_path": "/storage/emulated/0/Music/GEHLEE - Closer (Lyrics)_256k.mp3",
+      "expected_repository_path": "production/music_lyric_videos/audio/GEHLEE - Closer (Lyrics)_256k.mp3"
     },
     {
       "territory": "philippines",
       "rank": 6,
       "title": "Alabang",
       "artist": "RAPROJECT SIX",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "status": "PHONE_ONLY_MP3_NOT_PRESENT_IN_GITHUB_REPOSITORY",
+      "device_path": "/storage/emulated/0/Music/RAPROJECT SIX - ALABANG (Official Lyric Visualizer)_256k.mp3",
+      "expected_repository_path": "production/music_lyric_videos/audio/RAPROJECT SIX - ALABANG (Official Lyric Visualizer)_256k.mp3"
     },
     {
       "territory": "philippines",
       "rank": 7,
       "title": "Summer Crush",
       "artist": "HELLMERRY",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "status": "PHONE_ONLY_MP3_NOT_PRESENT_IN_GITHUB_REPOSITORY",
+      "device_path": "/storage/emulated/0/Music/HELLMERRY - Summer Crush (Lyrics)_256k.mp3",
+      "expected_repository_path": "production/music_lyric_videos/audio/HELLMERRY - Summer Crush (Lyrics)_256k.mp3"
     },
     {
       "territory": "philippines",
       "rank": 8,
       "title": "Buenos Dias",
       "artist": "Uncle Dags & Fern.",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "status": "PHONE_ONLY_MP3_NOT_PRESENT_IN_GITHUB_REPOSITORY",
+      "device_path": "/storage/emulated/0/Music/UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3",
+      "expected_repository_path": "production/music_lyric_videos/audio/UNCLE DAGS - BUENOS DIAS (LYRICS)_256k.mp3"
     },
     {
       "territory": "philippines",
       "rank": 9,
       "title": "Mahal Magmahal",
       "artist": "Esremborak",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "status": "PHONE_ONLY_MP3_NOT_PRESENT_IN_GITHUB_REPOSITORY",
+      "device_path": "/storage/emulated/0/Music/Esremborak - Mahal Magmahal_256k.mp3",
+      "expected_repository_path": "production/music_lyric_videos/audio/Esremborak - Mahal Magmahal_256k.mp3"
     },
     {
       "territory": "philippines",
       "rank": 10,
       "title": "Weng Weng",
       "artist": "Uncle Dags & Gaspari",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "status": "PHONE_ONLY_MP3_NOT_PRESENT_IN_GITHUB_REPOSITORY",
+      "device_path": "/storage/emulated/0/Music/Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3",
+      "expected_repository_path": "production/music_lyric_videos/audio/Uncle Dags - Weng Weng (Lyrics) ft. Gaspari_256k.mp3"
     }
   ],
   "review_required": [],

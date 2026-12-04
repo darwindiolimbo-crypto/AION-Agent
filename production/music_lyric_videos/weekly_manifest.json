@@ -463,9 +463,12 @@
           "assessment_note": "No affirmative denial or restriction recorded. Rights evidence has not yet been assessed; this is not a copyright-blocked finding."
         }
       },
-      "audio_file": "",
+      "audio_file": "production/music_lyric_videos/audio/Stop The Wedding! - Ashe (Lirik)_256k.mp3",
       "lyrics_file": "",
-      "background_file": ""
+      "background_file": "",
+      "audio_sha256": "21e1bb0f60c2b299805d267b39745e99cf9bee6044535f47b9a9daaf71b7a5cf",
+      "audio_duration_seconds": 198.856,
+      "audio_source": "owner_supplied_repository"
     },
     {
       "territory": "philippines",
