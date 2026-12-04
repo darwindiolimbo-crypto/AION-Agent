@@ -212,7 +212,7 @@ def collect_production_evidence():
         "note": (
             "Historical YouTube API receipts, release validity, and public read-back are reported separately. "
             "An invalidated upload is not a valid release; a rejected initiation is not an uncertain upload or receipt. "
-            "File-presence checks do not replace independent QA, hash-bound approvals or YouTube public read-back."
+            "Stored visibility_verified records the upload-time readback only; it is not a current post-invalidation visibility check. File-presence checks do not replace independent QA, hash-bound approvals or YouTube public read-back."
         ),
     }
 
@@ -300,7 +300,7 @@ DETERMINISTIC PRODUCTION EVIDENCE (do not override with model guesses):
 RECOVERY HISTORY (do not retry IDs already present):
 {json.dumps(state, ensure_ascii=False)[:4000]}
 
-Audit only the explicitly allowed owner-scope task IDs, currently Task #4 for weekly Top 10 music. Review chart reference freshness, exact full-length MP3 assets and source provenance, sourced lyrics with audio-derived LRC/SRT, unique Gemini Apps JPGs, full-length render outputs, independent approvals, upload authorization, API receipts and public visibility. Do not create, request or recommend unrelated growth, creator-discovery, animation or general-channel work. Verify whether this hourly supervisor workflow has a recent run and its schedule is active. Do not infer Gemini invocation from a cron alone. Identify missing files, missing evidence, failed runs, schedule mismatches, stale/duplicate chart entries and unsafe release attempts.
+Audit only the explicitly allowed owner-scope task IDs, currently Task #4 for weekly Top 10 music. Review chart reference freshness, exact full-length MP3 assets and source provenance, sourced lyrics with audio-derived LRC/SRT, unique Gemini Apps JPGs, full-length render outputs, independent approvals, upload authorization, API receipts and public visibility. For invalidated historical uploads, distinguish upload-time visibility from current visibility; never claim a video was removed, privatized or remains public without a fresh per-video YouTube read-back. Do not create, request or recommend unrelated growth, creator-discovery, animation or general-channel work. Verify whether this hourly supervisor workflow has a recent run and its schedule is active. Do not infer Gemini invocation from a cron alone. Identify missing files, missing evidence, failed runs, schedule mismatches, stale/duplicate chart entries and unsafe release attempts.
 
 Return one JSON object with EXACT keys:
 {{
