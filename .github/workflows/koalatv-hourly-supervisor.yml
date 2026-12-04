@@ -84,9 +84,21 @@ jobs:
           if [ -f production/koalatv/gemini_monitor_state.json ]; then git add -f production/koalatv/gemini_monitor_state.json; fi
           if ! git diff --cached --quiet; then
             git commit -m "KoalaTV: save hourly Gemini supervisor audit"
-            git fetch origin main
-            git rebase origin/main
-            git push origin HEAD:main
+            SUPERVISOR_COMMIT="$(git rev-parse HEAD)"
+            # Other report/state files may remain modified in this checkout.
+            # Push the selected commit from a separate clean worktree; never
+            # stash, reset, clean or discard the supervisor's remaining data.
+            PUSH_WORKTREE="$(mktemp -d "${RUNNER_TEMP:-/tmp}/koalatv-supervisor-push.XXXXXX")"
+            rmdir "$PUSH_WORKTREE"
+            if git fetch origin main \
+              && git worktree add --detach "$PUSH_WORKTREE" origin/main \
+              && git -C "$PUSH_WORKTREE" -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" cherry-pick "$SUPERVISOR_COMMIT" \
+              && git -C "$PUSH_WORKTREE" push origin HEAD:refs/heads/main; then
+              echo "Supervisor reports and recovery state committed to main."
+            else
+              echo "::error::Could not apply/push supervisor report commit onto latest main. Original checkout changes were preserved; inspect the uploaded artifact and resolve any cherry-pick/push conflict."
+              exit 1
+            fi
           else
             echo "No supervisor report changes."
           fi
