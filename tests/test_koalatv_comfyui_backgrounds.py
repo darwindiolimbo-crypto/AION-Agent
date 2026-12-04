@@ -10,10 +10,18 @@ from scripts import generate_koalatv_comfyui_backgrounds as generator
 
 class KoalaTVComfyUIPromptTests(unittest.TestCase):
     def valid_entry(self, root):
+        import hashlib
         evidence_path = root / "prompt-evidence.json"
+        audio_path = root / "original-vocal.wav"
+        lyrics_path = root / "original-lyrics.txt"
+        audio_path.write_bytes(b"original-vocal-audio-bytes")
+        lyrics_path.write_text(
+            "Original lyrics line one.\\nOriginal lyrics line two.\\n",
+            encoding="utf-8",
+        )
         prompt = (
-            "Create a 16:9 cinematic animated scene for this original song, "
-            "with distinct moving visual elements, song-specific imagery and no text."
+            "Create a 16:9 cinematic animated scene grounded in this original song's "
+            "actual vocal recording and lyrics, with distinct moving imagery and no text."
         )
         evidence_path.write_text(json.dumps({
             "prompt_provider": "Gemini",
@@ -24,6 +32,9 @@ class KoalaTVComfyUIPromptTests(unittest.TestCase):
             "artist": "Original Artist",
             "title": "Original Track",
             "chart_week": "2026-12-05",
+            "source_basis": "original_vocal_audio_and_lyrics",
+            "audio_sha256": hashlib.sha256(audio_path.read_bytes()).hexdigest(),
+            "lyrics_sha256": hashlib.sha256(lyrics_path.read_bytes()).hexdigest(),
             "prompt": prompt,
         }), encoding="utf-8")
         entry = {
@@ -32,6 +43,8 @@ class KoalaTVComfyUIPromptTests(unittest.TestCase):
             "artist": "Original Artist",
             "title": "Original Track",
             "chart_week": "2026-12-05",
+            "audio_file": "original-vocal.wav",
+            "lyrics_file": "original-lyrics.txt",
             "background_prompt_provider": "gemini",
             "background_prompt": prompt,
             "background_prompt_evidence_file": "prompt-evidence.json",
@@ -78,6 +91,27 @@ class KoalaTVComfyUIPromptTests(unittest.TestCase):
             with patch.object(generator, "ROOT", root):
                 with self.assertRaisesRegex(ValueError, "include a timezone"):
                     generator.validate_gemini_prompt(entry)
+
+    def test_rejects_comfyui_workflow_with_more_than_one_gif_output(self):
+        outputs = {
+            "node-1": {
+                "gifs": [
+                    {"filename": "first.gif"},
+                    {"filename": "second.gif"},
+                ]
+            }
+        }
+        with tempfile.TemporaryDirectory() as directory, \\
+             patch("scripts.ai_video_generator._request") as request:
+            with self.assertRaisesRegex(RuntimeError, "exactly one GIF"):
+                download_outputs(
+                    "https://comfy.example",
+                    outputs,
+                    Path(directory),
+                    require_gif=True,
+                    track_key="global-1-song",
+                )
+            request.assert_not_called()
 
     def test_loads_api_workflow_from_base64_and_requires_prompt_slots(self):
         workflow = {
