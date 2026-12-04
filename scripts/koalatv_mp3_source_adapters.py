@@ -92,6 +92,8 @@ def main() -> int:
         description="List supplied MP3s and suggest similar chart title/artist matches from filenames."
     )
     parser.add_argument("--intake-dir", default=str(INTAKE))
+    parser.add_argument("--territory", choices=("global", "philippines"),
+                        help="Limit this intake report to one chart territory")
     args = parser.parse_args()
     intake = Path(args.intake_dir).expanduser().resolve()
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
@@ -133,12 +135,14 @@ def main() -> int:
     used_files = set()
     title_counts = {}
     for chart_entry in manifest.get("entries", []):
-        if chart_entry.get("territory") in {"philippines", "global"}:
+        if (chart_entry.get("territory") in {"philippines", "global"}
+                and (not args.territory or chart_entry.get("territory") == args.territory)):
             key = normalize(str(chart_entry.get("title", "")))
             title_counts[key] = title_counts.get(key, 0) + 1
 
     for entry in manifest.get("entries", []):
-        if entry.get("territory") not in {"philippines", "global"}:
+        if (entry.get("territory") not in {"philippines", "global"}
+                or (args.territory and entry.get("territory") != args.territory)):
             continue
         title = str(entry.get("title", "")).strip()
         artist = str(entry.get("artist", "")).strip()
@@ -240,9 +244,10 @@ def main() -> int:
         json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
+    expected_entries = 10 if args.territory else 20
     report["status"] = (
-        "ALL_20_MATCHED_AND_VERIFIED"
-        if len(report["verified"]) == 20 and not report["errors"]
+        f"ALL_{expected_entries}_MATCHED_AND_VERIFIED"
+        if len(report["verified"]) == expected_entries and not report["errors"]
         and not report["review_required"] and not report["missing"]
         else "OWNER_MP3_INTAKE_INCOMPLETE"
     )
