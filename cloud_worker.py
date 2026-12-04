@@ -1796,7 +1796,7 @@ def _main_without_worker_lock():
     if excluded_task_ids is not None:
         print("AION: task exclusion active: " + ", ".join(str(i) for i in sorted(excluded_task_ids)))
     if music_pending:
-        print("AION: dispatching weekly_music specialists for chart research, rights-evidence assessment and creative/production planning. This text worker cannot acquire media, verify external licenses, render or upload. Missing master/composition/synchronization/artwork permissions must remain BLOCKED_RIGHTS. Actual rendering remains isolated in .github/workflows/weekly-music-render.yml and scripts/music_lyric_video_pipeline.py --render; Publisher release gates remain mandatory.")
+        print("AION: weekly_music production is gated by real rights and artifact evidence. This GitHub worker is text-only; it cannot download media, verify external licences, inspect Android Downloads, run Gemini Apps, render MP4s or upload. No weekly-music cloud-render workflow exists. The final renderer is a phone-side Termux action using scripts/music_lyric_video_pipeline.py --render; it must not be reported as run until a real Termux receipt and MP4 hashes exist. Publisher release gates remain mandatory.")
     if not pending:
         print("AION: no text-only tasks queued; no AI request made.")
         return
