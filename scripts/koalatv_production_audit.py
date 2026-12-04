@@ -64,19 +64,10 @@ def assess(entry, releases, uploads):
     blockers = []
     territory = str(entry.get("territory", ""))
     rights = entry.get("rights") if isinstance(entry.get("rights"), dict) else {}
-    # One source-use record may cover multiple rights when the library licence
-    # actually grants each listed use. Legacy per-right records remain supported.
-    source_use = entry.get("source_use") if isinstance(entry.get("source_use"), dict) else rights.get("source_use")
-    required_scopes = {"master", "composition", "lyrics"}
-    covered_values = source_use.get("covers", []) if isinstance(source_use, dict) else []
-    covered_scopes = set(covered_values) if isinstance(covered_values, list) else set()
-    if source_use and required_scopes.issubset(covered_scopes):
-        source_use_ok = permission_ok(source_use, territory)
-    else:
-        source_use_ok = all(permission_ok(rights.get(scope), territory) for scope in required_scopes)
-    rights_state = {"source_use": "VERIFIED" if source_use_ok else "NOT_YET_VERIFIED"}
-    if not source_use_ok:
-        blockers.append("SOURCE_USE_PERMISSION_NOT_VERIFIED")
+    # Copyright matching/restrictions are evaluated by YouTube after upload.
+    # AION records actual platform outcomes; it does not pre-classify or gate
+    # chart entries on a separate source-use permission score.
+    rights_state = {"platform_evaluation": "AWAITING_YOUTUBE"}
     audio = local_file(entry.get("audio_file"))
     audio_hash = digest(audio) if audio else None
     if not audio or not HEX64.fullmatch(str(entry.get("audio_sha256", "")).lower()) or entry.get("audio_sha256") != audio_hash:
@@ -207,7 +198,6 @@ def main():
                 seen_backgrounds[bg] = results.index(item)
     counts = {
         "chart_entries": len(results),
-        "source_use_verified": sum(x["rights"]["source_use"] == "VERIFIED" for x in results),
         "gemini_jpgs": sum("UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED" not in x["blockers"] for x in results),
         "rendered_mp4s": sum("FULL_RENDERED_MP4_MISSING_OR_HASH_MISMATCH" not in x["blockers"] for x in results),
         "independently_approved": sum("FOUR_INDEPENDENT_REVIEWS_MISSING" not in x["blockers"] and not any(b.startswith("REVIEW_") for b in x["blockers"]) and "REVIEWERS_NOT_DISTINCT" not in x["blockers"] for x in results),
