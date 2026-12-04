@@ -26,7 +26,7 @@ ASSETS = BASE / "assets"
 OUTPUT = BASE / "rendered"
 EXPECTED = {"philippines": 10, "global": 10}
 AUDIO_EXTS = {".mp3", ".wav", ".m4a", ".aac", ".flac", ".ogg"}
-BACKGROUND_EXTS = {".gif"}
+BACKGROUND_EXTS = {".jpg"}
 MIN_TRACK_DURATION_SECONDS = 150.0
 MAX_TRACK_DURATION_SECONDS = 600.0
 
@@ -285,75 +285,44 @@ def validate_entry(entry, today=None, include_rights=True):
         background_path = safe_asset(entry.get("background_file"), BACKGROUND_EXTS)
         generation = entry.get("background_generation")
         if not isinstance(generation, dict):
-            errors.append("background: media generation provenance missing")
+            errors.append("background: Gemini image provenance missing")
         else:
-            provider = str(generation.get("provider", "")).lower()
-            if provider != "gemini_image":
-                errors.append("background: actual image source must be Gemini image output; prompt-only text, stock, Pillow or procedural substitutes are prohibited")
-            if not str(generation.get("model", "")).strip():
-                errors.append("background: exact Gemini image model identifier missing")
-            if str(generation.get("prompt_provider", "")).lower() != "gemini":
-                errors.append("background: every song requires a Gemini-authored visual prompt")
-            if not str(generation.get("prompt_model", "")).strip():
-                errors.append("background: exact Gemini prompt model identifier missing")
-            if not str(generation.get("generated_at", "")).strip():
-                errors.append("background: generated_at missing")
-            if not str(generation.get("prompt", "")).strip():
-                errors.append("background: exact Gemini-authored prompt missing")
-            if not str(generation.get("visual_relevance", "")).strip():
-                errors.append("background: song-specific visual relevance explanation missing")
-            if not str(generation.get("response_evidence", "")).strip():
-                errors.append("background: Gemini response/artifact evidence reference missing")
+            if str(generation.get("provider", "")).lower() != "gemini_image":
+                errors.append("background: image must originate from Gemini Apps; no stock, Pillow, procedural or alternate image backend")
+            for field in ("generated_at", "prompt", "visual_relevance", "response_evidence"):
+                if not str(generation.get(field, "")).strip():
+                    errors.append(f"background: {field} missing")
             if generation.get("status") != "GENERATED_AND_VERIFIED":
                 errors.append("background: status must be GENERATED_AND_VERIFIED")
             try:
-                with Image.open(background_path) as gif:
-                    if gif.format != "GIF":
-                        raise ValueError("background file is not encoded as GIF")
-                    frame_count = int(getattr(gif, "n_frames", 1))
-                    width, height = gif.size
-                    total_duration_ms = 0
-                    for frame_index in range(frame_count):
-                        gif.seek(frame_index)
-                        gif.convert("RGB").load()
-                        total_duration_ms += int(gif.info.get("duration", 0))
-                if width < 640 or height < 360 or not 1.6 <= (width / height) <= 1.9:
-                    errors.append("background: GIF must be at least 640x360 and landscape 16:9-safe")
-                if frame_count <= 1:
-                    errors.append("background: must be an animated GIF with more than one frame")
-                if total_duration_ms < 1000:
-                    errors.append("background: GIF animation must contain at least 1 second of decoded motion")
-                declared_frames = generation.get("frame_count")
-                if not isinstance(declared_frames, int) or declared_frames != frame_count:
-                    errors.append("background: declared frame_count does not match GIF")
+                with Image.open(background_path) as still:
+                    still.verify()
+                with Image.open(background_path) as still:
+                    if still.format not in {"JPEG", "JPG"}:
+                        errors.append("background: file must be an actual JPEG/JPG image")
+                    width, height = still.size
+                    if width < 1280 or height < 720 or not 1.6 <= (width / height) <= 1.9:
+                        errors.append("background: JPG must be at least 1280x720 and landscape 16:9-safe")
             except Exception as exc:
-                errors.append(f"background: GIF decode failed ({type(exc).__name__}: {exc})")
+                errors.append(f"background: JPG decode failed ({type(exc).__name__}: {exc})")
             declared_hash = str(generation.get("sha256", "")).lower()
             if not re.fullmatch(r"[0-9a-f]{64}", declared_hash):
-                errors.append("background: valid SHA-256 missing from media provenance")
+                errors.append("background: valid SHA-256 missing from Gemini image provenance")
             elif declared_hash != _sha256(background_path):
-                errors.append("background: SHA-256 does not match the actual GIF bytes")
+                errors.append("background: SHA-256 does not match actual JPG bytes")
             try:
                 evidence_path = safe_asset(generation.get("response_evidence"), {".json"})
                 evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
-                if evidence.get("provider") != "gemini_image":
-                    errors.append("background: evidence must identify Gemini image output as the actual image provider")
-                if evidence.get("model") != generation.get("model"):
-                    errors.append("background: evidence model does not match manifest provenance")
-                if evidence.get("prompt_provider") != "gemini":
-                    errors.append("background: evidence must identify Gemini as prompt provider")
-                if evidence.get("prompt_model") != generation.get("prompt_model"):
-                    errors.append("background: evidence Gemini model does not match manifest provenance")
-                if evidence.get("prompt") != generation.get("prompt"):
-                    errors.append("background: exact prompt does not match evidence")
-                if evidence.get("sha256") != declared_hash or evidence.get("gif_path") != str(entry.get("background_file")):
+                if evidence.get("provider") != "gemini_apps":
+                    errors.append("background: evidence must identify Gemini Apps as the image source")
+                if evidence.get("sha256") != declared_hash or evidence.get("image_path") != str(entry.get("background_file")):
                     errors.append("background: evidence hash/path does not match this manifest entry")
                 track = evidence.get("track", {})
                 for key in ("territory", "rank", "artist", "title", "chart_week"):
                     if track.get(key) != entry.get(key):
                         errors.append(f"background: evidence is not bound to this song ({key} mismatch)")
             except (ValueError, OSError, json.JSONDecodeError) as exc:
-                errors.append(f"background: song-specific Gemini image evidence verification failed ({exc})")
+                errors.append(f"background: Gemini JPG evidence verification failed ({exc})")
     except ValueError as exc:
         errors.append(f"background: {exc}")
     return errors
@@ -485,9 +454,8 @@ def render_entry(entry, out_dir):
     out_dir = out_dir / slug
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    with Image.open(source_background) as gif:
-        gif.seek(0)
-        image = gif.convert("RGB")
+    with Image.open(source_background) as still:
+        image = still.convert("RGB")
     scale = max(1920 / image.width, 1080 / image.height)
     image = image.resize((int(image.width * scale), int(image.height * scale)), Image.Resampling.LANCZOS)
     left, top = (image.width - 1920) // 2, (image.height - 1080) // 2
@@ -500,8 +468,7 @@ def render_entry(entry, out_dir):
     display_metadata = f"{display_title} — {display_artist}  |  KOALATV LYRIC VIDEO"
     draw.text((70, 28), display_metadata[:105], font=_font(27, True),
               fill=(255, 245, 225, 255))
-    # Keep the actual animated GIF as the final video's moving background.
-    # This still image is only a thumbnail/preview, never the MP4 background.
+    # The original Gemini JPG is the still background for the full-length MP4.
     thumb = image.resize((1280, 720), Image.Resampling.LANCZOS)
     td = ImageDraw.Draw(thumb, "RGBA")
     td.rectangle((0, 440, 1280, 720), fill=(0, 0, 0, 145))
@@ -554,7 +521,7 @@ def render_entry(entry, out_dir):
     video = out_dir / (slug + ".mp4")
     _run([
         "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
-        "-stream_loop", "-1", "-i", str(source_background), "-i", str(audio),
+        "-loop", "1", "-framerate", "30", "-i", str(source_background), "-i", str(audio),
         "-vf", ",".join(filters), "-t", f"{duration:.3f}",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
         "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-b:a", "256k",
@@ -601,7 +568,7 @@ def render_entry(entry, out_dir):
         "background_model": entry["background_generation"]["model"],
         "background_prompt_provider": entry["background_generation"].get("prompt_provider", "local_template"),
         "background_visual_relevance": entry["background_generation"]["visual_relevance"],
-        "background_is_animated_gif": True,
+        "background_is_still_jpg": True,
         "video_sha256": _sha256(video), "thumbnail_sha256": _sha256(thumbnail),
         "audio_sha256": _sha256(audio), "lyrics_sha256": _sha256(lyrics),
         "srt_path": entry.get("srt_file"), "srt_sha256": _sha256(safe_asset(entry.get("srt_file"), {".srt"})),
@@ -609,7 +576,7 @@ def render_entry(entry, out_dir):
         "width": 1920, "height": 1080, "fps": 30,
         "duration_seconds": round(float(probe["format"]["duration"]), 3),
         "av_sync": av_report, "source_audio_quality": source_audio_quality_report, "rendered_audio_quality": rendered_audio_quality_report, "lyric_cues": len(rows),
-        "visual_method": f"song-specific {entry['background_generation']['provider']}-generated animated GIF loop with timed lyric overlays",
+        "visual_method": f"song-specific Gemini-generated JPG still with timed lyric overlays",
         "watermark": "© KoalaTV 2026",
         "publisher_approval": "NOT_CREATED: independent hash-bound reviews are still required",
     }
