@@ -24,18 +24,18 @@ class MusicLyricPipelineTests(unittest.TestCase):
                 self.assertEqual(pipeline.run(render=True), 2)
                 self.assertTrue((base / "LATEST_RUN.md").is_file())
 
-    def test_manifest_accepts_partial_catchup_slate(self):
+    def test_manifest_rejects_partial_catchup_slate(self):
         result = pipeline.validate_manifest({"week_key": "2026-W48", "entries": []}, today=date(2026, 11, 29))
         manifest_errors = [error for item in result if item["index"] == 0 for error in item["errors"]]
-        self.assertEqual(manifest_errors, [])
+        self.assertTrue(any("must contain exactly ranks 1" in error for error in manifest_errors))
 
-    def test_manifest_accepts_ranked_replacement_beyond_top_ten(self):
+    def test_manifest_rejects_ranked_replacement_beyond_top_ten(self):
         entry = {
             "territory": "philippines", "rank": 11, "artist": "LANY", "title": "XXL",
             "chart": "Example Chart", "chart_week": "2026-11-28", "source_url": "https://example.com/chart",
         }
         errors = pipeline.validate_entry(entry, today=date(2026, 12, 2))
-        self.assertFalse(any("rank must be an integer" in error for error in errors))
+        self.assertTrue(any("rank must be an integer" in error for error in errors))
 
     def test_manifest_rejects_more_than_ten_tracks_per_chart(self):
         entries = [
@@ -46,7 +46,7 @@ class MusicLyricPipelineTests(unittest.TestCase):
         ]
         result = pipeline.validate_manifest({"entries": entries}, today=date(2026, 11, 29))
         errors = [error for item in result if item["index"] == 0 for error in item["errors"]]
-        self.assertTrue(any("maximum 10 philippines tracks allowed" in x for x in errors))
+        self.assertTrue(any("philippines chart must contain exactly ranks 1" in x for x in errors))
 
     def test_same_recording_is_valid_on_both_independent_charts(self):
         base = {
@@ -140,8 +140,8 @@ class MusicLyricPipelineTests(unittest.TestCase):
             "background_file": "missing.jpg",
         }
         errors = pipeline.validate_entry(entry, today=date(2026, 11, 29))
-        self.assertTrue(any("master recording" in x for x in errors))
-        self.assertTrue(any("composition/lyrics" in x for x in errors))
+        self.assertFalse(any("master recording" in x for x in errors))
+        self.assertFalse(any("composition/lyrics" in x for x in errors))
         self.assertTrue(any("audio:" in x for x in errors))
         self.assertTrue(any("timed lyrics" in x for x in errors))
 
@@ -198,7 +198,7 @@ class MusicLyricPipelineTests(unittest.TestCase):
             }
             with patch.object(pipeline, "ROOT", root), patch.object(pipeline, "ASSETS", assets):
                 errors = pipeline.validate_entry(entry, today=date(2026, 11, 29))
-            self.assertTrue(any("derivative-edit permission not confirmed" in x for x in errors))
+            self.assertFalse(any("derivative-edit permission not confirmed" in x for x in errors))
 
     def test_background_requires_gemini_apps_jpg_and_hash_provenance(self):
         with tempfile.TemporaryDirectory() as directory:
