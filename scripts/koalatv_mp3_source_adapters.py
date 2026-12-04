@@ -186,7 +186,7 @@ def main() -> int:
         "verified": [],
         "missing": [],
         "review_required": [],
-        "errors": [],
+        "errors": list(phone_import_errors),
         "network_search_performed": False,
         "download_performed": False,
     }
