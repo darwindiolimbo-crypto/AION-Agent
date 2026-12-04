@@ -1,14 +1,14 @@
 # KoalaTV Gemini Hourly Supervisor
 
-- Checked: 2026-12-04T07:49:56.498157+00:00
+- Checked: 2026-12-04T07:51:15.873422+00:00
 - AI supervisor: Gemini/gemini-3.1-flash-lite
 - Overall status: blocked
-- Summary: The KoalaTV weekly lyric-video pipeline (Task #4) is currently blocked due to a lack of source audio, missing technical assets for all 20 entries, and a critical disconnect between the GitHub cloud worker and the owner's Android Termux rendering environment.
+- Summary: Task #4 is blocked by a complete absence of source assets and a lack of integration between the cloud production worker and the required phone-side Termux/Gemini Apps execution path.
 
 ## Findings
-- [critical] Asset Availability: 0 of 20 entries have the required full-length MP3, lyrics, LRC/SRT, or Gemini-generated artwork. The system is currently in a 'discovery-only' state with zero file acquisitions. — Action: Enable the local MP3 source adapter in the cloud worker and ensure the `audio_rights_evidence_file` requirement is satisfied for legitimate direct-download sources.
-- [critical] Infrastructure Execution: Cloud worker is text-only; it cannot trigger the required Termux-based rendering or Gemini Apps image generation on the owner's mobile device. — Action: Establish a secure communication bridge between the cloud-based manifest manager and the local phone-side execution queue (scripts/aion_gemini_jpg_handoff.py).
-- [high] Workflow Governance: 10 previous Global 200 entries were uploaded but invalidated due to poor media quality (approx. 1:01 duration), and 10 Philippines entries hit upload limits. — Action: Discard invalidated historical entries and re-initialize the sequential production flow strictly following the 2026-12-04 directive (full-length MP3 + full QA gates).
+- [critical] Asset Intake: Manifest entries for all 20 songs show 0 audio, lyric, LRC, SRT, or artwork files; source intake adapter is failing to download files due to missing rights evidence requirements. — Action: Resolve source-intake adapter constraints; ensure direct-download sources are reachable and conform to policy.
+- [critical] Infrastructure: The GitHub cloud worker is text-only and lacks connectivity to the Android Termux rendering environment; no local media generation or FFmpeg rendering can occur. — Action: Establish the required bridge for phone-side rendering or update the workflow to support compliant execution.
+- [high] API Integration: Targeted task dispatch via `/task-run` is not implemented in Workplace; the current `POST /api/worker/start` clears Task ID filters. — Action: Implement targeted task dispatch that respects task ID filters and scope constraints.
 
 ## Automatic recovery attempts
 - No safe transient retry was justified.
@@ -77,12 +77,12 @@
 - entry 10 artwork_file missing
 
 ## Blockers
-- No full-length MP3 assets acquired; cloud worker lacks file-download permissions/logic.
-- Missing bridge between cloud-based Task #4 manifest and local Android Termux rendering.
-- Lack of four independent hash-bound approvals per entry.
-- Historical upload ledger contains invalidated assets requiring manual purge/reset.
+- No source MP3s or assets downloaded for any of the 20 entries.
+- Disconnected production environment: cloud worker cannot perform Termux rendering.
+- Missing targeted task dispatch implementation for Task #4.
+- Unresolved audio_rights_evidence_file dependency preventing media intake.
 
 ## Next actions
-- Manual confirmation by owner to initialize asset-intake mode in `cloud_worker.py`.
-- Develop and verify the bridge script to push manifest tasks from the cloud to the local phone-side execution queue.
-- Execute entry #1 only after MP3 integrity and artwork source-attestation are verified.
+- Perform targeted manual intake for the first Philippine chart entry MP3 to test the repository adapter.
+- Implement the requested `/task-run` API endpoint in web/workplace.py to allow Task #4 targeting.
+- Reconfigure the cloud worker to distinguish between text-only planning and the authorized local rendering pipeline.
