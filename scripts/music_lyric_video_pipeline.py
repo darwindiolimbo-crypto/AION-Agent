@@ -126,7 +126,7 @@ def validate_entry(entry, today=None, include_rights=True):
     creative = entry.get("creative_work")
     # Reject truncated tracks and synthetic/placeholder provenance before rendering.
     try:
-        audio_path = safe_asset(entry.get("audio_file"), AUDIO_EXTS)
+        audio_path = safe_audio_asset(entry.get("audio_file"))
         probe = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", str(audio_path)], check=True, text=True, capture_output=True).stdout)
         audio_duration = float(probe["format"]["duration"])
         if not MIN_TRACK_DURATION_SECONDS <= audio_duration <= MAX_TRACK_DURATION_SECONDS:
@@ -136,7 +136,7 @@ def validate_entry(entry, today=None, include_rights=True):
 
     # Objective audio integrity plus a hash-bound human listening sign-off.
     try:
-        audio_path = safe_asset(entry.get("audio_file"), AUDIO_EXTS)
+        audio_path = safe_audio_asset(entry.get("audio_file"))
         audio_quality = inspect_audio_quality(audio_path)
     except (ValueError, OSError, RuntimeError) as exc:
         errors.append(f"audio quality: {exc}")
@@ -145,7 +145,7 @@ def validate_entry(entry, today=None, include_rights=True):
         errors.append("audio quality: independent human listening approval is required to rule out audible distortion")
     else:
         try:
-            audio_path = safe_asset(entry.get("audio_file"), AUDIO_EXTS)
+            audio_path = safe_audio_asset(entry.get("audio_file"))
             if review.get("audio_sha256") != _sha256(audio_path):
                 errors.append("audio quality: listening approval is not bound to the current audio file")
             if review.get("distortion_free") is not True or review.get("clipping_free") is not True:
@@ -162,7 +162,7 @@ def validate_entry(entry, today=None, include_rights=True):
         if alignment.get("method") not in {"forced_alignment", "human_reviewed"}:
             errors.append("lyric alignment: method must be forced_alignment or human_reviewed")
         try:
-            audio_path = safe_asset(entry.get("audio_file"), AUDIO_EXTS)
+            audio_path = safe_audio_asset(entry.get("audio_file"))
             lyric_path = safe_asset(entry.get("lyrics_file"), {".lrc"})
             audio_hash = _sha256(audio_path)
             lyric_hash = _sha256(lyric_path)
