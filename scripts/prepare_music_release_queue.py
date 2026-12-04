@@ -97,7 +97,7 @@ def prepare(candidates_path=CANDIDATES, queue_path=QUEUE, report_path=REPORT):
                 )
                 release.update({
                     "privacy_status": "public",
-                    "made_for_kids": False,
+                    "made_for_kids": None,
                     "rights_validation_source": "weekly_manifest.json",
                     "rights_recheck_required": True,
                     "post_upload_review": {"agent": POST_UPLOAD_REVIEWER, "status": "PENDING"},
