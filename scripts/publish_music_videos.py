@@ -248,7 +248,7 @@ def run(queue_path=DEFAULT_QUEUE, report_path=None):
             thumbnail_receipt = upload_thumbnail_file(
                 video_id, thumbnail, release.get("agent_approval"),
                 video, title, description, category_id, tags,
-                music_approval_validated=True,
+                music_asset_paths=asset_paths,
             )
             if not isinstance(thumbnail_receipt, dict) or not thumbnail_receipt.get("items"):
                 raise RuntimeError("YouTube thumbnail API returned no thumbnail receipt.")
