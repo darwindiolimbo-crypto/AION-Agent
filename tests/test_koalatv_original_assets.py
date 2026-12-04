@@ -1,55 +1,52 @@
 import json
 import tempfile
 import unittest
-import wave
 from pathlib import Path
 from unittest.mock import patch
-from PIL import Image
 
 from scripts import generate_koalatv_original_assets as generator
 
 
 class KoalaTVOriginalAssetTests(unittest.TestCase):
-    def test_original_lyrics_create_matching_lrc_and_srt_cues(self):
+    def test_preflight_fails_closed_without_creating_media_or_mutating_manifest(self):
         with tempfile.TemporaryDirectory() as directory:
-            lrc = Path(directory) / "track.lrc"
-            srt = Path(directory) / "track.srt"
-            count = generator.write_lyrics(12345, "Paper Skies PH01", lrc, srt)
-            self.assertEqual(count, 24)
-            self.assertEqual(sum(1 for line in lrc.read_text().splitlines() if line.startswith("[")), 24)
-            self.assertEqual(sum(1 for line in srt.read_text().splitlines() if " --> " in line), 24)
-            self.assertIn("Paper Skies PH01", lrc.read_text())
+            root = Path(directory)
+            production = root / "production" / "music_lyric_videos"
+            production.mkdir(parents=True)
+            manifest = production / "weekly_manifest.json"
+            manifest_bytes = b'{"week_key":"2026-W49","entries":[]}' 
+            manifest.write_bytes(manifest_bytes)
+            report_path = production / "LATEST_ORIGINAL_ASSET_GENERATION_RUN.json"
 
-    def test_each_chart_slot_gets_distinct_original_lyrics(self):
-        first = generator.original_lyrics(12345, "Paper Skies PH01")
-        second = generator.original_lyrics(54321, "Blue Horizon GL02")
-        self.assertEqual(len(first), 24)
-        self.assertEqual(len(second), 24)
-        self.assertNotEqual(first, second)
-        self.assertIn("Paper Skies PH01", first[10])
-        self.assertIn("Blue Horizon GL02", second[10])
+            with patch.object(generator, "BASE", production), \
+                 patch.object(generator, "REPORT", report_path):
+                result = generator.main()
 
-    def test_local_oscillator_audio_is_rejected_as_placeholder(self):
-        with tempfile.TemporaryDirectory() as directory:
-            audio = Path(directory) / "original.wav"
-            with self.assertRaisesRegex(RuntimeError, "NO_GENUINE_AUDIO_PROVIDER"):
-                generator.synthesize_original_instrumental(audio, 24680)
-            self.assertFalse(audio.exists())
+            self.assertEqual(result, 2)
+            report = json.loads(report_path.read_text(encoding="utf-8"))
+            self.assertEqual(report["status"], "BLOCKED_NO_GENUINE_VOCAL_PROVIDER")
+            self.assertEqual(report["generated_count"], 0)
+            self.assertIs(report["provider_configured"], False)
+            self.assertEqual(report["files_created"], [])
+            self.assertIs(report["manifest_modified"], False)
+            self.assertIs(report["paid_api_used"], False)
+            self.assertEqual(manifest.read_bytes(), manifest_bytes)
+            created_media = [
+                path for path in production.rglob("*")
+                if path.is_file() and path != manifest and path != report_path
+            ]
+            self.assertEqual(created_media, [])
 
-    def test_original_cover_art_is_1280_by_720_png(self):
-        with tempfile.TemporaryDirectory() as directory:
-            artwork = Path(directory) / "cover.png"
-            generator.make_artwork(artwork, "Blue Horizon GL03", 98765)
-            with Image.open(artwork) as image:
-                self.assertEqual(image.format, "PNG")
-                self.assertEqual(image.size, (1280, 720))
-                image.verify()
-
-    def test_chart_reference_slug_is_deterministic_and_rank_specific(self):
-        first = {"chart_week": "2026-11-28", "territory": "global", "rank": 1}
-        second = {"chart_week": "2026-11-28", "territory": "global", "rank": 2}
-        self.assertEqual(generator.slug_for(first), generator.slug_for(dict(first)))
-        self.assertNotEqual(generator.slug_for(first), generator.slug_for(second))
+    def test_prohibited_procedural_and_template_helpers_are_not_exposed(self):
+        prohibited = (
+            "synthesize_original_instrumental",
+            "original_lyrics",
+            "write_lyrics",
+            "make_artwork",
+        )
+        for name in prohibited:
+            with self.subTest(name=name):
+                self.assertFalse(hasattr(generator, name))
 
 
 if __name__ == "__main__":
