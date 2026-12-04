@@ -90,6 +90,10 @@ class AionBrain:
                 return fn()
             except Exception as exc:
                 last_err = exc
+                err_str = str(exc)
+                # Do not retry permanent 404 model/resource errors
+                if "404" in err_str and "NOT_FOUND" in err_str:
+                    break
                 if attempt < retries:
                     time.sleep(delay_sec * attempt)
 
@@ -97,6 +101,31 @@ class AionBrain:
             return fallback_fn()
 
         raise RuntimeError(f"[{step_name}] failed after {retries} retries: {last_err}")
+
+    def _fallback_plan(self, niche_prompt: str, slug: str) -> EpisodePlan:
+        return EpisodePlan(
+            topic_slug=slug,
+            title=f"AION Dispatch: {niche_prompt[:52]}",
+            description=f"Automated AION production brief on {niche_prompt}. #AION #Shorts",
+            tags=["AION", "Automation", "CreatorWorkflow"],
+            scenes=[
+                SceneCard(
+                    headline="Hook & Setup",
+                    narration=f"Today on AION, we break down {niche_prompt} into clear steps you can apply right away.",
+                    accent_color="#38BDF8",
+                ),
+                SceneCard(
+                    headline="Core Execution",
+                    narration="Consistency, clean handoffs, and repeatable pipelines beat one-off effort every single time.",
+                    accent_color="#22C55E",
+                ),
+                SceneCard(
+                    headline="Takeaway",
+                    narration="Save this workflow in your system, refine what works, and ship on schedule.",
+                    accent_color="#F59E0B",
+                ),
+            ],
+        )
 
     def plan_episode(self, niche_prompt: str, namespace: str = "production") -> EpisodePlan:
         context_block = self.memory.build_prompt_context(niche_prompt, namespace=namespace)
@@ -161,13 +190,33 @@ JSON Schema:
             plan.validate()
             return plan
 
-        plan = self.execute_with_retry("plan_episode", _call_gemini, retries=3)
+        base_slug = re.sub(r"[^a-z0-9-]+", "-", niche_prompt.lower()).strip("-")[:40] or "aion-episode"
+        if self.memory.is_topic_covered(base_slug):
+            base_slug = f"{base_slug}-{datetime.now(timezone.utc).strftime('%Y%m%d%H%M')}"
+
+        def _plan_fallback() -> EpisodePlan:
+            self.memory.remember(
+                tier="handoff",
+                namespace=namespace,
+                key=f"planner_fallback_{base_slug}",
+                content=f"Gemini planner ({self.model}) unavailable; used structured fallback plan for '{niche_prompt}'.",
+                importance=8,
+                ttl_hours=48,
+            )
+            return self._fallback_plan(niche_prompt, base_slug)
+
+        plan = self.execute_with_retry(
+            "plan_episode",
+            _call_gemini,
+            fallback_fn=_plan_fallback,
+            retries=3,
+        )
 
         self.memory.remember(
             tier="handoff",
             namespace=namespace,
             key="latest_planned_episode",
-            content=f"Planned '{plan.title}' ({plan.topic_slug}) with {len(plan.scenes)} scenes.",
+            content=f"Planned '{plan.title}' ({plan.topic_slug}) with {len(plan.scenes)} scenes using {self.model}.",
             metadata=asdict(plan),
             ttl_hours=48,
         )
