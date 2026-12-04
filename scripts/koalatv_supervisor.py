@@ -173,24 +173,44 @@ def _refresh_creator_candidates(now):
 def main():
     now = datetime.now(TZ)
     REPORTS.mkdir(parents=True, exist_ok=True)
+    tasks = _read_json(ROOT / "data" / "tasks.json", [])
+    scope = _read_json(ROOT / "data" / "active_task_scope.json", {})
+    allowed_task_ids = {str(value) for value in scope.get("allowed_task_ids", [])} if isinstance(scope, dict) else set()
+    strict_music_focus = (
+        isinstance(scope, dict)
+        and scope.get("pause_all_other_departments") is True
+        and allowed_task_ids == {"4"}
+    )
     lines = [
         "# KoalaTV Hourly Supervisor Audit",
         "",
         f"- Checked: {now.isoformat()}",
         "- Timezone: Asia/Manila",
-        "- Animation: legacy daily slot production retired; Episode 5 is the only active animation task.",
-        "- Growth objective: genuine viewers, subscribers, likes, shares, watch time and returning audience",
-        "- Audience segments: subscribed viewers and new/non-subscribed viewers where Analytics exposes them",
+        (
+            "- Owner focus: weekly Top 10 music Task #4 only; animation, growth campaigns, creator discovery and unrelated work are paused."
+            if strict_music_focus else
+            "- Owner focus: canonical active task scope governs dispatch and reporting."
+        ),
+        (
+            "- Account Manager activity is limited to KoalaTV Top 10 release verification."
+            if strict_music_focus else
+            "- Account Manager may perform owner-authorized channel management and growth reporting."
+        ),
         "",
     ]
-    tasks = _read_json(ROOT / "data" / "tasks.json", [])
     week_key = f"{now.isocalendar().year}-W{now.isocalendar().week:02d}"
-    weekly_tasks = [
-        {"id": t.get("id"), "department": t.get("department"), "status": t.get("status"), "assignment_key": t.get("assignment_key")}
-        for t in tasks if t.get("week_key") == week_key and t.get("schedule") == "weekly"
-    ]
-    pending_weekly = [t for t in weekly_tasks if t.get("status") == "pending"]
     task4 = next((t for t in tasks if str(t.get("id")) == "4"), None)
+    if strict_music_focus:
+        weekly_tasks = [
+            {"id": task4.get("id"), "department": task4.get("department"),
+             "status": task4.get("status"), "assignment_key": task4.get("assignment_key")}
+        ] if task4 else []
+    else:
+        weekly_tasks = [
+            {"id": t.get("id"), "department": t.get("department"), "status": t.get("status"), "assignment_key": t.get("assignment_key")}
+            for t in tasks if t.get("week_key") == week_key and t.get("schedule") == "weekly"
+        ]
+    pending_weekly = [t for t in weekly_tasks if t.get("status") == "pending"]
     task4_pending = bool(task4 and task4.get("status") == "pending")
     lines += ["## Weekly department assignment audit", "",
               f"- ISO week: {week_key}",
@@ -231,23 +251,35 @@ def main():
         channel = channel_items[0]
         stats = channel.get("statistics", {})
         snippet = channel.get("snippet", {})
-        creator_candidates = _refresh_creator_candidates(now)
-        lines += [
-            "",
-            "## Public Creator Collaboration Candidate Search",
-            "",
-            f"- Status: {creator_candidates.get('status', 'unavailable')}",
-            f"- Candidate channels found: {creator_candidates.get('candidate_count', 0)}",
-            "- Source: authenticated YouTube Data API; no invitations or messages sent.",
-        ]
-        for candidate in creator_candidates.get("candidates", [])[:15]:
+        creator_candidates = (
+            {"status": "disabled_by_owner_scope", "candidate_count": 0, "candidates": [], "errors": []}
+            if strict_music_focus else _refresh_creator_candidates(now)
+        )
+        if strict_music_focus:
+            lines += [
+                "",
+                "## Creator discovery and collaboration (paused)",
+                "",
+                "- Status: disabled_by_owner_scope",
+                "- No public creator searches, collaboration candidate collection or outreach preparation was performed.",
+            ]
+        else:
+            lines += [
+                "",
+                "## Public Creator Collaboration Candidate Search",
+                "",
+                f"- Status: {creator_candidates.get('status', 'unavailable')}",
+                f"- Candidate channels found: {creator_candidates.get('candidate_count', 0)}",
+                "- Source: authenticated YouTube Data API; no invitations or messages sent.",
+            ]
+        for candidate in (creator_candidates.get("candidates", [])[:15] if not strict_music_focus else []):
             lines.append(
                 f"- {candidate.get('title')} | {candidate.get('url')} | "
                 f"Subscribers: {candidate.get('subscriber_count', 'hidden/unavailable')} | "
                 f"Made for Kids: {candidate.get('channel_made_for_kids', 'UNAVAILABLE')} | "
                 f"Videos: {candidate.get('video_count', 'UNAVAILABLE')}"
             )
-        for error in creator_candidates.get("errors", []):
+        for error in (creator_candidates.get("errors", []) if not strict_music_focus else []):
             lines.append(f"- Search warning: {error}")
 
         # Start the 30-day view campaign at the first verified channel snapshot.
@@ -256,7 +288,7 @@ def main():
         campaign_state = state.get("campaign_30d", {})
         current_lifetime = stats.get("viewCount")
         campaign_progress = None
-        if current_lifetime is not None:
+        if current_lifetime is not None and not strict_music_focus:
             try:
                 current_lifetime_int = int(current_lifetime)
                 if not campaign_state.get("baseline_lifetime_views") and campaign_state.get("baseline_lifetime_views") != 0:
