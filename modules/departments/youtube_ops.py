@@ -792,6 +792,50 @@ def upload_video_file(file_path, title, description="", category_id="22",
     raise RuntimeError("YouTube upload ended without a completed video response.")
 
 
+def youtube_post_upload_status(video_id, department="youtube_account_manager"):
+    """Read actual YouTube processing/upload state; standard Data API does not expose Content ID claims."""
+    if not isinstance(video_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]{6,20}", video_id):
+        raise ValueError("A valid YouTube video ID is required.")
+    perms = _department_permissions(department)
+    if "channel_read" not in perms.get("read", []):
+        raise YouTubePermissionError(
+            f"{department} is not allowed to read YouTube video processing status."
+        )
+    result = _request("GET", "videos", {
+        "part": "status,processingDetails,snippet",
+        "id": video_id,
+    })
+    items = result.get("items", [])
+    if not items or items[0].get("id") != video_id:
+        return {
+            "video_id": video_id,
+            "readback_status": "VIDEO_NOT_RETURNED",
+            "content_id_claim_status": "NOT_EXPOSED_BY_STANDARD_YOUTUBE_DATA_API",
+            "claim_check_required_in_studio": True,
+        }
+    item = items[0]
+    status = item.get("status", {})
+    processing = item.get("processingDetails", {})
+    return {
+        "video_id": video_id,
+        "readback_status": "READ_BACK",
+        "upload_status": status.get("uploadStatus"),
+        "privacy_status": status.get("privacyStatus"),
+        "failure_reason": status.get("failureReason"),
+        "rejection_reason": status.get("rejectionReason"),
+        "processing_status": processing.get("processingStatus"),
+        "processing_failure_reason": processing.get("processingFailureReason"),
+        "processing_issues": processing.get("processingIssues", []),
+        "content_id_claim_status": "NOT_EXPOSED_BY_STANDARD_YOUTUBE_DATA_API",
+        "claim_check_required_in_studio": True,
+        "claim_check_note": (
+            "No claim/no-claim conclusion can be drawn from these fields. "
+            "Account Manager must inspect actual YouTube Studio evidence after processing."
+        ),
+        "checked_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+    }
+
+
 def update_video_metadata(video_id, title=None, description=None, tags=None,
                          department="youtube_publisher", approved=False):
     _require_write(department, "video_comment_caption_management", approved, "metadata update")
