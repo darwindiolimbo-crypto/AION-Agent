@@ -198,7 +198,7 @@ def run(territory: str, week: str | None = None) -> int:
         "week_key": week_key,
         "status": "TOP10_RENDERED_QA_PASSED_PENDING_RIGHTS_AND_HUMAN_REVIEW" if complete
                   else ("PARTIAL_RENDER_WITH_BLOCKERS" if rendered else "BLOCKED_NO_VIDEO_OUTPUT"),
-        "renderer": "FFmpeg offline on GitHub-hosted Ubuntu",
+        "renderer": "FFmpeg/FFprobe in Android Termux",
         "territory_selection": territory,
         "target_count": expected,
         "selected_count": len(selected),
