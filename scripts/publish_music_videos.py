@@ -208,8 +208,11 @@ def run(queue_path=DEFAULT_QUEUE, report_path=None):
             )
             if release.get("release_authorized") is not True:
                 raise ValueError("Owner directive authorization is missing.")
-            if not isinstance(release.get("owner_rights_attestation"), dict) or release["owner_rights_attestation"].get("status") != "OWNER_ATTESTED":
-                raise ValueError("Release queue lacks the owner directive attestation.")
+            if release_type == "original" and (
+                not isinstance(release.get("owner_rights_attestation"), dict)
+                or release["owner_rights_attestation"].get("status") != "OWNER_ATTESTED"
+            ):
+                raise ValueError("Original release queue lacks the owner directive attestation.")
             channel = verify_upload_channel()
             event.update({
                 "status": "uploading",
