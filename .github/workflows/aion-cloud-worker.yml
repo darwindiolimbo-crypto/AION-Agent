@@ -60,7 +60,7 @@ jobs:
         continue-on-error: true
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
-          AION_GEMINI_AUDIO_MODEL: gemini-2.5-flash
+          AION_GEMINI_AUDIO_MODEL: gemini-3.5-flash-lite
         run: python3 scripts/aion_gemini_audio_lyrics.py --territory global --next
 
       - name: Run independent task completion auditor and write specialist handoffs
