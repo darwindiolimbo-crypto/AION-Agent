@@ -651,7 +651,7 @@ def run(render=False):
         for reason in item["reasons"]:
             summary.append(f"- PENDING RIGHTS VERIFICATION (not a copyright rejection; production may continue): {reason}")
     if not render:
-        summary.append("Render was not requested; run with --render to create cloud MP4s using FFmpeg.")
+        summary.append("Render was not requested; run with --render from the authorized local Termux phone environment to create full-length MP4s using FFmpeg. GitHub text workers do not render media.")
     if rendered:
         output_dir.mkdir(parents=True, exist_ok=True)
         handoff = {
