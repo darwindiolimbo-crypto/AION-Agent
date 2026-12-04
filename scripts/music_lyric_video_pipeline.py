@@ -159,8 +159,8 @@ def validate_entry(entry, today=None, include_rights=True):
     if not isinstance(alignment, dict) or alignment.get("status") != "VERIFIED":
         errors.append("lyric alignment: verified vocal-to-lyric alignment evidence is required")
     else:
-        if alignment.get("method") not in {"forced_alignment", "human_reviewed"}:
-            errors.append("lyric alignment: method must be forced_alignment or human_reviewed")
+        if alignment.get("method") not in {"forced_alignment", "human_reviewed", "gemini_audio_alignment"}:
+            errors.append("lyric alignment: method must be forced_alignment, gemini_audio_alignment or human_reviewed")
         try:
             audio_path = safe_audio_asset(entry.get("audio_file"))
             lyric_path = safe_asset(entry.get("lyrics_file"), {".lrc"})
@@ -196,14 +196,27 @@ def validate_entry(entry, today=None, include_rights=True):
                             errors.append(f"lyric alignment: cue {cue_index} timing differs from the vocal/LRC by more than 0.35 seconds")
                     except (KeyError, TypeError, ValueError):
                         errors.append(f"lyric alignment: cue {cue_index} has invalid start/end timing")
-                    if alignment.get("method") == "forced_alignment":
+                    if alignment.get("method") in {"forced_alignment", "gemini_audio_alignment"}:
                         try:
                             if float(cue.get("confidence", 0)) < 0.80:
-                                errors.append(f"lyric alignment: cue {cue_index} forced-alignment confidence is below 0.80")
+                                errors.append(f"lyric alignment: cue {cue_index} confidence is below 0.80")
                         except (TypeError, ValueError):
                             errors.append(f"lyric alignment: cue {cue_index} confidence is invalid")
             if alignment.get("method") == "forced_alignment" and not str(alignment_evidence.get("alignment_model", "")).strip():
                 errors.append("lyric alignment: exact forced-alignment model identifier is required")
+            if alignment.get("method") == "gemini_audio_alignment":
+                receipt = alignment_evidence.get("request_receipt")
+                if alignment_evidence.get("provider") != "gemini" or not alignment_evidence.get("model") or not isinstance(receipt, dict) or receipt.get("provider") != "gemini":
+                    errors.append("lyric alignment: Gemini model and real request receipt are required")
+                if alignment.get("provider") != "gemini" or alignment.get("model") != alignment_evidence.get("model"):
+                    errors.append("lyric alignment: manifest Gemini provider/model does not match evidence")
+                text_path_value = entry.get("lyrics_text_file")
+                try:
+                    text_path = safe_asset(text_path_value, {".txt"})
+                    if alignment_evidence.get("lyrics_text_sha256") != _sha256(text_path):
+                        errors.append("lyric alignment: Gemini transcription text hash does not match evidence")
+                except (ValueError, OSError):
+                    errors.append("lyric alignment: Gemini transcription text file is missing or invalid")
             if alignment.get("method") == "human_reviewed":
                 if not str(alignment_evidence.get("reviewer", "")).strip() or not str(alignment_evidence.get("reviewed_at", "")).strip() or not str(alignment_evidence.get("review_notes", "")).strip():
                     errors.append("lyric alignment: human review evidence requires reviewer, timestamp and notes")
