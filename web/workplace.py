@@ -22,6 +22,7 @@ from pydantic import BaseModel, Field
 from modules.brain import router as brain
 from modules.brain.memory import (load as memory_load, save as memory_save, remember as memory_remember, recall as memory_recall, context_for as memory_context)
 from modules.departments.manager import DEPARTMENTS
+from modules.tasking.assurance import task_in_active_scope
 
 ROOT = Path(__file__).resolve().parents[1]
 TASK_FILE = ROOT / "data" / "tasks.json"
@@ -322,15 +323,17 @@ def start_worker(_: str = Depends(require_auth)):
             "Gemini is not configured. Workplace reloaded provider.env but GEMINI_API_KEY is still unavailable.",
         )
     tasks = tasks_snapshot()
+    active_scope = read_json(ROOT / "data" / "active_task_scope.json", {})
     eligible = [
         task for task in tasks
         if task.get("status") == "pending"
         and str(task.get("id", "")) not in {"5", "34"}
+        and task_in_active_scope(task, active_scope)
     ]
     if not eligible:
         raise HTTPException(
             409,
-            "No eligible pending tasks. Tasks 5 and 34 remain reserved for their dedicated dispatch.",
+            "No eligible pending tasks under the active owner task scope. Only explicitly allowed task IDs may dispatch during strict focus mode.",
         )
     # General queue mode deliberately has no targeted task filter.
     claimed, _ = claim_worker(os.getpid(), now())
@@ -412,6 +415,12 @@ def run_targeted_task(task_id: int, _: str = Depends(require_auth)):
         task = next((item for item in tasks if str(item.get("id")) == str(task_id)), None)
         if task is None:
             raise HTTPException(404, f"Task #{task_id} was not found.")
+        active_scope = read_json(ROOT / "data" / "active_task_scope.json", {})
+        if not task_in_active_scope(task, active_scope):
+            raise HTTPException(
+                409,
+                f"Task #{task_id} is outside the active owner scope; strict focus permits only explicitly allowed task IDs.",
+            )
         if task.get("status") != "pending":
             raise HTTPException(409, f"Task #{task_id} must be pending; current status is {task.get('status')}.")
         from modules.tasking.policy import dependencies_ready
@@ -471,6 +480,12 @@ def run_targeted_task(task_id: int, _: str = Depends(require_auth)):
 def create_task(payload: TaskCreate, _: str = Depends(require_auth)):
     if payload.department and payload.department not in DEPARTMENTS:
         raise HTTPException(400, "Unknown department.")
+    active_scope = read_json(ROOT / "data" / "active_task_scope.json", {})
+    if isinstance(active_scope, dict) and active_scope.get("pause_all_other_departments") is True:
+        raise HTTPException(
+            409,
+            "New task creation is paused by the active owner focus. Work must remain attached to an explicitly allowed task ID.",
+        )
     with LOCK:
         tasks = tasks_snapshot()
         task_id = max(
