@@ -2,335 +2,1452 @@
   "checked_at": "2026-12-04T12:23:54.792014+00:00",
   "adapter": "owner_supplied_mp3_filename_similarity_match",
   "match_rule": "recursive MP3 inventory; fuzzy filename comparison against chart title and artist; no filename convention or network search",
-  "intake_dir": "/storage/emulated/0/Music",
-  "file_list": [],
+  "intake_dir": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio",
+  "file_list": [
+    {
+      "filename": "Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
+      "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
+      "bytes": 5852075,
+      "duration_seconds": 204.475,
+      "sha256": "1c107c2202cdc651f38af38f9bac120e82e1e9d5747ece2a1e3dcc2e28b50d20",
+      "status": "MP3_INTEGRITY_VERIFIED"
+    },
+    {
+      "filename": "BbY WOW – KAROL G, Judeline & Rusowsky _ Lyrics_256k.mp3",
+      "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/BbY WOW – KAROL G, Judeline & Rusowsky _ Lyrics_256k.mp3",
+      "bytes": 6227938,
+      "duration_seconds": 226.0,
+      "sha256": "b5dc80057d5f8f2937f7e12ccd0e0d7df723ebd21656591df18b416ec047af55",
+      "status": "MP3_INTEGRITY_VERIFIED"
+    },
+    {
+      "filename": "Bobby Helms - Jingle Bell Rock_256k.mp3",
+      "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Bobby Helms - Jingle Bell Rock_256k.mp3",
+      "status": "INVALID_MP3",
+      "error": "ValueError: duration 130.287s is outside full-track range"
+    },
+    {
+      "filename": "Brenda Lee - Rockin' Around The Christmas Tree (Official Music Video)_256k.mp3",
+      "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Brenda Lee - Rockin' Around The Christmas Tree (Official Music Video)_256k.mp3",
+      "status": "INVALID_MP3",
+      "error": "ValueError: duration 128.848s is outside full-track range"
+    },
+    {
+      "filename": "Jamie Miller - Babydoll (Lyrics)_256k.mp3",
+      "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Jamie Miller - Babydoll (Lyrics)_256k.mp3",
+      "bytes": 5817285,
+      "duration_seconds": 198.902,
+      "sha256": "285096acbe49193f58c85c677073dd2b5c401e890d88a296cbfff710eac41138",
+      "status": "MP3_INTEGRITY_VERIFIED"
+    },
+    {
+      "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+      "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+      "bytes": 6462080,
+      "duration_seconds": 225.025,
+      "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f",
+      "status": "MP3_INTEGRITY_VERIFIED"
+    },
+    {
+      "filename": "Mariah Carey - All I Want For Christmas Is You (Lyrics)_256k.mp3",
+      "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Mariah Carey - All I Want For Christmas Is You (Lyrics)_256k.mp3",
+      "bytes": 6973735,
+      "duration_seconds": 241.697,
+      "sha256": "164b2e9a26c90ef02392ee77606c81b2dcd30febacbc9ceb1a0b435d5459b489",
+      "status": "MP3_INTEGRITY_VERIFIED"
+    },
+    {
+      "filename": "Stop The Wedding! - Ashe (Lirik)_256k.mp3",
+      "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Stop The Wedding! - Ashe (Lirik)_256k.mp3",
+      "bytes": 5639579,
+      "duration_seconds": 198.856,
+      "sha256": "21e1bb0f60c2b299805d267b39745e99cf9bee6044535f47b9a9daaf71b7a5cf",
+      "status": "MP3_INTEGRITY_VERIFIED"
+    },
+    {
+      "filename": "Tate McRae - Housewife (Official Video)_256k.mp3",
+      "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Tate McRae - Housewife (Official Video)_256k.mp3",
+      "bytes": 5963877,
+      "duration_seconds": 209.142,
+      "sha256": "5a58630bd6f35633edd277d26c5a92a4398569e2c1eb3cb90b7e006ce9a6f71f",
+      "status": "MP3_INTEGRITY_VERIFIED"
+    },
+    {
+      "filename": "Wham! - Last Christmas (Official Video)_256k.mp3",
+      "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Wham! - Last Christmas (Official Video)_256k.mp3",
+      "bytes": 7590418,
+      "duration_seconds": 278.43,
+      "sha256": "e38cfafcd553d5f2fe9193f58e24226ac276155714f524ad8b2cc6f5743c2522",
+      "status": "MP3_INTEGRITY_VERIFIED"
+    }
+  ],
   "entries": [
     {
       "territory": "global",
       "rank": 1,
       "title": "Last Christmas",
       "artist": "Wham!",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "candidates": [
+        {
+          "filename": "Wham! - Last Christmas (Official Video)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Wham! - Last Christmas (Official Video)_256k.mp3",
+          "title_similarity": 1.0,
+          "artist_similarity": 1.0,
+          "score": 1.0,
+          "duration_seconds": 278.43,
+          "sha256": "e38cfafcd553d5f2fe9193f58e24226ac276155714f524ad8b2cc6f5743c2522"
+        },
+        {
+          "filename": "Mariah Carey - All I Want For Christmas Is You (Lyrics)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Mariah Carey - All I Want For Christmas Is You (Lyrics)_256k.mp3",
+          "title_similarity": 0.5,
+          "artist_similarity": 0.0,
+          "score": 0.5,
+          "duration_seconds": 241.697,
+          "sha256": "164b2e9a26c90ef02392ee77606c81b2dcd30febacbc9ceb1a0b435d5459b489"
+        },
+        {
+          "filename": "Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
+          "title_similarity": 0.2642,
+          "artist_similarity": 0.0,
+          "score": 0.3066,
+          "duration_seconds": 204.475,
+          "sha256": "1c107c2202cdc651f38af38f9bac120e82e1e9d5747ece2a1e3dcc2e28b50d20"
+        },
+        {
+          "filename": "Jamie Miller - Babydoll (Lyrics)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Jamie Miller - Babydoll (Lyrics)_256k.mp3",
+          "title_similarity": 0.2553,
+          "artist_similarity": 0.0,
+          "score": 0.2994,
+          "duration_seconds": 198.902,
+          "sha256": "285096acbe49193f58c85c677073dd2b5c401e890d88a296cbfff710eac41138"
+        },
+        {
+          "filename": "Stop The Wedding! - Ashe (Lirik)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Stop The Wedding! - Ashe (Lirik)_256k.mp3",
+          "title_similarity": 0.2174,
+          "artist_similarity": 0.0,
+          "score": 0.2683,
+          "duration_seconds": 198.856,
+          "sha256": "21e1bb0f60c2b299805d267b39745e99cf9bee6044535f47b9a9daaf71b7a5cf"
+        }
+      ],
+      "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
+      "selected_file": "production/music_lyric_videos/audio/Wham! - Last Christmas (Official Video)_256k.mp3",
+      "match_score": 1.0,
+      "match_margin": 0.5
     },
     {
       "territory": "global",
       "rank": 2,
       "title": "Flower In A Hurricane",
       "artist": "Justice, Tame Impala, SZA & King Gizzard & The Lizard Wizard",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "candidates": [
+        {
+          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "title_similarity": 1.0,
+          "artist_similarity": 0.1111,
+          "score": 0.84,
+          "duration_seconds": 225.025,
+          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
+        },
+        {
+          "filename": "Tate McRae - Housewife (Official Video)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Tate McRae - Housewife (Official Video)_256k.mp3",
+          "title_similarity": 0.3279,
+          "artist_similarity": 0.0,
+          "score": 0.3589,
+          "duration_seconds": 209.142,
+          "sha256": "5a58630bd6f35633edd277d26c5a92a4398569e2c1eb3cb90b7e006ce9a6f71f"
+        },
+        {
+          "filename": "BbY WOW – KAROL G, Judeline & Rusowsky _ Lyrics_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/BbY WOW – KAROL G, Judeline & Rusowsky _ Lyrics_256k.mp3",
+          "title_similarity": 0.303,
+          "artist_similarity": 0.0,
+          "score": 0.3385,
+          "duration_seconds": 226.0,
+          "sha256": "b5dc80057d5f8f2937f7e12ccd0e0d7df723ebd21656591df18b416ec047af55"
+        },
+        {
+          "filename": "Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
+          "title_similarity": 0.3,
+          "artist_similarity": 0.0,
+          "score": 0.336,
+          "duration_seconds": 204.475,
+          "sha256": "1c107c2202cdc651f38af38f9bac120e82e1e9d5747ece2a1e3dcc2e28b50d20"
+        },
+        {
+          "filename": "Jamie Miller - Babydoll (Lyrics)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Jamie Miller - Babydoll (Lyrics)_256k.mp3",
+          "title_similarity": 0.2963,
+          "artist_similarity": 0.0,
+          "score": 0.333,
+          "duration_seconds": 198.902,
+          "sha256": "285096acbe49193f58c85c677073dd2b5c401e890d88a296cbfff710eac41138"
+        }
+      ],
+      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
+      "match_margin": 0.4811
     },
     {
       "territory": "global",
       "rank": 3,
       "title": "All I Want For Christmas Is You",
       "artist": "Mariah Carey",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "candidates": [
+        {
+          "filename": "Mariah Carey - All I Want For Christmas Is You (Lyrics)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Mariah Carey - All I Want For Christmas Is You (Lyrics)_256k.mp3",
+          "title_similarity": 1.0,
+          "artist_similarity": 1.0,
+          "score": 1.0,
+          "duration_seconds": 241.697,
+          "sha256": "164b2e9a26c90ef02392ee77606c81b2dcd30febacbc9ceb1a0b435d5459b489"
+        },
+        {
+          "filename": "BbY WOW – KAROL G, Judeline & Rusowsky _ Lyrics_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/BbY WOW – KAROL G, Judeline & Rusowsky _ Lyrics_256k.mp3",
+          "title_similarity": 0.2895,
+          "artist_similarity": 0.0,
+          "score": 0.3274,
+          "duration_seconds": 226.0,
+          "sha256": "b5dc80057d5f8f2937f7e12ccd0e0d7df723ebd21656591df18b416ec047af55"
+        },
+        {
+          "filename": "Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
+          "title_similarity": 0.2571,
+          "artist_similarity": 0.0,
+          "score": 0.3009,
+          "duration_seconds": 204.475,
+          "sha256": "1c107c2202cdc651f38af38f9bac120e82e1e9d5747ece2a1e3dcc2e28b50d20"
+        },
+        {
+          "filename": "Stop The Wedding! - Ashe (Lirik)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Stop The Wedding! - Ashe (Lirik)_256k.mp3",
+          "title_similarity": 0.254,
+          "artist_similarity": 0.0,
+          "score": 0.2983,
+          "duration_seconds": 198.856,
+          "sha256": "21e1bb0f60c2b299805d267b39745e99cf9bee6044535f47b9a9daaf71b7a5cf"
+        },
+        {
+          "filename": "Jamie Miller - Babydoll (Lyrics)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Jamie Miller - Babydoll (Lyrics)_256k.mp3",
+          "title_similarity": 0.25,
+          "artist_similarity": 0.0,
+          "score": 0.295,
+          "duration_seconds": 198.902,
+          "sha256": "285096acbe49193f58c85c677073dd2b5c401e890d88a296cbfff710eac41138"
+        }
+      ],
+      "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
+      "selected_file": "production/music_lyric_videos/audio/Mariah Carey - All I Want For Christmas Is You (Lyrics)_256k.mp3",
+      "match_score": 1.0,
+      "match_margin": 0.6726
     },
     {
       "territory": "global",
       "rank": 4,
       "title": "BbY WOW",
       "artist": "Karol G With Judeline & rusowsky",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "candidates": [
+        {
+          "filename": "BbY WOW – KAROL G, Judeline & Rusowsky _ Lyrics_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/BbY WOW – KAROL G, Judeline & Rusowsky _ Lyrics_256k.mp3",
+          "title_similarity": 1.0,
+          "artist_similarity": 0.8,
+          "score": 0.964,
+          "duration_seconds": 226.0,
+          "sha256": "b5dc80057d5f8f2937f7e12ccd0e0d7df723ebd21656591df18b416ec047af55"
+        },
+        {
+          "filename": "Jamie Miller - Babydoll (Lyrics)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Jamie Miller - Babydoll (Lyrics)_256k.mp3",
+          "title_similarity": 0.2,
+          "artist_similarity": 0.0,
+          "score": 0.254,
+          "duration_seconds": 198.902,
+          "sha256": "285096acbe49193f58c85c677073dd2b5c401e890d88a296cbfff710eac41138"
+        },
+        {
+          "filename": "Tate McRae - Housewife (Official Video)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Tate McRae - Housewife (Official Video)_256k.mp3",
+          "title_similarity": 0.1277,
+          "artist_similarity": 0.0,
+          "score": 0.1947,
+          "duration_seconds": 209.142,
+          "sha256": "5a58630bd6f35633edd277d26c5a92a4398569e2c1eb3cb90b7e006ce9a6f71f"
+        },
+        {
+          "filename": "Stop The Wedding! - Ashe (Lirik)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Stop The Wedding! - Ashe (Lirik)_256k.mp3",
+          "title_similarity": 0.1026,
+          "artist_similarity": 0.0,
+          "score": 0.1741,
+          "duration_seconds": 198.856,
+          "sha256": "21e1bb0f60c2b299805d267b39745e99cf9bee6044535f47b9a9daaf71b7a5cf"
+        },
+        {
+          "filename": "Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
+          "title_similarity": 0.087,
+          "artist_similarity": 0.0,
+          "score": 0.1613,
+          "duration_seconds": 204.475,
+          "sha256": "1c107c2202cdc651f38af38f9bac120e82e1e9d5747ece2a1e3dcc2e28b50d20"
+        }
+      ],
+      "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
+      "selected_file": "production/music_lyric_videos/audio/BbY WOW – KAROL G, Judeline & Rusowsky _ Lyrics_256k.mp3",
+      "match_score": 0.964,
+      "match_margin": 0.71
     },
     {
       "territory": "global",
       "rank": 5,
       "title": "Stop The Wedding!",
       "artist": "Ashe",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "candidates": [
+        {
+          "filename": "Stop The Wedding! - Ashe (Lirik)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Stop The Wedding! - Ashe (Lirik)_256k.mp3",
+          "title_similarity": 1.0,
+          "artist_similarity": 1.0,
+          "score": 1.0,
+          "duration_seconds": 198.856,
+          "sha256": "21e1bb0f60c2b299805d267b39745e99cf9bee6044535f47b9a9daaf71b7a5cf"
+        },
+        {
+          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "title_similarity": 0.3333,
+          "artist_similarity": 0.0,
+          "score": 0.3633,
+          "duration_seconds": 225.025,
+          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
+        },
+        {
+          "filename": "Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
+          "title_similarity": 0.2545,
+          "artist_similarity": 0.0,
+          "score": 0.2987,
+          "duration_seconds": 204.475,
+          "sha256": "1c107c2202cdc651f38af38f9bac120e82e1e9d5747ece2a1e3dcc2e28b50d20"
+        },
+        {
+          "filename": "Tate McRae - Housewife (Official Video)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Tate McRae - Housewife (Official Video)_256k.mp3",
+          "title_similarity": 0.25,
+          "artist_similarity": 0.0,
+          "score": 0.295,
+          "duration_seconds": 209.142,
+          "sha256": "5a58630bd6f35633edd277d26c5a92a4398569e2c1eb3cb90b7e006ce9a6f71f"
+        },
+        {
+          "filename": "Jamie Miller - Babydoll (Lyrics)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Jamie Miller - Babydoll (Lyrics)_256k.mp3",
+          "title_similarity": 0.2041,
+          "artist_similarity": 0.0,
+          "score": 0.2573,
+          "duration_seconds": 198.902,
+          "sha256": "285096acbe49193f58c85c677073dd2b5c401e890d88a296cbfff710eac41138"
+        }
+      ],
+      "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
+      "selected_file": "production/music_lyric_videos/audio/Stop The Wedding! - Ashe (Lirik)_256k.mp3",
+      "match_score": 1.0,
+      "match_margin": 0.6367
     },
     {
       "territory": "global",
       "rank": 6,
       "title": "Rockin' Around The Christmas Tree",
       "artist": "Brenda Lee",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "candidates": [
+        {
+          "filename": "Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
+          "title_similarity": 0.338,
+          "artist_similarity": 0.0,
+          "score": 0.3672,
+          "duration_seconds": 204.475,
+          "sha256": "1c107c2202cdc651f38af38f9bac120e82e1e9d5747ece2a1e3dcc2e28b50d20"
+        },
+        {
+          "filename": "Tate McRae - Housewife (Official Video)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Tate McRae - Housewife (Official Video)_256k.mp3",
+          "title_similarity": 0.3056,
+          "artist_similarity": 0.0,
+          "score": 0.3406,
+          "duration_seconds": 209.142,
+          "sha256": "5a58630bd6f35633edd277d26c5a92a4398569e2c1eb3cb90b7e006ce9a6f71f"
+        },
+        {
+          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "title_similarity": 0.283,
+          "artist_similarity": 0.0,
+          "score": 0.3221,
+          "duration_seconds": 225.025,
+          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
+        },
+        {
+          "filename": "Jamie Miller - Babydoll (Lyrics)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Jamie Miller - Babydoll (Lyrics)_256k.mp3",
+          "title_similarity": 0.2154,
+          "artist_similarity": 0.0,
+          "score": 0.2666,
+          "duration_seconds": 198.902,
+          "sha256": "285096acbe49193f58c85c677073dd2b5c401e890d88a296cbfff710eac41138"
+        }
+      ],
+      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
+      "match_margin": 0.0266
     },
     {
       "territory": "global",
       "rank": 7,
       "title": "Housewife",
       "artist": "Tate McRae",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "candidates": [
+        {
+          "filename": "Tate McRae - Housewife (Official Video)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Tate McRae - Housewife (Official Video)_256k.mp3",
+          "title_similarity": 1.0,
+          "artist_similarity": 1.0,
+          "score": 1.0,
+          "duration_seconds": 209.142,
+          "sha256": "5a58630bd6f35633edd277d26c5a92a4398569e2c1eb3cb90b7e006ce9a6f71f"
+        },
+        {
+          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "title_similarity": 0.1687,
+          "artist_similarity": 0.0,
+          "score": 0.2283,
+          "duration_seconds": 225.025,
+          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
+        },
+        {
+          "filename": "Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
+          "title_similarity": 0.125,
+          "artist_similarity": 0.0,
+          "score": 0.1925,
+          "duration_seconds": 204.475,
+          "sha256": "1c107c2202cdc651f38af38f9bac120e82e1e9d5747ece2a1e3dcc2e28b50d20"
+        },
+        {
+          "filename": "Jamie Miller - Babydoll (Lyrics)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Jamie Miller - Babydoll (Lyrics)_256k.mp3",
+          "title_similarity": 0.0952,
+          "artist_similarity": 0.0,
+          "score": 0.1681,
+          "duration_seconds": 198.902,
+          "sha256": "285096acbe49193f58c85c677073dd2b5c401e890d88a296cbfff710eac41138"
+        }
+      ],
+      "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
+      "selected_file": "production/music_lyric_videos/audio/Tate McRae - Housewife (Official Video)_256k.mp3",
+      "match_score": 1.0,
+      "match_margin": 0.7717
     },
     {
       "territory": "global",
       "rank": 8,
       "title": "Jingle Bell Rock",
       "artist": "Bobby Helms",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "candidates": [
+        {
+          "filename": "Jamie Miller - Babydoll (Lyrics)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Jamie Miller - Babydoll (Lyrics)_256k.mp3",
+          "title_similarity": 0.4898,
+          "artist_similarity": 0.0,
+          "score": 0.4916,
+          "duration_seconds": 198.902,
+          "sha256": "285096acbe49193f58c85c677073dd2b5c401e890d88a296cbfff710eac41138"
+        },
+        {
+          "filename": "Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
+          "title_similarity": 0.4364,
+          "artist_similarity": 0.0,
+          "score": 0.4478,
+          "duration_seconds": 204.475,
+          "sha256": "1c107c2202cdc651f38af38f9bac120e82e1e9d5747ece2a1e3dcc2e28b50d20"
+        },
+        {
+          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "title_similarity": 0.2,
+          "artist_similarity": 0.0,
+          "score": 0.254,
+          "duration_seconds": 225.025,
+          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
+        }
+      ],
+      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
+      "match_margin": 0.0438
     },
     {
       "territory": "global",
       "rank": 9,
       "title": "Santa Tell Me",
       "artist": "Ariana Grande",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "candidates": [
+        {
+          "filename": "Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
+          "title_similarity": 1.0,
+          "artist_similarity": 1.0,
+          "score": 1.0,
+          "duration_seconds": 204.475,
+          "sha256": "1c107c2202cdc651f38af38f9bac120e82e1e9d5747ece2a1e3dcc2e28b50d20"
+        },
+        {
+          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "title_similarity": 0.2299,
+          "artist_similarity": 0.0,
+          "score": 0.2785,
+          "duration_seconds": 225.025,
+          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
+        },
+        {
+          "filename": "Jamie Miller - Babydoll (Lyrics)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Jamie Miller - Babydoll (Lyrics)_256k.mp3",
+          "title_similarity": 0.2174,
+          "artist_similarity": 0.0,
+          "score": 0.2683,
+          "duration_seconds": 198.902,
+          "sha256": "285096acbe49193f58c85c677073dd2b5c401e890d88a296cbfff710eac41138"
+        }
+      ],
+      "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
+      "selected_file": "production/music_lyric_videos/audio/Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
+      "match_score": 1.0,
+      "match_margin": 0.7215
     },
     {
       "territory": "global",
       "rank": 10,
       "title": "Babydoll",
       "artist": "Jamie Miller",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "candidates": [
+        {
+          "filename": "Jamie Miller - Babydoll (Lyrics)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Jamie Miller - Babydoll (Lyrics)_256k.mp3",
+          "title_similarity": 1.0,
+          "artist_similarity": 1.0,
+          "score": 1.0,
+          "duration_seconds": 198.902,
+          "sha256": "285096acbe49193f58c85c677073dd2b5c401e890d88a296cbfff710eac41138"
+        },
+        {
+          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "title_similarity": 0.0732,
+          "artist_similarity": 0.0,
+          "score": 0.15,
+          "duration_seconds": 225.025,
+          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
+        }
+      ],
+      "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
+      "selected_file": "production/music_lyric_videos/audio/Jamie Miller - Babydoll (Lyrics)_256k.mp3",
+      "match_score": 1.0,
+      "match_margin": 0.85
     },
     {
       "territory": "philippines",
       "rank": 1,
       "title": "ako ang bagyo",
       "artist": "SHEAN",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "candidates": [
+        {
+          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "title_similarity": 0.1609,
+          "artist_similarity": 0.0,
+          "score": 0.222,
+          "duration_seconds": 225.025,
+          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
+        }
+      ],
+      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
+      "match_margin": 0.222
     },
     {
       "territory": "philippines",
       "rank": 2,
       "title": "Na Para Bang",
       "artist": "Mariah Deborah",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "candidates": [
+        {
+          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "title_similarity": 0.2326,
+          "artist_similarity": 0.0,
+          "score": 0.2807,
+          "duration_seconds": 225.025,
+          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
+        }
+      ],
+      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
+      "match_margin": 0.2807
     },
     {
       "territory": "philippines",
       "rank": 3,
       "title": "Baby 123",
       "artist": "RAPROJECT SIX & MADAM SAUCE",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "candidates": [
+        {
+          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "title_similarity": 0.0732,
+          "artist_similarity": 0.0,
+          "score": 0.15,
+          "duration_seconds": 225.025,
+          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
+        }
+      ],
+      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
+      "match_margin": 0.15
     },
     {
       "territory": "philippines",
       "rank": 4,
       "title": "Stop The Wedding!",
       "artist": "Ashe",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "candidates": [
+        {
+          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "title_similarity": 0.3333,
+          "artist_similarity": 0.0,
+          "score": 0.3633,
+          "duration_seconds": 225.025,
+          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
+        }
+      ],
+      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
+      "match_margin": 0.3633
     },
     {
       "territory": "philippines",
       "rank": 5,
       "title": "Closer",
       "artist": "GEHLEE",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "candidates": [
+        {
+          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "title_similarity": 0.125,
+          "artist_similarity": 0.0,
+          "score": 0.1925,
+          "duration_seconds": 225.025,
+          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
+        }
+      ],
+      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
+      "match_margin": 0.1925
     },
     {
       "territory": "philippines",
       "rank": 6,
       "title": "Alabang",
       "artist": "RAPROJECT SIX",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "candidates": [
+        {
+          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "title_similarity": 0.1481,
+          "artist_similarity": 0.0,
+          "score": 0.2115,
+          "duration_seconds": 225.025,
+          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
+        }
+      ],
+      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
+      "match_margin": 0.2115
     },
     {
       "territory": "philippines",
       "rank": 7,
       "title": "Summer Crush",
       "artist": "HELLMERRY",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "candidates": [
+        {
+          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "title_similarity": 0.1628,
+          "artist_similarity": 0.0,
+          "score": 0.2235,
+          "duration_seconds": 225.025,
+          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
+        }
+      ],
+      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
+      "match_margin": 0.2235
     },
     {
       "territory": "philippines",
       "rank": 8,
       "title": "Buenos Dias",
       "artist": "Uncle Dags & Fern.",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "candidates": [
+        {
+          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "title_similarity": 0.1647,
+          "artist_similarity": 0.0,
+          "score": 0.2251,
+          "duration_seconds": 225.025,
+          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
+        }
+      ],
+      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
+      "match_margin": 0.2251
     },
     {
       "territory": "philippines",
       "rank": 9,
       "title": "Mahal Magmahal",
       "artist": "Esremborak",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "candidates": [
+        {
+          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "title_similarity": 0.2045,
+          "artist_similarity": 0.0,
+          "score": 0.2577,
+          "duration_seconds": 225.025,
+          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
+        }
+      ],
+      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
+      "match_margin": 0.2577
     },
     {
       "territory": "philippines",
       "rank": 10,
       "title": "Weng Weng",
       "artist": "Uncle Dags & Gaspari",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "candidates": [
+        {
+          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "title_similarity": 0.1446,
+          "artist_similarity": 0.0,
+          "score": 0.2086,
+          "duration_seconds": 225.025,
+          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
+        }
+      ],
+      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
+      "match_margin": 0.2086
     }
   ],
-  "verified": [],
-  "missing": [
+  "verified": [
     {
       "territory": "global",
       "rank": 1,
       "title": "Last Christmas",
       "artist": "Wham!",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
-    },
-    {
-      "territory": "global",
-      "rank": 2,
-      "title": "Flower In A Hurricane",
-      "artist": "Justice, Tame Impala, SZA & King Gizzard & The Lizard Wizard",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "candidates": [
+        {
+          "filename": "Wham! - Last Christmas (Official Video)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Wham! - Last Christmas (Official Video)_256k.mp3",
+          "title_similarity": 1.0,
+          "artist_similarity": 1.0,
+          "score": 1.0,
+          "duration_seconds": 278.43,
+          "sha256": "e38cfafcd553d5f2fe9193f58e24226ac276155714f524ad8b2cc6f5743c2522"
+        },
+        {
+          "filename": "Mariah Carey - All I Want For Christmas Is You (Lyrics)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Mariah Carey - All I Want For Christmas Is You (Lyrics)_256k.mp3",
+          "title_similarity": 0.5,
+          "artist_similarity": 0.0,
+          "score": 0.5,
+          "duration_seconds": 241.697,
+          "sha256": "164b2e9a26c90ef02392ee77606c81b2dcd30febacbc9ceb1a0b435d5459b489"
+        },
+        {
+          "filename": "Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
+          "title_similarity": 0.2642,
+          "artist_similarity": 0.0,
+          "score": 0.3066,
+          "duration_seconds": 204.475,
+          "sha256": "1c107c2202cdc651f38af38f9bac120e82e1e9d5747ece2a1e3dcc2e28b50d20"
+        },
+        {
+          "filename": "Jamie Miller - Babydoll (Lyrics)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Jamie Miller - Babydoll (Lyrics)_256k.mp3",
+          "title_similarity": 0.2553,
+          "artist_similarity": 0.0,
+          "score": 0.2994,
+          "duration_seconds": 198.902,
+          "sha256": "285096acbe49193f58c85c677073dd2b5c401e890d88a296cbfff710eac41138"
+        },
+        {
+          "filename": "Stop The Wedding! - Ashe (Lirik)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Stop The Wedding! - Ashe (Lirik)_256k.mp3",
+          "title_similarity": 0.2174,
+          "artist_similarity": 0.0,
+          "score": 0.2683,
+          "duration_seconds": 198.856,
+          "sha256": "21e1bb0f60c2b299805d267b39745e99cf9bee6044535f47b9a9daaf71b7a5cf"
+        }
+      ],
+      "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
+      "selected_file": "production/music_lyric_videos/audio/Wham! - Last Christmas (Official Video)_256k.mp3",
+      "match_score": 1.0,
+      "match_margin": 0.5
     },
     {
       "territory": "global",
       "rank": 3,
       "title": "All I Want For Christmas Is You",
       "artist": "Mariah Carey",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "candidates": [
+        {
+          "filename": "Mariah Carey - All I Want For Christmas Is You (Lyrics)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Mariah Carey - All I Want For Christmas Is You (Lyrics)_256k.mp3",
+          "title_similarity": 1.0,
+          "artist_similarity": 1.0,
+          "score": 1.0,
+          "duration_seconds": 241.697,
+          "sha256": "164b2e9a26c90ef02392ee77606c81b2dcd30febacbc9ceb1a0b435d5459b489"
+        },
+        {
+          "filename": "BbY WOW – KAROL G, Judeline & Rusowsky _ Lyrics_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/BbY WOW – KAROL G, Judeline & Rusowsky _ Lyrics_256k.mp3",
+          "title_similarity": 0.2895,
+          "artist_similarity": 0.0,
+          "score": 0.3274,
+          "duration_seconds": 226.0,
+          "sha256": "b5dc80057d5f8f2937f7e12ccd0e0d7df723ebd21656591df18b416ec047af55"
+        },
+        {
+          "filename": "Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
+          "title_similarity": 0.2571,
+          "artist_similarity": 0.0,
+          "score": 0.3009,
+          "duration_seconds": 204.475,
+          "sha256": "1c107c2202cdc651f38af38f9bac120e82e1e9d5747ece2a1e3dcc2e28b50d20"
+        },
+        {
+          "filename": "Stop The Wedding! - Ashe (Lirik)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Stop The Wedding! - Ashe (Lirik)_256k.mp3",
+          "title_similarity": 0.254,
+          "artist_similarity": 0.0,
+          "score": 0.2983,
+          "duration_seconds": 198.856,
+          "sha256": "21e1bb0f60c2b299805d267b39745e99cf9bee6044535f47b9a9daaf71b7a5cf"
+        },
+        {
+          "filename": "Jamie Miller - Babydoll (Lyrics)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Jamie Miller - Babydoll (Lyrics)_256k.mp3",
+          "title_similarity": 0.25,
+          "artist_similarity": 0.0,
+          "score": 0.295,
+          "duration_seconds": 198.902,
+          "sha256": "285096acbe49193f58c85c677073dd2b5c401e890d88a296cbfff710eac41138"
+        }
+      ],
+      "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
+      "selected_file": "production/music_lyric_videos/audio/Mariah Carey - All I Want For Christmas Is You (Lyrics)_256k.mp3",
+      "match_score": 1.0,
+      "match_margin": 0.6726
     },
     {
       "territory": "global",
       "rank": 4,
       "title": "BbY WOW",
       "artist": "Karol G With Judeline & rusowsky",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "candidates": [
+        {
+          "filename": "BbY WOW – KAROL G, Judeline & Rusowsky _ Lyrics_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/BbY WOW – KAROL G, Judeline & Rusowsky _ Lyrics_256k.mp3",
+          "title_similarity": 1.0,
+          "artist_similarity": 0.8,
+          "score": 0.964,
+          "duration_seconds": 226.0,
+          "sha256": "b5dc80057d5f8f2937f7e12ccd0e0d7df723ebd21656591df18b416ec047af55"
+        },
+        {
+          "filename": "Jamie Miller - Babydoll (Lyrics)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Jamie Miller - Babydoll (Lyrics)_256k.mp3",
+          "title_similarity": 0.2,
+          "artist_similarity": 0.0,
+          "score": 0.254,
+          "duration_seconds": 198.902,
+          "sha256": "285096acbe49193f58c85c677073dd2b5c401e890d88a296cbfff710eac41138"
+        },
+        {
+          "filename": "Tate McRae - Housewife (Official Video)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Tate McRae - Housewife (Official Video)_256k.mp3",
+          "title_similarity": 0.1277,
+          "artist_similarity": 0.0,
+          "score": 0.1947,
+          "duration_seconds": 209.142,
+          "sha256": "5a58630bd6f35633edd277d26c5a92a4398569e2c1eb3cb90b7e006ce9a6f71f"
+        },
+        {
+          "filename": "Stop The Wedding! - Ashe (Lirik)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Stop The Wedding! - Ashe (Lirik)_256k.mp3",
+          "title_similarity": 0.1026,
+          "artist_similarity": 0.0,
+          "score": 0.1741,
+          "duration_seconds": 198.856,
+          "sha256": "21e1bb0f60c2b299805d267b39745e99cf9bee6044535f47b9a9daaf71b7a5cf"
+        },
+        {
+          "filename": "Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
+          "title_similarity": 0.087,
+          "artist_similarity": 0.0,
+          "score": 0.1613,
+          "duration_seconds": 204.475,
+          "sha256": "1c107c2202cdc651f38af38f9bac120e82e1e9d5747ece2a1e3dcc2e28b50d20"
+        }
+      ],
+      "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
+      "selected_file": "production/music_lyric_videos/audio/BbY WOW – KAROL G, Judeline & Rusowsky _ Lyrics_256k.mp3",
+      "match_score": 0.964,
+      "match_margin": 0.71
     },
     {
       "territory": "global",
       "rank": 5,
       "title": "Stop The Wedding!",
       "artist": "Ashe",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
-    },
-    {
-      "territory": "global",
-      "rank": 6,
-      "title": "Rockin' Around The Christmas Tree",
-      "artist": "Brenda Lee",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "candidates": [
+        {
+          "filename": "Stop The Wedding! - Ashe (Lirik)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Stop The Wedding! - Ashe (Lirik)_256k.mp3",
+          "title_similarity": 1.0,
+          "artist_similarity": 1.0,
+          "score": 1.0,
+          "duration_seconds": 198.856,
+          "sha256": "21e1bb0f60c2b299805d267b39745e99cf9bee6044535f47b9a9daaf71b7a5cf"
+        },
+        {
+          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "title_similarity": 0.3333,
+          "artist_similarity": 0.0,
+          "score": 0.3633,
+          "duration_seconds": 225.025,
+          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
+        },
+        {
+          "filename": "Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
+          "title_similarity": 0.2545,
+          "artist_similarity": 0.0,
+          "score": 0.2987,
+          "duration_seconds": 204.475,
+          "sha256": "1c107c2202cdc651f38af38f9bac120e82e1e9d5747ece2a1e3dcc2e28b50d20"
+        },
+        {
+          "filename": "Tate McRae - Housewife (Official Video)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Tate McRae - Housewife (Official Video)_256k.mp3",
+          "title_similarity": 0.25,
+          "artist_similarity": 0.0,
+          "score": 0.295,
+          "duration_seconds": 209.142,
+          "sha256": "5a58630bd6f35633edd277d26c5a92a4398569e2c1eb3cb90b7e006ce9a6f71f"
+        },
+        {
+          "filename": "Jamie Miller - Babydoll (Lyrics)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Jamie Miller - Babydoll (Lyrics)_256k.mp3",
+          "title_similarity": 0.2041,
+          "artist_similarity": 0.0,
+          "score": 0.2573,
+          "duration_seconds": 198.902,
+          "sha256": "285096acbe49193f58c85c677073dd2b5c401e890d88a296cbfff710eac41138"
+        }
+      ],
+      "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
+      "selected_file": "production/music_lyric_videos/audio/Stop The Wedding! - Ashe (Lirik)_256k.mp3",
+      "match_score": 1.0,
+      "match_margin": 0.6367
     },
     {
       "territory": "global",
       "rank": 7,
       "title": "Housewife",
       "artist": "Tate McRae",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
-    },
-    {
-      "territory": "global",
-      "rank": 8,
-      "title": "Jingle Bell Rock",
-      "artist": "Bobby Helms",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "candidates": [
+        {
+          "filename": "Tate McRae - Housewife (Official Video)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Tate McRae - Housewife (Official Video)_256k.mp3",
+          "title_similarity": 1.0,
+          "artist_similarity": 1.0,
+          "score": 1.0,
+          "duration_seconds": 209.142,
+          "sha256": "5a58630bd6f35633edd277d26c5a92a4398569e2c1eb3cb90b7e006ce9a6f71f"
+        },
+        {
+          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "title_similarity": 0.1687,
+          "artist_similarity": 0.0,
+          "score": 0.2283,
+          "duration_seconds": 225.025,
+          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
+        },
+        {
+          "filename": "Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
+          "title_similarity": 0.125,
+          "artist_similarity": 0.0,
+          "score": 0.1925,
+          "duration_seconds": 204.475,
+          "sha256": "1c107c2202cdc651f38af38f9bac120e82e1e9d5747ece2a1e3dcc2e28b50d20"
+        },
+        {
+          "filename": "Jamie Miller - Babydoll (Lyrics)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Jamie Miller - Babydoll (Lyrics)_256k.mp3",
+          "title_similarity": 0.0952,
+          "artist_similarity": 0.0,
+          "score": 0.1681,
+          "duration_seconds": 198.902,
+          "sha256": "285096acbe49193f58c85c677073dd2b5c401e890d88a296cbfff710eac41138"
+        }
+      ],
+      "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
+      "selected_file": "production/music_lyric_videos/audio/Tate McRae - Housewife (Official Video)_256k.mp3",
+      "match_score": 1.0,
+      "match_margin": 0.7717
     },
     {
       "territory": "global",
       "rank": 9,
       "title": "Santa Tell Me",
       "artist": "Ariana Grande",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "candidates": [
+        {
+          "filename": "Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
+          "title_similarity": 1.0,
+          "artist_similarity": 1.0,
+          "score": 1.0,
+          "duration_seconds": 204.475,
+          "sha256": "1c107c2202cdc651f38af38f9bac120e82e1e9d5747ece2a1e3dcc2e28b50d20"
+        },
+        {
+          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "title_similarity": 0.2299,
+          "artist_similarity": 0.0,
+          "score": 0.2785,
+          "duration_seconds": 225.025,
+          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
+        },
+        {
+          "filename": "Jamie Miller - Babydoll (Lyrics)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Jamie Miller - Babydoll (Lyrics)_256k.mp3",
+          "title_similarity": 0.2174,
+          "artist_similarity": 0.0,
+          "score": 0.2683,
+          "duration_seconds": 198.902,
+          "sha256": "285096acbe49193f58c85c677073dd2b5c401e890d88a296cbfff710eac41138"
+        }
+      ],
+      "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
+      "selected_file": "production/music_lyric_videos/audio/Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
+      "match_score": 1.0,
+      "match_margin": 0.7215
     },
     {
       "territory": "global",
       "rank": 10,
       "title": "Babydoll",
       "artist": "Jamie Miller",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "candidates": [
+        {
+          "filename": "Jamie Miller - Babydoll (Lyrics)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Jamie Miller - Babydoll (Lyrics)_256k.mp3",
+          "title_similarity": 1.0,
+          "artist_similarity": 1.0,
+          "score": 1.0,
+          "duration_seconds": 198.902,
+          "sha256": "285096acbe49193f58c85c677073dd2b5c401e890d88a296cbfff710eac41138"
+        },
+        {
+          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "title_similarity": 0.0732,
+          "artist_similarity": 0.0,
+          "score": 0.15,
+          "duration_seconds": 225.025,
+          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
+        }
+      ],
+      "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
+      "selected_file": "production/music_lyric_videos/audio/Jamie Miller - Babydoll (Lyrics)_256k.mp3",
+      "match_score": 1.0,
+      "match_margin": 0.85
+    }
+  ],
+  "missing": [],
+  "review_required": [
+    {
+      "territory": "global",
+      "rank": 2,
+      "title": "Flower In A Hurricane",
+      "artist": "Justice, Tame Impala, SZA & King Gizzard & The Lizard Wizard",
+      "candidates": [
+        {
+          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "title_similarity": 1.0,
+          "artist_similarity": 0.1111,
+          "score": 0.84,
+          "duration_seconds": 225.025,
+          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
+        },
+        {
+          "filename": "Tate McRae - Housewife (Official Video)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Tate McRae - Housewife (Official Video)_256k.mp3",
+          "title_similarity": 0.3279,
+          "artist_similarity": 0.0,
+          "score": 0.3589,
+          "duration_seconds": 209.142,
+          "sha256": "5a58630bd6f35633edd277d26c5a92a4398569e2c1eb3cb90b7e006ce9a6f71f"
+        },
+        {
+          "filename": "BbY WOW – KAROL G, Judeline & Rusowsky _ Lyrics_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/BbY WOW – KAROL G, Judeline & Rusowsky _ Lyrics_256k.mp3",
+          "title_similarity": 0.303,
+          "artist_similarity": 0.0,
+          "score": 0.3385,
+          "duration_seconds": 226.0,
+          "sha256": "b5dc80057d5f8f2937f7e12ccd0e0d7df723ebd21656591df18b416ec047af55"
+        },
+        {
+          "filename": "Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
+          "title_similarity": 0.3,
+          "artist_similarity": 0.0,
+          "score": 0.336,
+          "duration_seconds": 204.475,
+          "sha256": "1c107c2202cdc651f38af38f9bac120e82e1e9d5747ece2a1e3dcc2e28b50d20"
+        },
+        {
+          "filename": "Jamie Miller - Babydoll (Lyrics)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Jamie Miller - Babydoll (Lyrics)_256k.mp3",
+          "title_similarity": 0.2963,
+          "artist_similarity": 0.0,
+          "score": 0.333,
+          "duration_seconds": 198.902,
+          "sha256": "285096acbe49193f58c85c677073dd2b5c401e890d88a296cbfff710eac41138"
+        }
+      ],
+      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
+      "match_margin": 0.4811
+    },
+    {
+      "territory": "global",
+      "rank": 6,
+      "title": "Rockin' Around The Christmas Tree",
+      "artist": "Brenda Lee",
+      "candidates": [
+        {
+          "filename": "Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
+          "title_similarity": 0.338,
+          "artist_similarity": 0.0,
+          "score": 0.3672,
+          "duration_seconds": 204.475,
+          "sha256": "1c107c2202cdc651f38af38f9bac120e82e1e9d5747ece2a1e3dcc2e28b50d20"
+        },
+        {
+          "filename": "Tate McRae - Housewife (Official Video)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Tate McRae - Housewife (Official Video)_256k.mp3",
+          "title_similarity": 0.3056,
+          "artist_similarity": 0.0,
+          "score": 0.3406,
+          "duration_seconds": 209.142,
+          "sha256": "5a58630bd6f35633edd277d26c5a92a4398569e2c1eb3cb90b7e006ce9a6f71f"
+        },
+        {
+          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "title_similarity": 0.283,
+          "artist_similarity": 0.0,
+          "score": 0.3221,
+          "duration_seconds": 225.025,
+          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
+        },
+        {
+          "filename": "Jamie Miller - Babydoll (Lyrics)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Jamie Miller - Babydoll (Lyrics)_256k.mp3",
+          "title_similarity": 0.2154,
+          "artist_similarity": 0.0,
+          "score": 0.2666,
+          "duration_seconds": 198.902,
+          "sha256": "285096acbe49193f58c85c677073dd2b5c401e890d88a296cbfff710eac41138"
+        }
+      ],
+      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
+      "match_margin": 0.0266
+    },
+    {
+      "territory": "global",
+      "rank": 8,
+      "title": "Jingle Bell Rock",
+      "artist": "Bobby Helms",
+      "candidates": [
+        {
+          "filename": "Jamie Miller - Babydoll (Lyrics)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Jamie Miller - Babydoll (Lyrics)_256k.mp3",
+          "title_similarity": 0.4898,
+          "artist_similarity": 0.0,
+          "score": 0.4916,
+          "duration_seconds": 198.902,
+          "sha256": "285096acbe49193f58c85c677073dd2b5c401e890d88a296cbfff710eac41138"
+        },
+        {
+          "filename": "Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
+          "title_similarity": 0.4364,
+          "artist_similarity": 0.0,
+          "score": 0.4478,
+          "duration_seconds": 204.475,
+          "sha256": "1c107c2202cdc651f38af38f9bac120e82e1e9d5747ece2a1e3dcc2e28b50d20"
+        },
+        {
+          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "title_similarity": 0.2,
+          "artist_similarity": 0.0,
+          "score": 0.254,
+          "duration_seconds": 225.025,
+          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
+        }
+      ],
+      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
+      "match_margin": 0.0438
     },
     {
       "territory": "philippines",
       "rank": 1,
       "title": "ako ang bagyo",
       "artist": "SHEAN",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "candidates": [
+        {
+          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "title_similarity": 0.1609,
+          "artist_similarity": 0.0,
+          "score": 0.222,
+          "duration_seconds": 225.025,
+          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
+        }
+      ],
+      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
+      "match_margin": 0.222
     },
     {
       "territory": "philippines",
       "rank": 2,
       "title": "Na Para Bang",
       "artist": "Mariah Deborah",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "candidates": [
+        {
+          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "title_similarity": 0.2326,
+          "artist_similarity": 0.0,
+          "score": 0.2807,
+          "duration_seconds": 225.025,
+          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
+        }
+      ],
+      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
+      "match_margin": 0.2807
     },
     {
       "territory": "philippines",
       "rank": 3,
       "title": "Baby 123",
       "artist": "RAPROJECT SIX & MADAM SAUCE",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "candidates": [
+        {
+          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "title_similarity": 0.0732,
+          "artist_similarity": 0.0,
+          "score": 0.15,
+          "duration_seconds": 225.025,
+          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
+        }
+      ],
+      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
+      "match_margin": 0.15
     },
     {
       "territory": "philippines",
       "rank": 4,
       "title": "Stop The Wedding!",
       "artist": "Ashe",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "candidates": [
+        {
+          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "title_similarity": 0.3333,
+          "artist_similarity": 0.0,
+          "score": 0.3633,
+          "duration_seconds": 225.025,
+          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
+        }
+      ],
+      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
+      "match_margin": 0.3633
     },
     {
       "territory": "philippines",
       "rank": 5,
       "title": "Closer",
       "artist": "GEHLEE",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "candidates": [
+        {
+          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "title_similarity": 0.125,
+          "artist_similarity": 0.0,
+          "score": 0.1925,
+          "duration_seconds": 225.025,
+          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
+        }
+      ],
+      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
+      "match_margin": 0.1925
     },
     {
       "territory": "philippines",
       "rank": 6,
       "title": "Alabang",
       "artist": "RAPROJECT SIX",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "candidates": [
+        {
+          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "title_similarity": 0.1481,
+          "artist_similarity": 0.0,
+          "score": 0.2115,
+          "duration_seconds": 225.025,
+          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
+        }
+      ],
+      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
+      "match_margin": 0.2115
     },
     {
       "territory": "philippines",
       "rank": 7,
       "title": "Summer Crush",
       "artist": "HELLMERRY",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "candidates": [
+        {
+          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "title_similarity": 0.1628,
+          "artist_similarity": 0.0,
+          "score": 0.2235,
+          "duration_seconds": 225.025,
+          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
+        }
+      ],
+      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
+      "match_margin": 0.2235
     },
     {
       "territory": "philippines",
       "rank": 8,
       "title": "Buenos Dias",
       "artist": "Uncle Dags & Fern.",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "candidates": [
+        {
+          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "title_similarity": 0.1647,
+          "artist_similarity": 0.0,
+          "score": 0.2251,
+          "duration_seconds": 225.025,
+          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
+        }
+      ],
+      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
+      "match_margin": 0.2251
     },
     {
       "territory": "philippines",
       "rank": 9,
       "title": "Mahal Magmahal",
       "artist": "Esremborak",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "candidates": [
+        {
+          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "title_similarity": 0.2045,
+          "artist_similarity": 0.0,
+          "score": 0.2577,
+          "duration_seconds": 225.025,
+          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
+        }
+      ],
+      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
+      "match_margin": 0.2577
     },
     {
       "territory": "philippines",
       "rank": 10,
       "title": "Weng Weng",
       "artist": "Uncle Dags & Gaspari",
-      "candidates": [],
-      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
+      "candidates": [
+        {
+          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "title_similarity": 0.1446,
+          "artist_similarity": 0.0,
+          "score": 0.2086,
+          "duration_seconds": 225.025,
+          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
+        }
+      ],
+      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
+      "match_margin": 0.2086
     }
   ],
-  "review_required": [],
-  "errors": [],
+  "errors": [
+    {
+      "filename": "Bobby Helms - Jingle Bell Rock_256k.mp3",
+      "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Bobby Helms - Jingle Bell Rock_256k.mp3",
+      "status": "INVALID_MP3",
+      "error": "ValueError: duration 130.287s is outside full-track range"
+    },
+    {
+      "filename": "Brenda Lee - Rockin' Around The Christmas Tree (Official Music Video)_256k.mp3",
+      "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Brenda Lee - Rockin' Around The Christmas Tree (Official Music Video)_256k.mp3",
+      "status": "INVALID_MP3",
+      "error": "ValueError: duration 128.848s is outside full-track range"
+    }
+  ],
   "network_search_performed": false,
   "download_performed": false,
   "status": "OWNER_MP3_INTAKE_INCOMPLETE"
