@@ -60,7 +60,7 @@ def process_gemini_request(message_id):
         "ROUTED MESSAGE BODY:\n" + str(request.get("body", ""))[:18000]
     )
     try:
-        # The shared lock reduces free-tier concurrency bursts; 429s are not retried.
+        # The shared router serializes requests and applies bounded retries with exact Retry-After handling.
         receipt = call_gemini(prompt)
         answer = str(receipt.get("text", "")).strip()
         actual_provider = str(receipt.get("provider") or "").casefold()
