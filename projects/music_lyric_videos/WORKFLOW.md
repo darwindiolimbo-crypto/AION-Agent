@@ -2,14 +2,15 @@
 
 ## Target and ownership
 
-Produce 20 distinct lyric videos per ISO week when chart entries and lawful assets are available: 10 Philippines chart entries and 10 Billboard Global 200 entries. Use the exact current dated chart editions, preserve rank/source evidence, preserve a recording's independent placement on both territory charts; deduplicate only within the same territory. Never invent chart entries or ranks.
+Produce 20 distinct original vocal lyric videos per ISO week only when real provider-generated assets and the required approvals are available: 10 Philippines chart entries and 10 Billboard Global 200 entries. Use the exact current dated chart editions, preserve rank/source evidence, treat chart titles/ranks as trend references only; produce 20 distinct artist/title pairs across the two territories. If one song appears in both Top 10s, keep its first selected territory entry and replace the duplicate in the second territory with the next unique ranked entry. Record the skipped duplicate and replacement rank; never reuse chart recordings, lyrics or compositions. Never invent chart entries or ranks.
 
 - `music_chart_researcher`: verifies chart week, rank, artist, title, territory and source.
-- `music_rights_clearance`: independently assesses master, composition, lyrics/synchronization and visual-asset rights; keeps NOT_ASSESSED separate from DENIED.
-- `lyric_video_producer`: owns the exact authorized audio, timed lyrics, one ComfyUI/open-model song-specific animated GIF per video, prompted by Gemini free text, manifest handoff and FFmpeg render.
+- `music_producer`: creates the original composition, full-length original vocal performance and provider-provenance evidence; stops with BLOCKED_NO_GENUINE_VOCAL_PROVIDER if no genuinely free provider is available.
+- `music_rights_clearance`: verifies original-work ownership, provider terms and any third-party asset permissions actually used. Chart recordings, chart lyrics and commercial compositions are not used as source material.
+- `lyric_video_producer`: creates original lyrics, derives timed LRC/SRT from the actual vocals, and coordinates one ComfyUI/open-model song-specific animated GIF per video, prompted by Gemini free text.
 - `gemini_monitor`: uses Gemini free text for per-track visual prompts and verifies ComfyUI GIF generation, diagnoses provider failures and verifies real output evidence.
 - `aion_developer_repair`: maintains the GIF-aware renderer, manifest validation and GitHub Actions execution.
-- `video_editor` / QA: reviews the moving background, metadata, lyrics, timing, decode, AV sync and output quality.
+- `music_video_editor` / QA: renders the complete vocal song through the weekly FFmpeg pipeline and reviews moving background, metadata, lyrics, timing, decode, AV sync, duration and output quality. FFmpeg is not an audio or GIF generator.
 - `youtube_account_manager`: receives exact verified release handoffs and tracks channel follow-up.
 - `youtube_publisher`: independently checks rights, approvals, exact MP4 bytes, metadata and YouTube upload/read-back.
 
@@ -44,6 +45,10 @@ The GIF must be non-empty, true GIF format, at least 640x360 and landscape 16:9-
 
 The responsible agent must visually inspect representative frames and confirm that the concept matches the exact song. Reject generic, unrelated, reused or poor-quality GIFs and request a corrected Gemini output. Preserve Gemini prompt response and ComfyUI job/output evidence in the structured handoff.
 
+## Original audio and lyric timing
+
+Every entry requires a genuine full-length original vocal recording, not an instrumental loop or procedural substitute. If a free approved provider is unavailable, mark the entry BLOCKED_NO_GENUINE_VOCAL_PROVIDER and stop; do not write fake WAVs, template lyrics or evenly spaced timing. LRC/SRT timestamps must be derived from the actual vocal audio by forced alignment or documented timing review.
+
 ## Video assembly
 
 AION's offline FFmpeg renderer runs on GitHub-hosted Actions. For each track it must:
@@ -59,7 +64,7 @@ No Clipchamp or interactive phone editing is required. The GitHub-hosted FFmpeg 
 
 ## Rights and release gates
 
-Production preparation, media acquisition, GIF generation and technical QA are tracked separately from release authorization. Do not interpret NOT_ASSESSED or missing records as a copyright denial. Do not publish or upload a track until the exact master recording, composition, lyrics/synchronization and required visual-asset permissions are affirmatively verified for the intended territory, term, monetization and YouTube use. A Gemini-generated GIF does not grant rights to the recording, composition or lyrics.
+Production preparation, media acquisition, GIF generation and technical QA are tracked separately from release authorization. Do not interpret NOT_ASSESSED or missing records as a copyright denial. Do not publish or upload until original-work ownership, actual provider terms, any third-party assets used, and all independent review/QA requirements are affirmatively verified for the intended territory, term, monetization and YouTube use. If only original AION-created music, vocals, lyrics and visuals are used, do not request licences for chart recordings, chart lyrics or commercial compositions that were not used.
 
 Publisher must verify all required independent hash-bound approvals against the exact MP4 and metadata, then upload through the authorized YouTube API and record a genuine YouTube video ID plus read-back visibility/status. A local MP4, workflow success, agent completion or upload attempt is not an upload receipt.
 
