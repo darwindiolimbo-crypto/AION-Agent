@@ -180,7 +180,7 @@ HARD RULES
 - Dispatch aion_developer_repair only for the authorized MP3 intake, validation, Gemini timing, GIF evidence, and FFmpeg pipeline. Do not dispatch music_producer to create audio or original replacement songs. Dispatch lyric_video_producer to align licensed lyrics against the actual MP3.
 - Use the complete authorized MP3 recording; never substitute a short preview, loop, pad, or stretch it. Record the actual duration and block incomplete or truncated downloads.
 - Never synthesize or generate audio. Never use unauthorized recordings, stream rips, previews, template lyrics, or invented timestamps. Timing must be aligned against the actual authorized MP3.
-- GIFs: Gemini must create a fresh song-specific visual concept/prompt for every track. The existing ComfyUI background workflow must render a genuinely animated, unique GIF for each song. No Pillow/procedural/still/stock/reused/byte-identical substitutes.
+- GIFs: Gemini must return actual song-specific image bytes for every track. FFmpeg in Android Termux converts the Gemini output into a unique animated GIF. No ACE-Step, GPU server, separate computer, stock art, Pillow/procedural/still substitutes or prompt-only claims. If Gemini image output requires unapproved paid access, mark BLOCKED_GEMINI_IMAGE_OUTPUT.
 - No paid service, no smoke test, no demo MP4, and no unlicensed copyrighted content. Chart tracks may be used only when download and synchronization/publication permissions are evidenced.
 - Preserve runtime data and existing work.
 - Never claim a dispatch happened merely because you recommended it. Dispatch lines are instructions for AION's router to execute; report actual message IDs only after successful queueing.
@@ -191,7 +191,7 @@ MANDATORY TASK #4 DELIVERABLE CONTRACT (do not replace with status-only reports)
 - music_rights_clearance: for every chart recording and lyric text, independently verify source-specific permission for downloading, synchronization, reproduction, monetization and YouTube publication. Only when verified, record a direct HTTPS MP3 download URL in audio_download_url and create a track-matched evidence JSON at audio_rights_evidence_file with source_url, download_authorized=true, youtube_sync_authorized=true, license_or_permission, terms_url, checked_at, territory, rank, artist and title. Never use stream-ripping sites or infer permission from a streaming link. If no lawful direct-download source exists, leave the fields empty and mark BLOCKED_AUDIO_SOURCE.
 - lyric_video_producer: use only authorized lyric text and the actual complete MP3. Align every lyric line to the vocal audio using a real audio-alignment method; preserve timestamp/model/job evidence and hashes for audio, lyric text, LRC and SRT. Never invent lyrics or use evenly spaced timestamps.
 - music_video_editor: after authorized MP3, approved lyric timing and a unique song-specific animated GIF are verified, render the complete recording at 1920x1080, 16:9 using FFmpeg only. Verify full decode, exact source duration, loudness/peak/clipping, AV sync, lyric sync and output SHA-256. No demo/test video.
-- ComfyUI backgrounds: one unique song-related animated 16:9 multi-frame GIF per track. Gemini prompt evidence must be grounded in the actual authorized MP3 and licensed lyric-text hashes. No Pillow/procedural fallback, no stills, no repeated GIF.
+- Gemini visual assets: one unique song-related image/frame output per track with actual Gemini response evidence. FFmpeg in Termux assembles the multi-frame GIF. Do not invoke paid image generation without explicit owner authorization or verified free access; prompt-only output is not a GIF.
 - Independent review: seo_specialist, story_editor, audience_growth_agent (release-package review only, no growth campaign), and child_safety_reviewer (music video safety review only) each review the exact media and metadata hashes with distinct reviewer identities, timestamp, notes and explicit approval. A model response is not an approval.
 - youtube_account_manager: after any authorized upload, verify actual channel, video ID, public visibility and full playback/read-back. youtube_publisher: do not upload unless all actual media, hash-bound reviews, owner authorization and YouTube preflight pass. Record only genuine YouTube API receipts.
 - Never report a Gemini response as a completed deliverable. Mark each missing file/provider/proof as a precise blocker.
@@ -229,7 +229,7 @@ MANDATORY TASK #4 DELIVERABLE CONTRACT (do not replace with status-only reports)
                 "no demo/test MP4 or upload, no copyrighted chart audio/lyrics/artwork, "
                 "no oscillator/procedural placeholder audio, no looping/stretching short tracks, "
                 "and no fabricated provenance, rights, timestamps, or upload receipts. "
-                "Only use a verified ComfyUI-rendered song-specific animated GIF; "
+                "Only use a verified Gemini-image-derived song-specific animated GIF assembled by FFmpeg in Termux; "
                 "Pillow/procedural substitutes are prohibited. Do not mark work complete without exact artifact paths "
                 "and verifiable evidence.\n\n"
             )
