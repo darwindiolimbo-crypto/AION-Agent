@@ -15,6 +15,8 @@ on:
     paths:
       - "data/tasks.json"
       - "cloud_worker.py"
+      - "modules/departments/manager.py"
+      - "scripts/send_music_rights_inquiries.py"
       - "scripts/koalatv_production_audit.py"
       - "scripts/music_lyric_video_pipeline.py"
       - "scripts/koalatv_mp3_source_adapters.py"
