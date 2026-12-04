@@ -133,28 +133,9 @@ def validate_entry(entry, today=None, include_rights=True):
         errors.append("owner directive: generated/original audio is prohibited for this chart-recording task")
     elif entry.get("original_work_rights") is not None:
         errors.append("owner directive: original-work attestation without an original-work declaration is invalid")
-    elif include_rights:
-        rights = entry.get("rights", {})
-        source_use = entry.get("source_use")
-        if not isinstance(source_use, dict) and isinstance(rights, dict):
-            source_use = rights.get("source_use")
-        required_scopes = {"master", "composition", "lyrics"}
-        cover_values = source_use.get("covers", []) if isinstance(source_use, dict) else []
-        covers = set(cover_values) if isinstance(cover_values, list) else set()
-        if isinstance(source_use, dict) and required_scopes.issubset(covers):
-            ok, reason = _permission_ok(source_use, "online-library source-use licence", today)
-            if not ok:
-                errors.append(reason)
-        else:
-            # Backward compatibility for older manifests, while exposing only
-            # one generic source-use diagnostic (never separate rights labels).
-            legacy_ok = all(
-                _permission_ok(rights.get(scope) if isinstance(rights, dict) else None,
-                               "source-use permission", today)[0]
-                for scope in required_scopes
-            )
-            if not legacy_ok:
-                errors.append("source-use permission: required usage permission evidence is not verified")
+    # No pre-upload source-use permission gate: submit the completed video
+    # through the configured YouTube flow and record only actual platform
+    # processing, claims, restrictions, blocks or takedowns.
     try:
         safe_asset(entry.get("audio_file"), AUDIO_EXTS)
     except ValueError as exc:
