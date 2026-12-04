@@ -90,11 +90,21 @@ The final cue must cover the final sung lyric, not the audio tail. Every timesta
     text = "\n".join(p.get("text", "") for p in parts if p.get("text"))
     if not text:
         raise RuntimeError("Gemini returned no transcription text")
+    # Preserve the provider response before parsing/validation so a rejected
+    # response can be diagnosed without spending another Gemini request.
+    OUT.mkdir(parents=True, exist_ok=True)
+    raw_stem = f"{entry.get('territory', 'unknown')}_{int(entry.get('rank', 0)):02d}_{re.sub(r'[^A-Za-z0-9]+', '_', str(entry.get('title', 'track'))).strip('_')}"
+    raw_path = OUT / f"{raw_stem}.gemini_raw_response.json"
+    raw_path.write_text(text + "\\n", encoding="utf-8")
+    receipt.update({"provider": "gemini", "model": model,
+                    "generated_at": datetime.now(timezone.utc).isoformat(),
+                    "raw_response_file": str(raw_path.relative_to(ROOT))})
     try:
         result = json.loads(text)
     except json.JSONDecodeError as exc:
-        raise RuntimeError(f"Gemini response was not valid JSON: {text[:500]}") from exc
-    receipt.update({"provider": "gemini", "model": model, "generated_at": datetime.now(timezone.utc).isoformat()})
+        raise RuntimeError(
+            f"Gemini response was not valid JSON ({exc}); raw response preserved at {raw_path}"
+        ) from exc
     return result, receipt
 
 def timestamp_lrc(seconds: float) -> str:
@@ -152,13 +162,44 @@ def main() -> int:
     normalized = []
     last_start = -1.0
     for i, cue in enumerate(cues, 1):
-        text = re.sub(r"\s+", " ", str(cue.get("text", "")).strip())
-        start, end = float(cue.get("start_seconds", -1)), float(cue.get("end_seconds", -1))
-        confidence = float(cue.get("confidence", 0))
-        if not text or start < 0 or end <= start or end > duration or start < last_start:
-            raise SystemExit(f"Invalid or unordered Gemini cue {i}")
+        if not isinstance(cue, dict):
+            raise SystemExit(
+                f"Invalid Gemini cue {i}: expected an object, got {type(cue).__name__}; "
+                f"raw response: {receipt.get('raw_response_file')}"
+            )
+        text = re.sub(r"\\s+", " ", str(cue.get("text", "")).strip())
+        try:
+            start = float(cue.get("start_seconds", -1))
+            end = float(cue.get("end_seconds", -1))
+            confidence = float(cue.get("confidence", 0))
+        except (TypeError, ValueError) as exc:
+            raise SystemExit(
+                f"Invalid Gemini cue {i}: non-numeric timestamp/confidence; "
+                f"start={cue.get('start_seconds')!r}, end={cue.get('end_seconds')!r}, "
+                f"confidence={cue.get('confidence')!r}; raw response: {receipt.get('raw_response_file')}"
+            ) from exc
+        import math
+        reasons = []
+        if not text:
+            reasons.append("empty lyric text")
+        if not math.isfinite(start) or start < 0:
+            reasons.append(f"start_seconds must be finite and >= 0 (got {start!r})")
+        if not math.isfinite(end) or end <= start:
+            reasons.append(f"end_seconds must be finite and greater than start (got {end!r})")
+        if math.isfinite(end) and end > duration:
+            reasons.append(f"end_seconds exceeds audio duration {duration:.3f}s (got {end:.3f}s)")
+        if math.isfinite(start) and start < last_start:
+            reasons.append(f"start_seconds is out of order (got {start:.3f}s; previous={last_start:.3f}s)")
+        if reasons:
+            raise SystemExit(
+                f"Invalid Gemini cue {i}: " + "; ".join(reasons) +
+                f"; raw response: {receipt.get('raw_response_file')}"
+            )
         if confidence < 0.80:
-            raise SystemExit(f"Gemini marked cue {i} uncertain (confidence {confidence:.2f}); no LRC/SRT will be registered")
+            raise SystemExit(
+                f"Gemini marked cue {i} uncertain (confidence {confidence:.2f}); "
+                f"no LRC/SRT will be registered; raw response: {receipt.get('raw_response_file')}"
+            )
         normalized.append({"index": i, "start_seconds": round(start, 3),
                            "end_seconds": round(end, 3), "text": text,
                            "confidence": confidence})
