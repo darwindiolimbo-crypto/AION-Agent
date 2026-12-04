@@ -1,59 +1,61 @@
 # KoalaTV phone-only production
 
-AION coordinates weekly Philippines Top 10 + Billboard Global 200 Top 10 lyric videos. All final video assembly runs locally on the owner's Android phone in Termux.
+AION coordinates the Philippines Top 10 and Billboard Global 200 Top 10 lyric-video pipeline. All final video assembly runs locally on the owner's Android phone in Termux.
 
-## Required assets for every song
+## Gemini Apps JPG handoff — no per-image commands
 
-1. **Gemini JPG:** Create one original still image in the free Gemini Apps image generator. The scene must clearly relate to the exact song title and theme. Download the JPG to the phone. No Gemini image API key, paid image API, GIF, stock image, Pillow artwork, procedural art, ComfyUI or other image generator.
-2. **Full-length MP3:** Research the exact chart recording on the internet. Download only from a direct source whose terms or written permission explicitly authorize downloading and the intended YouTube use. Do not rip YouTube/Spotify/streaming audio, bypass DRM, use previews, or infer permission from availability. If permission is absent, record BLOCKED_AUDIO_SOURCE.
-3. **Lyrics:** Find the correct lyrics from an authorized lyric source. Permission must cover the intended reproduction/synchronization and YouTube use. Do not scrape or republish copyrighted lyrics without permission. If permission is absent, record BLOCKED_LYRICS_RIGHTS.
-4. **Timestamps:** Align every licensed lyric line against the actual full MP3 vocals. Produce LRC and SRT from real audio alignment and review. Never invent lyrics or evenly space timestamps. Bind timing evidence to exact MP3 and lyric hashes.
-5. **FFmpeg MP4:** Use the Gemini JPG as a still background for the complete duration of the MP3. Overlay the timestamped lyrics and render a full-length 1920x1080, 30fps MP4 with FFmpeg/FFprobe in Termux. No GIF stage.
+Free Gemini Apps does not expose a supported public image-generation API for AION. AION therefore uses a phone-side handoff: it prepares the exact song-specific prompt, copies it to the Android clipboard, opens Gemini, watches the Android Downloads folder, imports the newly saved image, converts it to JPG if needed, verifies it, records evidence, updates the correct manifest row and advances to the next song. The owner only needs to generate and save each image in Gemini; no manual registration command or API key is required.
 
-## Gemini Apps image workflow
-
-On Android, open https://gemini.google.com, choose Images, and prompt Gemini to create a 16:9 scene related to the exact song title and theme. Do not request artist likenesses, album covers, logos, or copied artwork. Touch and hold the generated image and save it to the device. Google's instructions: https://support.google.com/gemini/answer/14286560?co=GENIE.Platform%3DAndroid&hl=en
-
-For each chart entry, save the exact prompt in a text file. Register the downloaded JPG against its manifest entry:
+One-time Android setup:
 
 ```sh
 cd ~/AI-Agent
-python scripts/register_gemini_song_jpg.py \
-  --territory global \
-  --rank 1 \
-  --image /storage/emulated/0/Download/song-background.jpg \
-  --prompt-file /storage/emulated/0/Download/song-prompt.txt \
-  --visual-relevance "Describe how the scene reflects this exact song's title and theme."
+termux-setup-storage
+pkg install python ffmpeg termux-api
 ```
 
-Use `--territory philippines` for Philippines entries. Change the rank and filenames for each song. The helper checks JPEG encoding, minimum 1280x720 landscape dimensions, exact title in the prompt, computes SHA-256, copies the JPG into `production/music_lyric_videos/assets/gemini_jpg/`, writes track-bound evidence, and updates only that entry in `weekly_manifest.json`. It refuses to overwrite existing files. The evidence records an owner attestation that the file was downloaded from Gemini Apps; it is not an independent Google-signed provenance receipt.
+Install the Termux:API Android companion app from the same trusted source as Termux if clipboard integration is wanted. The handoff still works without clipboard integration; it prints the prompt in the terminal.
 
-## Termux setup and render
+Start AION's sequential Gemini handoff:
 
 ```sh
 cd ~/AI-Agent
-pkg update
-pkg install git python ffmpeg
+python scripts/aion_gemini_jpg_handoff.py --territory both
 ```
 
-Install the repository's declared Python dependencies if they are not already present. Do not install GPU drivers, configure a remote server, or use an online video editor.
+For each missing image AION:
+1. Selects the next chart entry and writes a title/theme-specific 16:9 prompt.
+2. Copies the prompt and opens Gemini Apps.
+3. Waits for a newly saved image in `/storage/emulated/0/Download`.
+4. Validates the image dimensions and format, normalizes it to a high-quality JPG, hashes it, creates track-bound evidence and updates the manifest automatically.
+5. Advances to the next missing chart entry.
 
-After all authorized MP3s, licensed lyrics, LRC/SRT files, Gemini JPGs and required evidence are present, render the validated slate:
+In Gemini, create the image from the copied prompt and use Save/Download. Do not download unrelated images while the watcher is waiting. Keep the Termux process running until the handoff finishes or is stopped with Ctrl+C. If Gemini's free image quota is exhausted, stop; do not switch to a paid API or another image provider. The owner attestation is recorded as provenance; it is not a Google-signed receipt.
+
+## Required production assets for every song
+
+1. **Gemini JPG:** One original title/theme-related still image from free Gemini Apps, imported by the handoff above.
+2. **Full-length MP3:** A direct source whose terms or written permission explicitly authorize downloading and intended YouTube use. Never rip YouTube/Spotify/streaming audio, bypass DRM, or use previews. If rights are absent, record BLOCKED_AUDIO_SOURCE.
+3. **Lyrics:** A lawful lyric source with permission for reproduction, synchronization and YouTube use. Do not scrape or republish copyrighted lyrics without permission. Otherwise record BLOCKED_LYRICS_RIGHTS.
+4. **Timestamps:** Align every licensed lyric line against the actual full MP3 vocals. Produce LRC and SRT from genuine audio alignment and review. Never invent lyrics or evenly space timestamps. Bind evidence to exact MP3 and lyric hashes.
+5. **FFmpeg MP4:** Use the still JPG for the complete duration of the MP3. Overlay timestamped lyrics and render a full-length 1920x1080, 30fps MP4 with FFmpeg/FFprobe in Termux. No GIF stage.
+
+## Render after all assets and rights are cleared
 
 ```sh
 cd ~/AI-Agent
 python scripts/koalatv_offline_top10.py --territory both
 ```
 
-The renderer produces full-length MP4s and QA reports under `production/music_lyric_videos/rendered_offline_top10/`. Each song gets a separate still JPG background. FFmpeg loops the still image only for the duration of the actual MP3; it does not loop or stretch the audio.
+The renderer produces full-length MP4s and QA reports under `production/music_lyric_videos/rendered_offline_top10/`. FFmpeg loops only the still image for the duration of the actual MP3; it does not loop or stretch audio.
 
 ## Hard release gates
 
-- Separate master recording, composition/lyrics and artwork permissions must be evidenced for the intended territories and YouTube use.
+- Separate master recording, composition/lyrics and artwork permissions must be evidenced for intended territories and YouTube use.
 - MP3 duration must represent the complete recording. No test clips, previews, generated audio or substitutes.
 - Lyrics must be lawfully sourced and synchronized against the actual MP3; both LRC and SRT are required.
 - Audio integrity, clipping/distortion, AV sync, full decode, MP4 duration, dimensions and SHA-256 must pass.
-- Independent reviewers must approve the exact file hashes. A model response is not an approval.
+- Independent reviewers must approve exact file hashes.
 - Do not upload until rights, exact-file QA, owner authorization, independent reviews and YouTube preflight pass. Preserve genuine YouTube API receipts and visibility read-back only.
 
 ## Sync
