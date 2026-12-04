@@ -207,7 +207,7 @@ def main() -> int:
             for local_index, cue in enumerate(chunk_cues, 1):
                 if not isinstance(cue, dict):
                     raise SystemExit(f"Invalid Gemini segment {chunk_index} cue {local_index}: expected object")
-                lyric = re.sub(r"\\s+", " ", str(cue.get("text", "")).strip())
+                lyric = re.sub(r"\s+", " ", str(cue.get("text", "")).strip())
                 try:
                     local_start = float(cue.get("start_seconds", -1))
                     local_end = float(cue.get("end_seconds", -1))
