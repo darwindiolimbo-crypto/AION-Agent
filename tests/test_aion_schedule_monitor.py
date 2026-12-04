@@ -22,9 +22,18 @@ class AionScheduleMonitorTests(unittest.TestCase):
         with TemporaryDirectory() as temp:
             with patch("scripts.aion_schedule_monitor.WORKFLOWS_DIR", Path(temp)):
                 events = collect_scheduled_events(
-                    {},
+                    {
+                        "active_scope": {
+                            "pause_all_other_departments": True,
+                            "active_departments": ["weekly_music"],
+                            "allowed_task_ids": [4],
+                        }
+                    },
                     now,
-                    [{"id": 4, "schedule": "Monday 08:30 Asia/Manila assignment"}],
+                    [
+                        {"id": 4, "department": "weekly_music", "schedule": "Monday 08:30 Asia/Manila assignment"},
+                        {"id": 44, "department": "weekly_music", "schedule": "Monday 08:30 Asia/Manila assignment"},
+                    ],
                 )
         task_events = [item for item in events if item.get("task_id") == 4]
         self.assertEqual(len(task_events), 1)
@@ -108,8 +117,15 @@ class AionScheduleMonitorTests(unittest.TestCase):
         now = datetime(2026, 11, 30, 0, 0, tzinfo=timezone.utc)
         with TemporaryDirectory() as temp:
             with patch("scripts.aion_schedule_monitor.WORKFLOWS_DIR", Path(temp)):
-                events = collect_scheduled_events({}, now, [{
+                events = collect_scheduled_events({
+                    "active_scope": {
+                        "pause_all_other_departments": True,
+                        "active_departments": ["weekly_music"],
+                        "allowed_task_ids": [77],
+                    }
+                }, now, [{
                     "id": 77,
+                    "department": "weekly_music",
                     "not_before": "2026-11-30T08:30:00+08:00",
                     "schedule": "Monday 08:30 Asia/Manila",
                 }])
