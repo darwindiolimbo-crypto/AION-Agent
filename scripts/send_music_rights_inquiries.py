@@ -122,8 +122,8 @@ def validate_request(item):
     )
     if any(not str(item.get(key, "")).strip() for key in required):
         return "required request field is missing"
-    if item.get("rights_scope") not in {"master", "composition", "both"}:
-        return "rights_scope must be master, composition or both"
+    if item.get("rights_scope") not in {"master", "composition", "both", "lyrics"}:
+        return "rights_scope must be master, composition, both or lyrics"
     if item.get("contact_method") != "public_business_email":
         return "only a verified public business email may be sent automatically"
     if item.get("owner_authorized") is not True or item.get("status") != "ready_to_send":
