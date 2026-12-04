@@ -298,7 +298,7 @@ class MusicLyricPipelineTests(unittest.TestCase):
                 "audio_file": "missing.mp3", "lyrics_file": "missing.lrc",
                 "background_file": "production/music_lyric_videos/assets/static.gif",
                 "background_generation": {
-                    "provider": "gemini", "model": "gemini-test-model",
+                    "provider": "gemini_image", "model": "gemini-test-image-model",
                     "generated_at": "2026-12-02T00:00:00Z", "prompt": "prompt",
                     "visual_relevance": "relevant", "frame_count": 1,
                     "sha256": hashlib.sha256(static_path.read_bytes()).hexdigest(),
