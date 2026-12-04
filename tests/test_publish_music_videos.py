@@ -70,8 +70,7 @@ class MusicPublisherTests(unittest.TestCase):
                 "audio": "audio.wav",
                 "lyrics_lrc": "lyrics.lrc",
                 "lyrics_srt": "lyrics.srt",
-                "background_gif": "background.gif",
-                "artwork_png": "artwork.png",
+                "background_jpg": "background.jpg",
                 "thumbnail": "thumbnail.jpg",
             }
             paths = {}
@@ -125,7 +124,7 @@ class MusicPublisherTests(unittest.TestCase):
             paths = {}
             for key in (
                 "video", "audio", "lyrics_lrc", "lyrics_srt",
-                "background_gif", "artwork_png", "thumbnail",
+                "background_jpg", "thumbnail",
             ):
                 path = root / key
                 path.write_bytes(b"asset")
