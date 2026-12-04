@@ -80,7 +80,7 @@ def assess(entry, releases, uploads):
     audio = local_file(entry.get("audio_file"))
     audio_hash = digest(audio) if audio else None
     if not audio or not HEX64.fullmatch(str(entry.get("audio_sha256", "")).lower()) or entry.get("audio_sha256") != audio_hash:
-        blockers.append("AUTHORIZED_MP3_MISSING_OR_HASH_MISMATCH")
+        blockers.append("CHART_MP3_FILE_MISSING_OR_HASH_MISMATCH")
     lrc = local_file(entry.get("lyrics_file"))
     srt = local_file(entry.get("srt_file"))
     alignment = entry.get("lyric_alignment") if isinstance(entry.get("lyric_alignment"), dict) else {}
@@ -88,7 +88,7 @@ def assess(entry, releases, uploads):
     if (not lrc or not srt or alignment.get("status") != "VERIFIED"
         or alignment.get("audio_sha256") != audio_hash
         or alignment.get("lyrics_sha256") != lyric_hash):
-        blockers.append("LICENSED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING")
+        blockers.append("TIMED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING")
     alignment_evidence = local_file(alignment.get("evidence_file"))
     if not alignment_evidence:
         blockers.append("LYRIC_ALIGNMENT_EVIDENCE_FILE_MISSING")
