@@ -37,7 +37,7 @@ def utc_now():
 
 def is_definitive_upload_rejection(error):
     """A 4xx upload-initiation response means YouTube rejected the request before a video ID."""
-    match = re.search(r"YouTube upload initiation\\s+(\\d{3})", str(error))
+    match = re.search(r"YouTube upload initiation\s+(\d{3})", str(error))
     return bool(match and 400 <= int(match.group(1)) < 500)
 
 
