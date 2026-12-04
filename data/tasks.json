@@ -745,7 +745,7 @@
       "recheck_requested": false,
       "set_at": "2026-12-04T06:10:52+00:00"
     },
-    "last_error": "PRODUCTION_BLOCKED: rights and media artifacts remain unverified. Chart ranks corrected; see production_audit_report and MP3 source discovery report.",
+    "last_error": "PRODUCTION_BLOCKED: 20 chart rows are present, but 0/20 have a verified chart MP3, timed LRC/SRT alignment, Gemini JPG, rendered MP4, independent reviews, owner release authorization, or verified YouTube upload receipt/read-back. AION does not pre-classify source-use permission; YouTube platform evaluation remains pending after upload. See production/music_lyric_videos/LATEST_PRODUCTION_AUDIT.json.",
     "production_status": "BLOCKED_RIGHTS_AND_ASSETS",
     "production_complete": false,
     "response_cycle_complete": true,
