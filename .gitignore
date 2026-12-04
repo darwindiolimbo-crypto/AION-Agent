@@ -31,3 +31,9 @@ data/
 .aion_worker.lock
 
 .aion_gemini.lock
+
+# AION generated media outputs
+production/video_out/
+*.srt
+# Keep the canonical SQLite store out of Git; Actions restores it via cache
+memory/aion_canonical.db*
