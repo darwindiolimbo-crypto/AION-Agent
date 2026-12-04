@@ -121,7 +121,7 @@ def collect_production_evidence():
     if not isinstance(events, list):
         events = []
     receipt_rows, valid_release_receipts = [], []
-    invalidated_receipts, uncertain_uploads = [], []
+    invalidated_receipts, uncertain_uploads, rejected_uploads = [], [], []
     for index, event in enumerate(events, 1):
         if not isinstance(event, dict):
             continue
@@ -169,6 +169,15 @@ def collect_production_evidence():
                 "error": event.get("error"),
                 "video_id": video_id,
             })
+        elif status == "upload_rejected":
+            rejected_uploads.append({
+                "event_index": index,
+                "territory": event.get("territory"),
+                "rank": event.get("rank"),
+                "status": event.get("status"),
+                "error": event.get("error"),
+                "video_id": video_id,
+            })
 
     expected_entry_count = 20
     assets_complete = len(checked) == expected_entry_count and not missing
@@ -189,10 +198,12 @@ def collect_production_evidence():
         "valid_release_receipt_count": len(valid_release_receipts),
         "invalidated_upload_receipt_count": len(invalidated_receipts),
         "upload_uncertain_count": len(uncertain_uploads),
+        "upload_rejected_count": len(rejected_uploads),
         "upload_receipts": receipt_rows[:100],
         "valid_release_receipts": valid_release_receipts[:100],
         "invalidated_upload_receipts": invalidated_receipts[:100],
         "upload_uncertain_events": uncertain_uploads[:100],
+        "upload_rejected_events": rejected_uploads[:100],
         "status": (
             "production_evidence_present"
             if assets_complete and renders_complete
@@ -200,7 +211,7 @@ def collect_production_evidence():
         ),
         "note": (
             "Historical YouTube API receipts, release validity, and public read-back are reported separately. "
-            "An invalidated upload is not a valid release; upload_uncertain is not treated as a receipt. "
+            "An invalidated upload is not a valid release; a rejected initiation is not an uncertain upload or receipt. "
             "File-presence checks do not replace independent QA, hash-bound approvals or YouTube public read-back."
         ),
     }
@@ -375,6 +386,7 @@ You may place in retry_run_ids ONLY IDs in the supplied workflow runs whose conc
         f"- Historical API receipts: {production_evidence.get('upload_receipt_count')}",
         f"- Valid release receipts: {production_evidence.get('valid_release_receipt_count')}",
         f"- Invalidated uploads with API receipts: {production_evidence.get('invalidated_upload_receipt_count')}",
+        f"- Definitively rejected upload attempts without API receipts: {production_evidence.get('upload_rejected_count')}",
         f"- Upload-uncertain events without API receipts: {production_evidence.get('upload_uncertain_count')}",
         f"- Missing media fields: {len(production_evidence.get('missing_media', []))}"]
     lines += [f"- {x}" for x in production_evidence.get("missing_media", [])[:50]]
