@@ -58,10 +58,10 @@ class WeeklyMusicDepartmentTests(unittest.TestCase):
         producer = manager.BOT_INSTRUCTIONS["lyric_video_producer"]
         editor = manager.BOT_INSTRUCTIONS["music_video_editor"]
         publisher = manager.BOT_INSTRUCTIONS["youtube_publisher"]
-        self.assertIn("download", rights)
-        self.assertIn("synchronization", rights)
-        self.assertIn("youtube publication", rights)
-        self.assertIn("lyric-text source", rights)
+        self.assertIn("do not create a pre-upload permission blocker", rights)
+        self.assertIn("youtube evaluates the actual submitted video", rights)
+        self.assertIn("actual youtube processing", rights)
+        self.assertIn("lyric-text rights", rights)
         self.assertIn("aion_gemini_jpg_handoff.py", producer)
         self.assertIn("audio-aligned", producer)
         self.assertIn("ffmpeg", editor.lower())
