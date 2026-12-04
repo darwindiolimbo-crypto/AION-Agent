@@ -1,14 +1,14 @@
 {
-  "week_key": "2026-W48",
+  "week_key": "2026-W49",
   "entries": [
     {
       "territory": "global",
       "chart": "Billboard Global 200",
       "rank": 1,
-      "artist": "Karol G With Judeline & rusowsky",
-      "title": "BbY WOW",
-      "chart_week": "2026-11-28",
-      "source_url": "https://ca.billboard.com/charts/billboard-global-200/2026-11-28",
+      "artist": "Wham!",
+      "title": "Last Christmas",
+      "chart_week": "2026-12-05",
+      "source_url": "https://ca.billboard.com/charts/billboard-global-200/2026-12-05",
       "rights": {
         "master": {
           "status": "NOT_ASSESSED",
@@ -22,17 +22,18 @@
       "audio_file": "",
       "lyrics_file": "",
       "background_file": "",
-      "chart_evidence_url": "https://ca.billboard.com/charts/billboard-global-200/2026-11-28",
-      "chart_verified_at": "2026-12-02"
+      "chart_evidence_url": "https://ca.billboard.com/charts/billboard-global-200/2026-12-05",
+      "chart_verified_at": "2026-12-04",
+      "chart_supplemental_evidence_url": null
     },
     {
       "territory": "global",
       "chart": "Billboard Global 200",
       "rank": 2,
-      "artist": "Ashe",
-      "title": "Stop The Wedding!",
-      "chart_week": "2026-11-28",
-      "source_url": "https://ca.billboard.com/charts/billboard-global-200/2026-11-28",
+      "artist": "Justice, Tame Impala, SZA & King Gizzard & The Lizard Wizard",
+      "title": "Flower In A Hurricane",
+      "chart_week": "2026-12-05",
+      "source_url": "https://ca.billboard.com/charts/billboard-global-200/2026-12-05",
       "rights": {
         "master": {
           "status": "NOT_ASSESSED",
@@ -46,17 +47,18 @@
       "audio_file": "",
       "lyrics_file": "",
       "background_file": "",
-      "chart_evidence_url": "https://ca.billboard.com/charts/billboard-global-200/2026-11-28",
-      "chart_verified_at": "2026-12-02"
+      "chart_evidence_url": "https://ca.billboard.com/charts/billboard-global-200/2026-12-05",
+      "chart_verified_at": "2026-12-04",
+      "chart_supplemental_evidence_url": null
     },
     {
       "territory": "global",
       "chart": "Billboard Global 200",
       "rank": 3,
-      "artist": "Tate McRae",
-      "title": "Housewife",
-      "chart_week": "2026-11-28",
-      "source_url": "https://ca.billboard.com/charts/billboard-global-200/2026-11-28",
+      "artist": "Mariah Carey",
+      "title": "All I Want For Christmas Is You",
+      "chart_week": "2026-12-05",
+      "source_url": "https://ca.billboard.com/charts/billboard-global-200/2026-12-05",
       "rights": {
         "master": {
           "status": "NOT_ASSESSED",
@@ -70,17 +72,18 @@
       "audio_file": "",
       "lyrics_file": "",
       "background_file": "",
-      "chart_evidence_url": "https://ca.billboard.com/charts/billboard-global-200/2026-11-28",
-      "chart_verified_at": "2026-12-02"
+      "chart_evidence_url": "https://ca.billboard.com/charts/billboard-global-200/2026-12-05",
+      "chart_verified_at": "2026-12-04",
+      "chart_supplemental_evidence_url": null
     },
     {
       "territory": "global",
       "chart": "Billboard Global 200",
       "rank": 4,
-      "artist": "Wham!",
-      "title": "Last Christmas",
-      "chart_week": "2026-11-28",
-      "source_url": "https://ca.billboard.com/charts/billboard-global-200/2026-11-28",
+      "artist": "Karol G With Judeline & rusowsky",
+      "title": "BbY WOW",
+      "chart_week": "2026-12-05",
+      "source_url": "https://ca.billboard.com/charts/billboard-global-200/2026-12-05",
       "rights": {
         "master": {
           "status": "NOT_ASSESSED",
@@ -94,19 +97,20 @@
       "audio_file": "",
       "lyrics_file": "",
       "background_file": "",
-      "chart_verified_at": "2026-12-02",
-      "chart_evidence_url": "https://ca.billboard.com/charts/billboard-global-200/2026-11-28"
+      "chart_verified_at": "2026-12-04",
+      "chart_evidence_url": "https://ca.billboard.com/charts/billboard-global-200/2026-12-05",
+      "chart_supplemental_evidence_url": null
     },
     {
       "territory": "global",
       "chart": "Billboard Global 200",
       "rank": 5,
-      "artist": "Mariah Carey",
-      "title": "All I Want For Christmas Is You",
-      "chart_week": "2026-11-28",
-      "source_url": "https://ca.billboard.com/charts/billboard-global-200/2026-11-28",
-      "chart_evidence_url": "https://ca.billboard.com/charts/billboard-global-200/2026-11-28",
-      "chart_verified_at": "2026-12-02",
+      "artist": "Ashe",
+      "title": "Stop The Wedding!",
+      "chart_week": "2026-12-05",
+      "source_url": "https://ca.billboard.com/charts/billboard-global-200/2026-12-05",
+      "chart_evidence_url": "https://ca.billboard.com/charts/billboard-global-200/2026-12-05",
+      "chart_verified_at": "2026-12-04",
       "rights": {
         "master": {
           "status": "NOT_ASSESSED",
@@ -119,18 +123,19 @@
       },
       "audio_file": "",
       "lyrics_file": "",
-      "background_file": ""
+      "background_file": "",
+      "chart_supplemental_evidence_url": null
     },
     {
       "territory": "global",
       "chart": "Billboard Global 200",
       "rank": 6,
-      "artist": "ADELA",
-      "title": "Nicole Kidman",
-      "chart_week": "2026-11-28",
-      "source_url": "https://ca.billboard.com/charts/billboard-global-200/2026-11-28",
-      "chart_evidence_url": "https://ca.billboard.com/charts/billboard-global-200/2026-11-28",
-      "chart_verified_at": "2026-12-02",
+      "artist": "Brenda Lee",
+      "title": "Rockin' Around The Christmas Tree",
+      "chart_week": "2026-12-05",
+      "source_url": "https://ca.billboard.com/charts/billboard-global-200/2026-12-05",
+      "chart_evidence_url": "https://ca.billboard.com/charts/billboard-global-200/2026-12-05",
+      "chart_verified_at": "2026-12-04",
       "rights": {
         "master": {
           "status": "NOT_ASSESSED",
@@ -143,18 +148,19 @@
       },
       "audio_file": "",
       "lyrics_file": "",
-      "background_file": ""
+      "background_file": "",
+      "chart_supplemental_evidence_url": null
     },
     {
       "territory": "global",
       "chart": "Billboard Global 200",
       "rank": 7,
-      "artist": "Jamie Miller",
-      "title": "Babydoll",
-      "chart_week": "2026-11-28",
-      "source_url": "https://ca.billboard.com/charts/billboard-global-200/2026-11-28",
-      "chart_evidence_url": "https://ca.billboard.com/charts/billboard-global-200/2026-11-28",
-      "chart_verified_at": "2026-12-02",
+      "artist": "Tate McRae",
+      "title": "Housewife",
+      "chart_week": "2026-12-05",
+      "source_url": "https://ca.billboard.com/charts/billboard-global-200/2026-12-05",
+      "chart_evidence_url": "https://ca.billboard.com/charts/billboard-global-200/2026-12-05",
+      "chart_verified_at": "2026-12-04",
       "rights": {
         "master": {
           "status": "NOT_ASSESSED",
@@ -167,18 +173,19 @@
       },
       "audio_file": "",
       "lyrics_file": "",
-      "background_file": ""
+      "background_file": "",
+      "chart_supplemental_evidence_url": null
     },
     {
       "territory": "global",
       "chart": "Billboard Global 200",
       "rank": 8,
-      "artist": "ADELA",
-      "title": "Ain't In LA",
-      "chart_week": "2026-11-28",
-      "source_url": "https://ca.billboard.com/charts/billboard-global-200/2026-11-28",
-      "chart_evidence_url": "https://ca.billboard.com/charts/billboard-global-200/2026-11-28",
-      "chart_verified_at": "2026-12-02",
+      "artist": "Bobby Helms",
+      "title": "Jingle Bell Rock",
+      "chart_week": "2026-12-05",
+      "source_url": "https://ca.billboard.com/charts/billboard-global-200/2026-12-05",
+      "chart_evidence_url": "https://ca.billboard.com/charts/billboard-global-200/2026-12-05",
+      "chart_verified_at": "2026-12-04",
       "rights": {
         "master": {
           "status": "NOT_ASSESSED",
@@ -191,18 +198,19 @@
       },
       "audio_file": "",
       "lyrics_file": "",
-      "background_file": ""
+      "background_file": "",
+      "chart_supplemental_evidence_url": null
     },
     {
       "territory": "global",
       "chart": "Billboard Global 200",
       "rank": 9,
-      "artist": "Olivia Rodrigo",
-      "title": "The Cure",
-      "chart_week": "2026-11-28",
-      "source_url": "https://ca.billboard.com/charts/billboard-global-200/2026-11-28",
-      "chart_evidence_url": "https://ca.billboard.com/charts/billboard-global-200/2026-11-28",
-      "chart_verified_at": "2026-12-02",
+      "artist": "Ariana Grande",
+      "title": "Santa Tell Me",
+      "chart_week": "2026-12-05",
+      "source_url": "https://ca.billboard.com/charts/billboard-global-200/2026-12-05",
+      "chart_evidence_url": "https://ca.billboard.com/charts/billboard-global-200/2026-12-05",
+      "chart_verified_at": "2026-12-04",
       "rights": {
         "master": {
           "status": "NOT_ASSESSED",
@@ -215,18 +223,19 @@
       },
       "audio_file": "",
       "lyrics_file": "",
-      "background_file": ""
+      "background_file": "",
+      "chart_supplemental_evidence_url": null
     },
     {
       "territory": "global",
       "chart": "Billboard Global 200",
       "rank": 10,
-      "artist": "Ella Langley",
-      "title": "Choosin' Texas",
-      "chart_week": "2026-11-28",
-      "source_url": "https://ca.billboard.com/charts/billboard-global-200/2026-11-28",
-      "chart_evidence_url": "https://ca.billboard.com/charts/billboard-global-200/2026-11-28",
-      "chart_verified_at": "2026-12-02",
+      "artist": "Jamie Miller",
+      "title": "Babydoll",
+      "chart_week": "2026-12-05",
+      "source_url": "https://ca.billboard.com/charts/billboard-global-200/2026-12-05",
+      "chart_evidence_url": "https://ca.billboard.com/charts/billboard-global-200/2026-12-05",
+      "chart_verified_at": "2026-12-04",
       "rights": {
         "master": {
           "status": "NOT_ASSESSED",
@@ -239,7 +248,8 @@
       },
       "audio_file": "",
       "lyrics_file": "",
-      "background_file": ""
+      "background_file": "",
+      "chart_supplemental_evidence_url": null
     },
     {
       "territory": "philippines",
@@ -247,8 +257,8 @@
       "rank": 1,
       "artist": "SHEAN",
       "title": "ako ang bagyo",
-      "chart_week": "2026-11-28",
-      "source_url": "https://billboardphilippines.com/chart/philippines-hot-100/11-28-2026/",
+      "chart_week": "2026-12-05",
+      "source_url": "https://billboardphilippines.com/chart/philippines-hot-100/12-05-2026/",
       "rights": {
         "master": {
           "status": "NOT_ASSESSED",
@@ -262,8 +272,9 @@
       "audio_file": "",
       "lyrics_file": "",
       "background_file": "",
-      "chart_evidence_url": "https://billboardphilippines.com/market/chart-beat/jao-torpe-debuts-philippines-hot-100/",
-      "chart_verified_at": "2026-12-02"
+      "chart_evidence_url": "https://billboardphilippines.com/chart/philippines-hot-100/12-05-2026/",
+      "chart_verified_at": "2026-12-04",
+      "chart_supplemental_evidence_url": "https://billboardphilippines.com/market/chart-beat/hellmerry-summer-crush-top-10-philippines-hot-100/"
     },
     {
       "territory": "philippines",
@@ -271,8 +282,8 @@
       "rank": 2,
       "artist": "Mariah Deborah",
       "title": "Na Para Bang",
-      "chart_week": "2026-11-28",
-      "source_url": "https://billboardphilippines.com/chart/philippines-hot-100/11-28-2026/",
+      "chart_week": "2026-12-05",
+      "source_url": "https://billboardphilippines.com/chart/philippines-hot-100/12-05-2026/",
       "rights": {
         "master": {
           "status": "NOT_ASSESSED",
@@ -286,41 +297,18 @@
       "audio_file": "",
       "lyrics_file": "",
       "background_file": "",
-      "chart_evidence_url": "https://billboardphilippines.com/market/chart-beat/jao-torpe-debuts-philippines-hot-100/",
-      "chart_verified_at": "2026-12-02"
+      "chart_evidence_url": "https://billboardphilippines.com/chart/philippines-hot-100/12-05-2026/",
+      "chart_verified_at": "2026-12-04",
+      "chart_supplemental_evidence_url": "https://billboardphilippines.com/market/chart-beat/hellmerry-summer-crush-top-10-philippines-hot-100/"
     },
     {
       "territory": "philippines",
       "chart": "Billboard Philippines Hot 100",
       "rank": 3,
-      "artist": "GEHLEE",
-      "title": "Closer",
-      "chart_week": "2026-11-28",
-      "source_url": "https://billboardphilippines.com/chart/philippines-hot-100/11-28-2026/",
-      "rights": {
-        "master": {
-          "status": "NOT_ASSESSED",
-          "assessment_note": "No affirmative denial or restriction recorded. Rights evidence has not yet been assessed; this is not a copyright-blocked finding."
-        },
-        "composition": {
-          "status": "NOT_ASSESSED",
-          "assessment_note": "No affirmative denial or restriction recorded. Rights evidence has not yet been assessed; this is not a copyright-blocked finding."
-        }
-      },
-      "audio_file": "",
-      "lyrics_file": "",
-      "background_file": "",
-      "chart_evidence_url": "https://billboardphilippines.com/market/chart-beat/jao-torpe-debuts-philippines-hot-100/",
-      "chart_verified_at": "2026-12-02"
-    },
-    {
-      "territory": "philippines",
-      "chart": "Billboard Philippines Hot 100",
-      "rank": 4,
       "artist": "RAPROJECT SIX & MADAM SAUCE",
       "title": "Baby 123",
-      "chart_week": "2026-11-28",
-      "source_url": "https://billboardphilippines.com/chart/philippines-hot-100/11-28-2026/",
+      "chart_week": "2026-12-05",
+      "source_url": "https://billboardphilippines.com/chart/philippines-hot-100/12-05-2026/",
       "rights": {
         "master": {
           "status": "NOT_ASSESSED",
@@ -334,19 +322,20 @@
       "audio_file": "",
       "lyrics_file": "",
       "background_file": "",
-      "chart_verified_at": "2026-12-02",
-      "chart_evidence_url": "https://billboardphilippines.com/market/chart-beat/jao-torpe-debuts-philippines-hot-100/"
+      "chart_evidence_url": "https://billboardphilippines.com/chart/philippines-hot-100/12-05-2026/",
+      "chart_verified_at": "2026-12-04",
+      "chart_supplemental_evidence_url": "https://billboardphilippines.com/market/chart-beat/hellmerry-summer-crush-top-10-philippines-hot-100/"
     },
     {
       "territory": "philippines",
       "chart": "Billboard Philippines Hot 100",
       "rank": 5,
-      "artist": "Uncle Dags X Fern.",
-      "title": "Buenos Dias",
-      "chart_week": "2026-11-28",
-      "source_url": "https://billboardphilippines.com/chart/philippines-hot-100/11-28-2026/",
-      "chart_evidence_url": "https://billboardphilippines.com/market/chart-beat/jao-torpe-debuts-philippines-hot-100/",
-      "chart_verified_at": "2026-12-02",
+      "artist": "GEHLEE",
+      "title": "Closer",
+      "chart_week": "2026-12-05",
+      "source_url": "https://billboardphilippines.com/chart/philippines-hot-100/12-05-2026/",
+      "chart_evidence_url": "https://billboardphilippines.com/chart/philippines-hot-100/12-05-2026/",
+      "chart_verified_at": "2026-12-04",
       "rights": {
         "master": {
           "status": "NOT_ASSESSED",
@@ -359,18 +348,19 @@
       },
       "audio_file": "",
       "lyrics_file": "",
-      "background_file": ""
+      "background_file": "",
+      "chart_supplemental_evidence_url": "https://billboardphilippines.com/market/chart-beat/hellmerry-summer-crush-top-10-philippines-hot-100/"
     },
     {
       "territory": "philippines",
       "chart": "Billboard Philippines Hot 100",
       "rank": 6,
-      "artist": "Ashe",
-      "title": "Stop The Wedding!",
-      "chart_week": "2026-11-28",
-      "source_url": "https://billboardphilippines.com/chart/philippines-hot-100/11-28-2026/",
-      "chart_evidence_url": "https://billboardphilippines.com/market/chart-beat/jao-torpe-debuts-philippines-hot-100/",
-      "chart_verified_at": "2026-12-02",
+      "artist": "RAPROJECT SIX",
+      "title": "Alabang",
+      "chart_week": "2026-12-05",
+      "source_url": "https://billboardphilippines.com/chart/philippines-hot-100/12-05-2026/",
+      "chart_evidence_url": "https://billboardphilippines.com/chart/philippines-hot-100/12-05-2026/",
+      "chart_verified_at": "2026-12-04",
       "rights": {
         "master": {
           "status": "NOT_ASSESSED",
@@ -383,18 +373,19 @@
       },
       "audio_file": "",
       "lyrics_file": "",
-      "background_file": ""
+      "background_file": "",
+      "chart_supplemental_evidence_url": "https://billboardphilippines.com/market/chart-beat/hellmerry-summer-crush-top-10-philippines-hot-100/"
     },
     {
       "territory": "philippines",
       "chart": "Billboard Philippines Hot 100",
       "rank": 7,
-      "artist": "Esremborak",
-      "title": "Mahal Magmahal",
-      "chart_week": "2026-11-28",
-      "source_url": "https://billboardphilippines.com/chart/philippines-hot-100/11-28-2026/",
-      "chart_evidence_url": "https://billboardphilippines.com/market/chart-beat/jao-torpe-debuts-philippines-hot-100/",
-      "chart_verified_at": "2026-12-02",
+      "artist": "HELLMERRY",
+      "title": "Summer Crush",
+      "chart_week": "2026-12-05",
+      "source_url": "https://billboardphilippines.com/chart/philippines-hot-100/12-05-2026/",
+      "chart_evidence_url": "https://billboardphilippines.com/chart/philippines-hot-100/12-05-2026/",
+      "chart_verified_at": "2026-12-04",
       "rights": {
         "master": {
           "status": "NOT_ASSESSED",
@@ -407,18 +398,19 @@
       },
       "audio_file": "",
       "lyrics_file": "",
-      "background_file": ""
+      "background_file": "",
+      "chart_supplemental_evidence_url": "https://billboardphilippines.com/market/chart-beat/hellmerry-summer-crush-top-10-philippines-hot-100/"
     },
     {
       "territory": "philippines",
       "chart": "Billboard Philippines Hot 100",
       "rank": 8,
-      "artist": "Uncle Dags",
-      "title": "Weng Weng",
-      "chart_week": "2026-11-28",
-      "source_url": "https://billboardphilippines.com/chart/philippines-hot-100/11-28-2026/",
-      "chart_evidence_url": "https://billboardphilippines.com/market/chart-beat/jao-torpe-debuts-philippines-hot-100/",
-      "chart_verified_at": "2026-12-02",
+      "artist": "Uncle Dags & Fern.",
+      "title": "Buenos Dias",
+      "chart_week": "2026-12-05",
+      "source_url": "https://billboardphilippines.com/chart/philippines-hot-100/12-05-2026/",
+      "chart_evidence_url": "https://billboardphilippines.com/chart/philippines-hot-100/12-05-2026/",
+      "chart_verified_at": "2026-12-04",
       "rights": {
         "master": {
           "status": "NOT_ASSESSED",
@@ -431,18 +423,19 @@
       },
       "audio_file": "",
       "lyrics_file": "",
-      "background_file": ""
+      "background_file": "",
+      "chart_supplemental_evidence_url": "https://billboardphilippines.com/market/chart-beat/hellmerry-summer-crush-top-10-philippines-hot-100/"
     },
     {
       "territory": "philippines",
       "chart": "Billboard Philippines Hot 100",
       "rank": 9,
-      "artist": "ADÉLA",
-      "title": "Ain't In LA",
-      "chart_week": "2026-11-28",
-      "source_url": "https://billboardphilippines.com/chart/philippines-hot-100/11-28-2026/",
-      "chart_evidence_url": "https://billboardphilippines.com/market/chart-beat/jao-torpe-debuts-philippines-hot-100/",
-      "chart_verified_at": "2026-12-02",
+      "artist": "Esremborak",
+      "title": "Mahal Magmahal",
+      "chart_week": "2026-12-05",
+      "source_url": "https://billboardphilippines.com/chart/philippines-hot-100/12-05-2026/",
+      "chart_evidence_url": "https://billboardphilippines.com/chart/philippines-hot-100/12-05-2026/",
+      "chart_verified_at": "2026-12-04",
       "rights": {
         "master": {
           "status": "NOT_ASSESSED",
@@ -455,18 +448,19 @@
       },
       "audio_file": "",
       "lyrics_file": "",
-      "background_file": ""
+      "background_file": "",
+      "chart_supplemental_evidence_url": "https://billboardphilippines.com/market/chart-beat/hellmerry-summer-crush-top-10-philippines-hot-100/"
     },
     {
       "territory": "philippines",
       "chart": "Billboard Philippines Hot 100",
       "rank": 10,
-      "artist": "RAPROJECT SIX",
-      "title": "Alabang",
-      "chart_week": "2026-11-28",
-      "source_url": "https://billboardphilippines.com/chart/philippines-hot-100/11-28-2026/",
-      "chart_evidence_url": "https://billboardphilippines.com/market/chart-beat/jao-torpe-debuts-philippines-hot-100/",
-      "chart_verified_at": "2026-12-02",
+      "artist": "Uncle Dags & Gaspari",
+      "title": "Weng Weng",
+      "chart_week": "2026-12-05",
+      "source_url": "https://billboardphilippines.com/chart/philippines-hot-100/12-05-2026/",
+      "chart_evidence_url": "https://billboardphilippines.com/chart/philippines-hot-100/12-05-2026/",
+      "chart_verified_at": "2026-12-04",
       "rights": {
         "master": {
           "status": "NOT_ASSESSED",
@@ -479,7 +473,34 @@
       },
       "audio_file": "",
       "lyrics_file": "",
-      "background_file": ""
+      "background_file": "",
+      "chart_supplemental_evidence_url": "https://billboardphilippines.com/market/chart-beat/hellmerry-summer-crush-top-10-philippines-hot-100/"
+    },
+    {
+      "territory": "philippines",
+      "chart": "Billboard Philippines Hot 100",
+      "rank": 11,
+      "artist": "ADÉLA",
+      "title": "Ain't In LA",
+      "chart_week": "2026-12-05",
+      "source_url": "https://billboardphilippines.com/chart/philippines-hot-100/12-05-2026/",
+      "rights": {
+        "master": {
+          "status": "NOT_ASSESSED",
+          "assessment_note": "No affirmative denial or restriction recorded. Rights evidence has not yet been assessed; this is not a copyright-blocked finding."
+        },
+        "composition": {
+          "status": "NOT_ASSESSED",
+          "assessment_note": "No affirmative denial or restriction recorded. Rights evidence has not yet been assessed; this is not a copyright-blocked finding."
+        }
+      },
+      "audio_file": "",
+      "lyrics_file": "",
+      "background_file": "",
+      "chart_verified_at": "2026-12-04",
+      "chart_evidence_url": "https://billboardphilippines.com/chart/philippines-hot-100/12-05-2026/",
+      "chart_supplemental_evidence_url": "https://billboardphilippines.com/market/chart-beat/hellmerry-summer-crush-top-10-philippines-hot-100/",
+      "selection_note": "Unique replacement for the duplicate rank-4 Ashe / Stop The Wedding! reference, which also appears at Global 200 rank 5. Next unique Philippines Hot 100 entry after the Top 10."
     }
   ],
   "rights_status_schema": {
@@ -490,5 +511,29 @@
     "PUBLIC_DOMAIN_VERIFIED": "Public-domain status has been verified separately for the recording and composition as applicable.",
     "RESTRICTED": "Documented permission exists but limits the proposed use.",
     "DENIED": "A rights holder or authorized representative explicitly denied permission."
+  },
+  "chart_refresh": {
+    "chart_week": "2026-12-05",
+    "verified_on": "2026-12-04",
+    "sources": {
+      "global": "https://ca.billboard.com/charts/billboard-global-200/2026-12-05",
+      "philippines": "https://billboardphilippines.com/chart/philippines-hot-100/12-05-2026/",
+      "philippines_top10_editorial": "https://billboardphilippines.com/market/chart-beat/hellmerry-summer-crush-top-10-philippines-hot-100/"
+    },
+    "deduplication": {
+      "duplicate_removed": {
+        "territory": "philippines",
+        "rank": 4,
+        "artist": "Ashe",
+        "title": "Stop The Wedding!"
+      },
+      "replacement": {
+        "territory": "philippines",
+        "rank": 11,
+        "artist": "ADÉLA",
+        "title": "Ain't In LA"
+      },
+      "distinct_entry_count": 20
+    }
   }
 }
