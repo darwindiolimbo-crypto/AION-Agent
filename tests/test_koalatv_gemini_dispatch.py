@@ -65,6 +65,23 @@ class GeminiDispatchParsingTests(unittest.TestCase):
             )
         )
 
+    def test_accepts_each_assigned_independent_task_4_reviewer(self):
+        reviewers = {
+            "seo_specialist": "Review exact title, description, tags and thumbnail metadata.",
+            "story_editor": "Review the complete rendered lyric video against the actual vocal audio and LRC/SRT.",
+            "audience_growth_agent": "Review the exact release package audience fit and thumbnail; do not run campaigns.",
+            "child_safety_reviewer": "Review the complete music video artwork and metadata for safety.",
+        }
+        for reviewer, action in reviewers.items():
+            with self.subTest(reviewer=reviewer):
+                self.assertIsNone(
+                    validate_dispatch(
+                        reviewer,
+                        action,
+                        assigned_agents=set(reviewers),
+                    )
+                )
+
     def test_rejects_ungated_audio_generation(self):
         self.assertEqual(
             validate_dispatch("music_producer", "Generate all audio now."),
