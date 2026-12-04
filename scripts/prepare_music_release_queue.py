@@ -17,6 +17,9 @@ CANDIDATES = BASE / "original_release_candidates.json"
 QUEUE = BASE / "release_queue.json"
 REPORT = BASE / "LATEST_RELEASE_QUEUE_PREPARATION.json"
 POST_UPLOAD_REVIEWER = "youtube_account_manager"
+REQUIRED_REVIEWERS = (
+    "seo_specialist", "story_editor", "audience_growth_agent", "child_safety_reviewer",
+)
 
 
 def _read(path, default):
@@ -66,36 +69,48 @@ def prepare(candidates_path=CANDIDATES, queue_path=QUEUE, report_path=REPORT):
             # Refresh only the exact generated-original candidate fields and the
             # standing owner directive; never rewrite an already-recorded upload.
             if release.get("publisher_status") not in {"PUBLISHED", "UPLOADED"} and not release.get("video_id"):
+                prior_approval = release.get("agent_approval")
+                prior_authorized = release.get("release_authorized") is True
+                candidate_approval = candidate.get("agent_approval")
                 release.update(candidate)
+                release["agent_approval"] = (
+                    candidate_approval if isinstance(candidate_approval, dict)
+                    else prior_approval if isinstance(prior_approval, dict)
+                    else None
+                )
+                # Queue preparation never grants release authorization. A prior
+                # approval may be preserved for exact-hash revalidation only.
+                release["release_authorized"] = bool(
+                    prior_authorized and isinstance(release.get("agent_approval"), dict)
+                )
                 release.update({
-                    "release_authorized": True,
                     "privacy_status": "public",
                     "made_for_kids": False,
-                    "agent_approval": None,
                     "owner_rights_attestation": {
                         "status": "OWNER_ATTESTED",
-                        "scope": "AION-generated original instrumental, lyrics, artwork and video only; no third-party master, composition, lyrics or artwork",
+                        "scope": "AION-generated original music, vocals, lyrics, artwork and video only; excludes third-party masters, compositions, lyrics and artwork",
                         "source": "explicit_channel_owner_directive_2026-12-03"
                     },
                     "post_upload_review": {"agent": POST_UPLOAD_REVIEWER, "status": "PENDING"},
-                    "publisher_status": "READY_FOR_AUTOMATIC_UPLOAD",
+                    "publisher_status": "PENDING_HASH_BOUND_INDEPENDENT_APPROVALS",
                     "idempotency_key": key,
                 })
             preserved += 1
             continue
         release = dict(candidate)
         release.update({
-            "release_authorized": True,
+            "release_authorized": False,
             "privacy_status": "public",
             "made_for_kids": False,
-            "agent_approval": None,
+            "agent_approval": candidate.get("agent_approval") if isinstance(candidate.get("agent_approval"), dict) else None,
+            "review_requests": {role: "PENDING" for role in REQUIRED_REVIEWERS},
             "owner_rights_attestation": {
                 "status": "OWNER_ATTESTED",
-                "scope": "AION-generated original instrumental, lyrics, artwork and video only; no third-party master, composition, lyrics or artwork",
+                "scope": "AION-generated original music, vocals, lyrics, artwork and video only; excludes third-party masters, compositions, lyrics and artwork",
                 "source": "explicit_channel_owner_directive_2026-12-03"
             },
             "post_upload_review": {"agent": POST_UPLOAD_REVIEWER, "status": "PENDING"},
-            "publisher_status": "READY_FOR_AUTOMATIC_UPLOAD",
+            "publisher_status": "PENDING_HASH_BOUND_INDEPENDENT_APPROVALS",
             "idempotency_key": key,
         })
         existing.append(release)
@@ -113,7 +128,7 @@ def prepare(candidates_path=CANDIDATES, queue_path=QUEUE, report_path=REPORT):
         "pending_authorization_count": pending,
         "post_upload_reviewer": POST_UPLOAD_REVIEWER,
         "uploads_attempted": 0,
-        "note": "Owner directive authorizes only AION-generated original assets. Account manager review occurs after upload."
+        "note": "Queue preparation never authorizes uploads. The publisher requires explicit release authorization plus four distinct, timestamped approvals bound to the exact video, audio, LRC, SRT, GIF, artwork, thumbnail and metadata hashes. Account-manager post-upload review remains separate."
     }
     _write(report_path, report)
     print(json.dumps(report, indent=2))
