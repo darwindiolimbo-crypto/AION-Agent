@@ -46,6 +46,25 @@ class GeminiDispatchParsingTests(unittest.TestCase):
         )
         self.assertEqual(len(extract_agent_dispatches(response)), 1)
 
+    def test_rejects_allowlisted_agent_not_assigned_to_task(self):
+        self.assertEqual(
+            validate_dispatch(
+                "music_video_editor",
+                "Inspect the weekly renderer report and return exact evidence.",
+                assigned_agents={"music_producer", "lyric_video_producer"},
+            ),
+            "REJECTED_NOT_ASSIGNED_TO_TASK",
+        )
+
+    def test_accepts_task_completion_auditor_when_assigned(self):
+        self.assertIsNone(
+            validate_dispatch(
+                "task_completion_auditor",
+                "Verify artifact hashes and record the release readiness audit.",
+                assigned_agents={"task_completion_auditor"},
+            )
+        )
+
     def test_rejects_ungated_audio_generation(self):
         self.assertEqual(
             validate_dispatch("music_producer", "Generate all audio now."),
