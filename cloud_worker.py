@@ -1390,7 +1390,7 @@ def process_independent_task_team(task, description, growth_team_context=""):
             raise RuntimeError("Gemini Brain live preflight failed; weekly music work is gated. " + failure) from error
 
     # The supervisor is a gate over specialist execution, never a parallel
-    # success signal. Clear stale supervisor success before every cycle and
+    # success signal. Clear stale supervisor state before every cycle and
     # persist the incomplete state before dispatching any specialist.
     task["agent_cycle_complete"] = False
     specialists_complete = bool(assigned) and all(
@@ -1402,9 +1402,9 @@ def process_independent_task_team(task, description, growth_team_context=""):
         "task_supervisor",
         "in_progress" if specialists_complete else "pending",
         reason=(
-            "Supervisor synthesis is starting after all assigned specialists completed."
+            "Supervisor synthesis is starting after all assigned specialists have responded."
             if specialists_complete
-            else "Waiting for every assigned specialist; supervisory success is withheld."
+            else "Waiting for every assigned specialist response; production success is not inferred."
         ),
     )
     persist_agent_activity(task)
@@ -1572,7 +1572,7 @@ def process_independent_task_team(task, description, growth_team_context=""):
         + "\n\n---\n\n".join(outputs)
         + "\n\nSynthesize these reports. Identify agreements, disagreements, evidence gaps and exact next actions. "
         + "Do not imply skipped agents ran. Include saved per-agent statuses and log paths. "
-        + "Distinguish PASSED, SUCCESSFUL, FAILED and PENDING accurately."
+        + "Distinguish RESPONDED, PASSED, SUCCESSFUL, FAILED and PENDING accurately. A response cycle is not production or release completion."
     )
     try:
         final = ask_with_metadata(synthesis_prompt, provider="auto", history=[])
@@ -1582,7 +1582,7 @@ def process_independent_task_team(task, description, growth_team_context=""):
         record_agent_event(
             task, "task_supervisor", "responded", output=final_text,
             provider=final.get("provider"), model=final.get("model"),
-            reason="All assigned specialist outputs received; supervisor synthesis completed.",
+            reason="Supervisor response saved; production artifacts and release evidence remain unverified.",
         )
         record_event(task.get("id"), "task_supervisor", final.get("provider"), final.get("model"),
                      "response_saved", final_text[:1200])
