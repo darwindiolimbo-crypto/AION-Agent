@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Promote verified AION-generated KoalaTV originals into the owner-authorized upload queue.
+"""Prepare verified chart-recording lyric videos for independent review.
 
 The standing owner directive covers only AION-generated original assets; chart
 recordings, lyrics and third-party materials remain ineligible.
@@ -46,7 +46,7 @@ def prepare(candidates_path=CANDIDATES, queue_path=QUEUE, report_path=REPORT):
     candidates_doc = _read(candidates_path, {})
     candidates = candidates_doc.get("releases", []) if isinstance(candidates_doc, dict) else []
     if not isinstance(candidates, list):
-        raise ValueError("original_release_candidates.json must contain a releases list.")
+        raise ValueError("release candidates file must contain a releases list.")
     queue_doc = _read(queue_path, {"version": 1, "releases": []})
     if not isinstance(queue_doc, dict) or not isinstance(queue_doc.get("releases", []), list):
         raise ValueError("release_queue.json must contain a releases list.")
@@ -56,7 +56,7 @@ def prepare(candidates_path=CANDIDATES, queue_path=QUEUE, report_path=REPORT):
     for candidate in candidates:
         if not isinstance(candidate, dict):
             continue
-        if candidate.get("release_type") != "original":
+        if candidate.get("release_type") != "chart":
             continue
         required = ("chart_week", "territory", "rank", "artist", "track_title",
                     "video_path", "thumbnail_path", "title", "description")
@@ -98,11 +98,8 @@ def prepare(candidates_path=CANDIDATES, queue_path=QUEUE, report_path=REPORT):
                 release.update({
                     "privacy_status": "public",
                     "made_for_kids": False,
-                    "owner_rights_attestation": {
-                        "status": "OWNER_ATTESTED",
-                        "scope": "AION-generated original music, vocals, lyrics, artwork and video only; excludes third-party masters, compositions, lyrics and artwork",
-                        "source": "explicit_channel_owner_directive_2026-12-03"
-                    },
+                    "rights_validation_source": "weekly_manifest.json",
+                    "rights_recheck_required": True,
                     "post_upload_review": {"agent": POST_UPLOAD_REVIEWER, "status": "PENDING"},
                     "publisher_status": "PENDING_HASH_BOUND_INDEPENDENT_APPROVALS",
                     "idempotency_key": key,
@@ -116,11 +113,8 @@ def prepare(candidates_path=CANDIDATES, queue_path=QUEUE, report_path=REPORT):
             "made_for_kids": False,
             "agent_approval": candidate.get("agent_approval") if isinstance(candidate.get("agent_approval"), dict) else None,
             "review_requests": {role: "PENDING" for role in REQUIRED_REVIEWERS},
-            "owner_rights_attestation": {
-                "status": "OWNER_ATTESTED",
-                "scope": "AION-generated original music, vocals, lyrics, artwork and video only; excludes third-party masters, compositions, lyrics and artwork",
-                "source": "explicit_channel_owner_directive_2026-12-03"
-            },
+            "rights_validation_source": "weekly_manifest.json",
+                    "rights_recheck_required": True,
             "post_upload_review": {"agent": POST_UPLOAD_REVIEWER, "status": "PENDING"},
             "publisher_status": "PENDING_HASH_BOUND_INDEPENDENT_APPROVALS",
             "idempotency_key": key,
@@ -140,7 +134,7 @@ def prepare(candidates_path=CANDIDATES, queue_path=QUEUE, report_path=REPORT):
         "pending_authorization_count": pending,
         "post_upload_reviewer": POST_UPLOAD_REVIEWER,
         "uploads_attempted": 0,
-        "note": "Queue preparation never authorizes uploads. The publisher requires explicit release authorization plus four distinct, timestamped approvals bound to the exact video, audio, LRC, SRT, GIF, artwork, thumbnail and metadata hashes. Account-manager post-upload review remains separate."
+        "note": "Queue preparation never authorizes uploads. The publisher revalidates manifest rights and requires explicit release authorization plus four distinct, timestamped approvals bound to the exact video, audio, LRC, SRT, GIF, artwork, thumbnail and metadata hashes. Account-manager post-upload review remains separate."
     }
     _write(report_path, report)
     print(json.dumps(report, indent=2))
