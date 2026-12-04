@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Automatically publish owner-authorized AION-generated original releases to the verified channel."""
+"""Publish rights-cleared chart lyric videos only after exact-file approvals and owner authorization."""
 from __future__ import annotations
 
 import argparse
@@ -167,15 +167,14 @@ def run(queue_path=DEFAULT_QUEUE, report_path=None):
                 raise ValueError("This release queue is chart-only except for explicitly marked KoalaTV original chart-referenced releases; non-chart and test releases are not accepted.")
             video = safe_repo_file(release.get("video_path"), "video")
             thumbnail = safe_repo_file(release.get("thumbnail_path"), "thumbnail")
-            if release_type != "original":
-                raise ValueError("Automatic publishing is restricted to AION-generated original releases; chart recordings are never auto-uploaded.")
             entry = find_manifest_entry(manifest, release)
             rights_errors = validate_entry(entry)
             if rights_errors:
-                raise ValueError("Original asset provenance/owner attestation or asset QA is not cleared: " + "; ".join(rights_errors))
-            attestation = entry.get("original_work_rights", {})
-            if not isinstance(attestation, dict) or attestation.get("status") != "OWNER_ATTESTED":
-                raise ValueError("Owner directive does not attest this generated original package.")
+                raise ValueError("Manifest rights or asset QA is not cleared: " + "; ".join(rights_errors))
+            if release_type == "original":
+                attestation = entry.get("original_work_rights", {})
+                if not isinstance(attestation, dict) or attestation.get("status") != "OWNER_ATTESTED":
+                    raise ValueError("Owner directive does not attest this generated original package.")
             asset_paths = {
                 "video": video,
                 "audio": safe_repo_file(entry.get("audio_file"), "audio"),
