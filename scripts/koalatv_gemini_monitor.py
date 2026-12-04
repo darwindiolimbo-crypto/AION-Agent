@@ -13,7 +13,6 @@ REPORTS = ROOT / "reports"
 STATE_PATH = ROOT / "production" / "koalatv" / "gemini_monitor_state.json"
 REPO = os.getenv("GITHUB_REPOSITORY", "")
 TOKEN = os.getenv("GITHUB_TOKEN", "")
-GEMINI_KEY = os.getenv("GEMINI_API_KEY", "")
 GEMINI_MODEL = os.getenv("AION_GEMINI_MODEL", "gemini-3.1-flash-lite")
 ALLOWED_RETRY_WORKFLOWS = {"aion-cloud-worker.yml"}
 
@@ -47,50 +46,31 @@ def gh(path):
 
 
 def call_gemini(prompt):
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
-    req = urllib.request.Request(
-        url,
-        data=json.dumps({
-            "systemInstruction": {"parts": [{"text": "You are AION's hourly KoalaTV production supervisor. Analyze only supplied evidence. Never invent facts. Be strict about rights, child safety, hash-bound reviews and upload authorization. Return JSON only."}]},
-            "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json", "maxOutputTokens": 3500},
-        }).encode(),
-        headers={"x-goog-api-key": GEMINI_KEY, "Content-Type": "application/json"},
-        method="POST",
+    """Use AION's shared Gemini router so every caller shares one quota/backoff policy."""
+    from modules.brain.router import ask_with_metadata
+
+    receipt = ask_with_metadata(
+        prompt,
+        provider="gemini",
+        history=[],
+        system_prompt=(
+            "You are AION's hourly KoalaTV production supervisor. Analyze only supplied evidence. "
+            "Never invent facts. Be strict about rights, child safety, hash-bound reviews and upload "
+            "authorization. Return JSON only."
+        ),
     )
-    # Retry only transient provider failures. Respect Retry-After when supplied;
-    # never silently downgrade to deterministic output and call it an AI audit.
-    for attempt in range(3):
-        try:
-            with urllib.request.urlopen(req, timeout=100) as response:
-                result = json.loads(response.read().decode())
-            break
-        except urllib.error.HTTPError as exc:
-            if exc.code not in {408, 425, 429, 500, 502, 503, 504} or attempt == 2:
-                raise
-            retry_after = exc.headers.get("Retry-After")
-            try:
-                delay = float(retry_after) if retry_after else (2 ** attempt) * 3
-            except ValueError:
-                delay = (2 ** attempt) * 3
-            delay = max(1, min(delay, 20))
-            print(f"Gemini transient HTTP {exc.code}; retry {attempt + 1}/2 in {delay:.0f}s", flush=True)
-            time.sleep(delay)
-    parts = [
-        part.get("text", "")
-        for candidate in result.get("candidates", [])
-        for part in candidate.get("content", {}).get("parts", [])
-        if part.get("text")
-    ]
-    if not parts:
+    if str(receipt.get("provider", "")).casefold() != "gemini":
+        raise RuntimeError("The hourly supervisor did not receive a verified Gemini provider response.")
+    answer = str(receipt.get("text", "")).strip()
+    if not answer:
         raise RuntimeError("Gemini returned no text content")
-    return json.loads("\n".join(parts)), f"Gemini/{GEMINI_MODEL}"
+    model = str(receipt.get("model") or "configured-model")
+    return json.loads(answer), f"Gemini/{model}"
 
 
 def model_audit(prompt):
     """Require a real Gemini response; deterministic checks are never labelled AI supervision."""
-    if not GEMINI_KEY:
-        raise RuntimeError("GEMINI_API_KEY is not configured; live Gemini supervision cannot run.")
+    # The shared router loads the configured runtime key and applies the central retry policy.
     audit, provider = call_gemini(prompt)
     if not isinstance(audit, dict):
         raise RuntimeError("Gemini response was not a JSON object.")
