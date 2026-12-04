@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-04T12:54:55.120170+00:00",
+  "checked_at": "2026-12-04T13:01:56.326899+00:00",
   "adapter": "owner_supplied_mp3_filename_similarity_match",
   "match_rule": "recursive MP3 inventory; fuzzy filename comparison against chart title and artist; no filename convention or network search",
   "intake_dir": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio",
@@ -195,7 +195,9 @@
           "sha256": "236499996aee6df715d899ebcf950ff324271276297de753d3ace7cdcfdb646c"
         }
       ],
-      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
+      "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
+      "selected_file": "production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+      "match_score": 0.84,
       "match_margin": 0.4811
     },
     {
@@ -337,15 +339,6 @@
           "sha256": "8fbf368eedb45828ba6e1e508d10d18eaec7f1f5de555a33229224573bdbfb8c"
         },
         {
-          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "title_similarity": 0.3333,
-          "artist_similarity": 0.0,
-          "score": 0.3633,
-          "duration_seconds": 225.025,
-          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
-        },
-        {
           "filename": "Bobby Helms - Jingle Bell Rock_256k.mp3",
           "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Bobby Helms - Jingle Bell Rock_256k.mp3",
           "title_similarity": 0.3265,
@@ -362,6 +355,15 @@
           "score": 0.2987,
           "duration_seconds": 204.475,
           "sha256": "1c107c2202cdc651f38af38f9bac120e82e1e9d5747ece2a1e3dcc2e28b50d20"
+        },
+        {
+          "filename": "Tate McRae - Housewife (Official Video)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Tate McRae - Housewife (Official Video)_256k.mp3",
+          "title_similarity": 0.25,
+          "artist_similarity": 0.0,
+          "score": 0.295,
+          "duration_seconds": 209.142,
+          "sha256": "5a58630bd6f35633edd277d26c5a92a4398569e2c1eb3cb90b7e006ce9a6f71f"
         }
       ],
       "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
@@ -403,15 +405,6 @@
           "sha256": "5a58630bd6f35633edd277d26c5a92a4398569e2c1eb3cb90b7e006ce9a6f71f"
         },
         {
-          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "title_similarity": 0.283,
-          "artist_similarity": 0.0,
-          "score": 0.3221,
-          "duration_seconds": 225.025,
-          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
-        },
-        {
           "filename": "Jamie Miller - Babydoll (Lyrics)_256k.mp3",
           "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Jamie Miller - Babydoll (Lyrics)_256k.mp3",
           "title_similarity": 0.2154,
@@ -419,6 +412,15 @@
           "score": 0.2666,
           "duration_seconds": 198.902,
           "sha256": "285096acbe49193f58c85c677073dd2b5c401e890d88a296cbfff710eac41138"
+        },
+        {
+          "filename": "Bobby Helms - Jingle Bell Rock_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Bobby Helms - Jingle Bell Rock_256k.mp3",
+          "title_similarity": 0.1538,
+          "artist_similarity": 0.0,
+          "score": 0.2162,
+          "duration_seconds": 130.287,
+          "sha256": "236499996aee6df715d899ebcf950ff324271276297de753d3ace7cdcfdb646c"
         }
       ],
       "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
@@ -440,15 +442,6 @@
           "score": 1.0,
           "duration_seconds": 209.142,
           "sha256": "5a58630bd6f35633edd277d26c5a92a4398569e2c1eb3cb90b7e006ce9a6f71f"
-        },
-        {
-          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "title_similarity": 0.1687,
-          "artist_similarity": 0.0,
-          "score": 0.2283,
-          "duration_seconds": 225.025,
-          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
         },
         {
           "filename": "Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
@@ -481,7 +474,7 @@
       "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
       "selected_file": "production/music_lyric_videos/audio/Tate McRae - Housewife (Official Video)_256k.mp3",
       "match_score": 1.0,
-      "match_margin": 0.7717
+      "match_margin": 0.8075
     },
     {
       "territory": "global",
@@ -515,15 +508,6 @@
           "score": 0.4478,
           "duration_seconds": 204.475,
           "sha256": "1c107c2202cdc651f38af38f9bac120e82e1e9d5747ece2a1e3dcc2e28b50d20"
-        },
-        {
-          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "title_similarity": 0.2,
-          "artist_similarity": 0.0,
-          "score": 0.254,
-          "duration_seconds": 225.025,
-          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
         }
       ],
       "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
@@ -547,15 +531,6 @@
           "sha256": "1c107c2202cdc651f38af38f9bac120e82e1e9d5747ece2a1e3dcc2e28b50d20"
         },
         {
-          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "title_similarity": 0.2299,
-          "artist_similarity": 0.0,
-          "score": 0.2785,
-          "duration_seconds": 225.025,
-          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
-        },
-        {
           "filename": "Jamie Miller - Babydoll (Lyrics)_256k.mp3",
           "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Jamie Miller - Babydoll (Lyrics)_256k.mp3",
           "title_similarity": 0.2174,
@@ -568,7 +543,7 @@
       "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
       "selected_file": "production/music_lyric_videos/audio/Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
       "match_score": 1.0,
-      "match_margin": 0.7215
+      "match_margin": 0.7317
     },
     {
       "territory": "global",
@@ -584,211 +559,92 @@
           "score": 1.0,
           "duration_seconds": 198.902,
           "sha256": "285096acbe49193f58c85c677073dd2b5c401e890d88a296cbfff710eac41138"
-        },
-        {
-          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "title_similarity": 0.0732,
-          "artist_similarity": 0.0,
-          "score": 0.15,
-          "duration_seconds": 225.025,
-          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
         }
       ],
       "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
       "selected_file": "production/music_lyric_videos/audio/Jamie Miller - Babydoll (Lyrics)_256k.mp3",
       "match_score": 1.0,
-      "match_margin": 0.85
+      "match_margin": 1.0
     },
     {
       "territory": "philippines",
       "rank": 1,
       "title": "ako ang bagyo",
       "artist": "SHEAN",
-      "candidates": [
-        {
-          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "title_similarity": 0.1609,
-          "artist_similarity": 0.0,
-          "score": 0.222,
-          "duration_seconds": 225.025,
-          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
-        }
-      ],
-      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
-      "match_margin": 0.222
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 2,
       "title": "Na Para Bang",
       "artist": "Mariah Deborah",
-      "candidates": [
-        {
-          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "title_similarity": 0.2326,
-          "artist_similarity": 0.0,
-          "score": 0.2807,
-          "duration_seconds": 225.025,
-          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
-        }
-      ],
-      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
-      "match_margin": 0.2807
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 3,
       "title": "Baby 123",
       "artist": "RAPROJECT SIX & MADAM SAUCE",
-      "candidates": [
-        {
-          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "title_similarity": 0.0732,
-          "artist_similarity": 0.0,
-          "score": 0.15,
-          "duration_seconds": 225.025,
-          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
-        }
-      ],
-      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
-      "match_margin": 0.15
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 4,
       "title": "Stop The Wedding!",
       "artist": "Ashe",
-      "candidates": [
-        {
-          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "title_similarity": 0.3333,
-          "artist_similarity": 0.0,
-          "score": 0.3633,
-          "duration_seconds": 225.025,
-          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
-        }
-      ],
-      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
-      "match_margin": 0.3633
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 5,
       "title": "Closer",
       "artist": "GEHLEE",
-      "candidates": [
-        {
-          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "title_similarity": 0.125,
-          "artist_similarity": 0.0,
-          "score": 0.1925,
-          "duration_seconds": 225.025,
-          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
-        }
-      ],
-      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
-      "match_margin": 0.1925
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 6,
       "title": "Alabang",
       "artist": "RAPROJECT SIX",
-      "candidates": [
-        {
-          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "title_similarity": 0.1481,
-          "artist_similarity": 0.0,
-          "score": 0.2115,
-          "duration_seconds": 225.025,
-          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
-        }
-      ],
-      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
-      "match_margin": 0.2115
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 7,
       "title": "Summer Crush",
       "artist": "HELLMERRY",
-      "candidates": [
-        {
-          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "title_similarity": 0.1628,
-          "artist_similarity": 0.0,
-          "score": 0.2235,
-          "duration_seconds": 225.025,
-          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
-        }
-      ],
-      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
-      "match_margin": 0.2235
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 8,
       "title": "Buenos Dias",
       "artist": "Uncle Dags & Fern.",
-      "candidates": [
-        {
-          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "title_similarity": 0.1647,
-          "artist_similarity": 0.0,
-          "score": 0.2251,
-          "duration_seconds": 225.025,
-          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
-        }
-      ],
-      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
-      "match_margin": 0.2251
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 9,
       "title": "Mahal Magmahal",
       "artist": "Esremborak",
-      "candidates": [
-        {
-          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "title_similarity": 0.2045,
-          "artist_similarity": 0.0,
-          "score": 0.2577,
-          "duration_seconds": 225.025,
-          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
-        }
-      ],
-      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
-      "match_margin": 0.2577
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 10,
       "title": "Weng Weng",
       "artist": "Uncle Dags & Gaspari",
-      "candidates": [
-        {
-          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "title_similarity": 0.1446,
-          "artist_similarity": 0.0,
-          "score": 0.2086,
-          "duration_seconds": 225.025,
-          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
-        }
-      ],
-      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
-      "match_margin": 0.2086
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     }
   ],
   "verified": [
@@ -851,6 +707,63 @@
     },
     {
       "territory": "global",
+      "rank": 2,
+      "title": "Flower In A Hurricane",
+      "artist": "Justice, Tame Impala, SZA & King Gizzard & The Lizard Wizard",
+      "candidates": [
+        {
+          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+          "title_similarity": 1.0,
+          "artist_similarity": 0.1111,
+          "score": 0.84,
+          "duration_seconds": 225.025,
+          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
+        },
+        {
+          "filename": "Tate McRae - Housewife (Official Video)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Tate McRae - Housewife (Official Video)_256k.mp3",
+          "title_similarity": 0.3279,
+          "artist_similarity": 0.0,
+          "score": 0.3589,
+          "duration_seconds": 209.142,
+          "sha256": "5a58630bd6f35633edd277d26c5a92a4398569e2c1eb3cb90b7e006ce9a6f71f"
+        },
+        {
+          "filename": "BbY WOW – KAROL G, Judeline & Rusowsky _ Lyrics_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/BbY WOW – KAROL G, Judeline & Rusowsky _ Lyrics_256k.mp3",
+          "title_similarity": 0.303,
+          "artist_similarity": 0.0,
+          "score": 0.3385,
+          "duration_seconds": 226.0,
+          "sha256": "b5dc80057d5f8f2937f7e12ccd0e0d7df723ebd21656591df18b416ec047af55"
+        },
+        {
+          "filename": "Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
+          "title_similarity": 0.3,
+          "artist_similarity": 0.0,
+          "score": 0.336,
+          "duration_seconds": 204.475,
+          "sha256": "1c107c2202cdc651f38af38f9bac120e82e1e9d5747ece2a1e3dcc2e28b50d20"
+        },
+        {
+          "filename": "Bobby Helms - Jingle Bell Rock_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Bobby Helms - Jingle Bell Rock_256k.mp3",
+          "title_similarity": 0.2963,
+          "artist_similarity": 0.0,
+          "score": 0.333,
+          "duration_seconds": 130.287,
+          "sha256": "236499996aee6df715d899ebcf950ff324271276297de753d3ace7cdcfdb646c"
+        }
+      ],
+      "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
+      "selected_file": "production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
+      "match_score": 0.84,
+      "match_margin": 0.4811
+    },
+    {
+      "territory": "global",
       "rank": 3,
       "title": "All I Want For Christmas Is You",
       "artist": "Mariah Carey",
@@ -988,15 +901,6 @@
           "sha256": "8fbf368eedb45828ba6e1e508d10d18eaec7f1f5de555a33229224573bdbfb8c"
         },
         {
-          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "title_similarity": 0.3333,
-          "artist_similarity": 0.0,
-          "score": 0.3633,
-          "duration_seconds": 225.025,
-          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
-        },
-        {
           "filename": "Bobby Helms - Jingle Bell Rock_256k.mp3",
           "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Bobby Helms - Jingle Bell Rock_256k.mp3",
           "title_similarity": 0.3265,
@@ -1013,6 +917,15 @@
           "score": 0.2987,
           "duration_seconds": 204.475,
           "sha256": "1c107c2202cdc651f38af38f9bac120e82e1e9d5747ece2a1e3dcc2e28b50d20"
+        },
+        {
+          "filename": "Tate McRae - Housewife (Official Video)_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Tate McRae - Housewife (Official Video)_256k.mp3",
+          "title_similarity": 0.25,
+          "artist_similarity": 0.0,
+          "score": 0.295,
+          "duration_seconds": 209.142,
+          "sha256": "5a58630bd6f35633edd277d26c5a92a4398569e2c1eb3cb90b7e006ce9a6f71f"
         }
       ],
       "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
@@ -1054,15 +967,6 @@
           "sha256": "5a58630bd6f35633edd277d26c5a92a4398569e2c1eb3cb90b7e006ce9a6f71f"
         },
         {
-          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "title_similarity": 0.283,
-          "artist_similarity": 0.0,
-          "score": 0.3221,
-          "duration_seconds": 225.025,
-          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
-        },
-        {
           "filename": "Jamie Miller - Babydoll (Lyrics)_256k.mp3",
           "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Jamie Miller - Babydoll (Lyrics)_256k.mp3",
           "title_similarity": 0.2154,
@@ -1070,6 +974,15 @@
           "score": 0.2666,
           "duration_seconds": 198.902,
           "sha256": "285096acbe49193f58c85c677073dd2b5c401e890d88a296cbfff710eac41138"
+        },
+        {
+          "filename": "Bobby Helms - Jingle Bell Rock_256k.mp3",
+          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Bobby Helms - Jingle Bell Rock_256k.mp3",
+          "title_similarity": 0.1538,
+          "artist_similarity": 0.0,
+          "score": 0.2162,
+          "duration_seconds": 130.287,
+          "sha256": "236499996aee6df715d899ebcf950ff324271276297de753d3ace7cdcfdb646c"
         }
       ],
       "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
@@ -1091,15 +1004,6 @@
           "score": 1.0,
           "duration_seconds": 209.142,
           "sha256": "5a58630bd6f35633edd277d26c5a92a4398569e2c1eb3cb90b7e006ce9a6f71f"
-        },
-        {
-          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "title_similarity": 0.1687,
-          "artist_similarity": 0.0,
-          "score": 0.2283,
-          "duration_seconds": 225.025,
-          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
         },
         {
           "filename": "Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
@@ -1132,7 +1036,7 @@
       "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
       "selected_file": "production/music_lyric_videos/audio/Tate McRae - Housewife (Official Video)_256k.mp3",
       "match_score": 1.0,
-      "match_margin": 0.7717
+      "match_margin": 0.8075
     },
     {
       "territory": "global",
@@ -1166,15 +1070,6 @@
           "score": 0.4478,
           "duration_seconds": 204.475,
           "sha256": "1c107c2202cdc651f38af38f9bac120e82e1e9d5747ece2a1e3dcc2e28b50d20"
-        },
-        {
-          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "title_similarity": 0.2,
-          "artist_similarity": 0.0,
-          "score": 0.254,
-          "duration_seconds": 225.025,
-          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
         }
       ],
       "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
@@ -1198,15 +1093,6 @@
           "sha256": "1c107c2202cdc651f38af38f9bac120e82e1e9d5747ece2a1e3dcc2e28b50d20"
         },
         {
-          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "title_similarity": 0.2299,
-          "artist_similarity": 0.0,
-          "score": 0.2785,
-          "duration_seconds": 225.025,
-          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
-        },
-        {
           "filename": "Jamie Miller - Babydoll (Lyrics)_256k.mp3",
           "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Jamie Miller - Babydoll (Lyrics)_256k.mp3",
           "title_similarity": 0.2174,
@@ -1219,7 +1105,7 @@
       "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
       "selected_file": "production/music_lyric_videos/audio/Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
       "match_score": 1.0,
-      "match_margin": 0.7215
+      "match_margin": 0.7317
     },
     {
       "territory": "global",
@@ -1235,271 +1121,97 @@
           "score": 1.0,
           "duration_seconds": 198.902,
           "sha256": "285096acbe49193f58c85c677073dd2b5c401e890d88a296cbfff710eac41138"
-        },
-        {
-          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "title_similarity": 0.0732,
-          "artist_similarity": 0.0,
-          "score": 0.15,
-          "duration_seconds": 225.025,
-          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
         }
       ],
       "status": "AUTO_MATCHED_HIGH_CONFIDENCE",
       "selected_file": "production/music_lyric_videos/audio/Jamie Miller - Babydoll (Lyrics)_256k.mp3",
       "match_score": 1.0,
-      "match_margin": 0.85
+      "match_margin": 1.0
     }
   ],
-  "missing": [],
-  "review_required": [
-    {
-      "territory": "global",
-      "rank": 2,
-      "title": "Flower In A Hurricane",
-      "artist": "Justice, Tame Impala, SZA & King Gizzard & The Lizard Wizard",
-      "candidates": [
-        {
-          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "title_similarity": 1.0,
-          "artist_similarity": 0.1111,
-          "score": 0.84,
-          "duration_seconds": 225.025,
-          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
-        },
-        {
-          "filename": "Tate McRae - Housewife (Official Video)_256k.mp3",
-          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Tate McRae - Housewife (Official Video)_256k.mp3",
-          "title_similarity": 0.3279,
-          "artist_similarity": 0.0,
-          "score": 0.3589,
-          "duration_seconds": 209.142,
-          "sha256": "5a58630bd6f35633edd277d26c5a92a4398569e2c1eb3cb90b7e006ce9a6f71f"
-        },
-        {
-          "filename": "BbY WOW – KAROL G, Judeline & Rusowsky _ Lyrics_256k.mp3",
-          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/BbY WOW – KAROL G, Judeline & Rusowsky _ Lyrics_256k.mp3",
-          "title_similarity": 0.303,
-          "artist_similarity": 0.0,
-          "score": 0.3385,
-          "duration_seconds": 226.0,
-          "sha256": "b5dc80057d5f8f2937f7e12ccd0e0d7df723ebd21656591df18b416ec047af55"
-        },
-        {
-          "filename": "Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
-          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Ariana Grande - Santa Tell Me (Lyrics)_256k.mp3",
-          "title_similarity": 0.3,
-          "artist_similarity": 0.0,
-          "score": 0.336,
-          "duration_seconds": 204.475,
-          "sha256": "1c107c2202cdc651f38af38f9bac120e82e1e9d5747ece2a1e3dcc2e28b50d20"
-        },
-        {
-          "filename": "Bobby Helms - Jingle Bell Rock_256k.mp3",
-          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Bobby Helms - Jingle Bell Rock_256k.mp3",
-          "title_similarity": 0.2963,
-          "artist_similarity": 0.0,
-          "score": 0.333,
-          "duration_seconds": 130.287,
-          "sha256": "236499996aee6df715d899ebcf950ff324271276297de753d3ace7cdcfdb646c"
-        }
-      ],
-      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
-      "match_margin": 0.4811
-    },
+  "missing": [
     {
       "territory": "philippines",
       "rank": 1,
       "title": "ako ang bagyo",
       "artist": "SHEAN",
-      "candidates": [
-        {
-          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "title_similarity": 0.1609,
-          "artist_similarity": 0.0,
-          "score": 0.222,
-          "duration_seconds": 225.025,
-          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
-        }
-      ],
-      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
-      "match_margin": 0.222
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 2,
       "title": "Na Para Bang",
       "artist": "Mariah Deborah",
-      "candidates": [
-        {
-          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "title_similarity": 0.2326,
-          "artist_similarity": 0.0,
-          "score": 0.2807,
-          "duration_seconds": 225.025,
-          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
-        }
-      ],
-      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
-      "match_margin": 0.2807
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 3,
       "title": "Baby 123",
       "artist": "RAPROJECT SIX & MADAM SAUCE",
-      "candidates": [
-        {
-          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "title_similarity": 0.0732,
-          "artist_similarity": 0.0,
-          "score": 0.15,
-          "duration_seconds": 225.025,
-          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
-        }
-      ],
-      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
-      "match_margin": 0.15
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 4,
       "title": "Stop The Wedding!",
       "artist": "Ashe",
-      "candidates": [
-        {
-          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "title_similarity": 0.3333,
-          "artist_similarity": 0.0,
-          "score": 0.3633,
-          "duration_seconds": 225.025,
-          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
-        }
-      ],
-      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
-      "match_margin": 0.3633
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 5,
       "title": "Closer",
       "artist": "GEHLEE",
-      "candidates": [
-        {
-          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "title_similarity": 0.125,
-          "artist_similarity": 0.0,
-          "score": 0.1925,
-          "duration_seconds": 225.025,
-          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
-        }
-      ],
-      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
-      "match_margin": 0.1925
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 6,
       "title": "Alabang",
       "artist": "RAPROJECT SIX",
-      "candidates": [
-        {
-          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "title_similarity": 0.1481,
-          "artist_similarity": 0.0,
-          "score": 0.2115,
-          "duration_seconds": 225.025,
-          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
-        }
-      ],
-      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
-      "match_margin": 0.2115
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 7,
       "title": "Summer Crush",
       "artist": "HELLMERRY",
-      "candidates": [
-        {
-          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "title_similarity": 0.1628,
-          "artist_similarity": 0.0,
-          "score": 0.2235,
-          "duration_seconds": 225.025,
-          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
-        }
-      ],
-      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
-      "match_margin": 0.2235
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 8,
       "title": "Buenos Dias",
       "artist": "Uncle Dags & Fern.",
-      "candidates": [
-        {
-          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "title_similarity": 0.1647,
-          "artist_similarity": 0.0,
-          "score": 0.2251,
-          "duration_seconds": 225.025,
-          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
-        }
-      ],
-      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
-      "match_margin": 0.2251
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 9,
       "title": "Mahal Magmahal",
       "artist": "Esremborak",
-      "candidates": [
-        {
-          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "title_similarity": 0.2045,
-          "artist_similarity": 0.0,
-          "score": 0.2577,
-          "duration_seconds": 225.025,
-          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
-        }
-      ],
-      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
-      "match_margin": 0.2577
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     },
     {
       "territory": "philippines",
       "rank": 10,
       "title": "Weng Weng",
       "artist": "Uncle Dags & Gaspari",
-      "candidates": [
-        {
-          "filename": "Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "path": "/home/runner/work/AION-Agent/AION-Agent/production/music_lyric_videos/audio/Justice - Flower In A Hurricane ft. Tame Impala, SZA, King Gizzard & the Liz_256k.mp3",
-          "title_similarity": 0.1446,
-          "artist_similarity": 0.0,
-          "score": 0.2086,
-          "duration_seconds": 225.025,
-          "sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
-        }
-      ],
-      "status": "CANDIDATE_MATCH_REQUIRES_OWNER_REVIEW",
-      "match_margin": 0.2086
+      "candidates": [],
+      "status": "NO_SUPPLIED_MP3_FILES_FOUND"
     }
   ],
+  "review_required": [],
   "errors": [],
   "network_search_performed": false,
   "download_performed": false,

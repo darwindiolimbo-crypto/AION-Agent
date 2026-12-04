@@ -66,7 +66,8 @@
         "status": "REPOSITORY_SHA256_VERIFIED_PENDING_DEVICE_FFPROBE"
       },
       "audio_source": "owner_supplied_repository",
-      "audio_sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f"
+      "audio_sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f",
+      "audio_duration_seconds": 225.025
     },
     {
       "territory": "global",
