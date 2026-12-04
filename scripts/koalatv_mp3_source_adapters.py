@@ -158,6 +158,45 @@ def main() -> int:
             report["entries"].append(row)
             continue
 
+        # Legacy Android paths are metadata, not files available to a
+        # GitHub-hosted runner. Resolve by exact basename inside the committed
+        # repository intake only; never pretend /storage/emulated/... exists
+        # on GitHub and never substitute a different song by fuzzy matching.
+        if isinstance(existing_value, str) and existing_value.startswith("/storage/emulated/"):
+            repo_candidate = (intake / Path(existing_value).name).resolve()
+            try:
+                repo_candidate.relative_to(intake)
+            except ValueError:
+                repo_candidate = None
+            if repo_candidate is not None and repo_candidate.is_file():
+                try:
+                    repo_metrics = inspect_mp3(repo_candidate)
+                except (ValueError, OSError, subprocess.SubprocessError, json.JSONDecodeError):
+                    repo_metrics = None
+                if repo_metrics and (not existing_hash or repo_metrics["sha256"] == existing_hash):
+                    entry["audio_file"] = repo_candidate.relative_to(ROOT).as_posix()
+                    entry["audio_sha256"] = repo_metrics["sha256"]
+                    entry["audio_duration_seconds"] = repo_metrics["duration_seconds"]
+                    entry["audio_source"] = "owner_supplied_repository"
+                    used_files.add(str(repo_candidate))
+                    row.update({
+                        "status": "DEVICE_PATH_RESOLVED_TO_EXACT_REPOSITORY_FILE",
+                        "selected_file": entry["audio_file"],
+                        "match_score": 1.0,
+                        "match_margin": 1.0,
+                    })
+                    report["verified"].append(row)
+                    report["entries"].append(row)
+                    continue
+            row.update({
+                "status": "PHONE_ONLY_MP3_NOT_PRESENT_IN_GITHUB_REPOSITORY",
+                "device_path": existing_value,
+                "expected_repository_path": (Path("production/music_lyric_videos/audio") / Path(existing_value).name).as_posix(),
+            })
+            report["missing"].append(row)
+            report["entries"].append(row)
+            continue
+
         # Trust an already recorded owner-supplied repository match only when
         # the exact file exists inside the intake directory and its current
         # bytes still match the manifest SHA-256. This prevents fuzzy matching
