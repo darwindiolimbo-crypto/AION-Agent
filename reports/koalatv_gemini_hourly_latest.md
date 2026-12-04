@@ -1,14 +1,14 @@
 # KoalaTV Gemini Hourly Supervisor
 
-- Checked: 2026-12-04T07:46:28.981397+00:00
+- Checked: 2026-12-04T07:47:20.623356+00:00
 - AI supervisor: Gemini/gemini-3.1-flash-lite
 - Overall status: blocked
-- Summary: Task #4 is stalled due to total absence of production assets (MP3s, lyrics, JPGs) for all 20 manifest entries and a previously failed/invalidated upload history from 2026-12-03. The weekly music lyric-video pipeline is entirely unverified and requires full re-production per owner directive.
+- Summary: Task #4 is completely blocked by the absence of all required media assets and technical QA evidence for the 20 scheduled entries. While previous upload receipts exist, they are marked as invalidated due to poor media quality; no valid, verified releases have been recorded for the current week.
 
 ## Findings
-- [critical] Asset Integrity: Manifest entries 1-20 report all audio, lyrics, SRT, background, and artwork files are missing (0 assets present). — Action: music_producer must locate valid direct-download full-length MP3s and document provenance/SHA-256 before any rendering begins.
-- [critical] Workflow: Previous uploads (ID: gji6faI8b3M, etc.) were marked invalid due to 'bad_media_quality'. No current render output exists. — Action: Strictly follow FFmpeg Termux rendering pipeline; ensure all assets pass QA gates before YouTube publisher attempts new uploads.
-- [high] Engineering/Automation: GitHub Issue #54 records that the `/task-run` command and automated targeted dispatch are not yet implemented in the codebase. — Action: aion_developer_repair must implement authenticated targeted dispatch as specified in the issue requirements before triggering production.
+- [critical] asset_integrity: All 20 manifest entries lack audio, lyrics, SRT, background, and artwork files. Entry rendering count is 0. — Action: Execute source acquisition for MP3s and Gemini Apps background generation following the 2026-12-04 policy.
+- [critical] release_integrity: 10 existing YouTube uploads were invalidated due to 'bad_media_quality'. No current valid releases verified. — Action: Do not re-upload invalidated content. Proceed with full-cycle production for each track sequentially, ensuring 4 independent hash-bound approvals are obtained per track before publishing.
+- [high] engineering: GitHub issue #54 notes that the requested /task-run command is not implemented and current worker logic removes task targeting. — Action: Implement targeted Task #4 dispatch endpoint on main; do not rely on generic queue processing.
 
 ## Automatic recovery attempts
 - No safe transient retry was justified.
@@ -76,13 +76,12 @@
 - entry 10 artwork_file missing
 
 ## Blockers
-- MISSING_ALL_PRODUCTION_ASSETS
-- MISSING_TARGETED_DISPATCH_IMPLEMENTATION
-- INVALIDATED_PRIOR_UPLOAD_HISTORY
+- BLOCKED_ASSET_INTAKE: All 20 entries missing mandatory media assets (MP3, Lyrics, LRC/SRT, Gemini JPG).
+- BLOCKED_QA_REVIEW: No technical QA or hash-bound approvals performed for any entry.
+- ENGINEERING_LIMITATION: Missing targeted dispatch implementation for Task #4.
 
 ## Next actions
-- Implement targeted Task #4 dispatch endpoint as per Issue #54 requirements.
-- music_chart_researcher to re-verify current active chart references.
-- music_producer to execute intake of 20 verified MP3 files with SHA-256 documentation.
-- aion_developer_repair to resolve the missing /task-run implementation.
-- Once assets are staged and verified, proceed with sequential rendering and independent hash-bound QA.
+- AION developer must implement the targeted Task #4 dispatch endpoint as specified in Issue #54.
+- Music producers must acquire verified full-track MP3s and record source provenance and SHA-256 for all 20 entries.
+- Execute scripts/aion_gemini_jpg_handoff.py to import unique Gemini Apps imagery.
+- Do not proceed with any upload until the technical QA and four-reviewer approval gate is passed.
