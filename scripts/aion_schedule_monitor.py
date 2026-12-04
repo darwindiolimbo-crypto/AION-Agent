@@ -356,12 +356,20 @@ def collect_workflow_runs(now_utc):
     try:
         query = urlencode({"per_page": 50, "created": f">={start}"})
         payload = github_get(f"actions/runs?{query}")
+        # Push-heavy repositories can fill the first page and hide scheduled
+        # runs. Fetch event=schedule separately so overdue checks have complete
+        # schedule evidence even when many commits triggered push workflows.
+        schedule_query = urlencode({"per_page": 100, "event": "schedule", "created": f">={start}"})
+        schedule_payload = github_get(f"actions/runs?{schedule_query}")
         active_workflows = {"aion-cloud-worker.yml", "weekly-music-render.yml", "weekly-music-department.yml", "aion-weekly-department-assignments.yml", "koalatv-hourly-supervisor.yml", "aion-ci.yml"}
-        runs = [
-            item for item in payload.get("workflow_runs", [])
-            if str(item.get("id")) != os.getenv("GITHUB_RUN_ID", "")
-            and str(item.get("path", "")).split("/")[-1] in active_workflows
-        ]
+        runs_by_id = {}
+        for item in payload.get("workflow_runs", []) + schedule_payload.get("workflow_runs", []):
+            if str(item.get("id")) == os.getenv("GITHUB_RUN_ID", ""):
+                continue
+            if str(item.get("path", "")).split("/")[-1] not in active_workflows:
+                continue
+            runs_by_id[str(item.get("id"))] = item
+        runs = list(runs_by_id.values())
         result = []
         failure_logs_collected = 0
         for item in runs:
