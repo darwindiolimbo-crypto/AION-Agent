@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import base64
 import hashlib
+import ipaddress
 import json
 import math
 import os
@@ -75,6 +76,15 @@ def local_provider_config() -> dict:
     if parsed.scheme not in {"http", "https"} or not parsed.hostname:
         raise ValueError("AION_ACE_STEP_URL must be the reachable self-hosted ACE-Step / OpenRouter endpoint.")
     hostname = parsed.hostname.casefold()
+    if parsed.scheme == "http":
+        is_private_endpoint = hostname in {"localhost"} or hostname.endswith(".local")
+        try:
+            address = ipaddress.ip_address(hostname)
+            is_private_endpoint = address.is_private or address.is_loopback
+        except ValueError:
+            pass
+        if not is_private_endpoint:
+            raise ValueError("Non-local ACE-Step endpoints must use HTTPS; plain HTTP is allowed only for loopback/private hosts.")
     blocked_hosts = ("acemusic.ai", "acestep.io")
     if any(hostname == host or hostname.endswith("." + host) for host in blocked_hosts):
         raise ValueError("Hosted ACE Music endpoints are blocked; use a self-hosted local ACE-Step 1.5 server.")
