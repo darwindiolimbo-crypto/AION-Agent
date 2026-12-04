@@ -15,6 +15,11 @@ on:
     paths:
       - "data/tasks.json"
       - "cloud_worker.py"
+      - "scripts/koalatv_production_audit.py"
+      - "scripts/music_lyric_video_pipeline.py"
+      - "scripts/koalatv_mp3_source_adapters.py"
+      - "scripts/aion_gemini_jpg_handoff.py"
+      - "scripts/publish_music_videos.py"
       - ".github/workflows/aion-cloud-worker.yml"
 
 permissions:
