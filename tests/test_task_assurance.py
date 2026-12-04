@@ -78,6 +78,9 @@ class TaskAssuranceTests(unittest.TestCase):
         self.assertFalse(task_in_active_scope(
             {"id": 5, "department": "youtube"}, scope
         ))
+        self.assertFalse(task_in_active_scope(
+            {"id": 4, "department": "weekly_music"}, {}
+        ))
 
     def test_awaiting_approval_is_not_dispatchable(self):
         self.assertFalse(task_is_dispatchable({"status":"awaiting_approval"}, datetime.now(timezone.utc)))
