@@ -24,6 +24,7 @@ def load_local_env():
     candidates = [
         Path(os.getenv("AION_PROVIDER_ENV_FILE", str(runtime_dir / "provider.env"))),
         root / ".env",
+        Path.home() / "aion-runtime" / "provider.env",
         Path.home() / ".config" / "aion" / "provider.env",
         Path.home() / ".aion" / "provider.env",
         Path("/home/runner/aion-runtime/provider.env"),
