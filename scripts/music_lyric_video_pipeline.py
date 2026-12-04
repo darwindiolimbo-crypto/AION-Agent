@@ -146,12 +146,15 @@ def validate_entry(entry, today=None, include_rights=True):
             if not ok:
                 errors.append(reason)
         else:
-            # Backward compatibility for manifests using separate evidence records.
-            for key, label in (("master", "master recording"), ("composition", "composition/lyrics"), ("lyrics", "licensed lyric-text source")):
-                ok, reason = _permission_ok(rights.get(key) if isinstance(rights, dict) else None,
-                                            label, today)
-                if not ok:
-                    errors.append(reason)
+            # Backward compatibility for older manifests, while exposing only
+            # one generic source-use diagnostic (never separate rights labels).
+            legacy_ok = all(
+                _permission_ok(rights.get(scope) if isinstance(rights, dict) else None,
+                               "source-use permission", today)[0]
+                for scope in required_scopes
+            )
+            if not legacy_ok:
+                errors.append("source-use permission: required usage permission evidence is not verified")
     try:
         safe_asset(entry.get("audio_file"), AUDIO_EXTS)
     except ValueError as exc:
