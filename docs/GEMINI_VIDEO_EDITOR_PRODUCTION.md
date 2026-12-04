@@ -81,7 +81,7 @@ Never create placeholder files or fictional asset paths. Never use the rejected 
 ## WeVideo adapter usage\n\nAfter confirming an authorized API account and configuring the secret in the runner environment (never in Git), AION can render a timeline with:\n\n```bash\nexport WEVIDEO_API_SECRET='(configure securely in runner environment)'\npython3 scripts/wevideo_renderer.py \\\n  --timeline-xml production/video_jobs/episode/timeline.xml \\\n  --resolution 1080p --fps 30 \\\n  --output-dir production/wevideo_exports/episode\n```\n\nThe adapter returns `RENDERED_UNVERIFIED`; technical QC and complete human playback/listening review are still mandatory.\n\n## Current verified implementation boundary
 
 - Gemini reasoning adapter exists in `modules/brain/router.py`.
-- KoalaTV music-video assets are Gemini-derived; FFmpeg renders locally in Termux. No ComfyUI or ACE-Step integration is used.
+- KoalaTV music-video assets are Gemini-derived; FFmpeg renders locally in Termux. No external media-generation backend is used.
 - FFmpeg render/assembly exists in the music and animation pipelines.
 - Clipchamp handoff package builder exists, but browser editing/export is not automated.
 - The WeVideo renderer adapter is implemented, but no WeVideo credentials, plan, account permission, or free quota are confirmed in this repository.
