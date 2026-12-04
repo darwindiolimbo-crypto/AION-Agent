@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Prepare verified chart-recording lyric videos for independent review.
+"""Prepare verified chart-recording lyric videos for independent review."""
 
-The standing owner directive covers only AION-generated original assets; chart
-recordings, lyrics and third-party materials remain ineligible.
+Queue preparation never grants upload authorization. The publisher revalidates
+recording, lyric, artwork and exact-file permissions from the weekly manifest.
 """
 from __future__ import annotations
 
@@ -66,8 +66,8 @@ def prepare(candidates_path=CANDIDATES, queue_path=QUEUE, report_path=REPORT):
         key = _key(candidate)
         if key in by_key:
             release = by_key[key]
-            # Refresh only the exact generated-original candidate fields and the
-            # standing owner directive; never rewrite an already-recorded upload.
+            # Refresh only exact chart-recording candidate fields; never rewrite an
+            # already-recorded upload or infer rights from queue metadata.
             if release.get("publisher_status") not in {"PUBLISHED", "UPLOADED"} and not release.get("video_id"):
                 prior_approval = release.get("agent_approval")
                 prior_authorized = release.get("release_authorized") is True
