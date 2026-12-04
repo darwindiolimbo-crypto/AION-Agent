@@ -374,8 +374,8 @@ def validate_manifest(data, today=None, include_rights=True):
                 )
                 if duplicate_index is not None:
                     message = (
-                        "background: duplicate GIF path or identical GIF bytes reused by multiple "
-                        "songs; every lyric video must have its own distinct song-specific animated background"
+                        "background: duplicate JPG path or identical JPG bytes reused by multiple "
+                        "songs; every lyric video must have its own distinct song-specific Gemini JPG"
                     )
                     result_item["errors"].append(message)
                     results[duplicate_index]["errors"].append(message)
