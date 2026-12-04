@@ -22,7 +22,7 @@ pkg install git python ffmpeg
 python -m pip install --upgrade pip
 ```
 
-Install the Python dependencies declared by the repository's existing requirements file if they are not already installed. Do not install or configure ComfyUI, ACE-Step, GPU drivers, a remote server or an online editor.
+Install the Python dependencies declared by the repository's existing requirements file if they are not already installed. Do not install or configure GPU drivers, a remote server or an online editor.
 
 ## Local rendering command
 
