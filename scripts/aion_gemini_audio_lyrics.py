@@ -52,7 +52,7 @@ def api_call(audio: Path, entry: dict, duration: float) -> tuple[dict, dict]:
         raise RuntimeError("GEMINI_API_KEY is not configured for this Termux session")
     if audio.stat().st_size > 19 * 1024 * 1024:
         raise RuntimeError("MP3 exceeds the safe inline-audio request limit; use Gemini Files API workflow instead")
-    model = os.getenv("AION_GEMINI_AUDIO_MODEL") or os.getenv("AION_GEMINI_MODEL") or "gemini-2.5-flash"
+    model = os.getenv("AION_GEMINI_AUDIO_MODEL") or os.getenv("AION_GEMINI_MODEL") or "gemini-3.5-flash-lite"
     prompt = f"""You are transcribing the actual supplied MP3 audio for a private lyric-video production workflow.
 Track: {entry.get('title')} — {entry.get('artist')}; chart rank {entry.get('rank')} ({entry.get('territory')}).
 Audio duration: {duration:.3f} seconds.
