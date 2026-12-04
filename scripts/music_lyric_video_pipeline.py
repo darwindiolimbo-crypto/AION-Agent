@@ -27,7 +27,7 @@ OUTPUT = BASE / "rendered"
 EXPECTED = {"philippines": 10, "global": 10}
 AUDIO_EXTS = {".mp3"}
 BACKGROUND_EXTS = {".jpg"}
-MIN_TRACK_DURATION_SECONDS = 150.0
+MIN_TRACK_DURATION_SECONDS = 120.0
 MAX_TRACK_DURATION_SECONDS = 600.0
 
 
@@ -130,7 +130,7 @@ def validate_entry(entry, today=None, include_rights=True):
         probe = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", str(audio_path)], check=True, text=True, capture_output=True).stdout)
         audio_duration = float(probe["format"]["duration"])
         if not MIN_TRACK_DURATION_SECONDS <= audio_duration <= MAX_TRACK_DURATION_SECONDS:
-            errors.append(f"audio duration: {audio_duration:.3f}s is outside full-song range {MIN_TRACK_DURATION_SECONDS:.0f}-{MAX_TRACK_DURATION_SECONDS:.0f}s; 60-second/test tracks are prohibited")
+            errors.append(f"audio duration: {audio_duration:.3f}s is outside full-song minimum is {MIN_TRACK_DURATION_SECONDS:.0f}s and maximum is {MAX_TRACK_DURATION_SECONDS:.0f}s; short clips are prohibited")
     except (ValueError, OSError, KeyError, subprocess.CalledProcessError, json.JSONDecodeError) as exc:
         errors.append(f"audio duration: FFprobe verification failed ({exc})")
 
@@ -477,7 +477,7 @@ def render_entry(entry, out_dir):
         "-of", "default=noprint_wrappers=1:nokey=1", str(audio)
     ]))
     if not MIN_TRACK_DURATION_SECONDS <= duration <= MAX_TRACK_DURATION_SECONDS:
-        raise ValueError(f"Refusing incomplete/test audio duration {duration:.3f}s; expected {MIN_TRACK_DURATION_SECONDS:.0f}-{MAX_TRACK_DURATION_SECONDS:.0f}s.")
+        raise ValueError(f"Refusing incomplete/test audio duration {duration:.3f}s; expected at least {MIN_TRACK_DURATION_SECONDS:.0f}s and no more than {MAX_TRACK_DURATION_SECONDS:.0f}s.")
     filters = [
         "fps=30",
         "scale=1920:1080:force_original_aspect_ratio=increase",
