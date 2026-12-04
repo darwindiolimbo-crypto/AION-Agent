@@ -154,6 +154,31 @@ def main() -> int:
             report["entries"].append(row)
             continue
 
+        # Trust an already recorded owner-supplied repository match only when
+        # the exact file exists inside the intake directory and its current
+        # bytes still match the manifest SHA-256. This prevents fuzzy matching
+        # from downgrading a previously hash-verified Global entry.
+        existing_value = entry.get("audio_file")
+        existing_hash = entry.get("audio_sha256")
+        if isinstance(existing_value, str) and existing_value.strip() and existing_hash:
+            existing_path = (ROOT / existing_value).resolve()
+            try:
+                existing_path.relative_to(intake)
+                existing_metrics = inspect_mp3(existing_path)
+            except (ValueError, OSError, subprocess.SubprocessError, json.JSONDecodeError):
+                existing_metrics = None
+            if existing_metrics and existing_metrics["sha256"] == existing_hash:
+                used_files.add(str(existing_path))
+                row.update({
+                    "status": "EXISTING_HASH_VERIFIED_MATCH",
+                    "selected_file": existing_value,
+                    "match_score": 1.0,
+                    "match_margin": 1.0,
+                })
+                report["verified"].append(row)
+                report["entries"].append(row)
+                continue
+
         candidates = []
         for path, inventory_item in usable_files:
             if str(path) in used_files:
