@@ -520,18 +520,8 @@
       "philippines_top10_editorial": "https://billboardphilippines.com/market/chart-beat/hellmerry-summer-crush-top-10-philippines-hot-100/"
     },
     "deduplication": {
-      "duplicate_removed": {
-        "territory": "philippines",
-        "rank": 4,
-        "artist": "Ashe",
-        "title": "Stop The Wedding!"
-      },
-      "replacement": {
-        "territory": "philippines",
-        "rank": 11,
-        "artist": "ADÉLA",
-        "title": "Ain't In LA"
-      },
+      "duplicate_removed": null,
+      "replacement": null,
       "distinct_entry_count": 20
     }
   }
