@@ -10,9 +10,13 @@ on:
         required: false
         default: "Koala animated adventure and Top 10 creative production insights"
       auto_upload:
-        description: "Set true to call youtube_connect.upload_video"
+        description: "Set true to upload to YouTube via youtube_connect.py"
         required: false
-        default: "false"
+        default: "true"
+      yt_privacy:
+        description: "YouTube privacy status: unlisted, private, or public"
+        required: false
+        default: "unlisted"
 
 permissions:
   contents: write
@@ -32,13 +36,17 @@ jobs:
       - name: Install runtime dependencies
         run: |
           pip install --upgrade pip
-          pip install google-genai edge-tts pillow
+          pip install google-genai edge-tts pillow google-api-python-client google-auth-oauthlib google-auth-httplib2
 
       - name: Run Actual AION Workflow
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           AION_TOPIC_PROMPT: ${{ github.event.inputs.topic_prompt }}
           AION_AUTO_UPLOAD: ${{ github.event.inputs.auto_upload }}
+          AION_YT_PRIVACY: ${{ github.event.inputs.yt_privacy }}
         run: python run_actual_workflow.py
 
       - name: Upload Produced Video Artifact
