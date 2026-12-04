@@ -19,6 +19,7 @@ from modules.departments.youtube_ops import (
     upload_video_file,
     verify_public_video,
     verify_upload_channel,
+    youtube_post_upload_status,
     _request,
 )
 from scripts.music_lyric_video_pipeline import MANIFEST, ROOT, validate_entry
@@ -258,11 +259,26 @@ def run(queue_path=DEFAULT_QUEUE, report_path=None):
                     "YouTube returned an upload ID but the requested channel visibility "
                     "could not be verified."
                 )
+            try:
+                youtube_state = youtube_post_upload_status(
+                    video_id, department="youtube_account_manager"
+                )
+            except Exception as status_exc:
+                youtube_state = {
+                    "video_id": video_id,
+                    "readback_status": "UNAVAILABLE",
+                    "readback_error": f"{type(status_exc).__name__}: {str(status_exc)[:500]}",
+                    "content_id_claim_status": "NOT_EXPOSED_BY_STANDARD_YOUTUBE_DATA_API",
+                    "claim_check_required_in_studio": True,
+                }
             event.update({
                 "status": "published" if privacy_status == "public" else "uploaded_" + privacy_status,
                 "thumbnail_status": "uploaded",
                 "thumbnail_receipt": thumbnail_receipt,
                 "visibility_verified": True,
+                "youtube_processing_readback": youtube_state,
+                "content_id_claim_status": "AWAITING_ACCOUNT_MANAGER_YOUTUBE_STUDIO_INSPECTION",
+                "content_id_claim_checked_at": None,
                 "public_url": f"https://www.youtube.com/watch?v={video_id}" if privacy_status == "public" else None,
                 "verified_at": utc_now(),
             })
