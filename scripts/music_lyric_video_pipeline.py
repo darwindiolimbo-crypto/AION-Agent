@@ -42,45 +42,6 @@ def safe_asset(value: str, extensions: set[str]) -> Path:
     return path
 
 
-def _permission_ok(permission, label, today):
-    """Require track-specific, hash-bound grants for every operation we perform."""
-    if not isinstance(permission, dict):
-        return False, f"{label}: written permission record missing"
-    status = str(permission.get("status", "")).upper()
-    if status not in {"CLEARED", "PUBLIC_DOMAIN_VERIFIED"}:
-        return False, f"{label}: status must be CLEARED or PUBLIC_DOMAIN_VERIFIED (found {status or 'missing'})"
-    for field in ("rights_holder", "license_reference", "territory", "term_start", "term_end", "evidence_file"):
-        if not str(permission.get(field, "")).strip():
-            return False, f"{label}: {field} missing"
-    if permission.get("derivative_edits") is not True:
-        return False, f"{label}: derivative-edit permission not confirmed"
-    for field in ("download_authorized", "reproduction_authorized", "youtube_sync", "monetization"):
-        if permission.get(field) is not True:
-            return False, f"{label}: explicit {field} permission is required"
-    try:
-        if date.fromisoformat(permission["term_start"]) > today:
-            return False, f"{label}: permission term has not started"
-        if date.fromisoformat(permission["term_end"]) < today:
-            return False, f"{label}: permission term expired"
-    except ValueError:
-        return False, f"{label}: term_start and term_end must be YYYY-MM-DD"
-    territory = str(permission.get("territory", "")).strip().casefold()
-    if territory not in {"global", "worldwide", "world-wide", "philippines"}:
-        return False, f"{label}: permission territory does not cover the release"
-    try:
-        evidence_path = safe_asset(permission.get("evidence_file"), {".pdf", ".txt", ".md", ".eml"})
-    except ValueError as exc:
-        return False, f"{label}: {exc}"
-    evidence_hash = str(permission.get("evidence_sha256", "")).lower()
-    if not re.fullmatch(r"[0-9a-f]{64}", evidence_hash):
-        return False, f"{label}: evidence_sha256 missing or invalid"
-    if evidence_hash != _sha256(evidence_path):
-        return False, f"{label}: permission evidence SHA-256 mismatch"
-    if not evidence_path.read_bytes().strip():
-        return False, f"{label}: permission evidence file is empty"
-    return True, ""
-
-
 def validate_entry(entry, today=None, include_rights=True):
     today = today or date.today()
     errors = []
