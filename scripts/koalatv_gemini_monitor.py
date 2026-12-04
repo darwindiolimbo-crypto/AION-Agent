@@ -80,40 +80,123 @@ def model_audit(prompt):
     return audit, provider
 
 def collect_production_evidence():
-    """Deterministically inspect real media files and persisted upload receipts."""
+    """Inspect the renderer's real output path and the upload ledger's event schema."""
     manifest_path = ROOT / "production" / "music_lyric_videos" / "weekly_manifest.json"
     manifest = read_json(manifest_path, {})
     entries = manifest.get("entries", []) if isinstance(manifest, dict) else []
     checked, missing = [], []
+    asset_fields = (
+        "audio_file", "lyrics_file", "srt_file",
+        "background_file", "artwork_file",
+    )
     for index, entry in enumerate(entries, 1):
         row = {"index": index, "artist": entry.get("artist"), "title": entry.get("title")}
-        for field in ("audio_file", "lyrics_file", "background_file"):
+        for field in asset_fields:
             raw = entry.get(field)
-            path = (ROOT / raw).resolve() if isinstance(raw, str) and raw.strip() else None
-            exists = bool(path and ROOT.resolve() in path.parents and path.is_file() and path.stat().st_size > 0)
+            asset_path = (ROOT / raw).resolve() if isinstance(raw, str) and raw.strip() else None
+            exists = bool(
+                asset_path
+                and ROOT.resolve() in asset_path.parents
+                and asset_path.is_file()
+                and asset_path.stat().st_size > 0
+            )
             row[field + "_present"] = exists
             if not exists:
                 missing.append(f"entry {index} {field} missing")
         checked.append(row)
-    render_root = ROOT / "production" / "music_lyric_videos" / "rendered"
-    mp4_files = sorted(str(p.relative_to(ROOT)) for p in render_root.rglob("*.mp4") if p.is_file() and p.stat().st_size > 0) if render_root.exists() else []
+
+    # This is the exact OUTPUT directory used by scripts/koalatv_offline_top10.py.
+    render_root = ROOT / "production" / "music_lyric_videos" / "rendered_offline_top10"
+    mp4_files = sorted(
+        str(path.relative_to(ROOT))
+        for path in render_root.rglob("*.mp4")
+        if path.is_file() and path.stat().st_size > 0
+    ) if render_root.exists() else []
+
     ledger = read_json(ROOT / "production" / "music_lyric_videos" / "upload_ledger.json", {})
-    receipt_rows = []
-    records = ledger.get("entries", {}) if isinstance(ledger, dict) else {}
-    if isinstance(records, dict):
-        for key, value in records.items():
-            if isinstance(value, dict):
-                video_id = value.get("video_id") or value.get("youtube_video_id")
-                url = value.get("url") or value.get("youtube_url")
-                uploaded_at = value.get("uploaded_at") or value.get("published_at")
-                if video_id and url and uploaded_at:
-                    receipt_rows.append({"key": key, "video_id": video_id, "url": url, "uploaded_at": uploaded_at})
+    events = ledger.get("events", []) if isinstance(ledger, dict) else []
+    if not isinstance(events, list):
+        events = []
+    receipt_rows, valid_release_receipts = [], []
+    invalidated_receipts, uncertain_uploads = [], []
+    for index, event in enumerate(events, 1):
+        if not isinstance(event, dict):
+            continue
+        status = str(event.get("status", "")).casefold()
+        release_validity = str(event.get("release_validity", "")).upper()
+        api_receipt = event.get("upload_receipt")
+        api_receipt = api_receipt if isinstance(api_receipt, dict) else {}
+        video_id = event.get("video_id") or api_receipt.get("id")
+        public_url = event.get("public_url")
+        uploaded_at = event.get("uploaded_at")
+        api_receipt_matches = bool(
+            video_id and api_receipt.get("id") and str(api_receipt.get("id")) == str(video_id)
+        )
+        visibility_verified = event.get("visibility_verified") is True and bool(public_url)
+        if api_receipt_matches:
+            row = {
+                "event_index": index,
+                "territory": event.get("territory"),
+                "rank": event.get("rank"),
+                "status": event.get("status"),
+                "release_validity": event.get("release_validity"),
+                "video_id": video_id,
+                "public_url": public_url,
+                "uploaded_at": uploaded_at,
+                "api_receipt_matches_video_id": True,
+                "visibility_verified": visibility_verified,
+            }
+            receipt_rows.append(row)
+            is_invalidated = status.startswith("invalidated") or release_validity == "INVALID"
+            if is_invalidated:
+                invalidated_receipts.append(row)
+            elif (
+                visibility_verified
+                and uploaded_at
+                and status != "upload_uncertain"
+            ):
+                valid_release_receipts.append(row)
+        elif status == "upload_uncertain":
+            uncertain_uploads.append({
+                "event_index": index,
+                "territory": event.get("territory"),
+                "rank": event.get("rank"),
+                "status": event.get("status"),
+                "error": event.get("error"),
+                "video_id": video_id,
+            })
+
+    assets_complete = bool(checked) and not missing
+    renders_complete = bool(checked) and len(mp4_files) >= len(checked)
     return {
-        "manifest_entries": len(entries), "entries": checked, "missing_media": missing,
-        "rendered_mp4_count": len(mp4_files), "rendered_mp4_files": mp4_files[:100],
-        "upload_receipt_count": len(receipt_rows), "upload_receipts": receipt_rows[:100],
-        "status": "production_evidence_present" if checked and not missing and mp4_files else "production_incomplete",
-        "note": "File presence and ledger fields are evidence snapshots, not independent YouTube API verification. Upload success requires genuine API receipts and public-video verification."
+        "manifest_entries": len(entries),
+        "entries": checked,
+        "missing_media": missing,
+        "source_asset_package_complete": assets_complete,
+        "render_root": str(render_root.relative_to(ROOT)),
+        "rendered_mp4_count": len(mp4_files),
+        "rendered_mp4_files": mp4_files[:100],
+        "rendered_count_at_least_manifest_count": renders_complete,
+        "upload_ledger_schema": "events" if isinstance(ledger, dict) and isinstance(ledger.get("events"), list) else "unrecognized",
+        "upload_event_count": len(events),
+        "upload_receipt_count": len(receipt_rows),
+        "valid_release_receipt_count": len(valid_release_receipts),
+        "invalidated_upload_receipt_count": len(invalidated_receipts),
+        "upload_uncertain_count": len(uncertain_uploads),
+        "upload_receipts": receipt_rows[:100],
+        "valid_release_receipts": valid_release_receipts[:100],
+        "invalidated_upload_receipts": invalidated_receipts[:100],
+        "upload_uncertain_events": uncertain_uploads[:100],
+        "status": (
+            "production_evidence_present"
+            if assets_complete and renders_complete
+            else "production_incomplete"
+        ),
+        "note": (
+            "Historical YouTube API receipts, release validity, and public read-back are reported separately. "
+            "An invalidated upload is not a valid release; upload_uncertain is not treated as a receipt. "
+            "File-presence checks do not replace independent QA, hash-bound approvals or YouTube public read-back."
+        ),
     }
 
 
@@ -263,7 +346,11 @@ You may place in retry_run_ids ONLY IDs in the supplied workflow runs whose conc
         f"- Status: {production_evidence.get('status')}",
         f"- Manifest entries inspected: {production_evidence.get('manifest_entries')}",
         f"- Non-empty rendered MP4 files: {production_evidence.get('rendered_mp4_count')}",
-        f"- Receipt-shaped ledger records: {production_evidence.get('upload_receipt_count')}",
+        f"- Upload ledger schema: {production_evidence.get('upload_ledger_schema')}",
+        f"- Historical API receipts: {production_evidence.get('upload_receipt_count')}",
+        f"- Valid release receipts: {production_evidence.get('valid_release_receipt_count')}",
+        f"- Invalidated uploads with API receipts: {production_evidence.get('invalidated_upload_receipt_count')}",
+        f"- Upload-uncertain events without API receipts: {production_evidence.get('upload_uncertain_count')}",
         f"- Missing media fields: {len(production_evidence.get('missing_media', []))}"]
     lines += [f"- {x}" for x in production_evidence.get("missing_media", [])[:50]]
     lines += ["", "## Blockers"]
