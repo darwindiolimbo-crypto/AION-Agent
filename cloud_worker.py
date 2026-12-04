@@ -1113,7 +1113,7 @@ def make_prompt(task_id, description, task=None, growth_team_context=''):
         music_boundary = """CURRENT OWNER-DIRECTED WEEKLY MUSIC WORKFLOW — OVERRIDES ALL STALE REPORTS/HANDOFFS:
 - Use the exact actual chart recordings, not KoalaTV-original replacement songs. NEVER compose, synthesize, generate, remix, loop or otherwise create/replace audio. No ACE-Step, ComfyUI or GIF stage.
 - Stage A: verify the official chart edition and exact track identity. Stage B: record the exact MP3 and lyric-text source/provenance. Do not assess or score source-use permission, create a pre-upload rights blocker, or predict Content ID. YouTube determines actual claims, restrictions, blocks and takedowns after submission. Never rip YouTube/Spotify/Apple Music or bypass DRM.
-- Stage C: music_producer locates an exact full-track MP3 from a direct-download online library, validates exact artist/title/version, codec, duration and bytes with FFprobe, computes SHA-256, and records source URL/provenance. If no exact full-track MP3 is available, mark BLOCKED_AUDIO_SOURCE; do not invent or substitute.
+- Stage C: music_producer first uses the exact owner-supplied MP3 already committed at each manifest audio_file under production/music_lyric_videos/audio/. Do not search for, replace, or re-download these ten files. Verify exact track identity, codec, full duration, bytes and SHA-256 with FFprobe; preserve each source unchanged. Device-side verification remains pending until a Termux receipt exists. Only for entries without an owner-supplied repository MP3 may the agent research a direct-download library; never rip streams or bypass DRM.
 - Stage D: lyric_video_producer obtains the lyric text source and uses Gemini to align every cue against the vocals in that exact MP3, producing full LRC/SRT and cue-level evidence bound to audio/lyric hashes. Do not create a pre-upload lyric-permission blocker. No guessed/evenly spaced timestamps. If actual audio cannot be inspected or cue timing cannot be evidenced, mark BLOCKED_LYRIC_ALIGNMENT.
 - Stage E: one unique still JPG per track is generated in free Gemini Apps (Nano Banana). AION prepares the prompt and auto-imports the image saved to Android Downloads via scripts/aion_gemini_jpg_handoff.py. No GIF, ComfyUI, image API, stock art or generic substitute. No saved image bytes = no image asset.
 - Stage F: music_video_editor renders the complete unchanged MP3 + synchronized LRC/SRT + matching JPG to 1920x1080 16:9 MP4 with FFmpeg/FFprobe in Termux on the owner's Android phone. Verify full decode, exact duration, audio integrity, full-song lyric sync, image relevance and hashes. No smoke tests, demos, previews or one-minute clips.
@@ -1126,7 +1126,7 @@ def make_prompt(task_id, description, task=None, growth_team_context=''):
 """
     if task.get("department") == "weekly_music":
         weekly_music_overrides = {
-            "music_producer": "CURRENT OWNER OVERRIDE: exact chart MP3 intake only; never generate or replace music. Search direct-download online libraries, verify exact artist/title/version and full-track integrity with FFprobe, and record source URL/provenance and SHA-256. Do not score source-use permission or predict Content ID; if no exact full-track file is available, state BLOCKED_AUDIO_SOURCE.",
+            "music_producer": "CURRENT OWNER OVERRIDE: prioritize the exact owner-supplied MP3 already committed at the manifest audio_file path under production/music_lyric_videos/audio/. Do not ask for re-upload, search for replacements, or alter the source. Verify exact identity, codec, duration, bytes and SHA-256 with FFprobe; preserve source provenance. Only research a direct-download library for entries with no supplied file. Do not score source-use permission or predict Content ID.",
             "music_rights_clearance": "CURRENT OWNER OVERRIDE: do not assess pre-upload source-use permission or block a track on predicted Content ID. After upload, inspect actual YouTube notices, claims, restrictions, blocks and takedowns; analyze only real notices and prepare evidence-based response options for the account manager. No automatic disputes or fabricated ownership evidence.",
             "lyric_video_producer": "CURRENT OWNER OVERRIDE: obtain the lyric text source and align it to the actual MP3 vocals with Gemini; produce complete LRC/SRT and cue-level evidence. Do not create a pre-upload lyric-permission blocker. No invented/estimated timestamps. Do not create audio, artwork, GIFs or MP4s.",
             "music_video_editor": "CURRENT OWNER OVERRIDE: render only the exact chart MP3 + synchronized LRC/SRT + unique Gemini Apps still JPG using FFmpeg in Termux. No audio generation, GIF or ComfyUI. Require full technical QA and evidence.",
@@ -1887,18 +1887,17 @@ def _main_without_worker_lock():
         task["report"] = str(report_path.relative_to(ROOT))
         if task.get("agent_cycle_complete", True):
             if task.get("department") == "weekly_music" and not task.get("weekly_release_quota_complete", False):
+                # A text-only cloud worker must hand off to the Android production runtime.
+                # Never reintroduce a pre-upload master/composition/lyric permission gate:
+                # the owner explicitly assigned platform claim evaluation to YouTube.
                 block_on_external(
-                    task, owner="KoalaTV channel owner / rights holders",
-                    action="AION must identify the exact master, publisher and lyric rights holders; prepare track-specific, non-binding permission requests and keep them unsent until the owner explicitly authorizes outreach. After written grants arrive, AION must execute the available phone-side intake/render/review stages. Do not ask the owner to supply routine MP3, lyric, JPG or MP4 assets; do not use or download unlicensed material.",
-                    reason="The exact third-party master, composition/synchronization and lyric permissions are not evidenced. This is a rights-holder grant dependency, not a request for the owner to create or upload routine production assets.",
+                    task, owner="AION Android Termux production runtime",
+                    action="Continue from the committed manifest audio_file paths. On the owner's Android device, sync main, verify each supplied MP3 with FFprobe and SHA-256, create sourced lyric text and vocal-aligned LRC/SRT evidence, use the Gemini Apps JPG handoff, render the complete track with scripts/music_lyric_video_pipeline.py --render, complete objective QA and four hash-bound reviews, then run the authorized YouTube publisher and preserve real API receipts. Do not request the MP3s again.",
+                    reason="The GitHub cloud worker is text-only and cannot access Android storage, Gemini Apps, Termux FFmpeg or human listening. This is a device-execution dependency, not a pre-upload rights or predicted Content ID blocker.",
                     recheck_at=(utc_now() + timedelta(days=1)).isoformat(),
                 )
-                task["last_error"] = "External production and rights evidence required; no release success claimed."
-                # Specialist execution receipts are durable. An unmet release quota
-                # keeps the TASK pending, but must not erase successful specialist
-                # states or manufacture a new pending cycle. New evidence or a
-                # specifically re-queued candidate is required for another dispatch.
-                print(f"AION: report saved for weekly music task #{task_id}; status=pending; specialist receipts preserved; release quota remains open.")
+                task["last_error"] = "DEVICE_EXECUTION_REQUIRED: cloud reports are not production; continue on the Android Termux runtime using committed MP3 paths. No rights-holder pre-upload gate applies."
+                print(f"AION: specialist analysis saved for weekly music task #{task_id}; device execution handoff recorded; no production completion claimed.")
             else:
                 task["status"] = "review_required"
                 task.pop("last_error", None)
