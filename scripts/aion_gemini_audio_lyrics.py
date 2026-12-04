@@ -112,12 +112,30 @@ def timestamp_srt(seconds: float) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--territory", choices=("global", "philippines"), default="global")
-    parser.add_argument("--rank", type=int, required=True)
+    parser.add_argument("--rank", type=int)
+    parser.add_argument("--next", action="store_true", help="Select the next ranked entry missing verified Gemini lyric assets")
     args = parser.parse_args()
+    if bool(args.rank) == bool(args.next):
+        raise SystemExit("Choose exactly one of --rank N or --next")
     data = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    entry = next((e for e in data.get("entries", []) if e.get("territory") == args.territory and e.get("rank") == args.rank), None)
+    if args.next:
+        candidates = sorted(
+            (e for e in data.get("entries", []) if e.get("territory") == args.territory),
+            key=lambda e: int(e.get("rank", 9999))
+        )
+        entry = next((e for e in candidates if not (
+            e.get("lyrics_file") and e.get("srt_file")
+            and isinstance(e.get("lyric_alignment"), dict)
+            and e["lyric_alignment"].get("status") == "VERIFIED"
+            and e["lyric_alignment"].get("method") == "gemini_audio_alignment"
+        )), None)
+        if entry is None:
+            print(json.dumps({"status": "ALL_TRACKS_HAVE_GEMINI_LYRIC_PACKAGES", "territory": args.territory}))
+            return 0
+    else:
+        entry = next((e for e in data.get("entries", []) if e.get("territory") == args.territory and e.get("rank") == args.rank), None)
     if not entry:
-        raise SystemExit(f"Manifest entry not found: {args.territory} rank {args.rank}")
+        raise SystemExit(f"Manifest entry not found: {args.territory} rank {args.rank if args.rank else 'next'}")
     audio_value = str(entry.get("audio_file") or "")
     audio = (ROOT / audio_value).resolve()
     allowed = (BASE / "audio").resolve()
