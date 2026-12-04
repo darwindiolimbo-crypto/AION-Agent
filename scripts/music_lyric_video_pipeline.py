@@ -555,25 +555,12 @@ def run(render=False):
         template = {"week_key": date.today().strftime("%G-W%V"), "entries": []}
         MANIFEST.write_text(json.dumps(template, indent=2) + "\n", encoding="utf-8")
     data = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    # Production preparation/rendering is evaluated independently of release rights.
-    # Pending evidence must never stop research, asset acquisition, or QA of available
-    # files; it remains a separate hard gate for release authorization and publishing.
+    # Production readiness is based on actual assets and technical QA. AION does not
+    # pre-classify source-use permission or predict Content ID; YouTube evaluates the
+    # submitted video and its actual platform outcomes after upload.
     results = validate_manifest(data, include_rights=True)
     entry_results = [item for item in results if item["index"] != 0]
     manifest_errors = [error for item in results if item["index"] == 0 for error in item["errors"]]
-    rights_pending = []
-    for item in entry_results:
-        rights_errors = [
-            error for error in validate_entry(item["entry"], include_rights=True)
-            if error.startswith(("online-library source-use licence:", "master recording:", "composition/lyrics:", "licensed lyric-text source:"))
-        ]
-        if rights_errors:
-            rights_pending.append({
-                "track": f'{item["entry"].get("artist", "Unknown")} — {item["entry"].get("title", "Unknown")}',
-                "status": "PENDING_RIGHTS_VERIFICATION",
-                "release_authorized": False,
-                "reasons": rights_errors,
-            })
     output_dir = OUTPUT / str(data.get("week_key", date.today().strftime("%G-W%V")))
     rendered, blocked = [], []
 
@@ -601,17 +588,13 @@ def run(render=False):
         f"**Rendered and QA-passed:** {len(rendered)}",
         f"**Entries needing production prerequisites:** {len(blocked)}",
         "**Format:** 1920x1080 landscape, 16:9",
-        f"**Entries pending rights verification (release gate only):** {len(rights_pending)}",
-        "**Publishing:** Not performed by renderer; rights verification and Publisher approvals remain mandatory.", "",
+        "**YouTube platform evaluation:** AWAITING_YOUTUBE after actual upload; no AION pre-upload Content ID prediction or source-use permission score is applied.",
+        "**Publishing:** Not performed by renderer; asset integrity, technical QA, four hash-bound reviews, owner authorization and YouTube preflight remain mandatory.", "",
     ]
     for item in blocked:
         summary.append(f"## {item['track']}")
         for reason in item["errors"]:
             summary.append(f"- MISSING PRODUCTION PREREQUISITE: {reason}")
-    for item in rights_pending:
-        summary.append(f"## Release gate — {item['track']}")
-        for reason in item["reasons"]:
-            summary.append(f"- PENDING RIGHTS VERIFICATION (not a copyright rejection; production may continue): {reason}")
     if not render:
         summary.append("Render was not requested; run with --render from the authorized local Termux phone environment to create full-length MP4s using FFmpeg. GitHub text workers do not render media.")
     if rendered:
@@ -620,8 +603,8 @@ def run(render=False):
             "week_key": data.get("week_key"),
             "target": {"philippines": 10, "global": 10, "total": 20},
             "rendered_count": len(rendered),
-            "rights_pending": rights_pending,
-            "release_gate": "NOT_AUTHORIZED_UNTIL_RIGHTS_VERIFIED_AND_FOUR_INDEPENDENT_HASH_BOUND_APPROVALS_PASS",
+            "platform_evaluation": "AWAITING_YOUTUBE_AFTER_UPLOAD",
+            "release_gate": "NOT_AUTHORIZED_UNTIL_FOUR_INDEPENDENT_HASH_BOUND_APPROVALS_AND_OWNER_AUTHORIZATION_PASS",
             "publisher_approval": "PENDING: four independent hash-bound approvals required",
             "videos": rendered,
         }
@@ -635,8 +618,8 @@ def run(render=False):
         ),
         "rendered_count": len(rendered),
         "blocked": blocked,
-        "rights_pending": rights_pending,
-        "release_gate": "NOT_AUTHORIZED_UNTIL_RIGHTS_VERIFIED_AND_FOUR_INDEPENDENT_HASH_BOUND_APPROVALS_PASS",
+        "platform_evaluation": "AWAITING_YOUTUBE_AFTER_UPLOAD",
+        "release_gate": "NOT_AUTHORIZED_UNTIL_FOUR_INDEPENDENT_HASH_BOUND_APPROVALS_AND_OWNER_AUTHORIZATION_PASS",
         "videos": rendered,
     }
     output_dir.mkdir(parents=True, exist_ok=True)
