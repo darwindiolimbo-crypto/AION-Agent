@@ -52,7 +52,7 @@ class AgentBus:
             return False, f"Script too long ({words} words; target {target_min_words}-{target_max_words})."
 
         # Check for repetitive scene headlines
-        headlines = [re.sub(r"\\W+", "", s.headline.lower()) for s in plan.scenes]
+        headlines = [re.sub(r"\W+", "", s.headline.lower()) for s in plan.scenes]
         if len(headlines) != len(set(headlines)):
             return False, "Duplicate scene headlines detected; vary visual beats."
 
