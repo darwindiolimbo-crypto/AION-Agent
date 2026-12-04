@@ -130,8 +130,22 @@ class MusicPublisherTests(unittest.TestCase):
                 path = root / key
                 path.write_bytes(b"asset")
                 paths[key] = path
-            record = {"schema_version": 2, "status": "approved"}
-            with self.assertRaisesRegex(ValueError, "asset_sha256"):
+            asset_hashes = {key: file_digest(path) for key, path in paths.items()}
+            thumbnail_brief = "Reviewed song-specific thumbnail."
+            metadata_hash = metadata_digest(
+                "Title", "Description", "10", [],
+                thumbnail_sha256=asset_hashes["thumbnail"],
+                thumbnail_brief=thumbnail_brief,
+            )
+            record = {
+                "schema_version": 2,
+                "status": "approved",
+                "asset_sha256": asset_hashes,
+                "metadata_sha256": metadata_hash,
+                "thumbnail_brief": thumbnail_brief,
+                "approvals": {},
+            }
+            with self.assertRaisesRegex(ValueError, "Missing independent approvals"):
                 validate_music_release_approval(
                     record, paths, "Title", "Description", "10", []
                 )
