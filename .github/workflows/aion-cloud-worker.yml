@@ -90,7 +90,8 @@ jobs:
             reports/
             data/tasks.json
             assets/memory/episodes.jsonl
-            production/music_lyric_videos/rights_outreach_queue.json\n            production/music_lyric_videos/LATEST_PRODUCTION_AUDIT.json
+            production/music_lyric_videos/rights_outreach_queue.json
+            production/music_lyric_videos/LATEST_PRODUCTION_AUDIT.json
             production/koalatv/story_bank.json
             production/koalatv/story_history.json
             promotion/seed_prospects.json
