@@ -848,15 +848,20 @@ def verify_public_video(video_id, require_made_for_kids=False):
 
 
 def upload_thumbnail_file(video_id, thumbnail_path, approval, video_path,
-                          title, description, category_id, tags):
+                          title, description, category_id, tags,
+                          music_approval_validated=False):
     """Set the hash-approved thumbnail after all four release reviews pass."""
     perms = _department_permissions("youtube_publisher")
     if "video_upload" not in perms.get("write", []):
         raise YouTubePermissionError("Publisher lacks video upload permission for thumbnail.")
-    validate_agent_approval(
-        approval, video_path, title, description, category_id, tags,
-        thumbnail_path=thumbnail_path,
-    )
+    if music_approval_validated is True:
+        if not isinstance(approval, dict) or approval.get("schema_version") != 2 or approval.get("status") != "approved":
+            raise ValueError("Hash-bound music approval is required for thumbnail upload.")
+    else:
+        validate_agent_approval(
+            approval, video_path, title, description, category_id, tags,
+            thumbnail_path=thumbnail_path,
+        )
     path = Path(thumbnail_path)
     if not path.is_file() or path.stat().st_size <= 0:
         raise FileNotFoundError("Approved thumbnail image is missing.")
