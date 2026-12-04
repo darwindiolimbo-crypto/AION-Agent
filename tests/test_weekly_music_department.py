@@ -73,7 +73,7 @@ class WeeklyMusicDepartmentTests(unittest.TestCase):
         self.assertIn("one unique", producer)
         self.assertNotIn("Microsoft Clipchamp", producer)
         self.assertNotIn("Clipchamp free online editor", producer)
-        self.assertIn("20 distinct lyric videos", workflow)
+        self.assertIn("20 distinct original vocal lyric videos", workflow)
         self.assertIn("deduplicate", workflow.lower())
         self.assertIn("prompt_provider=gemini", workflow)
         self.assertIn("synchronization to the vocal performance", queue.lower())
