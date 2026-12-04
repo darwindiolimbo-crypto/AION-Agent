@@ -738,9 +738,9 @@
     "started_at": "2026-12-04T05:51:24.958882Z",
     "processed_at": "2026-12-04T05:57:18.428435Z",
     "external_blocker": {
-      "owner": "recording labels, master owners, music publishers and lyric rights holders",
-      "action": "AION must identify official rights-holder contact routes and prepare one track-specific, non-binding permission request per rights scope. Keep requests unsent until the channel owner explicitly authorizes outreach. Do not ask the owner to supply routine MP3, lyric, JPG or MP4 assets. Do not download, reproduce, synchronize or publish any chart recording or lyrics until written rights grants are independently verified. Once cleared inputs exist, execute the phone-side intake, vocal alignment, Gemini Apps JPG handoff, FFmpeg render, QA, reviews and upload pipeline.",
-      "reason": "The latest deterministic audit is authoritative for production. Master, composition/synchronization and lyric rights remain uncleared; authorized MP3, licensed vocal-aligned LRC/SRT, Gemini Apps JPG, full MP4 QA, four independent hash-bound reviews and YouTube upload/read-back receipts are not present. The official chart manifest has been corrected to exactly ranks 1–10 in both territories. Agent RESPONDED statuses are text receipts, not deliverables.",
+      "owner": "AION phone-side runtime (Android Termux + Gemini Apps handoff)",
+      "action": "Restore a connected phone-side execution worker with access to Android Downloads, Gemini Apps and Termux/FFmpeg so AION can complete exact MP3 intake, JPG import, full rendering and QA. Do not ask the owner to manually register routine assets. No pre-upload source-use permission or Content ID prediction gate.",
+      "reason": "The GitHub Actions cloud worker is text-only: it cannot download media binaries, access Android Downloads or Gemini Apps, run Termux/FFmpeg, or perform human listening. The latest source discovery found 11 archive candidates but downloaded 0 and did not establish an exact full-track file for any entry. All 20 entries still lack verified MP3 bytes, timed LRC/SRT, Gemini JPG, rendered MP4, independent reviews and YouTube receipts. This is an execution/asset-availability blocker, not a rights or Content ID decision.",
       "recheck_at": "2026-12-05T05:57:18.428594+00:00",
       "recheck_requested": false,
       "set_at": "2026-12-04T06:10:52+00:00"
