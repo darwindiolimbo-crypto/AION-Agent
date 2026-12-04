@@ -222,7 +222,7 @@ def run(territory: str, week: str | None = None) -> int:
     candidates = []
     for video in rendered:
         candidates.append({
-            "release_type": "chart_recording",
+            "release_type": "chart",
             "release_authorized": False,
             "chart_week": video.get("chart_week"),
             "territory": video.get("territory"),
