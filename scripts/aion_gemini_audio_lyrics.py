@@ -198,11 +198,28 @@ def main() -> int:
             for item in segment_transcript.get("uncertain_cues", []) or []:
                 uncertain_cues.append({"chunk": chunk_index, **(item if isinstance(item, dict) else {"reason": str(item)})})
             chunk_cues = segment_transcript.get("cues")
-            if not isinstance(chunk_cues, list) or not chunk_cues:
+            if not isinstance(chunk_cues, list):
                 raise SystemExit(
-                    f"Gemini returned no cues for segment {chunk_index}/{chunk_count}; "
+                    f"Gemini returned an invalid cues field for segment {chunk_index}/{chunk_count}; "
                     f"raw response: {receipt.get('raw_response_file')}"
                 )
+            # A bounded segment can legitimately contain only an instrumental
+            # intro, interlude, or outro. Accept an empty cue list only when
+            # Gemini explicitly identifies that segment as instrumental/no-vocals;
+            # never silently treat an unexplained empty transcription as valid.
+            if not chunk_cues:
+                coverage = str(segment_transcript.get("coverage_notes", "")).casefold()
+                explicit_instrumental = any(marker in coverage for marker in (
+                    "instrumental", "no sung lyrics", "no vocals", "without vocals",
+                    "contains no singing", "no singing"
+                ))
+                if not explicit_instrumental:
+                    raise SystemExit(
+                        f"Gemini returned no cues without confirming an instrumental/no-vocal segment "
+                        f"{chunk_index}/{chunk_count}; raw response: {receipt.get('raw_response_file')}"
+                    )
+                coverage_notes.append(f"chunk {chunk_index}: accepted explicitly identified instrumental segment")
+                continue
             last_local_start = -1.0
             for local_index, cue in enumerate(chunk_cues, 1):
                 if not isinstance(cue, dict):
@@ -271,10 +288,20 @@ def main() -> int:
         "chunk_count": len(receipts), "chunk_seconds": chunk_seconds,
         "overlap_seconds": overlap_seconds, "chunk_receipts": receipts
     }
-    if normalized[0]["start_seconds"] > min(30.0, duration * 0.15):
-        raise SystemExit("Gemini transcription does not cover the song opening")
-    if normalized[-1]["end_seconds"] < duration - min(20.0, duration * 0.10):
-        raise SystemExit("Gemini transcription does not cover the song ending")
+    first_vocal_limit = min(30.0, duration * 0.15)
+    last_vocal_limit = duration - min(20.0, duration * 0.10)
+    first_chunk_instrumental = bool(receipts) and any(
+        "accepted explicitly identified instrumental segment" in note
+        for note in coverage_notes if note.startswith("chunk 1:")
+    )
+    last_chunk_instrumental = bool(receipts) and any(
+        "accepted explicitly identified instrumental segment" in note
+        for note in coverage_notes if note.startswith(f"chunk {len(receipts)}:")
+    )
+    if normalized[0]["start_seconds"] > first_vocal_limit and not first_chunk_instrumental:
+        raise SystemExit("Gemini transcription does not cover the song opening and no instrumental intro was verified")
+    if normalized[-1]["end_seconds"] < last_vocal_limit and not last_chunk_instrumental:
+        raise SystemExit("Gemini transcription does not cover the song ending and no instrumental outro was verified")
     OUT.mkdir(parents=True, exist_ok=True)
     stem = f"{args.territory}_{int(entry['rank']):02d}_{re.sub(r'[^A-Za-z0-9]+','_',entry['title']).strip('_')}"
     txt_path, lrc_path, srt_path = OUT / f"{stem}.lyrics.txt", OUT / f"{stem}.lrc", OUT / f"{stem}.srt"
