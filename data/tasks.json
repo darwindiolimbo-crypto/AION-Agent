@@ -740,13 +740,13 @@
     "external_blocker": {
       "owner": "recording labels, master owners, music publishers and lyric rights holders",
       "action": "AION must identify official rights-holder contact routes and prepare one track-specific, non-binding permission request per rights scope. Keep requests unsent until the channel owner explicitly authorizes outreach. Do not ask the owner to supply routine MP3, lyric, JPG or MP4 assets. Do not download, reproduce, synchronize or publish any chart recording or lyrics until written rights grants are independently verified. Once cleared inputs exist, execute the phone-side intake, vocal alignment, Gemini Apps JPG handoff, FFmpeg render, QA, reviews and upload pipeline.",
-      "reason": "The audit found 0/20 master, composition or lyric permissions cleared; 0 authorized MP3s; 0 licensed vocal-aligned lyric sets; 0 Gemini JPGs; 0 rendered MP4s; 0 independent approvals; and 0 verified YouTube uploads. The Philippines chart list also has a missing #4 and an out-of-range #11. Agent RESPONDED statuses are not deliverables.",
+      "reason": "The latest deterministic audit is authoritative for production. Master, composition/synchronization and lyric rights remain uncleared; authorized MP3, licensed vocal-aligned LRC/SRT, Gemini Apps JPG, full MP4 QA, four independent hash-bound reviews and YouTube upload/read-back receipts are not present. The official chart manifest has been corrected to exactly ranks 1–10 in both territories. Agent RESPONDED statuses are text receipts, not deliverables.",
       "recheck_at": "2026-12-05T05:57:18.428594+00:00",
       "recheck_requested": false,
       "set_at": "2026-12-04T06:10:52+00:00"
     },
-    "last_error": "PRODUCTION_BLOCKED: deterministic audit confirms no cleared rights or production assets; see production_audit_report. No task completion inferred from agent responses.",
-    "production_status": "BLOCKED",
+    "last_error": "PRODUCTION_BLOCKED: rights and media artifacts remain unverified. Chart ranks corrected; see production_audit_report and MP3 source discovery report.",
+    "production_status": "BLOCKED_RIGHTS_AND_ASSETS",
     "production_complete": false,
     "response_cycle_complete": true,
     "agent_status_semantics": "RESPONDED means text response persisted only; it is not a production deliverable, asset verification, approval or upload.",
