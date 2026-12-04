@@ -47,7 +47,7 @@ class PrepareMusicReleaseQueueTests(unittest.TestCase):
             root = Path(directory)
             candidates, queue, report = root / "c.json", root / "q.json", root / "r.json"
             item = {
-                "release_type": "original", "chart_week": "2026-11-28",
+                "release_type": "chart", "chart_week": "2026-11-28",
                 "territory": "global", "rank": 1, "artist": "KoalaTV Original",
                 "track_title": "Song", "video_path": "v.mp4", "thumbnail_path": "t.png",
                 "title": "Song", "description": "Chart recording.",
