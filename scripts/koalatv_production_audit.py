@@ -76,21 +76,49 @@ def assess(entry, releases, uploads):
     lrc = local_file(entry.get("lyrics_file"))
     srt = local_file(entry.get("srt_file"))
     alignment = entry.get("lyric_alignment") if isinstance(entry.get("lyric_alignment"), dict) else {}
-    if not lrc or not srt or alignment.get("status") != "VERIFIED" or alignment.get("audio_sha256") != audio_hash:
+    lyric_hash = digest(lrc) if lrc else None
+    if (not lrc or not srt or alignment.get("status") != "VERIFIED"
+        or alignment.get("audio_sha256") != audio_hash
+        or alignment.get("lyrics_sha256") != lyric_hash):
         blockers.append("LICENSED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING")
+    alignment_evidence = local_file(alignment.get("evidence_file"))
+    if not alignment_evidence:
+        blockers.append("LYRIC_ALIGNMENT_EVIDENCE_FILE_MISSING")
+    else:
+        evidence_doc = read_json(alignment_evidence, {})
+        if evidence_doc.get("status") != "VERIFIED" or evidence_doc.get("audio_sha256") != audio_hash or evidence_doc.get("lyrics_sha256") != lyric_hash:
+            blockers.append("LYRIC_ALIGNMENT_EVIDENCE_HASH_MISMATCH")
+    listening = entry.get("audio_quality_review") if isinstance(entry.get("audio_quality_review"), dict) else {}
+    if (listening.get("status") != "APPROVED" or listening.get("audio_sha256") != audio_hash
+        or listening.get("distortion_free") is not True or listening.get("clipping_free") is not True
+        or not listening.get("reviewer") or not listening.get("reviewed_at") or not listening.get("review_notes")):
+        blockers.append("HASH_BOUND_HUMAN_AUDIO_LISTENING_REVIEW_MISSING")
     background = local_file(entry.get("background_file"))
     bg_meta = entry.get("background_generation") if isinstance(entry.get("background_generation"), dict) else {}
     bg_hash = digest(background) if background else None
     if (not background or bg_meta.get("status") != "GENERATED_AND_VERIFIED"
         or bg_meta.get("provider") != "gemini_image" or bg_meta.get("sha256") != bg_hash):
         blockers.append("UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED")
+    else:
+        image_evidence = local_file(bg_meta.get("response_evidence"))
+        if not image_evidence:
+            blockers.append("GEMINI_JPG_EVIDENCE_FILE_MISSING")
+        else:
+            image_doc = read_json(image_evidence, {})
+            track = image_doc.get("track", {})
+            if (image_doc.get("provider") != "gemini_apps" or image_doc.get("sha256") != bg_hash
+                or image_doc.get("image_path") != entry.get("background_file")
+                or any(track.get(k) != entry.get(k) for k in ("territory", "rank", "artist", "title", "chart_week"))):
+                blockers.append("GEMINI_JPG_EVIDENCE_IDENTITY_OR_HASH_MISMATCH")
     release = next((r for r in releases if isinstance(r, dict)
                     and str(r.get("territory")) == territory
                     and str(r.get("rank")) == str(entry.get("rank"))
                     and str(r.get("artist", "")).casefold() == str(entry.get("artist", "")).casefold()
                     and str(r.get("track_title", r.get("title", ""))).casefold() == str(entry.get("title", "")).casefold()), None)
     video = local_file(release.get("video_path")) if release else None
+    thumbnail = local_file(release.get("thumbnail_path")) if release else None
     video_hash = digest(video) if video else None
+    thumbnail_hash = digest(thumbnail) if thumbnail else None
     if not video or not HEX64.fullmatch(str((release or {}).get("video_sha256", "")).lower()) or (release or {}).get("video_sha256") != video_hash:
         blockers.append("FULL_RENDERED_MP4_MISSING_OR_HASH_MISMATCH")
     approval = (release or {}).get("agent_approval") if release else None
@@ -107,6 +135,7 @@ def assess(entry, releases, uploads):
             "lyrics_srt": digest(srt) if srt else None,
             "background_jpg": bg_hash,
         }
+        expected["thumbnail"] = thumbnail_hash
         if any(asset_hashes.get(k) != v or not v for k, v in expected.items()):
             blockers.append("REVIEW_ASSET_HASHES_STALE_OR_INCOMPLETE")
         for role in REVIEWERS:
@@ -114,6 +143,12 @@ def assess(entry, releases, uploads):
             if not isinstance(item, dict) or item.get("status") != "approved" or item.get("approver_role") != role or item.get("independent") is not True or not item.get("notes") or not item.get("reviewed_at") or not item.get("reviewer_id"):
                 blockers.append("REVIEW_MISSING:" + role)
                 continue
+            try:
+                stamp = datetime.fromisoformat(str(item["reviewed_at"]).replace("Z", "+00:00"))
+                if stamp.tzinfo is None or stamp > datetime.now(timezone.utc):
+                    raise ValueError("review timestamp must be offset-aware and not in the future")
+            except (TypeError, ValueError):
+                blockers.append("REVIEW_TIMESTAMP_INVALID:" + role)
             reviewer_ids.add(item["reviewer_id"])
             if item.get("asset_sha256") != asset_hashes:
                 blockers.append("REVIEW_HASH_MISMATCH:" + role)
@@ -124,7 +159,9 @@ def assess(entry, releases, uploads):
                    and str(u.get("rank")) == str(entry.get("rank"))
                    and str(u.get("artist", "")).casefold() == str(entry.get("artist", "")).casefold()
                    and str(u.get("track_title", "")).casefold() == str(entry.get("title", "")).casefold()), None)
-    if not upload or upload.get("status") not in {"published", "uploaded_unlisted", "uploaded_private"} or not upload.get("video_id") or not upload.get("upload_receipt"):
+    if (not upload or upload.get("status") not in {"published", "uploaded_unlisted", "uploaded_private"}
+        or not upload.get("video_id") or not upload.get("upload_receipt")
+        or upload.get("visibility_verified") is not True):
         blockers.append("YOUTUBE_UPLOAD_RECEIPT_OR_READBACK_MISSING")
     return {
         "territory": territory, "rank": entry.get("rank"), "artist": entry.get("artist"), "title": entry.get("title"),
@@ -145,6 +182,18 @@ def main():
     releases = queue.get("releases", []) if isinstance(queue, dict) else []
     uploads = ledger.get("events", []) if isinstance(ledger, dict) else []
     results = [assess(e, releases, uploads) for e in entries if isinstance(e, dict)]
+    seen_backgrounds = {}
+    for item in results:
+        bg = item.get("background_sha256")
+        if bg:
+            if bg in seen_backgrounds:
+                item["blockers"].append("DUPLICATE_GEMINI_JPG_REUSED")
+                prior = results[seen_backgrounds[bg]]
+                prior["blockers"].append("DUPLICATE_GEMINI_JPG_REUSED")
+                prior["status"] = "BLOCKED"
+                item["status"] = "BLOCKED"
+            else:
+                seen_backgrounds[bg] = results.index(item)
     counts = {
         "chart_entries": len(results),
         "master_rights_cleared": sum(x["rights"]["master"] == "CLEARED" for x in results),
