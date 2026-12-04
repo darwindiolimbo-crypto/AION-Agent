@@ -117,11 +117,8 @@ def validate_dispatch(agent_id, action, assigned_agents=None):
     )
     if any(term in lowered for term in unsafe_terms):
         return "REJECTED_UNSAFE_PLACEHOLDER_AUDIO_DIRECTIVE"
-    if agent_id == "music_producer" and not any(term in lowered for term in (
-        "provider verified", "verified audio provider", "lyria api preflight",
-        "provider preflight", "do not generate audio until",
-    )):
-        return "REJECTED_PROVIDER_NOT_GATED"
+    if agent_id == "music_producer":
+        return "REJECTED_AUDIO_GENERATION_DISABLED_USE_AUTHORIZED_MP3_INTAKE"
     if agent_id == "lyric_video_producer" and not any(term in lowered for term in (
         "actual vocal", "actual vocals", "forced alignment",
         "audio-derived timing", "vocal alignment",
@@ -165,7 +162,7 @@ OBJECTIVE
 Produce verified KoalaTV Philippines Top 10 + Billboard Global 200 Top 10 lyric-video packages using the actual chart recordings. Obtain MP3s only from sources that explicitly authorize downloading and the intended YouTube use; never rip streams or bypass access controls. Gemini must prepare audio-aligned lyric timing from properly licensed lyric text and create a unique song-specific visual brief for each track. The video is assembled with FFmpeg.
 
 DO THESE ACTIONS IN ORDER
-1. Inspect every supplied evidence record. For each of the 20 ranks, report whether original WAV, original lyrics, LRC, SRT, artwork, rendered MP4, provenance evidence, rights validation, release-queue authorization, YouTube OAuth/channel preflight, and upload receipt exist. Give exact paths, counts, and missing items. Never infer a file exists from a manifest claim.
+1. Inspect every supplied evidence record. For each of the 20 ranks, report whether authorized MP3, licensed lyric text, LRC, SRT, animated GIF, rendered MP4, provenance evidence, rights validation, release-queue authorization, YouTube OAuth/channel preflight, and upload receipt exist. Give exact paths, counts, and missing items. Never infer a file exists from a manifest claim.
 2. Diagnose the FIRST actual failing stage from the evidence. Distinguish code defect, missing artifact, missing secret/credential, provider quota, policy/rights gate, and external permission. Cite the exact field, error, path, or workflow step.
 3. Issue concrete dispatch instructions using one line per agent in this exact form:
    GEMINI_DISPATCH_TO: <agent_id>
@@ -195,7 +192,7 @@ MANDATORY TASK #4 DELIVERABLE CONTRACT (do not replace with status-only reports)
 - lyric_video_producer: use only authorized lyric text and the actual complete MP3. Align every lyric line to the vocal audio using a real audio-alignment method; preserve timestamp/model/job evidence and hashes for audio, lyric text, LRC and SRT. Never invent lyrics or use evenly spaced timestamps.
 - music_video_editor: after authorized MP3, approved lyric timing and a unique song-specific animated GIF are verified, render the complete recording at 1920x1080, 16:9 using FFmpeg only. Verify full decode, exact source duration, loudness/peak/clipping, AV sync, lyric sync and output SHA-256. No demo/test video.
 - music_video_editor: wait for real audio-derived LRC/SRT and a unique verified ComfyUI animated GIF; render the complete vocal song (150–240 seconds) at 1920x1080, 16:9 using FFmpeg only for this music-video render. Verify full decode, duration, loudness/peak/clipping, AV synchronization, lyric synchronization and output SHA-256. No demo or test video.
-- ComfyUI backgrounds: one unique song-related animated 16:9 multi-frame GIF per track. Gemini prompt evidence must be grounded in the actual original audio and lyrics hashes. No Pillow/procedural fallback, no stills, no repeated GIF.
+- ComfyUI backgrounds: one unique song-related animated 16:9 multi-frame GIF per track. Gemini prompt evidence must be grounded in the actual authorized MP3 and licensed lyric-text hashes. No Pillow/procedural fallback, no stills, no repeated GIF.
 - Independent review: seo_specialist, story_editor, audience_growth_agent (release-package review only, no growth campaign), and child_safety_reviewer (music video safety review only) each review the exact media and metadata hashes with distinct reviewer identities, timestamp, notes and explicit approval. A model response is not an approval.
 - youtube_account_manager: after any authorized upload, verify actual channel, video ID, public visibility and full playback/read-back. youtube_publisher: do not upload unless all actual media, hash-bound reviews, owner authorization and YouTube preflight pass. Record only genuine YouTube API receipts.
 - Never report a Gemini response as a completed deliverable. Mark each missing file/provider/proof as a precise blocker.
