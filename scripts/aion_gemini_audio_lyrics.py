@@ -41,7 +41,7 @@ def probe(path: Path) -> tuple[float, dict]:
         raise ValueError(f"Track is shorter than the 120-second full-track minimum: {duration:.3f}s")
     return duration, {"codec": streams[0]["codec_name"], "bytes": path.stat().st_size}
 
-def api_call(audio: Path, entry: dict, duration: float) -> tuple[dict, dict]:
+def api_call(audio: Path, entry: dict, duration: float, *, chunk_index: int, chunk_count: int, track_offset: float) -> tuple[dict, dict]:
     key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
     if not key:
         # Reuse AION's configured provider.env / .env loader.
@@ -67,11 +67,11 @@ Return ONLY valid JSON with this schema:
  "uncertain_cues": [{{"index":1,"reason":"...","text":"..."}}],
  "coverage_notes": "brief note confirming opening, middle, ending coverage or identifying gaps"
 }}
-The final cue must cover the final sung lyric, not the audio tail. Every timestamp must be within 0 and {duration:.3f} seconds. Return no markdown fences."""
+The final cue must cover the final sung lyric, not the audio tail. Every timestamp must be within 0 and {duration:.3f} seconds. Do not extrapolate beyond this segment. Return no markdown fences."""
     payload = {
         "contents": [{"parts": [
             {"text": prompt},
-            {"inline_data": {"mime_type": "audio/mpeg", "data": base64.b64encode(audio.read_bytes()).decode("ascii")}}
+            {"inline_data": {"mime_type": "audio/wav", "data": base64.b64encode(audio.read_bytes()).decode("ascii")}}
         ]}],
         "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json"}
     }
@@ -94,11 +94,11 @@ The final cue must cover the final sung lyric, not the audio tail. Every timesta
     # response can be diagnosed without spending another Gemini request.
     OUT.mkdir(parents=True, exist_ok=True)
     raw_stem = f"{entry.get('territory', 'unknown')}_{int(entry.get('rank', 0)):02d}_{re.sub(r'[^A-Za-z0-9]+', '_', str(entry.get('title', 'track'))).strip('_')}"
-    raw_path = OUT / f"{raw_stem}.gemini_raw_response.json"
+    raw_path = OUT / f"{raw_stem}.chunk_{chunk_index:02d}.gemini_raw_response.json"
     raw_path.write_text(text + "\n", encoding="utf-8")
     receipt.update({"provider": "gemini", "model": model,
                     "generated_at": datetime.now(timezone.utc).isoformat(),
-                    "raw_response_file": str(raw_path.relative_to(ROOT))})
+                    "raw_response_file": str(raw_path.relative_to(ROOT)),\n                    "chunk_index": chunk_index, "chunk_count": chunk_count,\n                    "track_offset_seconds": round(track_offset, 3),\n                    "segment_duration_seconds": round(duration, 3)})
     try:
         result = json.loads(text)
     except json.JSONDecodeError as exc:
@@ -155,55 +155,118 @@ def main() -> int:
     audio_hash = sha256(audio)
     if entry.get("audio_sha256") and entry["audio_sha256"] != audio_hash:
         raise SystemExit("MP3 SHA-256 differs from the manifest; refusing to transcribe a different recording")
-    transcript, receipt = api_call(audio, entry, duration)
-    cues = transcript.get("cues")
-    if not isinstance(cues, list) or not cues:
-        raise SystemExit("Gemini returned no timestamped lyric cues")
+    # Bounded WAV chunks with overlaps prevent whole-track timestamp drift.
+    import tempfile
+    chunk_seconds = 40.0
+    overlap_seconds = 3.0
+    chunk_count = max(1, int((duration + chunk_seconds - 1e-9) // chunk_seconds))
+    merged_cues, receipts = [], []
+    language = "unknown"
+    transcription_basis = "direct listening to supplied MP3 in bounded audio segments"
+    coverage_notes, uncertain_cues = [], []
+
+    with tempfile.TemporaryDirectory(prefix="aion_gemini_lyrics_") as temp_dir:
+        temp_root = Path(temp_dir)
+        for chunk_index in range(1, chunk_count + 1):
+            core_start = (chunk_index - 1) * chunk_seconds
+            core_end = min(duration, chunk_index * chunk_seconds)
+            segment_start = max(0.0, core_start - overlap_seconds)
+            segment_end = min(duration, core_end + overlap_seconds)
+            segment_duration = segment_end - segment_start
+            wav_path = temp_root / f"segment_{chunk_index:02d}.wav"
+            subprocess.run(
+                ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+                 "-ss", f"{segment_start:.3f}", "-i", str(audio),
+                 "-t", f"{segment_duration:.3f}", "-vn", "-ac", "1",
+                 "-ar", "16000", "-c:a", "pcm_s16le", "-f", "wav", str(wav_path)],
+                check=True, capture_output=True, text=True, timeout=120
+            )
+            segment_transcript, receipt = api_call(
+                wav_path, entry, segment_duration, chunk_index=chunk_index,
+                chunk_count=chunk_count, track_offset=segment_start
+            )
+            receipts.append(receipt)
+            if chunk_index == 1:
+                language = segment_transcript.get("language", "unknown")
+                transcription_basis = segment_transcript.get("transcription_basis", transcription_basis)
+            if segment_transcript.get("coverage_notes"):
+                coverage_notes.append(f"chunk {chunk_index}: {segment_transcript['coverage_notes']}")
+            for item in segment_transcript.get("uncertain_cues", []) or []:
+                uncertain_cues.append({"chunk": chunk_index, **(item if isinstance(item, dict) else {"reason": str(item)})})
+            chunk_cues = segment_transcript.get("cues")
+            if not isinstance(chunk_cues, list) or not chunk_cues:
+                raise SystemExit(
+                    f"Gemini returned no cues for segment {chunk_index}/{chunk_count}; "
+                    f"raw response: {receipt.get('raw_response_file')}"
+                )
+            last_local_start = -1.0
+            for local_index, cue in enumerate(chunk_cues, 1):
+                if not isinstance(cue, dict):
+                    raise SystemExit(f"Invalid Gemini segment {chunk_index} cue {local_index}: expected object")
+                lyric = re.sub(r"\\s+", " ", str(cue.get("text", "")).strip())
+                try:
+                    local_start = float(cue.get("start_seconds", -1))
+                    local_end = float(cue.get("end_seconds", -1))
+                    confidence = float(cue.get("confidence", 0))
+                except (TypeError, ValueError) as exc:
+                    raise SystemExit(f"Invalid numeric timing in segment {chunk_index} cue {local_index}") from exc
+                import math
+                if (not lyric or not math.isfinite(local_start) or not math.isfinite(local_end)
+                        or local_start < 0 or local_end <= local_start
+                        or local_end > segment_duration + 0.05):
+                    raise SystemExit(
+                        f"Invalid segment {chunk_index} cue {local_index}: local start={local_start!r}, "
+                        f"end={local_end!r}, segment_duration={segment_duration:.3f}; "
+                        f"raw response: {receipt.get('raw_response_file')}"
+                    )
+                if local_start < last_local_start:
+                    raise SystemExit(f"Out-of-order cue in Gemini segment {chunk_index}: {local_index}")
+                if confidence < 0.80:
+                    raise SystemExit(
+                        f"Gemini marked segment {chunk_index} cue {local_index} uncertain "
+                        f"(confidence {confidence:.2f}); raw response: {receipt.get('raw_response_file')}"
+                    )
+                last_local_start = local_start
+                absolute_start = segment_start + local_start
+                absolute_end = segment_start + local_end
+                midpoint = (absolute_start + absolute_end) / 2.0
+                if midpoint >= core_start and (midpoint < core_end or chunk_index == chunk_count):
+                    merged_cues.append({
+                        "start_seconds": absolute_start, "end_seconds": absolute_end,
+                        "text": lyric, "confidence": confidence
+                    })
+
+    if not merged_cues:
+        raise SystemExit("Gemini returned no merged lyric cues across the track")
+    merged_cues.sort(key=lambda c: (c["start_seconds"], c["end_seconds"]))
     normalized = []
-    last_start = -1.0
-    for i, cue in enumerate(cues, 1):
-        if not isinstance(cue, dict):
+    previous_end = -1.0
+    for i, cue in enumerate(merged_cues, 1):
+        start, end = cue["start_seconds"], cue["end_seconds"]
+        if start < previous_end - 0.15:
             raise SystemExit(
-                f"Invalid Gemini cue {i}: expected an object, got {type(cue).__name__}; "
-                f"raw response: {receipt.get('raw_response_file')}"
+                f"Overlapping/duplicate cues after chunk merge at cue {i}: "
+                f"start={start:.3f}s, previous_end={previous_end:.3f}s"
             )
-        text = re.sub(r"\s+", " ", str(cue.get("text", "")).strip())
-        try:
-            start = float(cue.get("start_seconds", -1))
-            end = float(cue.get("end_seconds", -1))
-            confidence = float(cue.get("confidence", 0))
-        except (TypeError, ValueError) as exc:
-            raise SystemExit(
-                f"Invalid Gemini cue {i}: non-numeric timestamp/confidence; "
-                f"start={cue.get('start_seconds')!r}, end={cue.get('end_seconds')!r}, "
-                f"confidence={cue.get('confidence')!r}; raw response: {receipt.get('raw_response_file')}"
-            ) from exc
-        import math
-        reasons = []
-        if not text:
-            reasons.append("empty lyric text")
-        if not math.isfinite(start) or start < 0:
-            reasons.append(f"start_seconds must be finite and >= 0 (got {start!r})")
-        if not math.isfinite(end) or end <= start:
-            reasons.append(f"end_seconds must be finite and greater than start (got {end!r})")
-        if math.isfinite(end) and end > duration:
-            reasons.append(f"end_seconds exceeds audio duration {duration:.3f}s (got {end:.3f}s)")
-        if math.isfinite(start) and start < last_start:
-            reasons.append(f"start_seconds is out of order (got {start:.3f}s; previous={last_start:.3f}s)")
-        if reasons:
-            raise SystemExit(
-                f"Invalid Gemini cue {i}: " + "; ".join(reasons) +
-                f"; raw response: {receipt.get('raw_response_file')}"
-            )
-        if confidence < 0.80:
-            raise SystemExit(
-                f"Gemini marked cue {i} uncertain (confidence {confidence:.2f}); "
-                f"no LRC/SRT will be registered; raw response: {receipt.get('raw_response_file')}"
-            )
-        normalized.append({"index": i, "start_seconds": round(start, 3),
-                           "end_seconds": round(end, 3), "text": text,
-                           "confidence": confidence})
-        last_start = start
+        if end > duration + 0.05:
+            raise SystemExit(f"Merged cue {i} exceeds MP3 duration ({end:.3f}>{duration:.3f})")
+        normalized.append({
+            "index": i, "start_seconds": round(start, 3),
+            "end_seconds": round(min(end, duration), 3),
+            "text": cue["text"], "confidence": cue["confidence"]
+        })
+        previous_end = end
+
+    transcript = {
+        "language": language, "transcription_basis": transcription_basis,
+        "coverage_notes": " | ".join(coverage_notes), "uncertain_cues": uncertain_cues
+    }
+    receipt = {
+        "provider": "gemini", "model": receipts[0]["model"],
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "chunk_count": len(receipts), "chunk_seconds": chunk_seconds,
+        "overlap_seconds": overlap_seconds, "chunk_receipts": receipts
+    }
     if normalized[0]["start_seconds"] > min(30.0, duration * 0.15):
         raise SystemExit("Gemini transcription does not cover the song opening")
     if normalized[-1]["end_seconds"] < duration - min(20.0, duration * 0.10):
