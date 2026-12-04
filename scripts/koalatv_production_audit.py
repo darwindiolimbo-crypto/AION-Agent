@@ -105,6 +105,9 @@ def assess(entry, releases, uploads):
     thumbnail_hash = digest(thumbnail) if thumbnail else None
     if not video or not HEX64.fullmatch(str((release or {}).get("video_sha256", "")).lower()) or (release or {}).get("video_sha256") != video_hash:
         blockers.append("FULL_RENDERED_MP4_MISSING_OR_HASH_MISMATCH")
+    if (listening.get("status") != "APPROVED" or listening.get("video_sha256") != video_hash
+        or listening.get("audio_sha256") != audio_hash):
+        blockers.append("HASH_BOUND_FINAL_MP4_LISTENING_REVIEW_MISSING")
     approval = (release or {}).get("agent_approval") if release else None
     approvals = approval.get("approvals") if isinstance(approval, dict) else None
     if not isinstance(approvals, dict) or approval.get("status") != "approved":
