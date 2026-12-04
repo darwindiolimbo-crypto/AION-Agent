@@ -131,7 +131,7 @@ def validate_request(item):
     body = str(item["body"]).casefold()
     for term in (
         str(item["track_title"]).casefold(), str(item["artist"]).casefold(),
-        "50/50", "non-binding", "negotiable", "written permission", "content id",
+        "shared revenue", "non-binding", "negotiable", "written permission", "content id",
     ):
         if term not in body:
             return "body is missing required track, shared-revenue, non-binding or rights terms"
