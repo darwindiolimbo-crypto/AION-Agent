@@ -62,6 +62,11 @@ jobs:
           AION_WORKER_LOCK_PATH: /tmp/aion-worker.lock
         run: python3 cloud_worker.py
 
+      - name: Create idempotent post-upload claim-monitor handoffs
+        if: always()
+        continue-on-error: true
+        run: python3 scripts/koalatv_claim_monitor_handoff.py
+
       - name: Hourly AION schedule monitor (next 24 hours)
         if: always()
         timeout-minutes: 3
