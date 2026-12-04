@@ -64,12 +64,18 @@ def assess(entry, releases, uploads):
     blockers = []
     territory = str(entry.get("territory", ""))
     rights = entry.get("rights") if isinstance(entry.get("rights"), dict) else {}
-    rights_state = {}
-    for key in ("master", "composition", "lyrics"):
-        ok = permission_ok(rights.get(key), territory)
-        rights_state[key] = "CLEARED" if ok else "BLOCKED_RIGHTS"
-        if not ok:
-            blockers.append(key.upper() + "_RIGHTS_NOT_VERIFIED")
+    # One source-use record may cover multiple rights when the library licence
+    # actually grants each listed use. Legacy per-right records remain supported.
+    source_use = entry.get("source_use") if isinstance(entry.get("source_use"), dict) else rights.get("source_use")
+    required_scopes = {"master", "composition", "lyrics"}
+    covered_scopes = set(source_use.get("covers", [])) if isinstance(source_use, dict) else set()
+    if source_use and required_scopes.issubset(covered_scopes):
+        source_use_ok = permission_ok(source_use, territory)
+    else:
+        source_use_ok = all(permission_ok(rights.get(scope), territory) for scope in required_scopes)
+    rights_state = {"source_use": "VERIFIED" if source_use_ok else "NOT_YET_VERIFIED"}
+    if not source_use_ok:
+        blockers.append("SOURCE_USE_PERMISSION_NOT_VERIFIED")
     audio = local_file(entry.get("audio_file"))
     audio_hash = digest(audio) if audio else None
     if not audio or not HEX64.fullmatch(str(entry.get("audio_sha256", "")).lower()) or entry.get("audio_sha256") != audio_hash:
@@ -200,11 +206,7 @@ def main():
                 seen_backgrounds[bg] = results.index(item)
     counts = {
         "chart_entries": len(results),
-        "master_rights_cleared": sum(x["rights"]["master"] == "CLEARED" for x in results),
-        "composition_rights_cleared": sum(x["rights"]["composition"] == "CLEARED" for x in results),
-        "lyric_rights_cleared": sum(x["rights"]["lyrics"] == "CLEARED" for x in results),
-        "authorized_mp3s": sum(bool(x["audio_sha256"]) and "AUTHORIZED_MP3_MISSING_OR_HASH_MISMATCH" not in x["blockers"] for x in results),
-        "licensed_lyric_sets": sum("LICENSED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING" not in x["blockers"] for x in results),
+        "source_use_verified": sum(x["rights"]["source_use"] == "VERIFIED" for x in results),
         "gemini_jpgs": sum("UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED" not in x["blockers"] for x in results),
         "rendered_mp4s": sum("FULL_RENDERED_MP4_MISSING_OR_HASH_MISMATCH" not in x["blockers"] for x in results),
         "independently_approved": sum("FOUR_INDEPENDENT_REVIEWS_MISSING" not in x["blockers"] and not any(b.startswith("REVIEW_") for b in x["blockers"]) and "REVIEWERS_NOT_DISTINCT" not in x["blockers"] for x in results),
@@ -229,7 +231,7 @@ def main():
     report = {
         "schema_version": 1, "audited_at": datetime.now(timezone.utc).isoformat(),
         "status": "READY_FOR_RELEASE" if ready else "PRODUCTION_BLOCKED",
-        "completion_is_based_on": "actual files, hashes, rights evidence, review records and YouTube receipts; never agent text/status",
+        "completion_is_based_on": "actual files, hashes, one consolidated source-use permission assessment, review records and YouTube receipts; never agent text/status",
         "counts": counts, "chart_integrity": {"passed": chart_ok, "gaps": chart_gaps},
         "blocked_tracks": [x for x in results if x["status"] != "READY"],
         "tracks": results,
