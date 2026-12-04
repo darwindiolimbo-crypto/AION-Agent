@@ -59,7 +59,7 @@ class AionScheduleMonitorTests(unittest.TestCase):
                 "steps": [{"name": "Run unit tests", "conclusion": "failure"}],
             }]
         }
-        with patch("scripts.aion_schedule_monitor.github_get", side_effect=[run_payload, jobs_payload]), \
+        with patch("scripts.aion_schedule_monitor.github_get", side_effect=[run_payload, {"workflow_runs": []}, jobs_payload]), \
              patch("scripts.aion_schedule_monitor.download_job_log", return_value="AssertionError: failed test"):
             runs = collect_workflow_runs(now)
         self.assertEqual(runs[0]["failure_evidence"][0]["failed_steps"][0]["name"], "Run unit tests")
@@ -137,18 +137,17 @@ class AionScheduleMonitorTests(unittest.TestCase):
             Path(temp, "weekly-music-render.yml").write_text('on:\\n  schedule:\\n    - cron: "30 1 * * 1"\\n')
             with patch("scripts.aion_schedule_monitor.WORKFLOWS_DIR", Path(temp)):
                 events = collect_overdue_scheduled_events({}, now, [], workflow_runs=[])
+                matching_run = {
+                    "path": ".github/workflows/weekly-music-render.yml",
+                    "event": "schedule",
+                    "created_at": "2026-11-30T01:31:00Z",
+                }
+                matched_events = collect_overdue_scheduled_events({}, now, [], workflow_runs=[matching_run])
         self.assertEqual(len(events), 1)
         self.assertEqual(events[0]["name"], "weekly-music-render.yml")
         self.assertEqual(events[0]["due_at"], "2026-11-30T01:30:00+00:00")
         self.assertEqual(events[0]["schedule_status"], "overdue_unobserved")
-
-        matching_run = {
-            "path": ".github/workflows/weekly-music-render.yml",
-            "event": "schedule",
-            "created_at": "2026-11-30T01:31:00Z",
-        }
-        events = collect_overdue_scheduled_events({}, now, [], workflow_runs=[matching_run])
-        self.assertEqual(events, [])
+        self.assertEqual(matched_events, [])
 
     def test_task_not_before_is_shown_as_upcoming_eligibility(self):
         now = datetime(2026, 11, 30, 0, 0, tzinfo=timezone.utc)
