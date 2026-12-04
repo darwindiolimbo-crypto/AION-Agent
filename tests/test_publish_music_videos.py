@@ -14,6 +14,20 @@ from modules.departments.metadata_workflow import (
 
 
 class MusicPublisherTests(unittest.TestCase):
+    def test_explicit_upload_initiation_4xx_is_rejected_not_uncertain(self):
+        self.assertTrue(publisher.is_definitive_upload_rejection(
+            'RuntimeError: YouTube upload initiation 400: {"error":{"reason":"uploadLimitExceeded"}}'
+        ))
+        self.assertTrue(publisher.is_definitive_upload_rejection(
+            "RuntimeError: YouTube upload initiation 403: forbidden"
+        ))
+        self.assertFalse(publisher.is_definitive_upload_rejection(
+            "TimeoutError: connection timed out during upload initiation"
+        ))
+        self.assertFalse(publisher.is_definitive_upload_rejection(
+            "RuntimeError: YouTube upload initiation 503: service unavailable"
+        ))
+
     def test_empty_release_queue_never_attempts_upload(self):
         with tempfile.TemporaryDirectory() as directory:
             queue = Path(directory) / "release_queue.json"
