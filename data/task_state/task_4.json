@@ -172,7 +172,7 @@
       "updated_at": "2026-12-04T08:56:21+00:00",
       "log_path": "reports/agent_runs/task_4/20261204T085621387171Z_task_completion_auditor_responded.md",
       "provider": "gemini",
-      "model": "gemini-3.1-flash-lite",
+      "model": "gemini-3.8-flash",
       "repair_attempt": 0,
       "error": null
     },
