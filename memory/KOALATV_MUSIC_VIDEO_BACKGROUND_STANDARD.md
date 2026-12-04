@@ -4,7 +4,7 @@
 
 ## Gemini-only visual workflow
 
-- Use the existing Gemini connection and existing credential. Do not add ComfyUI, ACE-Step, another image/video backend, GPU host, separate computer, server, or new infrastructure.
+- Use the existing Gemini connection and existing credential. Do not add another image/video backend, GPU host, separate computer, server, or new infrastructure.
 - Gemini must return actual image bytes or a real frame sequence. A text prompt or JSON description is not an image asset.
 - Do not invoke a paid Gemini image-generation model unless free access is verified or the owner explicitly authorizes the cost. Do not enable billing or fall back to a paid model. If authorized image output is unavailable, mark `BLOCKED_GEMINI_IMAGE_OUTPUT`; do not create a fake GIF.
 - FFmpeg in Termux assembles Gemini image/frame output into a unique animated GIF. Do not use stock images, copied album art, artist likenesses, existing music-video scenes, copyrighted characters, Pillow drawings or procedural substitutes.
@@ -23,7 +23,7 @@ The evidence JSON must bind the exact territory, rank, artist, title and chart w
 
 ## Phone-only production
 
-All production assets remain under `production/music_lyric_videos/assets/` in the existing AION repository. Android Termux runs FFmpeg and FFprobe. Do not use GitHub-hosted runners for media rendering. No PC, GPU VPS, ComfyUI server, ACE-Step or online editor is required.
+All production assets remain under `production/music_lyric_videos/assets/` in the existing AION repository. Android Termux runs FFmpeg and FFprobe. Do not use GitHub-hosted runners for media rendering. No PC, GPU VPS or online editor is required.
 
 The renderer combines the exact authorized MP3, audio-aligned LRC/SRT, song-specific GIF, verified metadata and `© KoalaTV 2026` watermark. Require full decode, dimensions, duration, AV sync, lyric timing, audio integrity and SHA-256 checks. No GIF means no visual success. No non-empty QA-passed MP4 means no video success. No genuine YouTube API receipt plus visibility read-back means no upload success.
 
