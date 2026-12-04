@@ -1,17 +1,17 @@
 # KoalaTV Gemini Hourly Supervisor
 
-- Checked: 2026-12-04T05:03:55.715072+00:00
+- Checked: 2026-12-04T07:42:17.266917+00:00
 - AI supervisor: Gemini/gemini-3.1-flash-lite
 - Overall status: blocked
-- Summary: Task #4 (weekly music) is currently blocked due to multiple asset, rights, and quality failures. Previous automated uploads were invalidated, and zero valid lyric videos exist for the current 20-entry manifest.
+- Summary: Task #4 is stalled due to non-existent source assets, failed previous uploads, and the absence of a functional, verified production pipeline in the GitHub cloud worker.
 
 ## Findings
-- [critical] rights_and_assets: All 20 manifest entries lack audio, lyrics, timed transcripts, and artwork files. No rights evidence is present. — Action: music_rights_clearance must verify and document licenses before any intake.
-- [critical] upload_integrity: 10 previous upload receipts (IDs gji6faI8b3M, etc.) were explicitly invalidated due to poor media quality. — Action: Cease further uploads until all 4 hash-bound independent approvals are obtained.
-- [high] infrastructure: KoalaTV Hourly Gemini Supervisor workflows (e.g., 47269697798) are consistently failing. — Action: aion_developer_repair must analyze supervisor run logs to resolve pipeline failures on main.
+- [critical] Asset Pipeline: All 20 manifest entries lack audio, lyrics, timed LRC/SRT, backgrounds, and artwork files. — Action: Execute the sequential production pipeline in Termux as defined by the 2026-12-04 directive, starting with authorized MP3 acquisition.
+- [critical] Publishing: 10 existing uploads (video_id gji6faI8b3M through mQ3OztsKwd4) are marked as INVALID due to bad media quality. — Action: Do not re-upload until technical QA verifies fresh renders according to the Owner QA Directive.
+- [high] Engineering: Current cloud worker environment lacks media-rendering, external-licensing, and video-upload capabilities; it is text-only. — Action: Utilize local Termux environment on the owner's phone for FFmpeg rendering as per policy.
 
 ## Automatic recovery attempts
-- Run 47267966970 (aion-cloud-worker.yml): rerun_failed_jobs_requested https://github.com/darwindiolimbo-crypto/AION-Agent/actions/runs/47267966970 
+- No safe transient retry was justified.
 
 ## Deterministic production evidence
 
@@ -76,13 +76,15 @@
 - entry 10 artwork_file missing
 
 ## Blockers
-- BLOCKED_AUDIO_SOURCE
-- BLOCKED_LYRICS_RIGHTS
-- MISSING_HASH_BOUND_APPROVALS
-- INVALIDATED_MEDIA_QUALITY
+- MISSING_SOURCE_ASSETS
+- INVALID_PREVIOUS_UPLOADS
+- CLOUD_WORKER_RENDER_CAPABILITY_LACKING
+- BLOCKED_QA_REVIEW
 
 ## Next actions
-- aion_developer_repair: Debug and fix KoalaTV hourly supervisor workflow failure.
-- music_rights_clearance: Evaluate and record rights for the 20 chart entries.
-- music_producer: Acquire authorized MP3s once rights are cleared.
-- Wait for successful repair of the pipeline before resuming sequential rendering.
+- Acquire authorized full-length MP3s for entries 1-20 via direct-download sources only.
+- Validate each MP3 with FFprobe and document SHA-256 in the manifest.
+- Generate 20 unique Gemini Apps JPG stills and process via aion_gemini_jpg_handoff.py.
+- Produce synchronized LRC/SRT based on actual vocal timing.
+- Render 1080p MP4s locally in Android Termux using the approved FFmpeg weekly-music pipeline.
+- Execute four independent hash-bound reviews per video before re-authorizing publication.
