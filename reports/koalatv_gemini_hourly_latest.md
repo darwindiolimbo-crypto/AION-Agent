@@ -1,14 +1,14 @@
 # KoalaTV Gemini Hourly Supervisor
 
-- Checked: 2026-12-04T18:18:52.107264+00:00
+- Checked: 2026-12-05T01:19:22.541261+00:00
 - AI supervisor: Gemini/gemini-3.1-flash-lite
 - Overall status: blocked
-- Summary: Task #4 is blocked by a combination of missing production assets and unresolved source-intake logic. While the owner committed the ten Global Top 10 MP3s, the production pipeline (which requires rendering in Android Termux) remains disconnected from the cloud worker, and current repository code contains a source-intake requirement (audio_rights_evidence_file) that contradicts the owner's directive to cease pre-upload permission scoring.
+- Summary: Task #4 is blocked by a combination of missing production assets and unresolved source-intake code requirements despite the owner providing the MP3 files in the repository.
 
 ## Findings
-- [critical] production_pipeline: Cloud worker is text-only; Android Termux rendering pipeline is not connected to GitHub cloud task-dispatch. 0/20 renders completed. — Action: Enable communication channel between the cloud worker task-manager and the local Android Termux execution environment.
-- [high] source_intake: Adapter code requires audio_rights_evidence_file, creating a code-level dependency that blocks automated discovery and intake. — Action: Remove the mandatory rights_evidence_file check from the MP3 intake adapter to align with the owner's directive to prioritize source provenance recording over pre-upload permission scoring.
-- [medium] asset_integrity: 19/20 entries lack synchronized lyrics/SRT, and 20/20 lack Gemini JPG backgrounds. Only audio is partially available (10/20). — Action: Prioritize lyric alignment and Gemini image generation for the ten Global Top 10 entries once the intake blocker is resolved.
+- [critical] Asset Availability: 19 of 20 entries lack artwork; 19 of 20 lack background images; 18 of 20 lack lyrics and SRT files. No FFmpeg renders completed. — Action: Complete sequential asset intake and synchronization per the production pipeline before triggering rendering.
+- [critical] Source Intake: The current MP3 source adapter in the cloud worker requires an 'audio_rights_evidence_file' that does not exist, causing discovery to halt despite the owner committing the files to the repository. — Action: Update the source intake logic to recognize 'production/music_lyric_videos/audio/' as a valid input directory without requiring an external rights-evidence file, consistent with owner directive.
+- [medium] Execution Path: The Android Termux environment is not currently connected to the cloud workflow; no local processing or rendering has occurred for the new manifest. — Action: Establish the bridge between the repository-committed MP3s and the local Android Termux worker to initiate FFmpeg rendering.
 
 ## Automatic recovery attempts
 - No safe transient retry was justified.
@@ -77,11 +77,12 @@
 - entry 13 lyrics_file missing
 
 ## Blockers
-- Source-intake adapter dependency: missing audio_rights_evidence_file.
-- Pipeline disconnect: Cloud-to-Android Termux communication for rendering is inactive.
-- Missing assets: No LRC/SRT timing files or song-specific Gemini JPGs generated.
+- Missing media assets (lyrics, SRT, artwork, backgrounds) for entries 1-20.
+- Cloud worker source-intake logic defect requiring an 'audio_rights_evidence_file' that blocks the processing of committed repository MP3s.
+- Disconnected local Android Termux/FFmpeg rendering pipeline.
 
 ## Next actions
-- Repair MP3 intake adapter to bypass mandatory rights-evidence file checks.
-- Initiate Gemini Apps Nano Banana prompts for the 10 Global Top 10 entries.
-- Request developer intervention to link the cloud task queue to the Termux renderer.
+- Repair cloud worker source-adapter to bypass unnecessary rights-evidence file requirement for committed repository MP3s.
+- Coordinate Gemini Apps generation for 20 unique entry-specific artwork files.
+- Align lyrics to MP3s and generate LRC/SRT for entries 2-20.
+- Initiate sequential FFmpeg rendering in Android Termux for completed manifest entries.
