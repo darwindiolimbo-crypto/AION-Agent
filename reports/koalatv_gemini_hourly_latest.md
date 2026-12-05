@@ -1,14 +1,15 @@
 # KoalaTV Gemini Hourly Supervisor
 
-- Checked: 2026-12-05T09:44:16.200047+00:00
+- Checked: 2026-12-05T18:55:41.792861+00:00
 - AI supervisor: Gemini/gemini-3.1-flash-lite
 - Overall status: blocked
-- Summary: Task #4 is blocked by a combination of missing production assets and unresolved source-intake logic in the cloud worker. While 10 Global Top 10 MP3s are present in the repository, 10 Philippines entries lack audio, and no entries have lyrics, artwork, or renders. The automated production pipeline has not yet been triggered because the cloud worker lacks a clear path to bridge repository assets with the Android Termux-based rendering requirement.
+- Summary: Task #4 is blocked by a combination of missing assets for 19 of the 20 chart entries, an unresolved audio-rights-evidence requirement in the source-intake adapter, and an unlinked Android Termux rendering pipeline.
 
 ## Findings
-- [critical] Asset Availability: 10 of 20 chart entries (Philippines list) are missing audio files. Lyrics, timing data (LRC/SRT), and Gemini-generated artwork are missing for all 20 entries. — Action: music_producer must acquire remaining MP3s from authorized archives; lyric_video_producer must generate lyrics and align timestamps; scripts/aion_gemini_jpg_handoff.py must be triggered for each track.
-- [high] Cloud-to-Android Handoff: Repository contains MP3s but the rendering workflow is strictly restricted to Android Termux. No automated dispatch or task-queue assignment has successfully linked these commits to the local device worker. — Action: Execute targeted Task #4 dispatch via the authorized Workplace API /api/tasks/4/run.
-- [medium] Workflow Logic: The current MP3 source adapter in the cloud worker still references a dependency for 'audio_rights_evidence_file' before intake, which contradicts the owner's directive to remove pre-upload permission gates. — Action: aion_developer_repair to refactor the source-intake adapter in cloud_worker.py to remove the artificial rights-evidence blocker.
+- [critical] Asset Acquisition: 19 out of 20 entries lack required lyrics, LRC, SRT, background, and artwork files. 10 of the Global entries lack lyrics/LRC/SRT/artwork despite audio intake presence. — Action: Execute sequential asset gathering for each entry starting with Global Rank 1 as per owner directives.
+- [high] Source Intake Adapter: The current MP3 source adapter still requires an audio_rights_evidence_file which acts as a technical blocker for the discovery/download mode. — Action: Refactor source adapter to bypass rights-evidence file dependency for discovery, adhering to owner directive that pre-upload permission scoring is prohibited.
+- [critical] Rendering Pipeline: The Android Termux-side AION agent is not connected to the cloud worker, preventing execution of the full-track FFmpeg render pipeline. — Action: Establish communication bridge between GitHub cloud-based manifest manager and Android Termux local renderer.
+- [medium] YouTube Ledger: 10 historical Global entries are flagged as 'invalidated_bad_media_quality' due to previous sub-optimal length; these have not been purged or corrected. — Action: Maintain existing historical ledger records as evidence; proceed with new full-length renders as per P0 directives.
 
 ## Automatic recovery attempts
 - No safe transient retry was justified.
@@ -77,14 +78,12 @@
 - entry 13 lyrics_file missing
 
 ## Blockers
-- Missing audio files for 10 Philippines entries.
-- Missing lyric text and aligned LRC/SRT files for all entries.
-- Missing unique Gemini Apps still artwork for all entries.
-- Cloud worker dependency mismatch (requires nonexistent audio_rights_evidence_file).
-- Missing render-ready evidence manifest for Android Termux worker.
+- BLOCKED_ASSET_ACQUISITION: 19/20 entries incomplete
+- BLOCKED_AUDIO_SOURCE: audio_rights_evidence_file dependency required by adapter
+- BLOCKED_EXECUTION_PATH: Android Termux rendering bridge not connected
 
 ## Next actions
-- aion_developer_repair: remove the audio_rights_evidence_file dependency from the cloud worker source-intake logic.
-- music_producer: locate Philippines Top 10 MP3s and commit to production/music_lyric_videos/audio/.
-- music_chart_researcher: verify the 20-entry chart slate to ensure alignment between manifesto and active trend data.
-- Trigger Workplace /api/tasks/4/run for the local Termux worker to begin sequential rendering.
+- Execute asset discovery/intake for lyrics, LRC/SRT, and unique Gemini JPGs for entry #1 (Last Christmas).
+- Perform technical repair on source-intake adapter to remove audio_rights_evidence_file dependency.
+- Sync Android Termux worker to latest main and trigger local FFmpeg render once assets for Rank 1 are verified.
+- Perform full QA and 4-peer review on Rank 1 render before considering for youtube_publisher.
