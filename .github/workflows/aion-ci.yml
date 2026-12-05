@@ -33,6 +33,11 @@ jobs:
       - name: Install Workplace web dependencies for approval-routing tests
         run: python3 -m pip install --break-system-packages -r requirements-web.txt
 
+      - name: Install Gemini SDK for application imports
+        run: |
+          python3 -m pip install --break-system-packages --upgrade google-genai
+          python3 -c "from google import genai; print('[OK] google.genai imported:', genai.__file__)"
+
       - name: Compile Python modules
         run: |
           python3 -m py_compile web/workplace.py web/worker_state.py agent.py cloud_worker.py daily_production.py koalatv_cloud_pipeline.py modules/time_config.py scripts/queue_weekly_music.py scripts/queue_growth_team_daily.py scripts/send_approved_outreach.py scripts/send_music_rights_inquiries.py scripts/record_partner_outcome.py scripts/produce_first_lyric_video.py scripts/build_clipchamp_handoff.py scripts/music_lyric_video_pipeline.py scripts/generate_koalatv_backgrounds.py scripts/check_ffmpeg_capabilities.py scripts/download_koalatv_chart_audio.py scripts/publish_music_videos.py modules/departments/manager.py modules/departments/youtube_ops.py modules/departments/metadata_workflow.py modules/av_sync.py scripts/koalatv_supervisor.py scripts/koalatv_gemini_monitor.py scripts/aion_gemini_jpg_handoff.py scripts/weekly_department_assignments.py modules/brain/router.py modules/skills/engine.py modules/tasking/policy.py modules/tasking/assurance.py modules/agent_ops.py scripts/aion_schedule_monitor.py scripts/aion_task_audit_agent.py
