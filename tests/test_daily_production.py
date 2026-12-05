@@ -9,10 +9,10 @@ class DailyProductionTests(unittest.TestCase):
         "SCRIPT OUTPUT",
         "STORYBOARD OUTPUT",
         "EDIT OUTPUT",
-        "SAFETY REVIEW\\nDECISION: APPROVED",
-        "METADATA OUTPUT\\nDECISION: APPROVED",
-        "STORY REVIEW\\nDECISION: APPROVED",
-        "GROWTH REVIEW\\nDECISION: APPROVED",
+        "SAFETY REVIEW\nDECISION: APPROVED",
+        "METADATA OUTPUT\nDECISION: APPROVED",
+        "STORY REVIEW\nDECISION: APPROVED",
+        "GROWTH REVIEW\nDECISION: APPROVED",
     ])
     def test_episode_pipeline_runs_specialists_in_sequence(self, mocked_ask):
         result = daily_production.build_episode("2026-11-29", 1)
@@ -34,10 +34,10 @@ class DailyProductionTests(unittest.TestCase):
 
     @patch("daily_production.ask", side_effect=[
         "SCRIPT OUTPUT", "STORYBOARD OUTPUT", "EDIT OUTPUT",
-        "SAFETY REVIEW\\nDECISION: REVISIONS REQUIRED",
-        "METADATA OUTPUT\\nDECISION: APPROVED",
-        "STORY REVIEW\\nDECISION: APPROVED",
-        "GROWTH REVIEW\\nDECISION: APPROVED",
+        "SAFETY REVIEW\nDECISION: REVISIONS REQUIRED",
+        "METADATA OUTPUT\nDECISION: APPROVED",
+        "STORY REVIEW\nDECISION: APPROVED",
+        "GROWTH REVIEW\nDECISION: APPROVED",
     ])
     def test_failed_safety_review_blocks_agent_approval(self, mocked_ask):
         result = daily_production.build_episode("2026-11-29", 1)
