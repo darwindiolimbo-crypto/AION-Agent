@@ -51,62 +51,61 @@ def _report_path(episode_date: str, episode_number: int) -> Path:
 
 
 def build_episode(episode_date: str, episode_number: int) -> str:
-    """Run seven sequential Gemini specialist stages and persist every response."""
+    """Run seven sequential Gemini stages; persist each handoff and fail closed."""
     if episode_number < 1 or episode_number > EPISODES_PER_DAY:
         raise ValueError(f"episode_number must be between 1 and {EPISODES_PER_DAY}")
     outputs: dict[str, str] = {}
     decisions: dict[str, str] = {}
+    path = _report_path(episode_date, episode_number)
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+    def persist(status: str) -> None:
+        stages = [{"specialist": name, "status": "responded" if outputs.get(name) else "failed",
+                   "decision": decisions.get(name), "output": outputs.get(name, "")}
+                  for name, _ in SPECIALISTS]
+        all_responded = all(item["status"] == "responded" for item in stages)
+        all_approved = len(decisions) == len(REVIEW_STAGES) and all(v == "APPROVED" for v in decisions.values())
+        approved = status == "COMPLETE" and all_responded and all_approved
+        report = {"episode_date": str(episode_date), "episode_number": episode_number,
+            "series_brief": SERIES_BRIEF, "provider": "gemini", "stages": stages,
+            "review_decisions": decisions, "all_specialists_responded": all_responded,
+            "all_reviews_approved": all_approved,
+            "review_status": "AGENT REVIEWS PASSED" if approved else "BLOCKED",
+            "approved_for_render": approved, "parts_per_episode": PARTS_PER_EPISODE,
+            "stage_execution_status": status, "rendered": False, "published": False}
+        path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
     for specialist, instruction in SPECIALISTS:
-        prior = "\n\n".join(
-            f"### {name} output\n{value}" for name, value in outputs.items()
-        ) or "No prior specialist output."
-        prompt = (
-            f"Series brief: {SERIES_BRIEF}.\n"
+        prior = "\n\n".join(f"### {name} output\n{value}" for name, value in outputs.items()) or "No prior specialist output."
+        prompt = (f"Series brief: {SERIES_BRIEF}.\n"
             f"Production date: {episode_date}; episode: {episode_number} of {EPISODES_PER_DAY}.\n"
             f"Structure: exactly {PARTS_PER_EPISODE} clearly labeled parts within this episode.\n"
             f"Your role: {specialist}.\nTask: {instruction}\n"
-            "Use the prior specialist handoffs below, correct problems rather than repeating them, "
-            "and preserve continuity. Do not claim assets were generated, edited, or exported.\n\n"
-            f"{prior}"
-        )
-        response = ask(prompt, provider="gemini")
-        if not isinstance(response, str) or not response.strip():
-            response = ""
-        outputs[specialist] = response.strip()
-        if specialist in REVIEW_STAGES:
-            decisions[specialist] = _decision(response)
+            "Use prior specialist handoffs below, correct problems rather than repeating them, "
+            "and preserve continuity. Do not claim assets were generated, edited, or exported.\n\n" + prior)
+        try:
+            response = ask(prompt, provider="gemini")
+            output = response.strip() if isinstance(response, str) else ""
+            if not output:
+                raise RuntimeError("Gemini returned an empty specialist response.")
+            outputs[specialist] = output
+            if specialist in REVIEW_STAGES:
+                decisions[specialist] = _decision(output)
+            persist("IN_PROGRESS")
+        except Exception as exc:
+            outputs[specialist] = ""
+            persist(f"FAILED:{specialist}")
+            raise RuntimeError(f"Episode {episode_number} specialist {specialist} failed; partial handoffs saved to {path}: {exc}") from exc
 
-    passed = all(value == "APPROVED" for value in decisions.values())
-    report: dict[str, Any] = {
-        "episode_date": str(episode_date),
-        "episode_number": episode_number,
-        "series_brief": SERIES_BRIEF,
-        "provider": "gemini",
-        "stages": [
-            {"specialist": name, "status": "responded" if outputs.get(name) else "failed",
-             "decision": decisions.get(name), "output": outputs.get(name, "")}
-            for name, _ in SPECIALISTS
-        ],
-        "review_decisions": decisions,
-        "review_status": "AGENT REVIEWS PASSED" if passed else "BLOCKED",
-        "approved_for_render": passed,
-        "parts_per_episode": PARTS_PER_EPISODE,
-        "rendered": False,
-        "published": False,
-    }
-    path = _report_path(episode_date, episode_number)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-
+    persist("COMPLETE")
+    final_report = json.loads(path.read_text(encoding="utf-8"))
     lines = [f"Episode {episode_number} — {episode_date}"]
     for name, _ in SPECIALISTS:
         lines.extend([f"\n## {name}\n", outputs.get(name, "")])
-    lines.append("\nAGENT REVIEWS PASSED" if passed else "\nAGENT REVIEWS BLOCKED: " +
-                 ", ".join(f"{name}={decision}" for name, decision in decisions.items()
-                           if decision != "APPROVED"))
+    lines.append("\nAGENT REVIEWS PASSED" if final_report["approved_for_render"] else
+        "\nAGENT REVIEWS BLOCKED: " + ", ".join(f"{name}={value}" for name, value in decisions.items() if value != "APPROVED"))
     lines.append(f"\nReview report: {path.relative_to(ROOT)}")
     return "\n".join(lines)
-
 
 def _render_and_verify(brain: AionBrain, plan: Any, output_mp4: Path, run_id: str) -> str:
     renderer_used = "multi_scene_pipeline"
