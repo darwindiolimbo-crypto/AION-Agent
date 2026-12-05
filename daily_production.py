@@ -40,7 +40,7 @@ def ask(message: str, provider: str = "gemini", history: list[dict[str, str]] | 
 
 
 def _decision(output: str) -> str:
-    match = re.search(r"^\\s*DECISION\\s*:\\s*(APPROVED|REVISIONS REQUIRED|REJECTED)\\s*$",
+    match = re.search(r"^\s*DECISION\s*:\s*(APPROVED|REVISIONS REQUIRED|REJECTED)\s*$",
                       output or "", flags=re.IGNORECASE | re.MULTILINE)
     return match.group(1).upper() if match else "MISSING"
 
@@ -57,16 +57,16 @@ def build_episode(episode_date: str, episode_number: int) -> str:
     outputs: dict[str, str] = {}
     decisions: dict[str, str] = {}
     for specialist, instruction in SPECIALISTS:
-        prior = "\\n\\n".join(
-            f"### {name} output\\n{value}" for name, value in outputs.items()
+        prior = "\n\n".join(
+            f"### {name} output\n{value}" for name, value in outputs.items()
         ) or "No prior specialist output."
         prompt = (
-            f"Series brief: {SERIES_BRIEF}.\\n"
-            f"Production date: {episode_date}; episode: {episode_number} of {EPISODES_PER_DAY}.\\n"
-            f"Structure: exactly {PARTS_PER_EPISODE} clearly labeled parts within this episode.\\n"
-            f"Your role: {specialist}.\\nTask: {instruction}\\n"
+            f"Series brief: {SERIES_BRIEF}.\n"
+            f"Production date: {episode_date}; episode: {episode_number} of {EPISODES_PER_DAY}.\n"
+            f"Structure: exactly {PARTS_PER_EPISODE} clearly labeled parts within this episode.\n"
+            f"Your role: {specialist}.\nTask: {instruction}\n"
             "Use the prior specialist handoffs below, correct problems rather than repeating them, "
-            "and preserve continuity. Do not claim assets were generated, edited, or exported.\\n\\n"
+            "and preserve continuity. Do not claim assets were generated, edited, or exported.\n\n"
             f"{prior}"
         )
         response = ask(prompt, provider="gemini")
@@ -96,16 +96,16 @@ def build_episode(episode_date: str, episode_number: int) -> str:
     }
     path = _report_path(episode_date, episode_number)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     lines = [f"Episode {episode_number} — {episode_date}"]
     for name, _ in SPECIALISTS:
-        lines.extend([f"\\n## {name}\\n", outputs.get(name, "")])
-    lines.append("\\nAGENT REVIEWS PASSED" if passed else "\\nAGENT REVIEWS BLOCKED: " +
+        lines.extend([f"\n## {name}\n", outputs.get(name, "")])
+    lines.append("\nAGENT REVIEWS PASSED" if passed else "\nAGENT REVIEWS BLOCKED: " +
                  ", ".join(f"{name}={decision}" for name, decision in decisions.items()
                            if decision != "APPROVED"))
-    lines.append(f"\\nReview report: {path.relative_to(ROOT)}")
-    return "\\n".join(lines)
+    lines.append(f"\nReview report: {path.relative_to(ROOT)}")
+    return "\n".join(lines)
 
 
 def _render_and_verify(brain: AionBrain, plan: Any, output_mp4: Path, run_id: str) -> str:
@@ -154,7 +154,7 @@ def run_daily_pipeline() -> None:
         planning_prompt = (
             f"{niche}. Episode {episode_number} of {EPISODES_PER_DAY}. "
             f"Build exactly {PARTS_PER_EPISODE} labeled story parts. "
-            "Use this approved editor handoff as production guidance:\\n" + edit_output
+            "Use this approved editor handoff as production guidance:\n" + edit_output
         )
         plan = brain.plan_episode(niche_prompt=planning_prompt, namespace="production")
         output_mp4 = ROOT / "production" / "video_out" / f"aion_{run_id}.mp4"
@@ -163,7 +163,7 @@ def run_daily_pipeline() -> None:
         except Exception as exc:
             report["render_status"] = "FAILED"
             report["render_error"] = str(exc)[:1000]
-            report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n",
+            report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n",
                                    encoding="utf-8")
             print(f"[AION] Episode {episode_number} render failed: {exc}")
             continue
@@ -199,7 +199,7 @@ def run_daily_pipeline() -> None:
         )
         report["published"] = publication_verified
         report["publication_status"] = "VERIFIED" if publication_verified else "NOT_VERIFIED"
-        report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n",
+        report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n",
                                encoding="utf-8")
         print(f"[AION] Episode {episode_number} rendered -> {video_path}; "
               f"publication={'verified' if publication_verified else 'not verified'}")
