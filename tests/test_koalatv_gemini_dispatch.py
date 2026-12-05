@@ -85,7 +85,7 @@ class GeminiDispatchParsingTests(unittest.TestCase):
     def test_rejects_ungated_audio_generation(self):
         self.assertEqual(
             validate_dispatch("music_producer", "Generate all audio now."),
-            "REJECTED_PROVIDER_NOT_GATED",
+            "REJECTED_AUDIO_GENERATION_DISABLED_USE_AUTHORIZED_MP3_INTAKE",
         )
 
     def test_rejects_fake_vocal_alignment(self):
