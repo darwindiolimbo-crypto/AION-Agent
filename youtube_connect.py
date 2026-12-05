@@ -17,41 +17,36 @@ SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
 RETRIABLE_STATUS = {500, 502, 503, 504}
 
 
+def _json_secret(name: str) -> dict[str, Any]:
+    raw = os.environ.get(name, "").strip()
+    if not raw: return {}
+    try: value = json.loads(raw)
+    except json.JSONDecodeError as exc: raise RuntimeError(f"{name} must contain valid JSON.") from exc
+    if not isinstance(value, dict): raise RuntimeError(f"{name} must contain a JSON object.")
+    return value
+
 def _get_credentials(token_file: str = "token.json") -> Credentials:
     client_id = os.environ.get("YT_CLIENT_ID", "").strip()
     client_secret = os.environ.get("YT_CLIENT_SECRET", "").strip()
     refresh_token = os.environ.get("YT_REFRESH_TOKEN", "").strip()
-
-    creds: Credentials | None = None
-    token_path = Path(token_file)
-
-    if client_id and client_secret and refresh_token:
-        creds = Credentials(
-            token=None,
-            refresh_token=refresh_token,
-            token_uri="https://oauth2.googleapis.com/token",
-            client_id=client_id,
-            client_secret=client_secret,
-            scopes=SCOPES,
-        )
-    elif token_path.exists():
-        creds = Credentials.from_authorized_user_file(str(token_path), SCOPES)
-    else:
-        raise RuntimeError(
-            "Missing YouTube OAuth credentials. Set YT_CLIENT_ID, YT_CLIENT_SECRET, "
-            "and YT_REFRESH_TOKEN (or provide token.json)."
-        )
-
-    if not creds.valid:
-        if creds.expired and creds.refresh_token:
-            creds.refresh(Request())
-            if token_path.exists():
-                token_path.write_text(creds.to_json(), encoding="utf-8")
-        else:
-            raise RuntimeError("YouTube OAuth credentials are invalid and cannot be refreshed.")
-
+    if not (client_id and client_secret and refresh_token):
+        raw_client = _json_secret("YOUTUBE_OAUTH_CLIENT_JSON")
+        client = raw_client.get("installed") or raw_client.get("web") or raw_client
+        token = _json_secret("YOUTUBE_TOKEN_JSON")
+        client_id = client_id or str(client.get("client_id") or token.get("client_id") or "").strip()
+        client_secret = client_secret or str(client.get("client_secret") or token.get("client_secret") or "").strip()
+        refresh_token = refresh_token or str(token.get("refresh_token") or "").strip()
+        if not refresh_token and Path(token_file).is_file():
+            saved = json.loads(Path(token_file).read_text(encoding="utf-8"))
+            refresh_token = str(saved.get("refresh_token") or "").strip()
+    if not (client_id and client_secret and refresh_token):
+        raise RuntimeError("Missing YouTube OAuth data: provide YT_* variables or YOUTUBE_OAUTH_CLIENT_JSON and YOUTUBE_TOKEN_JSON.")
+    creds = Credentials(token=None, refresh_token=refresh_token,
+        token_uri=str(client.get("token_uri") or "https://oauth2.googleapis.com/token") if 'client' in locals() else "https://oauth2.googleapis.com/token",
+        client_id=client_id, client_secret=client_secret, scopes=SCOPES)
+    # Always exchange the refresh token: token=None has no usable access token.
+    creds.refresh(Request())
     return creds
-
 
 def _normalize_tags(tags: list[str] | None, max_total_chars: int = 480) -> list[str]:
     clean: list[str] = []
@@ -152,8 +147,17 @@ def upload_video(
     if not video_id:
         raise RuntimeError(f"YouTube upload completed without video id: {response}")
 
-    return {
-        "video_id": video_id,
-        "watch_url": f"https://www.youtube.com/watch?v={video_id}",
-        "privacy_status": chosen_privacy,
-    }
+    # Verify the upload by reading the resource back through YouTube Data API.
+    readback = youtube.videos().list(part="snippet,status", id=video_id).execute()
+    items = readback.get("items") or []
+    if not items:
+        raise RuntimeError(f"YouTube accepted upload {video_id}, but read-back returned no video.")
+    uploaded = items[0]
+    actual_privacy = str(uploaded.get("status", {}).get("privacyStatus", ""))
+    actual_title = str(uploaded.get("snippet", {}).get("title", ""))
+    if actual_privacy != chosen_privacy or not actual_title:
+        raise RuntimeError("YouTube upload read-back did not confirm expected title and privacy.")
+    return {"video_id": video_id, "watch_url": f"https://www.youtube.com/watch?v={video_id}",
+        "privacy_status": actual_privacy, "verified": True,
+        "verification": {"method": "youtube_data_api_videos_list", "video_id": video_id,
+            "title": actual_title, "privacy_status": actual_privacy}}
