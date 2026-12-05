@@ -5,7 +5,19 @@ from pathlib import Path
 from unittest.mock import patch
 from scripts import queue_account_manager_daily as queue_script
 
+
 class AccountManagerDailyQueueTests(unittest.TestCase):
+    def _configure(self, tmp, tasks_path):
+        root = Path(tmp)
+        scope_path = root / "data" / "active_task_scope.json"
+        scope_path.parent.mkdir(parents=True, exist_ok=True)
+        scope_path.write_text(json.dumps({
+            "pause_all_other_departments": False,
+            "active_departments": ["youtube"],
+            "allowed_task_ids": [5],
+        }), encoding="utf-8")
+        return patch.object(queue_script, "TASKS", tasks_path), patch.object(queue_script, "ROOT", root)
+
     def test_requeues_task_5_only_and_keeps_task_assignment(self):
         with tempfile.TemporaryDirectory() as tmp:
             tasks_path = Path(tmp) / "tasks.json"
@@ -15,7 +27,8 @@ class AccountManagerDailyQueueTests(unittest.TestCase):
                  "status": "review_required", "report": "old.md", "processed_at": "yesterday"}
             ]
             tasks_path.write_text(json.dumps(tasks), encoding="utf-8")
-            with patch.object(queue_script, "TASKS", tasks_path):
+            task_patch, root_patch = self._configure(tmp, tasks_path)
+            with task_patch, root_patch:
                 queue_script.main()
             saved = json.loads(tasks_path.read_text(encoding="utf-8"))
             self.assertEqual(saved[0]["status"], "review_required")
@@ -28,9 +41,11 @@ class AccountManagerDailyQueueTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             tasks_path = Path(tmp) / "tasks.json"
             tasks_path.write_text(json.dumps([{"id": 4}]), encoding="utf-8")
-            with patch.object(queue_script, "TASKS", tasks_path):
+            task_patch, root_patch = self._configure(tmp, tasks_path)
+            with task_patch, root_patch:
                 with self.assertRaises(SystemExit):
                     queue_script.main()
+
 
 if __name__ == "__main__":
     unittest.main()
