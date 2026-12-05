@@ -128,14 +128,12 @@ class AionBrain:
 
     def plan_episode(self, niche_prompt: str, namespace: str = "production") -> EpisodePlan:
         context_block = self.memory.build_prompt_context(niche_prompt, namespace=namespace)
-
         system_instruction = (
             "You are AION's executive production brain. "
             "Follow all CANONICAL RULES and ACTIVE DEPARTMENT HANDOFFS strictly. "
-            "Produce a tight, high-retention 35-55 second vertical video script broken into 4 to 6 punchy scenes. "
-            "Return ONLY valid JSON matching the requested schema."
+            "Produce an original, age-appropriate 35-55 second vertical video script "
+            "broken into 4 to 6 punchy scenes. Return ONLY valid JSON matching the schema."
         )
-
         prompt = f"""{context_block}
 
 ## TASK
@@ -205,48 +203,40 @@ JSON Schema:
             return self._fallback_plan(niche_prompt, base_slug)
 
         plan = self.execute_with_retry(
-            "plan_episode",
-            _call_gemini,
-            fallback_fn=_plan_fallback,
-            retries=3,
+            "plan_episode", _call_gemini, fallback_fn=_plan_fallback, retries=3,
         )
-
         self.memory.remember(
-            tier="handoff",
-            namespace=namespace,
-            key="latest_planned_episode",
+            tier="handoff", namespace=namespace, key="latest_planned_episode",
             content=f"Planned '{plan.title}' ({plan.topic_slug}) with {len(plan.scenes)} scenes using {self.model}.",
-            metadata=asdict(plan),
-            ttl_hours=48,
+            metadata=asdict(plan), ttl_hours=48,
         )
         return plan
 
-    def record_completion(self, run_id: str, plan: EpisodePlan, video_path: str, video_url: str = "") -> Path:
-        self.memory.mark_topic_published(
-            topic_slug=plan.topic_slug,
-            title=plan.title,
-            platform="youtube",
-            video_url=video_url,
-        )
+    def record_completion(
+        self, run_id: str, plan: EpisodePlan, video_path: str,
+        video_url: str = "", *, publication_verified: bool = False,
+    ) -> Path:
+        if publication_verified and video_url.startswith(("https://www.youtube.com/", "https://youtu.be/")):
+            self.memory.mark_topic_published(
+                topic_slug=plan.topic_slug, title=plan.title,
+                platform="youtube", video_url=video_url,
+            )
         self.memory.remember(
-            tier="episodic",
-            namespace="production",
-            key=f"run_{run_id}",
-            content=f"Produced '{plan.title}' -> {video_path} ({video_url or 'artifact-only'})",
+            tier="episodic", namespace="production", key=f"run_{run_id}",
+            content=f"Rendered '{plan.title}' -> {video_path} "
+                    f"({'verified YouTube publication: ' + video_url if publication_verified else 'publication not verified'})",
             importance=7,
         )
         manifest = self.runs_dir / f"{run_id}.json"
         manifest.write_text(
-            json.dumps(
-                {
-                    "run_id": run_id,
-                    "completed_at": datetime.now(timezone.utc).isoformat(),
-                    "video_path": video_path,
-                    "video_url": video_url,
-                    "plan": asdict(plan),
-                },
-                indent=2,
-            ),
+            json.dumps({
+                "run_id": run_id,
+                "completed_at": datetime.now(timezone.utc).isoformat(),
+                "video_path": video_path,
+                "video_url": video_url,
+                "publication_verified": bool(publication_verified),
+                "plan": asdict(plan),
+            }, indent=2),
             encoding="utf-8",
         )
         return manifest
