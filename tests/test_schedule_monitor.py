@@ -9,6 +9,11 @@ class ScheduleMonitorOverdueTests(unittest.TestCase):
         now = datetime(2026, 11, 30, 12, 0, tzinfo=timezone.utc)  # Monday 20:00 Manila
         inventory = {
             "daily_cycle": {},
+            "active_scope": {
+                "pause_all_other_departments": True,
+                "active_departments": ["weekly_music"],
+                "allowed_task_ids": [4],
+            },
             "agents": [
                 {
                     "id": "lyric_video_producer",
@@ -20,6 +25,7 @@ class ScheduleMonitorOverdueTests(unittest.TestCase):
         tasks = [
             {
                 "id": 4,
+                "department": "weekly_music",
                 "schedule": (
                     "Monday 08:30 Asia/Manila chart research; "
                     "Monday 08:45 Asia/Manila rights clearance; "
@@ -40,6 +46,11 @@ class ScheduleMonitorOverdueTests(unittest.TestCase):
         now = datetime(2026, 12, 1, 12, 0, tzinfo=timezone.utc)  # Tuesday 20:00 Manila
         inventory = {
             "daily_cycle": {},
+            "active_scope": {
+                "pause_all_other_departments": True,
+                "active_departments": ["weekly_music"],
+                "allowed_task_ids": [4],
+            },
             "agents": [
                 {"id": "weekly_agent", "schedule": "Monday 08:30 Asia/Manila"}
             ],
