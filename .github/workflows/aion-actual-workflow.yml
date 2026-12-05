@@ -44,9 +44,11 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          AION_TOPIC_PROMPT: ${{ github.event.inputs.topic_prompt }}
-          AION_AUTO_UPLOAD: ${{ github.event.inputs.auto_upload }}
-          AION_YT_PRIVACY: ${{ github.event.inputs.yt_privacy }}
+          YOUTUBE_OAUTH_CLIENT_JSON: ${{ secrets.YOUTUBE_OAUTH_CLIENT_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          AION_TOPIC_PROMPT: ${{ github.event.inputs.topic_prompt || 'Koala animated adventure and Top 10 creative production insights' }}
+          AION_AUTO_UPLOAD: ${{ github.event_name == 'schedule' && 'true' || github.event.inputs.auto_upload || 'true' }}
+          AION_YT_PRIVACY: ${{ github.event.inputs.yt_privacy || 'unlisted' }}
         run: python run_actual_workflow.py
 
       - name: Upload Produced Video Artifact
