@@ -140,14 +140,16 @@ def run_daily_pipeline() -> None:
     episode_date = datetime.now(timezone.utc).date().isoformat()
     niche = os.getenv("AION_TOPIC_PROMPT", SERIES_BRIEF)
     for episode_number in range(1, EPISODES_PER_DAY + 1):
-        review_text = build_episode(episode_date, episode_number)
-        if "AGENT REVIEWS PASSED" not in review_text:
+        build_episode(episode_date, episode_number)
+        review_path = _report_path(episode_date, episode_number)
+        review_report = json.loads(review_path.read_text(encoding="utf-8"))
+        if review_report.get("approved_for_render") is not True:
             print(f"[AION] Episode {episode_number} blocked by specialist review; no render attempted.")
             continue
 
         run_id = f"{episode_date.replace('-', '')}_episode{episode_number}"
-        report_path = _report_path(episode_date, episode_number)
-        report = json.loads(report_path.read_text(encoding="utf-8"))
+        report_path = review_path
+        report = review_report
         edit_output = next(item["output"] for item in report["stages"]
                            if item["specialist"] == "video_editor")
         brain = AionBrain()
