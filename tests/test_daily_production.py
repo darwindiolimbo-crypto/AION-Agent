@@ -9,10 +9,10 @@ class DailyProductionTests(unittest.TestCase):
         "SCRIPT OUTPUT",
         "STORYBOARD OUTPUT",
         "EDIT OUTPUT",
-        "SAFETY REVIEW\nDECISION: APPROVED",
-        "METADATA OUTPUT\nDECISION: APPROVED",
-        "STORY REVIEW\nDECISION: APPROVED",
-        "GROWTH REVIEW\nDECISION: APPROVED",
+        "SAFETY REVIEW\\nDECISION: APPROVED",
+        "METADATA OUTPUT\\nDECISION: APPROVED",
+        "STORY REVIEW\\nDECISION: APPROVED",
+        "GROWTH REVIEW\\nDECISION: APPROVED",
     ])
     def test_episode_pipeline_runs_specialists_in_sequence(self, mocked_ask):
         result = daily_production.build_episode("2026-11-29", 1)
@@ -23,19 +23,21 @@ class DailyProductionTests(unittest.TestCase):
         ):
             self.assertIn(expected, result)
         self.assertEqual(mocked_ask.call_count, 7)
-        self.assertTrue(all(call.kwargs["provider"] == "openrouter"
+        self.assertTrue(all(call.kwargs["provider"] == "gemini"
                             for call in mocked_ask.call_args_list))
         self.assertTrue(all("mischievous little koala" in call.args[0].lower()
                             for call in mocked_ask.call_args_list))
         self.assertTrue(all("funny children's entertainment" in call.args[0].lower()
                             for call in mocked_ask.call_args_list))
+        self.assertIn("SCRIPT OUTPUT", mocked_ask.call_args_list[1].args[0])
+        self.assertIn("STORYBOARD OUTPUT", mocked_ask.call_args_list[2].args[0])
 
     @patch("daily_production.ask", side_effect=[
         "SCRIPT OUTPUT", "STORYBOARD OUTPUT", "EDIT OUTPUT",
-        "SAFETY REVIEW\nDECISION: REVISIONS REQUIRED",
-        "METADATA OUTPUT\nDECISION: APPROVED",
-        "STORY REVIEW\nDECISION: APPROVED",
-        "GROWTH REVIEW\nDECISION: APPROVED",
+        "SAFETY REVIEW\\nDECISION: REVISIONS REQUIRED",
+        "METADATA OUTPUT\\nDECISION: APPROVED",
+        "STORY REVIEW\\nDECISION: APPROVED",
+        "GROWTH REVIEW\\nDECISION: APPROVED",
     ])
     def test_failed_safety_review_blocks_agent_approval(self, mocked_ask):
         result = daily_production.build_episode("2026-11-29", 1)
