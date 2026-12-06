@@ -40,7 +40,7 @@ def local_audio_file(value):
     if not isinstance(value, str) or not value.strip():
         return None
     path = (ROOT / value).resolve()
-    allowed_roots = ((BASE / "assets").resolve(), (BASE / "audio").resolve(), Path("/storage/emulated/0/Music").resolve())
+    allowed_roots = ((BASE / "assets").resolve(), (BASE / "audio").resolve())
     if not any(root == path or root in path.parents for root in allowed_roots):
         return None
     return path if path.is_file() and path.stat().st_size > 0 else None
