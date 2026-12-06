@@ -1,14 +1,14 @@
 # KoalaTV Gemini Hourly Supervisor
 
-- Checked: 2026-12-06T01:11:46.516384+00:00
+- Checked: 2026-12-06T09:25:55.743677+00:00
 - AI supervisor: Gemini/gemini-3.1-flash-lite
 - Overall status: blocked
-- Summary: Task #4 remains blocked due to missing source assets, lack of phone-side execution connectivity, and deterministic source-intake adapter limitations.
+- Summary: Task #4 is blocked by missing asset intake, lack of Android-side render pipeline integration, and source-intake limitations. No valid lyric videos are ready for production.
 
 ## Findings
-- [critical] Asset Availability: 19 of 20 entries lack required lyrics, LRC, SRT, background imagery, and artwork files in production manifests. Multiple entries (11-13, 15-20) lack the source audio file. — Action: Execute sequential asset intake and local manifest registration per production order.
-- [critical] Execution Pipeline: The GitHub cloud worker cannot access Android/Termux storage; Task #4 is currently blocked by lack of connectivity between cloud manifest and device-side FFmpeg rendering. — Action: Initiate Android Termux-side worker pull and verify file integrity using FFprobe as per 2026-12-04 owner directive.
-- [high] Source Intake: Current MP3 source adapter in production code remains misaligned with the owner's directive, requiring an audio_rights_evidence_file before proceeding. — Action: Repair the source-intake adapter to accept repository-relative paths without requiring a rights-evidence file, consistent with the owner's instruction to evaluate claims only after upload.
+- [critical] Asset Integrity: 10/20 entries lack audio_file; 20/20 entries lack lyrics, SRT, background, and artwork files. — Action: Execute sequential media intake and processing per the manifest after resolving the audio_rights_evidence_file dependency in the cloud worker.
+- [critical] Code/Execution: Cloud-based worker cannot perform Android Termux rendering or Gemini Apps image generation as required by the 2026-12-04 owner directive. — Action: Establish the bridge between GitHub cloud workers and the local Android Termux environment for pipeline execution.
+- [high] Source Intake: Cloud worker audio adapter remains blocked waiting for an 'audio_rights_evidence_file' before processing the committed MP3s. — Action: Update the source adapter to recognize production/music_lyric_videos/audio/ as the authoritative source without requiring an extra rights evidence file.
 
 ## Automatic recovery attempts
 - No safe transient retry was justified.
@@ -77,13 +77,11 @@
 - entry 13 lyrics_file missing
 
 ## Blockers
-- Missing lyric/SRT/artwork/background assets for 19/20 entries
-- Android/Termux device-side execution path disconnected from cloud worker
-- Source intake adapter incorrectly requires audio_rights_evidence_file
-- Lack of 4 independent hash-bound reviews for pending assets
+- Android Termux-side AION agent not connected to GitHub cloud worker dispatch.
+- Source-intake adapter requires an unimplemented audio_rights_evidence_file for valid manifest processing.
+- Missing lyric text, LRC/SRT timing, and Gemini Apps still artwork for all 20 entries.
 
 ## Next actions
-- AION developer/repair agent: Remove the requirement for audio_rights_evidence_file from the source-intake adapter.
-- Android Termux worker: Pull latest main, verify committed MP3s with FFprobe, and record SHA-256 in manifest.
-- Music lyric video producer: Begin sequential lyric/LRC/SRT generation for indexed entries.
-- Music video editor: Execute initial test render for Rank 1 (Last Christmas) after assets verified.
+- Fix audio_rights_evidence_file dependency in production/music_lyric_videos/adapter.py.
+- Initialize sequential asset generation: lyrics discovery, Gemini Apps artwork handoff, and audio-to-LRC timing.
+- Coordinate with the Android Termux-side worker to pull the latest main and initiate the sequential rendering of ranks 1-20.
