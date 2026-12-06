@@ -94,6 +94,21 @@ def inspect_entry(entry: dict[str, Any]) -> dict[str, Any]:
     srt = inspect_file(entry.get("srt_file"))
     artwork = inspect_image(entry.get("background_file"))
 
+    rights = entry.get("rights") if isinstance(entry.get("rights"), dict) else {}
+    rights_blockers = []
+    for right_name in ("master", "composition", "lyrics"):
+        item = rights.get(right_name) if isinstance(rights.get(right_name), dict) else {}
+        evidence_path = resolve_repo_file(item.get("evidence_file"))
+        if item.get("status") != "CLEARED" or not evidence_path or not evidence_path.is_file():
+            rights_blockers.append(right_name + "_rights_not_cleared_or_evidence_missing")
+            continue
+        try:
+            rights_doc = json.loads(evidence_path.read_text(encoding="utf-8"))
+            track = rights_doc.get("track", {})
+            if rights_doc.get("status") not in {"CLEARED", "VERIFIED"} or any(track.get(key) != entry.get(key) for key in ("territory", "rank", "artist", "title", "chart_week")):
+                rights_blockers.append(right_name + "_rights_evidence_invalid_or_wrong_track")
+        except (OSError, ValueError, json.JSONDecodeError):
+            rights_blockers.append(right_name + "_rights_evidence_unreadable")
     alignment = entry.get("lyric_alignment") or {}
     alignment_status = alignment.get("status", "MISSING")
     evidence = inspect_file(alignment.get("evidence_file"))
@@ -135,6 +150,7 @@ def inspect_entry(entry: dict[str, Any]) -> dict[str, Any]:
         "lrc": lrc,
         "srt": srt,
         "artwork": artwork,
+        "rights": {"status": "PRESENT" if not rights_blockers else "BLOCKED", "blockers": rights_blockers},
     }
     missing_or_invalid = [
         name for name, item in required.items() if item.get("status") != "PRESENT"
