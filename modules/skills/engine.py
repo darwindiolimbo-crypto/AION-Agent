@@ -103,6 +103,16 @@ def select_skills(task, agent="", department=""):
     )).lower()
     registered = load_skill_registry()
     selected = ["using-superpowers"] if "using-superpowers" in registered else []
+    specialist_routes = {
+        "lyrics_source_agent": "koalatv-lyrics-source-and-provenance",
+        "lyrics_audio_sync_agent": "koalatv-lyrics-audio-sync",
+        "lyrics_scrutiny_agent": "koalatv-lyrics-scrutiny",
+        "youtube_copyright_guardian": "koalatv-youtube-copyright-guardian",
+    }
+    agent_key = str(agent or "").lower()
+    for specialist_id, skill_id in specialist_routes.items():
+        if specialist_id in agent_key and skill_id in registered:
+            selected.append(skill_id)
     for skill, needles in RULES.items():
         if skill in registered and any(needle in text for needle in needles):
             selected.append(skill)
