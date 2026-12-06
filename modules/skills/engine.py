@@ -87,10 +87,10 @@ RULES = {
     "aion-gemini-bridge": ("gemini", "brain", "specialist request", "brain response"),
     "aion-plugin-capabilities": ("plugin", "integration", "connector", "capability", "external tool"),
     "aion-skill-lifecycle": ("skills", "skill registry", "skill loading", "register skill", "skill execution"),
-    "koalatv-lyrics-source-and-provenance": ("lyrics source", "lyrics provenance", "lyric source", "lyrics research", "source lyrics"),
-    "koalatv-lyrics-audio-sync": ("lyrics timing", "audio alignment", "lrc", "srt", "timestamped lyrics", "lyric synchronization"),
-    "koalatv-lyrics-scrutiny": ("lyrics scrutiny", "alignment scrutiny", "verify lyric timing", "listening review", "lyric qa"),
-    "koalatv-youtube-copyright-guardian": ("copyright guardian", "copyright monitoring", "copyright claim", "copyright strike", "youtube restrictions", "copyright fix plan"),
+    "koalatv-lyrics-source-and-provenance": ("lyrics_source_agent", "lyrics source", "lyrics provenance", "lyric source", "lyrics research", "source lyrics"),
+    "koalatv-lyrics-audio-sync": ("lyrics_audio_sync_agent", "lyrics timing", "audio alignment", "lrc", "srt", "timestamped lyrics", "lyric synchronization"),
+    "koalatv-lyrics-scrutiny": ("lyrics_scrutiny_agent", "lyrics scrutiny", "alignment scrutiny", "verify lyric timing", "listening review", "lyric qa"),
+    "koalatv-youtube-copyright-guardian": ("youtube_copyright_guardian", "copyright guardian", "copyright monitoring", "copyright claim", "copyright strike", "youtube restrictions", "copyright fix plan"),
 }
 
 def select_skills(task, agent="", department=""):
