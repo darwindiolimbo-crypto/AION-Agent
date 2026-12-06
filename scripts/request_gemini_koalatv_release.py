@@ -160,15 +160,15 @@ def main():
     command = """GEMINI EXECUTION COMMAND — KOALATV GEMINI JPG + AUTHORIZED MP3 + TIMED LYRICS + FFMPEG MP4
 
 SCOPE
-Task #4 only: Philippines Top 10 and Billboard Global 200 Top 10, sequentially. Owner is phone-only and free-only. Final rendering runs in Android Termux.
+Task #4 only: Philippines Top 10 and Billboard Global 200 Top 10, sequentially. Production must run entirely on GitHub-hosted Ubuntu cloud workers. Android and Termux are not part of the production path.
 
 REQUIRED WORKFLOW FOR EACH TRACK
 1. Verify the official dated chart entry, exact artist/title/rank, and official chart reference.
 2. Find a lawful direct full-track MP3 download source. Rights clearance must verify explicit download, reproduction, synchronization, YouTube publication, territory and monetization permissions. Never rip YouTube/Spotify/streaming services, bypass DRM, or substitute previews. No permission means BLOCKED_AUDIO_SOURCE.
 3. Find lyrics from a lawful source. Verify lyric-text reproduction and synchronization rights separately. No permission means BLOCKED_LYRICS_RIGHTS. Never copy lyrics from arbitrary websites without permission.
 4. Align every licensed lyric line to the actual MP3 vocals and create LRC plus SRT using genuine audio alignment and human review. Never invent lyrics or evenly space timestamps. Bind evidence to MP3, lyric text, LRC and SRT hashes.
-5. Create a unique still JPG in the free Gemini Apps image generator (Nano Banana). The JPG must depict a scene clearly related to the exact song title/theme. Do not call the Gemini image API, request billing, use a paid service, or use another image backend. A prompt alone is not an image. AION prepares each title-specific prompt, opens Gemini Apps, watches Android Downloads, then imports, verifies, hashes and registers the downloaded JPG automatically. The owner only generates and saves each image; no per-track registration command. Keep track-bound prompt, image hash, dimensions and owner source attestation.
-6. Render the full MP3 + timestamped lyrics + unique Gemini JPG as a complete 1920x1080, 30fps MP4 using FFmpeg/FFprobe in Termux. The JPG is a still background for the full audio duration. No GIF, no animation stage, no audio generation, no audio looping/stretching.
+5. Generate a unique song-specific still JPG using the configured Gemini image API from the cloud worker. The JPG must depict a scene clearly related to the exact song title/theme. Do not call the Gemini image API, request billing, use a paid service, or use another image backend. A prompt alone is not an image. The cloud worker generates the image, verifies dimensions, hashes the bytes, and stores a model/request receipt plus track-bound provenance JSON alongside the JPG. Keep track-bound prompt, image hash, dimensions and owner source attestation.
+6. Render the full authorized MP3 + timestamped lyrics + unique Gemini JPG as a complete 1920x1080, 30fps MP4 using FFmpeg/FFprobe on GitHub-hosted Ubuntu. The JPG is a still background for the full audio duration. No GIF, no animation stage, no audio generation, no audio looping/stretching.
 7. Verify complete source duration, full decode, audio integrity/clipping/distortion, AV sync, lyric timing, JPG dimensions, MP4 dimensions/duration and exact SHA-256.
 8. Keep rights and independent hash-bound approvals as hard release gates. Do not upload without owner authorization, all rights, QA, four independent approvals and YouTube preflight. Preserve genuine upload receipts and public visibility read-back only.
 
@@ -176,13 +176,13 @@ DISPATCH AND EVIDENCE
 Inspect actual files and evidence before reporting progress. Distinguish response_received from artifact_verified, blocked, failed and released. Dispatch only agents assigned to Task #4. Provide exact paths, missing artifacts, root cause and next action. Never infer files from manifest claims. Never claim dispatch, render, upload or approval without receipts.
 
 HARD RULES
-- No audio creation, composition, synthesis, instrumental generation, ACE-Step, ComfyUI, remote GPU, cloud rendering or online editor.
+- No audio creation, composition, synthesis, instrumental generation, ACE-Step, ComfyUI, or fake placeholder media. Cloud FFmpeg rendering is the required production path.
 - Free Gemini Apps image generation only; no Gemini image API or paid billing. If Gemini Apps free quota is exhausted, pause and report the exact blocker; do not switch providers.
 - One song-specific JPG per track; no GIFs anywhere in the production pipeline.
 - Full authorized MP3s only; no rips, previews, placeholders, generated audio, or altered audio.
 - Lyrics must be lawfully obtained and audio-aligned; no invented lyrics or evenly spaced timestamps.
 - Preserve local/runtime data and uncommitted work. No smoke tests, demo MP4s, fake hashes, fake approvals or fabricated upload receipts.
-- Final MP4 rendering happens in Android Termux with FFmpeg/FFprobe.
+- Final MP4 rendering happens on GitHub-hosted Ubuntu with FFmpeg/FFprobe.
 
 MANDATORY TASK #4 OUTPUTS
 - Chart researcher: dated official chart entries, ten unique songs per territory, documented cross-chart deduplication.
