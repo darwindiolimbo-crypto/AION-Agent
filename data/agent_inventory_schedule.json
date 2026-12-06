@@ -211,6 +211,48 @@
       "queue_task_id": 4,
       "enabled": true,
       "task": "Repair only code/workflows directly blocking Task #4 Top 10 production or YouTube publishing; preserve main-only workflow and existing data."
+    },
+    {
+      "id": "lyrics_source_agent",
+      "title": "Lyrics Research and Provenance Agent",
+      "schedule": "Per-track Task #4 handoff; before lyric alignment",
+      "task": "Collect exact-recording lyrics from at least two independent sources; hash audio and lyrics; preserve differences and provenance. No rights gating or rights-field edits.",
+      "deliverable": "UTF-8 lyrics text, source-difference report, provenance JSON, manifest lyrics_text_file/lyrics_source_file",
+      "queue_task_id": 4,
+      "enabled": true,
+      "skill": "koalatv-lyrics-source-and-provenance"
+    },
+    {
+      "id": "lyrics_audio_sync_agent",
+      "title": "Lyrics-to-Audio Synchronization Agent",
+      "schedule": "Per-track Task #4 handoff; after lyrics provenance",
+      "task": "Use installed forced alignment or ASR word timestamps; create audio-hash-bound LRC/SRT/align JSON; never invent timestamps and never mark VERIFIED.",
+      "deliverable": "LRC, SRT, align JSON, offset check, manifest status UNVERIFIED",
+      "queue_task_id": 4,
+      "enabled": true,
+      "skill": "koalatv-lyrics-audio-sync"
+    },
+    {
+      "id": "lyrics_scrutiny_agent",
+      "title": "Independent Lyrics Scrutiny and Timing Agent",
+      "schedule": "Per-track Task #4 handoff; after alignment and render",
+      "task": "Independently audit hashes, cues, LRC/SRT parity, ASR WER, child-safety flags and rendered video; require owner listening review before VERIFIED.",
+      "deliverable": "Scrutiny report and owner listening checklist; VERIFIED only after all gates and owner review",
+      "queue_task_id": 4,
+      "enabled": true,
+      "skill": "koalatv-lyrics-scrutiny"
+    },
+    {
+      "id": "youtube_copyright_guardian",
+      "title": "YouTube Copyright Guardian",
+      "schedule": "Daily and immediately after each upload batch",
+      "task": "Read-only monitor upload ledger and channel API status; write copyright alerts and practical owner-action fix plans. Never change YouTube state.",
+      "deliverable": "reports/copyright_guardian_latest.json, dated Markdown report and copyright_fix_plan.json",
+      "queue_task_id": 4,
+      "enabled": true,
+      "skill": "koalatv-youtube-copyright-guardian",
+      "workflow_script": "scripts/koalatv_copyright_guardian.py",
+      "permissions": "channel_read_only"
     }
   ],
   "daily_cycle": {
