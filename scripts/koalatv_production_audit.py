@@ -49,10 +49,20 @@ def assess(entry, releases, uploads):
     blockers = []
     territory = str(entry.get("territory", ""))
     rights = entry.get("rights") if isinstance(entry.get("rights"), dict) else {}
-    # Copyright matching/restrictions are evaluated by YouTube after upload.
-    # AION records actual platform outcomes; it does not pre-classify or gate
-    # chart entries on a separate source-use permission score.
-    rights_state = {"platform_evaluation": "AWAITING_YOUTUBE"}
+    rights_state = {}
+    for right_name in ("master", "composition", "lyrics"):
+        item = rights.get(right_name) if isinstance(rights.get(right_name), dict) else {}
+        evidence_value = item.get("evidence_file")
+        evidence_path = local_file(evidence_value, roots=(BASE / "assets",)) if evidence_value else None
+        evidence_doc = read_json(evidence_path, {}) if evidence_path else {}
+        track = evidence_doc.get("track", {}) if isinstance(evidence_doc, dict) else {}
+        matched = all(track.get(key) == entry.get(key) for key in ("territory", "rank", "artist", "title", "chart_week"))
+        if item.get("status") != "CLEARED" or not evidence_path or evidence_doc.get("status") not in {"CLEARED", "VERIFIED"} or not matched:
+            blockers.append("RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:" + right_name)
+            rights_state[right_name] = "BLOCKED"
+        else:
+            rights_state[right_name] = "CLEARED"
+    rights_state["platform_evaluation"] = "AWAITING_YOUTUBE_AFTER_UPLOAD"
     audio = local_audio_file(entry.get("audio_file"))
     audio_hash = digest(audio) if audio else None
     if not audio or not HEX64.fullmatch(str(entry.get("audio_sha256", "")).lower()) or entry.get("audio_sha256") != audio_hash:
