@@ -1,21 +1,21 @@
-name: Koala GitHub Asset Audit & Termux Handoff
+name: Koala Weekly Lyrics Library & Termux Handoff
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 2 * * *"
+    - cron: "0 2 * * 1"
 
 permissions:
   contents: read
 
 concurrency:
-  group: koala-github-asset-audit
+  group: koala-weekly-lyrics-library
   cancel-in-progress: false
 
 jobs:
-  audit_and_prepare_handoff:
+  weekly_lyrics_library:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -25,22 +25,24 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install audit dependency
+      - name: Build weekly LRCLIB index for chart Top 10s
         run: |
-          python -m pip install --upgrade pip
-          python -m pip install pillow
+          python -m py_compile scripts/koala_lrclib_library.py
+          python scripts/koala_lrclib_library.py --download-cleared
 
       - name: Audit actual weekly manifest assets
         run: |
           python scripts/koala_github_preflight.py
 
-      - name: Upload audit report and Termux render queue
+      - name: Upload weekly lyrics index, eligible LRC files, and Termux handoff
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: koala-termux-handoff-${{ github.run_id }}
+          name: koala-weekly-lyrics-library-${{ github.run_id }}
           path: |
+            production/music_lyric_videos/lyrics_library/latest_library.json
+            production/music_lyric_videos/lyrics_library/*.lrc
             production/music_lyric_videos/preflight/latest_preflight.json
             production/music_lyric_videos/preflight/termux_render_queue.json
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 30
