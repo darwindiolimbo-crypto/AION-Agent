@@ -1,6 +1,6 @@
 # KoalaTV Hourly Supervisor Audit
 
-- Checked: 2026-12-06T02:55:40.897933+08:00
+- Checked: 2026-12-06T09:11:45.362466+08:00
 - Timezone: Asia/Manila
 - Owner focus: strict task-ID allowlist 4; animation, growth campaigns, creator discovery and unrelated work are paused.
 - Account Manager activity is limited to KoalaTV Top 10 release verification.

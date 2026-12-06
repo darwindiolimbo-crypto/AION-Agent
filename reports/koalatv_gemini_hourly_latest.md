@@ -1,15 +1,14 @@
 # KoalaTV Gemini Hourly Supervisor
 
-- Checked: 2026-12-05T18:55:41.792861+00:00
+- Checked: 2026-12-06T01:11:46.516384+00:00
 - AI supervisor: Gemini/gemini-3.1-flash-lite
 - Overall status: blocked
-- Summary: Task #4 is blocked by a combination of missing assets for 19 of the 20 chart entries, an unresolved audio-rights-evidence requirement in the source-intake adapter, and an unlinked Android Termux rendering pipeline.
+- Summary: Task #4 remains blocked due to missing source assets, lack of phone-side execution connectivity, and deterministic source-intake adapter limitations.
 
 ## Findings
-- [critical] Asset Acquisition: 19 out of 20 entries lack required lyrics, LRC, SRT, background, and artwork files. 10 of the Global entries lack lyrics/LRC/SRT/artwork despite audio intake presence. — Action: Execute sequential asset gathering for each entry starting with Global Rank 1 as per owner directives.
-- [high] Source Intake Adapter: The current MP3 source adapter still requires an audio_rights_evidence_file which acts as a technical blocker for the discovery/download mode. — Action: Refactor source adapter to bypass rights-evidence file dependency for discovery, adhering to owner directive that pre-upload permission scoring is prohibited.
-- [critical] Rendering Pipeline: The Android Termux-side AION agent is not connected to the cloud worker, preventing execution of the full-track FFmpeg render pipeline. — Action: Establish communication bridge between GitHub cloud-based manifest manager and Android Termux local renderer.
-- [medium] YouTube Ledger: 10 historical Global entries are flagged as 'invalidated_bad_media_quality' due to previous sub-optimal length; these have not been purged or corrected. — Action: Maintain existing historical ledger records as evidence; proceed with new full-length renders as per P0 directives.
+- [critical] Asset Availability: 19 of 20 entries lack required lyrics, LRC, SRT, background imagery, and artwork files in production manifests. Multiple entries (11-13, 15-20) lack the source audio file. — Action: Execute sequential asset intake and local manifest registration per production order.
+- [critical] Execution Pipeline: The GitHub cloud worker cannot access Android/Termux storage; Task #4 is currently blocked by lack of connectivity between cloud manifest and device-side FFmpeg rendering. — Action: Initiate Android Termux-side worker pull and verify file integrity using FFprobe as per 2026-12-04 owner directive.
+- [high] Source Intake: Current MP3 source adapter in production code remains misaligned with the owner's directive, requiring an audio_rights_evidence_file before proceeding. — Action: Repair the source-intake adapter to accept repository-relative paths without requiring a rights-evidence file, consistent with the owner's instruction to evaluate claims only after upload.
 
 ## Automatic recovery attempts
 - No safe transient retry was justified.
@@ -78,12 +77,13 @@
 - entry 13 lyrics_file missing
 
 ## Blockers
-- BLOCKED_ASSET_ACQUISITION: 19/20 entries incomplete
-- BLOCKED_AUDIO_SOURCE: audio_rights_evidence_file dependency required by adapter
-- BLOCKED_EXECUTION_PATH: Android Termux rendering bridge not connected
+- Missing lyric/SRT/artwork/background assets for 19/20 entries
+- Android/Termux device-side execution path disconnected from cloud worker
+- Source intake adapter incorrectly requires audio_rights_evidence_file
+- Lack of 4 independent hash-bound reviews for pending assets
 
 ## Next actions
-- Execute asset discovery/intake for lyrics, LRC/SRT, and unique Gemini JPGs for entry #1 (Last Christmas).
-- Perform technical repair on source-intake adapter to remove audio_rights_evidence_file dependency.
-- Sync Android Termux worker to latest main and trigger local FFmpeg render once assets for Rank 1 are verified.
-- Perform full QA and 4-peer review on Rank 1 render before considering for youtube_publisher.
+- AION developer/repair agent: Remove the requirement for audio_rights_evidence_file from the source-intake adapter.
+- Android Termux worker: Pull latest main, verify committed MP3s with FFprobe, and record SHA-256 in manifest.
+- Music lyric video producer: Begin sequential lyric/LRC/SRT generation for indexed entries.
+- Music video editor: Execute initial test render for Rank 1 (Last Christmas) after assets verified.
