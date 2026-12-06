@@ -43,11 +43,13 @@ def resolve_repo_file(value: Any) -> Path | None:
 def inspect_file(value: Any, expected_sha256: str | None = None) -> dict[str, Any]:
     if not isinstance(value, str) or not value.strip():
         return {"status": "MISSING_PATH", "path": value or ""}
-    path = resolve_repo_file(value)
+    raw_path = Path(value.strip()).expanduser()
+    device_path = raw_path.is_absolute() and str(raw_path).startswith("/storage/emulated/0/Music/")
+    path = raw_path if device_path else resolve_repo_file(value)
     if path is None:
         return {"status": "INVALID_PATH", "path": value}
     if not path.is_file():
-        return {"status": "MISSING_FILE", "path": value}
+        return {"status": "DEVICE_ONLY_PATH" if device_path else "MISSING_FILE", "path": value}
     result = {
         "status": "PRESENT",
         "path": value,
@@ -93,13 +95,39 @@ def inspect_entry(entry: dict[str, Any]) -> dict[str, Any]:
     artwork = inspect_image(entry.get("background_file"))
 
     alignment = entry.get("lyric_alignment") or {}
-    alignment_audio_sha = alignment.get("audio_sha256")
-    alignment_hash_ok = (
-        not alignment_audio_sha
-        or (audio.get("sha256") and alignment_audio_sha == audio.get("sha256"))
-    )
     alignment_status = alignment.get("status", "MISSING")
-    alignment_valid = alignment_status == "VERIFIED" and alignment_hash_ok
+    evidence = inspect_file(alignment.get("evidence_file"))
+    alignment_errors = []
+    evidence_data = {}
+    if evidence.get("status") == "PRESENT":
+        try:
+            evidence_path = resolve_repo_file(alignment.get("evidence_file"))
+            evidence_data = json.loads(evidence_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError, json.JSONDecodeError) as exc:
+            alignment_errors.append(f"evidence_unreadable:{type(exc).__name__}")
+    else:
+        alignment_errors.append("alignment_evidence_missing")
+    if alignment_status != "VERIFIED":
+        alignment_errors.append("manifest_alignment_not_verified")
+    if not audio.get("sha256") or alignment.get("audio_sha256") != audio.get("sha256"):
+        alignment_errors.append("alignment_audio_hash_missing_or_mismatched")
+    if not lrc.get("sha256") or alignment.get("lyrics_sha256") != lrc.get("sha256"):
+        alignment_errors.append("alignment_lrc_hash_missing_or_mismatched")
+    if evidence_data.get("status") != "VERIFIED":
+        alignment_errors.append("evidence_status_not_verified")
+    if evidence_data.get("audio_sha256") != audio.get("sha256"):
+        alignment_errors.append("evidence_audio_hash_mismatched")
+    if evidence_data.get("lyrics_sha256") != lrc.get("sha256"):
+        alignment_errors.append("evidence_lrc_hash_mismatched")
+    if alignment.get("method") == "gemini_audio_alignment":
+        receipt = evidence_data.get("request_receipt")
+        if not isinstance(receipt, dict) or receipt.get("provider") != "gemini" or receipt.get("http_status") != 200:
+            alignment_errors.append("real_gemini_request_receipt_missing")
+        text_sha = lyrics.get("sha256")
+        if not text_sha or evidence_data.get("lyrics_text_sha256") != text_sha:
+            alignment_errors.append("source_lyrics_text_hash_missing_or_mismatched")
+    alignment_hash_ok = not any("hash_" in item or "hash" in item for item in alignment_errors)
+    alignment_valid = not alignment_errors
 
     required = {
         "audio": audio,
@@ -123,9 +151,11 @@ def inspect_entry(entry: dict[str, Any]) -> dict[str, Any]:
         "assets": required,
         "lyric_alignment": {
             "manifest_status": alignment_status,
-            "audio_hash_matches": alignment_hash_ok,
+            "audio_hash_matches": alignment.get("audio_sha256") == audio.get("sha256") and bool(audio.get("sha256")),
+            "lrc_hash_matches": alignment.get("lyrics_sha256") == lrc.get("sha256") and bool(lrc.get("sha256")),
+            "evidence_file": evidence,
             "ready": alignment_valid,
-            "evidence_file": alignment.get("evidence_file"),
+            "blockers": alignment_errors,
         },
         "termux_requirements": [
             "FFprobe the exact source MP3 on the Android device",
