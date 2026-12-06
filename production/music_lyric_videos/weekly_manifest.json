@@ -37,13 +37,18 @@
       "lyrics_text_file": "production/music_lyric_videos/assets/gemini_lyrics/global_01_Last_Christmas.lyrics.txt",
       "srt_file": "production/music_lyric_videos/assets/gemini_lyrics/global_01_Last_Christmas.srt",
       "lyric_alignment": {
-        "status": "VERIFIED",
+        "status": "UNVERIFIED",
         "method": "gemini_audio_alignment",
         "provider": "gemini",
         "model": "gemini-3.5-flash-lite",
         "audio_sha256": "e38cfafcd553d5f2fe9193f58e24226ac276155714f524ad8b2cc6f5743c2522",
         "lyrics_sha256": "1b9d26444c7cb5dfe3831cb18818e49596249f641dc8ff86e638c67277898719",
-        "evidence_file": "production/music_lyric_videos/assets/gemini_lyrics/global_01_Last_Christmas.alignment.json"
+        "evidence_file": "production/music_lyric_videos/assets/gemini_lyrics/global_01_Last_Christmas.alignment.json",
+        "verification_note": "Gemini alignment receipt and hashes are present, but the controlling 2026-12-06 owner directive requires independent lyrics_scrutiny_agent review and owner listening review before status may become VERIFIED.",
+        "pending_reviews": [
+          "independent_lyrics_scrutiny_agent_review",
+          "owner_audio_listening_review"
+        ]
       }
     },
     {
@@ -146,7 +151,7 @@
       },
       "audio_source": "owner_supplied_repository",
       "audio_sha256": "b5dc80057d5f8f2937f7e12ccd0e0d7df723ebd21656591df18b416ec047af55",
-      "audio_duration_seconds": 226.0
+      "audio_duration_seconds": 226
     },
     {
       "territory": "global",
