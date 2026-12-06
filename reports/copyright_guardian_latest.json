@@ -1,0 +1,19 @@
+{
+  "generated_at": "2026-12-06T22:58:48.036735Z",
+  "scope": "read_only_youtube_data_api_and_local_upload_ledger",
+  "api_visibility_limit": "The standard YouTube Data API does not expose monetization-only Content ID claims, Studio Copyright column details, or strike counts. Absence of API alerts is NOT proof of no claims.",
+  "status": "BLOCKED_AUTH",
+  "counts": {
+    "ledger_video_ids": 10,
+    "videos_checked": 0,
+    "alerts": 0
+  },
+  "alerts": [],
+  "new_alerts": [],
+  "video_checks": [],
+  "studio_check_required": true,
+  "studio_check": "Owner: open YouTube Studio > Content (filter Copyright) and Studio > Copyright; note any claim, strike, or block. Strike counts and monetization-only claims cannot be read by AION.",
+  "task_status": "needs_owner",
+  "error": "RuntimeError: YouTube OAuth refresh failed (400): {\n  \"error\": \"invalid_grant\",\n  \"error_description\": \"Token has been expired or revoked.\"\n}",
+  "fix_plan_file": "reports/copyright_fix_plan.json"
+}
