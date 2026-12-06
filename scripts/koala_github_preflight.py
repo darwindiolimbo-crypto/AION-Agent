@@ -73,7 +73,7 @@ def inspect_image(value: Any) -> dict[str, Any]:
         with Image.open(path) as image:
             result["format"] = image.format
             result["width"], result["height"] = image.size
-        if result["format"] not in {"JPEG", "PNG", "WEBP"}:
+        if result["format"] != "JPEG":
             result["status"] = "INVALID_IMAGE_FORMAT"
         elif result["width"] < 1280 or result["height"] < 720:
             result["status"] = "IMAGE_TOO_SMALL"
