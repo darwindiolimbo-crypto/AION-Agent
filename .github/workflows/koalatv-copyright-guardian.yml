@@ -5,6 +5,9 @@ on:
     # Daily 09:00 Asia/Manila (01:00 UTC).
     - cron: "0 1 * * *"
   workflow_dispatch:
+  workflow_run:
+    workflows: ["Koala GitHub Production & Gated Publish"]
+    types: [completed]
 
 permissions:
   contents: write
