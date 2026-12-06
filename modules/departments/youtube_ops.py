@@ -802,7 +802,7 @@ def youtube_post_upload_status(video_id, department="youtube_account_manager"):
             f"{department} is not allowed to read YouTube video processing status."
         )
     result = _request("GET", "videos", {
-        "part": "status,processingDetails,snippet",
+        "part": "status,processingDetails,snippet,contentDetails",
         "id": video_id,
     })
     items = result.get("items", [])
@@ -821,6 +821,8 @@ def youtube_post_upload_status(video_id, department="youtube_account_manager"):
         "readback_status": "READ_BACK",
         "upload_status": status.get("uploadStatus"),
         "privacy_status": status.get("privacyStatus"),
+        "blocked_regions": item.get("contentDetails", {}).get("regionRestriction", {}).get("blocked", []),
+        "region_restriction": item.get("contentDetails", {}).get("regionRestriction", {}),
         "failure_reason": status.get("failureReason"),
         "rejection_reason": status.get("rejectionReason"),
         "processing_status": processing.get("processingStatus"),
