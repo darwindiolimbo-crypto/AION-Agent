@@ -6,7 +6,7 @@ on:
     - cron: "0 1 * * *"
   workflow_dispatch:
   workflow_run:
-    workflows: ["Koala GitHub Production & Gated Publish"]
+    workflows: ["Koala Weekly Lyrics Library & Termux Handoff"]
     types: [completed]
 
 permissions:
@@ -36,12 +36,10 @@ jobs:
         env:
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
           YOUTUBE_OAUTH_CLIENT_JSON: ${{ secrets.YOUTUBE_OAUTH_CLIENT_JSON }}
+          YOUTUBE_CHANNEL_ID: ${{ secrets.YOUTUBE_CHANNEL_ID }}
         run: |
-          set +e
+          set -e
           python3 scripts/koalatv_copyright_guardian.py
-          code=$?
-          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
-          exit 0
 
       - name: Commit copyright reports and fix plan
         if: always()
@@ -60,6 +58,7 @@ jobs:
         if: always()
         run: |
           echo "Guardian exit code: ${{ steps.guardian.outputs.exit_code }}"
-          if [ "${{ steps.guardian.outputs.exit_code }}" = "2" ]; then
-            echo "::warning::Copyright Guardian could not complete its API check. Inspect the committed report for BLOCKED_AUTH or BLOCKED_CHECK."
+          if [ "${{ job.status }}" != "success" ]; then
+            echo "::error::Copyright Guardian failed. Inspect the report artifact or job log for BLOCKED_AUTH/BLOCKED_CHECK."
+            exit 1
           fi
