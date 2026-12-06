@@ -12,28 +12,153 @@
     "skill_text_is_authority": false
   },
   "skills": [
-    {"id":"using-superpowers","source":"using-superpowers","status":"adapted","scope":"task skill selection"},
-    {"id":"brainstorming","source":"brainstorming","status":"adapted","scope":"feature discovery and acceptance criteria"},
-    {"id":"writing-plans","source":"writing-plans","status":"adapted","scope":"dependency-ordered implementation plans"},
-    {"id":"systematic-debugging","source":"systematic-debugging","status":"adapted","scope":"root cause and recovery"},
-    {"id":"test-driven-development","source":"test-driven-development","status":"adapted","scope":"focused tests when authorized; no smoke tests"},
-    {"id":"executing-plans","source":"executing-plans","status":"adapted","scope":"tracked execution and evidence"},
-    {"id":"subagent-driven-development","source":"subagent-driven-development","status":"adapted","scope":"bounded specialist assignments"},
-    {"id":"dispatching-parallel-agents","source":"dispatching-parallel-agents","status":"adapted","scope":"safe independent concurrency"},
-    {"id":"requesting-code-review","source":"requesting-code-review","status":"adapted","scope":"independent diff review"},
-    {"id":"receiving-code-review","source":"receiving-code-review","status":"adapted","scope":"evidence-based review response"},
-    {"id":"verification-before-completion","source":"verification-before-completion","status":"adapted","scope":"truthful completion gates"},
-    {"id":"writing-skills","source":"writing-skills","status":"adapted","scope":"maintainable skill authoring"},
-    {"id":"diagnosing-superpowers","source":"diagnosing-superpowers","status":"adapted","scope":"diagnose skill routing failures without reading private session transcripts"},
-    {"id":"main-only-git-workflow","source":"AION owner policy","status":"native","scope":"main-only repository workflow"},
-    {"id":"main-only-integration","source":"AION owner policy","status":"native","scope":"commit and sync on main"},
-    {"id":"aion-agent-communication","source":"AION integration","status":"native","scope":"AI-to-AI durable inbox and handoff"},
-    {"id":"aion-gemini-bridge","source":"AION integration","status":"native","scope":"specialist requests and Gemini responses"},
-    {"id":"aion-plugin-capabilities","source":"AION integration","status":"native","scope":"capability discovery and permission boundaries"},
-    {"id":"aion-skill-lifecycle","source":"AION integration","status":"native","scope":"skill registration, loading and execution"}
+    {
+      "id": "using-superpowers",
+      "source": "using-superpowers",
+      "status": "adapted",
+      "scope": "task skill selection"
+    },
+    {
+      "id": "brainstorming",
+      "source": "brainstorming",
+      "status": "adapted",
+      "scope": "feature discovery and acceptance criteria"
+    },
+    {
+      "id": "writing-plans",
+      "source": "writing-plans",
+      "status": "adapted",
+      "scope": "dependency-ordered implementation plans"
+    },
+    {
+      "id": "systematic-debugging",
+      "source": "systematic-debugging",
+      "status": "adapted",
+      "scope": "root cause and recovery"
+    },
+    {
+      "id": "test-driven-development",
+      "source": "test-driven-development",
+      "status": "adapted",
+      "scope": "focused tests when authorized; no smoke tests"
+    },
+    {
+      "id": "executing-plans",
+      "source": "executing-plans",
+      "status": "adapted",
+      "scope": "tracked execution and evidence"
+    },
+    {
+      "id": "subagent-driven-development",
+      "source": "subagent-driven-development",
+      "status": "adapted",
+      "scope": "bounded specialist assignments"
+    },
+    {
+      "id": "dispatching-parallel-agents",
+      "source": "dispatching-parallel-agents",
+      "status": "adapted",
+      "scope": "safe independent concurrency"
+    },
+    {
+      "id": "requesting-code-review",
+      "source": "requesting-code-review",
+      "status": "adapted",
+      "scope": "independent diff review"
+    },
+    {
+      "id": "receiving-code-review",
+      "source": "receiving-code-review",
+      "status": "adapted",
+      "scope": "evidence-based review response"
+    },
+    {
+      "id": "verification-before-completion",
+      "source": "verification-before-completion",
+      "status": "adapted",
+      "scope": "truthful completion gates"
+    },
+    {
+      "id": "writing-skills",
+      "source": "writing-skills",
+      "status": "adapted",
+      "scope": "maintainable skill authoring"
+    },
+    {
+      "id": "diagnosing-superpowers",
+      "source": "diagnosing-superpowers",
+      "status": "adapted",
+      "scope": "diagnose skill routing failures without reading private session transcripts"
+    },
+    {
+      "id": "main-only-git-workflow",
+      "source": "AION owner policy",
+      "status": "native",
+      "scope": "main-only repository workflow"
+    },
+    {
+      "id": "main-only-integration",
+      "source": "AION owner policy",
+      "status": "native",
+      "scope": "commit and sync on main"
+    },
+    {
+      "id": "aion-agent-communication",
+      "source": "AION integration",
+      "status": "native",
+      "scope": "AI-to-AI durable inbox and handoff"
+    },
+    {
+      "id": "aion-gemini-bridge",
+      "source": "AION integration",
+      "status": "native",
+      "scope": "specialist requests and Gemini responses"
+    },
+    {
+      "id": "aion-plugin-capabilities",
+      "source": "AION integration",
+      "status": "native",
+      "scope": "capability discovery and permission boundaries"
+    },
+    {
+      "id": "aion-skill-lifecycle",
+      "source": "AION integration",
+      "status": "native",
+      "scope": "skill registration, loading and execution"
+    },
+    {
+      "id": "koalatv-lyrics-source-and-provenance",
+      "source": "AION owner-supplied agent skill",
+      "status": "native",
+      "scope": "exact-recording lyrics research and hash-bound provenance"
+    },
+    {
+      "id": "koalatv-lyrics-audio-sync",
+      "source": "AION owner-supplied agent skill",
+      "status": "native",
+      "scope": "audio-bound LRC/SRT alignment; UNVERIFIED only"
+    },
+    {
+      "id": "koalatv-lyrics-scrutiny",
+      "source": "AION owner-supplied agent skill",
+      "status": "native",
+      "scope": "independent alignment QA and owner listening review"
+    },
+    {
+      "id": "koalatv-youtube-copyright-guardian",
+      "source": "AION owner-supplied agent skill",
+      "status": "native",
+      "scope": "read-only YouTube monitoring and local owner-action fix plans"
+    }
   ],
   "excluded_upstream_workflows": [
-    {"id":"using-git-worktrees","reason":"conflicts with AION main-only/no-worktree owner policy"},
-    {"id":"finishing-a-development-branch","reason":"branch/PR/cleanup flow conflicts with main-only and preserve-data policies"}
+    {
+      "id": "using-git-worktrees",
+      "reason": "conflicts with AION main-only/no-worktree owner policy"
+    },
+    {
+      "id": "finishing-a-development-branch",
+      "reason": "branch/PR/cleanup flow conflicts with main-only and preserve-data policies"
+    }
   ]
 }
