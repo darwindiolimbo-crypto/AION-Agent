@@ -3,8 +3,8 @@ from __future__ import annotations
 """Repository-side KoalaTV asset audit.
 
 This script never generates media, renders video, or uploads to YouTube. It checks
-what is actually present in the checkout and writes a phone-side rendering queue.
-Final FFprobe/decode, listening review, and MP4 rendering remain Termux tasks.
+what is actually present in the checkout and writes a cloud-side rendering queue.
+Final FFprobe/decode, listening review, and MP4 rendering remain GitHub-hosted Ubuntu tasks.
 """
 
 import hashlib
@@ -157,14 +157,14 @@ def inspect_entry(entry: dict[str, Any]) -> dict[str, Any]:
             "ready": alignment_valid,
             "blockers": alignment_errors,
         },
-        "termux_requirements": [
-            "FFprobe the exact source MP3 on the Android device",
+        "cloud_requirements": [
+            "FFprobe the exact source MP3 on the cloud runner",
             "verify full duration and decode of the final 1920x1080 MP4",
             "check source-audio integrity and audio/video synchronization",
             "human listening review at opening, middle, and ending",
             "verify every LRC/SRT cue against the sung words",
         ],
-        "status": "READY_FOR_TERMUX_QA_AND_RENDER" if ready else "BLOCKED_MISSING_ASSETS",
+        "status": "READY_FOR_TERMUX_QA_AND_RENDER" if ready else "BLOCKED_ASSETS_OR_RIGHTS",
         "blockers": missing_or_invalid,
     }
 
@@ -189,9 +189,9 @@ def main() -> int:
         "media_generated": False,
         "video_rendered": False,
         "youtube_upload_attempted": False,
-        "termux_device_verified": False,
+        "cloud_device_verified": False,
         "entry_count": len(inspected),
-        "ready_for_termux": ready,
+        "ready_for_cloud": ready,
         "blocked": blocked,
         "status": "READY_FOR_TERMUX_HANDOFF" if blocked == 0 else "BLOCKED_ASSETS_INCOMPLETE",
         "entries": inspected,
@@ -199,7 +199,7 @@ def main() -> int:
     queue = {
         "generated_at": generated_at,
         "week_key": manifest.get("week_key"),
-        "execution_environment": "Android Termux on owner's device",
+        "execution_environment": "Android GitHub-hosted Ubuntu on GitHub-hosted runner",
         "cloud_worker_may_render": False,
         "cloud_worker_may_upload": False,
         "items": [
@@ -208,7 +208,7 @@ def main() -> int:
                 "status": row["status"],
                 "blockers": row["blockers"],
                 "required_next_step": (
-                    "Run device FFprobe/QA, then render full-length MP4 in Termux."
+                    "Run device FFprobe/QA, then render full-length MP4 in GitHub-hosted Ubuntu."
                     if row["status"] == "READY_FOR_TERMUX_QA_AND_RENDER"
                     else "Complete missing source-bound assets and evidence before rendering."
                 ),
@@ -220,12 +220,12 @@ def main() -> int:
     (OUT_DIR / "latest_preflight.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
-    (OUT_DIR / "termux_render_queue.json").write_text(
+    (OUT_DIR / "cloud_render_queue.json").write_text(
         json.dumps(queue, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     print(
         f"KoalaTV repository audit: {len(inspected)} tracks; "
-        f"{ready} ready for Termux QA/render; {blocked} blocked. "
+        f"{ready} ready for GitHub-hosted Ubuntu QA/render; {blocked} blocked. "
         "No media generated, rendered, or uploaded."
     )
     return 0
