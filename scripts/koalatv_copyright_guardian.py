@@ -68,11 +68,12 @@ def main():
         "status": "CHECKING", "counts": {}, "alerts": [], "new_alerts": [], "video_checks": [],
         "studio_check_required": True,
         "studio_check": "Owner: open YouTube Studio > Content (filter Copyright) and Studio > Copyright; note any claim, strike, or block. Strike counts and monetization-only claims cannot be read by AION.",
-        "task_status": "complete",
+        "task_status": "needs_owner",
     }
     fix_items = []
     try:
-        from modules.departments.youtube_ops import recent_uploads, youtube_post_upload_status
+        from modules.departments.youtube_ops import recent_uploads, youtube_post_upload_status, verify_upload_channel
+        channel_identity = verify_upload_channel()
         recent_items = recent_uploads(department="youtube_copyright_guardian", limit=50)
         recent_by_id = {}
         for item in recent_items:
@@ -80,6 +81,8 @@ def main():
             if vid:
                 recent_by_id[vid] = item
         ids = list(dict.fromkeys(list(tracked) + list(recent_by_id)))
+        if not ids:
+            raise RuntimeError("No ledger video IDs or recent channel uploads were available; refusing to report a clean channel.")
         previous_regions = {a.get("video_id"): set(a.get("blocked_regions") or []) for a in previous_alerts if isinstance(a, dict)}
         for vid in ids:
             event = tracked.get(vid, {})
@@ -87,7 +90,9 @@ def main():
             try:
                 status = youtube_post_upload_status(vid, department="youtube_copyright_guardian")
             except Exception as exc:
-                raise RuntimeError(f"video {vid}: {type(exc).__name__}: {exc}") from exc
+                result["video_checks"].append({"video_id": vid, "title": title, "url": "https://www.youtube.com/watch?v=" + vid, "ledger_present": vid in tracked, "recent_channel_upload": vid in recent_by_id, "readback_status": "CHECK_FAILED", "error": f"{type(exc).__name__}: {exc}"})
+                result.setdefault("video_errors", []).append({"video_id": vid, "error": f"{type(exc).__name__}: {exc}"})
+                continue
             row = {"video_id": vid, "title": title, "url": "https://www.youtube.com/watch?v=" + vid,
                    "ledger_present": vid in tracked, "recent_channel_upload": vid in recent_by_id, **status}
             result["video_checks"].append(row)
@@ -103,14 +108,20 @@ def main():
             if rejection:
                 reasons.append(("REJECTION_REASON", "YouTube rejectionReason=" + str(rejection)))
             if blocked:
-                newly_blocked = sorted(set(blocked) - previous_regions.get(vid, set()))
-                if newly_blocked:
-                    reasons.append(("NEW_REGION_BLOCK", "Newly blocked regions: " + ", ".join(newly_blocked)))
+                reasons.append(("REGION_BLOCK", "YouTube currently blocks these territories: " + ", ".join(blocked)))
+            if status.get("failure_reason"):
+                reasons.append(("UPLOAD_FAILURE_REASON", "YouTube failureReason=" + str(status.get("failure_reason"))))
+            if status.get("processing_failure_reason"):
+                reasons.append(("PROCESSING_FAILURE", "YouTube processingFailureReason=" + str(status.get("processing_failure_reason"))))
+            processing_issues = status.get("processing_issues") or []
+            if processing_issues:
+                reasons.append(("PROCESSING_ISSUES", "YouTube processing issues: " + json.dumps(processing_issues, ensure_ascii=False)[:1000]))
             if privacy and privacy != "public" and (event.get("privacy_status_requested") == "public" or event.get("public_url")):
                 reasons.append(("UNEXPECTED_PRIVACY", "Expected public visibility but API reports " + privacy))
             for code, reason in reasons:
+                previous_alert = previous_by_key.get((vid, code), {})
                 alert = {"video_id": vid, "title": title, "url": row["url"], "reason_code": code,
-                         "reason": reason, "first_seen": timestamp, "blocked_regions": blocked,
+                         "reason": reason, "first_seen": previous_alert.get("first_seen", timestamp), "last_seen": timestamp, "blocked_regions": blocked,
                          **fix_recommendation(reason)}
                 result["alerts"].append(alert)
                 if (vid, code) not in previous_keys:
@@ -120,9 +131,12 @@ def main():
         result["counts"] = {"ledger_video_ids": len(tracked), "recent_channel_uploads": len(recent_by_id),
                             "videos_checked": len(result["video_checks"]), "alerts": count,
                             "new_alerts": len(result["new_alerts"])}
-        result["status"] = "ALERT" if count else "NO_API_VISIBLE_PROBLEMS"
-        if count:
-            result["task_status"] = "needs_owner"
+        failed_checks = len(result.get("video_errors", []))
+        result["counts"]["video_check_errors"] = failed_checks
+        result["channel_identity"] = channel_identity
+        result["status"] = "ALERT" if count else ("BLOCKED_CHECK" if failed_checks else "NO_API_VISIBLE_PROBLEMS")
+        # The Data API cannot inspect all Studio claims/strikes; human Studio review remains outstanding.
+        result["task_status"] = "needs_owner"
         if count >= 2:
             result["upload_batch_recommendation"] = "PAUSE further uploads until the owner reviews YouTube Studio."
             result["task_status"] = "needs_owner"
