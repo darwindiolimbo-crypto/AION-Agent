@@ -294,7 +294,7 @@ def validate_entry(entry, today=None, include_rights=True):
             errors.append("background: Gemini image provenance missing")
         else:
             if str(generation.get("provider", "")).lower() != "gemini_image":
-                errors.append("background: image must originate from Gemini Apps; no stock, Pillow, procedural or alternate image backend")
+                errors.append("background: image must originate from Gemini image generation; no stock, Pillow or procedural fallback")
             for field in ("generated_at", "prompt", "visual_relevance", "response_evidence"):
                 if not str(generation.get(field, "")).strip():
                     errors.append(f"background: {field} missing")
