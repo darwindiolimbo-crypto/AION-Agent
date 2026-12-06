@@ -1,0 +1,106 @@
+name: KoalaTV Cloud Production (No Phone)
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_production:
+        description: "Confirm cloud artwork generation and FFmpeg rendering for rights-cleared entries"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: koalatv-cloud-production-main
+  cancel-in-progress: false
+
+jobs:
+  cloud-production:
+    if: inputs.confirm_production == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+
+      - name: Install cloud media tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install cloud production dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install Pillow google-genai
+
+      - name: Generate song-specific artwork for rights-cleared tracks
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
+          AION_IMAGE_MODEL: ${{ vars.AION_IMAGE_MODEL || 'imagen-3.0-generate-002' }}
+        run: python scripts/koalatv_cloud_artwork.py
+
+      - name: Render and objectively QA complete lyric videos
+        id: render
+        run: |
+          set +e
+          python scripts/music_lyric_video_pipeline.py --render
+          code=$?
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          exit "$code"
+
+      - name: Audit actual production outputs
+        if: always()
+        run: python scripts/koalatv_production_audit.py
+
+      - name: Upload MP4s, thumbnails, and evidence as run artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: koalatv-cloud-production-${{ github.run_id }}
+          path: |
+            production/music_lyric_videos/rendered/**
+            production/music_lyric_videos/LATEST_CLOUD_ARTWORK_RUN.json
+            production/music_lyric_videos/LATEST_PRODUCTION_AUDIT.json
+            production/music_lyric_videos/LATEST_RUN.md
+            production/music_lyric_videos/weekly_manifest.json
+          if-no-files-found: warn
+          retention-days: 30
+          compression-level: 0
+
+      - name: Commit cloud-generated artwork and production evidence to main
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f production/music_lyric_videos/weekly_manifest.json
+          for path in production/music_lyric_videos/assets/gemini_artwork production/music_lyric_videos/LATEST_CLOUD_ARTWORK_RUN.json production/music_lyric_videos/LATEST_PRODUCTION_AUDIT.json production/music_lyric_videos/LATEST_RUN.md; do
+            if [ -e "$path" ]; then git add -f -- "$path"; fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "KoalaTV cloud production: save generated assets and QA evidence"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          else
+            echo "No generated artwork or production evidence to commit."
+          fi
+
+      - name: Enforce render outcome
+        if: always()
+        run: |
+          if [ "${{ steps.render.outputs.exit_code }}" != "0" ]; then
+            echo "::error::No complete cloud-rendered video passed production validation. Inspect the run artifact and production audit."
+            exit 1
+          fi
