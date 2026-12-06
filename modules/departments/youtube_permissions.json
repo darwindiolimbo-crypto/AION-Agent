@@ -54,6 +54,14 @@
       "write": [],
       "delete": [],
       "requires_human_approval": []
+    },
+    "youtube_copyright_guardian": {
+      "read": [
+        "channel_read"
+      ],
+      "write": [],
+      "delete": [],
+      "requires_human_approval": []
     }
   },
   "safety": {
@@ -71,6 +79,17 @@
       ],
       "approval_must_match_exact_video_and_metadata_sha256": true,
       "manual_upload_approval_remains_supported": true
-    }
+    },
+    "copyright_guardian_read_only": true,
+    "copyright_guardian_forbidden_actions": [
+      "video_upload",
+      "metadata_update",
+      "privacy_update",
+      "delete",
+      "comment",
+      "dispute",
+      "retry_upload",
+      "reupload"
+    ]
   }
 }
