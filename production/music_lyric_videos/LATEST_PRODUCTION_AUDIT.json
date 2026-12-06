@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "audited_at": "2026-12-06T23:00:47.897534+00:00",
+  "audited_at": "2026-12-06T23:06:08.015317+00:00",
   "status": "PRODUCTION_BLOCKED",
   "completion_is_based_on": "actual files, hashes, technical QA, review records and YouTube receipts; AION does not pre-classify source-use permission or predict Content ID; never agent text/status",
   "counts": {
