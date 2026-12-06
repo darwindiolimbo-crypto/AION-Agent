@@ -83,7 +83,7 @@ def main():
         previous_regions = {a.get("video_id"): set(a.get("blocked_regions") or []) for a in previous_alerts if isinstance(a, dict)}
         for vid in ids:
             event = tracked.get(vid, {})
-            title = event.get("track_title") or (event.get("upload_receipt") or {}).get("snippet", {}).get("title") or (recent_by_id.get(vid, {}).get("snippet") or {}).get("title") or "Unknown title"
+            title = (recent_by_id.get(vid, {}).get("snippet") or {}).get("title") or (event.get("upload_receipt") or {}).get("snippet", {}).get("title") or event.get("track_title") or "Unknown title"
             try:
                 status = youtube_post_upload_status(vid, department="youtube_copyright_guardian")
             except Exception as exc:
