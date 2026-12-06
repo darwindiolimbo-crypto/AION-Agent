@@ -10,10 +10,10 @@
   ],
   "outputs": [
     {
-      "log_path": "reports/agent_runs/task_hourly_schedule_monitor/20261206T132815268272Z_aion_schedule_monitor_successful.md"
+      "log_path": "reports/agent_runs/task_hourly_schedule_monitor/20261206T154251319378Z_aion_schedule_monitor_successful.md"
     }
   ],
   "evidence": [],
   "next_owner": "task_supervisor",
-  "created_at": "2026-12-06T13:28:15+00:00"
+  "created_at": "2026-12-06T15:42:51+00:00"
 }
