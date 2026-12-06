@@ -60,7 +60,8 @@ def main():
                 tracked[vid] = event
     previous = read_json(LATEST, {})
     previous_alerts = previous.get("alerts", []) if isinstance(previous, dict) else []
-    previous_by_key = {(a.get("video_id"), a.get("reason_code")): a for a in previous_alerts if isinstance(a, dict)}\n    previous_keys = set(previous_by_key)
+    previous_by_key = {(a.get("video_id"), a.get("reason_code")): a for a in previous_alerts if isinstance(a, dict)}
+    previous_keys = set(previous_by_key)
     result = {
         "generated_at": timestamp,
         "scope": "read_only_youtube_data_api_and_local_upload_ledger",
