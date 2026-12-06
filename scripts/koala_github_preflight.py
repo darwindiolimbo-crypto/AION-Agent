@@ -43,13 +43,11 @@ def resolve_repo_file(value: Any) -> Path | None:
 def inspect_file(value: Any, expected_sha256: str | None = None) -> dict[str, Any]:
     if not isinstance(value, str) or not value.strip():
         return {"status": "MISSING_PATH", "path": value or ""}
-    raw_path = Path(value.strip()).expanduser()
-    device_path = raw_path.is_absolute() and str(raw_path).startswith("/storage/emulated/0/Music/")
-    path = raw_path if device_path else resolve_repo_file(value)
+    path = resolve_repo_file(value)
     if path is None:
-        return {"status": "INVALID_PATH", "path": value}
+        return {"status": "NOT_IN_CLOUD_WORKSPACE", "path": value}
     if not path.is_file():
-        return {"status": "DEVICE_ONLY_PATH" if device_path else "MISSING_FILE", "path": value}
+        return {"status": "MISSING_FILE", "path": value}
     result = {
         "status": "PRESENT",
         "path": value,
