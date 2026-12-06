@@ -1,6 +1,12 @@
 name: Koala Weekly Lyrics Library & Termux Handoff
 
 on:
+  push:
+    paths:
+      - ".github/workflows/koala_github_pipeline.yml"
+      - "scripts/koala_lrclib_library.py"
+      - "scripts/koala_github_preflight.py"
+      - "production/music_lyric_videos/weekly_manifest.json"
   workflow_dispatch:
   schedule:
     - cron: "0 2 * * 1"
