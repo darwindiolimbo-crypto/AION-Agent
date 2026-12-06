@@ -107,9 +107,39 @@ def validate_entry(entry, today=None, include_rights=True):
         errors.append("owner directive: generated/original audio is prohibited for this chart-recording task")
     elif entry.get("original_work_rights") is not None:
         errors.append("owner directive: original-work attestation without an original-work declaration is invalid")
-    # No pre-upload source-use permission gate: submit the completed video
-    # through the configured YouTube flow and record only actual platform
-    # processing, claims, restrictions, blocks or takedowns.
+    # Cloud production requires affirmative, track-bound permission for the
+    # recording, composition/lyrics, and synchronization/publication/monetization.
+    # "NOT_ASSESSED" is not permission. Keep this fail-closed before any render.
+    if include_rights:
+        rights = entry.get("rights") if isinstance(entry.get("rights"), dict) else {}
+        for right_name in ("master", "composition", "lyrics"):
+            evidence_meta = rights.get(right_name) if isinstance(rights.get(right_name), dict) else {}
+            if evidence_meta.get("status") != "CLEARED":
+                errors.append(f"rights: {right_name} permission is not CLEARED")
+                continue
+            evidence_value = evidence_meta.get("evidence_file")
+            try:
+                evidence_path = safe_asset(evidence_value, {".json"})
+                evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
+                track = evidence.get("track", {})
+                if evidence.get("status") not in {"CLEARED", "VERIFIED"}:
+                    errors.append(f"rights: {right_name} evidence status is not verified")
+                for key in ("territory", "rank", "artist", "title", "chart_week"):
+                    if track.get(key) != entry.get(key):
+                        errors.append(f"rights: {right_name} evidence {key} does not match manifest")
+                if evidence.get("rights_type") != right_name:
+                    errors.append(f"rights: evidence rights_type must be {right_name}")
+                scope = evidence.get("authorized_uses", [])
+                required_uses = {"reproduction", "synchronization", "youtube_publication", "monetization"}
+                if not isinstance(scope, list) or not required_uses.issubset({str(x).lower() for x in scope}):
+                    errors.append(f"rights: {right_name} evidence lacks reproduction, synchronization, YouTube publication and monetization scope")
+                territories = evidence.get("territories", [])
+                if not isinstance(territories, list) or not (entry.get("territory") in territories or "worldwide" in [str(x).lower() for x in territories]):
+                    errors.append(f"rights: {right_name} evidence does not cover this territory")
+                if not str(evidence.get("rights_holder", "")).strip() or not str(evidence.get("granted_to", "")).strip():
+                    errors.append(f"rights: {right_name} evidence must identify rights holder and licensee")
+            except (ValueError, OSError, json.JSONDecodeError) as exc:
+                errors.append(f"rights: {right_name} evidence invalid ({exc})")
     try:
         safe_audio_asset(entry.get("audio_file"))
     except ValueError as exc:
@@ -289,8 +319,13 @@ def validate_entry(entry, today=None, include_rights=True):
             try:
                 evidence_path = safe_asset(generation.get("response_evidence"), {".json"})
                 evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
-                if evidence.get("provider") != "gemini_apps":
-                    errors.append("background: evidence must identify Gemini Apps as the image source")
+                evidence_provider = evidence.get("provider")
+                if evidence_provider not in {"gemini_apps", "gemini_api"}:
+                    errors.append("background: evidence must identify Gemini Apps or Gemini API as the image source")
+                if evidence_provider == "gemini_api":
+                    receipt = evidence.get("request_receipt")
+                    if not isinstance(receipt, dict) or receipt.get("provider") != "google_genai" or not receipt.get("request_id"):
+                        errors.append("background: Gemini API request receipt is missing")
                 if evidence.get("sha256") != declared_hash or evidence.get("image_path") != str(entry.get("background_file")):
                     errors.append("background: evidence hash/path does not match this manifest entry")
                 track = evidence.get("track", {})
@@ -610,7 +645,7 @@ def run(render=False):
         for reason in item["errors"]:
             summary.append(f"- MISSING PRODUCTION PREREQUISITE: {reason}")
     if not render:
-        summary.append("Render was not requested; run with --render from the authorized local Termux phone environment to create full-length MP4s using FFmpeg. GitHub text workers do not render media.")
+        summary.append("Render was not requested; run this script with --render on the GitHub-hosted cloud production runner.")
     if rendered:
         output_dir.mkdir(parents=True, exist_ok=True)
         handoff = {
