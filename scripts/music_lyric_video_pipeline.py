@@ -320,8 +320,8 @@ def validate_entry(entry, today=None, include_rights=True):
                 evidence_path = safe_asset(generation.get("response_evidence"), {".json"})
                 evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
                 evidence_provider = evidence.get("provider")
-                if evidence_provider not in {"gemini_apps", "gemini_api"}:
-                    errors.append("background: evidence must identify Gemini Apps or Gemini API as the image source")
+                if evidence_provider != "gemini_api":
+                    errors.append("background: evidence must identify the Gemini API cloud image source")
                 if evidence_provider == "gemini_api":
                     receipt = evidence.get("request_receipt")
                     if not isinstance(receipt, dict) or receipt.get("provider") != "google_genai" or receipt.get("http_status") != 200 or not receipt.get("model") or not receipt.get("generated_at"):
