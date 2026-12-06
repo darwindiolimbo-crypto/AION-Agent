@@ -1,0 +1,74 @@
+name: KoalaTV Cloud Publish (Approval Gated)
+
+on:
+  workflow_dispatch:
+    inputs:
+      production_run_id:
+        description: "GitHub Actions run ID that produced the approved cloud MP4 artifact"
+        required: true
+        type: string
+      confirm_upload:
+        description: "I reviewed the exact MP4s and authorize the release queue to upload only its fully approved entries"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: koalatv-cloud-publish-main
+  cancel-in-progress: false
+
+jobs:
+  publish-approved-releases:
+    if: inputs.confirm_upload == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+
+      - name: Download the selected cloud production artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: koalatv-cloud-production-${{ inputs.production_run_id }}
+          run-id: ${{ inputs.production_run_id }}
+          github-token: ${{ github.token }}
+          path: production/music_lyric_videos
+
+      - name: Verify cloud-rendered MP4 files exist
+        run: |
+          find production/music_lyric_videos/rendered -type f -name '*.mp4' -size +0c -print
+          test -n "$(find production/music_lyric_videos/rendered -type f -name '*.mp4' -size +0c -print -quit)"
+
+      - name: Run approval-gated YouTube publisher
+        env:
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          YOUTUBE_OAUTH_CLIENT_JSON: ${{ secrets.YOUTUBE_OAUTH_CLIENT_JSON }}
+          YOUTUBE_CHANNEL_ID: ${{ secrets.YOUTUBE_CHANNEL_ID }}
+        run: python3 scripts/publish_music_videos.py
+
+      - name: Audit actual release and upload receipts
+        if: always()
+        run: python3 scripts/koalatv_production_audit.py
+
+      - name: Commit genuine upload receipts and publisher report
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for path in production/music_lyric_videos/upload_ledger.json production/music_lyric_videos/release_queue.json production/music_lyric_videos/LATEST_PUBLISHER_RUN.json production/music_lyric_videos/LATEST_PRODUCTION_AUDIT.json; do
+            if [ -f "$path" ]; then git add -f -- "$path"; fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "KoalaTV cloud publisher: save verified YouTube receipts"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          else
+            echo "No publisher receipt or audit changes to commit."
+          fi
