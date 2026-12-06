@@ -2,10 +2,12 @@
 from __future__ import annotations
 """Read-only KoalaTV copyright monitoring; writes local reports/fix plans only."""
 import json
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 BASE = ROOT / "production" / "music_lyric_videos"
 LEDGER = BASE / "upload_ledger.json"
 REPORTS = ROOT / "reports"
