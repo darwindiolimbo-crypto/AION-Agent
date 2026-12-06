@@ -164,7 +164,7 @@ def inspect_entry(entry: dict[str, Any]) -> dict[str, Any]:
             "human listening review at opening, middle, and ending",
             "verify every LRC/SRT cue against the sung words",
         ],
-        "status": "READY_FOR_TERMUX_QA_AND_RENDER" if ready else "BLOCKED_ASSETS_OR_RIGHTS",
+        "status": "READY_FOR_CLOUD_RENDER" if ready else "BLOCKED_ASSETS_OR_RIGHTS",
         "blockers": missing_or_invalid,
     }
 
@@ -178,7 +178,7 @@ def main() -> int:
         raise SystemExit("Weekly manifest has no entries")
 
     inspected = [inspect_entry(row) for row in entries if isinstance(row, dict)]
-    ready = sum(row["status"] == "READY_FOR_TERMUX_QA_AND_RENDER" for row in inspected)
+    ready = sum(row["status"] == "READY_FOR_CLOUD_RENDER" for row in inspected)
     blocked = len(inspected) - ready
     generated_at = datetime.now(timezone.utc).isoformat()
     report = {
@@ -189,18 +189,18 @@ def main() -> int:
         "media_generated": False,
         "video_rendered": False,
         "youtube_upload_attempted": False,
-        "cloud_device_verified": False,
+        "cloud_runner_required": "ubuntu-latest",
         "entry_count": len(inspected),
         "ready_for_cloud": ready,
         "blocked": blocked,
-        "status": "READY_FOR_TERMUX_HANDOFF" if blocked == 0 else "BLOCKED_ASSETS_INCOMPLETE",
+        "status": "READY_FOR_CLOUD_RENDER" if blocked == 0 else "BLOCKED_ASSETS_INCOMPLETE",
         "entries": inspected,
     }
     queue = {
         "generated_at": generated_at,
         "week_key": manifest.get("week_key"),
-        "execution_environment": "Android GitHub-hosted Ubuntu on GitHub-hosted runner",
-        "cloud_worker_may_render": False,
+        "execution_environment": "GitHub-hosted ubuntu-latest",
+        "cloud_worker_may_render": True,
         "cloud_worker_may_upload": False,
         "items": [
             {
@@ -208,8 +208,8 @@ def main() -> int:
                 "status": row["status"],
                 "blockers": row["blockers"],
                 "required_next_step": (
-                    "Run device FFprobe/QA, then render full-length MP4 in GitHub-hosted Ubuntu."
-                    if row["status"] == "READY_FOR_TERMUX_QA_AND_RENDER"
+                    "Run full-track FFprobe/QA and render the full-length MP4 on GitHub-hosted Ubuntu."
+                    if row["status"] == "READY_FOR_CLOUD_RENDER"
                     else "Complete missing source-bound assets and evidence before rendering."
                 ),
             }
