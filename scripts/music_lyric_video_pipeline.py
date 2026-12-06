@@ -43,11 +43,11 @@ def safe_asset(value: str, extensions: set[str]) -> Path:
 
 
 def safe_audio_asset(value: str) -> Path:
-    """Accept project assets, committed owner-supplied repository MP3s, or Android Music MP3s."""
+    """Accept only audio assets present in the repository checkout or configured cloud workspace."""
     if not isinstance(value, str) or not value.strip():
         raise ValueError("Missing audio path.")
     path = (ROOT / value).resolve()
-    allowed_roots = (ASSETS.resolve(), (BASE / "audio").resolve(), Path("/storage/emulated/0/Music").resolve())
+    allowed_roots = (ASSETS.resolve(), (BASE / "audio").resolve())
     if not any(root == path or root in path.parents for root in allowed_roots):
         raise ValueError("Audio must be inside project assets, production/music_lyric_videos/audio, or /storage/emulated/0/Music.")
     if path.suffix.lower() not in AUDIO_EXTS or not path.is_file() or path.stat().st_size == 0:
