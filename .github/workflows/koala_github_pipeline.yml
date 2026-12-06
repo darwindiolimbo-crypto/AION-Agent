@@ -1,76 +1,46 @@
-name: Koala GitHub Production & Gated Publish
+name: Koala GitHub Asset Audit & Termux Handoff
 
 on:
   workflow_dispatch:
-    inputs:
-      bg_count:
-        description: "Number of JPG backgrounds to generate and verify"
-        required: false
-        default: "4"
-      run_production:
-        description: "Run production pipeline (true/false)"
-        required: false
-        default: "false"
-      allow_publish:
-        description: "Allow YouTube upload if credentials and prerequisites are verified (true/false)"
-        required: false
-        default: "false"
   schedule:
     - cron: "0 2 * * *"
 
+permissions:
+  contents: read
+
+concurrency:
+  group: koala-github-asset-audit
+  cancel-in-progress: false
+
 jobs:
-  produce_and_verify:
+  audit_and_prepare_handoff:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Python & FFmpeg
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      - name: Install system media tools and Python dependencies
+      - name: Install audit dependency
         run: |
-          sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
           python -m pip install --upgrade pip
-          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-          pip install pillow
+          python -m pip install pillow
 
-      - name: Generate and verify JPG backgrounds in GitHub Actions
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          KOALA_BG_COUNT: ${{ github.event.inputs.bg_count || '4' }}
+      - name: Audit actual weekly manifest assets
         run: |
-          python scripts/generate_github_backgrounds.py
+          python scripts/koala_github_preflight.py
 
-      - name: Run unit test suite
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: |
-          python -m unittest discover -s tests -v
-
-      - name: Run production step if requested
-        if: github.event.inputs.run_production == 'true'
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          AION_TOPIC_PROMPT: "Mischievous little koala funny children's entertainment music video"
-          AION_AUTO_UPLOAD: ${{ github.event.inputs.allow_publish || 'false' }}
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-        run: |
-          python daily_production.py
-
-      - name: Upload verified backgrounds and receipts artifact
+      - name: Upload audit report and Termux render queue
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: koala-github-artifacts-${{ github.run_id }}
+          name: koala-termux-handoff-${{ github.run_id }}
           path: |
-            production/backgrounds/
-            production/video_out/
-            memory/
-          if-no-files-found: ignore
+            production/music_lyric_videos/preflight/latest_preflight.json
+            production/music_lyric_videos/preflight/termux_render_queue.json
+          if-no-files-found: error
+          retention-days: 14
