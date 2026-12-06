@@ -57,7 +57,6 @@ jobs:
       - name: Surface guardian result
         if: always()
         run: |
-          echo "Guardian exit code: ${{ steps.guardian.outputs.exit_code }}"
           if [ "${{ job.status }}" != "success" ]; then
             echo "::error::Copyright Guardian failed. Inspect the report artifact or job log for BLOCKED_AUTH/BLOCKED_CHECK."
             exit 1
