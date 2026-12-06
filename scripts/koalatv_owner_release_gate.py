@@ -54,7 +54,7 @@ def match_release(queue: dict, entry: dict) -> dict | None:
 
 def listen(args, manifest: dict, queue: dict) -> None:
     entry = find_entry(manifest, args.territory, args.rank)
-    audio = inside(entry.get("audio_file", ""), (BASE / "audio", BASE / "assets", Path("/storage/emulated/0/Music")))
+    audio = inside(entry.get("audio_file", ""), (BASE / "audio", BASE / "assets"))
     video = inside(args.video, (BASE / "rendered",))
     video_rel = video.relative_to(ROOT).as_posix()
     video_hash, audio_hash = digest(video), digest(audio)
