@@ -66,6 +66,27 @@ def rights_cleared(entry: dict) -> tuple[bool, list[str]]:
     return not errors, errors
 
 
+def cloud_inputs_ready(entry: dict) -> list[str]:
+    blockers = []
+    for field in ("audio_file", "lyrics_text_file", "lyrics_file", "srt_file"):
+        value = entry.get(field)
+        if not isinstance(value, str) or not value.strip():
+            blockers.append(field + "_missing")
+            continue
+        path = (ROOT / value).resolve()
+        try:
+            path.relative_to(ROOT)
+        except ValueError:
+            blockers.append(field + "_not_in_cloud_workspace")
+            continue
+        if not path.is_file() or path.stat().st_size <= 0:
+            blockers.append(field + "_not_available_in_cloud_workspace")
+    alignment = entry.get("lyric_alignment") if isinstance(entry.get("lyric_alignment"), dict) else {}
+    if alignment.get("status") != "VERIFIED":
+        blockers.append("lyric_alignment_not_verified")
+    return blockers
+
+
 def main() -> int:
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     entries = manifest.get("entries", [])
@@ -80,6 +101,10 @@ def main() -> int:
         ok, blockers = rights_cleared(entry)
         if not ok:
             outcomes.append({"track": f"{entry.get('artist')} — {entry.get('title')}", "status": "BLOCKED_RIGHTS", "blockers": blockers})
+            continue
+        input_blockers = cloud_inputs_ready(entry)
+        if input_blockers:
+            outcomes.append({"track": f"{entry.get('artist')} — {entry.get('title')}", "status": "BLOCKED_INPUTS", "blockers": input_blockers})
             continue
         eligible.append(entry)
     if eligible and not api_key:
@@ -172,6 +197,7 @@ def main() -> int:
         "generated": sum(x["status"] == "GENERATED_AND_VERIFIED" for x in outcomes),
         "reused": sum(x["status"] == "REUSED_VERIFIED_ARTWORK" for x in outcomes),
         "blocked_rights": sum(x["status"] == "BLOCKED_RIGHTS" for x in outcomes),
+        "blocked_inputs": sum(x["status"] == "BLOCKED_INPUTS" for x in outcomes),
         "failed": sum(x["status"] == "GENERATION_FAILED" for x in outcomes),
         "outcomes": outcomes,
     }
