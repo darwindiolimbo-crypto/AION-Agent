@@ -324,8 +324,8 @@ def validate_entry(entry, today=None, include_rights=True):
                     errors.append("background: evidence must identify Gemini Apps or Gemini API as the image source")
                 if evidence_provider == "gemini_api":
                     receipt = evidence.get("request_receipt")
-                    if not isinstance(receipt, dict) or receipt.get("provider") != "google_genai" or not receipt.get("request_id"):
-                        errors.append("background: Gemini API request receipt is missing")
+                    if not isinstance(receipt, dict) or receipt.get("provider") != "google_genai" or receipt.get("http_status") != 200 or not receipt.get("model") or not receipt.get("generated_at"):
+                        errors.append("background: Gemini API success receipt is missing")
                 if evidence.get("sha256") != declared_hash or evidence.get("image_path") != str(entry.get("background_file")):
                     errors.append("background: evidence hash/path does not match this manifest entry")
                 track = evidence.get("track", {})
