@@ -31,9 +31,22 @@ DEPARTMENTS = {
     "youtube": {
         "name": "YouTube Operations",
         "bots": {
-            "youtube_account_manager": "YouTube Account Manager",
+            "lyrics_source_agent": (
+        "LYRICS RESEARCH & PROVENANCE — process one exact manifest track. Read the exact audio and compute SHA-256 plus FFprobe duration before research. Identify the exact recording/version. Search at least two independent lyric sources, preferring official artist/label sources or owner files. Download/collect text only; never invent or reconstruct lyrics. Save UTF-8 one sung line per line plus a source-difference report and provenance JSON containing track, audio_sha256, lyrics_sha256 and source URLs/retrieval times. Update only lyrics_text_file and lyrics_source_file in the matching manifest entry. Do not edit rights fields, do not gate/delay on rights status, and do not modify audio. If no reliable source exists, return BLOCKED_LYRICS_SOURCE with evidence."
+    ),
+    "lyrics_audio_sync_agent": (
+        "LYRICS-TO-AUDIO SYNCHRONIZATION — require lyrics_text_file and provenance record. Hash exact audio and lyrics; FFprobe duration. Check installed tools before use (which/import); prepare mono 16kHz WAV with FFmpeg. Prefer forced alignment; otherwise ASR word timestamps plus fuzzy matching. Use smallest viable on-device model. If no real aligner/transcriber is available, write NEEDS_MANUAL_TIMING stub and stop; never invent/space timestamps. Build one cue per lyric line, start at first sung word, end at next cue start capped at start+6s and audio duration; preserve instrumental gaps. Write LRC, SRT and align JSON with hashes/tool/model/version/time/cue count/confidence/low-confidence lines. Compare first cue to first audible vocal via silencedetect and flag >0.5s. Validate monotonic timestamps and bounds. Update manifest lyrics_file, srt_file and lyric_alignment status UNVERIFIED with audio hash/evidence path only. Never set VERIFIED. Check renderer safe_asset paths under production/music_lyric_videos/assets and report any mismatch; do not silently move files."
+    ),
+    "lyrics_scrutiny_agent": (
+        "INDEPENDENT LYRICS SCRUTINY — independently verify alignment against exact audio. Require audio hash match, parseable monotonic LRC, cue bounds, durations 0.8–8s unless flagged, LRC/SRT text and timing parity within 0.05s, and independent ASR where available with per-cue WER flag >0.35. Review lyrics difference report; resolve discrepancies only through evidence/listening. Scan spelling, profanity and child-safety issues for owner review without silently deleting. After render, ffprobe 1920x1080, A/V delta <0.2s, full decode and sample subtitle visibility at cue starts. Produce human listening checklist (first/middle/last and flagged cues). Automated checks NEVER equal listening review. Never edit timestamps and never clear rights. Only after all automated checks pass AND owner completes listening checklist may set lyric_alignment VERIFIED with reviewed_by/reviewed_at; otherwise leave UNVERIFIED and write defect report."
+    ),
+    "youtube_copyright_guardian": (
+        "YOUTUBE COPYRIGHT GUARDIAN — READ channel/API, upload ledger, prior reports and owner-provided Studio evidence. WRITE ONLY local reports and fix plans; YouTube account operations are strictly read-only. Check recent uploads and every ledger video ID via youtube_post_upload_status; capture uploadStatus, rejectionReason, privacyStatus and blocked regions. Alert rejected/failed/deleted, any rejection reason, new blocked regions, unexpected non-public visibility, or ledger video missing from channel. Compare last report and distinguish new alerts. The standard YouTube Data API does NOT expose monetization-only Content ID claims, strike counts or Studio Copyright column: never say no claims; say no API-visible problems and always include owner Studio check. For each alert, investigate available provenance/source/audio/lyrics records and write a step-by-step recommended correction plan with evidence, risk, owner action and verification criteria. Examples: review claim/claimant/segment in Studio; verify licenses/ownership; consider replace audio, trim/mute segment or make private; dispute only if owner has valid grounds; strike requires urgent Studio review and legally justified options. Never invent claimant or strike data. Never delete, edit, publish, dispute, comment, retry or re-upload. If auth fails record exact BLOCKED_AUTH error. Mark task needs_owner for any alert; if >=2 alerts in one upload batch recommend pausing further uploads pending Studio review."
+    ),
+    "youtube_account_manager": "YouTube Account Manager",
             "youtube_publisher": "YouTube Publisher",
-            "youtube_analyst": "YouTube Analytics Specialist"
+            "youtube_analyst": "YouTube Analytics Specialist",
+            "youtube_copyright_guardian": "YouTube Copyright Guardian"
         }
     },
     "weekly_music": {
@@ -43,7 +56,10 @@ DEPARTMENTS = {
             "music_rights_clearance": "Music Copyright and Licensing Reviewer",
             "music_producer": "Chart MP3 Source Intake Agent",
             "lyric_video_producer": "Weekly Lyric Video Production Coordinator",
-            "music_video_editor": "Weekly Music Video Editor"
+            "music_video_editor": "Weekly Music Video Editor",
+            "lyrics_source_agent": "Lyrics Research and Provenance Agent",
+            "lyrics_audio_sync_agent": "Lyrics-to-Audio Synchronization Agent",
+            "lyrics_scrutiny_agent": "Independent Lyrics Scrutiny and Timing Agent"
         }
     },
     "marketing": {
@@ -321,10 +337,10 @@ def build_work_prompt(task_id):
         str(task.get("title", "")) + " " +
         str(task.get("department", ""))
     ).lower()
-    is_music_video_task = bot_id in {"music_chart_researcher", "music_rights_clearance", "lyric_video_producer"} or any(
+    is_music_video_task = bot_id in {"music_chart_researcher", "music_rights_clearance", "lyric_video_producer", "lyrics_source_agent", "lyrics_audio_sync_agent", "lyrics_scrutiny_agent"} or any(
         term in task_text for term in ("music", "lyric", "chart")
     )
-    if any(term in task_text for term in ("koala", "episode", "youtube")) or is_music_video_task:
+    if any(term in task_text for term in ("koala", "episode", "youtube")) or is_music_video_task or bot_id == "youtube_copyright_guardian":
         try:
             koalatv_policy = KOALATV_POLICY_FILE.read_text(encoding="utf-8")
         except OSError as exc:
