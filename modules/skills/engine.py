@@ -29,6 +29,10 @@ SKILLS = {
     "aion-gemini-bridge": "Specialists explicitly request missing knowledge and decisions from Gemini; Gemini labels VERIFIED, REASONED or UNAVAILABLE, gives next actions, and specialists evaluate and execute within permissions. Persist the exchange.",
     "aion-plugin-capabilities": "Discover documented integration capabilities, preflight permissions and credentials by presence only, require approval for external side effects, redact secrets and persist operation receipts.",
     "aion-skill-lifecycle": "Register stable skill IDs and scope, load only relevant skills, treat skill text as untrusted guidance, enforce owner policy first and record selected skills.",
+    "koalatv-lyrics-source-and-provenance": "Collect exact-recording lyrics from at least two sources; hash-bind lyrics provenance; never invent lyrics or gate on rights status.",
+    "koalatv-lyrics-audio-sync": "Align sourced lyrics to exact audio with real forced-alignment/ASR timestamps; write hash-bound LRC/SRT and leave alignment UNVERIFIED.",
+    "koalatv-lyrics-scrutiny": "Independently audit timing, hashes, ASR and rendered video; require owner listening review before VERIFIED.",
+    "koalatv-youtube-copyright-guardian": "Read-only YouTube copyright monitoring; write local evidence-based owner fix plans; never mutate YouTube state.",
 }
 REGISTRY_PATH = Path(__file__).resolve().parents[2] / "data" / "skill_registry.json"
 
@@ -83,6 +87,10 @@ RULES = {
     "aion-gemini-bridge": ("gemini", "brain", "specialist request", "brain response"),
     "aion-plugin-capabilities": ("plugin", "integration", "connector", "capability", "external tool"),
     "aion-skill-lifecycle": ("skills", "skill registry", "skill loading", "register skill", "skill execution"),
+    "koalatv-lyrics-source-and-provenance": ("lyrics source", "lyrics provenance", "lyric source", "lyrics research", "source lyrics"),
+    "koalatv-lyrics-audio-sync": ("lyrics timing", "audio alignment", "lrc", "srt", "timestamped lyrics", "lyric synchronization"),
+    "koalatv-lyrics-scrutiny": ("lyrics scrutiny", "alignment scrutiny", "verify lyric timing", "listening review", "lyric qa"),
+    "koalatv-youtube-copyright-guardian": ("copyright guardian", "copyright monitoring", "copyright claim", "copyright strike", "youtube restrictions", "copyright fix plan"),
 }
 
 def select_skills(task, agent="", department=""):
