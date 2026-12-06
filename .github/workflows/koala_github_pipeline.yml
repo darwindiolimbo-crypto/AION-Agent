@@ -1,4 +1,4 @@
-name: Koala Weekly Lyrics Library & Termux Handoff
+name: Koala Weekly Lyrics Library & Cloud Readiness
 
 on:
   push:
@@ -44,11 +44,11 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: koala-weekly-lyrics-library-${{ github.run_id }}
+          name: koala-weekly-cloud-readiness-${{ github.run_id }}
           path: |
             production/music_lyric_videos/lyrics_library/latest_library.json
             production/music_lyric_videos/lyrics_library/*.lrc
             production/music_lyric_videos/preflight/latest_preflight.json
-            production/music_lyric_videos/preflight/termux_render_queue.json
+            production/music_lyric_videos/preflight/cloud_render_queue.json
           if-no-files-found: error
           retention-days: 30
