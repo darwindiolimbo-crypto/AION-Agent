@@ -40,7 +40,7 @@ jobs:
         run: |
           python scripts/koala_github_preflight.py
 
-      - name: Upload weekly lyrics index, eligible LRC files, and Termux handoff
+      - name: Upload weekly lyrics index, eligible LRC files, and cloud render readiness
         if: always()
         uses: actions/upload-artifact@v4
         with:
