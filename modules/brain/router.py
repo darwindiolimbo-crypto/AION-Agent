@@ -78,12 +78,6 @@ privacy, factual accuracy, and copyright safety.
 
 PROVIDERS = ("auto", "gemini")
 CONFIG = {
-    "groq": {
-        "url": "https://api.groq.com/openai/v1/chat/completions",
-        "key": "GROQ_API_KEY",
-        "model": "openai/gpt-oss-120b",
-        "model_env": "AION_GROQ_MODEL",
-    },
     "gemini": {
         "url": "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
         "key": "GEMINI_API_KEY",
@@ -284,11 +278,7 @@ def chat_compatible(provider, message, history, system_prompt=None):
     model = _model(provider)
     token_limit = max(256, min(int(os.getenv("AION_MAX_OUTPUT_TOKENS", "2500")), 8192))
     payload = {"model": model, "messages": _messages(message, history)}
-    # Groq's GPT-OSS models use max_completion_tokens; older chat models use max_tokens.
-    if provider == "groq" and model.startswith("openai/"):
-        payload["max_completion_tokens"] = token_limit
-    else:
-        payload["max_tokens"] = token_limit
+    payload["max_tokens"] = token_limit
     result, meta = request_json(
         cfg["url"],
         {"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
@@ -402,9 +392,8 @@ def call_provider_with_metadata(provider, message, history=None, system_prompt=N
     started = time.monotonic()
     model = _model(provider)
     try:
-        if provider in ("groq", "gemini"):
-            answer, meta = (chat_compatible(provider, message, history or [], system_prompt)
-                            if provider == "groq" else gemini_chat(message, history or [], system_prompt))
+        if provider == "gemini":
+            answer, meta = gemini_chat(message, history or [], system_prompt)
         else:
             answer, meta = openai_chat(message, history or [], system_prompt)
         if not answer:
