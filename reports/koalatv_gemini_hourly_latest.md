@@ -1,14 +1,15 @@
 # KoalaTV Gemini Hourly Supervisor
 
-- Checked: 2026-12-08T20:49:39.453296+00:00
+- Checked: 2026-12-09T06:05:04.709197+00:00
 - AI supervisor: Gemini/gemini-3.1-flash-lite
 - Overall status: blocked
-- Summary: Task #4 production pipeline remains blocked due to missing source media, lack of specialized audio/lyric assets, and a technical mismatch between the MP3 source adapter and cloud production requirements.
+- Summary: Task #4 is blocked by a combination of missing source assets, an unresolved dependency in the MP3 acquisition adapter, and a lack of successful cloud-side production/QA implementation for the 20-entry chart slate.
 
 ## Findings
-- [critical] Asset Management: Manifest entries indicate 0/20 background files and artwork files present; most entries lack audio/lyrics/SRT files. No rendered MP4s exist. — Action: Execute cloud source-discovery and acquisition stages for the 20 chart entries as per Task #4 specification.
-- [high] Code/Dependency: MP3 source adapter requires audio_rights_evidence_file which is not provided, preventing cloud-based audio acquisition. — Action: Repair or configure the source-intake adapter to allow discovery and acquisition without manual file-path dependencies.
-- [medium] Workflow: KoalaTV Hourly Gemini Supervisor has multiple recent failures; current run 48158171746 is in progress. — Action: Monitor existing in-progress supervisor run to completion; do not trigger concurrent supervisor cycles.
+- [critical] Source Acquisition: Manifest shows 0 audio files for 13 of 20 entries, and missing lyrics/artwork/backgrounds across the entire batch. The MP3 source adapter requires an `audio_rights_evidence_file` which is not currently implemented in the cloud pipeline. — Action: Update cloud_worker.py to support direct MP3 acquisition without pre-upload rights scoring, following the owner directive to record provenance rather than adjudicate permissions.
+- [high] Cloud Production: No MP4 render outputs exist in the production/music_lyric_videos/rendered_offline_top10 directory. — Action: Enable cloud FFmpeg rendering to process entries sequentially once audio assets are verified.
+- [medium] YouTube Ledger: 10 historical entries in the ledger are marked 'invalidated_bad_media_quality'; no videos were produced for the current 2026-W49 cycle. — Action: Verify current public visibility of existing IDs and exclude invalidated assets from the current production run.
+- [low] Workflow: KoalaTV Hourly Gemini Supervisor runs are consistently failing. — Action: Debug the supervisor's failure mode in the GitHub Actions environment; retry only once the dependency logic is corrected.
 
 ## Automatic recovery attempts
 - No safe transient retry was justified.
@@ -77,11 +78,12 @@
 - entry 13 lyrics_file missing
 
 ## Blockers
-- Missing source audio, lyrics, and artwork for all 20 chart entries.
-- MP3 source adapter dependency on audio_rights_evidence_file.
-- Absence of 1080p rendered MP4 artifacts for Task #4.
+- Unresolved audio_rights_evidence_file dependency in MP3 intake adapter.
+- Missing source assets (audio, lyrics, artwork) for 20-entry chart slate.
+- Cloud pipeline lacks integrated rendering/QA stage for lyric videos.
 
 ## Next actions
-- Wait for current supervisor run 48158171746 to complete or report status.
-- AION developer repair to address source-intake adapter dependency on local rights files.
-- Initiate cloud-worker production cycle for Task #4 entries sequentially once assets are acquired.
+- Repair MP3 source adapter to bypass rights evidence file requirement as per current owner policy.
+- Sequence the first chart entry (Wham! - Last Christmas) for full-cycle production (discovery, asset validation, render, QA).
+- Perform per-video YouTube read-back to update ledger status for existing video IDs.
+- Execute authorized cloud-worker production flow for the first validated entry.
