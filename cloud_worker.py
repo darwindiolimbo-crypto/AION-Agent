@@ -1208,7 +1208,7 @@ def dispatch_opencode_repair(task, agent_output):
     if "aion_developer_repair" not in task.get("assigned_agents", []):
         return None
     match = re.search(
-        r"(?ims)^OPEN_CODE_REPAIR_REQUEST:\\s*(.*?)(?:^END_OPEN_CODE_REPAIR_REQUEST\\s*$|\\Z)",
+        r"(?ims)^OPEN_CODE_REPAIR_REQUEST:\s*(.*?)(?:^END_OPEN_CODE_REPAIR_REQUEST\s*$|\Z)",
         str(agent_output or ""),
     )
     if not match:
