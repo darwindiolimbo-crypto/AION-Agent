@@ -726,7 +726,7 @@ def _repair_agent_once(task, agent_id, original_prompt, failure_text):
         + "credential, permission, external fact or unsafe condition prevents repair, say BLOCKED and identify it. "
         + "Do not invent a fix or claim external work."
     )
-    return ask_with_metadata(repair_prompt, provider="auto", history=[])
+    return ask_with_metadata(repair_prompt, provider="gemini", history=[])
 
 
 def process_growth_team_task(task):
@@ -779,7 +779,7 @@ def process_growth_team_task(task):
         persist_agent_activity(task)
         growth_executor = ThreadPoolExecutor(max_workers=len(batch))
         growth_futures = {
-            agent_id: growth_executor.submit(ask_with_metadata, growth_prompts[agent_id], provider="auto", history=[])
+            agent_id: growth_executor.submit(ask_with_metadata, growth_prompts[agent_id], provider="gemini", history=[])
             for agent_id in batch
         }
         for agent_id in batch:
@@ -904,7 +904,7 @@ SYNTHESIS DELIVERABLE
 No public post, upload, publication, moderation, account change or email may be executed. No email may be sent. Free-only. For a Made-for-Kids channel/video, do not suggest disabled YouTube engagement features.
 """
     try:
-        synthesis_receipt = ask_with_metadata(synthesis_prompt, provider="auto", history=[])
+        synthesis_receipt = ask_with_metadata(synthesis_prompt, provider="gemini", history=[])
         synthesis = synthesis_receipt["text"]
         record_event(task.get("id"), "growth_team_supervisor", synthesis_receipt["provider"], synthesis_receipt["model"], "completed", synthesis[:1200])
         synthesis_status = "completed"
@@ -1061,7 +1061,7 @@ def _run_specialist_exchange(task, agent_id, specialist_prompt):
         + "decisions, dependencies, evidence needs, required response format, and one question per decision. "
         + "Prioritize blockers by impact and do not request information already present in the handoff."
     )
-    request_receipt = ask_with_metadata(request_prompt, provider="auto", history=[])
+    request_receipt = ask_with_metadata(request_prompt, provider="gemini", history=[])
     request_output = str(request_receipt.get("text", "")).strip()
     if not request_output:
         raise RuntimeError(str(agent_id) + " produced an empty request to Gemini")
@@ -1103,7 +1103,7 @@ def _run_specialist_exchange(task, agent_id, specialist_prompt):
         + "state unresolved needs and acceptance criteria, and use PEER_HANDOFF_TO: <agent_id> on its own "
         + "line only when a named assigned peer must act."
     )
-    execution_receipt = ask_with_metadata(execution_prompt, provider="auto", history=[])
+    execution_receipt = ask_with_metadata(execution_prompt, provider="gemini", history=[])
     final_text = str(execution_receipt.get("text", "")).strip()
     if not final_text:
         raise RuntimeError(str(agent_id) + " returned an empty execution result")
@@ -1323,7 +1323,7 @@ def process_independent_task_team(task, description, growth_team_context=""):
     if not specialist_agents:
         receipt = ask_with_metadata(
             make_prompt(int(task.get("id", 0)), description, task, growth_team_context),
-            provider="auto", history=[],
+            provider="gemini", history=[],
         )
         record_agent_event(task, "task_supervisor", "responded", output=receipt["text"],
                            provider=receipt.get("provider"), model=receipt.get("model"))
@@ -1562,7 +1562,7 @@ def process_independent_task_team(task, description, growth_team_context=""):
         + "Distinguish RESPONDED, PASSED, SUCCESSFUL, FAILED and PENDING accurately. A response cycle is not production or release completion."
     )
     try:
-        final = ask_with_metadata(synthesis_prompt, provider="auto", history=[])
+        final = ask_with_metadata(synthesis_prompt, provider="gemini", history=[])
         final_text = str(final.get("text", "")).strip()
         if not final_text:
             raise RuntimeError("task supervisor returned an empty synthesis")
