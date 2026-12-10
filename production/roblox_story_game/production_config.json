@@ -25,16 +25,19 @@
       "continuity note for future episodes"
     ],
     "audience_safety": "Keep language, stunts, conflict, visuals and metadata age-appropriate; no dangerous real-world imitation, harassment, exploitation or deceptive links.",
-    "deliverable": "Complete edited episode video with real footage/rendered scenes, clean audio, thumbnail, metadata and evidence. Text-only outputs never count as completed episodes."
+    "deliverable": "Complete edited episode video with real footage/rendered scenes, clean audio, thumbnail, metadata and evidence. Text-only outputs never count as completed episodes.",
+    "visual_style": "2D pixel-art game animation with consistent original characters, layered environments, readable silhouettes and frame-based sprite motion."
   },
   "episode_pipeline": [
     "memory and continuity review",
     "Gemini story ideation and script",
-    "character/scene continuity",
-    "storyboard and shot plan",
-    "Roblox scene staging and actual footage capture/render",
+    "pixel-art visual bible and shot breakdown",
+    "original pixel character sprites and sprite sheets",
+    "layered pixel-art backgrounds, tiles and props",
+    "frame-based sprite animation",
+    "pixel scene compositing and timed scene rendering",
     "voice, original music and SFX",
-    "full episode edit",
+    "full episode edit and MP4 export",
     "technical QA on exact final MP4",
     "story and child-safety review",
     "thumbnail and metadata",
@@ -52,7 +55,12 @@
     "reviewer decisions",
     "thumbnail and metadata hashes",
     "owner authorization",
-    "YouTube upload receipt and visibility read-back"
+    "YouTube upload receipt and visibility read-back",
+    "pixel-art visual bible and palette",
+    "character sprite sheets and hashes",
+    "background/prop PNGs and hashes",
+    "animation frame manifests",
+    "rendered scene frame/clip manifests and hashes"
   ],
   "production_policy": {
     "gemini_only": true,
@@ -63,8 +71,46 @@
     "preserve_historical_music_records": true
   },
   "open_implementation_items": [
-    "Confirm actual Roblox capture/render execution path and required runner/tool availability",
-    "Implement two-slot Asia/Manila daily dispatcher and per-episode task IDs",
-    "Implement end-to-end footage capture/render, audio mix, final-file QA, upload and evidence persistence"
-  ]
+    "Connect and verify an execution backend capable of generating PNG sprite/background assets and frame sequences",
+    "Connect the pixel scene compositor output to the existing final video editor and validate full MP4 QA"
+  ],
+  "pixel_art_pipeline": {
+    "enabled": true,
+    "worker_sequence": [
+      "pixel_art_director",
+      "pixel_character_artist",
+      "pixel_background_artist",
+      "sprite_animator",
+      "pixel_scene_compositor"
+    ],
+    "handoff_order": [
+      "pixel_art_director",
+      "pixel_character_artist",
+      "pixel_background_artist",
+      "sprite_animator",
+      "pixel_scene_compositor",
+      "video_editor"
+    ],
+    "asset_contract": {
+      "image_format": "PNG",
+      "transparent_character_sprites": true,
+      "required_manifests": [
+        "visual_bible.json",
+        "sprite_manifest.json",
+        "animation_manifest.json",
+        "scene_manifest.json"
+      ],
+      "required_evidence": [
+        "source_file_paths",
+        "dimensions",
+        "frame_count",
+        "frame_rate",
+        "duration",
+        "sha256"
+      ],
+      "no_prompt_only_deliverables": true,
+      "no_static_slideshow_substitution": true
+    },
+    "scene_render_contract": "Composite actual animated sprite frames over actual pixel-art backgrounds into timed scene frames or lossless clips; pass rendered scenes to the existing video editor for audio synchronization and MP4 export."
+  }
 }
