@@ -54,10 +54,10 @@
     {
       "id": "youtube_account_manager",
       "title": "Account Manager / Lead",
-      "schedule": "Per Roblox episode release",
+      "schedule": "After each owner-authorized Roblox episode upload",
       "task": "Verify KoalaTV channel identity, episode metadata, upload eligibility, exact video read-back and public visibility for approved Roblox story-game episodes.",
-      "deliverable": "reports/task_5_*.md",
-      "queue_task_id": 4,
+      "deliverable": "Per-episode YouTube channel, upload processing, visibility and playback read-back evidence",
+      "queue_task_id": 42,
       "enabled": true
     },
     {
@@ -126,9 +126,9 @@
     {
       "id": "youtube_publisher",
       "title": "Publisher",
-      "schedule": "Per approved Roblox episode release",
+      "schedule": "After each complete, owner-authorized Roblox episode passes final review",
       "task": "Upload only complete, owner-authorized Roblox story-game episodes; preserve genuine YouTube API receipts and verify video ID, visibility and playback. Never upload tests or placeholders.",
-      "queue_task_id": 4,
+      "queue_task_id": 42,
       "enabled": true
     },
     {
@@ -153,26 +153,26 @@
     {
       "id": "gemini_monitor",
       "title": "Gemini Provider and Production Monitor",
-      "schedule": "Each episode production cycle",
-      "queue_task_id": 4,
+      "schedule": "Each Roblox episode task cycle",
+      "queue_task_id": 42,
       "enabled": true,
       "task": "Verify live Gemini calls/model provenance and monitor Roblox story, asset and episode production evidence; never fabricate provider responses or completed assets."
     },
     {
       "id": "aion_developer_repair",
       "title": "AION Developer Repair",
-      "schedule": "On production blocker",
-      "queue_task_id": 4,
+      "schedule": "On Roblox episode production blocker",
+      "queue_task_id": 42,
       "enabled": true,
       "task": "Repair code/workflows that block the Roblox story-game production pipeline; preserve main-only workflow and all existing data."
     },
     {
       "id": "youtube_copyright_guardian",
       "title": "YouTube Copyright Guardian",
-      "schedule": "Daily and immediately after each upload batch",
-      "task": "Read-only monitor upload ledger and channel API status; write copyright alerts and practical owner-action fix plans. Never change YouTube state.",
+      "schedule": "After each Roblox episode upload; read-only post-upload monitoring",
+      "task": "Read-only monitor actual YouTube upload processing, API-visible restrictions and owner-provided Studio copyright notices after upload; write evidence-based alerts and owner-action plans. Never create a pre-upload rights gate or change YouTube state.",
       "deliverable": "reports/copyright_guardian_latest.json, dated Markdown report and copyright_fix_plan.json",
-      "queue_task_id": 4,
+      "queue_task_id": 42,
       "enabled": true,
       "skill": "koalatv-youtube-copyright-guardian",
       "workflow_script": "scripts/koalatv_copyright_guardian.py",
@@ -280,7 +280,7 @@
     {
       "id": "educational_researcher",
       "title": "Story Researcher",
-      "schedule": "Per episode; two episodes per day",
+      "schedule": "Per episode when real-world facts are used",
       "task": "Check factual details when stories use real-world concepts; keep fictional game events clearly fictional.",
       "deliverable": "Episode-specific source assets, files, hashes and review evidence",
       "queue_task_id": 42,
@@ -303,6 +303,24 @@
       "deliverable": "Episode-specific source assets, files, hashes and review evidence",
       "queue_task_id": 42,
       "enabled": true
+    },
+    {
+      "id": "task_supervisor",
+      "title": "Task Supervisor",
+      "schedule": "Each Roblox episode task cycle after specialist handoffs",
+      "task": "Coordinate Task #42 episode specialists, resolve handoff gaps, enforce the actual-footage deliverable and record exact owner-only blockers. Never mark a text response as a finished episode.",
+      "queue_task_id": 42,
+      "enabled": true,
+      "deliverable": "Episode-level orchestration and handoff evidence"
+    },
+    {
+      "id": "task_completion_auditor",
+      "title": "Independent Task Completion Auditor",
+      "schedule": "After each Roblox episode production cycle",
+      "task": "Independently verify episode files, hashes, complete video decode, review evidence and genuine YouTube receipts where applicable. Never mark completion from plans, prompts or agent status alone.",
+      "queue_task_id": 42,
+      "enabled": true,
+      "deliverable": "Evidence-based episode completion audit"
     }
   ],
   "daily_cycle": {
@@ -316,8 +334,12 @@
       "reports/roblox_story_game/episode_*.md",
       "reports/roblox_story_game/daily_production_latest.json"
     ],
-    "status": "ACTIVE_SCOPE_CONFIGURED; episode production workflow implementation and capture/render method verification remain in progress.",
-    "enabled": true
+    "status": "SCHEDULED_ORCHESTRATION_CONFIGURED; actual Roblox scene capture and complete-episode rendering must still produce verified media artifacts.",
+    "enabled": true,
+    "local_times": [
+      "09:00",
+      "18:00"
+    ]
   },
   "weekly_review": {
     "day": "Monday",
