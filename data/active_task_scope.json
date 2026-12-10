@@ -5,7 +5,8 @@
     "roblox_story_game"
   ],
   "allowed_task_ids": [
-    42
+    42,
+    202612112
   ],
   "pause_all_other_departments": true,
   "owner_directive": "2026-12-11: Replace the Top 10 music lyric-video department with funny, mischievous Roblox-character story-game production, two complete episodes per day.",
@@ -20,5 +21,12 @@
     "Publisher uploads only complete owner-authorized episodes and records genuine YouTube API receipts and visibility read-back.",
     "Keep task dispatch, episode IDs, evidence, handoffs and memory synchronized.",
     "YouTube performs copyright detection and enforcement on submitted episodes; do not add independent pre-upload rights-clearance gates or predict Content ID outcomes."
-  ]
+  ],
+  "last_materialized_episode": {
+    "episode_id": "2026-12-11-episode-2",
+    "task_id": 202612112,
+    "slot": "episode_2",
+    "materialized_at": "2026-12-11T09:45:43+08:00",
+    "created_by": "owner_directive"
+  }
 }
