@@ -1,6 +1,6 @@
 # KoalaTV Gemini Hourly Supervisor — PROVIDER BLOCKED
 
-- Checked: 2026-12-10T09:56:46.503772+00:00
+- Checked: 2026-12-10T09:59:29.399294+00:00
 - Error: RuntimeError: provider request failed (HTTP 503): {
   "error": {
     "code": 503,
