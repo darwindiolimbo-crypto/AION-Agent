@@ -15,6 +15,7 @@ permissions:
 
 jobs:
   produce:
+    if: false # Paused on 2026-12-11 until the daily video pipeline is rebuilt for Roblox story-game episodes.
     runs-on: ubuntu-latest
     steps:
       - name: Checkout AION-Agent
