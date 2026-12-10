@@ -1,7 +1,7 @@
 """Run AION's controlled OpenCode repair agent for an explicitly selected Roblox task.
 
-This bridge never runs tests or shell commands through OpenCode. It records a
-redacted session receipt and rejects changes outside the source allowlist.
+OpenCode can read and edit repository source, scripts, documentation, configuration,
+and workflow files. Protected runtime/user data and production assets remain excluded.
 """
 from __future__ import annotations
 
@@ -15,9 +15,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORT_DIR = ROOT / "reports" / "opencode"
-ALLOWED_PREFIXES = (".opencode/", "modules/", "scripts/", "docs/", "reports/opencode/")
-ALLOWED_ROOT_SUFFIXES = (".py",)
-ALLOWED_ROOT_FILES = {"opencode.json"}
+ALLOWED_PREFIXES = (
+    ".opencode/", ".github/workflows/", "modules/", "scripts/", "docs/",
+    "reports/opencode/",
+)
+PROTECTED_PREFIXES = (
+    "data/", "reports/", "production/", "assets/", "memory/",
+)
+PROTECTED_NAMES = (".env", "provider.env", "auth.json")
 
 
 def fail(message: str, code: int = 2) -> int:
@@ -40,7 +45,6 @@ def changed_paths() -> list[str]:
         if not item:
             continue
         path = item[3:] if len(item) >= 4 else item
-        # Rename records contain a second path; reject them rather than guessing.
         if " -> " in path:
             raise RuntimeError("rename detected; manual review required")
         paths.append(path.replace("\\", "/"))
@@ -48,11 +52,17 @@ def changed_paths() -> list[str]:
 
 
 def allowed(path: str) -> bool:
-    if path in ALLOWED_ROOT_FILES or ("/" not in path and path.endswith(ALLOWED_ROOT_SUFFIXES)):
-        return True
-    if path.startswith(ALLOWED_PREFIXES):
-        return True
-    return False
+    normalized = path.replace("\\", "/")
+    name = Path(normalized).name.lower()
+    if normalized.startswith(PROTECTED_PREFIXES):
+        return normalized.startswith("reports/opencode/")
+    if name in PROTECTED_NAMES or name.startswith(".env"):
+        return False
+    if any(token in name for token in ("secret", "credential", "token")):
+        return False
+    return normalized.startswith(ALLOWED_PREFIXES) or (
+        "/" not in normalized and normalized.endswith(".py")
+    ) or normalized == "opencode.json"
 
 
 def main() -> int:
@@ -103,12 +113,13 @@ OWNER'S SPECIFIC REPAIR REQUEST:
 {request}
 
 Follow the project agent instructions in .opencode/agents/aion-repair.md exactly.
-Inspect the relevant source and evidence before editing. Make only the smallest safe
-source change. Do not run tests, smoke tests, linters, builds, renderers, or shell
-commands. Do not touch runtime/user data, task state, reports, production media,
-secrets, credentials, environment files, or historical records. Gemini is the only
-permitted model provider. If the request is ambiguous or cannot be repaired safely,
-make no speculative edits and explain the exact blocker.
+You have repository read and write access for approved source, script, documentation,
+configuration, and workflow files. Make the smallest safe coherent repair. Do not run
+tests, smoke tests, linters, builds, renderers, or shell commands. Do not touch protected
+runtime/user data, task state, reports, production media, secrets, credentials,
+environment files, or historical records. Gemini is the only permitted model provider.
+If the request is ambiguous or cannot be repaired safely, make no speculative edits and
+explain the exact blocker.
 
 Return the required structured repair report. Do not claim tests or runtime verification.
 """
@@ -117,8 +128,6 @@ Return the required structured repair report. Do not claim tests or runtime veri
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     report_path = REPORT_DIR / f"task_{task_id}_{stamp}.json"
 
-    # Pass only the minimal process environment; never expose GitHub/YouTube/NVIDIA
-    # credentials or unrelated runner secrets to the coding agent.
     env = {
         "PATH": os.environ.get("PATH", ""),
         "HOME": os.environ.get("HOME", ""),
@@ -141,7 +150,6 @@ Return the required structured repair report. Do not claim tests or runtime veri
     except OSError as error:
         return fail(f"OpenCode CLI could not start: {error}")
 
-    # Defensive redaction before the receipt is written or surfaced in Actions.
     stdout = completed.stdout.replace(api_key, "[REDACTED]") if api_key else completed.stdout
     stderr = completed.stderr.replace(api_key, "[REDACTED]") if api_key else completed.stderr
     receipt = {
