@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "audited_at": "2026-12-10T09:57:32.839252+00:00",
+  "audited_at": "2026-12-10T10:00:18.048316+00:00",
   "status": "PRODUCTION_BLOCKED",
   "completion_is_based_on": "actual files, hashes, technical QA, review records and YouTube receipts; no pre-upload rights classification; YouTube copyright checks are post-upload and do not equal an absence-of-claims guarantee",
   "counts": {
