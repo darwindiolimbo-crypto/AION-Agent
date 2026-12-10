@@ -91,25 +91,28 @@ permissions:
     resource: "*"
     effect: deny
   - action: shell
-    resource: "git status *"
+    resource: "git status"
     effect: allow
   - action: shell
-    resource: "git diff *"
+    resource: "git status --short"
     effect: allow
   - action: shell
-    resource: "git log *"
+    resource: "git diff"
     effect: allow
   - action: shell
-    resource: "git show *"
+    resource: "git diff --stat"
+    effect: allow
+  - action: shell
+    resource: "git diff --name-only"
+    effect: allow
+  - action: shell
+    resource: "git log --oneline"
+    effect: allow
+  - action: shell
+    resource: "git show --stat"
     effect: allow
   - action: shell
     resource: "grep *"
-    effect: allow
-  - action: shell
-    resource: "find *"
-    effect: allow
-  - action: shell
-    resource: "sed *"
     effect: allow
   - action: shell
     resource: "cat *"
