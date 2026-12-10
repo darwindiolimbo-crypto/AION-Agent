@@ -164,7 +164,49 @@
       "schedule": "Each episode cycle: verify production tooling readiness; investigate and repair only when a technical blocker exists",
       "queue_task_id": 42,
       "enabled": true,
-      "task": "Own technical recovery for Roblox story-game production and AION workflow defects. Diagnose with Gemini only. When a source-code repair is genuinely required, emit a standalone OPEN_CODE_REPAIR_REQUEST block containing task ID, failing file/function, evidence, expected behavior and minimal fix, ending with END_OPEN_CODE_REPAIR_REQUEST. AION automatically dispatches .github/workflows/aion-opencode-repair.yml only for this explicit block. OpenCode uses Google/Gemini only and may edit approved source paths; no shell, tests, smoke tests, builds, renders, uploads or deployments. Do not request OpenCode for normal episode production, unavailable API quota or media-generation limitations. Preserve runtime data, credentials and uncommitted work; main only."
+      "task": "Own technical recovery for Roblox story-game production and AION workflow defects. Diagnose with Gemini only. When a source-code repair is genuinely required, emit a standalone OPEN_CODE_REPAIR_REQUEST block containing task ID, failing file/function, evidence, expected behavior and minimal fix, ending with END_OPEN_CODE_REPAIR_REQUEST. AION automatically dispatches .github/workflows/aion-opencode-repair.yml only for this explicit block. OpenCode uses Google/Gemini only and may edit approved source paths; no shell, tests, smoke tests, builds, renders, uploads or deployments. Do not request OpenCode for normal episode production, unavailable API quota or media-generation limitations. Preserve runtime data, credentials and uncommitted work; main only.",
+      "opencode_engineering_team": {
+        "status": "configured_not_yet_runtime_verified",
+        "primary_orchestrator": "aion-repair",
+        "capabilities": [
+          {
+            "id": "aion-architect",
+            "role": "read-only architecture and implementation design"
+          },
+          {
+            "id": "aion-developer",
+            "role": "bounded source implementation"
+          },
+          {
+            "id": "aion-debugger",
+            "role": "read-only root-cause diagnosis"
+          },
+          {
+            "id": "aion-code-reviewer",
+            "role": "independent read-only diff review"
+          },
+          {
+            "id": "aion-integrator",
+            "role": "bounded reconciliation and final integration"
+          }
+        ],
+        "sequence": [
+          "architect",
+          "debugger",
+          "developer",
+          "code_reviewer",
+          "integrator"
+        ],
+        "provider": "Gemini only",
+        "guardrails": [
+          "main only",
+          "no shell commands",
+          "no tests or smoke tests",
+          "no production/API/media calls",
+          "no task/runtime/secret/credential edits",
+          "no direct commit or push"
+        ]
+      }
     },
     {
       "id": "youtube_copyright_guardian",
