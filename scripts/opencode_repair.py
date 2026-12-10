@@ -114,12 +114,15 @@ OWNER'S SPECIFIC REPAIR REQUEST:
 
 Follow the project agent instructions in .opencode/agents/aion-repair.md exactly.
 You have repository read and write access for approved source, script, documentation,
-configuration, and workflow files. Make the smallest safe coherent repair. Do not run
-tests, smoke tests, linters, builds, renderers, or shell commands. Do not touch protected
-runtime/user data, task state, reports, production media, secrets, credentials,
-environment files, or historical records. Gemini is the only permitted model provider.
-If the request is ambiguous or cannot be repaired safely, make no speculative edits and
-explain the exact blocker.
+configuration, and workflow files. Make the smallest safe coherent repair. Use only the
+read-only diagnostic commands explicitly allowed by the agent permission policy; use
+Python syntax compilation only for touched Python files when useful. Do not run tests,
+smoke tests, broad linters, builds, renderers, arbitrary shell commands, package installs,
+or destructive commands. Do not touch protected runtime/user data, task state, reports,
+production media, secrets, credentials, environment files, or historical records.
+Gemini is the only permitted model provider. Inspect the final diff and report each action,
+evidence, changed path, and unresolved issue. If the request is not a source-code defect,
+do not force an edit; identify the correct owner and next action.
 
 Return the required structured repair report. Do not claim tests or runtime verification.
 """
@@ -177,6 +180,9 @@ Return the required structured repair report. Do not claim tests or runtime veri
     forbidden = [path for path in changed if not allowed(path)]
     if forbidden:
         return fail("OpenCode changed files outside the source allowlist; no files will be staged: " + ", ".join(forbidden[:30]))
+    receipt["changed_paths"] = changed
+    receipt["run_status"] = "completed_with_source_changes" if changed else "completed_no_source_changes"
+    report_path.write_text(json.dumps(receipt, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
     print(f"OpenCode repair finished for task #{task_id}.")
     print(f"Changed source files: {len(changed)}")
     for path in changed:
