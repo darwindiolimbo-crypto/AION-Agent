@@ -1275,7 +1275,9 @@ def process_independent_task_team(task, description, growth_team_context=""):
     """Run specialists as a bounded conversation, persist logs, and repair failures once."""
     from modules.departments.manager import BOT_INSTRUCTIONS, GLOBAL_AGENT_OPERATING_RULES
 
+    task_id = int(task.get("id", 0) or 0)
     assigned = list(task.get("assigned_agents", []))
+    specialist_agents = [name for name in assigned if name != "task_supervisor"]
     statuses = task.setdefault("agent_statuses", {})
 
     # The supervisor is a gate over specialist execution, never a parallel
