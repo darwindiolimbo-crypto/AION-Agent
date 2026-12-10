@@ -606,6 +606,7 @@ def api_pixel_studio(_: str = Depends(require_auth)):
             "id": parent.get("id") if parent else 42,
             "status": parent.get("status", "not_found") if parent else "not_found",
             "description": parent.get("description", "") if parent else "",
+            "episode_task_id": episode.get("id") if episode else None,
             "episode_status": episode.get("status", "not_found") if episode else "not_found",
         },
         "agents": agents,
