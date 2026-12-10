@@ -1,0 +1,182 @@
+"""Run AION's controlled OpenCode repair agent for an explicitly selected Roblox task.
+
+This bridge never runs tests or shell commands through OpenCode. It records a
+redacted session receipt and rejects changes outside the source allowlist.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import subprocess
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+REPORT_DIR = ROOT / "reports" / "opencode"
+ALLOWED_PREFIXES = (".opencode/", "modules/", "scripts/", "docs/")
+ALLOWED_ROOT_SUFFIXES = (".py",)
+ALLOWED_ROOT_FILES = {"opencode.json"}
+
+
+def fail(message: str, code: int = 2) -> int:
+    print(f"OpenCode repair blocked: {message}", file=sys.stderr)
+    return code
+
+
+def load_json(path: Path):
+    with path.open(encoding="utf-8") as handle:
+        return json.load(handle)
+
+
+def changed_paths() -> list[str]:
+    result = subprocess.run(
+        ["git", "status", "--porcelain", "--untracked-files=all", "-z"],
+        cwd=ROOT, check=True, capture_output=True, text=True,
+    )
+    paths = []
+    for item in result.stdout.split("\0"):
+        if not item:
+            continue
+        path = item[3:] if len(item) >= 4 else item
+        # Rename records contain a second path; reject them rather than guessing.
+        if " -> " in path:
+            raise RuntimeError("rename detected; manual review required")
+        paths.append(path.replace("\\", "/"))
+    return sorted(set(paths))
+
+
+def allowed(path: str) -> bool:
+    if path in ALLOWED_ROOT_FILES or ("/" not in path and path.endswith(ALLOWED_ROOT_SUFFIXES)):
+        return True
+    if path.startswith(ALLOWED_PREFIXES):
+        return True
+    return False
+
+
+def main() -> int:
+    task_id = str(os.environ.get("AION_OPENCODE_TASK_ID", "")).strip()
+    request = str(os.environ.get("AION_OPENCODE_REQUEST", "")).strip()
+    api_key = os.environ.get("GOOGLE_GENERATIVE_AI_API_KEY", "").strip()
+    model = os.environ.get("AION_OPENCODE_MODEL", "google/gemini-3.5-flash-lite").strip()
+
+    if not task_id.isdigit():
+        return fail("AION_OPENCODE_TASK_ID must be a numeric task ID.")
+    if not request:
+        return fail("AION_OPENCODE_REQUEST is required; provide the exact defect and desired repair.")
+    if len(request) > 8000:
+        return fail("repair request exceeds 8000 characters.")
+    if not api_key:
+        return fail("Gemini API key is unavailable. Configure GEMINI_API_KEY or GOOGLE_API_KEY in repository Actions secrets.")
+    if not model.startswith("google/"):
+        return fail("Only the OpenCode Google/Gemini provider is allowed; model must start with google/.")
+
+    try:
+        tasks = load_json(ROOT / "data" / "tasks.json")
+        scope = load_json(ROOT / "data" / "active_task_scope.json")
+    except (OSError, json.JSONDecodeError) as error:
+        return fail(f"cannot read canonical task/scope state: {error}")
+
+    task = next((item for item in tasks if str(item.get("id")) == task_id), None)
+    if not task:
+        return fail(f"task #{task_id} does not exist in data/tasks.json.")
+    if task.get("department") != "roblox_story_game":
+        return fail("OpenCode repair is restricted to the active roblox_story_game department.")
+    if "aion_developer_repair" not in task.get("assigned_agents", []):
+        return fail("task is not assigned to aion_developer_repair.")
+    allowed_ids = {str(value) for value in scope.get("allowed_task_ids", [])}
+    if task_id not in allowed_ids:
+        return fail("task ID is outside data/active_task_scope.json.")
+
+    before = changed_paths()
+    if before:
+        return fail("working tree is not clean before repair; refusing to overwrite or mix existing changes: " + ", ".join(before[:20]))
+
+    description = str(task.get("description", ""))[:14000]
+    prompt = f"""AION TASK #{task_id} — CONTROLLED DEVELOPER REPAIR
+
+CURRENT TASK DESCRIPTION (authoritative):
+{description}
+
+OWNER'S SPECIFIC REPAIR REQUEST:
+{request}
+
+Follow the project agent instructions in .opencode/agents/aion-repair.md exactly.
+Inspect the relevant source and evidence before editing. Make only the smallest safe
+source change. Do not run tests, smoke tests, linters, builds, renderers, or shell
+commands. Do not touch runtime/user data, task state, reports, production media,
+secrets, credentials, environment files, or historical records. Gemini is the only
+permitted model provider. If the request is ambiguous or cannot be repaired safely,
+make no speculative edits and explain the exact blocker.
+
+Return the required structured repair report. Do not claim tests or runtime verification.
+"""
+
+    REPORT_DIR.mkdir(parents=True, exist_ok=True)
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    report_path = REPORT_DIR / f"task_{task_id}_{stamp}.json"
+
+    # Pass only the minimal process environment; never expose GitHub/YouTube/NVIDIA
+    # credentials or unrelated runner secrets to the coding agent.
+    env = {
+        "PATH": os.environ.get("PATH", ""),
+        "HOME": os.environ.get("HOME", ""),
+        "LANG": os.environ.get("LANG", "C.UTF-8"),
+        "CI": "true",
+        "GOOGLE_GENERATIVE_AI_API_KEY": api_key,
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+    }
+    command = [
+        "opencode", "run", "--standalone", "--agent", "aion-repair",
+        "--model", model, "--format", "json", prompt,
+    ]
+    try:
+        completed = subprocess.run(
+            command, cwd=ROOT, env=env, text=True, capture_output=True,
+            timeout=1200, check=False,
+        )
+    except subprocess.TimeoutExpired:
+        return fail("OpenCode exceeded the 20-minute execution limit.")
+    except OSError as error:
+        return fail(f"OpenCode CLI could not start: {error}")
+
+    # Defensive redaction before the receipt is written or surfaced in Actions.
+    stdout = completed.stdout.replace(api_key, "[REDACTED]") if api_key else completed.stdout
+    stderr = completed.stderr.replace(api_key, "[REDACTED]") if api_key else completed.stderr
+    receipt = {
+        "task_id": int(task_id),
+        "agent": "aion_developer_repair",
+        "tool": "OpenCode CLI",
+        "provider": "Google Gemini only",
+        "model": model,
+        "started_at_utc": stamp,
+        "exit_code": completed.returncode,
+        "stdout": stdout[-30000:],
+        "stderr": stderr[-12000:],
+        "tests_run": False,
+        "smoke_tests_run": False,
+    }
+    report_path.write_text(json.dumps(receipt, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    if completed.returncode != 0:
+        return fail(f"OpenCode exited with code {completed.returncode}; inspect {report_path.relative_to(ROOT)}.", completed.returncode or 1)
+
+    try:
+        changed = changed_paths()
+    except (subprocess.CalledProcessError, RuntimeError) as error:
+        return fail(f"cannot safely inspect changed paths: {error}")
+    forbidden = [path for path in changed if not allowed(path)]
+    if forbidden:
+        return fail("OpenCode changed files outside the source allowlist; no files will be staged: " + ", ".join(forbidden[:30]))
+    print(f"OpenCode repair finished for task #{task_id}.")
+    print(f"Changed source files: {len(changed)}")
+    for path in changed:
+        print(f"  {path}")
+    print(f"Receipt: {report_path.relative_to(ROOT)}")
+    print("Tests and smoke tests were not run.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
