@@ -12,10 +12,15 @@ on:
         required: true
         type: string
       model:
-        description: "Gemini model available to the configured Google provider"
+        description: "Optional OpenCode model override (openai/... or google/...)"
         required: false
         default: ""
         type: string
+      allow_paid:
+        description: "Explicitly authorize paid OpenAI API inference for this repair run"
+        required: false
+        default: false
+        type: boolean
   push:
     branches: [main]
     paths:
@@ -65,13 +70,15 @@ jobs:
           task_id = str(values.get("task_id", "")).strip()
           request = str(values.get("repair_request", "")).strip()
           model = str(values.get("model", "")).strip()
+          allow_paid = str(values.get("allow_paid", "false")).strip().lower() in {"1", "true", "yes", "on"}
           if not model:
-              model = "openai/gpt-4.1-mini" if os.environ.get("OPENAI_API_KEY", "").strip() else "google/gemini-3.5-flash-lite"
+              model = "openai/gpt-4.1-mini" if allow_paid and os.environ.get("OPENAI_API_KEY", "").strip() else "google/gemini-3.5-flash-lite"
           if not task_id.isdigit() or not request:
               raise SystemExit("Dispatch marker must contain numeric task_id and non-empty repair_request.")
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
               out.write(f"task_id={task_id}\n")
               out.write(f"model={model}\n")
+              out.write(f"allow_paid={'true' if allow_paid else 'false'}\n")
               out.write("repair_request<<AION_REQUEST\n")
               out.write(request + "\nAION_REQUEST\n")
           PY
@@ -94,6 +101,7 @@ jobs:
           AION_OPENCODE_TASK_ID: ${{ steps.request.outputs.task_id }}
           AION_OPENCODE_REQUEST: ${{ steps.request.outputs.repair_request }}
           AION_OPENCODE_MODEL: ${{ steps.request.outputs.model }}
+          AION_ALLOW_PAID: ${{ steps.request.outputs.allow_paid }}
         run: python3 scripts/opencode_repair.py
 
       - name: Check patch whitespace only (no tests)
