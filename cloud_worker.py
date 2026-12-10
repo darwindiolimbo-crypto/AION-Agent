@@ -730,6 +730,7 @@ def process_growth_team_task(task):
     context = load_supervisor_context(task)
     campaign_targets = _read_json_file(GROWTH_TARGETS, {})
     assigned = list(task.get("assigned_agents", []))
+    specialist_agents = [name for name in assigned if name != "task_supervisor"]
     statuses = task.setdefault("agent_statuses", {})
     for agent_id in assigned:
         if statuses.get(agent_id, {}).get("status") not in {"successful", "passed"}:
@@ -1211,9 +1212,9 @@ def process_independent_task_team(task, description, growth_team_context=""):
     # success signal. Clear stale supervisor state before every cycle and
     # persist the incomplete state before dispatching any specialist.
     task["agent_cycle_complete"] = False
-    specialists_complete = bool(assigned) and all(
+    specialists_complete = bool(specialist_agents) and all(
         statuses.get(name, {}).get("status") in {"responded", "successful", "passed"}
-        for name in assigned
+        for name in specialist_agents
     )
     record_agent_event(
         task,
@@ -1227,7 +1228,7 @@ def process_independent_task_team(task, description, growth_team_context=""):
     )
     persist_agent_activity(task)
 
-    if not assigned:
+    if not specialist_agents:
         receipt = ask_with_metadata(
             make_prompt(int(task.get("id", 0)), description, task, growth_team_context),
             provider="auto", history=[],
@@ -1237,13 +1238,13 @@ def process_independent_task_team(task, description, growth_team_context=""):
         task["agent_cycle_complete"] = True
         return receipt["text"]
 
-    for agent_id in assigned:
+    for agent_id in specialist_agents:
         if statuses.get(agent_id, {}).get("status") not in {"responded", "successful", "passed"}:
             record_agent_event(task, agent_id, "pending",
                                reason="Assigned specialist is waiting for its bounded dispatch slot.")
 
     selected = [
-        name for name in assigned
+        name for name in specialist_agents
         if statuses.get(name, {}).get("status") not in {"responded", "successful", "passed"}
     ]
     specialist_prompts = {}
@@ -1355,13 +1356,13 @@ def process_independent_task_team(task, description, growth_team_context=""):
             persist_agent_activity(task)
 
         executor.shutdown(wait=True)
-    latest = latest_agent_outputs(task, assigned)
-    completed = all(statuses.get(name, {}).get("status") in {"responded", "successful", "passed"} for name in assigned)
+    latest = latest_agent_outputs(task, specialist_agents)
+    completed = all(statuses.get(name, {}).get("status") in {"responded", "successful", "passed"} for name in specialist_agents)
     task["agent_cycle_complete"] = completed
     scorecard = [
         f"- {name}: {statuses.get(name, {}).get('status', 'pending').upper()} "
         f"({statuses.get(name, {}).get('log_path', 'no log yet')})"
-        for name in assigned
+        for name in specialist_agents
     ]
     outputs = [
         f"## {name} [{item['status'].upper()}]\n\n{item['output']}"
@@ -1369,7 +1370,7 @@ def process_independent_task_team(task, description, growth_team_context=""):
     ]
     if not completed:
         pending_agents = [
-            name for name in assigned
+            name for name in specialist_agents
             if statuses.get(name, {}).get("status") not in {"responded", "successful", "passed"}
         ]
         return (
@@ -1403,7 +1404,7 @@ def process_independent_task_team(task, description, growth_team_context=""):
                      "response_saved", final_text[:1200])
         task["agent_cycle_complete"] = True
         return (
-            f"**Independent specialists dispatched:** {len(assigned)} / {len(assigned)} assigned.\n\n"
+            f"**Independent specialists dispatched:** {len(specialist_agents)} / {len(specialist_agents)} assigned.\n\n"
             "## Agent execution scorecard\n\n" + "\n".join(scorecard)
             + "\n\n## Independent specialist outputs and handoffs\n\n"
             + "\n\n---\n\n".join(outputs)
