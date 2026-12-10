@@ -41,8 +41,9 @@ jobs:
           done
           if (( ${#missing[@]} )); then
             echo "configured=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::Workplace deployment skipped; configure these GitHub Actions secrets to enable it: ${missing[*]}"
-            exit 0
+            echo "::error::Workplace deployment cannot run. Configure these GitHub Actions secrets: AION_WORKPLACE_SSH_HOST, AION_WORKPLACE_SSH_USER, AION_WORKPLACE_SSH_PRIVATE_KEY, AION_WORKPLACE_SSH_KNOWN_HOSTS, AION_WEB_USERNAME, AION_WEB_PASSWORD, AION_WORKPLACE_PUBLIC_URL."
+            echo "::error::No SSH connection, credential installation, source transfer or service activation was attempted."
+            exit 1
           fi
           case "$PUBLIC_URL" in https://*) ;; *) echo "::error::AION_WORKPLACE_PUBLIC_URL must be an HTTPS URL"; exit 1;; esac
           echo "configured=true" >> "$GITHUB_OUTPUT"

@@ -791,7 +791,7 @@
     "previous_last_attempt_at": "2026-12-01T18:49:01Z",
     "started_at": "2026-12-04T12:27:28.565961Z",
     "processed_at": "2026-12-04T12:32:00.406147Z",
-    "production_status": "BLOCKED_RIGHTS_AND_ASSETS",
+    "production_status": "BLOCKED_DEVICE_EXECUTION",
     "production_complete": false,
     "response_cycle_complete": true,
     "agent_status_semantics": "RESPONDED means text response persisted only; it is not a production deliverable, asset verification, approval or upload.",
@@ -1036,7 +1036,7 @@
     "external_blocker": {
       "owner": "AION Android Termux production runtime",
       "action": "Continue from the committed manifest audio_file paths. On the owner's Android device, sync main, verify each supplied MP3 with FFprobe and SHA-256, create sourced lyric text and vocal-aligned LRC/SRT evidence, use the Gemini Apps JPG handoff, render the complete track with scripts/music_lyric_video_pipeline.py --render, complete objective QA and four hash-bound reviews, then run the authorized YouTube publisher and preserve real API receipts. Do not request the MP3s again.",
-      "reason": "The GitHub cloud worker is text-only and cannot access Android storage, Gemini Apps, Termux FFmpeg or human listening. This is a device-execution dependency, not a pre-upload rights or predicted Content ID blocker.",
+      "reason": "The current GitHub-hosted inventory verifies 10 Global MP3 files and the shared Philippines rank-4 Ashe MP3 by exact SHA-256. The other 9 Philippines MP3s are already identified by exact filenames and manifest SHA-256 values under /storage/emulated/0/Music, but that Android path is not visible to GitHub Actions. The production audit currently verifies 20 chart rows but finds 0 unique Gemini JPGs, 0 rendered MP4s, 0 independent approvals and 0 verified YouTube uploads. The cloud worker cannot access Android Music, Gemini Apps, Termux FFmpeg or human listening. This is strictly a device-execution dependency; no pre-upload rights gate applies.",
       "recheck_at": "2026-12-05T12:32:00.406362+00:00",
       "recheck_requested": false,
       "set_at": "2026-12-04T12:32:00+00:00"
