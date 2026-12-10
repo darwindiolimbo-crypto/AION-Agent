@@ -3,15 +3,9 @@
   "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
   "postCreateCommand": "python -m pip install --upgrade pip && python -m pip install -r requirements-web.txt",
   "postStartCommand": "bash scripts/codespaces_start_workplace.sh",
-  "secrets": {
-    "AION_WEB_USERNAME": {
-      "description": "HTTP Basic username for the private AION Workplace port."
-    },
-    "AION_WEB_PASSWORD": {
-      "description": "HTTP Basic password for the private AION Workplace port."
-    }
-  },
-  "forwardPorts": [8765],
+  "forwardPorts": [
+    8765
+  ],
   "portsAttributes": {
     "8765": {
       "label": "AION Workplace",
