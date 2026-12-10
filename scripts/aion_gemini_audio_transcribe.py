@@ -163,9 +163,14 @@ def main() -> int:
             response, receipt = gemini_transcribe(wav,entry,length,start,number,chunk_count)
             receipts.append(receipt)
             language = response.get("language") or language
-            coverage.append({"chunk":number,"notes":str(response.get("coverage_notes") or "")})
+            notes = str(response.get("coverage_notes") or "")
+            coverage.append({"chunk":number,"notes":notes})
+            if not notes.strip():
+                raise SystemExit(f"MISSING_COVERAGE_NOTES: chunk {number}.")
             if response.get("uncertain_cues"):
                 raise SystemExit(f"LOW_CONFIDENCE_TRANSCRIPTION: chunk {number} contains uncertain words; no package approved.")
+            if not response["cues"] and not any(tag in notes.casefold() for tag in ("instrumental","no vocals","no vocal","no singing")):
+                raise SystemExit(f"EMPTY_TRANSCRIPTION_UNEXPLAINED: chunk {number}.")
             for cue_no, cue in enumerate(response["cues"],1):
                 if not isinstance(cue,dict):
                     raise SystemExit(f"INVALID_CUE: chunk {number}, cue {cue_no}.")
