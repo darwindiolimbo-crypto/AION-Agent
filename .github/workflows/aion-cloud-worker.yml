@@ -10,18 +10,6 @@ on:
         description: "Comma-separated task IDs to process (for example: 42)"
         required: false
         type: string
-  push:
-    branches: [main]
-    paths:
-      - "data/tasks.json"
-      - "data/active_task_scope.json"
-      - "data/agent_inventory_schedule.json"
-      - "production/roblox_story_game/**"
-      - "scripts/roblox_story_game_*.py"
-      - "cloud_worker.py"
-      - "modules/departments/manager.py"
-      - ".github/workflows/aion-cloud-worker.yml"
-
 permissions:
   contents: write
   actions: read
