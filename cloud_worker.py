@@ -1201,6 +1201,74 @@ def _persist_specialist_communications(task, agent_id, output, provider=None, re
     return [item.get("message_id") for item in created]
 
 
+def dispatch_opencode_repair(task, agent_output):
+    """Dispatch a bounded OpenCode repair only when the developer agent emits an explicit request."""
+    if task.get("department") != "roblox_story_game":
+        return None
+    if "aion_developer_repair" not in task.get("assigned_agents", []):
+        return None
+    match = re.search(
+        r"(?ims)^OPEN_CODE_REPAIR_REQUEST:\\s*(.*?)(?:^END_OPEN_CODE_REPAIR_REQUEST\\s*$|\\Z)",
+        str(agent_output or ""),
+    )
+    if not match:
+        return None
+    repair_request = match.group(1).strip()
+    if not repair_request:
+        return {"status": "blocked", "reason": "OpenCode repair request block was empty."}
+    if len(repair_request) > 8000:
+        return {"status": "blocked", "reason": "OpenCode repair request exceeded 8000 characters; shorten it and retry."}
+    task_id = str(task.get("id", ""))
+    if not task_id.isdigit() or not task_in_active_scope(task):
+        return {"status": "blocked", "reason": "Task is not in the active AION task scope."}
+    token = os.getenv("AION_GITHUB_TOKEN") or os.getenv("GITHUB_TOKEN")
+    repository = os.getenv("GITHUB_REPOSITORY", "").strip()
+    if not token or not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository):
+        return {"status": "blocked", "reason": "GitHub Actions dispatch permission/token or repository context is unavailable."}
+    endpoint = f"https://api.github.com/repos/{repository}/actions/workflows/aion-opencode-repair.yml/dispatches"
+    payload = {
+        "ref": "main",
+        "inputs": {
+            "task_id": task_id,
+            "repair_request": repair_request,
+            "model": os.getenv("AION_OPENCODE_MODEL", "google/gemini-3.5-flash-lite"),
+        },
+    }
+    request = urllib.request.Request(
+        endpoint,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "Accept": "application/vnd.github+json",
+            "Authorization": "Bearer " + token,
+            "X-GitHub-Api-Version": "2022-11-28",
+            "Content-Type": "application/json",
+            "User-Agent": "AION-OpenCode-Repair-Dispatcher",
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=20) as response:
+            if response.status != 204:
+                return {"status": "blocked", "http_status": response.status, "reason": "GitHub did not accept the workflow dispatch."}
+        receipt = {
+            "status": "dispatched",
+            "workflow": "aion-opencode-repair.yml",
+            "task_id": int(task_id),
+            "ref": "main",
+            "requested_at": iso_utc(utc_now()),
+        }
+        print(f"AION: OpenCode repair workflow dispatched for task #{task_id}.", flush=True)
+        return receipt
+    except Exception as error:
+        # Never include request headers or token material in the saved error.
+        return {
+            "status": "blocked",
+            "reason": f"{type(error).__name__}: {str(error)[:500]}",
+            "workflow": "aion-opencode-repair.yml",
+            "task_id": int(task_id),
+        }
+
+
 def process_independent_task_team(task, description, growth_team_context=""):
     """Run specialists as a bounded conversation, persist logs, and repair failures once."""
     from modules.departments.manager import BOT_INSTRUCTIONS, GLOBAL_AGENT_OPERATING_RULES
@@ -1321,6 +1389,16 @@ def process_independent_task_team(task, description, growth_team_context=""):
                     task.setdefault("agent_statuses", {}).setdefault(agent_id, {})["communication_message_ids"] = communication_ids
                 record_event(task.get("id"), agent_id, receipt.get("provider"), receipt.get("model"),
                              "response_saved", output[:1200])
+                if agent_id == "aion_developer_repair":
+                    dispatch_receipt = dispatch_opencode_repair(task, output)
+                    if dispatch_receipt:
+                        task["opencode_repair_dispatch"] = dispatch_receipt
+                        record_event(
+                            task.get("id"), agent_id, "github_actions", "aion-opencode-repair",
+                            dispatch_receipt.get("status", "unknown"),
+                            json.dumps(dispatch_receipt, ensure_ascii=False)[:1200],
+                        )
+                        persist_agent_activity(task)
             except Exception as error:
                 failure_text = f"{type(error).__name__}: {str(error)[:1000]}"
                 record_agent_event(task, agent_id, "failed", error=failure_text,
