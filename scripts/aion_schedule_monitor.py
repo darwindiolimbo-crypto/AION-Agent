@@ -175,6 +175,23 @@ def collect_overdue_scheduled_events(inventory, now_utc, tasks=None, workflow_ru
 
     cycle = inventory.get("daily_cycle", {})
     cycle_tz = cycle.get("timezone", "UTC")
+    episode_schedule = read_json(ROOT / "production" / "roblox_story_game" / "episode_schedule.json", {})
+    for slot in episode_schedule.get("slots", []):
+        local_time = slot.get("local_time")
+        if not local_time:
+            continue
+        due = previous_daily_occurrence(local_time, episode_schedule.get("timezone", "Asia/Manila"), now_utc)
+        local_due = due.astimezone(ZoneInfo(episode_schedule.get("timezone", "Asia/Manila")))
+        key = f"{local_due.strftime('%Y-%m-%d')}/{slot.get('slot')}"
+        tracked = any(item.get("idempotency_key") == key for item in (tasks or []))
+        if not tracked:
+            add_if_overdue(
+                f"Roblox episode slot {slot.get('slot')}",
+                due,
+                episode_schedule.get("timezone", "Asia/Manila"),
+                episode_slot=slot.get("slot"),
+                idempotency_key=key,
+            )
     if cycle.get("enabled", True) and cycle.get("local_time"):
         add_if_overdue(
             "AION daily department cycle",
@@ -209,7 +226,7 @@ def collect_overdue_scheduled_events(inventory, now_utc, tasks=None, workflow_ru
         for weekly in re.finditer(r"(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\s+(\d{1,2}:\d{2})", schedule, re.I):
             add_if_overdue(f"Task #{task.get('id')} scheduled work", previous_weekday_occurrence(weekly.group(1), weekly.group(2), tz, now_utc), tz, task_id=task.get("id"))
 
-    active_workflows = {"aion-cloud-worker.yml", "weekly-music-render.yml", "weekly-music-department.yml", "aion-weekly-department-assignments.yml", "koalatv-hourly-supervisor.yml", "aion-ci.yml"}
+    active_workflows = {"aion-cloud-worker.yml", "roblox-story-game-daily.yml", "koalatv-hourly-supervisor.yml", "aion-ci.yml"}
     for path in sorted(WORKFLOWS_DIR.glob("*.yml")):
         if path.name not in active_workflows:
             continue
@@ -251,6 +268,22 @@ def collect_scheduled_events(inventory, now_utc, tasks=None):
     events = []
     cycle = inventory.get("daily_cycle", {})
     timezone_name = cycle.get("timezone", "UTC")
+    episode_schedule = read_json(ROOT / "production" / "roblox_story_game" / "episode_schedule.json", {})
+    for slot in episode_schedule.get("slots", []):
+        local_time = slot.get("local_time")
+        if not local_time:
+            continue
+        tz_name = episode_schedule.get("timezone", "Asia/Manila")
+        due = next_daily_occurrence(local_time, tz_name, now_utc)
+        if now_utc <= due <= end:
+            local_due = due.astimezone(ZoneInfo(tz_name))
+            events.append({
+                "name": f"Roblox episode slot {slot.get('slot')}",
+                "episode_slot": slot.get("slot"),
+                "due_at": due.isoformat(),
+                "timezone": tz_name,
+                "episode_date": local_due.strftime("%Y-%m-%d"),
+            })
     local_time = cycle.get("local_time")
     if cycle.get("enabled", True) and local_time:
         due = next_daily_occurrence(local_time, timezone_name, now_utc)
