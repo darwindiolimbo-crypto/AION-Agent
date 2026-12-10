@@ -1,0 +1,109 @@
+name: NVIDIA Roblox Scene Generation
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode_id:
+        description: "Episode/scene identifier (for example: roblox-ep-001-scene-01)"
+        required: true
+        type: string
+      prompt:
+        description: "Describe the exact Roblox-style scene to generate"
+        required: true
+        type: string
+      resolution:
+        description: "Output resolution tier"
+        required: true
+        default: "480_16_9"
+        type: choice
+        options:
+          - "256_16_9"
+          - "480_16_9"
+          - "720_16_9"
+      num_frames:
+        description: "Number of frames (minimum 25; higher values consume more generation)"
+        required: true
+        default: "25"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nvidia-roblox-scene-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  generate-scene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out AION main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate episode identifier
+        env:
+          EPISODE_ID: ${{ inputs.episode_id }}
+          NUM_FRAMES: ${{ inputs.num_frames }}
+        run: |
+          python - <<'PY'
+          import os, re
+          episode = os.environ["EPISODE_ID"]
+          if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{2,79}", episode):
+              raise SystemExit("Invalid episode_id; use 3-80 letters, digits, dots, underscores or hyphens.")
+          frames = int(os.environ["NUM_FRAMES"])
+          if not 25 <= frames <= 397:
+              raise SystemExit("num_frames must be between 25 and 397.")
+          PY
+
+      - name: Generate real video using NVIDIA Cosmos3-Nano
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          EPISODE_ID: ${{ inputs.episode_id }}
+          SCENE_PROMPT: ${{ inputs.prompt }}
+          RESOLUTION: ${{ inputs.resolution }}
+          NUM_FRAMES: ${{ inputs.num_frames }}
+        run: |
+          if [ -z "$NVIDIA_API_KEY" ]; then
+            echo "::error::Repository secret NVIDIA_API_KEY is missing."
+            exit 1
+          fi
+          python3 scripts/nvidia_cosmos_video.py \
+            --prompt "$SCENE_PROMPT" \
+            --output "artifacts/roblox_story_game/$EPISODE_ID/scene-01.mp4" \
+            --resolution "$RESOLUTION" \
+            --frames "$NUM_FRAMES"
+
+      - name: Verify generated MP4 with FFprobe
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          ffprobe -v error -show_entries format=format_name,duration,size \
+            -show_entries stream=codec_type,codec_name,width,height,r_frame_rate \
+            -of json "artifacts/roblox_story_game/${{ inputs.episode_id }}/scene-01.mp4" \
+            | tee "artifacts/roblox_story_game/${{ inputs.episode_id }}/ffprobe.json"
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("artifacts/roblox_story_game") / "${{ inputs.episode_id }}" / "ffprobe.json"
+          data = json.loads(p.read_text())
+          if not data.get("streams") or not data.get("format", {}).get("duration"):
+              raise SystemExit("FFprobe could not verify the generated MP4.")
+          if not any(s.get("codec_type") == "video" for s in data["streams"]):
+              raise SystemExit("Generated file contains no video stream.")
+          PY
+
+      - name: Upload generated scene and NVIDIA receipt
+        uses: actions/upload-artifact@v4
+        with:
+          name: roblox-scene-${{ inputs.episode_id }}-${{ github.run_number }}
+          path: artifacts/roblox_story_game/${{ inputs.episode_id }}/
+          if-no-files-found: error
+          retention-days: 30
