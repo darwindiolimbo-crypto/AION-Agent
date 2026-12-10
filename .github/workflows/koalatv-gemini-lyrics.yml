@@ -1,0 +1,112 @@
+name: KoalaTV Gemini Lyrics Prep
+
+on:
+  workflow_dispatch:
+    inputs:
+      territory:
+        description: "Generate verified Gemini audio-aligned lyric packages for one Top 10 chart"
+        required: true
+        type: choice
+        options:
+          - global
+          - philippines
+
+permissions:
+  contents: write
+
+concurrency:
+  group: koalatv-gemini-lyrics-${{ inputs.territory }}-main
+  cancel-in-progress: false
+
+jobs:
+  generate-lyrics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
+      AION_GEMINI_AUDIO_MODEL: ${{ vars.AION_GEMINI_AUDIO_MODEL || 'gemini-3.5-flash-lite' }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+
+      - name: Verify Gemini secret is available without printing it
+        run: |
+          python - <<'PY'
+          import os
+          if not os.getenv("GEMINI_API_KEY"):
+              raise SystemExit("GEMINI_SECRET_MISSING: configure GEMINI_API_KEY or GOOGLE_API_KEY in GitHub Actions secrets.")
+          print("GEMINI_GITHUB_SECRET: PRESENT")
+          PY
+
+      - name: Install FFmpeg for audio segmentation
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
+
+      - name: Generate all missing audio-aligned lyric packages
+        env:
+          TERRITORY: ${{ inputs.territory }}
+        run: |
+          set -euo pipefail
+          while true; do
+            RESULT="$(python scripts/aion_gemini_audio_lyrics.py --territory "$TERRITORY" --next 2>&1)" || {
+              printf '%s\n' "$RESULT"
+              exit 1
+            }
+            printf '%s\n' "$RESULT"
+            case "$RESULT" in
+              *ALL_TRACKS_HAVE_GEMINI_LYRIC_PACKAGES*) break ;;
+            esac
+          done
+
+      - name: Verify all ten lyric packages and source-audio hashes
+        env:
+          TERRITORY: ${{ inputs.territory }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          root = Path.cwd()
+          base = root / "production/music_lyric_videos"
+          data = json.loads((base / "weekly_manifest.json").read_text())
+          territory = os.environ["TERRITORY"]
+          entries = [e for e in data.get("entries", []) if e.get("territory") == territory]
+          by_rank = {int(e["rank"]): e for e in entries}
+          if len(entries) != 10 or set(by_rank) != set(range(1, 11)):
+              raise SystemExit("LYRIC_PACKAGE_INCOMPLETE: expected ranks 1-10")
+          for rank in range(1, 11):
+              e = by_rank[rank]
+              a = e.get("lyric_alignment") or {}
+              if a.get("status") != "VERIFIED" or a.get("method") != "gemini_audio_alignment":
+                  raise SystemExit(f"LYRIC_ALIGNMENT_NOT_VERIFIED: rank {rank}")
+              for key in ("lyrics_file", "lyrics_text_file", "srt_file"):
+                  p = (root / str(e.get(key) or "")).resolve()
+                  if root.resolve() not in p.parents or not p.is_file() or p.stat().st_size == 0:
+                      raise SystemExit(f"LYRIC_ASSET_MISSING: rank {rank}: {key}")
+              evidence_path = (root / str(a.get("evidence_file") or "")).resolve()
+              if root.resolve() not in evidence_path.parents or not evidence_path.is_file():
+                  raise SystemExit(f"ALIGNMENT_EVIDENCE_MISSING: rank {rank}")
+              evidence = json.loads(evidence_path.read_text())
+              if evidence.get("audio_sha256") != e.get("audio_sha256"):
+                  raise SystemExit(f"ALIGNMENT_AUDIO_HASH_MISMATCH: rank {rank}")
+          print(f"LYRIC_PACKAGES_VERIFIED: 10/10 {territory}")
+          PY
+
+      - name: Commit lyric assets and manifest to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f production/music_lyric_videos/weekly_manifest.json production/music_lyric_videos/assets/gemini_lyrics/
+          if git diff --cached --quiet; then
+            echo "No lyric package changes to commit."
+          else
+            git commit -m "KoalaTV: save Gemini audio-aligned lyric packages"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
