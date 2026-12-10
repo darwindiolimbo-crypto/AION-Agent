@@ -363,6 +363,51 @@
       "queue_task_id": 42,
       "enabled": true,
       "deliverable": "Evidence-based episode completion audit"
+    },
+    {
+      "id": "pixel_art_director",
+      "title": "2D Pixel-Art Animation Director",
+      "schedule": "Per episode; before asset creation",
+      "task": "Define pixel-art visual bible, scene breakdown, palette, resolution, frame rate, animation timing and continuity; coordinate the four pixel-art production specialists.",
+      "deliverable": "Episode-specific pixel-art production bible and asset/scene manifest",
+      "queue_task_id": 42,
+      "enabled": true
+    },
+    {
+      "id": "pixel_character_artist",
+      "title": "Pixel Character and Sprite Artist",
+      "schedule": "Per episode; after visual bible",
+      "task": "Create original transparent pixel character sprites and action sprite sheets with frame metadata, pivots, dimensions and hashes.",
+      "deliverable": "Actual character sprite PNGs, sprite sheets, metadata and hashes",
+      "queue_task_id": 42,
+      "enabled": true
+    },
+    {
+      "id": "pixel_background_artist",
+      "title": "Pixel Environment and Background Artist",
+      "schedule": "Per episode; after visual bible",
+      "task": "Create actual layered pixel-art environments, tiles, backgrounds and props for every storyboard scene.",
+      "deliverable": "Actual layered PNG backgrounds, props, layer manifest and hashes",
+      "queue_task_id": 42,
+      "enabled": true
+    },
+    {
+      "id": "sprite_animator",
+      "title": "2D Sprite Animator",
+      "schedule": "Per episode; after character sprite delivery",
+      "task": "Produce actual frame sequences and animation manifests for character actions with timing, loops and pivots.",
+      "deliverable": "Actual animation frames or sprite sheets and frame timing manifests",
+      "queue_task_id": 42,
+      "enabled": true
+    },
+    {
+      "id": "pixel_scene_compositor",
+      "title": "Pixel Scene Compositor and Video Assembler",
+      "schedule": "Per episode; after sprites and backgrounds",
+      "task": "Composite animated sprites with pixel-art environments into timed scene frames or lossless clips; provide render manifests and hashes for final editing.",
+      "deliverable": "Actual rendered scene frames/clips, scene manifest, dimensions, frame rate and hashes",
+      "queue_task_id": 42,
+      "enabled": true
     }
   ],
   "daily_cycle": {
@@ -452,5 +497,36 @@
       "Keep task dispatch, episode IDs, evidence, handoffs and memory synchronized.",
       "YouTube performs copyright detection and enforcement on submitted episodes; do not add independent pre-upload rights-clearance gates or predict Content ID outcomes."
     ]
+  },
+  "pixel_art_pipeline": {
+    "status": "configured_in_agent_inventory_and_task_dispatch",
+    "style": "consistent 2D pixel-art game animation",
+    "workers": [
+      "pixel_art_director",
+      "pixel_character_artist",
+      "pixel_background_artist",
+      "sprite_animator",
+      "pixel_scene_compositor"
+    ],
+    "sequence": [
+      "pixel_art_director",
+      "pixel_character_artist",
+      "pixel_background_artist",
+      "sprite_animator",
+      "pixel_scene_compositor",
+      "video_editor"
+    ],
+    "outputs": [
+      "visual_bible.json",
+      "characters/*.png",
+      "spritesheets/*.png",
+      "backgrounds/*.png",
+      "props/*.png",
+      "animations/*.json",
+      "scenes/frames/*",
+      "scenes/scene_manifest.json",
+      "final_video.mp4"
+    ],
+    "acceptance": "Only actual generated PNG/frame/clip files with dimensions, hashes and scene timing count as production assets; final MP4 requires full technical QA."
   }
 }
