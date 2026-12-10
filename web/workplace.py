@@ -15,7 +15,7 @@ from web.worker_state import claim_worker, finish_worker, get_worker_state
 from typing import Optional
 
 from fastapi import Depends, FastAPI, HTTPException, status
-from fastapi.responses import HTMLResponse
+from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.security import HTTPBasic, HTTPBasicCredentials
 from pydantic import BaseModel, Field
 
@@ -542,6 +542,92 @@ def update_task(task_id: int, payload: TaskStatus, _: str = Depends(require_auth
                 write_json(TASK_FILE, tasks)
                 return task
     raise HTTPException(404, "Task not found.")
+
+
+@app.get("/api/pixel-studio")
+def api_pixel_studio(_: str = Depends(require_auth)):
+    """Live 2D pixel-worker state plus inventory of real episode production files."""
+    tasks = tasks_snapshot()
+    parent = next((item for item in tasks if str(item.get("id")) == "42"), None)
+    episode = next((item for item in tasks if str(item.get("id")) == "202612112"), None)
+    activity = agent_activity_snapshot(tasks)
+    worker_ids = {
+        "pixel_art_director", "pixel_character_artist",
+        "pixel_background_artist", "sprite_animator",
+        "pixel_scene_compositor",
+    }
+    latest = {item.get("agent_id"): item for item in activity["agents"]}
+    agents = []
+    for agent_id in sorted(worker_ids):
+        state = latest.get(agent_id, {})
+        agents.append({
+            "agent_id": agent_id,
+            "status": state.get("status", "idle"),
+            "task_id": state.get("task_id"),
+            "updated_at": state.get("updated_at"),
+            "error": state.get("error"),
+            "log_path": state.get("log_path"),
+        })
+    production_root = ROOT / "production"
+    allowed_suffixes = {".png", ".gif", ".webp", ".jpg", ".jpeg", ".mp4", ".webm", ".json", ".aseprite"}
+    assets = []
+    scan_roots = ["production/**/(roblox|pixel|children_animation)"]
+    if production_root.is_dir():
+        for path in production_root.rglob("*"):
+            if not path.is_file() or path.suffix.lower() not in allowed_suffixes:
+                continue
+            rel = path.relative_to(ROOT).as_posix()
+            lowered = rel.lower()
+            if not any(token in lowered for token in ("roblox", "pixel", "children_animation")):
+                continue
+            try:
+                size = path.stat().st_size
+            except OSError:
+                continue
+            if size <= 0:
+                continue
+            suffix = path.suffix.lower()
+            kind = "image" if suffix in {".png", ".gif", ".webp", ".jpg", ".jpeg"} else ("video" if suffix in {".mp4", ".webm"} else "manifest")
+            assets.append({
+                "name": path.name,
+                "path": rel,
+                "size": size,
+                "size_human": f"{size / 1024:.1f} KB" if size < 1024 * 1024 else f"{size / (1024 * 1024):.2f} MB",
+                "kind": kind,
+                "preview_url": f"/api/pixel-studio/asset?path={rel}",
+            })
+            if len(assets) >= 100:
+                break
+    assets.sort(key=lambda item: item["path"])
+    active = sum(1 for item in agents if item["status"] in {"in_progress", "running"})
+    failed = sum(1 for item in agents if item["status"] == "failed")
+    return {
+        "task": {
+            "id": parent.get("id") if parent else 42,
+            "status": parent.get("status", "not_found") if parent else "not_found",
+            "description": parent.get("description", "") if parent else "",
+            "episode_status": episode.get("status", "not_found") if episode else "not_found",
+        },
+        "agents": agents,
+        "worker_count": len(agents),
+        "active_workers": active,
+        "failed_workers": failed,
+        "asset_count": len(assets),
+        "assets": assets,
+        "scan_roots": scan_roots,
+    }
+
+
+@app.get("/api/pixel-studio/asset")
+def api_pixel_studio_asset(path: str, _: str = Depends(require_auth)):
+    """Serve only an existing media/manifest file inside production/."""
+    candidate = (ROOT / path).resolve()
+    production_root = (ROOT / "production").resolve()
+    if not candidate.is_relative_to(production_root) or not candidate.is_file():
+        raise HTTPException(404, "Pixel production asset not found.")
+    if candidate.suffix.lower() not in {".png", ".gif", ".webp", ".jpg", ".jpeg", ".mp4", ".webm", ".json", ".aseprite"}:
+        raise HTTPException(415, "Unsupported pixel production asset type.")
+    return FileResponse(candidate)
 
 
 @app.get("/api/departments")
