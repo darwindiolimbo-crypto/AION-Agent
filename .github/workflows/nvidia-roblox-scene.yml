@@ -52,6 +52,7 @@ jobs:
         env:
           EPISODE_ID: ${{ inputs.episode_id }}
           NUM_FRAMES: ${{ inputs.num_frames }}
+          RESOLUTION: ${{ inputs.resolution }}
         run: |
           python - <<'PY'
           import os, re
@@ -59,8 +60,9 @@ jobs:
           if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{2,79}", episode):
               raise SystemExit("Invalid episode_id; use 3-80 letters, digits, dots, underscores or hyphens.")
           frames = int(os.environ["NUM_FRAMES"])
-          if not 25 <= frames <= 397:
-              raise SystemExit("num_frames must be between 25 and 397.")
+          tier_max = {"256_16_9": 397, "480_16_9": 297, "720_16_9": 197}[os.environ["RESOLUTION"]]
+          if not 25 <= frames <= tier_max:
+              raise SystemExit(f"num_frames must be between 25 and {tier_max} for this resolution.")
           PY
 
       - name: Generate real video using NVIDIA Cosmos3-Nano
@@ -81,7 +83,9 @@ jobs:
             --resolution "$RESOLUTION" \
             --frames "$NUM_FRAMES"
 
-      - name: Verify generated MP4 with FFprobe
+      - name: Verify generated MP4 with FFprobe and full decode
+        env:
+          EPISODE_ID: ${{ inputs.episode_id }}
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
@@ -89,10 +93,12 @@ jobs:
             -show_entries stream=codec_type,codec_name,width,height,r_frame_rate \
             -of json "artifacts/roblox_story_game/${{ inputs.episode_id }}/scene-01.mp4" \
             | tee "artifacts/roblox_story_game/${{ inputs.episode_id }}/ffprobe.json"
+          VIDEO="artifacts/roblox_story_game/$EPISODE_ID/scene-01.mp4"
+          ffmpeg -v error -i "$VIDEO" -f null -
           python3 - <<'PY'
-          import json
+          import json, os
           from pathlib import Path
-          p = Path("artifacts/roblox_story_game") / "${{ inputs.episode_id }}" / "ffprobe.json"
+          p = Path("artifacts/roblox_story_game") / os.environ["EPISODE_ID"] / "ffprobe.json"
           data = json.loads(p.read_text())
           if not data.get("streams") or not data.get("format", {}).get("duration"):
               raise SystemExit("FFprobe could not verify the generated MP4.")
