@@ -8,8 +8,6 @@ on:
       - "scripts/koala_github_preflight.py"
       - "production/music_lyric_videos/weekly_manifest.json"
   workflow_dispatch:
-  schedule:
-    - cron: "0 2 * * 1"
 
 permissions:
   contents: read
@@ -20,6 +18,7 @@ concurrency:
 
 jobs:
   weekly_lyrics_library:
+    if: false # Music lyric-video program retired by owner on 2026-12-11.
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
