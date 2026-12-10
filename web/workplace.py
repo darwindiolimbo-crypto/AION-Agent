@@ -355,7 +355,7 @@ def start_worker(_: str = Depends(require_auth)):
     if not eligible:
         raise HTTPException(
             409,
-            "No eligible pending tasks under the active owner task scope. Only explicitly allowed task IDs may dispatch during strict focus mode.",
+            "No eligible pending or retry-due failed tasks under the active owner task scope. Only explicitly allowed task IDs may dispatch during strict focus mode.",
         )
     # General queue mode deliberately has no targeted task filter.
     claimed, _ = claim_worker(os.getpid(), now())
@@ -421,7 +421,7 @@ def api_tasks(_: str = Depends(require_auth)):
 
 @app.post("/api/tasks/{task_id}/run", status_code=202)
 def run_targeted_task(task_id: int, _: str = Depends(require_auth)):
-    """Preflight the configured AI provider and dispatch one pending task by ID."""
+    """Gemini-preflight and dispatch one pending or retry-due failed task by ID."""
     global WORKER_THREAD
     if task_id <= 0:
         raise HTTPException(400, "Task ID must be a positive integer.")
@@ -454,7 +454,7 @@ def run_targeted_task(task_id: int, _: str = Depends(require_auth)):
         if not claimed:
             return {"started": False, "reason": "worker_already_running", "worker": worker_snapshot()}
         try:
-            # Make a real provider request; auto prefers OpenAI and falls back to Gemini.
+            # Make a real Gemini request, as required by the active Roblox production policy.
             receipt = brain.ask_with_metadata(
                 "Reply with exactly AION_PROVIDER_PREFLIGHT_OK and no other text.",
                 provider="gemini", history=[],
@@ -549,14 +549,25 @@ def api_pixel_studio(_: str = Depends(require_auth)):
     """Live 2D pixel-worker state plus inventory of real episode production files."""
     tasks = tasks_snapshot()
     parent = next((item for item in tasks if str(item.get("id")) == "42"), None)
-    episode = next((item for item in tasks if str(item.get("id")) == "202612112"), None)
     worker_ids = (
         "pixel_art_director", "pixel_character_artist",
         "pixel_background_artist", "sprite_animator",
         "pixel_scene_compositor",
     )
-    # Prefer episode-scoped state. Never borrow an agent's latest status from an
-    # unrelated task; that made idle workers appear active in the pixel studio.
+    pixel_worker_set = set(worker_ids)
+    episode_candidates = [
+        item for item in tasks
+        if str(item.get("id")) != "42"
+        and item.get("department") == "roblox_story_game"
+        and pixel_worker_set.issubset(set(item.get("assigned_agents") or []))
+    ]
+    episode = max(
+        episode_candidates,
+        key=lambda item: int(item.get("id", 0)) if str(item.get("id", "")).isdigit() else 0,
+        default=None,
+    )
+    # Prefer the latest episode-scoped state. Never borrow an agent's latest
+    # status from an unrelated task.
     selected_task = episode or parent
     selected_statuses = (selected_task or {}).get("agent_statuses") or {}
     assigned = set((selected_task or {}).get("assigned_agents") or [])
