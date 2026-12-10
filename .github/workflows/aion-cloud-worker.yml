@@ -12,7 +12,7 @@ on:
         type: string
 permissions:
   contents: write
-  actions: read
+  actions: write
 
 # Recovery namespace: bypass any stale lock held by an older queued/cancelled worker run.
 # The worker still processes one task per run and keeps cancellation disabled.
@@ -44,6 +44,8 @@ jobs:
         continue-on-error: true
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
+          AION_GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
           AION_GEMINI_MODEL: gemini-3.8-flash
           AION_MAX_OUTPUT_TOKENS: "7000"
         run: python3 scripts/aion_task_audit_agent.py
