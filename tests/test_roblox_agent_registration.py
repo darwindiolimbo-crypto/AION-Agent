@@ -35,7 +35,7 @@ class RobloxDepartmentRegistrationTests(unittest.TestCase):
         account_manager = manager.BOT_INSTRUCTIONS["youtube_account_manager"].lower()
         self.assertIn("roblox story-game episode", publisher)
         self.assertIn("genuine youtube api upload receipts", publisher)
-        self.assertIn("youtube performs its own copyright checks", publisher)
+        self.assertIn("youtube performs copyright detection", publisher)
         self.assertNotIn("pre-upload rights-clearance gate", publisher)
         self.assertIn("visibility", account_manager)
         self.assertIn("youtube api read-back", account_manager)
