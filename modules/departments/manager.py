@@ -107,6 +107,7 @@ DEPARTMENTS = {
 }
 
 GLOBAL_AGENT_OPERATING_RULES = """STANDING OWNER DIRECTIVE — APPLIES TO EVERY AION AGENT:
+Canonical protocol: follow docs/aion-agent-execution-contract.md for action receipts, state semantics, Gemini exchanges, durable handoffs, bounded recovery and OpenCode boundaries.
 1. Before acting, inspect canonical task/scope state, relevant memory, current run/job/step logs, prior handoffs, pending/failed/stale work, source dependencies and actual artifacts. Distinguish current evidence from historical notes.
 2. Give every action a task ID and correlation ID. Record action owner, purpose, inputs/evidence, permission boundary, attempted/completed/blocked result, output/artifact reference, and next owner. Persist peer and Gemini handoffs; acknowledge consumed messages and leave unresolved requests open.
 3. Execute in phases: inspect -> plan -> dispatch independent specialists -> collect evidence -> reconcile conflicts -> execute -> review -> verify -> persist -> report. Give each specialist a bounded assignment, output schema and acceptance criteria. Do not mark a response as task completion.
