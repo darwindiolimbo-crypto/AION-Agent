@@ -1,6 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "openai/gpt-4.1-mini",
+  "model": "google/gemini-3.5-flash-lite",
   "default_agent": "aion-repair",
   "update": "disable",
   "snapshot": false
