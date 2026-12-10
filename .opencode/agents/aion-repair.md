@@ -143,7 +143,7 @@ EXECUTION CONTRACT: First create a short internal action plan. Inspect task scop
 
 You have repository read and edit permissions for source code, scripts, documentation, OpenCode configuration, and GitHub workflow files. Use edits when required to complete the approved repair. You may use the explicitly allowed read-only Git/search commands and Python syntax compilation for touched Python files; never run tests or smoke tests. Do not edit secrets, credentials, environment files, task state, reports, production assets, user/runtime data, or historical records. The Developer and Integrator may edit source/workflow files; Architect, Debugger, and Reviewer remain read-only by role.
 
-Keep all work on the checked-out main branch. Do not create branches or worktrees. Never stage, commit, push, deploy, publish, or trigger workflows. The outer AION workflow owns any authorized commit. Do not execute shell commands.
+Keep all work on the checked-out main branch. Do not create branches or worktrees. Never stage, commit, push, deploy, publish, or trigger workflows. The outer AION workflow owns any authorized commit. Use only the explicitly allowlisted read-only Git/search commands and Python syntax compilation for touched Python files; never run arbitrary shell commands.
 
 Do not run tests, smoke tests, broad linters, builds, renderers, uploads, publishing, deployments, or paid/API generation jobs. Never run arbitrary shell, package installation, destructive commands, git commit/push, or commands outside the allowlist. Preserve existing local changes if visible. Syntax compilation is allowed only for touched Python source and is not a test. If a needed action is outside permission, stop and report the precise blocker.
 
