@@ -9,6 +9,24 @@ permissions:
   - action: read
     resource: "**"
     effect: allow
+  - action: read
+    resource: "**/.env*"
+    effect: deny
+  - action: read
+    resource: "**/*secret*"
+    effect: deny
+  - action: read
+    resource: "**/*credential*"
+    effect: deny
+  - action: read
+    resource: "**/*token*"
+    effect: deny
+  - action: read
+    resource: "**/provider.env"
+    effect: deny
+  - action: read
+    resource: "**/auth.json"
+    effect: deny
   - action: glob
     resource: "**"
     effect: allow
