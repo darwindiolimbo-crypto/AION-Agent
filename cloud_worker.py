@@ -1397,14 +1397,14 @@ def process_independent_task_team(task, description, growth_team_context=""):
                 record_event(task.get("id"), agent_id, receipt.get("provider"), receipt.get("model"),
                              "response_saved", output[:1200])
                 dispatch_receipt = dispatch_opencode_repair(task, output)
-                    if dispatch_receipt:
-                        task["opencode_repair_dispatch"] = dispatch_receipt
-                        record_event(
-                            task.get("id"), agent_id, "github_actions", "aion-opencode-repair",
-                            dispatch_receipt.get("status", "unknown"),
-                            json.dumps(dispatch_receipt, ensure_ascii=False)[:1200],
-                        )
-                        persist_agent_activity(task)
+                if dispatch_receipt:
+                    task["opencode_repair_dispatch"] = dispatch_receipt
+                    record_event(
+                        task.get("id"), agent_id, "github_actions", "aion-opencode-repair",
+                        dispatch_receipt.get("status", "unknown"),
+                        json.dumps(dispatch_receipt, ensure_ascii=False)[:1200],
+                    )
+                    persist_agent_activity(task)
             except Exception as error:
                 failure_text = f"{type(error).__name__}: {str(error)[:1000]}"
                 record_agent_event(task, agent_id, "failed", error=failure_text,
