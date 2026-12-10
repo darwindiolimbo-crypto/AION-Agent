@@ -66,20 +66,20 @@ class TaskAssuranceTests(unittest.TestCase):
     def test_strict_owner_focus_allows_only_explicit_task_ids(self):
         scope = {
             "pause_all_other_departments": True,
-            "active_departments": ["weekly_music"],
-            "allowed_task_ids": [4],
+            "active_departments": ["roblox_story_game"],
+            "allowed_task_ids": [42],
         }
         self.assertTrue(task_in_active_scope(
-            {"id": 4, "department": "weekly_music"}, scope
+            {"id": 42, "department": "roblox_story_game"}, scope
         ))
         self.assertFalse(task_in_active_scope(
-            {"id": 41, "department": "weekly_music"}, scope
+            {"id": 41, "department": "roblox_story_game"}, scope
         ))
         self.assertFalse(task_in_active_scope(
             {"id": 5, "department": "youtube"}, scope
         ))
         self.assertFalse(task_in_active_scope(
-            {"id": 4, "department": "weekly_music"}, {}
+            {"id": 42, "department": "roblox_story_game"}, {}
         ))
 
     def test_awaiting_approval_is_not_dispatchable(self):
