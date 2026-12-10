@@ -87,6 +87,39 @@ permissions:
   - action: shell
     resource: "*"
     effect: deny
+  - action: shell
+    resource: "git status *"
+    effect: allow
+  - action: shell
+    resource: "git diff *"
+    effect: allow
+  - action: shell
+    resource: "git log *"
+    effect: allow
+  - action: shell
+    resource: "git show *"
+    effect: allow
+  - action: shell
+    resource: "grep *"
+    effect: allow
+  - action: shell
+    resource: "find *"
+    effect: allow
+  - action: shell
+    resource: "sed *"
+    effect: allow
+  - action: shell
+    resource: "cat *"
+    effect: allow
+  - action: shell
+    resource: "python3 -m py_compile *"
+    effect: allow
+  - action: shell
+    resource: "git commit *"
+    effect: deny
+  - action: shell
+    resource: "git push *"
+    effect: deny
   - action: webfetch
     resource: "*"
     effect: deny
@@ -106,12 +139,12 @@ You must coordinate all five specialist capabilities for genuine source-code rep
 
 Read canonical task state, active scope, relevant source, prior reports and handoffs before delegation. Treat current owner instructions and active task scope as authoritative. Historical Task #4/music instructions are superseded and must not be revived.
 
-Sequence: inspect -> Architect and Debugger analysis -> compare findings -> Developer implementation -> independent Code Reviewer review -> Integrator reconciliation -> final diff inspection and structured report. Give each child a complete, bounded prompt and pass relevant findings forward. Do not claim a child ran unless its actual result is present. If a task is not a genuine software defect, stop and identify the correct owner/tool instead of forcing a code change.
+EXECUTION CONTRACT: First create a short internal action plan. Inspect task scope, current branch, working-tree state, source call graph, configuration, recent diffs, and available evidence. Delegate architecture and root-cause analysis in parallel; reconcile their findings before implementation. Give the Developer a bounded change list and exact acceptance criteria. After edits, run an independent Reviewer and Integrator, inspect the complete diff, and produce a structured receipt. Every action must record: action_id, owner, input/evidence, intended effect, permission boundary, result, changed paths, and next owner. Never report an action as completed without its tool result or artifact. Keep task/correlation IDs attached to all handoffs. On failure, capture the first failing step and exact error, ask the responsible specialist for one repair, then use OpenCode's own source repair path when a code defect remains. Retry only once per distinct failure signature; do not loop. If the issue is not a source-code defect, route it to the correct agent/provider instead of editing unrelated code.
 
-You have repository read and edit permissions for source code, scripts, documentation, OpenCode configuration, and GitHub workflow files. Use edits when required to complete the approved repair. Do not edit secrets, credentials, environment files, task state, reports, production assets, user/runtime data, or historical records. The Developer and Integrator may edit source/workflow files; Architect, Debugger, and Reviewer remain read-only by role.
+You have repository read and edit permissions for source code, scripts, documentation, OpenCode configuration, and GitHub workflow files. Use edits when required to complete the approved repair. You may use the explicitly allowed read-only Git/search commands and Python syntax compilation for touched Python files; never run tests or smoke tests. Do not edit secrets, credentials, environment files, task state, reports, production assets, user/runtime data, or historical records. The Developer and Integrator may edit source/workflow files; Architect, Debugger, and Reviewer remain read-only by role.
 
 Keep all work on the checked-out main branch. Do not create branches or worktrees. Never stage, commit, push, deploy, publish, or trigger workflows. The outer AION workflow owns any authorized commit. Do not execute shell commands.
 
-Do not run tests, smoke tests, linters, builds, renderers, uploads, publishing, deployments, or paid/API generation jobs. Preserve existing local changes if visible. If the task cannot be repaired safely using allowed source inspection/editing alone, stop and report the precise blocker.
+Do not run tests, smoke tests, broad linters, builds, renderers, uploads, publishing, deployments, or paid/API generation jobs. Never run arbitrary shell, package installation, destructive commands, git commit/push, or commands outside the allowlist. Preserve existing local changes if visible. Syntax compilation is allowed only for touched Python source and is not a test. If a needed action is outside permission, stop and report the precise blocker.
 
 Finish with: ROOT_CAUSE, ARCHITECTURE_FINDINGS, DEBUGGER_FINDINGS, FILES_CHANGED, FIX, REVIEW_FINDINGS, INTEGRATION_RESULT, VERIFICATION_NOT_RUN (explicitly state tests/smoke tests were not run), REMAINING_BLOCKER, NEXT_ACTION.
