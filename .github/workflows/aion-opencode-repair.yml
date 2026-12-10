@@ -1,0 +1,80 @@
+name: AION OpenCode Developer Repair
+
+on:
+  workflow_dispatch:
+    inputs:
+      task_id:
+        description: "Active Roblox episode task ID assigned to aion_developer_repair"
+        required: true
+        type: string
+      repair_request:
+        description: "Exact defect, evidence, expected behavior and requested repair"
+        required: true
+        type: string
+      model:
+        description: "Gemini model available to the configured Google provider"
+        required: true
+        default: "google/gemini-3.5-flash-lite"
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aion-cloud-worker-recovery
+  cancel-in-progress: false
+
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out main only
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install OpenCode CLI
+        run: npm install --global @opencode/cli
+
+      - name: Confirm OpenCode CLI is installed
+        run: opencode --version
+
+      - name: Run AION developer repair through OpenCode and Gemini
+        env:
+          GOOGLE_GENERATIVE_AI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
+          AION_OPENCODE_TASK_ID: ${{ inputs.task_id }}
+          AION_OPENCODE_REQUEST: ${{ inputs.repair_request }}
+          AION_OPENCODE_MODEL: ${{ inputs.model }}
+        run: python3 scripts/opencode_repair.py
+
+      - name: Check patch whitespace only (no tests)
+        run: git diff --check
+
+      - name: Commit allowed source changes directly to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- .opencode modules scripts docs opencode.json
+          if git diff --cached --quiet; then
+            echo "OpenCode produced no source changes; report only."
+            exit 0
+          fi
+          git diff --cached --check
+          git commit -m "AION: OpenCode developer repair for task #${{ inputs.task_id }}"
+          git push origin HEAD:refs/heads/main
+
+      - name: Upload OpenCode repair receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aion-opencode-repair-task-${{ inputs.task_id }}-${{ github.run_number }}
+          path: reports/opencode/
+          if-no-files-found: warn
+          retention-days: 30
