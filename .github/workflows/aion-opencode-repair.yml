@@ -19,6 +19,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: aion-cloud-worker-recovery
@@ -58,17 +59,29 @@ jobs:
         run: git diff --check
 
       - name: Commit allowed source changes directly to main
+        id: commit_repair
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- .opencode .github/workflows modules scripts docs opencode.json
+          git add -- .opencode .github/workflows modules scripts docs web opencode.json config.json requirements-web.txt
           if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "OpenCode produced no source changes; report only."
             exit 0
           fi
           git diff --cached --check
           git commit -m "AION: OpenCode developer repair for task #${{ inputs.task_id }}"
           git push origin HEAD:refs/heads/main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Resume the repaired AION task
+        if: success() && steps.commit_repair.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TASK_ID: ${{ inputs.task_id }}
+        run: |
+          gh workflow run aion-cloud-worker.yml --ref main -f task_ids="$TASK_ID"
+          echo "Requested a new task-scoped worker run for task #$TASK_ID."
 
       - name: Upload OpenCode repair receipt
         if: always()
