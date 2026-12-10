@@ -138,7 +138,7 @@ if missing:
     raise SystemExit(
         "GEMINI_LYRICS_NOT_READY: missing or unverified lyric packages for ranks "
         + ",".join(map(str, missing))
-        + f" ({territory}). Run the manual GitHub workflow 'KoalaTV Gemini Lyrics Prep' for this territory; no phone credential is required."
+        + f" ({territory}). Run the manual GitHub workflow 'KoalaTV Gemini Audio Transcription (Unverified)' for this territory; no phone credential is required."
     )
 print(f"GEMINI_LYRICS_READY: 10/10 {territory} packages verified; no local key needed.")
 PY
