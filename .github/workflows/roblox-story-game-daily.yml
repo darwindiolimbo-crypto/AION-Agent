@@ -1,0 +1,107 @@
+name: Roblox Story Game — Two Daily Episodes
+
+on:
+  schedule:
+    # GitHub Actions uses UTC: 01:00 = 09:00 Manila; 10:00 = 18:00 Manila.
+    - cron: "0 1 * * *"
+    - cron: "0 10 * * *"
+  workflow_dispatch:
+    inputs:
+      episode_slot:
+        description: "Episode slot to recover (1 = 09:00, 2 = 18:00 Asia/Manila)"
+        required: true
+        type: choice
+        options: ["1", "2"]
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: aion-cloud-worker-recovery
+  cancel-in-progress: false
+
+jobs:
+  produce-episode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+
+      - name: Select Manila episode slot
+        id: slot
+        env:
+          EVENT_SCHEDULE: ${{ github.event.schedule || '' }}
+          INPUT_SLOT: ${{ inputs.episode_slot || '' }}
+        run: |
+          if [ -n "$INPUT_SLOT" ]; then
+            SLOT="$INPUT_SLOT"
+          elif [ "$EVENT_SCHEDULE" = "0 1 * * *" ]; then
+            SLOT="1"
+          elif [ "$EVENT_SCHEDULE" = "0 10 * * *" ]; then
+            SLOT="2"
+          else
+            echo "::error::Cannot identify the scheduled episode slot."
+            exit 1
+          fi
+          echo "value=$SLOT" >> "$GITHUB_OUTPUT"
+
+      - name: Materialize idempotent episode task
+        id: episode
+        env:
+          AION_EPISODE_SLOT: ${{ steps.slot.outputs.value }}
+        run: python3 scripts/roblox_story_game_scheduler.py
+
+      - name: Dispatch assigned Roblox episode specialists through Gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
+          AION_GEMINI_MODEL: gemini-3.5-flash-lite
+          AION_MAX_OUTPUT_TOKENS: "3500"
+          AION_MAX_TASKS_PER_RUN: "1"
+          AION_TASK_IDS: ${{ steps.episode.outputs.task_id }}
+          AION_EXCLUDE_TASK_IDS: "5,34"
+          AION_WORKER_LOCK_PATH: /tmp/aion-roblox-episode-worker.lock
+        run: python3 cloud_worker.py
+
+      - name: Upload episode task and production evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: roblox-story-game-${{ steps.episode.outputs.episode_id || github.run_number }}
+          path: |
+            data/tasks.json
+            data/task_state/
+            reports/roblox_story_game/
+            reports/agent_runs/
+            reports/handoffs/
+            production/roblox_story_game/
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Persist episode task state and reports to main
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/tasks.json data/active_task_scope.json data/task_state/ reports/agent_runs/ reports/handoffs/ reports/roblox_story_game/ production/roblox_story_game/
+          if ! git diff --cached --quiet; then
+            git commit -m "AION: save Roblox episode slot task and handoffs"
+            WORKER_COMMIT="$(git rev-parse HEAD)"
+            PUSH_WORKTREE="$(mktemp -d "${RUNNER_TEMP:-/tmp}/aion-roblox-push.XXXXXX")"
+            rmdir "$PUSH_WORKTREE"
+            if git fetch origin main \
+              && git worktree add --detach "$PUSH_WORKTREE" origin/main \
+              && git -C "$PUSH_WORKTREE" -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" cherry-pick -X ours "$WORKER_COMMIT" \
+              && git -C "$PUSH_WORKTREE" push origin HEAD:refs/heads/main; then
+              echo "Roblox episode task state saved to main."
+            else
+              echo "::error::Could not persist Roblox episode state to main; inspect the uploaded artifact."
+              exit 1
+            fi
+          else
+            echo "No episode state changes to commit."
+          fi
