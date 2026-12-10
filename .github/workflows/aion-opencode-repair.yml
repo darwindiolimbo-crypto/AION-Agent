@@ -48,12 +48,15 @@ jobs:
           import json, os
           from pathlib import Path
           event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
-          if event.get("workflow") or event.get("inputs"):
+          if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
               values = event.get("inputs") or {}
           else:
-              commit = event.get("head_commit") or {}
-              paths = (commit.get("added") or []) + (commit.get("modified") or [])
-              markers = sorted(p for p in paths if p.startswith(".github/opencode-dispatch/") and p.endswith(".json"))
+              import subprocess
+              commit_sha = os.environ["GITHUB_SHA"]
+              changed = subprocess.check_output(
+                  ["git", "show", "--pretty=", "--name-only", commit_sha], text=True
+              ).splitlines()
+              markers = sorted(p for p in changed if p.startswith(".github/opencode-dispatch/") and p.endswith(".json"))
               if not markers:
                   raise SystemExit("No OpenCode dispatch marker found in triggering commit.")
               values = json.loads(Path(markers[-1]).read_text())
