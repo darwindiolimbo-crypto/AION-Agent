@@ -53,7 +53,7 @@ AION uses OpenAI only when `OPENAI_API_KEY` is configured and `AION_ALLOW_PAID=t
 
 - **Phase 1 — request:** state the task/correlation IDs, exact missing information or decision, why it is needed, dependencies, and required evidence/format.
 - **Phase 2 — response:** The selected provider labels material claims `VERIFIED` (with evidence), `REASONED` (with assumptions and confidence), or `UNAVAILABLE` (with the exact missing resource). It provides prioritized next actions, recovery paths, and acceptance criteria.
-- **Phase 3 — specialist execution:** the specialist accepts, corrects, or rejects Gemini's guidance with reasons; performs its permitted work; and records attempted/completed/blocked action receipts.
+- **Phase 3 — specialist execution:** the specialist accepts, corrects, or rejects the selected provider's guidance with reasons; performs its permitted work; and records attempted/completed/blocked action receipts.
 
 The selected reasoning provider reasons and coordinates; the assigned specialist owns execution. Never claim that Gemini or another provider was called without a real request receipt. Do not route around quota, billing, or credential limits.
 
