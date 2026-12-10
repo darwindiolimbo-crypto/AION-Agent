@@ -70,7 +70,8 @@ def main() -> int:
     request = str(os.environ.get("AION_OPENCODE_REQUEST", "")).strip()
     google_api_key = os.environ.get("GOOGLE_GENERATIVE_AI_API_KEY", "").strip()
     openai_api_key = os.environ.get("OPENAI_API_KEY", "").strip()
-    default_model = "openai/gpt-4.1-mini" if openai_api_key else "google/gemini-3.5-flash-lite"
+    allow_paid = os.environ.get("AION_ALLOW_PAID", "false").strip().lower() in {"1", "true", "yes", "on"}
+    default_model = "openai/gpt-4.1-mini" if openai_api_key and allow_paid else "google/gemini-3.5-flash-lite"
     model = os.environ.get("AION_OPENCODE_MODEL", default_model).strip()
 
     if not task_id.isdigit():
@@ -80,6 +81,8 @@ def main() -> int:
     if len(request) > 8000:
         return fail("repair request exceeds 8000 characters.")
     if model.startswith("openai/"):
+        if not allow_paid:
+            return fail("OpenAI API usage is paid; set AION_ALLOW_PAID=true only after explicit owner authorization.")
         if not openai_api_key:
             return fail("OpenCode selected an OpenAI model, but OPENAI_API_KEY is unavailable in repository Actions secrets.")
         provider_name = "OpenAI"
@@ -146,6 +149,7 @@ Return the required structured repair report. Do not claim tests or runtime veri
         "CI": "true",
         "GOOGLE_GENERATIVE_AI_API_KEY": google_api_key,
         "OPENAI_API_KEY": openai_api_key,
+        "AION_ALLOW_PAID": "true" if allow_paid else "false",
         "OPENCODE_DISABLE_AUTOUPDATE": "1",
         "PYTHONPYCACHEPREFIX": "/tmp/aion-opencode-pycache",
     }
