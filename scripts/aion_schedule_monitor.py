@@ -344,7 +344,7 @@ def collect_scheduled_events(inventory, now_utc, tasks=None):
             if now_utc <= due <= end:
                 events.append({"name": f"Task #{task.get('id')} scheduled work", "task_id": task.get("id"), "due_at": due.isoformat(), "timezone": timezone_name})
 
-    active_workflows = {"aion-cloud-worker.yml", "weekly-music-render.yml", "weekly-music-department.yml", "aion-weekly-department-assignments.yml", "koalatv-hourly-supervisor.yml", "aion-ci.yml"}
+    active_workflows = {"aion-cloud-worker.yml", "roblox-story-game-daily.yml", "koalatv-hourly-supervisor.yml", "aion-ci.yml"}
     for path in sorted(WORKFLOWS_DIR.glob("*.yml")):
         if path.name not in active_workflows:
             continue
@@ -394,7 +394,7 @@ def collect_workflow_runs(now_utc):
         # schedule evidence even when many commits triggered push workflows.
         schedule_query = urlencode({"per_page": 100, "event": "schedule", "created": f">={start}"})
         schedule_payload = github_get(f"actions/runs?{schedule_query}")
-        active_workflows = {"aion-cloud-worker.yml", "weekly-music-render.yml", "weekly-music-department.yml", "aion-weekly-department-assignments.yml", "koalatv-hourly-supervisor.yml", "aion-ci.yml"}
+        active_workflows = {"aion-cloud-worker.yml", "roblox-story-game-daily.yml", "koalatv-hourly-supervisor.yml", "aion-ci.yml"}
         runs_by_id = {}
         for item in payload.get("workflow_runs", []) + schedule_payload.get("workflow_runs", []):
             if str(item.get("id")) == os.getenv("GITHUB_RUN_ID", ""):
