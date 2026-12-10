@@ -1,4 +1,4 @@
-name: AION OpenCode Developer Repair
+name: AION OpenCode Repair (GitHub-hosted runner)
 
 on:
   workflow_dispatch:
@@ -22,7 +22,7 @@ permissions:
   actions: write
 
 concurrency:
-  group: aion-cloud-worker-recovery
+  group: aion-opencode-repair
   cancel-in-progress: false
 
 jobs:
