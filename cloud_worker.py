@@ -1528,7 +1528,16 @@ def process_independent_task_team(task, description, growth_team_context=""):
             print("AION: pixel asset stage failed: " + task["pixel_art_pipeline"]["error"], flush=True)
 
     latest = latest_agent_outputs(task, specialist_agents)
-    completed = all(statuses.get(name, {}).get("status") in {"responded", "successful", "passed"} for name in specialist_agents)
+    specialists_complete = all(
+        statuses.get(name, {}).get("status") in {"responded", "successful", "passed"}
+        for name in specialist_agents
+    )
+    pixel_required = bool(pixel_workers.intersection(task.get("assigned_agents", [])))
+    pixel_pipeline_complete = (
+        not pixel_required
+        or (task.get("pixel_art_pipeline") or {}).get("status") == "generated"
+    )
+    completed = specialists_complete and pixel_pipeline_complete
     task["agent_cycle_complete"] = completed
     scorecard = [
         f"- {name}: {statuses.get(name, {}).get('status', 'pending').upper()} "
@@ -1544,6 +1553,10 @@ def process_independent_task_team(task, description, growth_team_context=""):
             name for name in specialist_agents
             if statuses.get(name, {}).get("status") not in {"responded", "successful", "passed"}
         ]
+        if pixel_required and not pixel_pipeline_complete:
+            pending_agents.append(
+                "pixel_art_pipeline (" + str((task.get("pixel_art_pipeline") or {}).get("status", "not_started")) + ")"
+            )
         return (
             f"# AION Task #{task.get('id')} — Specialist Progress\n\n"
             f"**Dispatched this cycle:** {', '.join(selected) or 'none'}\n"
