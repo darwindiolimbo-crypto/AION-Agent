@@ -40,6 +40,9 @@ permissions:
     resource: "scripts/**"
     effect: allow
   - action: edit
+    resource: "scripts/opencode_repair.py"
+    effect: deny
+  - action: edit
     resource: "docs/**"
     effect: allow
   - action: shell
