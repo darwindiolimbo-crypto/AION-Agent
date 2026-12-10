@@ -51,7 +51,7 @@ jobs:
         env:
           COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
         run: |
-          TASK_IDS="$(printf '%s' "$COMMIT_MESSAGE" | sed -n 's/.*AION-DISPATCH-TASK: \\([0-9,]*\\).*/\\1/p' | head -n 1)"
+          TASK_IDS="$(printf '%s' "$COMMIT_MESSAGE" | grep -oE 'AION-DISPATCH-TASK: [0-9,]+' | head -n 1 | cut -d' ' -f2)"
           if [ -z "$TASK_IDS" ]; then
             echo "::error::Owner dispatch commit is missing AION-DISPATCH-TASK marker."
             exit 1
