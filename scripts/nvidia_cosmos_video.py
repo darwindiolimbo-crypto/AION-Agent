@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import binascii
 import hashlib
 import json
 import os
@@ -49,8 +50,9 @@ def main() -> None:
     prompt = args.prompt.strip()
     if not prompt or len(prompt) > MAX_PROMPT:
         fail(f"Prompt must contain 1-{MAX_PROMPT} characters.")
-    if args.frames < 25 or args.frames > 397:
-        fail("Frame count must be between 25 and 397; model tier may impose a lower maximum.")
+    tier_max = {"256_16_9": 397, "480_16_9": 297, "720_16_9": 197}[args.resolution]
+    if args.frames < 25 or args.frames > tier_max:
+        fail(f"Frame count for {args.resolution} must be between 25 and {tier_max}, per NVIDIA model limits.")
     if not 1 <= args.fps <= 60:
         fail("FPS must be between 1 and 60.")
     if not 1 <= args.steps <= 100:
@@ -109,7 +111,7 @@ def main() -> None:
         fail("NVIDIA returned no b64_video field; no MP4 was created.")
     try:
         video = base64.b64decode(encoded, validate=True)
-    except (ValueError, base64.binascii.Error) as exc:
+    except (ValueError, binascii.Error) as exc:
         fail(f"NVIDIA b64_video was not valid base64: {exc}")
     if len(video) < 1024 or video[4:8] != b"ftyp":
         fail("Decoded response is not a recognizable MP4 (missing ISO BMFF ftyp signature).")
