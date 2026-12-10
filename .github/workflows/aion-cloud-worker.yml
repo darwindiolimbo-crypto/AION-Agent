@@ -51,9 +51,9 @@ jobs:
       - name: Use runner-provided Python
         run: python3 --version
 
-      # Media production is cloud-only. The dedicated koalatv-cloud-production workflow
-      # runs Gemini API artwork generation and FFmpeg/FFprobe on GitHub-hosted Ubuntu.
-      # This task worker records dispatch/evidence; it must never claim a render without an MP4 artifact.
+      # Cloud worker scope: task orchestration, reports and repository-file audits only.
+      # Android Music, Gemini Apps, Termux FFmpeg rendering and human listening are device-side.
+      # A cloud report is not a completed media deliverable; require the real MP4 and receipts.
 
       - name: Run independent task completion auditor and write specialist handoffs
         timeout-minutes: 3

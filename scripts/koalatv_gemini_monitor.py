@@ -344,8 +344,10 @@ You may place in retry_run_ids ONLY IDs in the supplied workflow runs whose conc
             )
         )
         (REPORTS / "koalatv_gemini_hourly_latest.md").write_text(failure_report, encoding="utf-8")
-        print(failure_report)
-        raise
+        print(failure_report, flush=True)
+        # Keep the step failed so callers cannot record AI supervision success,
+        # but avoid a duplicate Python traceback after the useful blocker report.
+        raise SystemExit(2)
     audit = audit if isinstance(audit, dict) else {}
     audit["provider_used"] = provider
     retried = set(state.get("retried_run_ids", []))
