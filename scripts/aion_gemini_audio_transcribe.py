@@ -10,6 +10,7 @@ import os
 import re
 import subprocess
 import tempfile
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -90,15 +91,23 @@ All times must be between 0 and {segment_seconds:.3f}. No markdown."""
         ENDPOINT.format(model=model) + "?key=" + urllib.parse.quote(key),
         data=json.dumps(payload).encode("utf-8"),
         headers={"Content-Type":"application/json"}, method="POST")
-    try:
-        with urllib.request.urlopen(request, timeout=240) as response:
-            body = json.loads(response.read().decode("utf-8"))
-            receipt = {"provider":"google_genai","model":model,"http_status":getattr(response,"status",200),
-                       "request_id":response.headers.get("x-goog-request-id"),
-                       "generated_at":datetime.now(timezone.utc).isoformat()}
-    except urllib.error.HTTPError as exc:
-        detail = exc.read().decode("utf-8", errors="replace")
-        raise RuntimeError(f"Gemini audio transcription failed HTTP {exc.code}: {detail[:1000]}") from exc
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(request, timeout=240) as response:
+                body = json.loads(response.read().decode("utf-8"))
+                receipt = {"provider":"google_genai","model":model,"http_status":getattr(response,"status",200),
+                           "request_id":response.headers.get("x-goog-request-id"),
+                           "generated_at":datetime.now(timezone.utc).isoformat()}
+            break
+        except urllib.error.HTTPError as exc:
+            detail = exc.read().decode("utf-8", errors="replace")
+            if exc.code not in {500, 502, 503, 504} or attempt == 3:
+                raise RuntimeError(f"Gemini audio transcription failed HTTP {exc.code}: {detail[:1000]}") from exc
+            delay = 5 * (2 ** attempt)
+            print(f"Gemini transient HTTP {exc.code}; retry {attempt + 1}/3 after {delay}s.", flush=True)
+            time.sleep(delay)
+    else:
+        raise RuntimeError("Gemini audio transcription exhausted transient retries.")
     parts = body.get("candidates", [{}])[0].get("content", {}).get("parts", [])
     raw = "\n".join(p.get("text","") for p in parts if p.get("text"))
     if not raw:
