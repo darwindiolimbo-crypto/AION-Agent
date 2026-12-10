@@ -1,0 +1,41 @@
+{
+  "id": 42,
+  "department": "roblox_story_game",
+  "status": "planned",
+  "episodes_per_day": 2,
+  "timezone": "Asia/Manila",
+  "assigned_agents": [
+    "brain_memory",
+    "animation_director",
+    "scriptwriter",
+    "character_designer",
+    "storyboard_artist",
+    "prompt_maker",
+    "scene_producer",
+    "voice_music_producer",
+    "producer",
+    "video_editor",
+    "children_animation",
+    "story_editor",
+    "child_safety_reviewer",
+    "seo_specialist",
+    "thumbnail_designer",
+    "youtube_account_manager",
+    "youtube_publisher",
+    "gemini_monitor",
+    "aion_developer_repair",
+    "task_supervisor",
+    "task_completion_auditor"
+  ],
+  "agent_statuses": {},
+  "agent_cycle_complete": false,
+  "production_complete": false,
+  "created": "2026-12-11T00:00:00Z",
+  "production_root": "production/roblox_story_game",
+  "evidence_root": "reports/roblox_story_game",
+  "next_actions": [
+    "Verify available Roblox capture/render execution method",
+    "Implement and enable two-slot daily scheduler",
+    "Dispatch first episode only after actual capture/render path is operational"
+  ]
+}
