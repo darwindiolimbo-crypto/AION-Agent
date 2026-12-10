@@ -1457,17 +1457,17 @@ def process_independent_task_team(task, description, growth_team_context=""):
                     )
                     if code_defect:
                         repair_envelope = (
-                        "OPEN_CODE_REPAIR_REQUEST:\n"
-                        + "Task ID: " + str(task.get("id")) + "\n"
-                        + "Originating specialist: " + str(agent_id) + "\n"
-                        + "Failure signature: " + failure_text[:1200] + "\n"
-                        + "Original assignment and relevant execution context:\n"
-                        + specialist_prompts[agent_id][:2500] + "\n"
-                        + "Required outcome: diagnose whether this is a source-code defect; if so, "
-                        + "make the smallest safe source/workflow fix and report changed paths. "
-                        + "If not a code defect, return the exact owner/dependency needed.\n"
-                        + "END_OPEN_CODE_REPAIR_REQUEST"
-                    )
+                            "OPEN_CODE_REPAIR_REQUEST:\\n"
+                            + "Task ID: " + str(task.get("id")) + "\\n"
+                            + "Originating specialist: " + str(agent_id) + "\\n"
+                            + "Failure signature: " + failure_text[:1200] + "\\n"
+                            + "Original assignment and relevant execution context:\\n"
+                            + specialist_prompts[agent_id][:2500] + "\\n"
+                            + "Required outcome: diagnose whether this is a source-code defect; if so, "
+                            + "make the smallest safe source/workflow fix and report changed paths. "
+                            + "If not a code defect, return the exact owner/dependency needed.\\n"
+                            + "END_OPEN_CODE_REPAIR_REQUEST"
+                        )
                         dispatch_receipt = dispatch_opencode_repair(task, repair_envelope)
                         if dispatch_receipt:
                             task["opencode_repair_dispatch"] = dispatch_receipt
