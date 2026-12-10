@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   publish-approved-releases:
-    if: inputs.confirm_upload == true
+    if: false # Retired music lyric-video publisher; Roblox publishing will use the new episode release path.
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
