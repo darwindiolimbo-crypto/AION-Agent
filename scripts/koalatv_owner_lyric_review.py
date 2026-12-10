@@ -106,6 +106,7 @@ def main() -> int:
             print(f"SKIP {args.territory} #{rank}: {exc}")
             continue
         if alignment.get("status") == "VERIFIED" and evidence.get("status") == "VERIFIED":
+            approved_count += 1
             print(f"ALREADY VERIFIED {args.territory} #{rank}: {entry.get('title')}")
             continue
         print(f"\nREVIEW {args.territory} #{rank}: {entry.get('artist')} — {entry.get('title')}")
