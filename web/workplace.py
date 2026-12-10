@@ -154,7 +154,7 @@ class TaskStatus(BaseModel):
 
 class ChatRequest(BaseModel):
     message: str = Field(min_length=1, max_length=12000)
-    provider: str = Field(default="auto", pattern="^(auto|openai|gemini)$")
+    provider: str = Field(default="gemini", pattern="^gemini$")
 
 
 class MemoryCreate(BaseModel):
