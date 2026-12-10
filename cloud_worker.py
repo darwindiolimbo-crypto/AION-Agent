@@ -1223,6 +1223,20 @@ def dispatch_opencode_repair(task, agent_output):
         return {"status": "blocked", "reason": "OpenCode repair request block was empty."}
     if len(repair_request) > 8000:
         return {"status": "blocked", "reason": "OpenCode repair request exceeded 8000 characters; shorten it and retry."}
+    request_fingerprint = hashlib.sha256(repair_request.encode("utf-8")).hexdigest()
+    previous_dispatch = task.get("opencode_repair_dispatch", {})
+    if (
+        isinstance(previous_dispatch, dict)
+        and previous_dispatch.get("request_fingerprint") == request_fingerprint
+        and previous_dispatch.get("status") in {"dispatched", "already_dispatched"}
+    ):
+        return {
+            "status": "already_dispatched",
+            "workflow": "aion-opencode-repair.yml",
+            "task_id": int(task.get("id", 0) or 0),
+            "request_fingerprint": request_fingerprint,
+            "reason": "The identical repair request was already dispatched; duplicate workflow runs are suppressed.",
+        }
     task_id = str(task.get("id", ""))
     if not task_id.isdigit() or not task_in_active_scope(task):
         return {"status": "blocked", "reason": "Task is not in the active AION task scope."}
@@ -1260,6 +1274,7 @@ def dispatch_opencode_repair(task, agent_output):
             "workflow": "aion-opencode-repair.yml",
             "task_id": int(task_id),
             "ref": "main",
+            "request_fingerprint": request_fingerprint,
             "requested_at": iso_utc(utc_now()),
         }
         print(f"AION: OpenCode repair workflow dispatched for task #{task_id}.", flush=True)
@@ -1431,10 +1446,17 @@ def process_independent_task_team(task, description, growth_team_context=""):
                 except Exception as repair_error:
                     failure_text += f"\nResponsible-agent repair failed: {type(repair_error).__name__}: {str(repair_error)[:700]}"
                 if not repaired:
-                    # Escalate unresolved source-code defects to OpenCode automatically.
-                    # The developer-repair agent must be assigned and the task must be in active scope;
-                    # OpenCode's separate workflow enforces its own source-path and permission boundaries.
-                    repair_envelope = (
+                    # Only source-code-shaped failures are escalated. Provider quota, missing
+                    # credentials, media-provider gaps and ordinary production blockers stay with
+                    # their responsible owner instead of launching an unhelpful coding run.
+                    code_defect = re.search(
+                        r"(?i)(NameError|UnboundLocalError|AttributeError|TypeError|KeyError|ImportError|"
+                        r"SyntaxError|IndentationError|cannot import name|no module named|has no attribute|"
+                        r"not defined|unexpected indent|missing required positional argument)",
+                        failure_text,
+                    )
+                    if code_defect:
+                        repair_envelope = (
                         "OPEN_CODE_REPAIR_REQUEST:\n"
                         + "Task ID: " + str(task.get("id")) + "\n"
                         + "Originating specialist: " + str(agent_id) + "\n"
@@ -1446,15 +1468,15 @@ def process_independent_task_team(task, description, growth_team_context=""):
                         + "If not a code defect, return the exact owner/dependency needed.\n"
                         + "END_OPEN_CODE_REPAIR_REQUEST"
                     )
-                    dispatch_receipt = dispatch_opencode_repair(task, repair_envelope)
-                    if dispatch_receipt:
-                        task["opencode_repair_dispatch"] = dispatch_receipt
-                        record_event(
-                            task.get("id"), agent_id, "github_actions", "aion-opencode-repair",
-                            dispatch_receipt.get("status", "unknown"),
-                            json.dumps(dispatch_receipt, ensure_ascii=False)[:1200],
-                        )
-                        persist_agent_activity(task)
+                        dispatch_receipt = dispatch_opencode_repair(task, repair_envelope)
+                        if dispatch_receipt:
+                            task["opencode_repair_dispatch"] = dispatch_receipt
+                            record_event(
+                                task.get("id"), agent_id, "github_actions", "aion-opencode-repair",
+                                dispatch_receipt.get("status", "unknown"),
+                                json.dumps(dispatch_receipt, ensure_ascii=False)[:1200],
+                            )
+                            persist_agent_activity(task)
                     record_agent_event(
                         task, agent_id, "failed", error=failure_text, repair_attempt=1,
                         reason="Responsible-agent repair was unavailable or unsuccessful.",
