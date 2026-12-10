@@ -1729,8 +1729,8 @@ def _main_without_worker_lock():
         raise RuntimeError(reason)
 
     tasks = load_tasks()
-    # Owner scope lock: until weekly Top 10 publishing is repaired, only weekly_music
-    # tasks may reach Gemini. This also catches tasks created later by other schedulers.
+    # Owner scope lock: only explicitly allowed task IDs and departments may reach Gemini.
+    # This catches tasks created later by any stale or unrelated scheduler.
     scope_path = ROOT / "data" / "active_task_scope.json"
     active_scope = _read_json_file(scope_path, {})
     scope_lock = bool(active_scope.get("pause_all_other_departments", False))
@@ -1741,15 +1741,9 @@ def _main_without_worker_lock():
                 queued_task.setdefault("paused_previous_status", queued_task.get("status"))
                 queued_task["status"] = "blocked"
                 queued_task["paused_by_owner_directive"] = active_scope.get("owner_directive", "Owner scope lock")
-                queued_task["blocked_reason"] = "PAUSED_BY_OWNER_SCOPE: only weekly Top 10 music lyric-video work may dispatch."
+                queued_task["blocked_reason"] = "PAUSED_BY_OWNER_SCOPE: this department/task is outside the current owner-approved active scope."
                 queued_task["resume_condition"] = active_scope.get("resume_condition", "")
         save_tasks(tasks)
-    music_pending = [
-        task for task in tasks
-        if task.get("status") == "pending"
-        and task.get("department") == "weekly_music"
-        and task_in_active_scope(task, active_scope)
-    ]
     task_filter = parse_task_id_filter(os.getenv("AION_TASK_IDS", ""))
     excluded_task_ids = parse_task_id_filter(os.getenv("AION_EXCLUDE_TASK_IDS", ""))
     # Recover abandoned in_progress tasks after a bounded lease. A killed PRoot/runner
@@ -1796,8 +1790,6 @@ def _main_without_worker_lock():
         print("AION: task filter active: " + ", ".join(str(i) for i in sorted(task_filter)))
     if excluded_task_ids is not None:
         print("AION: task exclusion active: " + ", ".join(str(i) for i in sorted(excluded_task_ids)))
-    if music_pending:
-        print("AION: weekly_music production is gated by real rights and artifact evidence. This GitHub worker is text-only; it cannot download media, verify external licences, inspect Android Downloads, run Gemini Apps, render MP4s or upload. No weekly-music cloud-render workflow exists. The final renderer is a phone-side Termux action using scripts/music_lyric_video_pipeline.py --render; it must not be reported as run until a real Termux receipt and MP4 hashes exist. Publisher release gates remain mandatory.")
     if not pending:
         print("AION: no text-only tasks queued; no AI request made.")
         return
