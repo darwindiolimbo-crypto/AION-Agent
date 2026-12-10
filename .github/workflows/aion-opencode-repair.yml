@@ -16,6 +16,10 @@ on:
         required: true
         default: "google/gemini-3.5-flash-lite"
         type: string
+  push:
+    branches: [main]
+    paths:
+      - ".github/opencode-dispatch/*.json"
 
 permissions:
   contents: write
@@ -36,6 +40,35 @@ jobs:
           ref: main
           persist-credentials: true
 
+      - name: Resolve repair request
+        id: request
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+          if event.get("workflow") or event.get("inputs"):
+              values = event.get("inputs") or {}
+          else:
+              commit = event.get("head_commit") or {}
+              paths = (commit.get("added") or []) + (commit.get("modified") or [])
+              markers = sorted(p for p in paths if p.startswith(".github/opencode-dispatch/") and p.endswith(".json"))
+              if not markers:
+                  raise SystemExit("No OpenCode dispatch marker found in triggering commit.")
+              values = json.loads(Path(markers[-1]).read_text())
+          task_id = str(values.get("task_id", "")).strip()
+          request = str(values.get("repair_request", "")).strip()
+          model = str(values.get("model", "google/gemini-3.5-flash-lite")).strip()
+          if not task_id.isdigit() or not request:
+              raise SystemExit("Dispatch marker must contain numeric task_id and non-empty repair_request.")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"task_id={task_id}\n")
+              out.write(f"model={model}\n")
+              out.write("repair_request<<AION_REQUEST\n")
+              out.write(request + "\nAION_REQUEST\n")
+          PY
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -50,9 +83,9 @@ jobs:
       - name: Run AION developer repair through OpenCode and Gemini
         env:
           GOOGLE_GENERATIVE_AI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
-          AION_OPENCODE_TASK_ID: ${{ inputs.task_id }}
-          AION_OPENCODE_REQUEST: ${{ inputs.repair_request }}
-          AION_OPENCODE_MODEL: ${{ inputs.model }}
+          AION_OPENCODE_TASK_ID: ${{ steps.request.outputs.task_id }}
+          AION_OPENCODE_REQUEST: ${{ steps.request.outputs.repair_request }}
+          AION_OPENCODE_MODEL: ${{ steps.request.outputs.model }}
         run: python3 scripts/opencode_repair.py
 
       - name: Check patch whitespace only (no tests)
@@ -60,6 +93,8 @@ jobs:
 
       - name: Commit allowed source changes directly to main
         id: commit_repair
+        env:
+          TASK_ID: ${{ steps.request.outputs.task_id }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -71,7 +106,7 @@ jobs:
             exit 0
           fi
           git diff --cached --check
-          git commit -m "AION: OpenCode developer repair for task #${{ inputs.task_id }}"
+          git commit -m "AION: OpenCode developer repair for task #$TASK_ID"
           git push origin HEAD:refs/heads/main
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
@@ -79,7 +114,7 @@ jobs:
         if: success() && steps.commit_repair.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          TASK_ID: ${{ inputs.task_id }}
+          TASK_ID: ${{ steps.request.outputs.task_id }}
         run: |
           gh workflow run aion-cloud-worker.yml --ref main -f task_ids="$TASK_ID"
           echo "Requested a new task-scoped worker run for task #$TASK_ID."
@@ -88,7 +123,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: aion-opencode-repair-task-${{ inputs.task_id }}-${{ github.run_number }}
+          name: aion-opencode-repair-task-${{ steps.request.outputs.task_id }}-${{ github.run_number }}
           path: reports/opencode/
           if-no-files-found: warn
           retention-days: 30
