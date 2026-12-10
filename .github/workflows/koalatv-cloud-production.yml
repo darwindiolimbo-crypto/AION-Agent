@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   artwork-preparation:
-    if: inputs.confirm_artwork_preparation == true
+    if: false # Retired music lyric-video artwork workflow; preserved for history.
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
