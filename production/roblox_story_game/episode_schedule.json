@@ -7,14 +7,12 @@
       "slot": "episode_1",
       "local_time": "09:00",
       "window": "morning",
-      "task_id": 42,
       "sequence": 1
     },
     {
       "slot": "episode_2",
       "local_time": "18:00",
       "window": "evening",
-      "task_id": 42,
       "sequence": 2
     }
   ],
