@@ -79,8 +79,11 @@ if [ "$GEMINI_AVAILABLE" = "yes" ]; then
       *ALL_TRACKS_HAVE_GEMINI_LYRIC_PACKAGES*) break ;;
     esac
   done
+  echo "=== OWNER FULL-TRACK LYRIC REVIEW ==="
+  python3 scripts/koalatv_owner_lyric_review.py --territory "$TERRITORY" --interactive
 else
-  echo "No local Gemini key. Checking whether GitHub has already generated all lyric packages."
+  echo "No local Gemini key. GitHub-generated lyric packages require explicit owner listening review."
+  python3 scripts/koalatv_owner_lyric_review.py --territory "$TERRITORY" --interactive
   python3 - "$TERRITORY" <<'PY'
 import json
 import sys
@@ -117,7 +120,7 @@ for rank in range(1, 11):
         alignment.get("evidence_file"),
     ]
     files = [checked_file(value) for value in required]
-    if alignment.get("status") != "VERIFIED" or alignment.get("method") != "gemini_audio_alignment" or any(path is None for path in files):
+    if alignment.get("status") != "VERIFIED" or alignment.get("method") != "gemini_source_lyric_audio_alignment" or any(path is None for path in files):
         missing.append(rank)
         continue
     try:
@@ -125,7 +128,10 @@ for rank in range(1, 11):
     except (OSError, json.JSONDecodeError):
         missing.append(rank)
         continue
-    if evidence.get("audio_sha256") != entry.get("audio_sha256"):
+    if (evidence.get("status") != "VERIFIED"
+        or evidence.get("audio_sha256") != entry.get("audio_sha256")
+        or evidence.get("lyrics_sha256") != __import__("hashlib").sha256(files[0].read_bytes()).hexdigest()
+        or evidence.get("srt_sha256") != __import__("hashlib").sha256(files[2].read_bytes()).hexdigest()):
         missing.append(rank)
 
 if missing:
