@@ -8,6 +8,7 @@ permissions:
 
 jobs:
   validate-rights-inquiry-drafts:
+    if: false # Music lyric-video program retired by owner; preserve old drafts and history.
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
