@@ -88,6 +88,13 @@ def read_json(path: Path, default):
         return default
 
 
+def paid_ai_enabled():
+    """Paid model inference requires an explicit config opt-in; default is free-only."""
+    config = read_json(CONFIG_FILE, {})
+    value = config.get("aion_allow_paid", False) if isinstance(config, dict) else False
+    return value is True or (isinstance(value, str) and value.strip().lower() in ("1", "true", "yes", "on"))
+
+
 def write_json(path: Path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     temp = path.with_suffix(path.suffix + ".tmp")
@@ -215,6 +222,7 @@ def api_status(_: str = Depends(require_auth)):
     for task in tasks:
         key = str(task.get("status", "unknown"))
         counts[key] = counts.get(key, 0) + 1
+    os.environ["AION_ALLOW_PAID"] = "true" if paid_ai_enabled() else "false"
     providers = brain.provider_status()
     local_enabled = local_worker_enabled()
     worker_excluded = {"5", "34"}
@@ -239,8 +247,7 @@ def api_status(_: str = Depends(require_auth)):
         },
         "providers": providers,
         "agent_activity": agent_activity_snapshot(tasks),
-        "free_only_mode": os.getenv("AION_ALLOW_PAID", "false").lower()
-            not in ("1", "true", "yes", "on"),
+        "free_only_mode": not paid_ai_enabled(),
         "worker": worker_snapshot(),
     }
 
@@ -276,7 +283,7 @@ def _apply_worker_environment(task_ids=None):
     os.environ["AION_MAX_TASKS_PER_RUN"] = "1"
     os.environ.pop("AION_MAX_SPECIALISTS_PER_TASK", None)
     os.environ["AION_WORKER_LOCK_PATH"] = str(ROOT / ".aion_worker.lock")
-    os.environ["AION_ALLOW_PAID"] = "false"
+    os.environ["AION_ALLOW_PAID"] = "true" if paid_ai_enabled() else "false"
     return previous
 
 
@@ -326,6 +333,7 @@ def start_worker(_: str = Depends(require_auth)):
     global WORKER_THREAD
     # Pick up provider.env changes without requiring a Workplace restart.
     brain.load_local_env()
+    os.environ["AION_ALLOW_PAID"] = "true" if paid_ai_enabled() else "false"
     if not local_worker_enabled():
         raise HTTPException(
             409,
@@ -653,6 +661,7 @@ def decide_approval(
 
 @app.post("/api/chat")
 def api_chat(payload: ChatRequest, _: str = Depends(require_auth)):
+    os.environ["AION_ALLOW_PAID"] = "true" if paid_ai_enabled() else "false"
     provider = payload.provider
     history = memory_load(12)
     memory_save("user", payload.message, provider)
