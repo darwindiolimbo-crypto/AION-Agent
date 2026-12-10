@@ -20,7 +20,6 @@ on:
       - "scripts/roblox_story_game_*.py"
       - "cloud_worker.py"
       - "modules/departments/manager.py"
-      - "scripts/koalatv_cloud_artwork.py"
       - ".github/workflows/aion-cloud-worker.yml"
 
 permissions:
@@ -48,9 +47,9 @@ jobs:
       - name: Use runner-provided Python
         run: python3 --version
 
-      # Cloud worker scope: task orchestration, reports and repository-file audits only.
-      # Android Music, Gemini Apps, Termux FFmpeg rendering and human listening are device-side.
-      # A cloud report is not a completed media deliverable; require the real MP4 and receipts.
+      # Cloud worker scope: task orchestration, reports and evidence verification.
+      # Episode capture/render must be performed by the configured media-production runner;
+      # a cloud report or prompt is never a completed video deliverable.
 
       - name: Run independent task completion auditor and write specialist handoffs
         timeout-minutes: 3
