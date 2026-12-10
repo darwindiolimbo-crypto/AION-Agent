@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "audited_at": "2026-12-10T06:51:50.593121+00:00",
+  "audited_at": "2026-12-10T09:57:32.839252+00:00",
   "status": "PRODUCTION_BLOCKED",
-  "completion_is_based_on": "actual files, hashes, technical QA, review records and YouTube receipts; AION does not pre-classify source-use permission or predict Content ID; never agent text/status",
+  "completion_is_based_on": "actual files, hashes, technical QA, review records and YouTube receipts; no pre-upload rights classification; YouTube copyright checks are post-upload and do not equal an absence-of-claims guarantee",
   "counts": {
     "chart_entries": 20,
     "gemini_jpgs": 0,
@@ -57,9 +57,7 @@
       "artist": "Wham!",
       "title": "Last Christmas",
       "rights": {
-        "master": "BLOCKED",
-        "composition": "BLOCKED",
-        "lyrics": "BLOCKED",
+        "pre_upload_permission_gate": "DISABLED_BY_OWNER_DIRECTIVE",
         "platform_evaluation": "AWAITING_YOUTUBE_AFTER_UPLOAD"
       },
       "audio_sha256": "e38cfafcd553d5f2fe9193f58e24226ac276155714f524ad8b2cc6f5743c2522",
@@ -73,9 +71,6 @@
         "HASH_BOUND_FINAL_MP4_LISTENING_REVIEW_MISSING",
         "HASH_BOUND_HUMAN_AUDIO_LISTENING_REVIEW_MISSING",
         "OWNER_RELEASE_AUTHORIZATION_MISSING",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:composition",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:lyrics",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:master",
         "TIMED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING",
         "UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED",
         "YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING"
@@ -88,9 +83,7 @@
       "artist": "Justice, Tame Impala, SZA & King Gizzard & The Lizard Wizard",
       "title": "Flower In A Hurricane",
       "rights": {
-        "master": "BLOCKED",
-        "composition": "BLOCKED",
-        "lyrics": "BLOCKED",
+        "pre_upload_permission_gate": "DISABLED_BY_OWNER_DIRECTIVE",
         "platform_evaluation": "AWAITING_YOUTUBE_AFTER_UPLOAD"
       },
       "audio_sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f",
@@ -105,9 +98,6 @@
         "HASH_BOUND_HUMAN_AUDIO_LISTENING_REVIEW_MISSING",
         "LYRIC_ALIGNMENT_EVIDENCE_FILE_MISSING",
         "OWNER_RELEASE_AUTHORIZATION_MISSING",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:composition",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:lyrics",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:master",
         "TIMED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING",
         "UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED",
         "YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING"
@@ -120,9 +110,7 @@
       "artist": "Mariah Carey",
       "title": "All I Want For Christmas Is You",
       "rights": {
-        "master": "BLOCKED",
-        "composition": "BLOCKED",
-        "lyrics": "BLOCKED",
+        "pre_upload_permission_gate": "DISABLED_BY_OWNER_DIRECTIVE",
         "platform_evaluation": "AWAITING_YOUTUBE_AFTER_UPLOAD"
       },
       "audio_sha256": "164b2e9a26c90ef02392ee77606c81b2dcd30febacbc9ceb1a0b435d5459b489",
@@ -137,9 +125,6 @@
         "HASH_BOUND_HUMAN_AUDIO_LISTENING_REVIEW_MISSING",
         "LYRIC_ALIGNMENT_EVIDENCE_FILE_MISSING",
         "OWNER_RELEASE_AUTHORIZATION_MISSING",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:composition",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:lyrics",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:master",
         "TIMED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING",
         "UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED",
         "YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING"
@@ -152,9 +137,7 @@
       "artist": "Karol G With Judeline & rusowsky",
       "title": "BbY WOW",
       "rights": {
-        "master": "BLOCKED",
-        "composition": "BLOCKED",
-        "lyrics": "BLOCKED",
+        "pre_upload_permission_gate": "DISABLED_BY_OWNER_DIRECTIVE",
         "platform_evaluation": "AWAITING_YOUTUBE_AFTER_UPLOAD"
       },
       "audio_sha256": "b5dc80057d5f8f2937f7e12ccd0e0d7df723ebd21656591df18b416ec047af55",
@@ -169,9 +152,6 @@
         "HASH_BOUND_HUMAN_AUDIO_LISTENING_REVIEW_MISSING",
         "LYRIC_ALIGNMENT_EVIDENCE_FILE_MISSING",
         "OWNER_RELEASE_AUTHORIZATION_MISSING",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:composition",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:lyrics",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:master",
         "TIMED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING",
         "UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED",
         "YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING"
@@ -184,9 +164,7 @@
       "artist": "Ashe",
       "title": "Stop The Wedding!",
       "rights": {
-        "master": "BLOCKED",
-        "composition": "BLOCKED",
-        "lyrics": "BLOCKED",
+        "pre_upload_permission_gate": "DISABLED_BY_OWNER_DIRECTIVE",
         "platform_evaluation": "AWAITING_YOUTUBE_AFTER_UPLOAD"
       },
       "audio_sha256": "21e1bb0f60c2b299805d267b39745e99cf9bee6044535f47b9a9daaf71b7a5cf",
@@ -201,9 +179,6 @@
         "HASH_BOUND_HUMAN_AUDIO_LISTENING_REVIEW_MISSING",
         "LYRIC_ALIGNMENT_EVIDENCE_FILE_MISSING",
         "OWNER_RELEASE_AUTHORIZATION_MISSING",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:composition",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:lyrics",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:master",
         "TIMED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING",
         "UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED",
         "YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING"
@@ -216,9 +191,7 @@
       "artist": "Brenda Lee",
       "title": "Rockin' Around The Christmas Tree",
       "rights": {
-        "master": "BLOCKED",
-        "composition": "BLOCKED",
-        "lyrics": "BLOCKED",
+        "pre_upload_permission_gate": "DISABLED_BY_OWNER_DIRECTIVE",
         "platform_evaluation": "AWAITING_YOUTUBE_AFTER_UPLOAD"
       },
       "audio_sha256": "8fbf368eedb45828ba6e1e508d10d18eaec7f1f5de555a33229224573bdbfb8c",
@@ -233,9 +206,6 @@
         "HASH_BOUND_HUMAN_AUDIO_LISTENING_REVIEW_MISSING",
         "LYRIC_ALIGNMENT_EVIDENCE_FILE_MISSING",
         "OWNER_RELEASE_AUTHORIZATION_MISSING",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:composition",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:lyrics",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:master",
         "TIMED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING",
         "UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED",
         "YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING"
@@ -248,9 +218,7 @@
       "artist": "Tate McRae",
       "title": "Housewife",
       "rights": {
-        "master": "BLOCKED",
-        "composition": "BLOCKED",
-        "lyrics": "BLOCKED",
+        "pre_upload_permission_gate": "DISABLED_BY_OWNER_DIRECTIVE",
         "platform_evaluation": "AWAITING_YOUTUBE_AFTER_UPLOAD"
       },
       "audio_sha256": "5a58630bd6f35633edd277d26c5a92a4398569e2c1eb3cb90b7e006ce9a6f71f",
@@ -265,9 +233,6 @@
         "HASH_BOUND_HUMAN_AUDIO_LISTENING_REVIEW_MISSING",
         "LYRIC_ALIGNMENT_EVIDENCE_FILE_MISSING",
         "OWNER_RELEASE_AUTHORIZATION_MISSING",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:composition",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:lyrics",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:master",
         "TIMED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING",
         "UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED",
         "YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING"
@@ -280,9 +245,7 @@
       "artist": "Bobby Helms",
       "title": "Jingle Bell Rock",
       "rights": {
-        "master": "BLOCKED",
-        "composition": "BLOCKED",
-        "lyrics": "BLOCKED",
+        "pre_upload_permission_gate": "DISABLED_BY_OWNER_DIRECTIVE",
         "platform_evaluation": "AWAITING_YOUTUBE_AFTER_UPLOAD"
       },
       "audio_sha256": "236499996aee6df715d899ebcf950ff324271276297de753d3ace7cdcfdb646c",
@@ -297,9 +260,6 @@
         "HASH_BOUND_HUMAN_AUDIO_LISTENING_REVIEW_MISSING",
         "LYRIC_ALIGNMENT_EVIDENCE_FILE_MISSING",
         "OWNER_RELEASE_AUTHORIZATION_MISSING",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:composition",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:lyrics",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:master",
         "TIMED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING",
         "UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED",
         "YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING"
@@ -312,9 +272,7 @@
       "artist": "Ariana Grande",
       "title": "Santa Tell Me",
       "rights": {
-        "master": "BLOCKED",
-        "composition": "BLOCKED",
-        "lyrics": "BLOCKED",
+        "pre_upload_permission_gate": "DISABLED_BY_OWNER_DIRECTIVE",
         "platform_evaluation": "AWAITING_YOUTUBE_AFTER_UPLOAD"
       },
       "audio_sha256": "1c107c2202cdc651f38af38f9bac120e82e1e9d5747ece2a1e3dcc2e28b50d20",
@@ -329,9 +287,6 @@
         "HASH_BOUND_HUMAN_AUDIO_LISTENING_REVIEW_MISSING",
         "LYRIC_ALIGNMENT_EVIDENCE_FILE_MISSING",
         "OWNER_RELEASE_AUTHORIZATION_MISSING",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:composition",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:lyrics",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:master",
         "TIMED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING",
         "UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED",
         "YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING"
@@ -344,9 +299,7 @@
       "artist": "Jamie Miller",
       "title": "Babydoll",
       "rights": {
-        "master": "BLOCKED",
-        "composition": "BLOCKED",
-        "lyrics": "BLOCKED",
+        "pre_upload_permission_gate": "DISABLED_BY_OWNER_DIRECTIVE",
         "platform_evaluation": "AWAITING_YOUTUBE_AFTER_UPLOAD"
       },
       "audio_sha256": "285096acbe49193f58c85c677073dd2b5c401e890d88a296cbfff710eac41138",
@@ -361,9 +314,6 @@
         "HASH_BOUND_HUMAN_AUDIO_LISTENING_REVIEW_MISSING",
         "LYRIC_ALIGNMENT_EVIDENCE_FILE_MISSING",
         "OWNER_RELEASE_AUTHORIZATION_MISSING",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:composition",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:lyrics",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:master",
         "TIMED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING",
         "UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED",
         "YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING"
@@ -376,9 +326,7 @@
       "artist": "SHEAN",
       "title": "ako ang bagyo",
       "rights": {
-        "master": "BLOCKED",
-        "composition": "BLOCKED",
-        "lyrics": "BLOCKED",
+        "pre_upload_permission_gate": "DISABLED_BY_OWNER_DIRECTIVE",
         "platform_evaluation": "AWAITING_YOUTUBE_AFTER_UPLOAD"
       },
       "audio_sha256": null,
@@ -394,9 +342,6 @@
         "HASH_BOUND_HUMAN_AUDIO_LISTENING_REVIEW_MISSING",
         "LYRIC_ALIGNMENT_EVIDENCE_FILE_MISSING",
         "OWNER_RELEASE_AUTHORIZATION_MISSING",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:composition",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:lyrics",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:master",
         "TIMED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING",
         "UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED",
         "YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING"
@@ -409,9 +354,7 @@
       "artist": "Mariah Deborah",
       "title": "Na Para Bang",
       "rights": {
-        "master": "BLOCKED",
-        "composition": "BLOCKED",
-        "lyrics": "BLOCKED",
+        "pre_upload_permission_gate": "DISABLED_BY_OWNER_DIRECTIVE",
         "platform_evaluation": "AWAITING_YOUTUBE_AFTER_UPLOAD"
       },
       "audio_sha256": null,
@@ -427,9 +370,6 @@
         "HASH_BOUND_HUMAN_AUDIO_LISTENING_REVIEW_MISSING",
         "LYRIC_ALIGNMENT_EVIDENCE_FILE_MISSING",
         "OWNER_RELEASE_AUTHORIZATION_MISSING",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:composition",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:lyrics",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:master",
         "TIMED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING",
         "UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED",
         "YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING"
@@ -442,9 +382,7 @@
       "artist": "RAPROJECT SIX & MADAM SAUCE",
       "title": "Baby 123",
       "rights": {
-        "master": "BLOCKED",
-        "composition": "BLOCKED",
-        "lyrics": "BLOCKED",
+        "pre_upload_permission_gate": "DISABLED_BY_OWNER_DIRECTIVE",
         "platform_evaluation": "AWAITING_YOUTUBE_AFTER_UPLOAD"
       },
       "audio_sha256": null,
@@ -460,9 +398,6 @@
         "HASH_BOUND_HUMAN_AUDIO_LISTENING_REVIEW_MISSING",
         "LYRIC_ALIGNMENT_EVIDENCE_FILE_MISSING",
         "OWNER_RELEASE_AUTHORIZATION_MISSING",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:composition",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:lyrics",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:master",
         "TIMED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING",
         "UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED",
         "YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING"
@@ -475,9 +410,7 @@
       "artist": "Ashe",
       "title": "Stop The Wedding!",
       "rights": {
-        "master": "BLOCKED",
-        "composition": "BLOCKED",
-        "lyrics": "BLOCKED",
+        "pre_upload_permission_gate": "DISABLED_BY_OWNER_DIRECTIVE",
         "platform_evaluation": "AWAITING_YOUTUBE_AFTER_UPLOAD"
       },
       "audio_sha256": "21e1bb0f60c2b299805d267b39745e99cf9bee6044535f47b9a9daaf71b7a5cf",
@@ -492,9 +425,6 @@
         "HASH_BOUND_HUMAN_AUDIO_LISTENING_REVIEW_MISSING",
         "LYRIC_ALIGNMENT_EVIDENCE_FILE_MISSING",
         "OWNER_RELEASE_AUTHORIZATION_MISSING",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:composition",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:lyrics",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:master",
         "TIMED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING",
         "UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED",
         "YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING"
@@ -507,9 +437,7 @@
       "artist": "GEHLEE",
       "title": "Closer",
       "rights": {
-        "master": "BLOCKED",
-        "composition": "BLOCKED",
-        "lyrics": "BLOCKED",
+        "pre_upload_permission_gate": "DISABLED_BY_OWNER_DIRECTIVE",
         "platform_evaluation": "AWAITING_YOUTUBE_AFTER_UPLOAD"
       },
       "audio_sha256": null,
@@ -525,9 +453,6 @@
         "HASH_BOUND_HUMAN_AUDIO_LISTENING_REVIEW_MISSING",
         "LYRIC_ALIGNMENT_EVIDENCE_FILE_MISSING",
         "OWNER_RELEASE_AUTHORIZATION_MISSING",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:composition",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:lyrics",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:master",
         "TIMED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING",
         "UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED",
         "YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING"
@@ -540,9 +465,7 @@
       "artist": "RAPROJECT SIX",
       "title": "Alabang",
       "rights": {
-        "master": "BLOCKED",
-        "composition": "BLOCKED",
-        "lyrics": "BLOCKED",
+        "pre_upload_permission_gate": "DISABLED_BY_OWNER_DIRECTIVE",
         "platform_evaluation": "AWAITING_YOUTUBE_AFTER_UPLOAD"
       },
       "audio_sha256": null,
@@ -558,9 +481,6 @@
         "HASH_BOUND_HUMAN_AUDIO_LISTENING_REVIEW_MISSING",
         "LYRIC_ALIGNMENT_EVIDENCE_FILE_MISSING",
         "OWNER_RELEASE_AUTHORIZATION_MISSING",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:composition",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:lyrics",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:master",
         "TIMED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING",
         "UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED",
         "YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING"
@@ -573,9 +493,7 @@
       "artist": "HELLMERRY",
       "title": "Summer Crush",
       "rights": {
-        "master": "BLOCKED",
-        "composition": "BLOCKED",
-        "lyrics": "BLOCKED",
+        "pre_upload_permission_gate": "DISABLED_BY_OWNER_DIRECTIVE",
         "platform_evaluation": "AWAITING_YOUTUBE_AFTER_UPLOAD"
       },
       "audio_sha256": null,
@@ -591,9 +509,6 @@
         "HASH_BOUND_HUMAN_AUDIO_LISTENING_REVIEW_MISSING",
         "LYRIC_ALIGNMENT_EVIDENCE_FILE_MISSING",
         "OWNER_RELEASE_AUTHORIZATION_MISSING",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:composition",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:lyrics",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:master",
         "TIMED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING",
         "UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED",
         "YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING"
@@ -606,9 +521,7 @@
       "artist": "Uncle Dags & Fern.",
       "title": "Buenos Dias",
       "rights": {
-        "master": "BLOCKED",
-        "composition": "BLOCKED",
-        "lyrics": "BLOCKED",
+        "pre_upload_permission_gate": "DISABLED_BY_OWNER_DIRECTIVE",
         "platform_evaluation": "AWAITING_YOUTUBE_AFTER_UPLOAD"
       },
       "audio_sha256": null,
@@ -624,9 +537,6 @@
         "HASH_BOUND_HUMAN_AUDIO_LISTENING_REVIEW_MISSING",
         "LYRIC_ALIGNMENT_EVIDENCE_FILE_MISSING",
         "OWNER_RELEASE_AUTHORIZATION_MISSING",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:composition",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:lyrics",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:master",
         "TIMED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING",
         "UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED",
         "YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING"
@@ -639,9 +549,7 @@
       "artist": "Esremborak",
       "title": "Mahal Magmahal",
       "rights": {
-        "master": "BLOCKED",
-        "composition": "BLOCKED",
-        "lyrics": "BLOCKED",
+        "pre_upload_permission_gate": "DISABLED_BY_OWNER_DIRECTIVE",
         "platform_evaluation": "AWAITING_YOUTUBE_AFTER_UPLOAD"
       },
       "audio_sha256": null,
@@ -657,9 +565,6 @@
         "HASH_BOUND_HUMAN_AUDIO_LISTENING_REVIEW_MISSING",
         "LYRIC_ALIGNMENT_EVIDENCE_FILE_MISSING",
         "OWNER_RELEASE_AUTHORIZATION_MISSING",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:composition",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:lyrics",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:master",
         "TIMED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING",
         "UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED",
         "YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING"
@@ -672,9 +577,7 @@
       "artist": "Uncle Dags & Gaspari",
       "title": "Weng Weng",
       "rights": {
-        "master": "BLOCKED",
-        "composition": "BLOCKED",
-        "lyrics": "BLOCKED",
+        "pre_upload_permission_gate": "DISABLED_BY_OWNER_DIRECTIVE",
         "platform_evaluation": "AWAITING_YOUTUBE_AFTER_UPLOAD"
       },
       "audio_sha256": null,
@@ -690,9 +593,6 @@
         "HASH_BOUND_HUMAN_AUDIO_LISTENING_REVIEW_MISSING",
         "LYRIC_ALIGNMENT_EVIDENCE_FILE_MISSING",
         "OWNER_RELEASE_AUTHORIZATION_MISSING",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:composition",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:lyrics",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:master",
         "TIMED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING",
         "UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED",
         "YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING"
@@ -707,9 +607,7 @@
       "artist": "Wham!",
       "title": "Last Christmas",
       "rights": {
-        "master": "BLOCKED",
-        "composition": "BLOCKED",
-        "lyrics": "BLOCKED",
+        "pre_upload_permission_gate": "DISABLED_BY_OWNER_DIRECTIVE",
         "platform_evaluation": "AWAITING_YOUTUBE_AFTER_UPLOAD"
       },
       "audio_sha256": "e38cfafcd553d5f2fe9193f58e24226ac276155714f524ad8b2cc6f5743c2522",
@@ -723,9 +621,6 @@
         "HASH_BOUND_FINAL_MP4_LISTENING_REVIEW_MISSING",
         "HASH_BOUND_HUMAN_AUDIO_LISTENING_REVIEW_MISSING",
         "OWNER_RELEASE_AUTHORIZATION_MISSING",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:composition",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:lyrics",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:master",
         "TIMED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING",
         "UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED",
         "YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING"
@@ -738,9 +633,7 @@
       "artist": "Justice, Tame Impala, SZA & King Gizzard & The Lizard Wizard",
       "title": "Flower In A Hurricane",
       "rights": {
-        "master": "BLOCKED",
-        "composition": "BLOCKED",
-        "lyrics": "BLOCKED",
+        "pre_upload_permission_gate": "DISABLED_BY_OWNER_DIRECTIVE",
         "platform_evaluation": "AWAITING_YOUTUBE_AFTER_UPLOAD"
       },
       "audio_sha256": "cbbff7d589e4010af14e5c744b9eb584aac4b502fb005b08cf836a1f63c8591f",
@@ -755,9 +648,6 @@
         "HASH_BOUND_HUMAN_AUDIO_LISTENING_REVIEW_MISSING",
         "LYRIC_ALIGNMENT_EVIDENCE_FILE_MISSING",
         "OWNER_RELEASE_AUTHORIZATION_MISSING",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:composition",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:lyrics",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:master",
         "TIMED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING",
         "UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED",
         "YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING"
@@ -770,9 +660,7 @@
       "artist": "Mariah Carey",
       "title": "All I Want For Christmas Is You",
       "rights": {
-        "master": "BLOCKED",
-        "composition": "BLOCKED",
-        "lyrics": "BLOCKED",
+        "pre_upload_permission_gate": "DISABLED_BY_OWNER_DIRECTIVE",
         "platform_evaluation": "AWAITING_YOUTUBE_AFTER_UPLOAD"
       },
       "audio_sha256": "164b2e9a26c90ef02392ee77606c81b2dcd30febacbc9ceb1a0b435d5459b489",
@@ -787,9 +675,6 @@
         "HASH_BOUND_HUMAN_AUDIO_LISTENING_REVIEW_MISSING",
         "LYRIC_ALIGNMENT_EVIDENCE_FILE_MISSING",
         "OWNER_RELEASE_AUTHORIZATION_MISSING",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:composition",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:lyrics",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:master",
         "TIMED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING",
         "UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED",
         "YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING"
@@ -802,9 +687,7 @@
       "artist": "Karol G With Judeline & rusowsky",
       "title": "BbY WOW",
       "rights": {
-        "master": "BLOCKED",
-        "composition": "BLOCKED",
-        "lyrics": "BLOCKED",
+        "pre_upload_permission_gate": "DISABLED_BY_OWNER_DIRECTIVE",
         "platform_evaluation": "AWAITING_YOUTUBE_AFTER_UPLOAD"
       },
       "audio_sha256": "b5dc80057d5f8f2937f7e12ccd0e0d7df723ebd21656591df18b416ec047af55",
@@ -819,9 +702,6 @@
         "HASH_BOUND_HUMAN_AUDIO_LISTENING_REVIEW_MISSING",
         "LYRIC_ALIGNMENT_EVIDENCE_FILE_MISSING",
         "OWNER_RELEASE_AUTHORIZATION_MISSING",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:composition",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:lyrics",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:master",
         "TIMED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING",
         "UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED",
         "YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING"
@@ -834,9 +714,7 @@
       "artist": "Ashe",
       "title": "Stop The Wedding!",
       "rights": {
-        "master": "BLOCKED",
-        "composition": "BLOCKED",
-        "lyrics": "BLOCKED",
+        "pre_upload_permission_gate": "DISABLED_BY_OWNER_DIRECTIVE",
         "platform_evaluation": "AWAITING_YOUTUBE_AFTER_UPLOAD"
       },
       "audio_sha256": "21e1bb0f60c2b299805d267b39745e99cf9bee6044535f47b9a9daaf71b7a5cf",
@@ -851,9 +729,6 @@
         "HASH_BOUND_HUMAN_AUDIO_LISTENING_REVIEW_MISSING",
         "LYRIC_ALIGNMENT_EVIDENCE_FILE_MISSING",
         "OWNER_RELEASE_AUTHORIZATION_MISSING",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:composition",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:lyrics",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:master",
         "TIMED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING",
         "UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED",
         "YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING"
@@ -866,9 +741,7 @@
       "artist": "Brenda Lee",
       "title": "Rockin' Around The Christmas Tree",
       "rights": {
-        "master": "BLOCKED",
-        "composition": "BLOCKED",
-        "lyrics": "BLOCKED",
+        "pre_upload_permission_gate": "DISABLED_BY_OWNER_DIRECTIVE",
         "platform_evaluation": "AWAITING_YOUTUBE_AFTER_UPLOAD"
       },
       "audio_sha256": "8fbf368eedb45828ba6e1e508d10d18eaec7f1f5de555a33229224573bdbfb8c",
@@ -883,9 +756,6 @@
         "HASH_BOUND_HUMAN_AUDIO_LISTENING_REVIEW_MISSING",
         "LYRIC_ALIGNMENT_EVIDENCE_FILE_MISSING",
         "OWNER_RELEASE_AUTHORIZATION_MISSING",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:composition",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:lyrics",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:master",
         "TIMED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING",
         "UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED",
         "YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING"
@@ -898,9 +768,7 @@
       "artist": "Tate McRae",
       "title": "Housewife",
       "rights": {
-        "master": "BLOCKED",
-        "composition": "BLOCKED",
-        "lyrics": "BLOCKED",
+        "pre_upload_permission_gate": "DISABLED_BY_OWNER_DIRECTIVE",
         "platform_evaluation": "AWAITING_YOUTUBE_AFTER_UPLOAD"
       },
       "audio_sha256": "5a58630bd6f35633edd277d26c5a92a4398569e2c1eb3cb90b7e006ce9a6f71f",
@@ -915,9 +783,6 @@
         "HASH_BOUND_HUMAN_AUDIO_LISTENING_REVIEW_MISSING",
         "LYRIC_ALIGNMENT_EVIDENCE_FILE_MISSING",
         "OWNER_RELEASE_AUTHORIZATION_MISSING",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:composition",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:lyrics",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:master",
         "TIMED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING",
         "UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED",
         "YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING"
@@ -930,9 +795,7 @@
       "artist": "Bobby Helms",
       "title": "Jingle Bell Rock",
       "rights": {
-        "master": "BLOCKED",
-        "composition": "BLOCKED",
-        "lyrics": "BLOCKED",
+        "pre_upload_permission_gate": "DISABLED_BY_OWNER_DIRECTIVE",
         "platform_evaluation": "AWAITING_YOUTUBE_AFTER_UPLOAD"
       },
       "audio_sha256": "236499996aee6df715d899ebcf950ff324271276297de753d3ace7cdcfdb646c",
@@ -947,9 +810,6 @@
         "HASH_BOUND_HUMAN_AUDIO_LISTENING_REVIEW_MISSING",
         "LYRIC_ALIGNMENT_EVIDENCE_FILE_MISSING",
         "OWNER_RELEASE_AUTHORIZATION_MISSING",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:composition",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:lyrics",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:master",
         "TIMED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING",
         "UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED",
         "YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING"
@@ -962,9 +822,7 @@
       "artist": "Ariana Grande",
       "title": "Santa Tell Me",
       "rights": {
-        "master": "BLOCKED",
-        "composition": "BLOCKED",
-        "lyrics": "BLOCKED",
+        "pre_upload_permission_gate": "DISABLED_BY_OWNER_DIRECTIVE",
         "platform_evaluation": "AWAITING_YOUTUBE_AFTER_UPLOAD"
       },
       "audio_sha256": "1c107c2202cdc651f38af38f9bac120e82e1e9d5747ece2a1e3dcc2e28b50d20",
@@ -979,9 +837,6 @@
         "HASH_BOUND_HUMAN_AUDIO_LISTENING_REVIEW_MISSING",
         "LYRIC_ALIGNMENT_EVIDENCE_FILE_MISSING",
         "OWNER_RELEASE_AUTHORIZATION_MISSING",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:composition",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:lyrics",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:master",
         "TIMED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING",
         "UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED",
         "YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING"
@@ -994,9 +849,7 @@
       "artist": "Jamie Miller",
       "title": "Babydoll",
       "rights": {
-        "master": "BLOCKED",
-        "composition": "BLOCKED",
-        "lyrics": "BLOCKED",
+        "pre_upload_permission_gate": "DISABLED_BY_OWNER_DIRECTIVE",
         "platform_evaluation": "AWAITING_YOUTUBE_AFTER_UPLOAD"
       },
       "audio_sha256": "285096acbe49193f58c85c677073dd2b5c401e890d88a296cbfff710eac41138",
@@ -1011,9 +864,6 @@
         "HASH_BOUND_HUMAN_AUDIO_LISTENING_REVIEW_MISSING",
         "LYRIC_ALIGNMENT_EVIDENCE_FILE_MISSING",
         "OWNER_RELEASE_AUTHORIZATION_MISSING",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:composition",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:lyrics",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:master",
         "TIMED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING",
         "UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED",
         "YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING"
@@ -1026,9 +876,7 @@
       "artist": "SHEAN",
       "title": "ako ang bagyo",
       "rights": {
-        "master": "BLOCKED",
-        "composition": "BLOCKED",
-        "lyrics": "BLOCKED",
+        "pre_upload_permission_gate": "DISABLED_BY_OWNER_DIRECTIVE",
         "platform_evaluation": "AWAITING_YOUTUBE_AFTER_UPLOAD"
       },
       "audio_sha256": null,
@@ -1044,9 +892,6 @@
         "HASH_BOUND_HUMAN_AUDIO_LISTENING_REVIEW_MISSING",
         "LYRIC_ALIGNMENT_EVIDENCE_FILE_MISSING",
         "OWNER_RELEASE_AUTHORIZATION_MISSING",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:composition",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:lyrics",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:master",
         "TIMED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING",
         "UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED",
         "YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING"
@@ -1059,9 +904,7 @@
       "artist": "Mariah Deborah",
       "title": "Na Para Bang",
       "rights": {
-        "master": "BLOCKED",
-        "composition": "BLOCKED",
-        "lyrics": "BLOCKED",
+        "pre_upload_permission_gate": "DISABLED_BY_OWNER_DIRECTIVE",
         "platform_evaluation": "AWAITING_YOUTUBE_AFTER_UPLOAD"
       },
       "audio_sha256": null,
@@ -1077,9 +920,6 @@
         "HASH_BOUND_HUMAN_AUDIO_LISTENING_REVIEW_MISSING",
         "LYRIC_ALIGNMENT_EVIDENCE_FILE_MISSING",
         "OWNER_RELEASE_AUTHORIZATION_MISSING",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:composition",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:lyrics",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:master",
         "TIMED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING",
         "UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED",
         "YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING"
@@ -1092,9 +932,7 @@
       "artist": "RAPROJECT SIX & MADAM SAUCE",
       "title": "Baby 123",
       "rights": {
-        "master": "BLOCKED",
-        "composition": "BLOCKED",
-        "lyrics": "BLOCKED",
+        "pre_upload_permission_gate": "DISABLED_BY_OWNER_DIRECTIVE",
         "platform_evaluation": "AWAITING_YOUTUBE_AFTER_UPLOAD"
       },
       "audio_sha256": null,
@@ -1110,9 +948,6 @@
         "HASH_BOUND_HUMAN_AUDIO_LISTENING_REVIEW_MISSING",
         "LYRIC_ALIGNMENT_EVIDENCE_FILE_MISSING",
         "OWNER_RELEASE_AUTHORIZATION_MISSING",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:composition",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:lyrics",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:master",
         "TIMED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING",
         "UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED",
         "YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING"
@@ -1125,9 +960,7 @@
       "artist": "Ashe",
       "title": "Stop The Wedding!",
       "rights": {
-        "master": "BLOCKED",
-        "composition": "BLOCKED",
-        "lyrics": "BLOCKED",
+        "pre_upload_permission_gate": "DISABLED_BY_OWNER_DIRECTIVE",
         "platform_evaluation": "AWAITING_YOUTUBE_AFTER_UPLOAD"
       },
       "audio_sha256": "21e1bb0f60c2b299805d267b39745e99cf9bee6044535f47b9a9daaf71b7a5cf",
@@ -1142,9 +975,6 @@
         "HASH_BOUND_HUMAN_AUDIO_LISTENING_REVIEW_MISSING",
         "LYRIC_ALIGNMENT_EVIDENCE_FILE_MISSING",
         "OWNER_RELEASE_AUTHORIZATION_MISSING",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:composition",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:lyrics",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:master",
         "TIMED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING",
         "UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED",
         "YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING"
@@ -1157,9 +987,7 @@
       "artist": "GEHLEE",
       "title": "Closer",
       "rights": {
-        "master": "BLOCKED",
-        "composition": "BLOCKED",
-        "lyrics": "BLOCKED",
+        "pre_upload_permission_gate": "DISABLED_BY_OWNER_DIRECTIVE",
         "platform_evaluation": "AWAITING_YOUTUBE_AFTER_UPLOAD"
       },
       "audio_sha256": null,
@@ -1175,9 +1003,6 @@
         "HASH_BOUND_HUMAN_AUDIO_LISTENING_REVIEW_MISSING",
         "LYRIC_ALIGNMENT_EVIDENCE_FILE_MISSING",
         "OWNER_RELEASE_AUTHORIZATION_MISSING",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:composition",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:lyrics",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:master",
         "TIMED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING",
         "UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED",
         "YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING"
@@ -1190,9 +1015,7 @@
       "artist": "RAPROJECT SIX",
       "title": "Alabang",
       "rights": {
-        "master": "BLOCKED",
-        "composition": "BLOCKED",
-        "lyrics": "BLOCKED",
+        "pre_upload_permission_gate": "DISABLED_BY_OWNER_DIRECTIVE",
         "platform_evaluation": "AWAITING_YOUTUBE_AFTER_UPLOAD"
       },
       "audio_sha256": null,
@@ -1208,9 +1031,6 @@
         "HASH_BOUND_HUMAN_AUDIO_LISTENING_REVIEW_MISSING",
         "LYRIC_ALIGNMENT_EVIDENCE_FILE_MISSING",
         "OWNER_RELEASE_AUTHORIZATION_MISSING",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:composition",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:lyrics",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:master",
         "TIMED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING",
         "UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED",
         "YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING"
@@ -1223,9 +1043,7 @@
       "artist": "HELLMERRY",
       "title": "Summer Crush",
       "rights": {
-        "master": "BLOCKED",
-        "composition": "BLOCKED",
-        "lyrics": "BLOCKED",
+        "pre_upload_permission_gate": "DISABLED_BY_OWNER_DIRECTIVE",
         "platform_evaluation": "AWAITING_YOUTUBE_AFTER_UPLOAD"
       },
       "audio_sha256": null,
@@ -1241,9 +1059,6 @@
         "HASH_BOUND_HUMAN_AUDIO_LISTENING_REVIEW_MISSING",
         "LYRIC_ALIGNMENT_EVIDENCE_FILE_MISSING",
         "OWNER_RELEASE_AUTHORIZATION_MISSING",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:composition",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:lyrics",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:master",
         "TIMED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING",
         "UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED",
         "YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING"
@@ -1256,9 +1071,7 @@
       "artist": "Uncle Dags & Fern.",
       "title": "Buenos Dias",
       "rights": {
-        "master": "BLOCKED",
-        "composition": "BLOCKED",
-        "lyrics": "BLOCKED",
+        "pre_upload_permission_gate": "DISABLED_BY_OWNER_DIRECTIVE",
         "platform_evaluation": "AWAITING_YOUTUBE_AFTER_UPLOAD"
       },
       "audio_sha256": null,
@@ -1274,9 +1087,6 @@
         "HASH_BOUND_HUMAN_AUDIO_LISTENING_REVIEW_MISSING",
         "LYRIC_ALIGNMENT_EVIDENCE_FILE_MISSING",
         "OWNER_RELEASE_AUTHORIZATION_MISSING",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:composition",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:lyrics",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:master",
         "TIMED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING",
         "UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED",
         "YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING"
@@ -1289,9 +1099,7 @@
       "artist": "Esremborak",
       "title": "Mahal Magmahal",
       "rights": {
-        "master": "BLOCKED",
-        "composition": "BLOCKED",
-        "lyrics": "BLOCKED",
+        "pre_upload_permission_gate": "DISABLED_BY_OWNER_DIRECTIVE",
         "platform_evaluation": "AWAITING_YOUTUBE_AFTER_UPLOAD"
       },
       "audio_sha256": null,
@@ -1307,9 +1115,6 @@
         "HASH_BOUND_HUMAN_AUDIO_LISTENING_REVIEW_MISSING",
         "LYRIC_ALIGNMENT_EVIDENCE_FILE_MISSING",
         "OWNER_RELEASE_AUTHORIZATION_MISSING",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:composition",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:lyrics",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:master",
         "TIMED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING",
         "UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED",
         "YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING"
@@ -1322,9 +1127,7 @@
       "artist": "Uncle Dags & Gaspari",
       "title": "Weng Weng",
       "rights": {
-        "master": "BLOCKED",
-        "composition": "BLOCKED",
-        "lyrics": "BLOCKED",
+        "pre_upload_permission_gate": "DISABLED_BY_OWNER_DIRECTIVE",
         "platform_evaluation": "AWAITING_YOUTUBE_AFTER_UPLOAD"
       },
       "audio_sha256": null,
@@ -1340,9 +1143,6 @@
         "HASH_BOUND_HUMAN_AUDIO_LISTENING_REVIEW_MISSING",
         "LYRIC_ALIGNMENT_EVIDENCE_FILE_MISSING",
         "OWNER_RELEASE_AUTHORIZATION_MISSING",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:composition",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:lyrics",
-        "RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:master",
         "TIMED_LYRICS_OR_VOCAL_ALIGNMENT_MISSING",
         "UNIQUE_GEMINI_JPG_MISSING_OR_UNVERIFIED",
         "YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING"
