@@ -68,8 +68,10 @@ def allowed(path: str) -> bool:
 def main() -> int:
     task_id = str(os.environ.get("AION_OPENCODE_TASK_ID", "")).strip()
     request = str(os.environ.get("AION_OPENCODE_REQUEST", "")).strip()
-    api_key = os.environ.get("GOOGLE_GENERATIVE_AI_API_KEY", "").strip()
-    model = os.environ.get("AION_OPENCODE_MODEL", "google/gemini-3.5-flash-lite").strip()
+    google_api_key = os.environ.get("GOOGLE_GENERATIVE_AI_API_KEY", "").strip()
+    openai_api_key = os.environ.get("OPENAI_API_KEY", "").strip()
+    default_model = "openai/gpt-4.1-mini" if openai_api_key else "google/gemini-3.5-flash-lite"
+    model = os.environ.get("AION_OPENCODE_MODEL", default_model).strip()
 
     if not task_id.isdigit():
         return fail("AION_OPENCODE_TASK_ID must be a numeric task ID.")
@@ -77,10 +79,16 @@ def main() -> int:
         return fail("AION_OPENCODE_REQUEST is required; provide the exact defect and desired repair.")
     if len(request) > 8000:
         return fail("repair request exceeds 8000 characters.")
-    if not api_key:
-        return fail("Gemini API key is unavailable. Configure GEMINI_API_KEY or GOOGLE_API_KEY in repository Actions secrets.")
-    if not model.startswith("google/"):
-        return fail("Only the OpenCode Google/Gemini provider is allowed; model must start with google/.")
+    if model.startswith("openai/"):
+        if not openai_api_key:
+            return fail("OpenCode selected an OpenAI model, but OPENAI_API_KEY is unavailable in repository Actions secrets.")
+        provider_name = "OpenAI"
+    elif model.startswith("google/"):
+        if not google_api_key:
+            return fail("OpenCode selected a Google model, but GEMINI_API_KEY/GOOGLE_API_KEY is unavailable in repository Actions secrets.")
+        provider_name = "Google Gemini"
+    else:
+        return fail("Unsupported OpenCode model provider. Use openai/ or google/.")
 
     try:
         tasks = load_json(ROOT / "data" / "tasks.json")
@@ -120,7 +128,7 @@ Python syntax compilation only for touched Python files when useful. Do not run 
 smoke tests, broad linters, builds, renderers, arbitrary shell commands, package installs,
 or destructive commands. Do not touch protected runtime/user data, task state, reports,
 production media, secrets, credentials, environment files, or historical records.
-Gemini is the only permitted model provider. Inspect the final diff and report each action,
+Use only the selected OpenCode model provider recorded in this run. Inspect the final diff and report each action,
 evidence, changed path, and unresolved issue. If the request is not a source-code defect,
 do not force an edit; identify the correct owner and next action.
 
@@ -136,7 +144,8 @@ Return the required structured repair report. Do not claim tests or runtime veri
         "HOME": os.environ.get("HOME", ""),
         "LANG": os.environ.get("LANG", "C.UTF-8"),
         "CI": "true",
-        "GOOGLE_GENERATIVE_AI_API_KEY": api_key,
+        "GOOGLE_GENERATIVE_AI_API_KEY": google_api_key,
+        "OPENAI_API_KEY": openai_api_key,
         "OPENCODE_DISABLE_AUTOUPDATE": "1",
         "PYTHONPYCACHEPREFIX": "/tmp/aion-opencode-pycache",
     }
@@ -154,13 +163,17 @@ Return the required structured repair report. Do not claim tests or runtime veri
     except OSError as error:
         return fail(f"OpenCode CLI could not start: {error}")
 
-    stdout = completed.stdout.replace(api_key, "[REDACTED]") if api_key else completed.stdout
-    stderr = completed.stderr.replace(api_key, "[REDACTED]") if api_key else completed.stderr
+    stdout = completed.stdout
+    stderr = completed.stderr
+    for secret in (google_api_key, openai_api_key):
+        if secret:
+            stdout = stdout.replace(secret, "[REDACTED]")
+            stderr = stderr.replace(secret, "[REDACTED]")
     receipt = {
         "task_id": int(task_id),
         "agent": "aion_developer_repair",
         "tool": "OpenCode CLI",
-        "provider": "Google Gemini only",
+        "provider": provider_name,
         "model": model,
         "started_at_utc": stamp,
         "exit_code": completed.returncode,
