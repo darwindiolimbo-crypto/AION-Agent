@@ -164,7 +164,7 @@
       "schedule": "Each episode cycle: verify production tooling readiness; investigate and repair only when a technical blocker exists",
       "queue_task_id": 42,
       "enabled": true,
-      "task": "Repair code/workflows that block the Roblox story-game production pipeline; preserve main-only workflow and all existing data."
+      "task": "Own technical recovery for Roblox story-game production and AION workflow defects. Diagnose with Gemini only; for source-code repairs create an exact OPEN_CODE_REPAIR_REQUEST (task ID, evidence, file/function, expected behavior, minimal fix) for .github/workflows/aion-opencode-repair.yml. OpenCode uses Google/Gemini only and may edit approved source paths; no shell, tests, smoke tests, builds, renders, uploads or deployments. Preserve runtime data, credentials and uncommitted work; main only."
     },
     {
       "id": "youtube_copyright_guardian",
