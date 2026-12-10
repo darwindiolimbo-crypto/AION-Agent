@@ -16,8 +16,8 @@ class TargetedTaskDispatchTests(unittest.TestCase):
         previous = {key: os.environ.get(key) for key in keys}
         try:
             os.environ["AION_TASK_IDS"] = "88"
-            old = workplace._apply_worker_environment((4,))
-            self.assertEqual(os.environ["AION_TASK_IDS"], "4")
+            old = workplace._apply_worker_environment((42,))
+            self.assertEqual(os.environ["AION_TASK_IDS"], "42")
             self.assertEqual(os.environ["AION_MAX_TASKS_PER_RUN"], "1")
             self.assertEqual(os.environ["AION_EXCLUDE_TASK_IDS"], "5,34")
             self.assertEqual(os.environ["AION_ALLOW_PAID"], "false")
@@ -28,10 +28,10 @@ class TargetedTaskDispatchTests(unittest.TestCase):
 
     def test_targeted_dispatch_runs_live_gemini_preflight_and_starts_only_requested_id(self):
         task = {
-            "id": 4,
+            "id": 42,
             "status": "pending",
-            "description": "Weekly music task",
-            "assigned_agents": ["music_chart_researcher", "gemini_monitor"],
+            "description": "Roblox story-game episode task",
+            "assigned_agents": ["scriptwriter", "scene_producer", "gemini_monitor"],
             "depends_on": [],
         }
         thread = Mock()
@@ -52,21 +52,21 @@ class TargetedTaskDispatchTests(unittest.TestCase):
              patch.object(workplace, "write_json") as save, \
              patch.object(workplace.threading, "Thread", return_value=thread) as thread_factory, \
              patch.object(workplace, "worker_snapshot", return_value={"status": "running"}):
-            result = workplace.run_targeted_task(4, "test-owner")
+            result = workplace.run_targeted_task(42, "test-owner")
 
         self.assertTrue(result["started"])
-        self.assertEqual(result["task_filter"], [4])
+        self.assertEqual(result["task_filter"], [42])
         self.assertEqual(result["gemini_preflight"]["request_id"], "request-123")
         preflight.assert_called_once()
         self.assertEqual(preflight.call_args.kwargs["provider"], "gemini")
         args = thread_factory.call_args.kwargs["args"]
-        self.assertEqual(args[1], (4,))
+        self.assertEqual(args[1], (42,))
         thread.start.assert_called_once_with()
         save.assert_called_once()
         finish.assert_not_called()
 
     def test_failed_gemini_preflight_does_not_start_worker(self):
-        task = {"id": 4, "status": "pending", "description": "Weekly music task", "depends_on": []}
+        task = {"id": 42, "status": "pending", "description": "Roblox story-game episode task", "depends_on": []}
         with patch.object(workplace.brain, "load_local_env"), \
              patch.object(workplace.brain, "configured", return_value=True), \
              patch.object(workplace.brain, "ask_with_metadata", side_effect=RuntimeError("provider unavailable")), \
@@ -76,7 +76,7 @@ class TargetedTaskDispatchTests(unittest.TestCase):
              patch.object(workplace, "finish_worker") as finish, \
              patch.object(workplace.threading, "Thread") as thread_factory:
             with self.assertRaises(HTTPException) as raised:
-                workplace.run_targeted_task(4, "test-owner")
+                workplace.run_targeted_task(42, "test-owner")
 
         self.assertEqual(raised.exception.status_code, 502)
         self.assertIn("was not dispatched", raised.exception.detail)
@@ -84,14 +84,14 @@ class TargetedTaskDispatchTests(unittest.TestCase):
         thread_factory.assert_not_called()
 
     def test_non_pending_task_is_not_dispatched(self):
-        task = {"id": 4, "status": "in_progress", "description": "Weekly music task"}
+        task = {"id": 42, "status": "in_progress", "description": "Roblox story-game episode task"}
         with patch.object(workplace.brain, "load_local_env"), \
              patch.object(workplace, "local_worker_enabled", return_value=True), \
              patch.object(workplace.brain, "configured", return_value=True), \
              patch.object(workplace, "tasks_snapshot", return_value=[task]), \
              patch.object(workplace, "claim_worker") as claim:
             with self.assertRaises(HTTPException) as raised:
-                workplace.run_targeted_task(4, "test-owner")
+                workplace.run_targeted_task(42, "test-owner")
         self.assertEqual(raised.exception.status_code, 409)
         claim.assert_not_called()
 
