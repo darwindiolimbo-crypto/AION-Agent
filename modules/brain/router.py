@@ -272,8 +272,10 @@ def request_json(url, headers, payload, retries=2, timeout=120):
 
 
 def provider_allowed(provider):
-    """Allow the configured OpenAI and Gemini reasoning providers."""
-    return provider in {"openai", "gemini"}
+    """OpenAI API calls are paid and require explicit AION_ALLOW_PAID authorization."""
+    if provider == "openai":
+        return os.getenv("AION_ALLOW_PAID", "false").strip().lower() in {"1", "true", "yes", "on"}
+    return provider == "gemini"
 
 
 def configured(provider):
@@ -458,7 +460,7 @@ def call_provider_with_metadata(provider, message, history=None, system_prompt=N
 
 
 def ask_with_metadata(message, provider="auto", history=None, system_prompt=None):
-    # Every Gemini request receives the same deterministic skill routing and approved memory.
+    # Every reasoning-provider request receives deterministic skill routing and approved memory.
     system_prompt = augment_system_prompt(message, system_prompt)
     provider = str(provider).lower()
     if provider == "auto":
