@@ -1,0 +1,46 @@
+name: Generate AION SSH Key
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  generate-key:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate dedicated SSH key
+        shell: bash
+        run: |
+          set -euo pipefail
+          KEY_DIR="$RUNNER_TEMP/aion-ssh-key"
+          mkdir -p "$KEY_DIR"
+          chmod 700 "$KEY_DIR"
+          ssh-keygen -q -t ed25519 -N "" \
+            -C "aion-github-actions" \
+            -f "$KEY_DIR/id_ed25519"
+          chmod 600 "$KEY_DIR/id_ed25519"
+          chmod 644 "$KEY_DIR/id_ed25519.pub"
+          {
+            echo "## AION SSH public key"
+            echo
+            echo 'Copy this public key to the Ubuntu server authorized_keys file:'
+            echo
+            echo ' ```text'
+            cat "$KEY_DIR/id_ed25519.pub"
+            echo '```'
+            echo
+            echo "**Private key:** available only in the short-lived workflow artifact. Do not share it."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload temporary key bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: aion-ssh-key-bundle
+          path: |
+            ${{ runner.temp }}/aion-ssh-key/id_ed25519
+            ${{ runner.temp }}/aion-ssh-key/id_ed25519.pub
+          if-no-files-found: error
+          retention-days: 1
