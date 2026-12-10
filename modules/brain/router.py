@@ -63,7 +63,7 @@ Never claim to have uploaded, published, rendered, edited, generated,
 reviewed, approved, or executed anything unless the actual action and
 evidence exist. A successful agent response/report is not proof of a
 completed deliverable.
-For every video task, distinguish Gemini planning from media generation,
+For every video task, distinguish reasoning-provider planning from media generation,
 timeline editing, MP4 export, technical QC, human playback review,
 approval, upload, and public visibility. Require real artifact paths,
 SHA-256 hashes, provider/editor job receipts, rights evidence, and
