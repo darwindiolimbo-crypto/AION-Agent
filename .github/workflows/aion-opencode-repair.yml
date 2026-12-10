@@ -13,8 +13,8 @@ on:
         type: string
       model:
         description: "Gemini model available to the configured Google provider"
-        required: true
-        default: "google/gemini-3.5-flash-lite"
+        required: false
+        default: ""
         type: string
   push:
     branches: [main]
@@ -43,6 +43,8 @@ jobs:
       - name: Resolve repair request
         id: request
         shell: bash
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
           python3 - <<'PY'
           import json, os
@@ -62,7 +64,9 @@ jobs:
               values = json.loads(Path(markers[-1]).read_text())
           task_id = str(values.get("task_id", "")).strip()
           request = str(values.get("repair_request", "")).strip()
-          model = str(values.get("model", "google/gemini-3.5-flash-lite")).strip()
+          model = str(values.get("model", "")).strip()
+          if not model:
+              model = "openai/gpt-4.1-mini" if os.environ.get("OPENAI_API_KEY", "").strip() else "google/gemini-3.5-flash-lite"
           if not task_id.isdigit() or not request:
               raise SystemExit("Dispatch marker must contain numeric task_id and non-empty repair_request.")
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
@@ -83,9 +87,10 @@ jobs:
       - name: Confirm OpenCode CLI is installed
         run: opencode --version
 
-      - name: Run AION developer repair through OpenCode and Gemini
+      - name: Run AION developer repair through OpenCode
         env:
           GOOGLE_GENERATIVE_AI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           AION_OPENCODE_TASK_ID: ${{ steps.request.outputs.task_id }}
           AION_OPENCODE_REQUEST: ${{ steps.request.outputs.repair_request }}
           AION_OPENCODE_MODEL: ${{ steps.request.outputs.model }}
