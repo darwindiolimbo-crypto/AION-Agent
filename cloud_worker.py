@@ -116,6 +116,8 @@ def persist_agent_activity(task):
             stored["agent_cycle_complete"] = task.get("agent_cycle_complete", False)
             if "opencode_repair_dispatch" in task:
                 stored["opencode_repair_dispatch"] = task["opencode_repair_dispatch"]
+            if "pixel_art_pipeline" in task:
+                stored["pixel_art_pipeline"] = task["pixel_art_pipeline"]
             stored["agent_activity_updated_at"] = iso_utc(utc_now())
             break
     save_tasks(tasks)
@@ -1495,6 +1497,36 @@ def process_independent_task_team(task, description, growth_team_context=""):
             persist_agent_activity(task)
 
         executor.shutdown(wait=True)
+    # Convert the five pixel specialists' completed handoffs into real PNG
+    # sprites, animation frames and composited scene frames. This is an actual
+    # file-producing stage, not an agent-text success claim or a final episode.
+    pixel_workers = {
+        "pixel_art_director", "pixel_character_artist",
+        "pixel_background_artist", "sprite_animator",
+        "pixel_scene_compositor",
+    }
+    if pixel_workers.intersection(task.get("assigned_agents", [])):
+        try:
+            from scripts.pixel_art_pipeline import build_pixel_episode_assets
+            pipeline_receipt = build_pixel_episode_assets(task)
+            task["pixel_art_pipeline"] = pipeline_receipt
+            persist_agent_activity(task)
+            print(
+                "AION: pixel asset stage "
+                + str(pipeline_receipt.get("status", "unknown"))
+                + "; files=" + str(pipeline_receipt.get("asset_count", 0))
+                + "; manifest=" + str(pipeline_receipt.get("manifest_path", "not created")),
+                flush=True,
+            )
+        except Exception as pixel_error:
+            task["pixel_art_pipeline"] = {
+                "status": "failed",
+                "error": f"{type(pixel_error).__name__}: {str(pixel_error)[:700]}",
+                "failed_at": iso_utc(utc_now()),
+            }
+            persist_agent_activity(task)
+            print("AION: pixel asset stage failed: " + task["pixel_art_pipeline"]["error"], flush=True)
+
     latest = latest_agent_outputs(task, specialist_agents)
     completed = all(statuses.get(name, {}).get("status") in {"responded", "successful", "passed"} for name in specialist_agents)
     task["agent_cycle_complete"] = completed
