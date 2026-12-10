@@ -142,37 +142,6 @@
       "paused_reason": "Paused by owner scope directive 2026-12-03; only weekly Top 10 music lyric-video work is active."
     },
     {
-      "id": "music_chart_researcher",
-      "title": "Local and International Music Chart Researcher",
-      "schedule": "retired from active production 2026-12-11",
-      "task": "Verify current local and international chart entries, dates, ranks and source URLs for Task #4.",
-      "deliverable": "Source-verified 10 Philippines and 10 global chart entries",
-      "queue_task_id": 4,
-      "enabled": false,
-      "paused_reason": "Owner replaced Top 10 music lyric videos with two daily funny/mischievous Roblox story-game episodes. Historical records and files are preserved."
-    },
-    {
-      "id": "music_rights_clearance",
-      "title": "Music Copyright and Licensing Reviewer",
-      "schedule": "retired from active production 2026-12-11",
-      "task": "Verify master recording, composition, lyrics/synchronization, territory, term and monetization rights before production.",
-      "deliverable": "Rights evidence or BLOCKED_RIGHTS decision for each candidate",
-      "queue_task_id": 4,
-      "enabled": false,
-      "paused_reason": "Owner replaced Top 10 music lyric videos with two daily funny/mischievous Roblox story-game episodes. Historical records and files are preserved."
-    },
-    {
-      "id": "lyric_video_producer",
-      "title": "Lyric Video Creative Producer",
-      "schedule": "retired from active production 2026-12-11",
-      "task": "Own production; direct Gemini as the reasoning brain; create and validate 1920x1080 landscape lyric videos and hand exact-file evidence to Publisher.",
-      "deliverable": "1920x1080 landscape MP4, 1280x720 thumbnail, timed LRC, source/license evidence, FFprobe/FFmpeg QA report and SHA-256 handoff; Publisher reviews separately",
-      "queue_task_id": 4,
-      "workflow": ".github/workflows/weekly-music-render.yml",
-      "enabled": false,
-      "paused_reason": "Owner replaced Top 10 music lyric videos with two daily funny/mischievous Roblox story-game episodes. Historical records and files are preserved."
-    },
-    {
       "id": "aion_schedule_monitor",
       "title": "AION Schedule Monitor",
       "schedule": "hourly; rolling 24-hour lookback and 24-hour lookahead",
@@ -180,24 +149,6 @@
       "deliverable": "reports/aion_schedule_monitor_latest.md and reports/aion_schedule_monitor_latest.json",
       "queue_task_id": null,
       "enabled": true
-    },
-    {
-      "id": "music_producer",
-      "title": "Original Music Producer",
-      "schedule": "retired from active production 2026-12-11",
-      "queue_task_id": 4,
-      "enabled": false,
-      "task": "Create genuine full-length original song audio and complete lyrics using only an actually available free provider; never fabricate source media.",
-      "paused_reason": "Owner replaced Top 10 music lyric videos with two daily funny/mischievous Roblox story-game episodes. Historical records and files are preserved."
-    },
-    {
-      "id": "music_video_editor",
-      "title": "Weekly Music Video Editor",
-      "schedule": "retired from active production 2026-12-11",
-      "queue_task_id": 4,
-      "enabled": false,
-      "task": "Render the full-length 16:9 lyric video through the dedicated FFmpeg weekly music pipeline; validate audio, timing, unique GIF and final MP4.",
-      "paused_reason": "Owner replaced Top 10 music lyric videos with two daily funny/mischievous Roblox story-game episodes. Historical records and files are preserved."
     },
     {
       "id": "gemini_monitor",
@@ -214,39 +165,6 @@
       "queue_task_id": 4,
       "enabled": true,
       "task": "Repair code/workflows that block the Roblox story-game production pipeline; preserve main-only workflow and all existing data."
-    },
-    {
-      "id": "lyrics_source_agent",
-      "title": "Lyrics Research and Provenance Agent",
-      "schedule": "retired from active production 2026-12-11",
-      "task": "Collect exact-recording lyrics from at least two independent sources; hash audio and lyrics; preserve differences and provenance. No rights gating or rights-field edits.",
-      "deliverable": "UTF-8 lyrics text, source-difference report, provenance JSON, manifest lyrics_text_file/lyrics_source_file",
-      "queue_task_id": 4,
-      "enabled": false,
-      "skill": "koalatv-lyrics-source-and-provenance",
-      "paused_reason": "Owner replaced Top 10 music lyric videos with two daily funny/mischievous Roblox story-game episodes. Historical records and files are preserved."
-    },
-    {
-      "id": "lyrics_audio_sync_agent",
-      "title": "Lyrics-to-Audio Synchronization Agent",
-      "schedule": "retired from active production 2026-12-11",
-      "task": "Use installed forced alignment or ASR word timestamps; create audio-hash-bound LRC/SRT/align JSON; never invent timestamps and never mark VERIFIED.",
-      "deliverable": "LRC, SRT, align JSON, offset check, manifest status UNVERIFIED",
-      "queue_task_id": 4,
-      "enabled": false,
-      "skill": "koalatv-lyrics-audio-sync",
-      "paused_reason": "Owner replaced Top 10 music lyric videos with two daily funny/mischievous Roblox story-game episodes. Historical records and files are preserved."
-    },
-    {
-      "id": "lyrics_scrutiny_agent",
-      "title": "Independent Lyrics Scrutiny and Timing Agent",
-      "schedule": "retired from active production 2026-12-11",
-      "task": "Independently audit hashes, cues, LRC/SRT parity, ASR WER, child-safety flags and rendered video; require owner listening review before VERIFIED.",
-      "deliverable": "Scrutiny report and owner listening checklist; VERIFIED only after all gates and owner review",
-      "queue_task_id": 4,
-      "enabled": false,
-      "skill": "koalatv-lyrics-scrutiny",
-      "paused_reason": "Owner replaced Top 10 music lyric videos with two daily funny/mischievous Roblox story-game episodes. Historical records and files are preserved."
     },
     {
       "id": "youtube_copyright_guardian",
@@ -441,7 +359,6 @@
     "rules": [
       "Inspect canonical memory, pending/failed/stale tasks, prior handoffs, workflow logs and real artifacts before acting.",
       "Never abandon pending or failed work: identify owner and next action, retry transient faults with bounded retries, ask Gemini for help, consult peer agents, repair root cause where authorized, rerun and verify.",
-      "Dispatch every assigned specialist; use up to three concurrent independent specialists, while weekly_music remains sequential to preserve its required handoff order.",
       "When one item is blocked, record evidence and continue the next eligible item or independent stage; revisit unresolved blockers in later recovery cycles.",
       "Always pursue the task through available safe, lawful and authorized methods; never fabricate completion or bypass rights, safety, privacy, child-protection, approval, account-permission or release gates.",
       "Persist status, logs, evidence, repair attempts, verification, unresolved blocker and exact next action in task state and memory."
