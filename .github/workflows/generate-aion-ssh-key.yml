@@ -43,4 +43,4 @@ jobs:
             ${{ runner.temp }}/aion-ssh-key/id_ed25519
             ${{ runner.temp }}/aion-ssh-key/id_ed25519.pub
           if-no-files-found: error
-          retention-days: 1
+          retention-days: 30
