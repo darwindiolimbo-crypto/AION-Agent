@@ -351,7 +351,7 @@ def gemini_chat(message, history, system_prompt=None):
     for index, candidate_model in enumerate(model_candidates):
         try:
             request_timeout = max(15, min(int(os.getenv("AION_GEMINI_TIMEOUT_SECONDS", "60")), 180))
-            request_retries = max(0, min(int(os.getenv("AION_GEMINI_RETRIES", "2")), 2))
+            request_retries = max(0, min(int(os.getenv("AION_GEMINI_RETRIES", "0")), 2))
             result, meta = request_json(
                 cfg["url"].format(model=candidate_model),
                 {"x-goog-api-key": key, "Content-Type": "application/json"},
@@ -365,11 +365,14 @@ def gemini_chat(message, history, system_prompt=None):
             last_error = error
             if isinstance(error, RetryAfterDeferredError):
                 raise
-            if "(HTTP 503)" not in str(error) or index == len(model_candidates) - 1:
+            message = str(error)
+            retryable_model_error = any(f"(HTTP {code})" in message for code in (429, 503))
+            if not retryable_model_error or index == len(model_candidates) - 1:
                 raise
+            reason = "quota/rate limit (429)" if "(HTTP 429)" in message else "service unavailable (503)"
             print(
-                f"AION Gemini model {candidate_model} is unavailable (503); "
-                f"trying {model_candidates[index + 1]}",
+                f"AION Gemini model {candidate_model} hit {reason}; "
+                f"trying configured fallback {model_candidates[index + 1]}",
                 flush=True,
             )
     else:
