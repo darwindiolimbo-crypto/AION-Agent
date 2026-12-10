@@ -43,6 +43,38 @@ jobs:
         run: |
           test -n "$GEMINI_API_KEY" || { echo "::error::GEMINI_API_KEY or GOOGLE_API_KEY is missing from GitHub Actions secrets."; exit 1; }
 
+      - name: Preflight all ten source MP3s before using Gemini quota
+        run: |
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          root = Path.cwd().resolve()
+          base = root / "production" / "music_lyric_videos"
+          territory = os.environ["TERRITORY"]
+          manifest = json.loads((base / "weekly_manifest.json").read_text(encoding="utf-8"))
+          entries = [e for e in manifest.get("entries", []) if e.get("territory") == territory]
+          if len(entries) != 10 or {int(e.get("rank", 0)) for e in entries} != set(range(1, 11)):
+              raise SystemExit(f"MP3_PREFLIGHT_FAILED: {territory} must contain exactly ranks 1-10.")
+          missing = []
+          for entry in entries:
+              rank = int(entry["rank"])
+              value = entry.get("audio_file")
+              if not value:
+                  missing.append(f"rank {rank}: audio_file missing")
+                  continue
+              path = (root / value).resolve()
+              audio_root = (base / "audio").resolve()
+              if audio_root not in path.parents or not path.is_file() or path.stat().st_size == 0:
+                  missing.append(f"rank {rank}: MP3 absent from repository audio folder ({value})")
+                  continue
+              digest = hashlib.sha256(path.read_bytes()).hexdigest()
+              if digest != entry.get("audio_sha256"):
+                  missing.append(f"rank {rank}: MP3 SHA-256 mismatch")
+          if missing:
+              raise SystemExit("MP3_PREFLIGHT_FAILED before Gemini was called:\n" + "\n".join(missing))
+          print(f"MP3_PREFLIGHT_PASSED: all 10 {territory} MP3 files and hashes verified.")
+          PY
+
       - name: Align one chart's sourced lyrics to audio
         run: |
           set -euo pipefail
