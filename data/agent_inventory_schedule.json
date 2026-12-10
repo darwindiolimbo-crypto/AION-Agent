@@ -397,7 +397,7 @@
       42
     ],
     "pause_all_other_departments": true,
-    "owner_directive": "2026-12-11: Retire the weekly Philippines + Global Top 10 music lyric-video program from active production. Replace it with funny, mischievous Roblox-character story-game episodes, two complete episodes per day.",
+    "owner_directive": "2026-12-11: Replace the Top 10 music lyric-video department with funny, mischievous Roblox-character story-game production, two complete episodes per day.",
     "resume_condition": "Only a new explicit owner instruction may reactivate another department.",
     "rules": [
       "The only active content-production department is roblox_story_game; target exactly two complete episodes per Asia/Manila calendar day.",
@@ -407,7 +407,8 @@
       "Use Gemini as AION's only reasoning provider; do not silently switch providers or enable paid billing.",
       "Preserve prior music tasks, manifests, assets, upload receipts, reports and historical records. Do not delete them.",
       "Publisher uploads only complete owner-authorized episodes and records genuine YouTube API receipts and visibility read-back.",
-      "Keep task dispatch, episode IDs, evidence, handoffs and memory synchronized."
+      "Keep task dispatch, episode IDs, evidence, handoffs and memory synchronized.",
+      "YouTube performs copyright detection and enforcement on submitted episodes; do not add independent pre-upload rights-clearance gates or predict Content ID outcomes."
     ]
   }
 }
