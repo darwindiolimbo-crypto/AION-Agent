@@ -14,16 +14,13 @@ on:
     branches: [main]
     paths:
       - "data/tasks.json"
+      - "data/active_task_scope.json"
+      - "data/agent_inventory_schedule.json"
+      - "production/roblox_story_game/**"
+      - "scripts/roblox_story_game_*.py"
       - "cloud_worker.py"
       - "modules/departments/manager.py"
-      - "scripts/send_music_rights_inquiries.py"
-      - "scripts/koalatv_production_audit.py"
-      - "scripts/music_lyric_video_pipeline.py"
       - "scripts/koalatv_cloud_artwork.py"
-      - ".github/workflows/koalatv-cloud-production.yml"
-      - "scripts/koalatv_mp3_source_adapters.py"
-      - "scripts/publish_music_videos.py"
-      - "production/music_lyric_videos/weekly_manifest.json"
       - ".github/workflows/aion-cloud-worker.yml"
 
 permissions:
@@ -75,25 +72,6 @@ jobs:
           AION_WORKER_LOCK_PATH: /tmp/aion-worker.lock
         run: python3 cloud_worker.py
 
-      - name: Install FFprobe for committed MP3 metadata inspection
-        if: always()
-        continue-on-error: true
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg
-
-      - name: Verify committed MP3 inventory without downloading or rendering
-        if: always()
-        continue-on-error: true
-        run: python3 scripts/koalatv_mp3_source_adapters.py --intake-dir production/music_lyric_videos/audio
-      - name: Audit real KoalaTV production artifacts and release gates
-        if: always()
-        run: python3 scripts/koalatv_production_audit.py
-      - name: Create idempotent post-upload claim-monitor handoffs
-        if: always()
-        continue-on-error: true
-        run: python3 scripts/koalatv_claim_monitor_handoff.py
-
       - name: Hourly AION schedule monitor (next 24 hours)
         if: always()
         timeout-minutes: 3
@@ -114,9 +92,7 @@ jobs:
             reports/
             data/tasks.json
             assets/memory/episodes.jsonl
-            production/music_lyric_videos/rights_outreach_queue.json
-            production/music_lyric_videos/LATEST_PRODUCTION_AUDIT.json
-            production/music_lyric_videos/LATEST_MP3_SOURCE_DISCOVERY.json
+            production/roblox_story_game/
             production/koalatv/story_bank.json
             production/koalatv/story_history.json
             promotion/seed_prospects.json
@@ -133,13 +109,10 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # Keep mutable task state in the normal commit when possible. Avoid committing
           # append-only runtime ledgers here; concurrent workers/owner updates may write them.
-          git add -f data/tasks.json data/task_state/ reports/agent_runs/ reports/handoffs/ 'reports/task_*.md' production/music_lyric_videos/weekly_manifest.json
-          for path in assets/memory/episodes.jsonl production/music_lyric_videos/rights_outreach_queue.json production/koalatv/story_bank.json production/koalatv/story_history.json production/music_lyric_videos/LATEST_PRODUCTION_AUDIT.json production/music_lyric_videos/LATEST_MP3_SOURCE_DISCOVERY.json promotion/seed_prospects.json promotion/outreach_queue.json promotion/verified_public_videos.json promotion/youtube_collab_candidates.json; do
+          git add -f data/tasks.json data/task_state/ reports/agent_runs/ reports/handoffs/ 'reports/task_*.md' data/active_task_scope.json data/agent_inventory_schedule.json production/roblox_story_game/
+          for path in assets/memory/episodes.jsonl production/koalatv/story_bank.json production/koalatv/story_history.json promotion/seed_prospects.json promotion/outreach_queue.json promotion/verified_public_videos.json promotion/youtube_collab_candidates.json; do
             if [ -f "$path" ]; then git add -f -- "$path"; fi
           done
-          if [ -d production/music_lyric_videos/assets/gemini_lyrics ]; then
-            git add -f production/music_lyric_videos/assets/gemini_lyrics/
-          fi
           if ! git diff --cached --quiet; then
             git commit -m "AION cloud worker: save task and agent reports"
             WORKER_COMMIT="$(git rev-parse HEAD)"
