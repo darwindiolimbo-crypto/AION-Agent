@@ -114,6 +114,8 @@ def persist_agent_activity(task):
         if str(stored.get("id", "")) == task_id:
             stored["agent_statuses"] = task.get("agent_statuses", {})
             stored["agent_cycle_complete"] = task.get("agent_cycle_complete", False)
+            if "opencode_repair_dispatch" in task:
+                stored["opencode_repair_dispatch"] = task["opencode_repair_dispatch"]
             stored["agent_activity_updated_at"] = iso_utc(utc_now())
             break
     save_tasks(tasks)
