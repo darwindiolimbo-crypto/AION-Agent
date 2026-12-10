@@ -1,16 +1,18 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "timezone": "Asia/Manila",
   "episodes_per_day": 2,
   "slots": [
     {
       "slot": "episode_1",
+      "local_time": "09:00",
       "window": "morning",
       "task_id": 42,
       "sequence": 1
     },
     {
       "slot": "episode_2",
+      "local_time": "18:00",
       "window": "evening",
       "task_id": 42,
       "sequence": 2
@@ -18,6 +20,7 @@
   ],
   "date_key": "Asia/Manila calendar date",
   "idempotency_key": "YYYY-MM-DD/episode_1 or episode_2",
+  "task_materialization": "Create one isolated episode task per date/slot from Task #42; unique task ID and episode_id; duplicate invocation must reuse existing task.",
   "missed_slot_policy": "Do not silently mark missed episodes complete. Record the missed slot and recover without creating duplicate episode IDs.",
-  "parallelism": "Episodes may share independent planning/review agents, but each episode has isolated assets, state, hashes and release evidence."
+  "parallelism": "Episodes have isolated assets, state, hashes and release evidence. Shared specialists may be reused only through explicit episode-scoped handoffs."
 }
