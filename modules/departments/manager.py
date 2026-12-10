@@ -50,7 +50,8 @@ DEPARTMENTS = {
             "gemini_monitor": "Gemini Production Monitor",
             "aion_developer_repair": "AION Developer and Repair Specialist",
             "youtube_account_manager": "YouTube Account Manager",
-            "youtube_publisher": "YouTube Publisher"
+            "youtube_publisher": "YouTube Publisher",
+            "youtube_copyright_guardian": "YouTube Copyright Guardian"
         }
     },
     "youtube": {
