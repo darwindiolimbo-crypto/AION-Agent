@@ -85,7 +85,7 @@
       "task": "Propose next episode/series ideas and improve opening hooks, story pacing, retention and repeat-viewing opportunities using actual performance evidence when available.",
       "queue_task_id": 34,
       "enabled": false,
-      "paused_reason": "Paused by owner scope directive 2026-12-03; only weekly Top 10 music lyric-video work is active."
+      "paused_reason": "Paused by owner scope directive 2026-12-11; Roblox story-game production is the only active content department."
     },
     {
       "id": "marketing_analyst",
@@ -94,7 +94,7 @@
       "task": "Analyze current metrics, traffic sources, progress toward target pace, strongest/weakest content and measurement limitations.",
       "queue_task_id": 34,
       "enabled": false,
-      "paused_reason": "Paused by owner scope directive 2026-12-03; only weekly Top 10 music lyric-video work is active."
+      "paused_reason": "Paused by owner scope directive 2026-12-11; Roblox story-game production is the only active content department."
     },
     {
       "id": "audience_growth_agent",
@@ -103,7 +103,7 @@
       "task": "Rank three organic, platform-safe growth actions with audience, owner, KPI, deadline and test method; drafts only.",
       "queue_task_id": 34,
       "enabled": false,
-      "paused_reason": "Paused by owner scope directive 2026-12-03; only weekly Top 10 music lyric-video work is active."
+      "paused_reason": "Paused by owner scope directive 2026-12-11; Roblox story-game production is the only active content department."
     },
     {
       "id": "community_manager",
@@ -112,7 +112,7 @@
       "task": "Prepare respectful child-safe community/feedback response drafts and engagement recommendations; no public posting.",
       "queue_task_id": 34,
       "enabled": false,
-      "paused_reason": "Paused by owner scope directive 2026-12-03; only weekly Top 10 music lyric-video work is active."
+      "paused_reason": "Paused by owner scope directive 2026-12-11; Roblox story-game production is the only active content department."
     },
     {
       "id": "youtube_analyst",
@@ -121,7 +121,7 @@
       "task": "Report verified baseline and daily/weekly metrics, trends, retention and traffic-source findings; label unavailable metrics.",
       "queue_task_id": 34,
       "enabled": false,
-      "paused_reason": "Paused by owner scope directive 2026-12-03; only weekly Top 10 music lyric-video work is active."
+      "paused_reason": "Paused by owner scope directive 2026-12-11; Roblox story-game production is the only active content department."
     },
     {
       "id": "youtube_publisher",
@@ -139,7 +139,7 @@
       "deliverable": "Source-verified prospect pool, 3 approval-ready emails, up to 3 Studio collaboration handoffs, and funnel/status counts",
       "queue_task_id": 34,
       "enabled": false,
-      "paused_reason": "Paused by owner scope directive 2026-12-03; only weekly Top 10 music lyric-video work is active."
+      "paused_reason": "Paused by owner scope directive 2026-12-11; Roblox story-game production is the only active content department."
     },
     {
       "id": "aion_schedule_monitor",
