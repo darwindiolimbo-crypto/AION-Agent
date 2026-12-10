@@ -147,7 +147,7 @@ class TaskStatus(BaseModel):
 
 class ChatRequest(BaseModel):
     message: str = Field(min_length=1, max_length=12000)
-    provider: str = Field(default="gemini", pattern="^gemini$")
+    provider: str = Field(default="auto", pattern="^(auto|openai|gemini)$")
 
 
 class MemoryCreate(BaseModel):
@@ -215,7 +215,7 @@ def api_status(_: str = Depends(require_auth)):
     for task in tasks:
         key = str(task.get("status", "unknown"))
         counts[key] = counts.get(key, 0) + 1
-    providers = {"gemini": brain.provider_status().get("gemini", {})}
+    providers = brain.provider_status()
     local_enabled = local_worker_enabled()
     worker_excluded = {"5", "34"}
     eligible_pending = [
@@ -413,7 +413,7 @@ def api_tasks(_: str = Depends(require_auth)):
 
 @app.post("/api/tasks/{task_id}/run", status_code=202)
 def run_targeted_task(task_id: int, _: str = Depends(require_auth)):
-    """Preflight Gemini and dispatch exactly one pending task, preserving its ID filter."""
+    """Preflight the configured AI provider and dispatch one pending task by ID."""
     global WORKER_THREAD
     if task_id <= 0:
         raise HTTPException(400, "Task ID must be a positive integer.")
@@ -422,8 +422,8 @@ def run_targeted_task(task_id: int, _: str = Depends(require_auth)):
     brain.load_local_env()
     if not local_worker_enabled():
         raise HTTPException(409, "Local worker is disabled; enable it in config.json before targeted dispatch.")
-    if not brain.configured("gemini"):
-        raise HTTPException(503, "Gemini is not configured; targeted dispatch was not started.")
+    if not any(brain.configured(name) for name in ("openai", "gemini")):
+        raise HTTPException(503, "No reasoning provider is configured; targeted dispatch was not started.")
     with LOCK:
         tasks = tasks_snapshot()
         task = next((item for item in tasks if str(item.get("id")) == str(task_id)), None)
@@ -446,16 +446,16 @@ def run_targeted_task(task_id: int, _: str = Depends(require_auth)):
         if not claimed:
             return {"started": False, "reason": "worker_already_running", "worker": worker_snapshot()}
         try:
-            # This is a real minimal Gemini request, not a key-presence check.
+            # Make a real provider request; auto prefers OpenAI and falls back to Gemini.
             receipt = brain.ask_with_metadata(
-                "Reply with exactly AION_GEMINI_PREFLIGHT_OK and no other text.",
-                provider="gemini", history=[],
-                system_prompt="AION provider connectivity preflight. Do not perform task work. Reply exactly AION_GEMINI_PREFLIGHT_OK.",
+                "Reply with exactly AION_PROVIDER_PREFLIGHT_OK and no other text.",
+                provider="auto", history=[],
+                system_prompt="AION provider connectivity preflight. Do not perform task work. Reply exactly AION_PROVIDER_PREFLIGHT_OK.",
             )
             response_text = str(receipt.get("text", "")).strip()
-            if receipt.get("provider") != "gemini" or response_text != "AION_GEMINI_PREFLIGHT_OK":
-                raise RuntimeError("Gemini preflight did not return the exact expected response.")
-            task["gemini_preflight"] = {
+            if receipt.get("provider") not in {"openai", "gemini"} or response_text != "AION_PROVIDER_PREFLIGHT_OK":
+                raise RuntimeError("AI provider preflight did not return the exact expected response.")
+            task["provider_preflight"] = {
                 "status": "successful",
                 "provider": receipt.get("provider"),
                 "model": receipt.get("model"),
@@ -467,8 +467,8 @@ def run_targeted_task(task_id: int, _: str = Depends(require_auth)):
             task["dispatch_source"] = "authenticated_workplace_targeted_api"
             write_json(TASK_FILE, tasks)
         except Exception as error:
-            finish_worker(os.getpid(), "error", now(), error=f"Gemini preflight failed: {type(error).__name__}: {str(error)[:500]}")
-            raise HTTPException(502, f"Gemini live preflight failed; Task #{task_id} was not dispatched: {type(error).__name__}: {str(error)[:300]}") from error
+            finish_worker(os.getpid(), "error", now(), error=f"AI provider preflight failed: {type(error).__name__}: {str(error)[:500]}")
+            raise HTTPException(502, f"Live AI provider preflight failed; Task #{task_id} was not dispatched: {type(error).__name__}: {str(error)[:300]}") from error
         try:
             thread = threading.Thread(
                 target=run_worker_batch,
@@ -485,7 +485,7 @@ def run_targeted_task(task_id: int, _: str = Depends(require_auth)):
         "started": True,
         "task_id": task_id,
         "task_filter": [task_id],
-        "gemini_preflight": task["gemini_preflight"],
+        "provider_preflight": task["provider_preflight"],
         "worker": worker_snapshot(),
     }
 
@@ -653,7 +653,7 @@ def decide_approval(
 
 @app.post("/api/chat")
 def api_chat(payload: ChatRequest, _: str = Depends(require_auth)):
-    provider = "gemini"
+    provider = payload.provider
     history = memory_load(12)
     memory_save("user", payload.message, provider)
     try:
