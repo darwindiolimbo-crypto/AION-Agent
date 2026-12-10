@@ -138,6 +138,7 @@ Return the required structured repair report. Do not claim tests or runtime veri
         "CI": "true",
         "GOOGLE_GENERATIVE_AI_API_KEY": api_key,
         "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "PYTHONPYCACHEPREFIX": "/tmp/aion-opencode-pycache",
     }
     command = [
         "opencode", "run", "--standalone", "--agent", "aion-repair",
@@ -182,7 +183,7 @@ Return the required structured repair report. Do not claim tests or runtime veri
         return fail("OpenCode changed files outside the source allowlist; no files will be staged: " + ", ".join(forbidden[:30]))
     receipt["changed_paths"] = changed
     receipt["run_status"] = "completed_with_source_changes" if changed else "completed_no_source_changes"
-    report_path.write_text(json.dumps(receipt, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    report_path.write_text(json.dumps(receipt, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"OpenCode repair finished for task #{task_id}.")
     print(f"Changed source files: {len(changed)}")
     for path in changed:
