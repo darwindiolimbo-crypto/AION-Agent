@@ -760,7 +760,7 @@
   "previous_last_attempt_at": "2026-12-01T18:49:01Z",
   "started_at": "2026-12-04T12:27:28.565961Z",
   "processed_at": "2026-12-04T12:32:00.406147Z",
-  "production_status": "SUPERSEDED_BY_OWNER",
+  "production_status": "BLOCKED_DEVICE_EXECUTION",
   "production_complete": false,
   "response_cycle_complete": true,
   "agent_status_semantics": "RESPONDED means text response persisted only; it is not a production deliverable, asset verification, approval or upload.",
@@ -1013,5 +1013,5 @@
   "last_error": "DEVICE_EXECUTION_REQUIRED: cloud reports are not production; continue on the Android Termux runtime using committed MP3 paths. No rights-holder pre-upload gate applies.",
   "superseded_by": 42,
   "superseded_at": "2026-12-11T00:00:00Z",
-  "superseded_reason": "Owner replaced the Top 10 music lyric-video program with two daily funny/mischievous Roblox story-game episodes. All original task history, reports, assets, manifests and upload receipts are retained."
+  "superseded_reason": "Owner replaced Top 10 music lyric videos with Roblox story-game episodes. Original description, agent history, reports and music assets are retained as historical records."
 }
