@@ -54,8 +54,8 @@
     {
       "id": "youtube_account_manager",
       "title": "Account Manager / Lead",
-      "schedule": "After each owner-authorized Roblox episode upload",
-      "task": "Verify KoalaTV channel identity, episode metadata, upload eligibility, exact video read-back and public visibility for approved Roblox story-game episodes.",
+      "schedule": "Per episode: verify channel/metadata before release and perform YouTube API read-back after upload",
+      "task": "Verify KoalaTV channel identity and episode metadata before release; after upload verify actual processing, video ID, visibility and playback using YouTube API read-back. Never invent receipts or change account settings without owner approval.",
       "deliverable": "Per-episode YouTube channel, upload processing, visibility and playback read-back evidence",
       "queue_task_id": 42,
       "enabled": true
@@ -126,7 +126,7 @@
     {
       "id": "youtube_publisher",
       "title": "Publisher",
-      "schedule": "After each complete, owner-authorized Roblox episode passes final review",
+      "schedule": "Per episode release stage, only after final QA and exact owner authorization",
       "task": "Upload only complete, owner-authorized Roblox story-game episodes; preserve genuine YouTube API receipts and verify video ID, visibility and playback. Never upload tests or placeholders.",
       "queue_task_id": 42,
       "enabled": true
@@ -161,7 +161,7 @@
     {
       "id": "aion_developer_repair",
       "title": "AION Developer Repair",
-      "schedule": "On Roblox episode production blocker",
+      "schedule": "Each episode cycle: verify production tooling readiness; investigate and repair only when a technical blocker exists",
       "queue_task_id": 42,
       "enabled": true,
       "task": "Repair code/workflows that block the Roblox story-game production pipeline; preserve main-only workflow and all existing data."
@@ -169,8 +169,8 @@
     {
       "id": "youtube_copyright_guardian",
       "title": "YouTube Copyright Guardian",
-      "schedule": "After each Roblox episode upload; read-only post-upload monitoring",
-      "task": "Read-only monitor actual YouTube upload processing, API-visible restrictions and owner-provided Studio copyright notices after upload; write evidence-based alerts and owner-action plans. Never create a pre-upload rights gate or change YouTube state.",
+      "schedule": "After each episode upload; read-only post-upload monitoring",
+      "task": "Inspect only already-uploaded episodes and actual YouTube API/owner Studio evidence; write read-only alerts and owner-action plans. Do not create pre-upload rights gates, predict claims, or change YouTube state.",
       "deliverable": "reports/copyright_guardian_latest.json, dated Markdown report and copyright_fix_plan.json",
       "queue_task_id": 42,
       "enabled": true,
