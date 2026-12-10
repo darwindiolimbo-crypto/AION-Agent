@@ -1,6 +1,6 @@
 #!/data/data/com.termux/files/usr/bin/bash
-# KoalaTV Android production runner: Gemini transcription + Gemini Apps artwork + local FFmpeg.
-# Run from ~/AI-Agent on the Android phone. GitHub Actions cannot access Android storage/UI.
+# KoalaTV Android production runner: Gemini-aligned lyrics, Gemini Apps artwork, local FFmpeg.
+# Gemini lyrics can be generated with the GitHub Actions secret; full-track rendering stays on Termux.
 
 set -Eeuo pipefail
 
@@ -47,40 +47,96 @@ if [ ! -d "$DOWNLOADS" ]; then
   exit 2
 fi
 
-echo "=== VERIFY GEMINI CREDENTIAL WITHOUT PRINTING IT ==="
-python3 - <<'PY'
+echo "=== VERIFY TEN SOURCE MP3S ON THIS PHONE ==="
+bash scripts/koalatv_termux_ffprobe_preflight.sh "$TERRITORY"
+
+echo "=== CHECK GEMINI LYRICS ==="
+GEMINI_AVAILABLE="$(python3 - <<'PY'
 import os
 from modules.brain.router import load_local_env
 load_local_env()
-if not (os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")):
-    raise SystemExit("GEMINI_KEY_MISSING: configure GEMINI_API_KEY in AION's local provider.env")
-print("GEMINI_LOCAL_CREDENTIAL: PRESENT")
+print("yes" if (os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")) else "no")
 PY
+)"
 
-echo "=== VERIFY THE TEN COMMITTED GLOBAL MP3S ON THIS PHONE ==="
-bash scripts/koalatv_termux_ffprobe_preflight.sh
-
-echo "=== GENERATE MISSING AUDIO-ALIGNED LYRICS WITH GEMINI ==="
-# --next selects the next ranked track without a verified Gemini audio package.
-# If quota is reached, the run stops safely; rerunning resumes at the next missing track.
-while true; do
-  RESULT="$(python3 scripts/aion_gemini_audio_lyrics.py --territory "$TERRITORY" --next 2>&1)" || {
-    printf '%s\\n' "$RESULT"
+if [ "$GEMINI_AVAILABLE" = "yes" ]; then
+  echo "Gemini credential available locally; generating any missing lyric packages."
+  while true; do
+    RESULT="$(python3 scripts/aion_gemini_audio_lyrics.py --territory "$TERRITORY" --next 2>&1)" || {
+      printf '%s\n' "$RESULT"
+      case "$RESULT" in
+        *HTTP*429*|*RESOURCE_EXHAUSTED*|*quota*|*rate*limit*)
+          echo "GEMINI_LYRICS_PAUSED: Gemini quota/rate limit was reached; retry after it resets."
+          ;;
+        *)
+          echo "GEMINI_LYRICS_FAILED: see the exact error above; this was not classified as a quota failure."
+          ;;
+      esac
+      exit 3
+    }
+    printf '%s\n' "$RESULT"
     case "$RESULT" in
-      *HTTP*429*|*RESOURCE_EXHAUSTED*|*quota*|*rate*limit*)
-        echo "GEMINI_LYRICS_PAUSED: Gemini quota/rate limit was reached; retry after it resets."
-        ;;
-      *)
-        echo "GEMINI_LYRICS_FAILED: see the exact error above; this was not classified as a quota failure."
-        ;;
+      *ALL_TRACKS_HAVE_GEMINI_LYRIC_PACKAGES*) break ;;
     esac
-    exit 3
-  }
-  printf '%s\n' "$RESULT"
-  case "$RESULT" in
-    *ALL_TRACKS_HAVE_GEMINI_LYRIC_PACKAGES*) break ;;
-  esac
-done
+  done
+else
+  echo "No local Gemini key. Checking whether GitHub has already generated all lyric packages."
+  python3 - "$TERRITORY" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+territory = sys.argv[1]
+root = Path.cwd().resolve()
+base = root / "production/music_lyric_videos"
+manifest = json.loads((base / "weekly_manifest.json").read_text(encoding="utf-8"))
+entries = [
+    e for e in manifest.get("entries", [])
+    if e.get("territory") == territory and int(e.get("rank", 0)) in range(1, 11)
+]
+by_rank = {int(e["rank"]): e for e in entries}
+if len(entries) != 10 or set(by_rank) != set(range(1, 11)):
+    raise SystemExit(f"GEMINI_LYRICS_NOT_READY: manifest does not contain {territory} ranks 1-10")
+
+def checked_file(value):
+    if not isinstance(value, str) or not value.strip():
+        return None
+    path = (root / value).resolve()
+    if root not in path.parents or not path.is_file() or path.stat().st_size == 0:
+        return None
+    return path
+
+missing = []
+for rank in range(1, 11):
+    entry = by_rank[rank]
+    alignment = entry.get("lyric_alignment") or {}
+    required = [
+        entry.get("lyrics_file"),
+        entry.get("lyrics_text_file"),
+        entry.get("srt_file"),
+        alignment.get("evidence_file"),
+    ]
+    files = [checked_file(value) for value in required]
+    if alignment.get("status") != "VERIFIED" or alignment.get("method") != "gemini_audio_alignment" or any(path is None for path in files):
+        missing.append(rank)
+        continue
+    try:
+        evidence = json.loads(files[3].read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        missing.append(rank)
+        continue
+    if evidence.get("audio_sha256") != entry.get("audio_sha256"):
+        missing.append(rank)
+
+if missing:
+    raise SystemExit(
+        "GEMINI_LYRICS_NOT_READY: missing or unverified lyric packages for ranks "
+        + ",".join(map(str, missing))
+        + f" ({territory}). Run the manual GitHub workflow 'KoalaTV Gemini Lyrics Prep' for this territory; no phone credential is required."
+    )
+print(f"GEMINI_LYRICS_READY: 10/10 {territory} packages verified; no local key needed.")
+PY
+fi
 
 echo "=== GEMINI APPS ARTWORK HANDOFF ==="
 echo "AION opens Gemini and copies one track-specific prompt."
