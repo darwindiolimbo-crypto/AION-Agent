@@ -79,8 +79,11 @@ if [ "$GEMINI_AVAILABLE" = "yes" ]; then
       *ALL_TRACKS_HAVE_GEMINI_LYRIC_PACKAGES*) break ;;
     esac
   done
+  echo "=== OWNER FULL-TRACK LYRIC REVIEW ==="
+  python3 scripts/koalatv_owner_lyric_review.py --territory "$TERRITORY" --interactive
 else
-  echo "No local Gemini key. Checking whether GitHub has already generated all lyric packages."
+  echo "No local Gemini key. GitHub-generated packages require owner listening review."
+  python3 scripts/koalatv_owner_lyric_review.py --territory "$TERRITORY" --interactive
   python3 - "$TERRITORY" <<'PY'
 import json
 import sys
