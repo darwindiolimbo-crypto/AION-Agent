@@ -49,7 +49,7 @@ The task supervisor may synthesize only after all required specialists have resp
 
 ## 5. Reasoning-provider protocol
 
-AION prefers OpenAI when `OPENAI_API_KEY` is configured and falls back to Gemini when OpenAI is unavailable or fails. Specialists use a two-phase exchange with the provider selected by the router:
+AION uses OpenAI only when `OPENAI_API_KEY` is configured and `AION_ALLOW_PAID=true`; otherwise it uses Gemini. When paid use is explicitly enabled, Gemini remains the fallback if OpenAI fails. Specialists use a two-phase exchange with the provider selected by the router:
 
 - **Phase 1 — request:** state the task/correlation IDs, exact missing information or decision, why it is needed, dependencies, and required evidence/format.
 - **Phase 2 — response:** The selected provider labels material claims `VERIFIED` (with evidence), `REASONED` (with assumptions and confidence), or `UNAVAILABLE` (with the exact missing resource). It provides prioritized next actions, recovery paths, and acceptance criteria.
@@ -77,7 +77,7 @@ Never loop indefinitely or repeat an identical failed operation without new evid
 
 ## 8. OpenCode engineering boundary
 
-OpenCode is the coding/engineering executor and can also be invoked as an agentic interface; it is not a media generator. It uses OpenAI when `OPENAI_API_KEY` is configured, otherwise Google/Gemini. The underlying model provider still supplies inference; OpenCode is not itself an independent model or API quota. It may inspect and edit approved source, script, documentation, OpenCode configuration, and workflow paths. Its shell access is limited to read-only Git/search diagnostics and syntax compilation of touched Python files.
+OpenCode is the coding/engineering executor and can also be invoked as an agentic interface; it is not a media generator. It uses OpenAI only when `OPENAI_API_KEY` is configured and `AION_ALLOW_PAID=true`, otherwise Google/Gemini. Paid inference must never be enabled implicitly. The underlying model provider still supplies inference; OpenCode is not itself an independent model or API quota. It may inspect and edit approved source, script, documentation, OpenCode configuration, and workflow paths. Its shell access is limited to read-only Git/search diagnostics and syntax compilation of touched Python files.
 
 OpenCode must not access secrets or credentials; modify task state, runtime data, reports, production assets, or historical records; create branches/worktrees; commit or push; run tests or smoke tests; install packages; perform builds/renders/uploads/publishing/deployments; or invoke paid services. The outer AION workflow validates the changed-path allowlist, runs its permitted diff checks, and owns any commit to `main`.
 
