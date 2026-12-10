@@ -337,10 +337,7 @@ def build_work_prompt(task_id):
         str(task.get("title", "")) + " " +
         str(task.get("department", ""))
     ).lower()
-    is_music_video_task = bot_id in {"music_chart_researcher", "music_rights_clearance", "lyric_video_producer", "lyrics_source_agent", "lyrics_audio_sync_agent", "lyrics_scrutiny_agent"} or any(
-        term in task_text for term in ("music", "lyric", "chart")
-    )
-    if any(term in task_text for term in ("koala", "episode", "youtube")) or is_music_video_task or bot_id == "youtube_copyright_guardian":
+    if any(term in task_text for term in ("koala", "episode", "youtube")) or bot_id == "youtube_copyright_guardian":
         try:
             koalatv_policy = KOALATV_POLICY_FILE.read_text(encoding="utf-8")
         except OSError as exc:
@@ -349,33 +346,7 @@ def build_work_prompt(task_id):
                 f"no KoalaTV work prompt was generated ({exc})."
             )
         memory_sources.append(("KOALATV_AUTONOMOUS_OPERATING_POLICY.md", koalatv_policy))
-        # Weekly music lyric-video tasks share the same canonical visual contract.
-        if is_music_video_task:
-            try:
-                music_visual_policy = (ROOT / "memory" / "KOALATV_MUSIC_VIDEO_BACKGROUND_STANDARD.md").read_text(encoding="utf-8")
-            except OSError as exc:
-                return (
-                    "BLOCKED: canonical KoalaTV music-video visual standard is unavailable; "
-                    f"no music-video work prompt was generated ({exc})."
-                )
-            memory_sources.append(("KOALATV_MUSIC_VIDEO_BACKGROUND_STANDARD.md", music_visual_policy))
-            # Repeat the executable requirement in every specialist's assignment,
-            # including Gemini-facing prompts, so it cannot be lost in a long memory dump.
-            instructions += (
-                "MANDATORY GEMINI JPG HANDOFF: AION must run scripts/aion_gemini_jpg_handoff.py to prepare each title/theme-specific prompt, open free Gemini Apps, watch Android Downloads, automatically import and validate the saved image, normalize it to JPG, write track-bound SHA-256 evidence and update the matching manifest entry. The owner only generates and saves each image in Gemini; never ask for per-track registration commands. FFmpeg in Android Termux uses the verified JPG as the full-duration still background and renders the complete video. No Gemini image API, paid image model, alternate provider, stock art or procedural substitute. If Gemini Apps free quota is unavailable, mark BLOCKED_GEMINI_APPS_QUOTA. No verified Gemini JPG means no visual success; no MP4 means no video success."
-            )
 
-        if bot_id == "music_video_editor":
-            instructions += " POST-RENDER HUMAN REVIEW + OWNER RELEASE GATE: render and pass technical QA first; then require the channel owner to listen to the final encoded MP4 at opening/middle/ending using python3 scripts/koalatv_owner_release_gate.py --action listen --territory global --rank N --video <rendered-mp4-path>. This records the final MP4 SHA-256 and source MP3 SHA-256. Four independent reviewers must approve the exact video/audio/LRC/SRT/JPG/thumbnail/metadata hashes. Only after those reviews and the human listening review may the owner run --action authorize; it requires typing a confirmation phrase containing the exact video hash. Never set release_authorized or fabricate human/reviewer approvals. Authorization does not upload; Publisher separately verifies and records real YouTube receipts.\n"
-        music_reviewer_specs = {
-            "seo_specialist": "Review the exact final KoalaTV lyric-video package: full MP4 playback, title/description/tags, thumbnail, chart rank/source, lyric readability and truthful metadata. Do not approve if the actual MP4 or metadata package is inaccessible. Return a machine-readable approval object with status, reviewer_id, approver_role=seo_specialist, independent=true, reviewed_at, notes and SHA-256 values for video, audio, lyrics_lrc, lyrics_srt, background_jpg, thumbnail and metadata.",
-            "story_editor": "Review the COMPLETE encoded MP4 from beginning to ending, not a prompt or storyboard. Check full-track coverage, lyric words/timing against the actual vocals, subtitle readability, missed/duplicated lines, opening/middle/ending and final frame. If you cannot access and inspect the actual MP4/audio, return blocked, never pass. Return a machine-readable approval object with status, reviewer_id, approver_role=story_editor, independent=true, reviewed_at, notes and SHA-256 values for video, audio, lyrics_lrc, lyrics_srt, background_jpg, thumbnail and metadata.",
-            "audience_growth_agent": "Independently review the exact final MP4, thumbnail and metadata for audience fit, clear song identity, truthful packaging, readability and discoverability. This is release-package review only; do not claim expected views or guarantee growth. If actual assets are inaccessible, return blocked. Return a machine-readable approval object with status, reviewer_id, approver_role=audience_growth_agent, independent=true, reviewed_at, notes and SHA-256 values for video, audio, lyrics_lrc, lyrics_srt, background_jpg, thumbnail and metadata.",
-            "child_safety_reviewer": "Inspect the COMPLETE final MP4 and exact JPG/thumbnail/metadata for harmful imagery, unsafe or hateful content, explicit language/sexual content, dangerous challenges, privacy violations and platform suitability. This is a music-video safety review, not children's-animation review. If actual assets are inaccessible, return blocked. Return a machine-readable approval object with status, reviewer_id, approver_role=child_safety_reviewer, independent=true, reviewed_at, notes and SHA-256 values for video, audio, lyrics_lrc, lyrics_srt, background_jpg, thumbnail and metadata."
-        }
-        if bot_id in music_reviewer_specs:
-            instructions += " WEEKLY MUSIC INDEPENDENT REVIEW REQUIREMENT: " + music_reviewer_specs[bot_id] + " Persist the review in the release queue only after inspecting the exact assets; never reuse another reviewer's decision or invent a reviewer identity."
- 
     memory_manifest = "\\n".join(
         f"- {name}: SHA256 {hashlib.sha256(content.encode('utf-8')).hexdigest()}"
         for name, content in memory_sources
