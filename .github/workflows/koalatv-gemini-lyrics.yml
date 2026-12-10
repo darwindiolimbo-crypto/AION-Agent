@@ -20,6 +20,7 @@ concurrency:
 
 jobs:
   source-lyric-alignment:
+    if: false # Retired music lyric-video workflow; preserved for historical reference.
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
