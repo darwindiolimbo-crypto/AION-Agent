@@ -1,4 +1,4 @@
-name: KoalaTV Gemini Source-Lyric Alignment (Unverified)
+name: KoalaTV Gemini Audio Transcription (Unverified)
 
 on:
   workflow_dispatch:
@@ -47,10 +47,10 @@ jobs:
         run: |
           set -euo pipefail
           for rank in $(seq 1 10); do
-            python scripts/aion_gemini_audio_lyrics.py --territory "$TERRITORY" --next
+            python scripts/aion_gemini_audio_transcribe.py --territory "$TERRITORY" --next
           done
 
-      - name: Verify ten source-bound UNVERIFIED packages
+      - name: Verify ten audio-bound UNVERIFIED transcription packages
         run: |
           python - <<'PY'
           import hashlib, json, os
@@ -65,23 +65,36 @@ jobs:
           for entry in entries:
               rank = int(entry["rank"])
               alignment = entry.get("lyric_alignment") or {}
-              if alignment.get("status") != "UNVERIFIED" or alignment.get("method") != "gemini_source_lyric_audio_alignment":
-                  raise SystemExit(f"Rank {rank}: alignment is not held UNVERIFIED.")
-              for field in ("lyrics_text_file", "lyrics_source_file", "lyrics_file", "srt_file"):
+              if alignment.get("status") != "UNVERIFIED" or alignment.get("method") != "gemini_audio_transcription_alignment":
+                  raise SystemExit(f"Rank {rank}: Gemini transcription is not held UNVERIFIED.")
+              fields = ("aligned_lyrics_text_file", "lyrics_file", "srt_file")
+              paths = {}
+              for field in fields:
                   value = entry.get(field)
                   if not value or not (root / value).is_file():
                       raise SystemExit(f"Rank {rank}: missing {field}.")
-              evidence = json.loads((root / alignment["evidence_file"]).read_text(encoding="utf-8"))
-              audio_hash = hashlib.sha256((root / entry["audio_file"]).read_bytes()).hexdigest()
-              source_hash = hashlib.sha256((root / entry["lyrics_text_file"]).read_bytes()).hexdigest()
-              provenance = json.loads((root / entry["lyrics_source_file"]).read_text(encoding="utf-8"))
-              if evidence.get("status") != "UNVERIFIED":
-                  raise SystemExit(f"Rank {rank}: Gemini must not self-approve alignment.")
-              if evidence.get("audio_sha256") != audio_hash or evidence.get("source_lyrics_sha256") != source_hash:
-                  raise SystemExit(f"Rank {rank}: source/audio hash mismatch.")
-              if provenance.get("audio_sha256") != audio_hash or provenance.get("lyrics_sha256") != source_hash:
-                  raise SystemExit(f"Rank {rank}: lyrics provenance hash mismatch.")
-          print(f"10 UNVERIFIED source-lyric timing packages verified for {territory}.")
+                  paths[field] = root / value
+              evidence_path = root / alignment["evidence_file"]
+              if not evidence_path.is_file():
+                  raise SystemExit(f"Rank {rank}: missing alignment evidence.")
+              evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
+              audio_path = root / entry["audio_file"]
+              if not audio_path.is_file():
+                  raise SystemExit(f"Rank {rank}: source MP3 missing from repository.")
+              hashes = {
+                  "audio_sha256": hashlib.sha256(audio_path.read_bytes()).hexdigest(),
+                  "aligned_lyrics_sha256": hashlib.sha256(paths["aligned_lyrics_text_file"].read_bytes()).hexdigest(),
+                  "lyrics_sha256": hashlib.sha256(paths["lyrics_file"].read_bytes()).hexdigest(),
+                  "srt_sha256": hashlib.sha256(paths["srt_file"].read_bytes()).hexdigest(),
+              }
+              for key, value in hashes.items():
+                  if evidence.get(key) != value:
+                      raise SystemExit(f"Rank {rank}: evidence {key} mismatch.")
+              if evidence.get("status") != "UNVERIFIED" or not evidence.get("request_receipts"):
+                  raise SystemExit(f"Rank {rank}: missing Gemini receipt or UNVERIFIED state.")
+              if alignment.get("audio_sha256") != hashes["audio_sha256"] or alignment.get("lyrics_sha256") != hashes["lyrics_sha256"] or alignment.get("srt_sha256") != hashes["srt_sha256"]:
+                  raise SystemExit(f"Rank {rank}: manifest/evidence hash mismatch.")
+          print(f"10 UNVERIFIED audio-bound Gemini transcription packages verified for {territory}.")
           PY
 
       - name: Upload alignment evidence
