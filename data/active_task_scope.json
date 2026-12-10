@@ -18,6 +18,7 @@
     "Use Gemini as AION's only reasoning provider; do not silently switch providers or enable paid billing.",
     "Preserve prior music tasks, manifests, assets, upload receipts, reports and historical records. Do not delete them.",
     "Publisher uploads only complete owner-authorized episodes and records genuine YouTube API receipts and visibility read-back.",
-    "Keep task dispatch, episode IDs, evidence, handoffs and memory synchronized."
+    "Keep task dispatch, episode IDs, evidence, handoffs and memory synchronized.",
+    "YouTube performs copyright detection and enforcement on submitted episodes; do not add independent pre-upload rights-clearance gates or predict Content ID outcomes."
   ]
 }
