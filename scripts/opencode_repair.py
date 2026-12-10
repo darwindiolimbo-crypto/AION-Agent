@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORT_DIR = ROOT / "reports" / "opencode"
-ALLOWED_PREFIXES = (".opencode/", "modules/", "scripts/", "docs/")
+ALLOWED_PREFIXES = (".opencode/", "modules/", "scripts/", "docs/", "reports/opencode/")
 ALLOWED_ROOT_SUFFIXES = (".py",)
 ALLOWED_ROOT_FILES = {"opencode.json"}
 
