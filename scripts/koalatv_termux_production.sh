@@ -62,7 +62,7 @@ PY
 if [ "$GEMINI_AVAILABLE" = "yes" ]; then
   echo "Gemini credential available locally; generating any missing lyric packages."
   while true; do
-    RESULT="$(python3 scripts/aion_gemini_audio_lyrics.py --territory "$TERRITORY" --next 2>&1)" || {
+    RESULT="$(python3 scripts/aion_gemini_audio_transcribe.py --territory "$TERRITORY" --next 2>&1)" || {
       printf '%s\n' "$RESULT"
       case "$RESULT" in
         *HTTP*429*|*RESOURCE_EXHAUSTED*|*quota*|*rate*limit*)
@@ -112,12 +112,12 @@ for rank in range(1, 11):
     alignment = entry.get("lyric_alignment") or {}
     required = [
         entry.get("lyrics_file"),
-        entry.get("lyrics_text_file"),
+        entry.get("aligned_lyrics_text_file"),
         entry.get("srt_file"),
         alignment.get("evidence_file"),
     ]
     files = [checked_file(value) for value in required]
-    if alignment.get("status") != "VERIFIED" or alignment.get("method") != "gemini_source_lyric_audio_alignment" or any(path is None for path in files):
+    if alignment.get("status") != "VERIFIED" or alignment.get("method") != "gemini_audio_transcription_alignment" or any(path is None for path in files):
         missing.append(rank)
         continue
     try:
