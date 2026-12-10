@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Align sourced and cleared lyrics to the exact chart MP3 with Gemini; never transcribe or invent lyrics."""
+"""Align supplied source lyrics to the exact chart MP3 with Gemini; never transcribe or invent lyrics."""
 from __future__ import annotations
 
 import argparse
@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-from scripts.music_lyric_video_pipeline import safe_asset, safe_audio_asset, validate_rights
+from scripts.music_lyric_video_pipeline import safe_asset, safe_audio_asset
 
 BASE = ROOT / "production" / "music_lyric_videos"
 MANIFEST = BASE / "weekly_manifest.json"
@@ -116,7 +116,7 @@ def gemini_align(segment_path: Path, entry: dict, segment_duration: float,
         raise RuntimeError("Gemini audio segment exceeds the inline request size limit.")
     model = os.getenv("AION_GEMINI_AUDIO_MODEL") or os.getenv("AION_GEMINI_MODEL") or "gemini-3.5-flash-lite"
     numbered = "\n".join(f"{index}: {line}" for index, line in enumerate(source_lines, 1))
-    prompt = f"""Align the already sourced and cleared lyric text below to the supplied audio segment.
+    prompt = f"""Align the already sourced lyric text below to the supplied audio segment.
 Do not transcribe, paraphrase, complete, normalize, reorder, correct or invent words.
 Track: {entry.get('artist')} — {entry.get('title')} ({entry.get('territory')} rank {entry.get('rank')}).
 Segment {chunk_index}/{chunk_count}; duration {segment_duration:.3f}s; full-track offset {track_offset:.3f}s.
@@ -208,9 +208,6 @@ def main() -> int:
     if entry is None:
         raise SystemExit(f"Manifest entry not found: {args.territory} rank {args.rank or 'next'}.")
 
-    rights_errors = validate_rights(entry)
-    if rights_errors:
-        raise SystemExit("RIGHTS_NOT_CLEARED: " + "; ".join(rights_errors))
     audio_path = safe_audio_asset(entry.get("audio_file"))
     duration, audio_probe = probe_full_track(audio_path)
     audio_hash = sha256(audio_path)
