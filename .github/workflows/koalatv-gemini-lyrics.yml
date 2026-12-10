@@ -37,7 +37,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
-          python -m pip install --upgrade pip
+          python -m pip install --upgrade pip pillow
 
       - name: Confirm Gemini secret exists without printing it
         run: |
