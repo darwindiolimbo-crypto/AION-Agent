@@ -16,11 +16,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REPORT_DIR = ROOT / "reports" / "opencode"
 ALLOWED_PREFIXES = (
-    ".opencode/", ".github/workflows/", "modules/", "scripts/", "docs/",
+    ".opencode/", ".github/workflows/", "modules/", "scripts/", "docs/", "web/",
     "reports/opencode/",
 )
 PROTECTED_PREFIXES = (
-    "data/", "reports/", "production/", "assets/", "memory/",
+    "data/", "reports/", "production/", "assets/", "memory/", "projects/",
 )
 PROTECTED_NAMES = (".env", "provider.env", "auth.json")
 
@@ -62,7 +62,7 @@ def allowed(path: str) -> bool:
         return False
     return normalized.startswith(ALLOWED_PREFIXES) or (
         "/" not in normalized and normalized.endswith(".py")
-    ) or normalized == "opencode.json"
+    ) or normalized in {"opencode.json", "config.json", "requirements-web.txt"}
 
 
 def main() -> int:
