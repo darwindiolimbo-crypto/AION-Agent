@@ -135,7 +135,7 @@ def _write_health(provider, receipt):
 
 
 def provider_status():
-    """Return configured state plus last real request receipt for each provider."""
+    """Return configured state and distinguish a recent receipt from stale history."""
     try:
         data = json.loads(HEALTH_FILE.read_text(encoding="utf-8"))
         if not isinstance(data, dict):
@@ -143,16 +143,31 @@ def provider_status():
     except (OSError, json.JSONDecodeError):
         data = {}
     result = {}
+    now = datetime.now(timezone.utc)
     for name in CONFIG:
         last = data.get(name, {})
+        success_at = last.get("last_success_at")
+        age_seconds = None
+        stale = True
+        if success_at:
+            try:
+                parsed = datetime.fromisoformat(str(success_at).replace("Z", "+00:00"))
+                if parsed.tzinfo is None:
+                    parsed = parsed.replace(tzinfo=timezone.utc)
+                age_seconds = max(0, int((now - parsed.astimezone(timezone.utc)).total_seconds()))
+                stale = age_seconds > 6 * 60 * 60
+            except (TypeError, ValueError, OverflowError):
+                stale = True
         result[name] = {
             "configured": configured(name),
             "key_present": bool(os.getenv(CONFIG[name]["key"])),
             "enabled": provider_allowed(name),
             "model": _model(name),
             "last_request_at": last.get("last_request_at"),
-            "last_success_at": last.get("last_success_at"),
+            "last_success_at": success_at,
             "last_status": last.get("status", "not_called"),
+            "health_stale": stale,
+            "last_success_age_seconds": age_seconds,
             "last_error": last.get("error"),
             "latency_ms": last.get("latency_ms"),
             "request_id": last.get("request_id"),
