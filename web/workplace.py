@@ -22,7 +22,7 @@ from pydantic import BaseModel, Field
 from modules.brain import router as brain
 from modules.brain.memory import (load as memory_load, save as memory_save, remember as memory_remember, recall as memory_recall, context_for as memory_context)
 from modules.departments.manager import DEPARTMENTS
-from modules.tasking.assurance import task_in_active_scope
+from modules.tasking.assurance import task_in_active_scope, task_is_dispatchable
 
 ROOT = Path(__file__).resolve().parents[1]
 TASK_FILE = ROOT / "data" / "tasks.json"
@@ -342,13 +342,13 @@ def start_worker(_: str = Depends(require_auth)):
     if not brain.configured("gemini"):
         raise HTTPException(
             503,
-            "Gemini is not configured. Workplace reloaded provider.env but GEMINI_API_KEY is still unavailable.",
+            "Gemini is required by the active Roblox production policy. Workplace reloaded provider.env but GEMINI_API_KEY is unavailable.",
         )
     tasks = tasks_snapshot()
     active_scope = read_json(ROOT / "data" / "active_task_scope.json", {})
     eligible = [
         task for task in tasks
-        if task.get("status") == "pending"
+        if task_is_dispatchable(task)
         and str(task.get("id", "")) not in {"5", "34"}
         and task_in_active_scope(task, active_scope)
     ]
@@ -430,8 +430,8 @@ def run_targeted_task(task_id: int, _: str = Depends(require_auth)):
     brain.load_local_env()
     if not local_worker_enabled():
         raise HTTPException(409, "Local worker is disabled; enable it in config.json before targeted dispatch.")
-    if not any(brain.configured(name) for name in ("openai", "gemini")):
-        raise HTTPException(503, "No reasoning provider is configured; targeted dispatch was not started.")
+    if not brain.configured("gemini"):
+        raise HTTPException(503, "Gemini is required by the active Roblox production policy; targeted dispatch was not started.")
     with LOCK:
         tasks = tasks_snapshot()
         task = next((item for item in tasks if str(item.get("id")) == str(task_id)), None)
@@ -443,8 +443,8 @@ def run_targeted_task(task_id: int, _: str = Depends(require_auth)):
                 409,
                 f"Task #{task_id} is outside the active owner scope; strict focus permits only explicitly allowed task IDs.",
             )
-        if task.get("status") != "pending":
-            raise HTTPException(409, f"Task #{task_id} must be pending; current status is {task.get('status')}.")
+        if not task_is_dispatchable(task):
+            raise HTTPException(409, f"Task #{task_id} is not currently dispatchable; current status is {task.get('status')} and its retry gate may not have opened.")
         from modules.tasking.policy import dependencies_ready
         if not dependencies_ready(task, tasks):
             raise HTTPException(409, f"Task #{task_id} has unfinished dependencies.")
@@ -457,11 +457,11 @@ def run_targeted_task(task_id: int, _: str = Depends(require_auth)):
             # Make a real provider request; auto prefers OpenAI and falls back to Gemini.
             receipt = brain.ask_with_metadata(
                 "Reply with exactly AION_PROVIDER_PREFLIGHT_OK and no other text.",
-                provider="auto", history=[],
+                provider="gemini", history=[],
                 system_prompt="AION provider connectivity preflight. Do not perform task work. Reply exactly AION_PROVIDER_PREFLIGHT_OK.",
             )
             response_text = str(receipt.get("text", "")).strip()
-            if receipt.get("provider") not in {"openai", "gemini"} or response_text != "AION_PROVIDER_PREFLIGHT_OK":
+            if receipt.get("provider") != "gemini" or response_text != "AION_PROVIDER_PREFLIGHT_OK":
                 raise RuntimeError("AI provider preflight did not return the exact expected response.")
             task["provider_preflight"] = {
                 "status": "successful",
@@ -550,23 +550,29 @@ def api_pixel_studio(_: str = Depends(require_auth)):
     tasks = tasks_snapshot()
     parent = next((item for item in tasks if str(item.get("id")) == "42"), None)
     episode = next((item for item in tasks if str(item.get("id")) == "202612112"), None)
-    activity = agent_activity_snapshot(tasks)
-    worker_ids = {
+    worker_ids = (
         "pixel_art_director", "pixel_character_artist",
         "pixel_background_artist", "sprite_animator",
         "pixel_scene_compositor",
-    }
-    latest = {item.get("agent_id"): item for item in activity["agents"]}
+    )
+    # Prefer episode-scoped state. Never borrow an agent's latest status from an
+    # unrelated task; that made idle workers appear active in the pixel studio.
+    selected_task = episode or parent
+    selected_statuses = (selected_task or {}).get("agent_statuses") or {}
+    assigned = set((selected_task or {}).get("assigned_agents") or [])
     agents = []
-    for agent_id in sorted(worker_ids):
-        state = latest.get(agent_id, {})
+    for agent_id in worker_ids:
+        state = selected_statuses.get(agent_id, {})
+        status_value = state.get("status") if isinstance(state, dict) else None
+        if not status_value:
+            status_value = "assigned" if agent_id in assigned else "not_assigned"
         agents.append({
             "agent_id": agent_id,
-            "status": state.get("status", "idle"),
-            "task_id": state.get("task_id"),
-            "updated_at": state.get("updated_at"),
-            "error": state.get("error"),
-            "log_path": state.get("log_path"),
+            "status": status_value,
+            "task_id": (selected_task or {}).get("id"),
+            "updated_at": state.get("updated_at") if isinstance(state, dict) else None,
+            "error": state.get("error") if isinstance(state, dict) else None,
+            "log_path": state.get("log_path") if isinstance(state, dict) else None,
         })
     production_root = ROOT / "production"
     allowed_suffixes = {".png", ".gif", ".webp", ".jpg", ".jpeg", ".mp4", ".webm", ".json", ".aseprite"}
@@ -601,6 +607,7 @@ def api_pixel_studio(_: str = Depends(require_auth)):
     assets.sort(key=lambda item: item["path"])
     active = sum(1 for item in agents if item["status"] in {"in_progress", "running"})
     failed = sum(1 for item in agents if item["status"] == "failed")
+    completed = sum(1 for item in agents if item["status"] in {"responded", "successful", "passed"})
     return {
         "task": {
             "id": parent.get("id") if parent else 42,
@@ -608,11 +615,15 @@ def api_pixel_studio(_: str = Depends(require_auth)):
             "description": parent.get("description", "") if parent else "",
             "episode_task_id": episode.get("id") if episode else None,
             "episode_status": episode.get("status", "not_found") if episode else "not_found",
+            "selected_task_id": (selected_task or {}).get("id"),
+            "selected_task_status": (selected_task or {}).get("status", "not_found"),
+            "pixel_pipeline": (selected_task or {}).get("pixel_art_pipeline"),
         },
         "agents": agents,
         "worker_count": len(agents),
         "active_workers": active,
         "failed_workers": failed,
+        "completed_workers": completed,
         "asset_count": len(assets),
         "assets": assets,
         "scan_roots": scan_roots,
