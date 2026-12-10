@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       task_ids:
-        description: "Comma-separated task IDs to process (for example: 4)"
+        description: "Comma-separated task IDs to process (for example: 42)"
         required: false
         type: string
   push:
@@ -29,7 +29,7 @@ permissions:
 # Recovery namespace: bypass any stale lock held by an older queued/cancelled worker run.
 # The worker still processes one task per run and keeps cancellation disabled.
 concurrency:
-  group: aion-cloud-worker-recovery-${{ github.event_name }}
+  group: aion-cloud-worker-recovery
   cancel-in-progress: false
 
 jobs:
@@ -66,7 +66,7 @@ jobs:
           AION_MAX_OUTPUT_TOKENS: "2500"
           AION_MAX_TASKS_PER_RUN: "1"
           AION_TASK_IDS: ${{ inputs.task_ids || '' }}
-          # Tasks 5 and 34 are owned by the dedicated 08:45 Manila daily workflow.
+          # Legacy non-Roblox queues remain outside the active production scope.
           AION_EXCLUDE_TASK_IDS: "5,34"
           AION_WORKER_LOCK_PATH: /tmp/aion-worker.lock
         run: python3 cloud_worker.py
