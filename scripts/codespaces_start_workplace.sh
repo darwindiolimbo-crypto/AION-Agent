@@ -11,13 +11,8 @@ LOG_FILE="$LOG_DIR/workplace-codespace.log"
 
 mkdir -p "$LOG_DIR" "$RUNTIME_DIR"
 
-# Fail visibly instead of reporting a successful lifecycle hook with no server.
-if [[ -z "${AION_WEB_USERNAME:-}" || -z "${AION_WEB_PASSWORD:-}" ]]; then
-  echo "ERROR: AION Workplace credentials are missing."
-  echo "Add AION_WEB_USERNAME and AION_WEB_PASSWORD as Codespaces secrets,"
-  echo "grant this repository access, then stop and restart this Codespace."
-  exit 1
-fi
+# The Codespaces-only auth bypass relies on GitHub's private forwarded-port access control.
+# Keep port 8765 private in .devcontainer/devcontainer.json; never make it public.
 
 cd "$ROOT"
 if ! python -c 'import fastapi, uvicorn' >/dev/null 2>&1; then
@@ -63,6 +58,7 @@ nohup env \
   AION_WORKPLACE_HOST=0.0.0.0 \
   AION_WORKPLACE_PORT=8765 \
   AION_ALLOW_PAID=false \
+  AION_CODESPACES_PRIVATE_PORT_AUTH=true \
   python -m uvicorn web.workplace:app --host 0.0.0.0 --port 8765 --workers 1 \
   >>"$LOG_FILE" 2>&1 </dev/null &
 pid=$!
