@@ -66,7 +66,7 @@ nohup env \
   python -m uvicorn web.workplace:app --host 0.0.0.0 --port 8765 --workers 1 \
   >>"$LOG_FILE" 2>&1 </dev/null &
 pid=$!
-printf '%s\\n' "$pid" > "$PID_FILE"
+printf '%s\n' "$pid" > "$PID_FILE"
 
 ready=0
 for attempt in {1..15}; do
