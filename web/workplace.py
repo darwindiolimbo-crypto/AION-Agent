@@ -39,16 +39,30 @@ app = FastAPI(
     redoc_url=None,
     openapi_url=None,
 )
-security = HTTPBasic()
+security = HTTPBasic(auto_error=False)
 
 
-def require_auth(credentials: HTTPBasicCredentials = Depends(security)):
+def require_auth(credentials: Optional[HTTPBasicCredentials] = Depends(security)):
+    # Codespaces private forwarded ports are access-controlled by GitHub sign-in.
+    # Keep this bypass opt-in and Codespaces-only; never use it on a public host.
+    if (
+        os.getenv("CODESPACES", "").lower() == "true"
+        and os.getenv("AION_CODESPACES_PRIVATE_PORT_AUTH", "").lower() == "true"
+    ):
+        return "codespaces-private-port"
+
     expected_user = os.getenv("AION_WEB_USERNAME", "")
     expected_password = os.getenv("AION_WEB_PASSWORD", "")
     if not expected_user or not expected_password:
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="AION web authentication is not configured.",
+        )
+    if credentials is None:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Workplace credentials are required.",
+            headers={"WWW-Authenticate": "Basic"},
         )
     user_ok = hmac.compare_digest(
         credentials.username.encode(), expected_user.encode()
