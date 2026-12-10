@@ -105,7 +105,7 @@ def main() -> int:
     if len(selected) != 20:
         raise SystemExit(f"Expected 20 chart entries; found {len(selected)}.")
     errors, receipts = [], []
-    output_root = BASE / "assets" / "chart_audio"
+    output_root = BASE / "audio"
     output_root.mkdir(parents=True, exist_ok=True)
     for entry in selected:
         identity = f'{entry.get("territory")}/{entry.get("rank")} {entry.get("artist")} - {entry.get("title")}'

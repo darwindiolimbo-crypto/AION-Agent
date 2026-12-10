@@ -43,7 +43,7 @@ class KoalaTVAudioIntakeTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             base = root / "production" / "music_lyric_videos"
-            output = base / "assets" / "chart_audio"
+            output = base / "audio"
             output.mkdir(parents=True)
             existing = output / "global_01.mp3"
             existing.write_bytes(b"preserve this exact existing file")
