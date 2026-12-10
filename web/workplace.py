@@ -585,15 +585,18 @@ def api_pixel_studio(_: str = Depends(require_auth)):
             "error": state.get("error") if isinstance(state, dict) else None,
             "log_path": state.get("log_path") if isinstance(state, dict) else None,
         })
-    production_root = ROOT / "production"
+    production_root = (ROOT / "production").resolve()
     allowed_suffixes = {".png", ".gif", ".webp", ".jpg", ".jpeg", ".mp4", ".webm", ".json", ".aseprite"}
     assets = []
     scan_roots = ["production/**/(roblox|pixel|children_animation)"]
     if production_root.is_dir():
-        for path in production_root.rglob("*"):
-            if not path.is_file() or path.suffix.lower() not in allowed_suffixes:
+        for path in sorted(production_root.rglob("*")):
+            if path.is_symlink() or not path.is_file() or path.suffix.lower() not in allowed_suffixes:
                 continue
-            rel = path.relative_to(ROOT).as_posix()
+            resolved_path = path.resolve()
+            if not resolved_path.is_relative_to(production_root):
+                continue
+            rel = resolved_path.relative_to(ROOT).as_posix()
             lowered = rel.lower()
             if not any(token in lowered for token in ("roblox", "pixel", "children_animation")):
                 continue
