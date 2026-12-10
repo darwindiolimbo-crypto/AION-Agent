@@ -675,14 +675,14 @@ def summarize_partner_pipeline():
 
 AION_GEMINI_AGENT_REQUEST_PROTOCOL = """AION GEMINI BRAIN ↔ SPECIALIST REQUEST/RESPONSE PROTOCOL (MANDATORY):
 1. Specialists explicitly ask Gemini for every missing input: facts, decisions, constraints, source leads, calculations, instructions, dependencies, recovery options, and next-step plans. Never silently guess.
-2. Gemini answers using the task brief, retrieved memory, prior handoffs, available evidence, and reasoning. Separate VERIFIED INPUT, REASONED GUIDANCE, and UNAVAILABLE EXTERNAL RESOURCE.
+2. Gemini answers using the task brief, retrieved memory, prior handoffs, available evidence, and reasoning. Tag every material statement VERIFIED (with source/evidence), REASONED (with assumptions and confidence), or UNAVAILABLE (with exact missing dependency). Never promote reasoning into verified fact.
 3. If a request needs a live external action, credential, paid service, licence, media binary, account access, or unavailable tool, Gemini says UNAVAILABLE and names the exact owner/action needed. Never pretend it performed the action.
 4. Gemini proactively identifies dependencies and gives concrete next actions, safe alternatives, validation criteria, and recovery paths.
 5. The specialist evaluates Gemini guidance, accepts/corrects/rejects it with reasons, executes what it can actually do, and returns artifact/evidence references or an exact blocker.
-6. Persist the request, brain response, specialist decision, actions, and evidence. Unresolved requests stay open and route to a named next owner.
+6. Persist the request, brain response, specialist decision, actions, and evidence under the same task/correlation ID. Include message IDs and acknowledgement state. Unresolved requests remain open and route to one named next owner with a precise question and acceptance criteria.
 7. Gemini coordinates; the specialist owns execution. Neither may fabricate files, hashes, approvals, licence grants, API receipts, external contacts, renders, or uploads.
 8. Use free-tier configured providers only. Never trigger paid services or endpoints.
-REQUIRED SECTIONS: SPECIALIST_REQUEST_TO_GEMINI (need, why_needed, required_format_or_evidence); GEMINI_BRAIN_RESPONSE (supplied_guidance, verified_context, unavailable_resources, recommended_next_actions); SPECIALIST_DECISION_AND_EXECUTION (accepted_guidance, corrections_or_disputes, actions_actually_performed, artifacts_and_evidence, unresolved_needs_and_next_owner).
+REQUIRED SECTIONS: SPECIALIST_REQUEST_TO_GEMINI (task_id, correlation_id, need, why_needed, required_format_or_evidence, dependencies); GEMINI_BRAIN_RESPONSE (VERIFIED facts with evidence, REASONED guidance with assumptions/confidence, UNAVAILABLE resources, recommended_next_actions, recovery_path); SPECIALIST_DECISION_AND_EXECUTION (accepted_guidance, corrections_or_disputes, action_receipts, changed_or_created_artifacts, evidence, unresolved_needs_and_next_owner, acceptance_criteria). Each action receipt must state attempted/completed/blocked; never label an attempted action completed.
 """
 def _agent_result_status(agent_id, output, *, response_is_deliverable=False):
     """Classify model output without confusing a reply with verified production.
@@ -1055,8 +1055,9 @@ def _run_specialist_exchange(task, agent_id, specialist_prompt):
     request_prompt = (
         specialist_prompt
         + "\n\nPHASE 1 — SPECIALIST REQUEST ONLY. Do not perform the task or draft its final deliverable. "
-        + "Return only SPECIALIST_REQUEST_TO_GEMINI followed by the exact missing inputs, decisions, "
-        + "dependencies, evidence needs and questions Gemini must answer."
+        + "Return only SPECIALIST_REQUEST_TO_GEMINI with task_id, correlation_id, exact missing inputs, "
+        + "decisions, dependencies, evidence needs, required response format, and one question per decision. "
+        + "Prioritize blockers by impact and do not request information already present in the handoff."
     )
     request_receipt = ask_with_metadata(request_prompt, provider="auto", history=[])
     request_output = str(request_receipt.get("text", "")).strip()
@@ -1095,8 +1096,10 @@ def _run_specialist_exchange(task, agent_id, specialist_prompt):
         + gemini_text[:12000]
         + "\n\nPHASE 2 — SPECIALIST EXECUTION. Evaluate Gemini's guidance, correct or reject it with reasons, "
         + "then perform only your permitted specialist work. Do not simulate another Gemini answer. "
-        + "Return only SPECIALIST_DECISION_AND_EXECUTION, including actual artifacts/evidence, unresolved needs, "
-        + "and PEER_HANDOFF_TO: <agent_id> on its own line only if a named assigned peer must act."
+        + "Return only SPECIALIST_DECISION_AND_EXECUTION. For each action state attempted/completed/blocked, "
+        + "attach real artifact/evidence references, explain acceptance or rejection of Gemini guidance, "
+        + "state unresolved needs and acceptance criteria, and use PEER_HANDOFF_TO: <agent_id> on its own "
+        + "line only when a named assigned peer must act."
     )
     execution_receipt = ask_with_metadata(execution_prompt, provider="auto", history=[])
     final_text = str(execution_receipt.get("text", "")).strip()
@@ -1393,8 +1396,7 @@ def process_independent_task_team(task, description, growth_team_context=""):
                     task.setdefault("agent_statuses", {}).setdefault(agent_id, {})["communication_message_ids"] = communication_ids
                 record_event(task.get("id"), agent_id, receipt.get("provider"), receipt.get("model"),
                              "response_saved", output[:1200])
-                if agent_id == "aion_developer_repair":
-                    dispatch_receipt = dispatch_opencode_repair(task, output)
+                dispatch_receipt = dispatch_opencode_repair(task, output)
                     if dispatch_receipt:
                         task["opencode_repair_dispatch"] = dispatch_receipt
                         record_event(
@@ -1429,6 +1431,30 @@ def process_independent_task_team(task, description, growth_team_context=""):
                 except Exception as repair_error:
                     failure_text += f"\nResponsible-agent repair failed: {type(repair_error).__name__}: {str(repair_error)[:700]}"
                 if not repaired:
+                    # Escalate unresolved source-code defects to OpenCode automatically.
+                    # The developer-repair agent must be assigned and the task must be in active scope;
+                    # OpenCode's separate workflow enforces its own source-path and permission boundaries.
+                    repair_envelope = (
+                        "OPEN_CODE_REPAIR_REQUEST:\n"
+                        + "Task ID: " + str(task.get("id")) + "\n"
+                        + "Originating specialist: " + str(agent_id) + "\n"
+                        + "Failure signature: " + failure_text[:1200] + "\n"
+                        + "Original assignment and relevant execution context:\n"
+                        + specialist_prompts[agent_id][:2500] + "\n"
+                        + "Required outcome: diagnose whether this is a source-code defect; if so, "
+                        + "make the smallest safe source/workflow fix and report changed paths. "
+                        + "If not a code defect, return the exact owner/dependency needed.\n"
+                        + "END_OPEN_CODE_REPAIR_REQUEST"
+                    )
+                    dispatch_receipt = dispatch_opencode_repair(task, repair_envelope)
+                    if dispatch_receipt:
+                        task["opencode_repair_dispatch"] = dispatch_receipt
+                        record_event(
+                            task.get("id"), agent_id, "github_actions", "aion-opencode-repair",
+                            dispatch_receipt.get("status", "unknown"),
+                            json.dumps(dispatch_receipt, ensure_ascii=False)[:1200],
+                        )
+                        persist_agent_activity(task)
                     record_agent_event(
                         task, agent_id, "failed", error=failure_text, repair_attempt=1,
                         reason="Responsible-agent repair was unavailable or unsuccessful.",
