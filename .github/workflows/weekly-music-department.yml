@@ -1,9 +1,6 @@
 name: AION Weekly Music Department
 
 on:
-  schedule:
-    # Every Monday at 08:30 Asia/Manila (00:30 UTC).
-    - cron: "30 0 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -15,6 +12,7 @@ concurrency:
 
 jobs:
   queue-weekly-music:
+    if: false # Retired by owner on 2026-12-11; preserve this workflow as historical code only.
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
