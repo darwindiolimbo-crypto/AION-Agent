@@ -661,6 +661,7 @@ def decide_approval(
 
 @app.post("/api/chat")
 def api_chat(payload: ChatRequest, _: str = Depends(require_auth)):
+    brain.load_local_env()
     os.environ["AION_ALLOW_PAID"] = "true" if paid_ai_enabled() else "false"
     provider = payload.provider
     history = memory_load(12)
