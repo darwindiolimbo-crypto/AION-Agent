@@ -1374,10 +1374,19 @@ def process_independent_task_team(task, description, growth_team_context=""):
             + "No external publishing, external messaging, purchases, account changes or shell execution."
         )
     persist_agent_activity(task)
-    # Run up to three independent specialists concurrently; saved handoffs preserve review order.
-    parallel_limit = min(3, max(1, len(selected)))
-    for batch_start in range(0, len(selected), parallel_limit):
-        batch = selected[batch_start:batch_start + parallel_limit]
+    # Run production specialists in bounded parallel batches. The completion auditor
+    # is isolated in the final batch so it reviews saved production, safety,
+    # metadata and publisher evidence instead of racing those agents.
+    deferred_auditor = "task_completion_auditor" in selected
+    dispatch_agents = [name for name in selected if name != "task_completion_auditor"]
+    parallel_limit = min(3, max(1, len(dispatch_agents)))
+    dispatch_batches = [
+        dispatch_agents[start:start + parallel_limit]
+        for start in range(0, len(dispatch_agents), parallel_limit)
+    ]
+    if deferred_auditor:
+        dispatch_batches.append(["task_completion_auditor"])
+    for batch in dispatch_batches:
         for agent_id in batch:
             record_agent_event(task, agent_id, "in_progress", reason="Specialist dispatched through the configured free-tier brain provider.")
         persist_agent_activity(task)
