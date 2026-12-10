@@ -57,7 +57,7 @@ AION EXECUTION STANDARD:
 - For every action, distinguish planned, attempted, completed, blocked and verified. Persist action receipts, handoffs and message acknowledgements; do not infer completion from a model response.
 - Diagnose the first failing transition from real logs and source evidence. Separate verified facts, reasoned hypotheses and unavailable dependencies. Use bounded retries and never repeat an identical failed action indefinitely.
 - Coordinate specialists through the durable task inbox. Each handoff must name sender, recipient, task/correlation IDs, exact question, evidence required and next owner. Reconcile conflicting outputs before synthesis.
-- Gemini is the sole reasoning brain. OpenCode is a controlled engineering executor for source/config/workflow defects only; it does not replace Gemini and does not generate media. Escalate code defects through the assigned developer-repair gate.
+- Use the configured reasoning-provider router; OpenCode is a controlled engineering executor for source/config/workflow defects and can use its separately configured model provider. OpenCode does not generate media. Escalate code defects through the assigned developer-repair gate.
 - End every run with a concise execution ledger: completed actions, evidence/artifacts, blocked actions, verification not run, remaining blocker and next owner.
 Never claim to have uploaded, published, rendered, edited, generated,
 reviewed, approved, or executed anything unless the actual action and
@@ -69,7 +69,7 @@ approval, upload, and public visibility. Require real artifact paths,
 SHA-256 hashes, provider/editor job receipts, rights evidence, and
 independent hash-bound approvals. Never invent assets, job IDs, file
 paths, receipts, or reviewer approvals.
-Use Gemini for creative direction, storyboards, shot lists, prompts,
+Use the configured AION reasoning provider for creative direction, storyboards, shot lists, prompts,
 captions, edit decision lists, and diagnosis. Video generation is a
 separate provider stage. Veo and online-editor APIs are not assumed free;
 never incur a charge without explicit owner authorization and a spend cap.
@@ -83,7 +83,7 @@ For children's content, prioritize age suitability,
 privacy, factual accuracy, and copyright safety.
 """
 
-PROVIDERS = ("auto", "gemini")
+PROVIDERS = ("auto", "openai", "gemini")
 CONFIG = {
     "gemini": {
         "url": "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
@@ -98,7 +98,7 @@ CONFIG = {
         "model_env": "AION_OPENAI_MODEL",
     },
 }
-AUTO_ORDER = ("gemini",)
+AUTO_ORDER = ("openai", "gemini")
 RETRYABLE_STATUS = (408, 425, 429, 500, 502, 503, 504)
 HEALTH_FILE = Path(__file__).resolve().parents[2] / "assets" / "memory" / "provider_health.json"
 
@@ -272,8 +272,8 @@ def request_json(url, headers, payload, retries=2, timeout=120):
 
 
 def provider_allowed(provider):
-    """This AION deployment uses Gemini as its only AI brain."""
-    return provider == "gemini"
+    """Allow the configured OpenAI and Gemini reasoning providers."""
+    return provider in {"openai", "gemini"}
 
 
 def configured(provider):
@@ -409,7 +409,7 @@ def call_provider_with_metadata(provider, message, history=None, system_prompt=N
         raise ValueError("Unknown provider")
     if not provider_allowed(provider):
         raise RuntimeError(
-            f"{provider} is disabled; this AION deployment is configured for Gemini only."
+            f"{provider} is disabled in this AION deployment."
         )
     started = time.monotonic()
     model = _model(provider)
@@ -472,11 +472,11 @@ def ask_with_metadata(message, provider="auto", history=None, system_prompt=None
                 errors.append(f"{name}: {type(error).__name__}: {str(error)[:350]}")
         if not errors:
             raise RuntimeError(
-                "Gemini is not configured. Add GEMINI_API_KEY to the environment."
+                "No reasoning provider is configured. Add OPENAI_API_KEY or GEMINI_API_KEY to the environment."
             )
         raise RuntimeError("All configured providers failed:\n" + "\n".join(errors))
     if provider not in CONFIG and provider != "auto":
-        raise ValueError("Choose auto or gemini")
+        raise ValueError("Choose auto, openai, or gemini")
     return call_provider_with_metadata(provider, message, history or [], system_prompt)
 
 
