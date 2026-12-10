@@ -40,9 +40,6 @@ permissions:
     resource: "scripts/**"
     effect: allow
   - action: edit
-    resource: ".opencode/**"
-    effect: allow
-  - action: edit
     resource: "docs/**"
     effect: allow
   - action: shell
