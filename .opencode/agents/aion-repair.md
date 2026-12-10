@@ -112,12 +112,6 @@ permissions:
     resource: "git show --stat"
     effect: allow
   - action: shell
-    resource: "grep *"
-    effect: allow
-  - action: shell
-    resource: "cat *"
-    effect: allow
-  - action: shell
     resource: "python3 -m py_compile *"
     effect: allow
   - action: shell
