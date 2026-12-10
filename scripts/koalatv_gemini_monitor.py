@@ -89,8 +89,7 @@ def collect_production_evidence():
     entries = manifest.get("entries", []) if isinstance(manifest, dict) else []
     checked, missing = [], []
     asset_fields = (
-        "audio_file", "lyrics_file", "srt_file",
-        "background_file", "artwork_file",
+        "audio_file", "lyrics_file", "srt_file", "background_file",
     )
     for index, entry in enumerate(entries, 1):
         row = {"index": index, "artist": entry.get("artist"), "title": entry.get("title")}
@@ -312,10 +311,10 @@ OWNER APPROVAL BOUNDARIES:
 - Do not add new features, workflows, code changes, or agent assignments without explicit owner approval.
 - Do not delete, privatize, unlist, purge, or reset historical YouTube videos or ledger records without explicit owner approval. Preserve invalidated receipts as historical evidence.
 - An internal invalidation status does not prove a video was removed or is currently public. State only the last recorded upload-time visibility unless a fresh per-video YouTube read-back exists.
-- If the MP3 adapter still requires an audio_rights_evidence_file, report that exact dependency as a code-level source-intake mismatch. Do not ask the owner to create, authorize or upload that file, and do not ask for manual MP3 intake; the owner has already directed AION not to use a pre-upload permission score/gate. The current adapter has not yet been changed, so report the limitation honestly.
+- The current MP3 adapter imports exact owner-supplied Android Music/repository MP3 filenames; it verifies MP3 codec, full-track duration and SHA-256. It does not require audio_rights_evidence_file and performs no network search or download. Do not report a nonexistent permission-file dependency or invent source URLs.
 - Do not add artwork source-use permission attestation as a release gate. Verify Gemini provenance, file integrity and QA only.
 
-Audit only the explicitly allowed owner-scope task IDs, currently Task #4 for weekly Top 10 music. Review chart reference freshness, exact full-length MP3 assets and source provenance, sourced lyrics with audio-derived LRC/SRT, unique Gemini Apps JPGs, full-length render outputs, independent approvals, upload authorization, API receipts and public visibility. For invalidated historical uploads, distinguish upload-time visibility from current visibility; never claim a video was removed, privatized or remains public without a fresh per-video YouTube read-back. Do not create, request or recommend unrelated growth, creator-discovery, animation or general-channel work. Verify whether this hourly supervisor workflow has a recent run and its schedule is active. Do not infer Gemini invocation from a cron alone. Identify missing files, missing evidence, failed runs, schedule mismatches, stale/duplicate chart entries and unsafe release attempts.
+Audit only the explicitly allowed owner-scope task IDs, currently Task #4 for weekly Top 10 music. Review chart reference freshness, exact full-length MP3 assets and source provenance, sourced lyrics with audio-derived LRC/SRT, unique Gemini-generated JPGs from Gemini Apps or Gemini API with matching evidence, Termux FFmpeg render outputs, independent approvals, owner upload authorization, API receipts and last recorded YouTube visibility. For invalidated historical uploads, distinguish upload-time visibility from current visibility; never claim a video was removed, privatized or remains public without a fresh per-video YouTube read-back. Do not create, request or recommend unrelated growth, creator-discovery, animation or general-channel work. Verify whether this hourly supervisor workflow has a recent run and its schedule is active. Do not infer Gemini invocation from a cron alone. Identify missing files, missing evidence, failed runs, schedule mismatches, stale/duplicate chart entries and unsafe release attempts.
 
 Return one JSON object with EXACT keys:
 {{
@@ -328,7 +327,7 @@ Return one JSON object with EXACT keys:
  "next_actions":["..."]
 }}
 
-You may place in retry_run_ids ONLY IDs in the supplied workflow runs whose conclusion is failure or cancelled, and only if evidence indicates a transient infrastructure/provider failure likely to succeed on retry. Never retry this supervisor workflow itself. Never retry a run already in recovery history. Do not retry missing credentials, rights denials, invalid approvals, deterministic code/test failures, or user-permission blockers. Maximum one run per workflow per audit. Never claim that a code defect was repaired merely by recommending a change. Keep the release gates intact. Do not request the owner to repeat instructions.
+You may place in retry_run_ids ONLY IDs in the supplied workflow runs whose conclusion is failure or cancelled, and only if evidence indicates a transient infrastructure/provider failure likely to succeed on retry. Never retry this supervisor workflow itself. Never retry a run already in recovery history. Do not retry missing credentials, rights denials, invalid approvals, deterministic code/test failures, or user-permission blockers. Maximum one run per workflow per audit. Never claim that a code defect was repaired merely by recommending a change. Keep technical media QA, hash-bound independent reviews, explicit owner release authorization and YouTube post-upload monitoring. Do not add pre-upload master/composition/lyrics permission checks. Do not request the owner to repeat instructions.
 """
     try:
         audit, provider = model_audit(prompt)

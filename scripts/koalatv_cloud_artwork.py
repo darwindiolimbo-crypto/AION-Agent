@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate track-specific Gemini API artwork for rights-cleared KoalaTV tracks."""
+"""Generate track-specific Gemini API artwork for KoalaTV chart tracks."""
 from __future__ import annotations
 import hashlib
 import io
@@ -15,9 +15,6 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "production" / "music_lyric_videos"
 MANIFEST = BASE / "weekly_manifest.json"
 ASSETS = BASE / "assets" / "gemini_artwork"
-REQUIRED_RIGHTS = ("master", "composition", "lyrics")
-REQUIRED_USES = {"reproduction", "synchronization", "youtube_publication", "monetization"}
-
 
 def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
@@ -25,45 +22,6 @@ def sha256(data: bytes) -> str:
 
 def slug(value: str) -> str:
     return re.sub(r"[^a-z0-9]+", "_", value.casefold()).strip("_")[:48] or "track"
-
-
-def rights_cleared(entry: dict) -> tuple[bool, list[str]]:
-    errors = []
-    rights = entry.get("rights") if isinstance(entry.get("rights"), dict) else {}
-    for kind in REQUIRED_RIGHTS:
-        item = rights.get(kind) if isinstance(rights.get(kind), dict) else {}
-        if item.get("status") != "CLEARED":
-            errors.append(f"{kind}_rights_not_cleared")
-            continue
-        evidence_value = item.get("evidence_file")
-        if not isinstance(evidence_value, str) or not evidence_value.strip():
-            errors.append(f"{kind}_rights_evidence_missing")
-            continue
-        evidence_path = (ROOT / evidence_value).resolve()
-        try:
-            evidence_path.relative_to((BASE / "assets").resolve())
-            evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
-        except (ValueError, OSError, json.JSONDecodeError):
-            errors.append(f"{kind}_rights_evidence_invalid")
-            continue
-        track = evidence.get("track", {})
-        if evidence.get("status") not in {"CLEARED", "VERIFIED"}:
-            errors.append(f"{kind}_rights_evidence_not_verified")
-        if any(track.get(key) != entry.get(key) for key in ("territory", "rank", "artist", "title", "chart_week")):
-            errors.append(f"{kind}_rights_evidence_track_mismatch")
-        if evidence.get("rights_type") != kind:
-            errors.append(f"{kind}_rights_evidence_type_mismatch")
-        uses = evidence.get("authorized_uses", [])
-        if not isinstance(uses, list) or not REQUIRED_USES.issubset({str(x).lower() for x in uses}):
-            errors.append(f"{kind}_rights_scope_incomplete")
-        territories = evidence.get("territories", [])
-        if not isinstance(territories, list) or not (
-            entry.get("territory") in territories or "worldwide" in [str(x).lower() for x in territories]
-        ):
-            errors.append(f"{kind}_rights_territory_missing")
-        if not evidence.get("rights_holder") or not evidence.get("granted_to"):
-            errors.append(f"{kind}_rights_parties_missing")
-    return not errors, errors
 
 
 def cloud_inputs_ready(entry: dict) -> list[str]:
@@ -98,13 +56,13 @@ def main() -> int:
     for entry in entries:
         if not isinstance(entry, dict):
             continue
-        ok, blockers = rights_cleared(entry)
-        if not ok:
-            outcomes.append({"track": f"{entry.get('artist')} — {entry.get('title')}", "status": "BLOCKED_RIGHTS", "blockers": blockers})
-            continue
         input_blockers = cloud_inputs_ready(entry)
         if input_blockers:
-            outcomes.append({"track": f"{entry.get('artist')} — {entry.get('title')}", "status": "BLOCKED_INPUTS", "blockers": input_blockers})
+            outcomes.append({
+                "track": f"{entry.get('artist')} — {entry.get('title')}",
+                "status": "BLOCKED_INPUTS",
+                "blockers": input_blockers,
+            })
             continue
         eligible.append(entry)
     if eligible and not api_key:
@@ -119,22 +77,45 @@ def main() -> int:
             evidence_rel = f"production/music_lyric_videos/assets/gemini_artwork/{identity}.evidence.json"
             image_path = ROOT / image_rel
             evidence_path = ROOT / evidence_rel
-            if image_path.is_file() and evidence_path.is_file():
+            if image_path.exists() or evidence_path.exists():
                 try:
                     existing = json.loads(evidence_path.read_text(encoding="utf-8"))
-                    if existing.get("provider") == "gemini_api" and existing.get("sha256") == sha256(image_path.read_bytes()):
+                    receipt = existing.get("request_receipt")
+                    track = existing.get("track")
+                    reusable = (
+                        image_path.is_file()
+                        and evidence_path.is_file()
+                        and existing.get("provider") == "gemini_api"
+                        and existing.get("image_path") == image_rel
+                        and existing.get("sha256") == sha256(image_path.read_bytes())
+                        and isinstance(track, dict)
+                        and all(track.get(key) == entry.get(key) for key in ("territory", "rank", "artist", "title", "chart_week"))
+                        and isinstance(receipt, dict)
+                        and receipt.get("provider") == "google_genai"
+                        and receipt.get("http_status") == 200
+                        and bool(receipt.get("model"))
+                        and bool(receipt.get("generated_at"))
+                        and bool(existing.get("prompt"))
+                        and bool(existing.get("generated_at"))
+                    )
+                    if reusable:
                         entry["background_file"] = image_rel
                         entry["background_generation"] = {
                             "status": "GENERATED_AND_VERIFIED", "provider": "gemini_image",
-                            "model": existing.get("request_receipt", {}).get("model", model),
-                            "generated_at": existing.get("generated_at"), "prompt": existing.get("prompt"),
-                            "visual_relevance": existing.get("visual_relevance"),
+                            "model": receipt["model"], "generated_at": existing["generated_at"],
+                            "prompt": existing["prompt"], "visual_relevance": existing.get("visual_relevance"),
                             "response_evidence": evidence_rel, "sha256": existing["sha256"],
                         }
                         outcomes.append({"track": identity, "status": "REUSED_VERIFIED_ARTWORK", "sha256": existing["sha256"]})
                         continue
                 except (OSError, ValueError, json.JSONDecodeError):
                     pass
+                outcomes.append({
+                    "track": identity,
+                    "status": "EXISTING_ARTWORK_REQUIRES_REVIEW",
+                    "error": "An existing artwork or evidence file is incomplete or fails Gemini provenance/hash/track checks; it was preserved and not overwritten.",
+                })
+                continue
             prompt = (
                 f"Create original, cinematic 16:9 lyric-video background artwork inspired by the broad emotional theme "
                 f"of the song {entry['title']} by {entry['artist']}. Make a visually rich, elegant scene, "
@@ -190,21 +171,24 @@ def main() -> int:
             except Exception as exc:
                 outcomes.append({"track": identity, "status": "GENERATION_FAILED", "error": f"{type(exc).__name__}: {exc}"})
     MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    completed = sum(x["status"] in {"GENERATED_AND_VERIFIED", "REUSED_VERIFIED_ARTWORK"} for x in outcomes)
+    incomplete = len(outcomes) - completed
     report = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "provider": "gemini_api", "model": model,
         "eligible_tracks": len(eligible),
         "generated": sum(x["status"] == "GENERATED_AND_VERIFIED" for x in outcomes),
         "reused": sum(x["status"] == "REUSED_VERIFIED_ARTWORK" for x in outcomes),
-        "blocked_rights": sum(x["status"] == "BLOCKED_RIGHTS" for x in outcomes),
         "blocked_inputs": sum(x["status"] == "BLOCKED_INPUTS" for x in outcomes),
+        "existing_artwork_requires_review": sum(x["status"] == "EXISTING_ARTWORK_REQUIRES_REVIEW" for x in outcomes),
         "failed": sum(x["status"] == "GENERATION_FAILED" for x in outcomes),
+        "status": "ARTWORK_PREPARATION_COMPLETE" if outcomes and incomplete == 0 else "ARTWORK_PREPARATION_INCOMPLETE",
         "outcomes": outcomes,
     }
     report_path = BASE / "LATEST_CLOUD_ARTWORK_RUN.json"
     report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, ensure_ascii=False, indent=2))
-    return 2 if report["failed"] else 0
+    return 0 if report["status"] == "ARTWORK_PREPARATION_COMPLETE" else 2
 
 
 if __name__ == "__main__":

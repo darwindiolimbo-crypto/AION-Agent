@@ -107,39 +107,9 @@ def validate_entry(entry, today=None, include_rights=True):
         errors.append("owner directive: generated/original audio is prohibited for this chart-recording task")
     elif entry.get("original_work_rights") is not None:
         errors.append("owner directive: original-work attestation without an original-work declaration is invalid")
-    # Cloud production requires affirmative, track-bound permission for the
-    # recording, composition/lyrics, and synchronization/publication/monetization.
-    # "NOT_ASSESSED" is not permission. Keep this fail-closed before any render.
-    if include_rights:
-        rights = entry.get("rights") if isinstance(entry.get("rights"), dict) else {}
-        for right_name in ("master", "composition", "lyrics"):
-            evidence_meta = rights.get(right_name) if isinstance(rights.get(right_name), dict) else {}
-            if evidence_meta.get("status") != "CLEARED":
-                errors.append(f"rights: {right_name} permission is not CLEARED")
-                continue
-            evidence_value = evidence_meta.get("evidence_file")
-            try:
-                evidence_path = safe_asset(evidence_value, {".json"})
-                evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
-                track = evidence.get("track", {})
-                if evidence.get("status") not in {"CLEARED", "VERIFIED"}:
-                    errors.append(f"rights: {right_name} evidence status is not verified")
-                for key in ("territory", "rank", "artist", "title", "chart_week"):
-                    if track.get(key) != entry.get(key):
-                        errors.append(f"rights: {right_name} evidence {key} does not match manifest")
-                if evidence.get("rights_type") != right_name:
-                    errors.append(f"rights: evidence rights_type must be {right_name}")
-                scope = evidence.get("authorized_uses", [])
-                required_uses = {"reproduction", "synchronization", "youtube_publication", "monetization"}
-                if not isinstance(scope, list) or not required_uses.issubset({str(x).lower() for x in scope}):
-                    errors.append(f"rights: {right_name} evidence lacks reproduction, synchronization, YouTube publication and monetization scope")
-                territories = evidence.get("territories", [])
-                if not isinstance(territories, list) or not (entry.get("territory") in territories or "worldwide" in [str(x).lower() for x in territories]):
-                    errors.append(f"rights: {right_name} evidence does not cover this territory")
-                if not str(evidence.get("rights_holder", "")).strip() or not str(evidence.get("granted_to", "")).strip():
-                    errors.append(f"rights: {right_name} evidence must identify rights holder and licensee")
-            except (ValueError, OSError, json.JSONDecodeError) as exc:
-                errors.append(f"rights: {right_name} evidence invalid ({exc})")
+    # include_rights is retained for backward compatibility only. The owner
+    # has directed AION not to pre-classify master/composition/lyrics permission;
+    # YouTube's post-upload copyright systems and the channel guardian handle it.
     try:
         safe_audio_asset(entry.get("audio_file"))
     except ValueError as exc:
@@ -203,8 +173,8 @@ def validate_entry(entry, today=None, include_rights=True):
                     if not isinstance(cue, dict):
                         errors.append(f"lyric alignment: cue {cue_index} evidence is invalid")
                         continue
-                    matched = re.sub(r"\\s+", " ", str(cue.get("matched_text", "")).casefold()).strip()
-                    expected = re.sub(r"\\s+", " ", lrc_text.casefold()).strip()
+                    matched = re.sub(r"\s+", " ", str(cue.get("matched_text", "")).casefold()).strip()
+                    expected = re.sub(r"\s+", " ", lrc_text.casefold()).strip()
                     if cue.get("index") != cue_index or matched != expected:
                         errors.append(f"lyric alignment: cue {cue_index} does not match the exact LRC lyric text")
                     try:
@@ -319,13 +289,34 @@ def validate_entry(entry, today=None, include_rights=True):
             try:
                 evidence_path = safe_asset(generation.get("response_evidence"), {".json"})
                 evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
-                evidence_provider = evidence.get("provider")
-                if evidence_provider != "gemini_api":
-                    errors.append("background: evidence must identify the Gemini API cloud image source")
-                if evidence_provider == "gemini_api":
+                if not isinstance(evidence, dict):
+                    errors.append("background: Gemini JPG evidence must be a JSON object")
+                    evidence = {}
+                evidence_provider = str(evidence.get("provider") or "").casefold()
+                if evidence_provider not in {"gemini_apps", "gemini_api"}:
+                    errors.append("background: evidence must identify Gemini Apps or Gemini API image generation")
+                elif evidence_provider == "gemini_api":
                     receipt = evidence.get("request_receipt")
-                    if not isinstance(receipt, dict) or receipt.get("provider") != "google_genai" or receipt.get("http_status") != 200 or not receipt.get("model") or not receipt.get("generated_at"):
+                    if (
+                        not isinstance(receipt, dict)
+                        or receipt.get("provider") != "google_genai"
+                        or receipt.get("http_status") != 200
+                        or not str(receipt.get("model") or "").strip()
+                        or not str(receipt.get("generated_at") or "").strip()
+                    ):
                         errors.append("background: Gemini API success receipt is missing")
+                    elif generation.get("model") and generation.get("model") != receipt.get("model"):
+                        errors.append("background: Gemini API model does not match the request receipt")
+                elif evidence_provider == "gemini_apps":
+                    if evidence.get("source_method") != "owner_generated_in_free_gemini_apps_and_saved_to_android_downloads":
+                        errors.append("background: Gemini Apps source method is missing or invalid")
+                    for field in ("source_download", "prompt", "generated_at", "note"):
+                        if not str(evidence.get(field) or "").strip():
+                            errors.append(f"background: Gemini Apps evidence {field} is missing")
+                if evidence.get("prompt") != generation.get("prompt"):
+                    errors.append("background: evidence prompt does not match the manifest generation record")
+                if evidence.get("generated_at") != generation.get("generated_at"):
+                    errors.append("background: evidence timestamp does not match the manifest generation record")
                 if evidence.get("sha256") != declared_hash or evidence.get("image_path") != str(entry.get("background_file")):
                     errors.append("background: evidence hash/path does not match this manifest entry")
                 track = evidence.get("track", {})

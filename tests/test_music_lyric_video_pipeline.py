@@ -155,7 +155,7 @@ class MusicLyricPipelineTests(unittest.TestCase):
             path.write_text("[00:01.20]First line\n[00:03.50]Second line\n", encoding="utf-8")
             self.assertEqual(pipeline.parse_lrc(path), [(1.2, "First line"), (3.5, "Second line")])
 
-    def test_permission_requires_derivative_edit_rights(self):
+    def test_chart_recording_rights_metadata_is_not_a_preupload_gate(self):
         import tempfile
         from unittest.mock import patch
 
@@ -190,17 +190,16 @@ class MusicLyricPipelineTests(unittest.TestCase):
             entry = {
                 "territory": "philippines", "rank": 1, "artist": "Artist", "title": "Track",
                 "chart": "Example Chart", "chart_week": "2026-11-23", "source_url": "https://example.com/chart",
-                "rights": {"master": permission, "composition": dict(permission,
-                    evidence_file="production/music_lyric_videos/assets/composition.txt")},
+                "rights": {},
                 "audio_file": "production/music_lyric_videos/assets/audio.wav",
                 "lyrics_file": "production/music_lyric_videos/assets/lyrics.lrc",
                 "background_file": "production/music_lyric_videos/assets/background.jpg",
             }
             with patch.object(pipeline, "ROOT", root), patch.object(pipeline, "ASSETS", assets):
                 errors = pipeline.validate_entry(entry, today=date(2026, 11, 29))
-            self.assertFalse(any("derivative-edit permission not confirmed" in x for x in errors))
+            self.assertFalse(any(error.startswith("rights:") for error in errors), errors)
 
-    def test_background_requires_gemini_apps_jpg_and_hash_provenance(self):
+    def test_background_accepts_verified_gemini_apps_and_api_jpg_provenance(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             assets = root / "production" / "music_lyric_videos" / "assets"
@@ -230,6 +229,11 @@ class MusicLyricPipelineTests(unittest.TestCase):
             evidence_path = root / evidence_rel
             evidence_path.write_text(json.dumps({
                 "provider": "gemini_apps",
+                "source_method": "owner_generated_in_free_gemini_apps_and_saved_to_android_downloads",
+                "source_download": "/storage/emulated/0/Download/song_background.png",
+                "generated_at": "2026-12-02T00:00:00Z",
+                "prompt": "Create a title-specific scene for Track",
+                "note": "Owner-generated Gemini Apps source; this is not a Google-signed provenance receipt.",
                 "image_path": entry["background_file"],
                 "sha256": digest,
                 "track": {"territory": "global", "rank": 1, "artist": "Artist",
@@ -237,12 +241,35 @@ class MusicLyricPipelineTests(unittest.TestCase):
             }), encoding="utf-8")
             with patch.object(pipeline, "ROOT", root), patch.object(pipeline, "ASSETS", assets):
                 errors = pipeline.validate_entry(entry, include_rights=False)
-            self.assertTrue(any("image must originate from Gemini Apps" in error for error in errors), errors)
+            self.assertTrue(any("image must originate from Gemini image generation" in error for error in errors), errors)
 
             entry["background_generation"]["provider"] = "gemini_image"
             with patch.object(pipeline, "ROOT", root), patch.object(pipeline, "ASSETS", assets):
                 errors = pipeline.validate_entry(entry, include_rights=False)
             self.assertFalse(any(error.startswith("background:") for error in errors), errors)
+
+            evidence_doc = json.loads(evidence_path.read_text(encoding="utf-8"))
+            evidence_doc.update({
+                "provider": "gemini_api",
+                "generated_at": "2026-12-02T00:00:00Z",
+                "prompt": entry["background_generation"]["prompt"],
+                "request_receipt": {
+                    "provider": "google_genai", "http_status": 200,
+                    "model": "imagen-3.0-generate-002",
+                    "generated_at": "2026-12-02T00:00:00Z",
+                },
+            })
+            entry["background_generation"]["model"] = "imagen-3.0-generate-002"
+            evidence_path.write_text(json.dumps(evidence_doc), encoding="utf-8")
+            with patch.object(pipeline, "ROOT", root), patch.object(pipeline, "ASSETS", assets):
+                errors = pipeline.validate_entry(entry, include_rights=False)
+            self.assertFalse(any(error.startswith("background:") for error in errors), errors)
+
+            evidence_doc["request_receipt"]["http_status"] = 403
+            evidence_path.write_text(json.dumps(evidence_doc), encoding="utf-8")
+            with patch.object(pipeline, "ROOT", root), patch.object(pipeline, "ASSETS", assets):
+                errors = pipeline.validate_entry(entry, include_rights=False)
+            self.assertTrue(any("Gemini API success receipt is missing" in error for error in errors), errors)
 
     def test_manifest_rejects_reused_jpg_background_across_songs(self):
         with tempfile.TemporaryDirectory() as directory:

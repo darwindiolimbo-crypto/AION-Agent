@@ -28,10 +28,11 @@ def digest(path):
             h.update(chunk)
     return h.hexdigest()
 
-def local_file(value, roots=(BASE / "assets", BASE / "rendered")):
+def local_file(value, roots=None):
     if not isinstance(value, str) or not value.strip():
         return None
     path = (ROOT / value).resolve()
+    roots = roots or (BASE / "assets", BASE / "rendered", BASE / "rendered_offline_top10")
     if not any(root.resolve() == path or root.resolve() in path.parents for root in roots):
         return None
     return path if path.is_file() and path.stat().st_size > 0 else None
@@ -48,21 +49,10 @@ def local_audio_file(value):
 def assess(entry, releases, uploads):
     blockers = []
     territory = str(entry.get("territory", ""))
-    rights = entry.get("rights") if isinstance(entry.get("rights"), dict) else {}
-    rights_state = {}
-    for right_name in ("master", "composition", "lyrics"):
-        item = rights.get(right_name) if isinstance(rights.get(right_name), dict) else {}
-        evidence_value = item.get("evidence_file")
-        evidence_path = local_file(evidence_value, roots=(BASE / "assets",)) if evidence_value else None
-        evidence_doc = read_json(evidence_path, {}) if evidence_path else {}
-        track = evidence_doc.get("track", {}) if isinstance(evidence_doc, dict) else {}
-        matched = all(track.get(key) == entry.get(key) for key in ("territory", "rank", "artist", "title", "chart_week"))
-        if item.get("status") != "CLEARED" or not evidence_path or evidence_doc.get("status") not in {"CLEARED", "VERIFIED"} or not matched:
-            blockers.append("RIGHTS_NOT_CLEARED_OR_EVIDENCE_INVALID:" + right_name)
-            rights_state[right_name] = "BLOCKED"
-        else:
-            rights_state[right_name] = "CLEARED"
-    rights_state["platform_evaluation"] = "AWAITING_YOUTUBE_AFTER_UPLOAD"
+    rights_state = {
+        "pre_upload_permission_gate": "DISABLED_BY_OWNER_DIRECTIVE",
+        "platform_evaluation": "AWAITING_YOUTUBE_AFTER_UPLOAD",
+    }
     audio = local_audio_file(entry.get("audio_file"))
     audio_hash = digest(audio) if audio else None
     if not audio or not HEX64.fullmatch(str(entry.get("audio_sha256", "")).lower()) or entry.get("audio_sha256") != audio_hash:
@@ -99,11 +89,38 @@ def assess(entry, releases, uploads):
             blockers.append("GEMINI_JPG_EVIDENCE_FILE_MISSING")
         else:
             image_doc = read_json(image_evidence, {})
-            track = image_doc.get("track", {})
-            if (image_doc.get("provider") != "gemini_apps" or image_doc.get("sha256") != bg_hash
-                or image_doc.get("image_path") != entry.get("background_file")
-                or any(track.get(k) != entry.get(k) for k in ("territory", "rank", "artist", "title", "chart_week"))):
-                blockers.append("GEMINI_JPG_EVIDENCE_IDENTITY_OR_HASH_MISMATCH")
+            evidence_provider = str(image_doc.get("provider") or "").casefold()
+            track = image_doc.get("track")
+            evidence_ok = (
+                evidence_provider in {"gemini_apps", "gemini_api"}
+                and image_doc.get("sha256") == bg_hash
+                and image_doc.get("image_path") == entry.get("background_file")
+                and isinstance(track, dict)
+                and all(track.get(k) == entry.get(k) for k in ("territory", "rank", "artist", "title", "chart_week"))
+            )
+            if evidence_provider == "gemini_apps":
+                evidence_ok = evidence_ok and (
+                    image_doc.get("source_method") == "owner_generated_in_free_gemini_apps_and_saved_to_android_downloads"
+                    and bool(image_doc.get("source_download"))
+                    and bool(image_doc.get("prompt"))
+                    and bool(image_doc.get("generated_at"))
+                    and image_doc.get("prompt") == bg_meta.get("prompt")
+                    and image_doc.get("generated_at") == bg_meta.get("generated_at")
+                )
+            elif evidence_provider == "gemini_api":
+                receipt = image_doc.get("request_receipt")
+                evidence_ok = evidence_ok and (
+                    isinstance(receipt, dict)
+                    and receipt.get("provider") == "google_genai"
+                    and receipt.get("http_status") == 200
+                    and bool(receipt.get("model"))
+                    and bool(receipt.get("generated_at"))
+                    and (not bg_meta.get("model") or bg_meta.get("model") == receipt.get("model"))
+                    and image_doc.get("prompt") == bg_meta.get("prompt")
+                    and image_doc.get("generated_at") == bg_meta.get("generated_at")
+                )
+            if not evidence_ok:
+                blockers.append("GEMINI_JPG_EVIDENCE_IDENTITY_PROVENANCE_OR_HASH_MISMATCH")
     release = next((r for r in releases if isinstance(r, dict)
                     and str(r.get("territory")) == territory
                     and str(r.get("rank")) == str(entry.get("rank"))
@@ -153,15 +170,22 @@ def assess(entry, releases, uploads):
                 blockers.append("REVIEW_HASH_MISMATCH:" + role)
         if len(reviewer_ids) != 4:
             blockers.append("REVIEWERS_NOT_DISTINCT")
-    upload = next((u for u in uploads if isinstance(u, dict)
+    upload = next((u for u in reversed(uploads) if isinstance(u, dict)
                    and str(u.get("territory")) == territory
                    and str(u.get("rank")) == str(entry.get("rank"))
                    and str(u.get("artist", "")).casefold() == str(entry.get("artist", "")).casefold()
                    and str(u.get("track_title", "")).casefold() == str(entry.get("title", "")).casefold()), None)
-    if (not upload or upload.get("status") not in {"published", "uploaded_unlisted", "uploaded_private"}
-        or not upload.get("video_id") or not upload.get("upload_receipt")
+    upload_receipt = upload.get("upload_receipt") if isinstance(upload, dict) else None
+    if (
+        not upload or upload.get("status") not in {"published", "uploaded_unlisted", "uploaded_private"}
+        or str(upload.get("release_validity", "")).upper() == "INVALID"
+        or str(upload.get("status", "")).casefold().startswith("invalidated")
+        or not upload.get("video_id")
+        or not isinstance(upload_receipt, dict)
+        or str(upload_receipt.get("id") or "") != str(upload.get("video_id") or "")
         or upload.get("visibility_verified") is not True
-        or upload.get("target_channel") != EXPECTED_CHANNEL_ID):
+        or upload.get("target_channel") != EXPECTED_CHANNEL_ID
+    ):
         blockers.append("YOUTUBE_UPLOAD_RECEIPT_OR_CHANNEL_READBACK_MISSING")
     owner_auth = (release or {}).get("owner_authorization") if release else None
     if (not release or release.get("release_authorized") is not True
@@ -225,7 +249,7 @@ def main():
     report = {
         "schema_version": 1, "audited_at": datetime.now(timezone.utc).isoformat(),
         "status": "READY_FOR_RELEASE" if ready else "PRODUCTION_BLOCKED",
-        "completion_is_based_on": "actual files, hashes, technical QA, review records and YouTube receipts; AION does not pre-classify source-use permission or predict Content ID; never agent text/status",
+        "completion_is_based_on": "actual files, hashes, technical QA, review records and YouTube receipts; no pre-upload rights classification; YouTube copyright checks are post-upload and do not equal an absence-of-claims guarantee",
         "counts": counts, "chart_integrity": {"passed": chart_ok, "scope": "rank structure only; chart source contents and freshness are not independently verified by this artifact audit", "gaps": chart_gaps},
         "blocked_tracks": [x for x in results if x["status"] != "READY"],
         "tracks": results,

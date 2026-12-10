@@ -154,7 +154,7 @@ def run(territory: str, week: str | None = None) -> int:
     territories = TERRITORIES if territory == "both" else (territory,)
     expected = EXPECTED_PER_TERRITORY * len(territories)
     output_dir = OUTPUT / (week or week_key)
-    rendered, blocked, rights_pending = [], selection_blockers, []
+    rendered, blocked = [], selection_blockers
 
     for entry in selected:
         creative = entry.get("creative_work", {})
@@ -165,17 +165,6 @@ def run(territory: str, week: str | None = None) -> int:
         )
         label = f"{entry.get('territory')} #{entry.get('rank')} {label}"
         production_errors = validate_entry(entry, include_rights=False)
-        rights_errors = [
-            error for error in validate_entry(entry, include_rights=True)
-            if error not in production_errors
-            and error.startswith((
-                "master recording:", "composition/lyrics:",
-                "lyrics/synchronization:", "artwork:", "original work ownership:",
-            ))
-        ]
-        if rights_errors:
-            rights_pending.append({"track": label, "reasons": rights_errors,
-                                   "release_authorized": False})
         if production_errors:
             blocked.append({"track": label, "reasons": production_errors})
             continue
@@ -196,7 +185,7 @@ def run(territory: str, week: str | None = None) -> int:
     complete = len(rendered) == expected and not blocked
     report = {
         "week_key": week_key,
-        "status": "TOP10_RENDERED_QA_PASSED_PENDING_RIGHTS_AND_HUMAN_REVIEW" if complete
+        "status": "TOP10_RENDERED_QA_PASSED_PENDING_HUMAN_REVIEW" if complete
                   else ("PARTIAL_RENDER_WITH_BLOCKERS" if rendered else "BLOCKED_NO_VIDEO_OUTPUT"),
         "renderer": "FFmpeg/FFprobe in Android Termux",
         "territory_selection": territory,
@@ -205,7 +194,7 @@ def run(territory: str, week: str | None = None) -> int:
         "deduplication_replacements": deduplication_replacements,
         "rendered_count": len(rendered),
         "blocked": blocked,
-        "rights_pending": rights_pending,
+        "copyright_monitoring": "YOUTUBE_POST_UPLOAD_CHECKS",
         "publishing": "NOT_ATTEMPTED_BY_OFFLINE_RENDERER",
         "videos": rendered,
     }
@@ -235,16 +224,16 @@ def run(territory: str, week: str | None = None) -> int:
             "description": (
                 f"Lyric video for {video.get('title')} by {video.get('artist')}. "
                 f"Chart reference: {video.get('chart')} rank {video.get('rank')}, "
-                f"week {video.get('chart_week')}. Recording and lyric permissions, "
-                "owner authorization and independent release reviews must be verified "
-                "before upload."
+                f"week {video.get('chart_week')}. YouTube's post-upload copyright "
+                "checks and KoalaTV Copyright Guardian will report platform results. "
+                "Owner authorization and independent release reviews remain required before upload."
             ),
             "category_id": "10",
             "tags": ["KoalaTV", "Lyric Video", "Music Lyrics"],
             "privacy_status": None,
             "made_for_kids": None,
             "agent_approval": None,
-            "status": "PENDING_OWNER_RIGHTS_CONFIRMATION_AND_INDEPENDENT_REVIEW",
+            "status": "PENDING_OWNER_RELEASE_AUTHORIZATION_AND_INDEPENDENT_REVIEW",
         })
     (BASE / "original_release_candidates.json").write_text(json.dumps({
         "status": "PENDING_REVIEW_NOT_UPLOAD_AUTHORIZED",

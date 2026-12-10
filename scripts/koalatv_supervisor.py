@@ -244,9 +244,39 @@ def main():
             growth_analytics_bundle, video_retention_report, video_release_details,
             search_public_channels,
         )
-        channel_items = channel_summary("youtube_account_manager")
-        if not channel_items:
-            raise RuntimeError("YouTube OAuth succeeded but the authorized channel returned no channel record.")
+        try:
+            channel_items = channel_summary("youtube_account_manager")
+            if not channel_items:
+                raise RuntimeError("YouTube OAuth succeeded but the authorized channel returned no channel record.")
+        except Exception as exc:
+            detail = f"{type(exc).__name__}: {str(exc)[:900]}"
+            invalid_grant = "invalid_grant" in detail.casefold() or "token has been expired or revoked" in detail.casefold()
+            status = "blocked_youtube_reauthorization_required" if invalid_grant else "blocked_youtube_api"
+            lines += [
+                "## YouTube account baseline — BLOCKED",
+                "",
+                f"- Status: {status}",
+                f"- Evidence: {detail}",
+                (
+                    "- The stored YouTube refresh token was rejected. The channel owner must complete a fresh OAuth authorization with offline access; AION cannot repair a revoked refresh token in code."
+                    if invalid_grant else
+                    "- The authenticated YouTube channel read failed. No channel metrics or release verification are being reported as successful."
+                ),
+                "- No YouTube upload, deletion, privacy change or copyright dispute was attempted by this read-only baseline.",
+                "",
+            ]
+            result = {
+                "checked_at": now.isoformat(),
+                "status": status,
+                "error": detail,
+                "weekly_assignments": weekly_tasks,
+                "worker_recovery": worker_recovery,
+            }
+            report_path = REPORTS / "koalatv_hourly_supervisor_latest.md"
+            report_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+            print(json.dumps(result, indent=2, ensure_ascii=False))
+            print(f"Supervisor report saved: {report_path.relative_to(ROOT)}")
+            return 2
         channel = channel_items[0]
         stats = channel.get("statistics", {})
         snippet = channel.get("snippet", {})
