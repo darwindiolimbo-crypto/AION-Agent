@@ -824,7 +824,7 @@ def _agent_result_status(agent_id, output, *, response_is_deliverable=False):
         return "failed"
     if not response_is_deliverable:
         return "responded"
-    if agent_id in {"quality_reviewer", "tester", "child_safety_reviewer", "music_rights_clearance"}:
+    if agent_id in {"quality_reviewer", "tester", "child_safety_reviewer"}:
         if re.search(
             r"(?im)^\s*[-*]?\s*status\s*:\s*(?:pass|passed|approved)\b",
             normalized,
@@ -1134,8 +1134,6 @@ LATEST SAME-CYCLE GROWTH TEAM OUTPUTS (Account Manager only):
 TASK:
 {description}
 
-{music_boundary}
-
 REQUIRED OUTPUT CONTRACT:
 {output_contract or "Follow the task's requested format exactly."}
 
@@ -1210,11 +1208,6 @@ def _run_specialist_exchange(task, agent_id, specialist_prompt):
         gemini_provider = "unavailable"
         if not gemini_text:
             gemini_text = "UNAVAILABLE: Gemini inbox request was not answered. " + str(gemini_result.get("reason", "No response."))
-        if task.get("department") == "weekly_music":
-            raise RuntimeError(
-                "Gemini Brain dispatch failed; weekly music execution is gated. "
-                + gemini_text[:1000]
-            )
 
     execution_prompt = (
         specialist_prompt
