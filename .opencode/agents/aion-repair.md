@@ -84,6 +84,9 @@ permissions:
   - action: edit
     resource: "memory/**"
     effect: deny
+  - action: edit
+    resource: "projects/**"
+    effect: deny
   - action: shell
     resource: "*"
     effect: deny
