@@ -10,6 +10,12 @@ on:
         description: "Comma-separated task IDs to process (for example: 42)"
         required: false
         type: string
+  # Explicit owner task dispatches are encoded in the commit message marker.
+  # Ordinary pushes and worker-generated commits do not start this worker.
+  push:
+    branches: [main]
+    paths:
+      - "data/active_task_scope.json"
 permissions:
   contents: write
   actions: write
@@ -22,7 +28,7 @@ concurrency:
 
 jobs:
   process-pending-queue:
-    if: github.event_name != 'push' || github.actor != 'github-actions[bot]'
+    if: github.event_name != 'push' || contains(github.event.head_commit.message, 'AION-DISPATCH-TASK:')
     # This worker uses Python's standard library and Gemini's free API; do not depend on the phone runner being online.
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -38,6 +44,20 @@ jobs:
       # Cloud worker scope: task orchestration, reports and evidence verification.
       # Episode capture/render must be performed by the configured media-production runner;
       # a cloud report or prompt is never a completed video deliverable.
+
+      - name: Resolve explicit task dispatch from owner commit
+        id: dispatch
+        if: github.event_name == 'push'
+        env:
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          TASK_IDS="$(printf '%s' "$COMMIT_MESSAGE" | sed -n 's/.*AION-DISPATCH-TASK: \\([0-9,]*\\).*/\\1/p' | head -n 1)"
+          if [ -z "$TASK_IDS" ]; then
+            echo "::error::Owner dispatch commit is missing AION-DISPATCH-TASK marker."
+            exit 1
+          fi
+          echo "task_ids=$TASK_IDS" >> "$GITHUB_OUTPUT"
+          echo "Explicit owner task dispatch: $TASK_IDS"
 
       - name: Run independent task completion auditor and write specialist handoffs
         timeout-minutes: 3
@@ -55,7 +75,7 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           AION_MAX_OUTPUT_TOKENS: "2500"
           AION_MAX_TASKS_PER_RUN: "1"
-          AION_TASK_IDS: ${{ inputs.task_ids || '' }}
+          AION_TASK_IDS: ${{ inputs.task_ids || steps.dispatch.outputs.task_ids || '' }}
           # Legacy non-Roblox queues remain outside the active production scope.
           AION_EXCLUDE_TASK_IDS: "5,34"
           AION_WORKER_LOCK_PATH: /tmp/aion-worker.lock
