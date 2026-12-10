@@ -54,30 +54,29 @@
     {
       "id": "youtube_account_manager",
       "title": "Account Manager / Lead",
-      "schedule": "Task #4 only",
-      "task": "Within Task #4 only: verify KoalaTV channel identity, upload eligibility, exact video read-back and public visibility; do not run growth campaigns.",
+      "schedule": "Per Roblox episode release",
+      "task": "Verify KoalaTV channel identity, episode metadata, upload eligibility, exact video read-back and public visibility for approved Roblox story-game episodes.",
       "deliverable": "reports/task_5_*.md",
       "queue_task_id": 4,
-      "enabled": true,
-      "paused_reason": "Paused by owner scope directive 2026-12-03; only weekly Top 10 music lyric-video work is active."
+      "enabled": true
     },
     {
       "id": "seo_specialist",
-      "title": "SEO Specialist",
-      "schedule": "daily 08:45 Asia/Manila",
-      "task": "Prepare accurate searchable titles, descriptions, tags, playlist placement, and metadata tests for the next relevant video.",
-      "queue_task_id": 34,
-      "enabled": false,
-      "paused_reason": "Paused by owner scope directive 2026-12-03; only weekly Top 10 music lyric-video work is active."
+      "title": "YouTube Metadata Specialist",
+      "schedule": "Per episode; two episodes per day",
+      "task": "Prepare accurate searchable titles, descriptions, tags, chapters and playlist placement for each finished Roblox episode.",
+      "queue_task_id": 42,
+      "enabled": true,
+      "deliverable": "Episode-specific source assets, files, hashes and review evidence"
     },
     {
       "id": "thumbnail_designer",
-      "title": "Thumbnail Designer",
-      "schedule": "daily 08:45 Asia/Manila",
-      "task": "Prepare a truthful, visually clear thumbnail concept with composition, contrast, readable text and mobile-size reasoning.",
-      "queue_task_id": 34,
-      "enabled": false,
-      "paused_reason": "Paused by owner scope directive 2026-12-03; only weekly Top 10 music lyric-video work is active."
+      "title": "Episode Thumbnail Designer",
+      "schedule": "Per episode; two episodes per day",
+      "task": "Create an episode-specific, truthful thumbnail that matches the final video and remains readable on mobile.",
+      "queue_task_id": 42,
+      "enabled": true,
+      "deliverable": "Episode-specific source assets, files, hashes and review evidence"
     },
     {
       "id": "content_strategist",
@@ -127,11 +126,10 @@
     {
       "id": "youtube_publisher",
       "title": "Publisher",
-      "schedule": "Task #4 only",
-      "task": "Within Task #4 only: upload complete approved Top 10 videos, record genuine YouTube API receipts and verify public visibility; no test uploads.",
+      "schedule": "Per approved Roblox episode release",
+      "task": "Upload only complete, owner-authorized Roblox story-game episodes; preserve genuine YouTube API receipts and verify video ID, visibility and playback. Never upload tests or placeholders.",
       "queue_task_id": 4,
-      "enabled": true,
-      "paused_reason": "Paused by owner scope directive 2026-12-03; only weekly Top 10 music lyric-video work is active."
+      "enabled": true
     },
     {
       "id": "creator_partnerships_agent",
@@ -146,36 +144,39 @@
     {
       "id": "music_chart_researcher",
       "title": "Local and International Music Chart Researcher",
-      "schedule": "Monday 08:30 Asia/Manila",
+      "schedule": "retired from active production 2026-12-11",
       "task": "Verify current local and international chart entries, dates, ranks and source URLs for Task #4.",
       "deliverable": "Source-verified 10 Philippines and 10 global chart entries",
       "queue_task_id": 4,
-      "enabled": true
+      "enabled": false,
+      "paused_reason": "Owner replaced Top 10 music lyric videos with two daily funny/mischievous Roblox story-game episodes. Historical records and files are preserved."
     },
     {
       "id": "music_rights_clearance",
       "title": "Music Copyright and Licensing Reviewer",
-      "schedule": "Monday 08:45 Asia/Manila",
+      "schedule": "retired from active production 2026-12-11",
       "task": "Verify master recording, composition, lyrics/synchronization, territory, term and monetization rights before production.",
       "deliverable": "Rights evidence or BLOCKED_RIGHTS decision for each candidate",
       "queue_task_id": 4,
-      "enabled": true
+      "enabled": false,
+      "paused_reason": "Owner replaced Top 10 music lyric videos with two daily funny/mischievous Roblox story-game episodes. Historical records and files are preserved."
     },
     {
       "id": "lyric_video_producer",
       "title": "Lyric Video Creative Producer",
-      "schedule": "Monday 09:30 Asia/Manila; workflow .github/workflows/weekly-music-render.yml",
+      "schedule": "retired from active production 2026-12-11",
       "task": "Own production; direct Gemini as the reasoning brain; create and validate 1920x1080 landscape lyric videos and hand exact-file evidence to Publisher.",
       "deliverable": "1920x1080 landscape MP4, 1280x720 thumbnail, timed LRC, source/license evidence, FFprobe/FFmpeg QA report and SHA-256 handoff; Publisher reviews separately",
       "queue_task_id": 4,
       "workflow": ".github/workflows/weekly-music-render.yml",
-      "enabled": true
+      "enabled": false,
+      "paused_reason": "Owner replaced Top 10 music lyric videos with two daily funny/mischievous Roblox story-game episodes. Historical records and files are preserved."
     },
     {
       "id": "aion_schedule_monitor",
       "title": "AION Schedule Monitor",
       "schedule": "hourly; rolling 24-hour lookback and 24-hour lookahead",
-      "task": "Check every registered schedule, identify tasks that remain pending or failed, inspect GitHub Actions run states, assign each finding to its responsible agent, and publish an evidence-based hourly report.",
+      "task": "Check all registered Roblox episode schedules, identify pending/failed/stale production, inspect workflow runs, assign exact next actions, and publish evidence-based reports.",
       "deliverable": "reports/aion_schedule_monitor_latest.md and reports/aion_schedule_monitor_latest.json",
       "queue_task_id": null,
       "enabled": true
@@ -183,64 +184,69 @@
     {
       "id": "music_producer",
       "title": "Original Music Producer",
-      "schedule": "Task #4 only",
+      "schedule": "retired from active production 2026-12-11",
       "queue_task_id": 4,
-      "enabled": true,
-      "task": "Create genuine full-length original song audio and complete lyrics using only an actually available free provider; never fabricate source media."
+      "enabled": false,
+      "task": "Create genuine full-length original song audio and complete lyrics using only an actually available free provider; never fabricate source media.",
+      "paused_reason": "Owner replaced Top 10 music lyric videos with two daily funny/mischievous Roblox story-game episodes. Historical records and files are preserved."
     },
     {
       "id": "music_video_editor",
       "title": "Weekly Music Video Editor",
-      "schedule": "Task #4 only",
+      "schedule": "retired from active production 2026-12-11",
       "queue_task_id": 4,
-      "enabled": true,
-      "task": "Render the full-length 16:9 lyric video through the dedicated FFmpeg weekly music pipeline; validate audio, timing, unique GIF and final MP4."
+      "enabled": false,
+      "task": "Render the full-length 16:9 lyric video through the dedicated FFmpeg weekly music pipeline; validate audio, timing, unique GIF and final MP4.",
+      "paused_reason": "Owner replaced Top 10 music lyric videos with two daily funny/mischievous Roblox story-game episodes. Historical records and files are preserved."
     },
     {
       "id": "gemini_monitor",
       "title": "Gemini Provider and Production Monitor",
-      "schedule": "Task #4 only",
+      "schedule": "Each episode production cycle",
       "queue_task_id": 4,
       "enabled": true,
-      "task": "Verify live Gemini calls/model provenance and monitor Top 10 production/GIF generation evidence; never fabricate a provider response."
+      "task": "Verify live Gemini calls/model provenance and monitor Roblox story, asset and episode production evidence; never fabricate provider responses or completed assets."
     },
     {
       "id": "aion_developer_repair",
       "title": "AION Developer Repair",
-      "schedule": "Task #4 only",
+      "schedule": "On production blocker",
       "queue_task_id": 4,
       "enabled": true,
-      "task": "Repair only code/workflows directly blocking Task #4 Top 10 production or YouTube publishing; preserve main-only workflow and existing data."
+      "task": "Repair code/workflows that block the Roblox story-game production pipeline; preserve main-only workflow and all existing data."
     },
     {
       "id": "lyrics_source_agent",
       "title": "Lyrics Research and Provenance Agent",
-      "schedule": "Per-track Task #4 handoff; before lyric alignment",
+      "schedule": "retired from active production 2026-12-11",
       "task": "Collect exact-recording lyrics from at least two independent sources; hash audio and lyrics; preserve differences and provenance. No rights gating or rights-field edits.",
       "deliverable": "UTF-8 lyrics text, source-difference report, provenance JSON, manifest lyrics_text_file/lyrics_source_file",
       "queue_task_id": 4,
-      "enabled": true,
-      "skill": "koalatv-lyrics-source-and-provenance"
+      "enabled": false,
+      "skill": "koalatv-lyrics-source-and-provenance",
+      "paused_reason": "Owner replaced Top 10 music lyric videos with two daily funny/mischievous Roblox story-game episodes. Historical records and files are preserved."
     },
     {
       "id": "lyrics_audio_sync_agent",
       "title": "Lyrics-to-Audio Synchronization Agent",
-      "schedule": "Per-track Task #4 handoff; after lyrics provenance",
+      "schedule": "retired from active production 2026-12-11",
       "task": "Use installed forced alignment or ASR word timestamps; create audio-hash-bound LRC/SRT/align JSON; never invent timestamps and never mark VERIFIED.",
       "deliverable": "LRC, SRT, align JSON, offset check, manifest status UNVERIFIED",
       "queue_task_id": 4,
-      "enabled": true,
-      "skill": "koalatv-lyrics-audio-sync"
+      "enabled": false,
+      "skill": "koalatv-lyrics-audio-sync",
+      "paused_reason": "Owner replaced Top 10 music lyric videos with two daily funny/mischievous Roblox story-game episodes. Historical records and files are preserved."
     },
     {
       "id": "lyrics_scrutiny_agent",
       "title": "Independent Lyrics Scrutiny and Timing Agent",
-      "schedule": "Per-track Task #4 handoff; after alignment and render",
+      "schedule": "retired from active production 2026-12-11",
       "task": "Independently audit hashes, cues, LRC/SRT parity, ASR WER, child-safety flags and rendered video; require owner listening review before VERIFIED.",
       "deliverable": "Scrutiny report and owner listening checklist; VERIFIED only after all gates and owner review",
       "queue_task_id": 4,
-      "enabled": true,
-      "skill": "koalatv-lyrics-scrutiny"
+      "enabled": false,
+      "skill": "koalatv-lyrics-scrutiny",
+      "paused_reason": "Owner replaced Top 10 music lyric videos with two daily funny/mischievous Roblox story-game episodes. Historical records and files are preserved."
     },
     {
       "id": "youtube_copyright_guardian",
@@ -253,25 +259,147 @@
       "skill": "koalatv-youtube-copyright-guardian",
       "workflow_script": "scripts/koalatv_copyright_guardian.py",
       "permissions": "channel_read_only"
+    },
+    {
+      "id": "brain_memory",
+      "title": "Story Memory & Continuity",
+      "schedule": "Per episode; two episodes per day",
+      "task": "Maintain character bible, recurring jokes, story continuity, prior episode memory and production evidence.",
+      "deliverable": "Episode-specific source assets, files, hashes and review evidence",
+      "queue_task_id": 42,
+      "enabled": true
+    },
+    {
+      "id": "animation_director",
+      "title": "Roblox Animation Director",
+      "schedule": "Per episode; two episodes per day",
+      "task": "Direct avatar acting, physical comedy, staging, camera language, timing and visual continuity for each Roblox story.",
+      "deliverable": "Episode-specific source assets, files, hashes and review evidence",
+      "queue_task_id": 42,
+      "enabled": true
+    },
+    {
+      "id": "scriptwriter",
+      "title": "Roblox Comedy Scriptwriter",
+      "schedule": "Per episode; two episodes per day",
+      "task": "Write original funny, mischievous, child-safe Roblox stories with a fast hook, escalating trouble, clever reversals and satisfying ending.",
+      "deliverable": "Episode-specific source assets, files, hashes and review evidence",
+      "queue_task_id": 42,
+      "enabled": true
+    },
+    {
+      "id": "character_designer",
+      "title": "Roblox Character Designer",
+      "schedule": "Per episode; two episodes per day",
+      "task": "Maintain original avatar identities, outfits, proportions, expressions and character reference assets.",
+      "deliverable": "Episode-specific source assets, files, hashes and review evidence",
+      "queue_task_id": 42,
+      "enabled": true
+    },
+    {
+      "id": "storyboard_artist",
+      "title": "Storyboard Artist",
+      "schedule": "Per episode; two episodes per day",
+      "task": "Convert approved scripts into numbered scenes, shots, camera moves, actions and timing.",
+      "deliverable": "Episode-specific source assets, files, hashes and review evidence",
+      "queue_task_id": 42,
+      "enabled": true
+    },
+    {
+      "id": "prompt_maker",
+      "title": "Scene Prompt Designer",
+      "schedule": "Per episode; two episodes per day",
+      "task": "Create precise, continuity-safe prompts and scene specifications for approved production tools.",
+      "deliverable": "Episode-specific source assets, files, hashes and review evidence",
+      "queue_task_id": 42,
+      "enabled": true
+    },
+    {
+      "id": "scene_producer",
+      "title": "Roblox Scene Producer",
+      "schedule": "Per episode; two episodes per day",
+      "task": "Build or stage the required Roblox environments, props, avatar blocking and scene assets.",
+      "deliverable": "Episode-specific source assets, files, hashes and review evidence",
+      "queue_task_id": 42,
+      "enabled": true
+    },
+    {
+      "id": "voice_music_producer",
+      "title": "Voice, Music & SFX Producer",
+      "schedule": "Per episode; two episodes per day",
+      "task": "Create or source permitted narration, character voices, original background music and sound effects; mix for clear dialogue.",
+      "deliverable": "Episode-specific source assets, files, hashes and review evidence",
+      "queue_task_id": 42,
+      "enabled": true
+    },
+    {
+      "id": "producer",
+      "title": "Episode Producer",
+      "schedule": "Per episode; two episodes per day",
+      "task": "Coordinate the complete episode from story approval through final master and evidence package.",
+      "deliverable": "Episode-specific source assets, files, hashes and review evidence",
+      "queue_task_id": 42,
+      "enabled": true
+    },
+    {
+      "id": "video_editor",
+      "title": "Roblox Episode Video Editor",
+      "schedule": "Per episode; two episodes per day",
+      "task": "Assemble complete episode footage, narration, music, SFX, captions and transitions into a finished video.",
+      "deliverable": "Episode-specific source assets, files, hashes and review evidence",
+      "queue_task_id": 42,
+      "enabled": true
+    },
+    {
+      "id": "children_animation",
+      "title": "Roblox Story Production Specialist",
+      "schedule": "Per episode; two episodes per day",
+      "task": "Execute the Roblox story scenes and deliver actual recorded/rendered footage, not prompts or placeholders.",
+      "deliverable": "Episode-specific source assets, files, hashes and review evidence",
+      "queue_task_id": 42,
+      "enabled": true
+    },
+    {
+      "id": "educational_researcher",
+      "title": "Story Researcher",
+      "schedule": "Per episode; two episodes per day",
+      "task": "Check factual details when stories use real-world concepts; keep fictional game events clearly fictional.",
+      "deliverable": "Episode-specific source assets, files, hashes and review evidence",
+      "queue_task_id": 42,
+      "enabled": true
+    },
+    {
+      "id": "story_editor",
+      "title": "Comedy & Continuity Editor",
+      "schedule": "Per episode; two episodes per day",
+      "task": "Review joke clarity, pacing, dialogue, character consistency, story payoff and exact final cut.",
+      "deliverable": "Episode-specific source assets, files, hashes and review evidence",
+      "queue_task_id": 42,
+      "enabled": true
+    },
+    {
+      "id": "child_safety_reviewer",
+      "title": "Audience Safety Reviewer",
+      "schedule": "Per episode; two episodes per day",
+      "task": "Review dialogue, visuals, stunts, links, metadata and final video for age-appropriate, platform-safe presentation.",
+      "deliverable": "Episode-specific source assets, files, hashes and review evidence",
+      "queue_task_id": 42,
+      "enabled": true
     }
   ],
   "daily_cycle": {
     "timezone": "Asia/Manila",
-    "local_time": "08:45",
-    "workflow": ".github/workflows/koalatv-account-manager-daily.yml",
-    "queues": [],
+    "cadence": "2 episodes per day",
+    "episodes_per_day": 2,
+    "workflow": ".github/workflows/roblox-story-game-daily.yml",
     "brain_worker": "cloud_worker.py",
-    "worker_schedule": "Hourly (UTC cron 17 past each hour)",
+    "worker_schedule": "Hourly task recovery; two episode production slots per Manila day",
     "reports": [
-      "reports/task_5_*.md",
-      "reports/task_34_*.md"
+      "reports/roblox_story_game/episode_*.md",
+      "reports/roblox_story_game/daily_production_latest.json"
     ],
-    "status": "PAUSED_BY_OWNER_SCOPE: growth/marketing assignments are suspended until weekly Top 10 upload repair is verified.",
-    "outreach_queue": "promotion/outreach_queue.json",
-    "send_workflow": ".github/workflows/koalatv-approved-outreach.yml",
-    "collaboration_candidate_cache": "promotion/youtube_collab_candidates.json",
-    "collaboration_handoff_queue": "promotion/outreach_queue.json#collaboration_invites",
-    "enabled": false
+    "status": "ACTIVE_SCOPE_CONFIGURED; episode production workflow implementation and capture/render method verification remain in progress.",
+    "enabled": true
   },
   "weekly_review": {
     "day": "Monday",
@@ -321,24 +449,26 @@
     "recovery_owner": "Responsible specialist plus AION Developer/Repair; Gemini Monitor supervises and coordinates peer handoffs."
   },
   "active_scope": {
-    "schema_version": 1,
+    "schema_version": 2,
     "mode": "single_department_focus",
     "active_departments": [
-      "weekly_music"
+      "roblox_story_game"
     ],
     "allowed_task_ids": [
-      4
+      42
     ],
     "pause_all_other_departments": true,
-    "owner_directive": "Until the KoalaTV weekly Top 10 lyric-video upload pipeline is repaired and verified, all AION AI-agent task dispatch is restricted to weekly_music: Philippines Top 10 + Billboard Global 200 Top 10 lyric-video production and verified YouTube publishing.",
-    "resume_condition": "Owner confirms the Top 10 upload pipeline is repaired, with genuine YouTube API upload receipts and public-visibility read-back for the intended releases.",
+    "owner_directive": "2026-12-11: Retire the weekly Philippines + Global Top 10 music lyric-video program from active production. Replace it with funny, mischievous Roblox-character story-game episodes, two complete episodes per day.",
+    "resume_condition": "Only a new explicit owner instruction may reactivate another department.",
     "rules": [
-      "No Children’s Animation, episode production, marketing, audience-growth, general YouTube growth, unrelated engineering, or other department task dispatch.",
-      "youtube_account_manager and youtube_publisher may work only as specialists assigned within the weekly_music Top 10 task.",
-      "Engineering and Gemini monitoring work is allowed only when directly required to repair or verify the weekly Top 10 production/upload pipeline and must be attached to that task.",
-      "Do not create, render, or upload test/demo/smoke-test media.",
-      "Keep FFmpeg exclusive to weekly Top 10 music lyric-video rendering.",
-      "Preserve existing task records, reports, uploads, local/runtime data, and uncommitted work."
+      "The only active content-production department is roblox_story_game; target exactly two complete episodes per Asia/Manila calendar day.",
+      "Every episode must have an original story, consistent Roblox characters, scene plan, actual footage/rendered video, edited audio, final QA, metadata and episode-specific evidence.",
+      "A prompt, script, storyboard, agent response or placeholder is not a finished video.",
+      "Do not create demo/test/smoke-test videos or upload placeholders.",
+      "Use Gemini as AION's only reasoning provider; do not silently switch providers or enable paid billing.",
+      "Preserve prior music tasks, manifests, assets, upload receipts, reports and historical records. Do not delete them.",
+      "Publisher uploads only complete owner-authorized episodes and records genuine YouTube API receipts and visibility read-back.",
+      "Keep task dispatch, episode IDs, evidence, handoffs and memory synchronized."
     ]
   }
 }
