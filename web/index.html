@@ -20,7 +20,7 @@ button.active{background:#294c6d;border-color:#9bd4ff!important}
 .grid{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}.metric{font-family:ui-monospace,monospace;color:#9bd4ff}
 textarea,input{box-shadow:none}.pill{border-radius:2px}
 #pixelStudio{border-radius:2px;border:3px solid #456a8d;box-shadow:6px 6px 0 #040912;background:#091523}
-#pixelStage{height:390px;border-radius:2px;border:3px solid #456a8d;background:#0b1420;image-rendering:pixelated}
+#pixelStage{height:520px;border-radius:2px;border:3px solid #456a8d;background:#0b1420;image-rendering:pixelated}
 .pixel-worker,.pixel-board>div,.pixel-asset{border-radius:2px}.pixel-worker{border-width:2px}
 .pixel-worker b{font-size:11px;letter-spacing:.04em}.pixel-worker small{display:block;margin-top:4px;overflow-wrap:anywhere}
 .pixel-board{grid-template-columns:1fr}.pixel-assets{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
@@ -28,11 +28,11 @@ textarea,input{box-shadow:none}.pill{border-radius:2px}
 #pixelDispatchBar strong{color:#9bd4ff}#pixelStartWorker{background:#285c4c;border-color:#69c7a0!important}
 .pixel-led{display:inline-block;width:9px;height:9px;background:#7fe0a8;margin-right:6px;box-shadow:0 0 0 2px #264638}
 .pixel-led.off{background:#f2c14e;box-shadow:0 0 0 2px #594622}
-@media(max-width:650px){#pixelStage{height:260px}header{padding:12px;align-items:flex-start;flex-direction:column}main{padding:0 10px}}
+#officeToolbar{margin:10px 0}#officePanel{margin:10px 0;min-height:60px}#pixelStage{height:520px;cursor:crosshair;touch-action:pan-y}#pixelStage:focus{outline:3px solid #8ecbff;outline-offset:2px}@media(max-width:650px){#pixelStage{height:390px}header{padding:12px;align-items:flex-start;flex-direction:column}main{padding:0 10px}}
 </style></head><body><header><b>AION / 2D PIXEL WORKPLACE <small id="buildId">BUILD · WAITING FOR API</small></b><span id="connection">CONNECTING…</span></header><main>
 <nav><button class="active" data-page="pixelStudioPage">Pixel Production Floor</button><button data-page="overview">Operations</button><button data-page="chat">AI Chat</button><button data-page="schedules">Schedules</button><button data-page="departments">Agents</button><button data-page="approvals">Approvals</button><button data-page="logs">Activity</button></nav>
 
-<section id="pixelStudioPage"><div id="pixelStudio"><h2>2D PIXEL PRODUCTION FLOOR</h2><p class="muted">Five animated pixel workers · live owner-scoped task state · actual artifact inventory. Sprite animation is the Workplace interface; production assets are listed separately below.</p><div id="pixelDispatchBar"><div><span class="pixel-led off" id="pixelGeminiLed"></span><strong id="pixelGeminiState">GEMINI · CHECKING</strong><div class="muted" id="pixelQueueState">Checking eligible production tasks…</div></div><div><button id="pixelStartWorker" disabled>DISPATCH EPISODE WORK</button></div></div><canvas id="pixelStage" width="960" height="360" aria-label="Animated 2D pixel art worker studio"></canvas><div id="pixelRoster"></div><div class="pixel-board"><div><h3>Episode production status</h3><div id="pixelTaskStatus" class="muted">Loading task evidence…</div></div><div><h3>Actual pixel assets and renders</h3><div id="pixelAssetSummary" class="muted">Scanning production files…</div><div id="pixelAssets" class="pixel-assets"></div></div></div></div></section>
+<section id="pixelStudioPage"><div id="pixelStudio"><h2>MY VIRTUAL OFFICE</h2><p class="muted">One shared office world · live Workplace agents and tasks · switch between 2D pixel RPG and 3D isometric views.</p><div id="officeToolbar" class="row"><button id="office2d" class="active" type="button">2D RPG</button><button id="office3d" type="button">3D ISOMETRIC</button><input id="officeSearch" aria-label="Find an agent" placeholder="Find agent…" /><span class="muted" id="officeHint">Click an agent or workstation · arrow keys move selected agent</span></div><div id="officePanel" class="pixel-empty" role="status">Select an agent, workstation or room to inspect live Workplace information.</div><div id="pixelDispatchBar"><div><span class="pixel-led off" id="pixelGeminiLed"></span><strong id="pixelGeminiState">GEMINI · CHECKING</strong><div class="muted" id="pixelQueueState">Checking eligible production tasks…</div></div><div><button id="pixelStartWorker" disabled>DISPATCH EPISODE WORK</button></div></div><canvas id="pixelStage" width="1200" height="650" tabindex="0" aria-label="Interactive 2D and 3D isometric virtual office. Use arrow keys to move selected agent."></canvas><div id="pixelRoster"></div><div class="pixel-board"><div><h3>Episode production status</h3><div id="pixelTaskStatus" class="muted">Loading task evidence…</div></div><div><h3>Actual pixel assets and renders</h3><div id="pixelAssetSummary" class="muted">Scanning production files…</div><div id="pixelAssets" class="pixel-assets"></div></div></div></div></section>
 <section id="overview" class="hidden"><div class="grid"><div class="card">Tasks<div class="metric" id="total">—</div></div><div class="card">Pending<div class="metric" id="pending">—</div></div><div class="card">Working<div class="metric" id="working">—</div></div><div class="card">Review<div class="metric" id="review">—</div></div></div><div class="card"><h3>AI providers</h3><div id="providers" class="muted">Loading…</div><p class="muted" id="updated"></p></div><div class="card"><h3>AI agent activity</h3><p id="agentActivity" class="muted">Loading specialist activity…</p></div><div class="card"><h3>AION dispatcher</h3><p id="workerState" class="muted">Checking worker…</p><p id="workerQueue" class="muted">Checking eligible queue…</p><button id="startWorker">Start pending work</button><p class="muted">Workplace uses one Uvicorn process for one coherent in-process dispatcher, protected by a shared SQLite lease against duplicate starts. Queue and agent activity counts are filtered to the active owner task scope and include retry/dependency gates. Manual dispatch performs a live Gemini preflight before starting any task. Schedules read repository inventory and workflow cron expressions.</p></div></section>
 <section id="chat" class="hidden"><div class="card"><h2>Chat with AION</h2><p class="muted">AI provider: <strong>Gemini-only reasoning · 2D pixel production</strong></p><div id="chatlog" class="chat"></div><textarea id="message" placeholder="Give AION an instruction"></textarea><button id="send">Send</button></div><div class="card"><h3>Long-term memory</h3><p class="muted">Only save facts you explicitly approve. Do not save passwords, API keys or other secrets.</p><textarea id="memoryText" placeholder="A fact or project decision AION should remember"></textarea><button id="saveMemory">Save approved memory</button><div id="memoryItems" class="muted"></div></div></section>
 <section id="schedules" class="hidden"><div class="card"><h2>Schedule health</h2><p class="muted" id="scheduleUpdated">Loading registered schedules…</p><div id="scheduleSummary" class="grid"></div></div><div class="card"><h2>Next 24 hours</h2><div id="upcomingSchedules"></div></div><div class="card"><h2>Missed schedule occurrences · last 24 hours</h2><div id="overdueSchedules"></div></div><div class="card"><h2>Registered agents and workflow cadences</h2><div id="scheduleInventory"></div></div></section>
@@ -168,7 +168,79 @@ setInterval(()=>{status().catch(e=>$("connection").textContent=e.message);if(!$(
 $("send").onclick=async()=>{const m=$("message").value.trim();if(!m)return;$("chatlog").append(node("div",m,"bubble user"));$("message").value="";$("send").disabled=true;try{const d=await api("/api/chat",{method:"POST",body:JSON.stringify({message:m,provider:"gemini"})});$("chatlog").append(node("div","["+d.provider+" / "+d.model+"] "+d.response,"bubble assistant"))}catch(e){$("chatlog").append(node("div",e.message,"bubble assistant"))}finally{$("send").disabled=false}};
 async function loadMemory(){const d=await api("/api/memory");$("memoryItems").replaceChildren();if(!d.items.length){$("memoryItems").textContent="No approved long-term facts or matching task episodes yet.";return}d.items.forEach(item=>{const content=item.content||item.summary||"";const source=item.source||item.agent||"memory";$("memoryItems").append(node("p","["+source+"] "+content,"muted"))})}
 $("saveMemory").onclick=async()=>{const content=$("memoryText").value.trim();if(!content)return;try{await api("/api/memory",{method:"POST",body:JSON.stringify({content,category:"general"})});$("memoryText").value="";await loadMemory()}catch(e){$("memoryItems").textContent=e.message}};
-drawPixelStudio();
+
+/* Shared 2D/3D virtual-office world. All agent identity and activity comes from /api/agents. */
+let officeMode="2d",officeSelected=null,officePositions={},officeHits=[],officeLastAgents=[];
+const officeRooms=[
+ {name:"MANAGEMENT",x:30,y:45,w:245,h:150,color:"#29415b"},
+ {name:"PRODUCTION FLOOR",x:300,y:45,w:570,h:340,color:"#1d3b43"},
+ {name:"MEETING ROOM",x:895,y:45,w:265,h:150,color:"#4a3c58"},
+ {name:"COFFEE BAR",x:30,y:430,w:245,h:165,color:"#55412f"},
+ {name:"LOUNGE",x:895,y:430,w:265,h:165,color:"#39465b"}
+];
+function officeAgentId(a){return String(a.agent_id||a.id||a.name||"agent")}
+function officeStatus(a){return String(a.status||"unknown").toLowerCase()}
+function officeColor(a){const st=officeStatus(a);return st==="failed"?"#ef7777":st==="running"||st==="in_progress"?"#7fe0a8":st==="completed"||st==="successful"||st==="passed"?"#83b9ff":"#d5b879"}
+function officePosition(a,i){const id=officeAgentId(a);if(!officePositions[id]){const col=i%5,row=Math.floor(i/5);officePositions[id]={x:345+col*105,y:155+row*125};}return officePositions[id]}
+function officePanel(title,lines){const p=$("officePanel");if(!p)return;p.replaceChildren(node("b",title));lines.forEach(v=>p.append(node("p",v,"muted")))}
+function officeSelectAgent(a){officeSelected=officeAgentId(a);officePanel(a.name||officeSelected,["Agent ID: "+officeSelected,"Department: "+(a.department||"not reported"),"Status: "+officeStatus(a),"Task: "+(a.task_id?"#"+a.task_id:"not assigned"),"Updated: "+(a.updated_at||"not reported"),a.error?"Reported error: "+a.error:"No reported error"]);drawPixelStudio()}
+function officeFurniture(ctx,room){
+ const {x,y,w,h,name}=room;
+ pixelRect(ctx,x,y,w,h,room.color);pixelRect(ctx,x,y,w,5,"#7190a8");pixelRect(ctx,x,y+h-5,w,5,"#7190a8");pixelRect(ctx,x,y,5,h,"#7190a8");pixelRect(ctx,x+w-5,y,5,h,"#7190a8");
+ ctx.fillStyle="#e2efff";ctx.font="bold 15px monospace";ctx.fillText(name,x+14,y+24);
+ if(name==="MANAGEMENT"){pixelRect(ctx,x+55,y+65,130,42,"#815e43");pixelRect(ctx,x+82,y+48,74,28,"#355b76");pixelRect(ctx,x+96,y+54,46,15,"#102033");pixelRect(ctx,x+95,y+112,48,22,"#5b7188")}
+ if(name==="MEETING ROOM"){pixelRect(ctx,x+48,y+67,170,42,"#89694c");for(let n=0;n<4;n++)pixelRect(ctx,x+60+n*43,y+48,24,14,"#8aa0b3")}
+ if(name==="COFFEE BAR"){pixelRect(ctx,x+25,y+65,190,30,"#986c45");pixelRect(ctx,x+145,y+38,35,26,"#d3b58a");pixelRect(ctx,x+152,y+43,21,14,"#493a31");for(let n=0;n<3;n++)pixelRect(ctx,x+45+n*55,y+105,18,18,"#b88b59")}
+ if(name==="LOUNGE"){pixelRect(ctx,x+35,y+70,95,48,"#657f9c");pixelRect(ctx,x+35,y+60,95,16,"#91a9bf");pixelRect(ctx,x+155,y+78,55,30,"#987957");pixelRect(ctx,x+165,y+85,35,14,"#d0b18a")}
+ if(name==="PRODUCTION FLOOR"){for(let n=0;n<3;n++){const dx=x+24+n*175;pixelRect(ctx,dx,y+62,112,34,"#8a6749");pixelRect(ctx,dx+30,y+28,52,30,"#416785");pixelRect(ctx,dx+35,y+33,42,18,"#101c2b");pixelRect(ctx,dx+46,y+96,24,20,"#627d93")}}
+}
+function officeDrawAgent(ctx,a,i){
+ const id=officeAgentId(a),p=officePosition(a,i),selected=id===officeSelected,active=officeStatus(a)==="running"||officeStatus(a)==="in_progress",c=officeColor(a),bob=active?Math.sin((pixelFrame+i*4)/5)*3:0;
+ const x=p.x,y=p.y+bob;
+ pixelRect(ctx,x-18,y-8,54,13,"#79583f");pixelRect(ctx,x-14,y+5,7,24,"#594534");pixelRect(ctx,x+29,y+5,7,24,"#594534");
+ pixelRect(ctx,x-6,y-65,34,28,"#d7a77f");pixelRect(ctx,x-8,y-71,36,11,"#403c4b");pixelRect(ctx,x-10,y-38,40,34,c);pixelRect(ctx,x-7,y-4,13,20,"#30435e");pixelRect(ctx,x+15,y-4,13,20,"#30435e");
+ pixelRect(ctx,x+1,y-57,4,4,"#172333");pixelRect(ctx,x+17,y-57,4,4,"#172333");
+ ctx.fillStyle="#f1f5fa";ctx.font="11px monospace";const label=String(a.name||id).slice(0,22);ctx.fillText(label,x-20,y+39);
+ ctx.fillStyle=c;ctx.fillText(officeStatus(a).toUpperCase().slice(0,14),x-12,y+53);
+ if(selected){ctx.strokeStyle="#ffe08a";ctx.lineWidth=3;ctx.strokeRect(x-25,y-78,68,139)}
+ officeHits.push({x:x-25,y:y-80,w:72,h:145,agent:a});
+}
+function drawPixelStudio(){
+ const c=$("pixelStage");if(!c)return;const ctx=c.getContext("2d");pixelFrame++;ctx.imageSmoothingEnabled=false;officeHits=[];
+ pixelRect(ctx,0,0,1200,650,"#111d2b");
+ if(officeMode==="2d"){
+   for(let y=0;y<650;y+=26)for(let x=0;x<1200;x+=26)pixelRect(ctx,x,y,25,25,(x/26+y/26)%2?"#192b3d":"#172638");
+   officeRooms.forEach(r=>officeFurniture(ctx,r));
+   pixelRect(ctx,300,420,570,190,"#263b4e");ctx.fillStyle="#e5f1ff";ctx.font="13px monospace";ctx.fillText("WALKABLE CORRIDOR · USE ARROW KEYS",325,455);
+ }else{
+   // Isometric projection of the exact same room and agent world coordinates.
+   pixelRect(ctx,0,0,1200,650,"#0d1826");
+   for(let gy=0;gy<8;gy++)for(let gx=0;gx<13;gx++){const xx=600+(gx-gy)*42,yy=105+(gx+gy)*22;ctx.fillStyle=(gx+gy)%2?"#294354":"#22394a";ctx.beginPath();ctx.moveTo(xx,yy);ctx.lineTo(xx+42,yy+22);ctx.lineTo(xx,yy+44);ctx.lineTo(xx-42,yy+22);ctx.closePath();ctx.fill();ctx.strokeStyle="#45657b";ctx.stroke()}
+   officeRooms.forEach((r,i)=>{const xx=80+i*225,yy=i%2?360:100;pixelRect(ctx,xx,yy,150,65,r.color);pixelRect(ctx,xx+12,yy-30,126,30,"#47627a");ctx.fillStyle="#e5f1ff";ctx.font="12px monospace";ctx.fillText(r.name,xx+10,yy+40)});
+ }
+ const visible=officeLastAgents.filter(a=>{const q=($("officeSearch")?.value||"").trim().toLowerCase();return !q||String(a.name||officeAgentId(a)).toLowerCase().includes(q)||officeAgentId(a).toLowerCase().includes(q)});
+ visible.forEach((a)=>{const i=officeLastAgents.indexOf(a);officeDrawAgent(ctx,a,i)});
+ ctx.fillStyle="#dcecff";ctx.font="bold 16px monospace";ctx.fillText(officeMode==="2d"?"MY VIRTUAL OFFICE · 2D RPG":"MY VIRTUAL OFFICE · 3D ISOMETRIC",20,28);
+ ctx.fillStyle="#9fb5c9";ctx.font="12px monospace";ctx.fillText(officeLastAgents.length+" real agents · live Workplace state · "+(officeMode==="2d"?"walkable view":"isometric view"),20,635);
+ requestAnimationFrame(drawPixelStudio);
+}
+async function refreshPixelRoster(){
+ try{
+  const [d,ad]=await Promise.all([api("/api/pixel-studio"),api("/api/agents")]);
+  pixelAgents=d.agents||[];officeLastAgents=ad.agents||[];
+  const root=$("pixelRoster");if(root){root.replaceChildren();officeLastAgents.forEach(a=>{const box=node("button","", "pixel-worker");box.type="button";box.append(node("b",a.name||officeAgentId(a)));box.append(node("small",officeStatus(a)+(a.task_id?" · TASK #"+a.task_id:"")));box.onclick=()=>officeSelectAgent(a);root.append(box)});}
+  const task=d.task||{};const t=$("pixelTaskStatus");if(t){t.replaceChildren();t.append(node("p","Parent Task #"+(task.id??"not reported")+" · "+(task.status||"not found")));t.append(node("p",task.description||"Pixel production task is not present in the task store.","muted"));t.append(node("p","Episode task #"+(task.episode_task_id??"not found")+" · "+(task.episode_status||"not found")));t.append(node("p","Pixel workers: "+officeLastAgents.length+" real agents · active: "+officeLastAgents.filter(a=>["running","in_progress"].includes(officeStatus(a))).length,"muted"));}
+  const summary=$("pixelAssetSummary"),assets=$("pixelAssets");if(summary)summary.textContent=(d.asset_count||0)+" real production files found · pipeline: "+((task.pixel_pipeline||{}).status||"not started")+" · "+(d.scan_roots||[]).join(", ");
+  if(assets){assets.replaceChildren();if(!d.assets?.length)assets.append(node("div","No actual pixel-art production assets or rendered scene files found yet. The interactive office view is not a production deliverable.","pixel-empty"));(d.assets||[]).forEach(a=>{const box=node("div","","pixel-asset");box.append(node("b",a.name));box.append(node("small",a.path));box.append(node("small",a.size_human+" · "+a.kind));if(a.preview_url&&a.kind==="image"){const im=document.createElement("img");im.loading="lazy";im.src=a.preview_url;im.alt=a.name;box.append(im)}else if(a.preview_url&&a.kind==="video"){const v=document.createElement("video");v.controls=true;v.preload="none";v.src=a.preview_url;box.append(v)}assets.append(box)});}
+  drawPixelStudio();
+ }catch(e){const t=$("pixelTaskStatus");if(t)t.textContent="Workplace data unavailable: "+e.message}
+}
+$("office2d").onclick=()=>{officeMode="2d";$("office2d").classList.add("active");$("office3d").classList.remove("active");drawPixelStudio()};
+$("office3d").onclick=()=>{officeMode="3d";$("office3d").classList.add("active");$("office2d").classList.remove("active");drawPixelStudio()};
+$("officeSearch").addEventListener("input",drawPixelStudio);
+$("pixelStage").addEventListener("click",e=>{const rect=e.currentTarget.getBoundingClientRect(),x=(e.clientX-rect.left)*1200/rect.width,y=(e.clientY-rect.top)*650/rect.height;const hit=officeHits.slice().reverse().find(h=>x>=h.x&&x<=h.x+h.w&&y>=h.y&&y<=h.y+h.h);if(hit){officeSelectAgent(hit.agent);return}const room=officeRooms.find(r=>x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h);if(room)officePanel(room.name,["Office area interaction","Agent and task details are sourced from the live Workplace APIs.","Use the agent list to inspect a specific worker."])});
+$("pixelStage").addEventListener("keydown",e=>{if(!officeSelected)return;const p=officePositions[officeSelected];if(!p)return;const delta=officeMode==="2d"?12:7;const moves={ArrowLeft:[-delta,0],ArrowRight:[delta,0],ArrowUp:[0,-delta],ArrowDown:[0,delta]};if(moves[e.key]){e.preventDefault();p.x=Math.max(300,Math.min(850,p.x+moves[e.key][0]));p.y=Math.max(100,Math.min(570,p.y+moves[e.key][1]));drawPixelStudio()}});
+
 refreshPixelRoster();
 setInterval(()=>refreshPixelRoster().catch(()=>{}),4500);
 status().catch(e=>$("connection").textContent="● DISCONNECTED · "+e.message);
