@@ -97,35 +97,61 @@ class Image:
                 "sha256": hashlib.sha256(data).hexdigest()}
 
 
-def _character(frame, palette):
-    """Build one transparent 16x28 original game-character pose."""
+def _character(frame, palette, character):
+    """Build one transparent 16x28 pose with a distinct, repeatable silhouette."""
     skin, shirt, pants, accent = palette
     image = Image(16, 28)
-    # Pixel outline, head, hair, face, torso and limbs.
-    image.rect(4, 1, 8, 8, (20, 22, 34, 255))
-    image.rect(5, 0, 6, 8, skin)
-    image.rect(4, 0, 8, 3, accent)
-    image.rect(6, 4, 1, 1, (20, 22, 34, 255))
-    image.rect(10, 4, 1, 1, (20, 22, 34, 255))
-    image.rect(7, 6, 3, 1, (120, 48, 55, 255))
-    image.rect(4, 9, 8, 8, (20, 22, 34, 255))
-    image.rect(5, 10, 6, 6, shirt)
-    image.rect(1 if frame % 2 else 2, 10, 4, 3, skin)
-    image.rect(11, 10, 4 if frame % 2 else 3, 3, skin)
-    image.rect(5, 17, 6, 7, pants)
-    if frame in (1, 3):
-        image.rect(5, 23, 3, 4, pants)
-        image.rect(9, 22, 3, 5, pants)
-    elif frame == 2:
-        image.rect(3, 23, 4, 3, pants)
-        image.rect(9, 23, 4, 3, pants)
+    ink = (20, 22, 34, 255)
+    if character == "bobby":
+        # Bobby: square spiky hair, blue hoodie, gold chest badge, chunky sneakers.
+        image.rect(3, 1, 10, 8, ink)
+        image.rect(4, 0, 8, 7, skin)
+        image.rect(3, 0, 10, 3, accent)
+        image.rect(4, 0, 2, 3, ink)
+        image.rect(8, 0, 2, 2, ink)
+        image.rect(12, 0, 2, 3, ink)
+        image.rect(6, 4, 1, 1, ink)
+        image.rect(10, 4, 1, 1, ink)
+        image.rect(7, 6, 3, 1, (120, 48, 55, 255))
+        image.rect(3, 9, 10, 9, ink)
+        image.rect(4, 10, 8, 7, shirt)
+        image.rect(7, 12, 3, 3, accent)
+        image.rect(1 if frame % 2 else 2, 11, 3, 4, skin)
+        image.rect(12, 11, 3, 4, skin)
+        image.rect(4, 18, 8, 7, pants)
+        if frame in (1, 3):
+            image.rect(3, 22, 4, 4, pants)
+            image.rect(9, 21, 4, 5, pants)
+        else:
+            image.rect(4, 22, 3, 4, pants)
+            image.rect(9, 22, 3, 4, pants)
+        image.rect(2, 26, 5, 2, (30, 34, 48, 255))
+        image.rect(9, 26, 5, 2, (30, 34, 48, 255))
     else:
-        image.rect(5, 23, 2, 4, pants)
-        image.rect(9, 23, 2, 4, pants)
-    image.rect(4, 26, 4, 2, (30, 34, 48, 255))
-    image.rect(9, 26, 4, 2, (30, 34, 48, 255))
+        # Koko: rounded side-bun hair, magenta jacket, mint scarf and slim boots.
+        image.rect(4, 1, 8, 8, ink)
+        image.rect(5, 1, 7, 7, skin)
+        image.rect(3, 2, 3, 5, accent)
+        image.rect(11, 2, 3, 5, accent)
+        image.rect(5, 0, 6, 3, accent)
+        image.rect(6, 4, 1, 1, ink)
+        image.rect(10, 4, 1, 1, ink)
+        image.rect(7, 6, 3, 1, (120, 48, 55, 255))
+        image.rect(4, 9, 8, 8, ink)
+        image.rect(5, 10, 6, 6, shirt)
+        image.rect(6, 10, 4, 2, accent)
+        image.rect(2, 10 + (frame % 2), 3, 4, skin)
+        image.rect(11, 10 + (frame % 2), 3, 4, skin)
+        image.rect(5, 17, 6, 8, pants)
+        if frame in (1, 3):
+            image.rect(4, 22, 3, 4, pants)
+            image.rect(9, 22, 3, 4, pants)
+        else:
+            image.rect(5, 22, 2, 4, pants)
+            image.rect(9, 22, 2, 4, pants)
+        image.rect(4, 26, 4, 2, (30, 34, 48, 255))
+        image.rect(9, 26, 4, 2, (30, 34, 48, 255))
     return image
-
 
 def _background():
     image = Image(WIDTH, HEIGHT, (102, 188, 232, 255))
@@ -174,23 +200,23 @@ def build_pixel_episode_assets(task):
     missing = sorted(set(PIXEL_WORKERS) - assigned)
     if missing:
         return {"status": "blocked", "reason": "Pixel specialists not assigned: " + ", ".join(missing)}
+    # Asset generation is the first executable stage. Do not wait for animator or
+    # compositor responses: those specialists need these generated files to work.
+    task_id = str(task.get("id", "")).strip()
+    if not task_id or task_id == "unknown":
+        return {"status": "blocked", "reason": "A real task id is required before creating episode assets."}
+    episode = str(task.get("episode_id") or task.get("assignment_key") or ("task-" + task_id)).strip()
+    if not episode or episode in {".", ".."}:
+        return {"status": "blocked", "reason": "A valid episode id is required."}
     statuses = task.get("agent_statuses") or {}
-    not_ready = [
-        name for name in PIXEL_WORKERS
-        if (statuses.get(name) or {}).get("status") not in {"responded", "successful", "passed"}
-    ]
-    if not_ready:
-        return {"status": "waiting", "reason": "Waiting for pixel specialist responses: " + ", ".join(not_ready)}
-    task_id = str(task.get("id", "unknown"))
-    episode = str(task.get("episode_id") or task.get("assignment_key") or ("task-" + task_id))
     safe_episode = "".join(ch if ch.isalnum() or ch in "-_." else "_" for ch in episode)[:90]
     base = ROOT / "production" / "roblox_story_game" / "episodes" / safe_episode / "pixel_art"
     output = base / _stamp()
     output.mkdir(parents=True, exist_ok=False)
     palette_a = ((255, 210, 156, 255), (61, 116, 210, 255), (44, 58, 99, 255), (248, 203, 75, 255))
     palette_b = ((235, 184, 139, 255), (210, 77, 105, 255), (68, 53, 82, 255), (102, 220, 171, 255))
-    poses_a = [_character(i, palette_a) for i in range(4)]
-    poses_b = [_character(i, palette_b) for i in range(4)]
+    poses_a = [_character(i, palette_a, "bobby") for i in range(4)]
+    poses_b = [_character(i, palette_b, "koko") for i in range(4)]
     assets = []
     sheet_a = Image(64, 28)
     sheet_b = Image(64, 28)
@@ -198,12 +224,12 @@ def build_pixel_episode_assets(task):
         sheet_a.blit(pose, i * 16, 0)
     for i, pose in enumerate(poses_b):
         sheet_b.blit(pose, i * 16, 0)
-    assets.append(sheet_a.save(output / "character_a_spritesheet.png"))
-    assets.append(sheet_b.save(output / "character_b_spritesheet.png"))
+    assets.append(sheet_a.save(output / "bobby_spritesheet.png"))
+    assets.append(sheet_b.save(output / "koko_spritesheet.png"))
     for index, pose in enumerate(poses_a):
-        assets.append(pose.save(output / f"character_a_walk_{index:02d}.png"))
+        assets.append(pose.save(output / f"bobby_walk_{index:02d}.png"))
     for index, pose in enumerate(poses_b):
-        assets.append(pose.save(output / f"character_b_walk_{index:02d}.png"))
+        assets.append(pose.save(output / f"koko_walk_{index:02d}.png"))
     background = _background()
     assets.append(background.save(output / "environment_background.png"))
     frames_dir = output / "scene_frames"
@@ -230,8 +256,57 @@ def build_pixel_episode_assets(task):
             "The episode still requires its complete storyboard-driven scene coverage and final video-editor assembly."
         ],
     }
+    # Machine-readable handoff contracts. Each file describes real generated files,
+    # dimensions, timing, frame grids and SHA-256 values; none claims a full episode.
+    def write_manifest(filename, payload):
+        path = output / filename
+        path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+        data = path.read_bytes()
+        return {"path": path.relative_to(ROOT).as_posix(), "sha256": hashlib.sha256(data).hexdigest()}
+
+    by_name = {Path(item["path"]).name: item for item in assets}
+    visual_bible = {
+        "schema_version": 1, "episode_id": episode, "style": "original 2D Roblox-inspired pixel game art",
+        "canvas": [WIDTH * SCALE, HEIGHT * SCALE], "palette": {
+            "bobby": ["#FFD29C", "#3D74D2", "#2C3A63", "#F8CB4B"],
+            "koko": ["#EBB88B", "#D24D69", "#443552", "#66DCAB"]
+        },
+        "characters": {
+            "bobby": {"silhouette": "square spiky hair, blue hoodie, gold chest badge, chunky shoes"},
+            "koko": {"silhouette": "rounded side-bun hair, magenta jacket, mint scarf, slim boots"}
+        }
+    }
+    sprite_manifest = {
+        "schema_version": 1, "episode_id": episode, "format": "PNG RGBA",
+        "characters": {
+            "bobby": {"sheet": by_name["bobby_spritesheet.png"], "frame_size": [16, 28], "columns": 4, "rows": 1,
+                      "frames": [by_name[f"bobby_walk_{i:02d}.png"] for i in range(4)], "pivot": [8, 27]},
+            "koko": {"sheet": by_name["koko_spritesheet.png"], "frame_size": [16, 28], "columns": 4, "rows": 1,
+                     "frames": [by_name[f"koko_walk_{i:02d}.png"] for i in range(4)], "pivot": [8, 27]}
+        }
+    }
+    animation_manifest = {
+        "schema_version": 1, "episode_id": episode, "frame_rate": 12, "frame_count": 48,
+        "duration_seconds": 4, "loop": True, "animation": "walk_cycle_and_slapstick_approach",
+        "characters": {"bobby": {"frame_order": [0, 1, 2, 3], "frame_duration_ms": 250},
+                       "koko": {"frame_order": [0, 1, 2, 3], "frame_duration_ms": 250}}
+    }
+    scene_manifest = {
+        "schema_version": 1, "episode_id": episode, "scene_id": "opening_slapstick_beat",
+        "background": by_name["environment_background.png"], "frame_rate": 12,
+        "frame_count": 48, "duration_seconds": 4, "resolution": [WIDTH * SCALE, HEIGHT * SCALE],
+        "frames": [item for item in assets if "/scene_frames/" in item["path"]]
+    }
+    contract_files = [
+        write_manifest("visual_bible.json", visual_bible),
+        write_manifest("sprite_manifest.json", sprite_manifest),
+        write_manifest("animation_manifest.json", animation_manifest),
+        write_manifest("scene_manifest.json", scene_manifest)
+    ]
+    manifest["characters"] = ["Bobby", "Koko"]
+    manifest["contract_manifests"] = contract_files
     manifest_path = output / "manifest.json"
-    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
     manifest_bytes = manifest_path.read_bytes()
     return {
         "status": "generated",
