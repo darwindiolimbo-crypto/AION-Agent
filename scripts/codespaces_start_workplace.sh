@@ -37,29 +37,41 @@ if ! python -c 'import fastapi, uvicorn' >/dev/null 2>&1; then
   exit 1
 fi
 
-# Restart only the process recorded by this script, and only if it is our Uvicorn app.
-# Never kill an unrelated process that happens to own port 8765.
+# Replace stale Workplace instances from this exact checkout, regardless of which
+# historical launcher created them. Older launchers used workplace.pid and three
+# Uvicorn workers; this Codespaces launcher uses workplace-codespace.pid and one.
+# Match both the application command and checkout working directory before stopping.
+while read -r candidate_pid candidate_args; do
+  [[ "$candidate_pid" =~ ^[0-9]+$ ]] || continue
+  [[ "$candidate_args" == *"uvicorn web.workplace:app"* ]] || continue
+  [[ "$candidate_args" == *"--port $PORT"* ]] || continue
+  candidate_root="$(readlink -f "/proc/$candidate_pid/cwd" 2>/dev/null || true)"
+  [[ "$candidate_root" == "$ROOT" ]] || continue
+
+  echo "Stopping stale AION Workplace process $candidate_pid from this checkout." | tee -a "$LOG_FILE"
+  kill "$candidate_pid" 2>/dev/null || true
+  for attempt in {1..20}; do
+    kill -0 "$candidate_pid" 2>/dev/null || break
+    sleep 0.25
+  done
+  if kill -0 "$candidate_pid" 2>/dev/null; then
+    echo "ERROR: Workplace process $candidate_pid did not stop; refusing to force-kill it." | tee -a "$LOG_FILE"
+    exit 1
+  fi
+done < <(ps -eo pid=,args=)
+
+# Never overwrite a live PID file that belongs to a different process.
 if [[ -f "$PID_FILE" ]]; then
   old_pid="$(cat "$PID_FILE" 2>/dev/null || true)"
   if [[ "$old_pid" =~ ^[0-9]+$ ]] && kill -0 "$old_pid" 2>/dev/null; then
-    old_command="$(ps -p "$old_pid" -o args= 2>/dev/null || true)"
-    if [[ "$old_command" == *"uvicorn web.workplace:app"* ]]; then
-      kill "$old_pid" 2>/dev/null || true
-      for attempt in {1..10}; do
-        kill -0 "$old_pid" 2>/dev/null || break
-        sleep 1
-      done
-      if kill -0 "$old_pid" 2>/dev/null; then
-        echo "ERROR: Managed Workplace process $old_pid did not stop; refusing to force-kill it."
-        exit 1
-      fi
-    else
-      echo "WARNING: PID file points to a different process; leaving it untouched."
-      exit 1
-    fi
+    echo "ERROR: Codespaces PID file points to unrelated live process $old_pid; preserving it." | tee -a "$LOG_FILE"
+    exit 1
   fi
   rm -f "$PID_FILE"
 fi
+
+APP_COMMIT="$(git rev-parse --short HEAD 2>/dev/null || echo unknown)"
+echo "Starting AION Workplace from checkout $ROOT at commit $APP_COMMIT." | tee -a "$LOG_FILE"
 
 if python - <<'PY' >/dev/null 2>&1
 import socket
