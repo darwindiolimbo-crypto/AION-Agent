@@ -155,7 +155,7 @@ BOT_INSTRUCTIONS = {
     "voice_music_producer":
         "Produce or source permitted character voices, narration, original background music and sound effects for each Roblox episode. Time every line and effect to actual scene footage, keep dialogue clear, mix consistently and provide source/model/file evidence. Do not create lyrics or lyric-synchronization packages.",
     "scene_producer":
-        "Build and stage the actual Roblox environments, avatar blocking, props, game actions and camera positions from the approved storyboard. Deliver real scene files or captured footage and evidence; prompts alone are not a scene deliverable.",
+        "NVIDIA 3D SCENE STAGING PLANNER — Use the supplied canonical four-shot Gemini prompt and character standard to return a concrete text-only 3D staging plan for each 7-second scene: arcade layout, Bobby/Koko blocking, bubble-button and cleanup-lever interactions, camera framing/movement, lighting, and continuity. NVIDIA Cosmos 3 Nano generates the actual moving footage from Gemini prompts; do not claim to create Roblox project files, geometry, PNGs or video. Do not wait for unassigned agents or dispatch additional agent IDs; use the supplied source context and clearly label any truly missing detail while still completing the staging plan.",
     "video_editor":
         "Edit the actual Roblox episode footage into a complete, watchable story. Sync dialogue, narration, music and SFX; maintain comedic timing; add readable captions where appropriate; create a clean final MP4 and episode-specific edit/QA evidence. Never substitute a prompt, slideshow or placeholder for footage.",
     "child_safety_reviewer":
