@@ -307,8 +307,6 @@ def render_frames(story, output):
     return clips
 
 def pil_image(pixel):
-
-def pil_image(pixel):
     from PIL import Image
     rgba=bytes(component for row in pixel.pixels for component in row)
     return Image.frombytes("RGBA",(pixel.width,pixel.height),rgba)
@@ -332,8 +330,6 @@ def make_thumbnail(story, output, clips):
     if path.stat().st_size<10000: raise RuntimeError("Thumbnail output is invalid.")
     return path
 
-def make_contact_sheet
-
 def make_contact_sheet(clips, output):
     from PIL import Image, ImageDraw
     if len(clips)!=SCENE_COUNT:
@@ -350,8 +346,6 @@ def make_contact_sheet(clips, output):
         x=(i%4)*tile_w; y=(i//4)*tile_h; sheet.paste(tile,(x,y))
         draw.rectangle((x+5,y+5,x+36,y+31),fill=(19,27,43)); draw.text((x+12,y+8),str(i+1),fill=(255,242,166))
     path=output/"contact_sheet.png"; sheet.save(path,optimize=True); return path
-
-def time_srt(seconds):
 
 def time_srt(seconds):
     ms=int(round(seconds*1000)); h,rem=divmod(ms,3600000); m,rem=divmod(rem,60000); s,millis=divmod(rem,1000)
@@ -446,8 +440,6 @@ def render_video(clips, voice, music, sfx, subtitles, output):
         "file_bytes":output.stat().st_size,"sha256":file_digest(output),"full_decode":"passed","ffprobe":probe}
 
 def review_text(role,prompt):
-
-def review_text(role,prompt):
     obj,provider=gemini_json(prompt,role)
     if obj.get("verdict")!="approved" or obj.get("issues") not in ([],None):
         raise RuntimeError(role+" blocked release: "+json.dumps(obj,ensure_ascii=False)[:1200])
@@ -508,11 +500,11 @@ def produce(task_id,episode_id):
     write_json(out/"episode_receipt.json",receipt)
     try:
         story,provider=generate_story(task,episode_id); write_json(out/"script.json",story); receipt["script_provider"]=provider
-        clips=render_frames(story,out); contact=make_contact_sheet(clips,out); thumbnail=make_thumbnail(story,out,clips)
+        scene_clips=render_frames(story,out); contact=make_contact_sheet(scene_clips,out); thumbnail=make_thumbnail(story,out,scene_clips)
         lines=[line for scene in story["scenes"] for line in scene["dialogue"]]
-        clips=asyncio.run(synthesize_lines(lines,out)); voice,subtitles=make_voice_track(story,out,clips)
+        audio_clips=asyncio.run(synthesize_lines(lines,out)); voice,subtitles=make_voice_track(story,out,audio_clips)
         music,sfx=make_soundtracks(out); video=out/"episode_final.mp4"
-        technical=render_video(clips,voice,music,sfx,subtitles,video); write_json(out/"technical_qc.json",technical)
+        technical=render_video(scene_clips,voice,music,sfx,subtitles,video); write_json(out/"technical_qc.json",technical)
         reviews=[
             review_text("story_editor","Review story coherence, originality, continuity, pacing, resolution and character consistency. Return JSON only: {\"verdict\":\"approved|blocked\",\"issues\":[],\"summary\":\"...\"}.\n"+json.dumps(story,ensure_ascii=False)),
             review_text("seo_specialist","Review exact YouTube title/description/tags for accuracy and non-misleading metadata. Return JSON only: {\"verdict\":\"approved|blocked\",\"issues\":[],\"summary\":\"...\"}.\n"+json.dumps({"title":story["title"],"description":story["youtube_description"],"tags":story["youtube_tags"],"thumbnail_brief":story["thumbnail_brief"]},ensure_ascii=False)),
