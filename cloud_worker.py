@@ -1365,53 +1365,72 @@ def process_independent_task_team(task, description, growth_team_context=""):
         "pixel_background_artist", "sprite_animator",
         "pixel_scene_compositor",
     }
-    pixel_context = "No pixel-art worker pipeline is assigned to this task."
+    pixel_context = "NVIDIA Cosmos 3 Nano is the active scene-video generator; pixel roles are text-only 3D reviewers."
+    production_config_path = ROOT / "production" / "roblox_story_game" / "production_config.json"
+    try:
+        production_config = json.loads(production_config_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        production_config = {}
+    production_policy = production_config.get("production_policy", {})
+    pixel_config = production_config.get("pixel_art_pipeline", {})
+    nvidia_video_mode = (
+        production_policy.get("video_generator") == "nvidia_cosmos3_nano"
+        or pixel_config.get("enabled") is False
+    )
     if pixel_workers.intersection(assigned):
-        pixel_receipt = task.get("pixel_art_pipeline") or {}
-        pixel_manifest_path = ROOT / str(pixel_receipt.get("manifest_path") or "")
-        pixel_manifest_valid = False
-        if pixel_receipt.get("status") == "generated" and pixel_manifest_path.is_file():
-            try:
-                existing_manifest_bytes = pixel_manifest_path.read_bytes()
-                pixel_manifest_valid = hashlib.sha256(existing_manifest_bytes).hexdigest() == pixel_receipt.get("manifest_sha256")
-            except OSError:
-                pixel_manifest_valid = False
-        if not pixel_manifest_valid:
-            try:
-                from scripts.pixel_art_pipeline import build_pixel_episode_assets
-                pixel_receipt = build_pixel_episode_assets(task)
-                task["pixel_art_pipeline"] = pixel_receipt
-                pixel_manifest_path = ROOT / str(pixel_receipt.get("manifest_path") or "")
-                persist_agent_activity(task)
-            except Exception as pixel_error:
-                pixel_receipt = {
-                    "status": "failed",
-                    "error": f"{type(pixel_error).__name__}: {str(pixel_error)[:700]}",
-                    "failed_at": iso_utc(utc_now()),
-                }
-                task["pixel_art_pipeline"] = pixel_receipt
-                persist_agent_activity(task)
-        if pixel_receipt.get("status") == "generated":
-            try:
-                pixel_manifest = json.loads(pixel_manifest_path.read_text(encoding="utf-8"))
-            except (OSError, ValueError) as manifest_error:
-                raise RuntimeError(
-                    "Pixel-art generator reported success but its manifest cannot be read: "
-                    + f"{type(manifest_error).__name__}: {manifest_error}"
-                ) from manifest_error
+        if nvidia_video_mode:
             pixel_context = (
-                "VERIFIED PIXEL BASE-ASSET HANDOFF — these files already exist before your work. "
-                "Use these exact assets; do not claim they are missing.\n"
-                + json.dumps({
-                    "receipt": pixel_receipt,
-                    "manifest": pixel_manifest,
-                }, ensure_ascii=False)[:14000]
+                "OWNER DIRECTIVE — NVIDIA 3D VIDEO PATH. Do not create, request, require, or claim PNG "
+                "sprites, pixel-art backgrounds, sprite sheets, frame sequences, or pixel-rendered clips. "
+                "Your assigned pixel_* role is repurposed as a TEXT-ONLY 3D Roblox visual reviewer. "
+                "Review Gemini's character lock, 3D reference image, camera framing, environment layout, "
+                "screen direction, body acting, motion continuity and scene-to-scene visual consistency. "
+                "Return concrete shot notes and continuity defects only; no file-generation claims. "
+                "NVIDIA Cosmos 3 Nano alone generates the moving scene footage."
             )
         else:
-            pixel_context = (
-                "PIXEL BASE-ASSET GENERATION FAILED; do not pretend to animate or composite. "
-                + json.dumps(pixel_receipt, ensure_ascii=False)[:3000]
-            )
+            pixel_receipt = task.get("pixel_art_pipeline") or {}
+            pixel_manifest_path = ROOT / str(pixel_receipt.get("manifest_path") or "")
+            pixel_manifest_valid = False
+            if pixel_receipt.get("status") == "generated" and pixel_manifest_path.is_file():
+                try:
+                    existing_manifest_bytes = pixel_manifest_path.read_bytes()
+                    pixel_manifest_valid = hashlib.sha256(existing_manifest_bytes).hexdigest() == pixel_receipt.get("manifest_sha256")
+                except OSError:
+                    pixel_manifest_valid = False
+            if not pixel_manifest_valid:
+                try:
+                    from scripts.pixel_art_pipeline import build_pixel_episode_assets
+                    pixel_receipt = build_pixel_episode_assets(task)
+                    task["pixel_art_pipeline"] = pixel_receipt
+                    pixel_manifest_path = ROOT / str(pixel_receipt.get("manifest_path") or "")
+                    persist_agent_activity(task)
+                except Exception as pixel_error:
+                    pixel_receipt = {
+                        "status": "failed",
+                        "error": f"{type(pixel_error).__name__}: {str(pixel_error)[:700]}",
+                        "failed_at": iso_utc(utc_now()),
+                    }
+                    task["pixel_art_pipeline"] = pixel_receipt
+                    persist_agent_activity(task)
+            if pixel_receipt.get("status") == "generated":
+                try:
+                    pixel_manifest = json.loads(pixel_manifest_path.read_text(encoding="utf-8"))
+                except (OSError, ValueError) as manifest_error:
+                    raise RuntimeError(
+                        "Pixel-art generator reported success but its manifest cannot be read: "
+                        + f"{type(manifest_error).__name__}: {manifest_error}"
+                    ) from manifest_error
+                pixel_context = (
+                    "VERIFIED PIXEL BASE-ASSET HANDOFF — these files already exist before your work. "
+                    "Use these exact assets; do not claim they are missing.\\n"
+                    + json.dumps({"receipt": pixel_receipt, "manifest": pixel_manifest}, ensure_ascii=False)[:14000]
+                )
+            else:
+                pixel_context = (
+                    "PIXEL BASE-ASSET GENERATION FAILED; do not pretend to animate or composite. "
+                    + json.dumps(pixel_receipt, ensure_ascii=False)[:3000]
+                )
 
     specialist_prompts = {}
     from modules.skills.engine import render_skill_context, select_skills
@@ -1427,31 +1446,33 @@ def process_independent_task_team(task, description, growth_team_context=""):
         skill_context = render_skill_context(task, agent_id, task.get("department", ""))
         communication_context = message_context(task_id=task.get("id"), recipient=agent_id, limit=12)
         pixel_role_instructions = {
-            "sprite_animator": (
-                "SPRITE ANIMATOR EXECUTION CONTRACT: The exact Bobby/Koko PNG sprite sheets, "
-                "four-frame walk cycles, pivots, frame dimensions, and SHA-256 hashes are already "
-                "generated and included in the verified manifest immediately above. Do not claim "
-                "those files are missing. This repository uses a dependency-free Python pixel renderer "
-                "and FFmpeg; GPU, Roblox Studio, or a paid editor are not prerequisites. Review the "
-                "provided assets and produce a concrete animation timing/mapping specification for "
-                "walk, run, jump, hide, slip, chase, celebrate and sneak. Reuse the verified four-frame "
-                "walk cycle for limb motion while the local renderer handles position and jump height. "
-                "Do not claim you wrote files; return the specification and any real validation findings.\n\n"
+            "pixel_art_director": (
+                "3D VISUAL DIRECTION REVIEW: Review Gemini's 3D Roblox visual style, character lock, "
+                "shot-to-shot art direction, lighting, palette, arcade layout and camera language. "
+                "Return text-only corrections; do not create pixel art or request PNGs.\\n\\n"
             ),
-            "pixel_scene_compositor": (
-                "PIXEL COMPOSITOR EXECUTION CONTRACT: The background, transparent Bobby/Koko sprites, "
-                "and deterministic 48-frame example sequence already exist in the verified asset manifest. "
-                "The local Python/FFmpeg pipeline performs scene frame composition and final editing; "
-                "you must review the supplied assets and report composition, staging, and continuity "
-                "specifications. Do not claim missing GPU/editor access blocks this software pipeline.\n\n"
+            "pixel_character_artist": (
+                "3D CHARACTER CONTINUITY REVIEW: Check Bobby and Koko's same blocky 3D silhouettes, "
+                "faces, hair, proportions, cobalt-blue hoodie/navy shorts/white sneakers and coral-pink "
+                "jacket/teal skirt/white sneakers across all four shots. Return text-only reference and "
+                "continuity notes; do not create sprites or PNGs.\\n\\n"
             ),
             "pixel_background_artist": (
-                "PIXEL BACKGROUND EXECUTION CONTRACT: The background PNG and its hash are already "
-                "included in the verified manifest. Review the actual palette, layout and environment "
-                "structure, then provide scene-specific design adjustments for the episode. Do not "
-                "report the file as missing when its verified path is supplied.\n\n"
+                "3D ENVIRONMENT REVIEW: Review the arcade layout, bubble button, cleanup fan/lever, "
+                "lighting, materials, weather/time cues and prop continuity. Return text-only set and "
+                "camera notes; do not draw backgrounds or generate PNGs.\\n\\n"
             ),
-        }.get(agent_id, "")
+            "sprite_animator": (
+                "3D MOTION REVIEW: Review full-body Roblox avatar acting, facial expressions, timing, "
+                "screen direction, smooth movement and handoff poses across the four 7-second shots. "
+                "Return text-only motion corrections; do not produce sprite sheets or frame cycles.\\n\\n"
+            ),
+            "pixel_scene_compositor": (
+                "3D SHOT COMPOSITION REVIEW: Review framing, depth, subject placement, camera movement, "
+                "scene transitions and continuity of NVIDIA-generated 3D footage. Return text-only "
+                "composition notes; do not composite pixel frames or create replacement scenes.\\n\\n"
+            ),
+        }.get(agent_id, ""))
         specialist_prompts[agent_id] = (
             "SELECTED AION SKILLS: " + ", ".join(selected_skill_ids) + "\n\n"
             + skill_context + "\n\n"
