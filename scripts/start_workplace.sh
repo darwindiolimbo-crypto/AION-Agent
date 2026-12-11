@@ -7,7 +7,7 @@ VENV="${RUNTIME_DIR}/web-venv"
 LOG_DIR="${RUNTIME_DIR}/logs"
 LOG_FILE="${LOG_DIR}/workplace.log"
 PID_FILE="${RUNTIME_DIR}/workplace.pid"
-HOST="${AION_WORKPLACE_HOST:-127.0.0.1}"
+HOST="${AION_WORKPLACE_HOST:-0.0.0.0}"
 PORT="${AION_WORKPLACE_PORT:-8765}"
 AUTH_ENV="${RUNTIME_DIR}/workplace-auth.env"
 RESTART="${1:-}"
@@ -27,6 +27,11 @@ if [ -z "${AION_WEB_USERNAME:-}" ] || [ -z "${AION_WEB_PASSWORD:-}" ]; then
 fi
 
 mkdir -p "$RUNTIME_DIR" "$LOG_DIR"
+
+# Keep the provider file path consistent between startup and every API/worker call.
+export AION_RUNTIME_DIR="$RUNTIME_DIR"
+export AION_PROVIDER_ENV_FILE="${AION_PROVIDER_ENV_FILE:-${RUNTIME_DIR}/provider.env}"
+export AION_WORKPLACE_STATE_DB="${AION_WORKPLACE_STATE_DB:-${RUNTIME_DIR}/workplace-worker-state.sqlite3}"
 
 # Keep Python dependencies outside the GitHub Actions workspace so git clean
 # cannot remove the virtual environment during checkout cleanup.
@@ -71,14 +76,13 @@ if [ -f "$PID_FILE" ]; then
 fi
 
 cd "$ROOT"
-export AION_WORKPLACE_STATE_DB="${AION_WORKPLACE_STATE_DB:-${RUNTIME_DIR}/workplace-worker-state.sqlite3}"
-nohup "$VENV/bin/python" -m uvicorn web.workplace:app --host "$HOST" --port "$PORT" --workers "${AION_UVICORN_WORKERS:-3}" \
+nohup "$VENV/bin/python" -m uvicorn web.workplace:app --host "$HOST" --port "$PORT" --workers 1 \
     >> "$LOG_FILE" 2>&1 < /dev/null &
 PID=$!
 printf '%s\n' "$PID" > "$PID_FILE"
 sleep 2
 if kill -0 "$PID" 2>/dev/null; then
-    echo "Workplace launch initiated (PID $PID). Log: $LOG_FILE"
+    echo "Workplace launch initiated (PID $PID, single Uvicorn process). Log: $LOG_FILE"
 else
     rm -f "$PID_FILE"
     echo "Workplace failed to start. Recent log:"
