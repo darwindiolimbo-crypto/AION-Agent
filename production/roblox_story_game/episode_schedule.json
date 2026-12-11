@@ -20,5 +20,27 @@
   "idempotency_key": "YYYY-MM-DD/episode_1 or episode_2",
   "task_materialization": "Create one isolated episode task per date/slot from Task #42; unique task ID and episode_id; duplicate invocation must reuse existing task.",
   "missed_slot_policy": "Do not silently mark missed episodes complete. Record the missed slot and recover without creating duplicate episode IDs.",
-  "parallelism": "Episodes have isolated assets, state, hashes and release evidence. Shared specialists may be reused only through explicit episode-scoped handoffs."
+  "parallelism": "Episodes have isolated assets, state, hashes and release evidence. Shared specialists may be reused only through explicit episode-scoped handoffs.",
+  "prompt_planning": {
+    "cadence": "weekly",
+    "workflow": ".github/workflows/aion-weekly-roblox-prompts.yml",
+    "timezone": "Asia/Manila",
+    "run_local_time": "Monday 00:05",
+    "window_days": 7,
+    "prompts_per_day": 2,
+    "slots": [
+      "09:00",
+      "18:00"
+    ],
+    "prompts_per_week": 14,
+    "orchestrator": "OpenCode aion-video-prompt-producer",
+    "creative_provider": "Google Gemini via OpenCode; free-only; no paid fallback",
+    "skills": [
+      ".opencode/skills/producer-pro-mode/SKILL.md",
+      ".opencode/skills/pro-videographer/SKILL.md"
+    ],
+    "output_pattern": "production/roblox_story_game/prompts/YYYY-MM-DD/episode_1.json and episode_2.json",
+    "requirements": "Millisecond timestamps for every action, movement, facial gesture/reaction, camera movement, dialogue, sound cue and transition; strong facial acting emphasis; cinematic camera coverage and motivated funny transitions.",
+    "idempotency": "Preserve existing date/slot prompt files; never overwrite historical evidence."
+  }
 }
