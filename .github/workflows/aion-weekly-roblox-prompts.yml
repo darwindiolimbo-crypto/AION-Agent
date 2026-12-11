@@ -1,0 +1,96 @@
+name: AION Weekly Roblox Video Prompt Production
+
+on:
+  schedule:
+    # Monday 00:05 Asia/Manila (Sunday 16:05 UTC); prepares the next seven days.
+    - cron: "5 16 * * 0"
+  workflow_dispatch:
+    inputs:
+      week_start:
+        description: "Optional Monday date (YYYY-MM-DD, Asia/Manila)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aion-weekly-roblox-prompts
+  cancel-in-progress: false
+
+jobs:
+  produce-prompts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out main only
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+
+      - name: Set seven-day schedule window
+        id: window
+        shell: bash
+        env:
+          REQUESTED_WEEK_START: ${{ inputs.week_start }}
+        run: |
+          set -euo pipefail
+          if [ -n "$REQUESTED_WEEK_START" ]; then
+            WEEK_START="$REQUESTED_WEEK_START"
+          else
+            WEEK_START="$(TZ=Asia/Manila date +%F)"
+            WEEKDAY="$(TZ=Asia/Manila date +%u)"
+            if [ "$WEEKDAY" != "1" ]; then
+              WEEK_START="$(TZ=Asia/Manila date -d "last Monday" +%F)"
+            fi
+          fi
+          python3 - "$WEEK_START" <<'PY'
+          from datetime import date
+          import sys
+          value = date.fromisoformat(sys.argv[1])
+          if value.weekday() != 0:
+              raise SystemExit("week_start must be a Monday (Asia/Manila).")
+          PY
+          echo "week_start=$WEEK_START" >> "$GITHUB_OUTPUT"
+          echo "timezone=Asia/Manila" >> "$GITHUB_OUTPUT"
+          echo "slots=09:00,18:00" >> "$GITHUB_OUTPUT"
+
+      - name: Install OpenCode CLI
+        run: |
+          npm install --global @opencode/cli
+          opencode --version
+
+      - name: Have OpenCode coordinate Gemini prompt production
+        env:
+          GOOGLE_GENERATIVE_AI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
+          AION_PROMPT_WEEK_START: ${{ steps.window.outputs.week_start }}
+          AION_PROMPT_TIMEZONE: Asia/Manila
+          AION_PROMPT_SLOTS: "09:00,18:00"
+        run: |
+          set -euo pipefail
+          if [ -z "${GOOGLE_GENERATIVE_AI_API_KEY:-}" ]; then
+            echo "::error::Gemini API credential is unavailable; no prompts were generated."
+            exit 1
+          fi
+          REQUEST="Produce the next seven-day Roblox episode prompt schedule beginning ${AION_PROMPT_WEEK_START} in ${AION_PROMPT_TIMEZONE}. Generate one distinct episode prompt for every day at ${AION_PROMPT_SLOTS} (14 total). OpenCode must coordinate Gemini as the creative prompt author, then validate and persist each prompt. Apply producer-pro-mode and pro-videographer skills. Timestamp every action, movement, facial gesture/reaction, camera move, dialogue, sound cue and transition to milliseconds. Follow all canonical memory and continuity rules. Do not render video or publish."
+          opencode run --standalone --agent aion-video-prompt-producer --model google/gemini-3.5-flash-lite --format json "$REQUEST"
+
+      - name: Check whitespace only (no tests)
+        run: git diff --check
+
+      - name: Persist prompt packages and pinned production memory
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- production/roblox_story_game/prompts/ memory/ROBLOX_COMEDY_EPISODE_STANDARD.md
+          if git diff --cached --quiet; then
+            echo "No new prompt packages; existing prompt files preserved."
+            exit 0
+          fi
+          git diff --cached --check
+          git commit -m "AION: save weekly timestamped Roblox video prompts"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:refs/heads/main
