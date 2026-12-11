@@ -164,7 +164,14 @@ def generate_story(task, episode_id):
             speaker = str(item.get("speaker") or "").strip()
             if speaker not in {"Bobby", "Koko"} or not text_value or len(text_value) > 90:
                 raise ValueError(f"Scene {number} has invalid {speaker or 'unknown'} dialogue.")
-            normalized_dialogue.append({**item, "speaker": speaker, "text": text_value})
+            default_time = (number - 1) * 7 + (0.45 if len(normalized_dialogue) == 0 else 3.8)
+            try:
+                dialogue_time = float(item.get("start_seconds", item.get("timecode_seconds", default_time)))
+            except (TypeError, ValueError):
+                raise ValueError(f"Scene {number} dialogue has an invalid start_seconds value.")
+            if not (start <= dialogue_time < end):
+                raise ValueError(f"Scene {number} dialogue timestamp falls outside its 7-second segment.")
+            normalized_dialogue.append({**item, "speaker": speaker, "text": text_value, "start_seconds": dialogue_time})
             all_text.append(text_value)
         scene["scene_number"] = number
         scene["start_seconds"] = start
@@ -373,7 +380,7 @@ def make_voice_track(story, output, clips):
             if (params.nchannels,params.sampwidth,params.framerate)!=(2,2,AUDIO_RATE): raise RuntimeError("TTS audio is not normalized.")
             data=audio.readframes(params.nframes); duration=params.nframes/AUDIO_RATE
         if duration>3.65: raise RuntimeError(f"Dialogue {i+1} exceeds the NVIDIA scene voice slot ({duration:.2f}s).")
-        start=line["scene"]*DURATION_PER_SCENE+(0.45 if i%2==0 else 4.0)
+        start=float(line.get("start_seconds", line["scene"]*DURATION_PER_SCENE+0.45))
         offset=int(start*AUDIO_RATE)*4; end=offset+len(data)
         if end>len(track) or any(track[offset:end]): raise RuntimeError("Dialogue audio timeline overlaps or exceeds the episode.")
         track[offset:end]=data
@@ -514,6 +521,24 @@ def produce(task_id,episode_id):
             "metadata_sha256":metadata_digest(story["title"],story["youtube_description"],"20",story["youtube_tags"],thumbnail_sha256=file_digest(thumbnail),thumbnail_brief=story["thumbnail_brief"]),
             "file_sha256":file_digest(video),"approved_at":datetime.now(timezone.utc).isoformat()}
         write_json(out/"episode_approval.json",approval)
+        if os.getenv("AION_YOUTUBE_PREFLIGHT_STATUS", "success").strip().lower() != "success":
+            receipt.update({
+                "status": "VIDEO_READY_UPLOAD_BLOCKED",
+                "completed_at": datetime.now(timezone.utc).isoformat(),
+                "video_path": str(video.relative_to(ROOT)),
+                "video_sha256": technical["sha256"],
+                "technical_qc": technical,
+                "review_approvals": {"reviews": reviews, "approvals": {x["role"]: "approved" for x in reviews}},
+                "next_action": "Video is generated and reviewed; repair YouTube OAuth/channel preflight, then resume upload without regenerating footage.",
+            })
+            write_json(out/"episode_receipt.json", receipt)
+            persist_task(task_id, {
+                "status": "pending", "production_complete": False, "video_ready": True,
+                "production_video_sha256": technical["sha256"],
+                "production_receipt": str((out/"episode_receipt.json").relative_to(ROOT)),
+                "next_action": receipt["next_action"],
+            })
+            return receipt
         youtube=do_publish(story,video,thumbnail,approval,out)
         hashes={p.name:file_digest(p) for p in out.iterdir() if p.is_file() and p.name not in {"episode_receipt.json","file_hashes.json"}}
         write_json(out/"file_hashes.json",hashes)
