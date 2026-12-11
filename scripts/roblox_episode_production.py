@@ -528,7 +528,18 @@ def produce(task_id,episode_id):
     receipt={"schema_version":1,"task_id":task_id,"episode_id":episode_id,"status":"IN_PROGRESS","started_at":datetime.now(timezone.utc).isoformat()}
     write_json(out/"episode_receipt.json",receipt)
     try:
-        story,provider=generate_story(task,episode_id); write_json(out/"script.json",story); receipt["script_provider"]=provider
+        story,provider=generate_story(task,episode_id)
+        write_json(out/"script.json",story)
+        write_json(out/"storyboard.json",{
+            "episode_id": episode_id,
+            "duration_seconds": TOTAL_DURATION,
+            "scene_count": SCENE_COUNT,
+            "fps": OUTPUT_FPS,
+            "frames_per_scene": 168,
+            "scenes": story["scenes"],
+            "continuity_map": story.get("continuity_map", {}),
+        })
+        receipt["script_provider"]=provider
         scene_clips=render_frames(story,out); contact=make_contact_sheet(scene_clips,out); thumbnail=make_thumbnail(story,out,scene_clips)
         lines=[line for scene in story["scenes"] for line in scene["dialogue"]]
         audio_clips=asyncio.run(synthesize_lines(lines,out)); voice,subtitles=make_voice_track(story,out,audio_clips)
