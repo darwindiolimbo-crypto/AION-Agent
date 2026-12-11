@@ -1919,10 +1919,10 @@
     "agent_statuses": {
       "task_completion_auditor": {
         "status": "successful",
-        "updated_at": "2026-12-11T05:47:32+00:00",
-        "log_path": "reports/agent_runs/task_42/20261211T054732150480Z_task_completion_auditor_successful.md",
+        "updated_at": "2026-12-11T12:44:17+00:00",
+        "log_path": "reports/agent_runs/task_42/20261211T124417502620Z_task_completion_auditor_successful.md",
         "provider": "gemini",
-        "model": "gemini-3.8-flash",
+        "model": "gemini-3.1-flash-lite",
         "repair_attempt": 0,
         "error": null
       }
@@ -1980,378 +1980,331 @@
     "updated": "2026-12-11T11:39:23.123759Z",
     "agent_statuses": {
       "task_completion_auditor": {
-        "status": "successful",
-        "updated_at": "2026-12-11T05:47:32+00:00",
-        "log_path": "reports/agent_runs/task_202612112/20261211T054732151338Z_task_completion_auditor_successful.md",
-        "provider": "gemini",
-        "model": "gemini-3.8-flash",
-        "repair_attempt": 0,
-        "error": null
-      },
-      "task_supervisor": {
         "status": "responded",
-        "updated_at": "2026-12-11T11:39:15+00:00",
-        "log_path": "reports/agent_runs/task_202612112/20261211T113915684740Z_task_supervisor_responded.md",
+        "updated_at": "2026-12-11T12:47:44+00:00",
+        "log_path": "reports/agent_runs/task_202612112/20261211T124744653766Z_task_completion_auditor_responded.md",
         "provider": "gemini",
         "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null,
+        "communication_message_ids": [
+          "9e93214b-a525-4ba9-a027-d76ce1d5c52d",
+          "3fb50fda-b487-4300-8553-a9cbf7385263",
+          "b0ce47bc-8c22-4d85-bd94-511a474c1501"
+        ]
+      },
+      "task_supervisor": {
+        "status": "pending",
+        "updated_at": "2026-12-11T12:44:17+00:00",
+        "log_path": "reports/agent_runs/task_202612112/20261211T124417635037Z_task_supervisor_pending.md",
+        "provider": null,
+        "model": null,
         "repair_attempt": 0,
         "error": null
       },
       "brain_memory": {
         "status": "responded",
-        "updated_at": "2026-12-11T00:06:49+00:00",
-        "log_path": "reports/agent_runs/task_202612112/20261211T000649469420Z_brain_memory_responded.md",
+        "updated_at": "2026-12-11T12:44:42+00:00",
+        "log_path": "reports/agent_runs/task_202612112/20261211T124442072165Z_brain_memory_responded.md",
         "provider": "gemini",
         "model": "gemini-3.5-flash-lite",
         "repair_attempt": 0,
         "error": null,
         "communication_message_ids": [
-          "1483062f-c3a5-4a47-b1f4-fea56ad628db",
-          "113a53a1-f4eb-4f53-8209-34fc6be833bc",
-          "31d34862-5643-4897-a6e3-80c140e527f7",
-          "90814131-1a2b-45b2-a956-fcfb64f3da1d"
+          "134649a4-8bd8-4019-aa50-9952f0ae7099",
+          "8dc748aa-5181-40d8-9e4f-77a9eb4a8451",
+          "97649ff7-a5c9-44a0-b838-0d33dd59bbf9"
         ]
       },
       "animation_director": {
         "status": "responded",
-        "updated_at": "2026-12-11T00:06:49+00:00",
-        "log_path": "reports/agent_runs/task_202612112/20261211T000649483513Z_animation_director_responded.md",
+        "updated_at": "2026-12-11T12:44:42+00:00",
+        "log_path": "reports/agent_runs/task_202612112/20261211T124442086680Z_animation_director_responded.md",
         "provider": "gemini",
-        "model": "gemini-3.5-flash-lite",
+        "model": "gemini-3.1-flash-lite",
         "repair_attempt": 0,
         "error": null,
         "communication_message_ids": [
-          "2d4e038b-cc08-47d4-aa30-428daff4f4b9",
-          "b2d6756c-7e33-4a0b-be1c-043cb0587ae9"
+          "be54220d-a36e-4594-95f1-99442cb857a9",
+          "c1e1f35e-76c9-405c-aadd-fd8f35f0d243"
         ]
       },
       "scriptwriter": {
         "status": "responded",
-        "updated_at": "2026-12-11T00:06:49+00:00",
-        "log_path": "reports/agent_runs/task_202612112/20261211T000649496347Z_scriptwriter_responded.md",
+        "updated_at": "2026-12-11T12:44:42+00:00",
+        "log_path": "reports/agent_runs/task_202612112/20261211T124442122228Z_scriptwriter_responded.md",
         "provider": "gemini",
         "model": "gemini-3.5-flash-lite",
         "repair_attempt": 0,
         "error": null,
         "communication_message_ids": [
-          "8d2ec90e-c012-4296-91da-d1dee5b2d7c0",
-          "b9c673db-239e-47d5-aa54-c71ee38faeb8"
+          "f67344ae-eaf5-4e91-8dce-7205ae544599",
+          "125a541b-8538-4716-ae74-137053da8c1d",
+          "b4b458e5-9a5b-47ab-a2ab-21bfeac8bee0"
         ]
       },
       "character_designer": {
         "status": "responded",
-        "updated_at": "2026-12-11T04:42:57+00:00",
-        "log_path": "reports/agent_runs/task_202612112/20261211T044257975701Z_character_designer_responded.md",
+        "updated_at": "2026-12-11T12:44:47+00:00",
+        "log_path": "reports/agent_runs/task_202612112/20261211T124447221359Z_character_designer_responded.md",
         "provider": "gemini",
-        "model": "gemini-3.5-flash-lite",
+        "model": "gemini-3.1-flash-lite",
         "repair_attempt": 0,
         "error": null,
         "communication_message_ids": [
-          "2311e22b-b527-4c35-a95e-6f03fe44a23f",
-          "6945982c-f7c2-4c7b-815e-84fee56fdf04"
+          "421f4f6a-2b6f-4dd9-93e4-b875dc2cbe39",
+          "fe58b9f6-beab-4686-b63b-62c3b913fb8f"
         ]
       },
       "storyboard_artist": {
         "status": "responded",
-        "updated_at": "2026-12-11T00:07:09+00:00",
-        "log_path": "reports/agent_runs/task_202612112/20261211T000709565499Z_storyboard_artist_responded.md",
+        "updated_at": "2026-12-11T12:44:50+00:00",
+        "log_path": "reports/agent_runs/task_202612112/20261211T124450073953Z_storyboard_artist_responded.md",
         "provider": "gemini",
         "model": "gemini-3.1-flash-lite",
         "repair_attempt": 0,
         "error": null,
         "communication_message_ids": [
-          "ec737908-0712-4c9a-bdda-8085fc903236",
-          "f6b2b703-b361-45bc-a071-dcc13ea55cb2",
-          "28141e1b-ffc4-4e30-af98-4b7264abb100"
+          "29733e3e-c1ce-49da-893f-816b94c519b5",
+          "ebbc8aee-62d1-4b34-b287-7fea4af1d121"
         ]
       },
       "prompt_maker": {
         "status": "responded",
-        "updated_at": "2026-12-11T00:07:14+00:00",
-        "log_path": "reports/agent_runs/task_202612112/20261211T000714152636Z_prompt_maker_responded.md",
-        "provider": "gemini",
-        "model": "gemini-3.5-flash-lite",
-        "repair_attempt": 1,
-        "error": null
-      },
-      "scene_producer": {
-        "status": "responded",
-        "updated_at": "2026-12-11T00:07:22+00:00",
-        "log_path": "reports/agent_runs/task_202612112/20261211T000722513890Z_scene_producer_responded.md",
+        "updated_at": "2026-12-11T12:44:51+00:00",
+        "log_path": "reports/agent_runs/task_202612112/20261211T124451615753Z_prompt_maker_responded.md",
         "provider": "gemini",
         "model": "gemini-3.1-flash-lite",
         "repair_attempt": 0,
         "error": null,
         "communication_message_ids": [
-          "7ec59a2f-ec9d-4b23-a268-da35db913395",
-          "fcb08335-4d45-444d-a5c9-c3b467a90343",
-          "f293d532-3af3-41bd-9898-788cd5aaf839",
-          "3dac97d1-d088-4bc8-b3e9-82aeef64433a"
+          "25dec3ec-511c-4e6f-beb1-4f523c75a605",
+          "38303457-5fe0-45a8-b677-9600c42bf7cb",
+          "4124b0e5-60ac-49d7-8ecf-374f2dcba02c"
         ]
+      },
+      "scene_producer": {
+        "status": "failed",
+        "updated_at": "2026-12-11T12:45:09+00:00",
+        "log_path": "reports/agent_runs/task_202612112/20261211T124509392220Z_scene_producer_failed.md",
+        "provider": null,
+        "model": null,
+        "repair_attempt": 1,
+        "error": "RuntimeError: rate limit or free-tier quota reached (HTTP 429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 50.822016491s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.H\nResponsible-agent repair failed: RuntimeError: rate limit or free-tier quota reached (HTTP 429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 50.621974858s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n"
       },
       "voice_music_producer": {
         "status": "responded",
-        "updated_at": "2026-12-11T00:07:25+00:00",
-        "log_path": "reports/agent_runs/task_202612112/20261211T000725478341Z_voice_music_producer_responded.md",
+        "updated_at": "2026-12-11T12:45:09+00:00",
+        "log_path": "reports/agent_runs/task_202612112/20261211T124509415681Z_voice_music_producer_responded.md",
         "provider": "gemini",
-        "model": "gemini-3.5-flash-lite",
+        "model": "gemini-3.1-flash-lite",
         "repair_attempt": 0,
         "error": null,
         "communication_message_ids": [
-          "a6e896d4-c8b2-4819-a05d-b10b611bffc4",
-          "b9e1c506-212b-4147-9f69-d4fccf10a573",
-          "d7ef5de6-f796-432d-bfa8-d9b2923e7602",
-          "17c39ef5-3eef-43d6-876f-e2a4f50ede43"
+          "41d4dd7c-e71b-40e4-9c90-5aa8cebf83bd",
+          "eab5b5d7-3ebc-4591-88bb-c69369ca73a2"
         ]
       },
       "producer": {
         "status": "responded",
-        "updated_at": "2026-12-11T00:07:38+00:00",
-        "log_path": "reports/agent_runs/task_202612112/20261211T000738118775Z_producer_responded.md",
+        "updated_at": "2026-12-11T12:45:12+00:00",
+        "log_path": "reports/agent_runs/task_202612112/20261211T124512925480Z_producer_responded.md",
         "provider": "gemini",
         "model": "gemini-3.1-flash-lite",
         "repair_attempt": 0,
         "error": null,
         "communication_message_ids": [
-          "48e89bfa-aba3-48a3-aa43-ca6d5a4db5d2",
-          "5a7de118-5c38-4e4c-9f66-3fe1e765d461",
-          "05a6987b-2409-4ce9-9625-827b0ae9de8c"
+          "935a7cab-0771-45bd-a548-b56896c0d33d",
+          "5032517e-8372-4782-a181-cd415d3b229c"
         ]
       },
       "video_editor": {
-        "status": "responded",
-        "updated_at": "2026-12-11T00:07:51+00:00",
-        "log_path": "reports/agent_runs/task_202612112/20261211T000751721660Z_video_editor_responded.md",
-        "provider": "gemini",
-        "model": "gemini-3.5-flash-lite",
-        "repair_attempt": 0,
-        "error": null,
-        "communication_message_ids": [
-          "3b9dd11d-a825-4fef-bfe2-192a6fea63dc",
-          "f03a86ca-c733-4439-b307-ef31f99df8d5"
-        ]
+        "status": "failed",
+        "updated_at": "2026-12-11T12:45:13+00:00",
+        "log_path": "reports/agent_runs/task_202612112/20261211T124513370839Z_video_editor_failed.md",
+        "provider": null,
+        "model": null,
+        "repair_attempt": 1,
+        "error": "RuntimeError: rate limit or free-tier quota reached (HTTP 429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 46.839800149s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.H\nResponsible-agent repair failed: RuntimeError: rate limit or free-tier quota reached (HTTP 429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 46.63908576s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n "
       },
       "children_animation": {
-        "status": "responded",
-        "updated_at": "2026-12-11T04:43:03+00:00",
-        "log_path": "reports/agent_runs/task_202612112/20261211T044303759206Z_children_animation_responded.md",
-        "provider": "gemini",
-        "model": "gemini-3.5-flash-lite",
-        "repair_attempt": 0,
-        "error": null,
-        "communication_message_ids": [
-          "22dff386-bc81-4c21-86d2-d3c9d39f72da",
-          "98b2b414-94c8-4e89-9afa-455ac915ed0e",
-          "8f19ffd6-5a49-4d8a-bac9-6068cb3caacd",
-          "1dbd1378-2ce7-49ef-af07-dea10899895a"
-        ]
+        "status": "failed",
+        "updated_at": "2026-12-11T12:45:13+00:00",
+        "log_path": "reports/agent_runs/task_202612112/20261211T124513527934Z_children_animation_failed.md",
+        "provider": null,
+        "model": null,
+        "repair_attempt": 1,
+        "error": "RuntimeError: rate limit or free-tier quota reached (HTTP 429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 46.866221213s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.H\nResponsible-agent repair failed: RuntimeError: rate limit or free-tier quota reached (HTTP 429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 46.481555508s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n"
       },
       "educational_researcher": {
-        "status": "responded",
-        "updated_at": "2026-12-11T00:07:54+00:00",
-        "log_path": "reports/agent_runs/task_202612112/20261211T000754286419Z_educational_researcher_responded.md",
-        "provider": "gemini",
-        "model": "gemini-3.5-flash-lite",
-        "repair_attempt": 0,
-        "error": null,
-        "communication_message_ids": [
-          "837216b5-8b84-44db-b885-791820067426",
-          "2c9edeb5-bacd-49c2-a082-0ea5204f44ee"
-        ]
+        "status": "failed",
+        "updated_at": "2026-12-11T12:45:13+00:00",
+        "log_path": "reports/agent_runs/task_202612112/20261211T124513715295Z_educational_researcher_failed.md",
+        "provider": null,
+        "model": null,
+        "repair_attempt": 1,
+        "error": "RuntimeError: rate limit or free-tier quota reached (HTTP 429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 46.87722197s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.He\nResponsible-agent repair failed: RuntimeError: rate limit or free-tier quota reached (HTTP 429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 46.295282899s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n"
       },
       "story_editor": {
-        "status": "responded",
-        "updated_at": "2026-12-11T04:43:03+00:00",
-        "log_path": "reports/agent_runs/task_202612112/20261211T044303769392Z_story_editor_responded.md",
-        "provider": "gemini",
-        "model": "gemini-3.1-flash-lite",
-        "repair_attempt": 0,
-        "error": null,
-        "communication_message_ids": [
-          "b536a986-d161-44f2-80dc-f3a78f84a464",
-          "6d464e74-1274-40b2-a384-c89eb5b5669d"
-        ]
+        "status": "failed",
+        "updated_at": "2026-12-11T12:45:14+00:00",
+        "log_path": "reports/agent_runs/task_202612112/20261211T124514108900Z_story_editor_failed.md",
+        "provider": null,
+        "model": null,
+        "repair_attempt": 1,
+        "error": "RuntimeError: rate limit or free-tier quota reached (HTTP 429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 46.076530937s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.H\nResponsible-agent repair failed: RuntimeError: rate limit or free-tier quota reached (HTTP 429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 45.90180818s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n "
       },
       "child_safety_reviewer": {
-        "status": "responded",
-        "updated_at": "2026-12-11T00:08:11+00:00",
-        "log_path": "reports/agent_runs/task_202612112/20261211T000811170096Z_child_safety_reviewer_responded.md",
-        "provider": "gemini",
-        "model": "gemini-3.5-flash-lite",
-        "repair_attempt": 0,
-        "error": null,
-        "communication_message_ids": [
-          "6dfc65cc-ddc7-4770-8629-a9264b17a72f",
-          "8270b56e-7c2a-4ab7-aad5-f9f90fb69790",
-          "c59f4bbd-3c62-4490-ac80-22aa4ecfca67"
-        ]
+        "status": "failed",
+        "updated_at": "2026-12-11T12:45:14+00:00",
+        "log_path": "reports/agent_runs/task_202612112/20261211T124514304245Z_child_safety_reviewer_failed.md",
+        "provider": null,
+        "model": null,
+        "repair_attempt": 1,
+        "error": "RuntimeError: rate limit or free-tier quota reached (HTTP 429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 46.094582911s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.H\nResponsible-agent repair failed: RuntimeError: rate limit or free-tier quota reached (HTTP 429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 45.707958432s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n"
       },
       "seo_specialist": {
-        "status": "responded",
-        "updated_at": "2026-12-11T00:08:11+00:00",
-        "log_path": "reports/agent_runs/task_202612112/20261211T000811186508Z_seo_specialist_responded.md",
-        "provider": "gemini",
-        "model": "gemini-3.5-flash-lite",
-        "repair_attempt": 0,
-        "error": null,
-        "communication_message_ids": [
-          "940b46fa-3930-424e-8957-80273c1a02c5",
-          "135ca490-68ea-40d7-ae5e-7df4fbff52fc",
-          "75e4ef3a-4f81-421d-be80-d34e369a5c3b",
-          "6d2b2e54-2505-4ec6-9d38-9da493582979"
-        ]
+        "status": "failed",
+        "updated_at": "2026-12-11T12:45:14+00:00",
+        "log_path": "reports/agent_runs/task_202612112/20261211T124514495078Z_seo_specialist_failed.md",
+        "provider": null,
+        "model": null,
+        "repair_attempt": 1,
+        "error": "RuntimeError: rate limit or free-tier quota reached (HTTP 429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 46.104628113s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.H\nResponsible-agent repair failed: RuntimeError: rate limit or free-tier quota reached (HTTP 429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 45.514751492s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n"
       },
       "thumbnail_designer": {
         "status": "responded",
-        "updated_at": "2026-12-11T05:47:47+00:00",
-        "log_path": "reports/agent_runs/task_202612112/20261211T054747553802Z_thumbnail_designer_responded.md",
+        "updated_at": "2026-12-11T12:45:22+00:00",
+        "log_path": "reports/agent_runs/task_202612112/20261211T124522251953Z_thumbnail_designer_responded.md",
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "repair_attempt": 0,
+        "error": null,
+        "communication_message_ids": [
+          "11e8cb66-ffcb-44d9-bc47-512b38ed18ca",
+          "106c4e49-4aff-4d2b-8919-2846a82351b0"
+        ]
+      },
+      "youtube_account_manager": {
+        "status": "failed",
+        "updated_at": "2026-12-11T12:45:31+00:00",
+        "log_path": "reports/agent_runs/task_202612112/20261211T124531108377Z_youtube_account_manager_failed.md",
+        "provider": null,
+        "model": null,
+        "repair_attempt": 1,
+        "error": "RuntimeError: rate limit or free-tier quota reached (HTTP 429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 45.308806684s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.H"
+      },
+      "youtube_publisher": {
+        "status": "responded",
+        "updated_at": "2026-12-11T12:45:31+00:00",
+        "log_path": "reports/agent_runs/task_202612112/20261211T124531126394Z_youtube_publisher_responded.md",
         "provider": "gemini",
         "model": "gemini-3.5-flash-lite",
         "repair_attempt": 0,
         "error": null,
         "communication_message_ids": [
-          "96eef085-3f3a-480d-9aba-d8b819d02390",
-          "048c0384-637c-4d9c-9e30-ac12e8a14cf9",
-          "e87bf249-ec74-4e9a-a984-2e8f9dbdaee4",
-          "e56e5067-836e-4bb5-8029-fb8f13ed9be0"
-        ]
-      },
-      "youtube_account_manager": {
-        "status": "responded",
-        "updated_at": "2026-12-11T00:08:39+00:00",
-        "log_path": "reports/agent_runs/task_202612112/20261211T000839813713Z_youtube_account_manager_responded.md",
-        "provider": "gemini",
-        "model": "gemini-3.1-flash-lite",
-        "repair_attempt": 0,
-        "error": null,
-        "communication_message_ids": [
-          "768263a6-43d6-445a-bda8-0d8f7651bd6e",
-          "a3c1c913-89f9-439f-b54c-c023aff5b758",
-          "aff5fb79-bf2c-48e3-8796-291ee39ac806"
-        ]
-      },
-      "youtube_publisher": {
-        "status": "responded",
-        "updated_at": "2026-12-11T00:08:39+00:00",
-        "log_path": "reports/agent_runs/task_202612112/20261211T000839830811Z_youtube_publisher_responded.md",
-        "provider": "gemini",
-        "model": "gemini-3.1-flash-lite",
-        "repair_attempt": 0,
-        "error": null,
-        "communication_message_ids": [
-          "e8bf2aee-1d63-45c8-94f4-eb1d9e349bf7",
-          "309f591e-86db-4851-8b0c-60445601176b",
-          "dd62fee9-2fdd-4983-a9f8-d1c0d3e983f2",
-          "d253a8ae-3571-46f9-bfce-65961519e781"
+          "9eeb208e-6722-4ad8-956f-684bd016ca51",
+          "1c8f5e7b-b210-45e2-a87f-32e293aa3b2e",
+          "a159752b-3105-4e11-abce-3bf4c1904f83"
         ]
       },
       "youtube_copyright_guardian": {
         "status": "responded",
-        "updated_at": "2026-12-11T00:08:50+00:00",
-        "log_path": "reports/agent_runs/task_202612112/20261211T000850976775Z_youtube_copyright_guardian_responded.md",
+        "updated_at": "2026-12-11T12:45:52+00:00",
+        "log_path": "reports/agent_runs/task_202612112/20261211T124552446192Z_youtube_copyright_guardian_responded.md",
         "provider": "gemini",
-        "model": "gemini-3.5-flash-lite",
+        "model": "gemini-3.1-flash-lite",
         "repair_attempt": 0,
         "error": null,
         "communication_message_ids": [
-          "d430dafb-56b4-4560-981c-86ea7c287838",
-          "0248fdf6-9343-4798-87ce-1ee267b7ec35",
-          "43bf77cf-8e2d-4307-bbeb-aa2068077f38",
-          "12e83f1e-ddc2-4f24-8ce1-fd31a67f0d2a"
+          "ec715a09-23b2-4928-9ad3-ed58e5459e49",
+          "875161b4-bf86-47ce-9493-7dfef1b13985",
+          "72b2efb5-6b28-4a50-b1ae-3a0e3b4b271c",
+          "caaf26fd-8fc1-499e-871e-a2c17cc9b25a"
         ]
       },
       "gemini_monitor": {
         "status": "responded",
-        "updated_at": "2026-12-11T00:08:50+00:00",
-        "log_path": "reports/agent_runs/task_202612112/20261211T000850994590Z_gemini_monitor_responded.md",
+        "updated_at": "2026-12-11T12:45:55+00:00",
+        "log_path": "reports/agent_runs/task_202612112/20261211T124555654175Z_gemini_monitor_responded.md",
         "provider": "gemini",
         "model": "gemini-3.5-flash-lite",
         "repair_attempt": 0,
         "error": null,
         "communication_message_ids": [
-          "72d115b7-2f05-49c6-aa27-d716b3b2819c",
-          "cb7f5df3-4ae2-4eb4-974b-09b6d3db2878",
-          "c6631161-1d6d-49cc-b306-71da56e8dde3",
-          "3c861dc9-cd68-4fc4-8f97-97c33dfd45c0"
+          "ff8ea618-eb9c-4b91-aea0-964cf125e32c",
+          "060208df-b68b-48f4-aa68-ea5fe32327b2"
         ]
       },
       "aion_developer_repair": {
-        "status": "responded",
-        "updated_at": "2026-12-11T00:08:54+00:00",
-        "log_path": "reports/agent_runs/task_202612112/20261211T000854435561Z_aion_developer_repair_responded.md",
-        "provider": "gemini",
-        "model": "gemini-3.5-flash-lite",
+        "status": "failed",
+        "updated_at": "2026-12-11T12:46:09+00:00",
+        "log_path": "reports/agent_runs/task_202612112/20261211T124609208026Z_aion_developer_repair_failed.md",
+        "provider": null,
+        "model": null,
         "repair_attempt": 1,
-        "error": null
+        "error": "RuntimeError: specialist output explicitly reported BLOCKED/FAILED; repair requested"
       },
       "pixel_art_director": {
         "status": "responded",
-        "updated_at": "2026-12-11T00:09:27+00:00",
-        "log_path": "reports/agent_runs/task_202612112/20261211T000927220081Z_pixel_art_director_responded.md",
-        "provider": "gemini",
-        "model": "gemini-3.1-flash-lite",
-        "repair_attempt": 1,
-        "error": null
-      },
-      "pixel_character_artist": {
-        "status": "responded",
-        "updated_at": "2026-12-11T00:09:27+00:00",
-        "log_path": "reports/agent_runs/task_202612112/20261211T000927235538Z_pixel_character_artist_responded.md",
+        "updated_at": "2026-12-11T12:46:35+00:00",
+        "log_path": "reports/agent_runs/task_202612112/20261211T124635304748Z_pixel_art_director_responded.md",
         "provider": "gemini",
         "model": "gemini-3.5-flash-lite",
         "repair_attempt": 0,
         "error": null,
         "communication_message_ids": [
-          "950c667a-d1d7-49e4-ba7e-1f2c1f47ce6b",
-          "a36eb7c7-90c5-4e86-9394-b85ab067becf",
-          "f28dfaed-ebb0-4c72-9358-3b7ad02f7e72"
+          "0020d264-a1b5-4a50-b7b2-6869b89bd4ac",
+          "8ddb4025-bf48-4a43-bc70-f5313b9de621"
+        ]
+      },
+      "pixel_character_artist": {
+        "status": "responded",
+        "updated_at": "2026-12-11T12:47:06+00:00",
+        "log_path": "reports/agent_runs/task_202612112/20261211T124706829500Z_pixel_character_artist_responded.md",
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "repair_attempt": 0,
+        "error": null,
+        "communication_message_ids": [
+          "75381514-5770-4c63-8193-d62bd8f55931",
+          "f3cad623-00cf-463a-9ebf-d75cc35f8f49",
+          "b55a52fc-386e-406d-8b6b-e69ea22d8b4d"
         ]
       },
       "pixel_background_artist": {
         "status": "responded",
-        "updated_at": "2026-12-11T04:43:18+00:00",
-        "log_path": "reports/agent_runs/task_202612112/20261211T044318833033Z_pixel_background_artist_responded.md",
+        "updated_at": "2026-12-11T12:47:06+00:00",
+        "log_path": "reports/agent_runs/task_202612112/20261211T124706844712Z_pixel_background_artist_responded.md",
         "provider": "gemini",
-        "model": "gemini-3.1-flash-lite",
+        "model": "gemini-3.5-flash-lite",
         "repair_attempt": 0,
         "error": null,
         "communication_message_ids": [
-          "1251c2f4-529c-4d39-885f-cc72bbc7eb01",
-          "ec8526bc-291b-4975-9b9e-a7da069bcd3b"
+          "5c30682e-ba38-4194-bd87-ad58dca89bf7",
+          "48aa9359-de61-4904-b854-20dc0ee1331c"
         ]
       },
       "sprite_animator": {
-        "status": "responded",
-        "updated_at": "2026-12-11T08:21:17+00:00",
-        "log_path": "reports/agent_runs/task_202612112/20261211T082117495292Z_sprite_animator_responded.md",
-        "provider": "gemini",
-        "model": "gemini-3.5-flash-lite",
-        "repair_attempt": 0,
-        "error": null,
-        "communication_message_ids": [
-          "5c54df7d-8c36-4056-b63e-bf2edc860dd3",
-          "2ed4bc11-9bcc-4972-a14d-db43e3ab399a",
-          "68013395-56bd-4623-a0a2-60b830861e54",
-          "90e45ee1-a921-4dfa-a4d4-f0741cf47cd0"
-        ]
+        "status": "failed",
+        "updated_at": "2026-12-11T12:47:23+00:00",
+        "log_path": "reports/agent_runs/task_202612112/20261211T124723189265Z_sprite_animator_failed.md",
+        "provider": null,
+        "model": null,
+        "repair_attempt": 1,
+        "error": "RuntimeError: specialist output explicitly reported BLOCKED/FAILED; repair requested"
       },
       "pixel_scene_compositor": {
-        "status": "responded",
-        "updated_at": "2026-12-11T00:09:46+00:00",
-        "log_path": "reports/agent_runs/task_202612112/20261211T000946583722Z_pixel_scene_compositor_responded.md",
-        "provider": "gemini",
-        "model": "gemini-3.5-flash-lite",
-        "repair_attempt": 0,
-        "error": null,
-        "communication_message_ids": [
-          "707707ba-4533-4982-846f-e328e7c03030",
-          "e327007e-016d-4c3a-ad70-e8ebc81e44fb",
-          "80390858-4303-482a-a85a-839eb8fb299f",
-          "d7306a46-0a2e-481a-a0e4-876ab836496b"
-        ]
+        "status": "failed",
+        "updated_at": "2026-12-11T12:47:35+00:00",
+        "log_path": "reports/agent_runs/task_202612112/20261211T124735994605Z_pixel_scene_compositor_failed.md",
+        "provider": null,
+        "model": null,
+        "repair_attempt": 1,
+        "error": "RuntimeError: specialist output explicitly reported BLOCKED/FAILED; repair requested"
       }
     },
-    "agent_cycle_complete": true,
+    "agent_cycle_complete": false,
     "production_complete": false,
     "production_root": "production/roblox_story_game/2026-12-11-episode-2",
     "evidence_root": "reports/roblox_story_game/2026-12-11-episode-2",
@@ -2359,7 +2312,7 @@
     "parent_task_id": 42,
     "episode_sequence": 2,
     "next_action": "Repair the exact recorded blocker and retry this same episode ID.",
-    "started_at": "2026-12-11T11:39:05.448298Z",
+    "started_at": "2026-12-11T12:44:17.626741Z",
     "last_attempt_at": "2026-12-10T17:50:50.714960Z",
     "recovery": {
       "failure_count": 1,
@@ -2382,7 +2335,7 @@
           "verification-before-completion",
           "main-only-integration"
         ],
-        "selected_at": "2026-12-11T00:06:36.850621Z"
+        "selected_at": "2026-12-11T12:44:17.712450Z"
       },
       "animation_director": {
         "selected": [
@@ -2397,7 +2350,7 @@
           "verification-before-completion",
           "main-only-integration"
         ],
-        "selected_at": "2026-12-11T00:06:36.867214Z"
+        "selected_at": "2026-12-11T12:44:17.753785Z"
       },
       "scriptwriter": {
         "selected": [
@@ -2412,7 +2365,7 @@
           "verification-before-completion",
           "main-only-integration"
         ],
-        "selected_at": "2026-12-11T00:06:36.871201Z"
+        "selected_at": "2026-12-11T12:44:17.757394Z"
       },
       "character_designer": {
         "selected": [
@@ -2427,7 +2380,7 @@
           "verification-before-completion",
           "main-only-integration"
         ],
-        "selected_at": "2026-12-11T04:42:49.238286Z"
+        "selected_at": "2026-12-11T12:44:17.760828Z"
       },
       "storyboard_artist": {
         "selected": [
@@ -2442,7 +2395,7 @@
           "verification-before-completion",
           "main-only-integration"
         ],
-        "selected_at": "2026-12-11T00:06:36.879117Z"
+        "selected_at": "2026-12-11T12:44:17.764193Z"
       },
       "prompt_maker": {
         "selected": [
@@ -2457,7 +2410,7 @@
           "verification-before-completion",
           "main-only-integration"
         ],
-        "selected_at": "2026-12-11T00:06:36.883022Z"
+        "selected_at": "2026-12-11T12:44:17.767569Z"
       },
       "scene_producer": {
         "selected": [
@@ -2472,7 +2425,7 @@
           "verification-before-completion",
           "main-only-integration"
         ],
-        "selected_at": "2026-12-11T00:06:36.886992Z"
+        "selected_at": "2026-12-11T12:44:17.770889Z"
       },
       "voice_music_producer": {
         "selected": [
@@ -2487,7 +2440,7 @@
           "verification-before-completion",
           "main-only-integration"
         ],
-        "selected_at": "2026-12-11T00:06:36.891000Z"
+        "selected_at": "2026-12-11T12:44:17.774394Z"
       },
       "producer": {
         "selected": [
@@ -2502,7 +2455,7 @@
           "verification-before-completion",
           "main-only-integration"
         ],
-        "selected_at": "2026-12-11T00:06:36.895726Z"
+        "selected_at": "2026-12-11T12:44:17.777676Z"
       },
       "video_editor": {
         "selected": [
@@ -2517,7 +2470,7 @@
           "verification-before-completion",
           "main-only-integration"
         ],
-        "selected_at": "2026-12-11T00:06:36.899715Z"
+        "selected_at": "2026-12-11T12:44:17.781005Z"
       },
       "children_animation": {
         "selected": [
@@ -2532,7 +2485,7 @@
           "verification-before-completion",
           "main-only-integration"
         ],
-        "selected_at": "2026-12-11T04:42:49.249814Z"
+        "selected_at": "2026-12-11T12:44:17.784327Z"
       },
       "educational_researcher": {
         "selected": [
@@ -2547,7 +2500,7 @@
           "verification-before-completion",
           "main-only-integration"
         ],
-        "selected_at": "2026-12-11T00:06:36.907726Z"
+        "selected_at": "2026-12-11T12:44:17.787608Z"
       },
       "story_editor": {
         "selected": [
@@ -2562,7 +2515,7 @@
           "verification-before-completion",
           "main-only-integration"
         ],
-        "selected_at": "2026-12-11T04:42:49.253889Z"
+        "selected_at": "2026-12-11T12:44:17.790875Z"
       },
       "child_safety_reviewer": {
         "selected": [
@@ -2577,7 +2530,7 @@
           "verification-before-completion",
           "main-only-integration"
         ],
-        "selected_at": "2026-12-11T00:06:36.920614Z"
+        "selected_at": "2026-12-11T12:44:17.794164Z"
       },
       "seo_specialist": {
         "selected": [
@@ -2592,7 +2545,7 @@
           "verification-before-completion",
           "main-only-integration"
         ],
-        "selected_at": "2026-12-11T00:06:36.925693Z"
+        "selected_at": "2026-12-11T12:44:17.797405Z"
       },
       "thumbnail_designer": {
         "selected": [
@@ -2607,7 +2560,7 @@
           "verification-before-completion",
           "main-only-integration"
         ],
-        "selected_at": "2026-12-11T05:47:32.302117Z"
+        "selected_at": "2026-12-11T12:44:17.800863Z"
       },
       "youtube_account_manager": {
         "selected": [
@@ -2622,7 +2575,7 @@
           "verification-before-completion",
           "main-only-integration"
         ],
-        "selected_at": "2026-12-11T00:06:36.933873Z"
+        "selected_at": "2026-12-11T12:44:17.804148Z"
       },
       "youtube_publisher": {
         "selected": [
@@ -2637,7 +2590,7 @@
           "verification-before-completion",
           "main-only-integration"
         ],
-        "selected_at": "2026-12-11T00:06:36.938086Z"
+        "selected_at": "2026-12-11T12:44:17.807487Z"
       },
       "youtube_copyright_guardian": {
         "selected": [
@@ -2652,7 +2605,7 @@
           "requesting-code-review",
           "verification-before-completion"
         ],
-        "selected_at": "2026-12-11T00:06:36.942096Z"
+        "selected_at": "2026-12-11T12:44:17.810785Z"
       },
       "gemini_monitor": {
         "selected": [
@@ -2667,7 +2620,7 @@
           "verification-before-completion",
           "main-only-integration"
         ],
-        "selected_at": "2026-12-11T00:06:36.946244Z"
+        "selected_at": "2026-12-11T12:44:17.814172Z"
       },
       "aion_developer_repair": {
         "selected": [
@@ -2682,7 +2635,7 @@
           "verification-before-completion",
           "main-only-integration"
         ],
-        "selected_at": "2026-12-11T00:06:36.950241Z"
+        "selected_at": "2026-12-11T12:44:17.817499Z"
       },
       "pixel_art_director": {
         "selected": [
@@ -2697,7 +2650,7 @@
           "verification-before-completion",
           "main-only-integration"
         ],
-        "selected_at": "2026-12-11T00:06:36.954273Z"
+        "selected_at": "2026-12-11T12:44:17.824075Z"
       },
       "pixel_character_artist": {
         "selected": [
@@ -2712,7 +2665,7 @@
           "verification-before-completion",
           "main-only-integration"
         ],
-        "selected_at": "2026-12-11T00:06:36.958350Z"
+        "selected_at": "2026-12-11T12:44:17.827325Z"
       },
       "pixel_background_artist": {
         "selected": [
@@ -2727,7 +2680,7 @@
           "verification-before-completion",
           "main-only-integration"
         ],
-        "selected_at": "2026-12-11T04:42:49.262124Z"
+        "selected_at": "2026-12-11T12:44:17.830591Z"
       },
       "sprite_animator": {
         "selected": [
@@ -2742,7 +2695,7 @@
           "verification-before-completion",
           "main-only-integration"
         ],
-        "selected_at": "2026-12-11T08:21:09.827249Z"
+        "selected_at": "2026-12-11T12:44:17.833890Z"
       },
       "pixel_scene_compositor": {
         "selected": [
@@ -2757,7 +2710,22 @@
           "verification-before-completion",
           "main-only-integration"
         ],
-        "selected_at": "2026-12-11T00:06:36.970439Z"
+        "selected_at": "2026-12-11T12:44:17.837175Z"
+      },
+      "task_completion_auditor": {
+        "selected": [
+          "using-superpowers",
+          "brainstorming",
+          "systematic-debugging",
+          "test-driven-development",
+          "executing-plans",
+          "subagent-driven-development",
+          "dispatching-parallel-agents",
+          "requesting-code-review",
+          "verification-before-completion",
+          "main-only-integration"
+        ],
+        "selected_at": "2026-12-11T12:44:17.820820Z"
       }
     },
     "pixel_art_pipeline": {
@@ -2776,10 +2744,10 @@
       ],
       "generated_at": "2026-12-11T11:39:09+00:00"
     },
-    "processed_at": "2026-12-11T11:39:15.686152Z",
-    "report": "reports/task_202612112_20261211T113915Z.md",
+    "processed_at": "2026-12-11T12:47:44.665237Z",
+    "report": "reports/task_202612112_20261211T124744Z.md",
     "last_production_attempt": "2026-12-11T11:39:23.121963+00:00",
     "production_receipt": "production/roblox_story_game/episodes/2026-12-11-episode-2/deliveries/20261211T113915Z/episode_receipt.json",
-    "last_error": "RuntimeError: NVIDIA character reference generation failed with HTTP 404: 404 page not found\n"
+    "last_error": "Agent handoff cycle incomplete; waiting for: brain_memory, animation_director, scriptwriter, character_designer, storyboard_artist, prompt_maker, scene_producer, voice_music_producer, producer, video_editor, children_animation, educational_researcher, story_editor, child_safety_reviewer, seo_specialist, thumbnail_designer, youtube_account_manager, youtube_publisher, youtube_copyright_guardian, gemini_monitor, aion_developer_repair, task_supervisor, task_completion_auditor, pixel_art_director, pixel_character_artist, pixel_background_artist, sprite_animator, pixel_scene_compositor"
   }
 ]

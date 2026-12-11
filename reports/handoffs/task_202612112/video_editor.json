@@ -5,15 +5,15 @@
   "inputs": [
     {
       "task_id": 202612112,
-      "agent_status": "responded"
+      "agent_status": "failed"
     }
   ],
   "outputs": [
     {
-      "log_path": "reports/agent_runs/task_202612112/20261211T000751721660Z_video_editor_responded.md"
+      "log_path": "reports/agent_runs/task_202612112/20261211T124513370839Z_video_editor_failed.md"
     }
   ],
   "evidence": [],
   "next_owner": "task_supervisor",
-  "created_at": "2026-12-11T00:07:51+00:00"
+  "created_at": "2026-12-11T12:45:13+00:00"
 }
