@@ -242,7 +242,7 @@ def request_json(url, headers, payload, retries=2, timeout=120):
                 global GEMINI_LAST_REQUEST_MONOTONIC
                 with GEMINI_REQUEST_LOCK:
                     try:
-                        interval = max(4.0, min(float(os.getenv("AION_GEMINI_MIN_REQUEST_INTERVAL_SECONDS", "5.0")), 30.0))
+                        interval = max(5.5, min(float(os.getenv("AION_GEMINI_MIN_REQUEST_INTERVAL_SECONDS", "6.0")), 30.0))
                     except ValueError:
                         interval = 5.0
                     wait = GEMINI_LAST_REQUEST_MONOTONIC + interval - time.monotonic()
