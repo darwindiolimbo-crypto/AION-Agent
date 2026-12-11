@@ -128,6 +128,7 @@ jobs:
           AION_EXCLUDE_TASK_IDS: "5,34"
           AION_WORKER_LOCK_PATH: /tmp/aion-roblox-episode-worker.lock
           AION_ALLOW_PAID: "false"
+          AION_GEMINI_MIN_REQUEST_INTERVAL_SECONDS: "6.0"
         run: python3 cloud_worker.py
 
       - name: Produce full episode, review it, and publish to YouTube
