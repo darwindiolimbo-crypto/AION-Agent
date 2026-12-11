@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "task_id": 202612112,
+  "episode_id": "2026-12-11-episode-2",
+  "slot": 2,
+  "requested_at": "2026-12-11T16:20:00+08:00",
+  "requested_by": "repository_owner",
+  "request": "Produce the complete Episode 2 using the verified pixel assets, Gemini story, full audio/video render, child-safety and metadata review, then publish publicly only after all checks pass."
+}
