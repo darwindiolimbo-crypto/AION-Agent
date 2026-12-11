@@ -1380,6 +1380,7 @@ def process_independent_task_team(task, description, growth_team_context=""):
                 from scripts.pixel_art_pipeline import build_pixel_episode_assets
                 pixel_receipt = build_pixel_episode_assets(task)
                 task["pixel_art_pipeline"] = pixel_receipt
+                pixel_manifest_path = ROOT / str(pixel_receipt.get("manifest_path") or "")
                 persist_agent_activity(task)
             except Exception as pixel_error:
                 pixel_receipt = {
