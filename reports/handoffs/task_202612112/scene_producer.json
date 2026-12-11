@@ -10,10 +10,10 @@
   ],
   "outputs": [
     {
-      "log_path": "reports/agent_runs/task_202612112/20261211T124509392220Z_scene_producer_failed.md"
+      "log_path": "reports/agent_runs/task_202612112/20261211T125047164514Z_scene_producer_failed.md"
     }
   ],
   "evidence": [],
   "next_owner": "task_supervisor",
-  "created_at": "2026-12-11T12:45:09+00:00"
+  "created_at": "2026-12-11T12:50:47+00:00"
 }
