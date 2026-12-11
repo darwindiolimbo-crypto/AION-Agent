@@ -428,7 +428,7 @@ def make_voice_track(story, output, clips):
         offset=int(start*AUDIO_RATE)*4; end=offset+len(data)
         if end>len(track) or any(track[offset:end]): raise RuntimeError("Dialogue audio timeline overlaps or exceeds the episode.")
         track[offset:end]=data
-        cues.append(f"{i+1}\n{time_srt(start)} --> {time_srt(start+duration)}\n{line['speaker']}: {line['line']}\n")
+        cues.append(f"{i+1}\n{time_srt(start)} --> {time_srt(start+duration)}\n{line['speaker']}: {line['text']}\n")
     path=output/"dialogue.wav"
     with wave.open(str(path),"wb") as audio:
         audio.setnchannels(2); audio.setsampwidth(2); audio.setframerate(AUDIO_RATE); audio.writeframes(track)
