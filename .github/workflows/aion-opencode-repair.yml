@@ -68,15 +68,17 @@ jobs:
                   raise SystemExit("No OpenCode dispatch marker found in triggering commit.")
               values = json.loads(Path(markers[-1]).read_text())
           task_id = str(values.get("task_id", "")).strip()
+          scope = str(values.get("scope", "task")).strip().lower()
           request = str(values.get("repair_request", "")).strip()
           model = str(values.get("model", "")).strip()
           allow_paid = str(values.get("allow_paid", "false")).strip().lower() in {"1", "true", "yes", "on"}
           if not model:
               model = "openai/gpt-4.1-mini" if allow_paid and os.environ.get("OPENAI_API_KEY", "").strip() else "google/gemini-3.5-flash-lite"
-          if not task_id.isdigit() or not request:
-              raise SystemExit("Dispatch marker must contain numeric task_id and non-empty repair_request.")
+          if scope not in {"task", "workplace"} or (scope == "task" and not task_id.isdigit()) or (scope == "workplace" and task_id != "workplace") or not request:
+              raise SystemExit("Dispatch marker must contain valid scope, matching task_id, and non-empty repair_request.")
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
               out.write(f"task_id={task_id}\n")
+              out.write(f"scope={scope}\n")
               out.write(f"model={model}\n")
               out.write(f"allow_paid={'true' if allow_paid else 'false'}\n")
               out.write("repair_request<<AION_REQUEST\n")
@@ -99,6 +101,7 @@ jobs:
           GOOGLE_GENERATIVE_AI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           AION_OPENCODE_TASK_ID: ${{ steps.request.outputs.task_id }}
+          AION_OPENCODE_SCOPE: ${{ steps.request.outputs.scope }}
           AION_OPENCODE_REQUEST: ${{ steps.request.outputs.repair_request }}
           AION_OPENCODE_MODEL: ${{ steps.request.outputs.model }}
           AION_ALLOW_PAID: ${{ steps.request.outputs.allow_paid }}
@@ -127,7 +130,7 @@ jobs:
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
       - name: Resume the repaired AION task
-        if: success() && steps.commit_repair.outputs.changed == 'true'
+        if: success() && steps.commit_repair.outputs.changed == 'true' && steps.request.outputs.scope == 'task'
         env:
           GH_TOKEN: ${{ github.token }}
           TASK_ID: ${{ steps.request.outputs.task_id }}
