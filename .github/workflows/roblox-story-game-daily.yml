@@ -1,8 +1,11 @@
-name: Roblox Story Game — Two Daily Episodes
+name: Roblox Story Game — Two Daily Episodes + Full Release
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - production/roblox_story_game/episode_dispatch.json
   schedule:
-    # GitHub Actions uses UTC: 01:00 = 09:00 Manila; 10:00 = 18:00 Manila.
     - cron: "0 1 * * *"
     - cron: "0 10 * * *"
   workflow_dispatch:
@@ -18,13 +21,14 @@ permissions:
   actions: write
 
 concurrency:
-  group: aion-cloud-worker-recovery
+  group: aion-roblox-episode-production
   cancel-in-progress: false
 
 jobs:
   produce-episode:
+    if: github.repository == 'darwindiolimbo-crypto/AION-Agent'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 70
     steps:
       - name: Check out main
         uses: actions/checkout@v4
@@ -32,13 +36,32 @@ jobs:
           ref: main
           persist-credentials: true
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install real video and speech dependencies
+        id: dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          python -m pip install --upgrade pip
+          python -m pip install Pillow google-genai edge-tts
+          ffmpeg -version
+          ffprobe -version
+          python -c "from PIL import Image; from google import genai; import edge_tts; print('Media, Gemini and TTS dependencies ready')"
+
       - name: Select Manila episode slot
         id: slot
         env:
-          EVENT_SCHEDULE: ${{ github.event.schedule || '' }}
-          INPUT_SLOT: ${{ inputs.episode_slot || '' }}
+          EVENT_SCHEDULE: "${{ github.event.schedule || '' }}"
+          INPUT_SLOT: "${{ inputs.episode_slot || '' }}"
+          GITHUB_EVENT_NAME: "${{ github.event_name }}"
         run: |
-          if [ -n "$INPUT_SLOT" ]; then
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            SLOT="$(python -c 'import json; print(json.load(open("production/roblox_story_game/episode_dispatch.json"))["slot"])')"
+          elif [ -n "$INPUT_SLOT" ]; then
             SLOT="$INPUT_SLOT"
           elif [ "$EVENT_SCHEDULE" = "0 1 * * *" ]; then
             SLOT="1"
@@ -48,64 +71,131 @@ jobs:
             echo "::error::Cannot identify the scheduled episode slot."
             exit 1
           fi
-          echo "value=$SLOT" >> "$GITHUB_OUTPUT"
+          case "$SLOT" in
+            1|2) echo "value=$SLOT" >> "$GITHUB_OUTPUT" ;;
+            *) echo "::error::Invalid episode slot: $SLOT"; exit 1 ;;
+          esac
 
-      - name: Materialize idempotent episode task
+      - name: Resolve one exact episode task
         id: episode
         env:
           AION_EPISODE_SLOT: ${{ steps.slot.outputs.value }}
-        run: python3 scripts/roblox_story_game_scheduler.py
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          dispatch = json.loads(Path("production/roblox_story_game/episode_dispatch.json").read_text())
+          task_id = int(dispatch["task_id"])
+          episode_id = str(dispatch["episode_id"])
+          if task_id != 202612112 or episode_id != "2026-12-11-episode-2":
+              raise SystemExit("Dispatch file is not the exact owner-authorized Episode 2 task.")
+          tasks = json.loads(Path("data/tasks.json").read_text())
+          task = next((item for item in tasks if int(item.get("id", 0) or 0) == task_id), None)
+          if not task or task.get("episode_id") != episode_id or task.get("department") != "roblox_story_game":
+              raise SystemExit("Dispatch task does not match the saved Roblox episode task.")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              output.write(f"task_id={task_id}\n")
+              output.write(f"episode_id={episode_id}\n")
+          print(json.dumps({"task_id": task_id, "episode_id": episode_id, "source": "owner_dispatch"}))
+          PY
+          else
+            python3 scripts/roblox_story_game_scheduler.py
+          fi
 
       - name: Dispatch assigned Roblox episode specialists through Gemini
+        id: agent_dispatch
+        continue-on-error: true
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
           AION_GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           AION_GEMINI_MODEL: gemini-3.5-flash-lite
-          AION_MAX_OUTPUT_TOKENS: "3500"
+          AION_MAX_OUTPUT_TOKENS: "4500"
           AION_MAX_TASKS_PER_RUN: "1"
           AION_TASK_IDS: ${{ steps.episode.outputs.task_id }}
           AION_EXCLUDE_TASK_IDS: "5,34"
           AION_WORKER_LOCK_PATH: /tmp/aion-roblox-episode-worker.lock
+          AION_ALLOW_PAID: "false"
         run: python3 cloud_worker.py
 
-      - name: Upload episode task and production evidence
+      - name: Produce full episode, review it, and publish to YouTube
+        id: production
+        if: always() && steps.dependencies.outcome == 'success' && steps.episode.outputs.task_id != ''
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
+          AION_GEMINI_MODEL: gemini-3.5-flash-lite
+          AION_MAX_OUTPUT_TOKENS: "4500"
+          AION_ALLOW_PAID: "false"
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          YOUTUBE_OAUTH_CLIENT_JSON: ${{ secrets.YOUTUBE_OAUTH_CLIENT_JSON }}
+          YOUTUBE_CHANNEL_ID: ${{ secrets.YOUTUBE_CHANNEL_ID }}
+        run: |
+          python3 scripts/roblox_episode_production.py \
+            --task-id "${{ steps.episode.outputs.task_id }}" \
+            --episode-id "${{ steps.episode.outputs.episode_id }}"
+
+      - name: Upload actual episode and review evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: roblox-story-game-${{ steps.episode.outputs.episode_id || github.run_number }}
           path: |
             data/tasks.json
-            data/task_state/
-            reports/roblox_story_game/
-            reports/agent_runs/
-            reports/handoffs/
-            production/roblox_story_game/
-          if-no-files-found: ignore
+            data/task_state/task_202612112.json
+            reports/agent_runs/task_202612112/
+            production/roblox_story_game/episodes/*/pixel_art/
+            production/roblox_story_game/episodes/*/deliveries/*/episode_final.mp4
+            production/roblox_story_game/episodes/*/deliveries/*/episode_receipt.json
+            production/roblox_story_game/episodes/*/deliveries/*/script.json
+            production/roblox_story_game/episodes/*/deliveries/*/storyboard.json
+            production/roblox_story_game/episodes/*/deliveries/*/technical_qc.json
+            production/roblox_story_game/episodes/*/deliveries/*/thumbnail.jpg
+            production/roblox_story_game/episodes/*/deliveries/*/contact_sheet.png
+            production/roblox_story_game/episodes/*/deliveries/*/subtitles.srt
+            production/roblox_story_game/episodes/*/deliveries/*/review_approvals.json
+            production/roblox_story_game/episodes/*/deliveries/*/episode_approval.json
+            production/roblox_story_game/episodes/*/deliveries/*/youtube_upload_response.json
+            production/roblox_story_game/episodes/*/deliveries/*/youtube_thumbnail_response.json
+            production/roblox_story_game/episodes/*/deliveries/*/file_hashes.json
+          if-no-files-found: warn
           retention-days: 30
 
-      - name: Persist episode task state and reports to main
+      - name: Persist episode results and evidence to main
         if: always()
+        env:
+          EPISODE_ID: ${{ github.event_name == 'push' && '2026-12-11-episode-2' || '' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for path in data/tasks.json data/active_task_scope.json data/task_state reports/agent_runs reports/handoffs reports/roblox_story_game production/roblox_story_game; do
-            if [ -e "$path" ]; then git add -f -- "$path"; fi
-          done
+          git add -f -- data/tasks.json data/task_state/task_202612112.json || true
+          if [ -d reports/agent_runs/task_202612112 ]; then
+            git add -f -- reports/agent_runs/task_202612112
+          fi
+          if [ -f reports/agent_execution_ledger.jsonl ]; then
+            git add -f -- reports/agent_execution_ledger.jsonl
+          fi
+          if [ -n "$EPISODE_ID" ] && [ -d "production/roblox_story_game/episodes/$EPISODE_ID" ]; then
+            find "production/roblox_story_game/episodes/$EPISODE_ID" -type f \
+              \( -name '*.json' -o -name '*.md' -o -name '*.png' -o -name '*.jpg' -o -name '*.srt' \) \
+              ! -path '*/frames/*' ! -path '*/scene_frames/*' -print0 |
+              xargs -0 -r git add -f --
+          fi
           if ! git diff --cached --quiet; then
-            git commit -m "AION: save Roblox episode slot task and handoffs"
+            git commit -m "AION: persist Roblox Episode 2 production evidence"
             WORKER_COMMIT="$(git rev-parse HEAD)"
-            PUSH_WORKTREE="$(mktemp -d "${RUNNER_TEMP:-/tmp}/aion-roblox-push.XXXXXX")"
+            PUSH_WORKTREE="$(mktemp -d "$RUNNER_TEMP/aion-roblox-push.XXXXXX")"
             rmdir "$PUSH_WORKTREE"
             if git fetch origin main \
               && git worktree add --detach "$PUSH_WORKTREE" origin/main \
               && git -C "$PUSH_WORKTREE" -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" cherry-pick -X ours "$WORKER_COMMIT" \
               && git -C "$PUSH_WORKTREE" push origin HEAD:refs/heads/main; then
-              echo "Roblox episode task state saved to main."
+              echo "Episode task state and evidence saved to main."
             else
-              echo "::error::Could not persist Roblox episode state to main; inspect the uploaded artifact."
+              echo "::error::Could not persist episode output to main; inspect the workflow artifact."
               exit 1
             fi
           else
-            echo "No episode state changes to commit."
+            echo "No episode state changes to persist."
           fi
