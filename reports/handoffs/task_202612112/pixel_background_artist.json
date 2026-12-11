@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "task_id": 202612112,
+  "agent_id": "pixel_background_artist",
+  "inputs": [
+    {
+      "task_id": 202612112,
+      "agent_status": "failed"
+    }
+  ],
+  "outputs": [
+    {
+      "log_path": "reports/agent_runs/task_202612112/20261211T000930302278Z_pixel_background_artist_failed.md"
+    }
+  ],
+  "evidence": [],
+  "next_owner": "task_supervisor",
+  "created_at": "2026-12-11T00:09:30+00:00"
+}
