@@ -1,0 +1,7 @@
+{
+  "scope": "workplace",
+  "task_id": "workplace",
+  "model": "google/gemini-3.5-flash-lite",
+  "allow_paid": false,
+  "repair_request": "Repair the live AION Workplace 2D pixel-worker interface and deployment path. Evidence: web/index.html and web/frontend.py already contain the pixel canvas/animated 5-worker floor and web/workplace.py serves index.html with no-store, but the Codespaces page still renders the old text-only UI. Inspect the full frontend initialization and Codespaces startup/deployment path. Find and fix the concrete cause of stale/text-only UI so a Codespace reliably serves the current pixel floor after main updates/restarts. Preserve Gemini as AION's only reasoning provider; OpenCode is the engineering executor only. Keep port 8765 private, preserve auth and all runtime/user/task/production data. Do not modify task state, active scope, production files, secrets, or credentials. Do not run tests or smoke tests, do not create branches, and do not use paid inference. Make a minimal source/workflow/config fix and document what still requires a Codespaces restart if lifecycle control is unavailable."
+}
