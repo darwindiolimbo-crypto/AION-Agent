@@ -1,0 +1,135 @@
+{
+  "episode_title": "The Great Bubble Button Prank",
+  "logline": "Bobby attempts a harmless arcade prank with a mysterious button, only to find himself crowned by his own bubble-filled creation.",
+  "story_arc": "Bobby sneaks to a mysterious button; presses it to release bubbles; chases the chaotic fun; Koko saves the day with a clever cleanup finish.",
+  "character_lock": "Bobby: Blocky avatar, cobalt-blue hoodie, navy shorts, white sneakers, spiky hair. Koko: Blocky avatar, coral-pink jacket, teal skirt, white sneakers, twin-bun hair.",
+  "global_visual_style": "Bright, high-saturation Roblox arcade aesthetic with vibrant neon accents, clean geometry, and soft, playful lighting. 16:9 aspect ratio.",
+  "audio_master_spec": "Playful, upbeat chiptune background music. SFX: distinct mechanical button click, light 'pop' sounds, whirring fan, and subtle footstep thuds. Dialogue recorded with clear, bright clarity.",
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_seconds": 0.0,
+      "end_seconds": 7.0,
+      "camera": "Wide shot, static tripod framing the arcade corner, focusing on a pedestal button.",
+      "setting": "Sunny Roblox arcade, vibrant neon lighting, floor-to-ceiling windows showing bright blue sky.",
+      "gestures_expressions": "Bobby tiptoes with exaggerated movements, sideways grin. Koko watches from three feet away, shaking head 'no' with a stern but playful expression.",
+      "story_action": "Bobby approaches the button stealthily. Koko notices his intent and signals him to stop. Bobby hovers his finger just above the button, pausing for effect.",
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Just one little tap, Koko!",
+          "start_seconds": 0.45
+        },
+        {
+          "speaker": "Koko",
+          "text": "Bobby, don't you dare!",
+          "start_seconds": 3.8
+        }
+      ],
+      "audio_cues": "Light, bouncy arcade background music, soft rhythmic footsteps.",
+      "nvidia_positive_prompt": "Wide shot, Roblox arcade environment, Bobby with cobalt-blue hoodie sneaking toward a giant red button, Koko in coral-pink jacket shaking head disapprovingly, Bobby's finger hovering over the button, bright studio lighting, smooth animation.",
+      "nvidia_negative_prompt": "text, logos, watermarks, UI, dark, horror, blurry, distorted, extra characters, messy clothing.",
+      "continuity_in": "Starting position: Bobby left of pedestal, Koko right of pedestal.",
+      "continuity_out": "Bobby's index finger remains precisely one inch above the button surface."
+    },
+    {
+      "scene_number": 2,
+      "start_seconds": 7.0,
+      "end_seconds": 14.0,
+      "camera": "Medium close-up, match-cut from Scene 1, tracking the burst as it fills the frame.",
+      "setting": "Arcade corner, now filling with multicolored, semi-transparent bubbles.",
+      "gestures_expressions": "Bobby presses the button; eyes widen, mouth forms 'O'. Koko ducks behind a decorative plant, peeking out with wide, amused eyes.",
+      "story_action": "The button click initiates a colorful, gentle stream of bubbles erupting from the pedestal. Bobby flails arms slightly in surprise.",
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Whoa! So many!",
+          "start_seconds": 7.45
+        }
+      ],
+      "audio_cues": "Single sharp 'click' sound, followed by a gentle 'whoosh' and soft bubble-popping sounds.",
+      "nvidia_positive_prompt": "Medium close-up, Bobby presses button, colorful bubbles erupting, playful chaos, Bobby jumping back in surprise, Koko peeking from behind a prop, clean Roblox graphics, vibrant colors.",
+      "nvidia_negative_prompt": "smoke, explosion, fire, dangerous, horror, scary, text, UI, pixel art.",
+      "continuity_in": "Bobby's finger makes contact with the button.",
+      "continuity_out": "Bobby is laughing as a large bubble drifts toward the center of the arcade."
+    },
+    {
+      "scene_number": 3,
+      "start_seconds": 14.0,
+      "end_seconds": 21.0,
+      "camera": "Tracking shot following an oversized bubble through the arcade floor.",
+      "setting": "Arcade aisle with game cabinets in the blurred background.",
+      "gestures_expressions": "Bobby windmills arms, chasing the bubble with exaggerated strides. Koko points ahead, then hops sideways to avoid a smaller bubble.",
+      "story_action": "The duo chases the rogue oversized bubble. A small bubble hits Bobby's head, causing his hair to wobble. He looks dizzy but happy.",
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Catch it, Bobby!",
+          "start_seconds": 14.45
+        },
+        {
+          "speaker": "Bobby",
+          "text": "It's too bouncy!",
+          "start_seconds": 17.8
+        }
+      ],
+      "audio_cues": "Light 'boing' sound, whimsical running sound effects, arcade ambience.",
+      "nvidia_positive_prompt": "Tracking shot, Bobby chasing oversized bubble in Roblox arcade, windmills arms, Koko pointing and hopping, hair wobbling, high quality, smooth character animation, bright lighting.",
+      "nvidia_negative_prompt": "dark, gloomy, distorted, clipping, text, watermark, UI, static, still.",
+      "continuity_in": "Bobby and Koko are positioned behind the drifting bubble.",
+      "continuity_out": "Koko spots a wall-mounted silver fan/lever on the arcade wall."
+    },
+    {
+      "scene_number": 4,
+      "start_seconds": 21.0,
+      "end_seconds": 28.0,
+      "camera": "Medium two-shot, focusing on Koko pulling the lever and Bobby standing nearby.",
+      "setting": "Arcade wall near the cleanup fan.",
+      "gestures_expressions": "Koko pulls the lever with a confident wink. The bubbles condense over Bobby's head, forming a crown. Bobby freezes, then both high-five.",
+      "story_action": "The fan activates, gathering all bubbles. The bubble crown pops into sparkles. They share a laugh and high-five in a static, happy final hold.",
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Gotcha! Nice crown!",
+          "start_seconds": 21.45
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Very fancy!",
+          "start_seconds": 24.8
+        }
+      ],
+      "audio_cues": "Fan whirring sound, bubble pop sparkle sound, triumphant upbeat music finish.",
+      "nvidia_positive_prompt": "Medium two-shot, Koko pulling arcade lever, bubbles swirling into a crown over Bobby's head, bubble popping into sparkles, Bobby smiling, high-five, bright Roblox arcade, vibrant colors, static final hold.",
+      "nvidia_negative_prompt": "horror, mean, sad, messy, text, watermark, UI, distorted, blurry, extra characters.",
+      "continuity_in": "Koko reaches for the wall-mounted lever.",
+      "continuity_out": "Final shot: Bobby and Koko standing together, smiling, frozen in a happy pose."
+    }
+  ],
+  "negative_prompt_global": "text, logos, UI, watermarks, horror, dark, gloomy, scary, pixel art, grainy, distorted anatomy, messy backgrounds, extra limbs.",
+  "continuity_map": "Scene 1: Initial state. Scene 2: Immediate follow-on. Scene 3: Chasing action. Scene 4: Conclusion. Lighting and wardrobe consistency strictly maintained.",
+  "youtube_metadata": {
+    "title": "The Great Bubble Button Prank! | Roblox Comedy",
+    "description": "Bobby and Koko find a mysterious button in the Roblox arcade. What happens next is full of bubbles, laughs, and a very silly crown! A harmless, funny adventure.",
+    "tags": [
+      "Roblox",
+      "Comedy",
+      "RobloxFunny",
+      "BobbyAndKoko",
+      "KidsVideos",
+      "BubblePrank"
+    ]
+  },
+  "thumbnail_brief": "Bobby with a giant transparent bubble crown on his head, Koko laughing in the background, bright arcade neon lights, vivid colors.",
+  "made_for_kids": true,
+  "title": "The Great Bubble Button Prank",
+  "youtube_description": "Bobby and Koko find a mysterious button in the Roblox arcade. What happens next is full of bubbles, laughs, and a very silly crown! A harmless, funny adventure.",
+  "youtube_tags": [
+    "Roblox",
+    "Comedy",
+    "RobloxFunny",
+    "BobbyAndKoko",
+    "KidsVideos",
+    "BubblePrank"
+  ]
+}

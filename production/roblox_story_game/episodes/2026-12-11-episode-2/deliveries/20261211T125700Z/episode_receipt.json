@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "task_id": 202612112,
+  "episode_id": "2026-12-11-episode-2",
+  "status": "BLOCKED",
+  "started_at": "2026-12-11T12:57:00.799248+00:00",
+  "script_provider": {
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite"
+  },
+  "blocked_at": "2026-12-11T12:57:13.029393+00:00",
+  "error": "RuntimeError: NVIDIA Cosmos 3 Nano returned plain-text HTTP 404 at https://ai.api.nvidia.com/v1/cosmos/nvidia/cosmos3-nano. The endpoint path matches NVIDIA's published API, so this response is consistent with missing Public API Endpoints permission or Cosmos3-Nano model provisioning for the NVIDIA organization. Verify that NVIDIA has enabled public API inference for this organization, or set NVIDIA_COSMOS_ENDPOINT to the exact provisioned URL supplied by NVIDIA. No provider fallback was attempted. Response: 404 page not found\n",
+  "production_complete": false
+}
