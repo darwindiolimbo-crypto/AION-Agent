@@ -33,10 +33,10 @@
     "task_ids": [
       202612112
     ],
-    "requested_at": "2026-12-11T00:00:00Z",
+    "requested_at": "2026-12-11T05:47:00Z",
     "requested_by": "owner",
-    "purpose": "Immediate retry after fixing undefined specialist_agents in cloud_worker.py",
+    "purpose": "Single recovery dispatch after specialist evidence preservation and recovery regression tests passed.",
     "one_shot": true,
-    "retry": 2
+    "retry": 3
   }
 }
