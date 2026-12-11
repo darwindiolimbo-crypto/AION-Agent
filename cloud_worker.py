@@ -691,15 +691,15 @@ def _format_failed_agent_output(original_output, repair_output):
     sections = []
     if original_output:
         sections.append(
-            "ORIGINAL SPECIALIST OUTPUT (rejected or incomplete):\\n"
+            "ORIGINAL SPECIALIST OUTPUT (rejected or incomplete):\n"
             + str(original_output)[:12000]
         )
     if repair_output:
         sections.append(
-            "RESPONSIBLE-AGENT REPAIR OUTPUT (still blocked or incomplete):\\n"
+            "RESPONSIBLE-AGENT REPAIR OUTPUT (still blocked or incomplete):\n"
             + str(repair_output)[:12000]
         )
-    return "\\n\\n".join(sections)
+    return "\n\n".join(sections)
 
 
 def _agent_result_status(agent_id, output, *, response_is_deliverable=False):
