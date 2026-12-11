@@ -1919,10 +1919,10 @@
     "agent_statuses": {
       "task_completion_auditor": {
         "status": "successful",
-        "updated_at": "2026-12-11T12:50:23+00:00",
-        "log_path": "reports/agent_runs/task_42/20261211T125023943821Z_task_completion_auditor_successful.md",
+        "updated_at": "2026-12-11T15:00:00+00:00",
+        "log_path": "reports/agent_runs/task_42/20261211T150000893808Z_task_completion_auditor_successful.md",
         "provider": "gemini",
-        "model": "gemini-3.1-flash-lite",
+        "model": "gemini-3.5-flash-lite",
         "repair_attempt": 0,
         "error": null
       }
@@ -1956,17 +1956,13 @@
     "updated": "2026-12-11T13:45:00Z",
     "agent_statuses": {
       "task_completion_auditor": {
-        "status": "responded",
-        "updated_at": "2026-12-11T13:44:52+00:00",
-        "log_path": "reports/agent_runs/task_202612112/20261211T134452846386Z_task_completion_auditor_responded.md",
+        "status": "successful",
+        "updated_at": "2026-12-11T15:00:00+00:00",
+        "log_path": "reports/agent_runs/task_202612112/20261211T150000894683Z_task_completion_auditor_successful.md",
         "provider": "gemini",
         "model": "gemini-3.5-flash-lite",
         "repair_attempt": 0,
-        "error": null,
-        "communication_message_ids": [
-          "be8a777b-3bc9-46d6-adda-00a092a96aaf",
-          "9819703b-df07-46d9-a32f-696e110a1759"
-        ]
+        "error": null
       },
       "task_supervisor": {
         "status": "responded",
