@@ -1398,6 +1398,18 @@ def process_independent_task_team(task, description, growth_team_context=""):
                 "Return concrete shot notes and continuity defects only; no file-generation claims. "
                 "NVIDIA Cosmos 3 Nano alone generates the moving scene footage."
             )
+            canonical_prompt_path = ROOT / "production" / "roblox_story_game" / "episodes" / "2026-12-11-episode-2" / "GEMINI_VIDEO_PROMPT.md"
+            character_standard_path = ROOT / "memory" / "ROBLOX_COMEDY_EPISODE_STANDARD.md"
+            try:
+                pixel_context += (
+                    "\\n\\nCANONICAL EPISODE SHOT PLAN:\\n"
+                    + canonical_prompt_path.read_text(encoding="utf-8")[:12000]
+                    + "\\n\\nOWNER CHARACTER/EPISODE STANDARD:\\n"
+                    + character_standard_path.read_text(encoding="utf-8")[:6000]
+                )
+            except OSError as context_error:
+                pixel_context += "\\nCanonical shot context unavailable: " + str(context_error)[:300]
+
         else:
             pixel_receipt = task.get("pixel_art_pipeline") or {}
             pixel_manifest_path = ROOT / str(pixel_receipt.get("manifest_path") or "")
