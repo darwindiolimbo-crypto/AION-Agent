@@ -5,6 +5,7 @@ set -Eeuo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 RUNTIME_DIR="${AION_RUNTIME_DIR:-$HOME/aion-runtime}"
+PORT="${AION_WORKPLACE_PORT:-8765}"
 LOG_DIR="$RUNTIME_DIR/logs"
 PID_FILE="$RUNTIME_DIR/workplace-codespace.pid"
 LOG_FILE="$LOG_DIR/workplace-codespace.log"
@@ -73,11 +74,12 @@ fi
 APP_COMMIT="$(git rev-parse --short HEAD 2>/dev/null || echo unknown)"
 echo "Starting AION Workplace from checkout $ROOT at commit $APP_COMMIT." | tee -a "$LOG_FILE"
 
-if python - <<'PY' >/dev/null 2>&1
+if AION_WORKPLACE_PORT="$PORT" python - <<'PY' >/dev/null 2>&1
+import os
 import socket
 s = socket.socket()
 try:
-    s.bind(("0.0.0.0", 8765))
+    s.bind(("0.0.0.0", int(os.environ["AION_WORKPLACE_PORT"])))
 finally:
     s.close()
 PY
@@ -91,10 +93,10 @@ fi
 nohup env \
   AION_RUNTIME_DIR="$RUNTIME_DIR" \
   AION_WORKPLACE_HOST=0.0.0.0 \
-  AION_WORKPLACE_PORT=8765 \
+  AION_WORKPLACE_PORT="$PORT" \
   AION_ALLOW_PAID=false \
   AION_CODESPACES_PRIVATE_PORT_AUTH=true \
-  python -m uvicorn web.workplace:app --host 0.0.0.0 --port 8765 --workers 1 \
+  python -m uvicorn web.workplace:app --host 0.0.0.0 --port "$PORT" --workers 1 \
   >>"$LOG_FILE" 2>&1 </dev/null &
 pid=$!
 printf '%s\n' "$pid" > "$PID_FILE"
