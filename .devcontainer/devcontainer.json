@@ -11,7 +11,7 @@
       "label": "AION Workplace",
       "protocol": "http",
       "visibility": "private",
-      "onAutoForward": "notify"
+      "onAutoForward": "openBrowser"
     }
   },
   "remoteUser": "vscode",
