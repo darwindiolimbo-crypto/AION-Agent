@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "task_id": 202612112,
+  "episode_id": "2026-12-11-episode-2",
+  "issue_url": "https://github.com/darwindiolimbo-crypto/AION-Agent/issues/55",
+  "requested_agents": [
+    "gemini_monitor",
+    "aion_developer_repair",
+    "task_completion_auditor",
+    "task_supervisor"
+  ],
+  "purpose": "Owner-requested focused Gemini cycle; aion_developer_repair must emit OPEN_CODE_REPAIR_REQUEST to trigger aion-opencode-repair.yml. Preserve all prior handoffs and artifacts; do not regenerate verified work.",
+  "requested_at": "2026-12-11T13:45:00Z"
+}
