@@ -1493,10 +1493,10 @@ def process_independent_task_team(task, description, growth_team_context=""):
                             persist_agent_activity(task)
                     diagnostic_parts = []
                     if output:
-                        diagnostic_parts.append("ORIGINAL SPECIALIST OUTPUT (rejected or incomplete):\\n" + output[:12000])
+                        diagnostic_parts.append("ORIGINAL SPECIALIST OUTPUT (rejected or incomplete):\n" + output[:12000])
                     if repair_output:
-                        diagnostic_parts.append("RESPONSIBLE-AGENT REPAIR OUTPUT (still blocked or incomplete):\\n" + repair_output[:12000])
-                    diagnostic_output = "\\n\\n".join(diagnostic_parts)
+                        diagnostic_parts.append("RESPONSIBLE-AGENT REPAIR OUTPUT (still blocked or incomplete):\n" + repair_output[:12000])
+                    diagnostic_output = "\n\n".join(diagnostic_parts)
                     record_agent_event(
                         task, agent_id, "failed", output=diagnostic_output or None,
                         error=failure_text, repair_attempt=1,
