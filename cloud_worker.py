@@ -1398,6 +1398,8 @@ def process_independent_task_team(task, description, growth_team_context=""):
             for agent_id in batch
         }
         for agent_id in batch:
+            output = ""
+            repair_output = ""
             try:
                 exchange = future_by_id[agent_id].result()
                 receipt = exchange["receipt"]
@@ -1443,6 +1445,7 @@ def process_independent_task_team(task, description, growth_team_context=""):
                         repair_prompt = specialist_prompts[agent_id] + "\\n\nRECENT COMMUNICATIONS FOR RECOVERY:\n" + repair_context
                         repair = _repair_agent_once(task, agent_id, repair_prompt, failure_text)
                         repaired_output = str(repair.get("text", "")).strip()
+                        repair_output = repaired_output
                         if repaired_output and _agent_result_status(agent_id, repaired_output) != "failed":
                             repaired_status = _agent_result_status(agent_id, repaired_output)
                             record_agent_event(
@@ -1488,9 +1491,19 @@ def process_independent_task_team(task, description, growth_team_context=""):
                                 json.dumps(dispatch_receipt, ensure_ascii=False)[:1200],
                             )
                             persist_agent_activity(task)
+                    diagnostic_parts = []
+                    if output:
+                        diagnostic_parts.append("ORIGINAL SPECIALIST OUTPUT (rejected or incomplete):\\n" + output[:12000])
+                    if repair_output:
+                        diagnostic_parts.append("RESPONSIBLE-AGENT REPAIR OUTPUT (still blocked or incomplete):\\n" + repair_output[:12000])
+                    diagnostic_output = "\\n\\n".join(diagnostic_parts)
                     record_agent_event(
-                        task, agent_id, "failed", error=failure_text, repair_attempt=1,
-                        reason="Responsible-agent repair was unavailable or unsuccessful.",
+                        task, agent_id, "failed", output=diagnostic_output or None,
+                        error=failure_text, repair_attempt=1,
+                        reason=(
+                            "Responsible-agent repair was unavailable or unsuccessful; "
+                            "the original and repair outputs are preserved for evidence-based recovery."
+                        ),
                     )
                     record_event(task.get("id"), agent_id, None, None, "failed", failure_text[:1200])
 
