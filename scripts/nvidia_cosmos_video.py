@@ -19,7 +19,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-ENDPOINT = os.environ.get("NVIDIA_COSMOS_ENDPOINT", "https://ai.api.nvidia.com/v1/cosmos/nvidia/cosmos3-nano").strip()
+ENDPOINT = os.environ.get("NVIDIA_COSMOS_ENDPOINT", "").strip() or "https://ai.api.nvidia.com/v1/cosmos/nvidia/cosmos3-nano"
 MAX_PROMPT = 20_000
 
 
