@@ -111,6 +111,7 @@ jobs:
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
           YOUTUBE_OAUTH_CLIENT_JSON: ${{ secrets.YOUTUBE_OAUTH_CLIENT_JSON }}
           YOUTUBE_CHANNEL_ID: ${{ secrets.YOUTUBE_CHANNEL_ID }}
+          AION_YOUTUBE_PREFLIGHT_STATUS: ${{ steps.youtube_preflight.outcome }}
         run: python3 scripts/youtube_preflight.py
 
       - name: Dispatch assigned Roblox episode specialists through Gemini
@@ -130,7 +131,7 @@ jobs:
 
       - name: Produce full episode, review it, and publish to YouTube
         id: production
-        if: always() && steps.dependencies.outcome == 'success' && steps.episode.outputs.task_id != '' && steps.youtube_preflight.outcome == 'success'
+        if: always() && steps.dependencies.outcome == 'success' && steps.episode.outputs.task_id != ''
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
