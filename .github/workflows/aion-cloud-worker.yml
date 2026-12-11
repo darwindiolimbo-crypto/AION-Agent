@@ -16,6 +16,7 @@ on:
     branches: [main]
     paths:
       - "data/active_task_scope.json"
+      - ".github/aion-task-dispatch/*.json"
 permissions:
   contents: write
   actions: write
