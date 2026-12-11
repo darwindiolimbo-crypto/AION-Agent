@@ -74,8 +74,15 @@ def main() -> int:
     default_model = "openai/gpt-4.1-mini" if openai_api_key and allow_paid else "google/gemini-3.5-flash-lite"
     model = os.environ.get("AION_OPENCODE_MODEL", default_model).strip()
 
-    if not task_id.isdigit():
-        return fail("AION_OPENCODE_TASK_ID must be a numeric task ID.")
+    scope_mode = os.environ.get("AION_OPENCODE_SCOPE", "task").strip().lower()
+    if scope_mode == "workplace":
+        if task_id != "workplace":
+            return fail("Workplace scope requires AION_OPENCODE_TASK_ID=workplace.")
+    elif scope_mode == "task":
+        if not task_id.isdigit():
+            return fail("AION_OPENCODE_TASK_ID must be a numeric task ID.")
+    else:
+        return fail("Unsupported OpenCode repair scope.")
     if not request:
         return fail("AION_OPENCODE_REQUEST is required; provide the exact defect and desired repair.")
     if len(request) > 8000:
@@ -93,29 +100,30 @@ def main() -> int:
     else:
         return fail("Unsupported OpenCode model provider. Use openai/ or google/.")
 
-    try:
-        tasks = load_json(ROOT / "data" / "tasks.json")
-        scope = load_json(ROOT / "data" / "active_task_scope.json")
-    except (OSError, json.JSONDecodeError) as error:
-        return fail(f"cannot read canonical task/scope state: {error}")
-
-    task = next((item for item in tasks if str(item.get("id")) == task_id), None)
-    if not task:
-        return fail(f"task #{task_id} does not exist in data/tasks.json.")
-    if task.get("department") != "roblox_story_game":
-        return fail("OpenCode repair is restricted to the active roblox_story_game department.")
-    if "aion_developer_repair" not in task.get("assigned_agents", []):
-        return fail("task is not assigned to aion_developer_repair.")
-    allowed_ids = {str(value) for value in scope.get("allowed_task_ids", [])}
-    if task_id not in allowed_ids:
-        return fail("task ID is outside data/active_task_scope.json.")
+    task = None
+    if scope_mode == "task":
+        try:
+            tasks = load_json(ROOT / "data" / "tasks.json")
+            scope = load_json(ROOT / "data" / "active_task_scope.json")
+        except (OSError, json.JSONDecodeError) as error:
+            return fail(f"cannot read canonical task/scope state: {error}")
+        task = next((item for item in tasks if str(item.get("id")) == task_id), None)
+        if not task:
+            return fail(f"task #{task_id} does not exist in data/tasks.json.")
+        if task.get("department") != "roblox_story_game":
+            return fail("OpenCode task repair is restricted to the active roblox_story_game department.")
+        if "aion_developer_repair" not in task.get("assigned_agents", []):
+            return fail("task is not assigned to aion_developer_repair.")
+        allowed_ids = {str(value) for value in scope.get("allowed_task_ids", [])}
+        if task_id not in allowed_ids:
+            return fail("task ID is outside data/active_task_scope.json.")
 
     before = changed_paths()
     if before:
         return fail("working tree is not clean before repair; refusing to overwrite or mix existing changes: " + ", ".join(before[:20]))
 
-    description = str(task.get("description", ""))[:14000]
-    prompt = f"""AION TASK #{task_id} — CONTROLLED DEVELOPER REPAIR
+    description = str(task.get("description", ""))[:14000] if task else "Dedicated Workplace source repair. Do not modify task state or production data."
+    prompt = f"""AION {("WORKPLACE" if scope_mode == "workplace" else "TASK #" + task_id)} — CONTROLLED DEVELOPER REPAIR
 
 CURRENT TASK DESCRIPTION (authoritative):
 {description}
@@ -140,7 +148,7 @@ Return the required structured repair report. Do not claim tests or runtime veri
 
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    report_path = REPORT_DIR / f"task_{task_id}_{stamp}.json"
+    report_path = REPORT_DIR / f"{scope_mode}_{task_id}_{stamp}.json"
 
     env = {
         "PATH": os.environ.get("PATH", ""),
@@ -174,7 +182,8 @@ Return the required structured repair report. Do not claim tests or runtime veri
             stdout = stdout.replace(secret, "[REDACTED]")
             stderr = stderr.replace(secret, "[REDACTED]")
     receipt = {
-        "task_id": int(task_id),
+        "task_id": int(task_id) if task_id.isdigit() else None,
+        "scope": scope_mode,
         "agent": "aion_developer_repair",
         "tool": "OpenCode CLI",
         "provider": provider_name,
@@ -201,7 +210,7 @@ Return the required structured repair report. Do not claim tests or runtime veri
     receipt["changed_paths"] = changed
     receipt["run_status"] = "completed_with_source_changes" if changed else "completed_no_source_changes"
     report_path.write_text(json.dumps(receipt, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"OpenCode repair finished for task #{task_id}.")
+    print(f"OpenCode repair finished for {scope_mode} scope ({task_id}).")
     print(f"Changed source files: {len(changed)}")
     for path in changed:
         print(f"  {path}")
