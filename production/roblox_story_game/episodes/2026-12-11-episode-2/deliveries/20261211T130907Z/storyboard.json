@@ -1,0 +1,185 @@
+{
+  "episode_id": "2026-12-11-episode-2",
+  "duration_seconds": 28,
+  "scene_count": 4,
+  "fps": 24,
+  "frames_per_scene": 168,
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_seconds": 0.0,
+      "end_seconds": 7.0,
+      "camera": {
+        "angle": "Wide",
+        "lens_framing": "Standard gameplay medium-wide shot",
+        "movement": "Static tracking shot, locked off",
+        "subject_placement": "Bobby tiptoeing center-left toward button on right, Koko watching from mid-right",
+        "screen_direction": "Left to right"
+      },
+      "setting": {
+        "time_ofday": "Sunny afternoon",
+        "location": "Bright colorful Roblox arcade interior",
+        "weather": "Sunny outside glass windows",
+        "lighting": "Bright warm overhead neon arcade lights",
+        "set_dressing": "Arcade cabinets, checkerboard floor, giant shiny button on pedestal"
+      },
+      "gestures_expressions": {
+        "bobby": "Exaggerated tiptoe steps, raised eyebrows, sideways grin, hand reaching toward button",
+        "koko": "Suspicious side-eye, leaning forward, hand raised in silent 'don't do it' gesture"
+      },
+      "story_action": "Bobby sneaks toward the giant shiny button in the arcade while Koko tries to warn him, ending with Bobby's finger hovering right above the button.",
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Don't you dare touch it!",
+          "start_seconds": 0.45
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Just a tiny tap!",
+          "start_seconds": 3.8
+        }
+      ],
+      "audio_cues": {
+        "music": "Light bouncy arcade background synth melody at low volume",
+        "sfx": "Squeaky tiptoe footsteps on arcade floor"
+      },
+      "nvidia_positive_prompt": "3D Roblox gameplay animation, wide shot of a colorful sunny arcade, Bobby in cobalt-blue hoodie and navy shorts tiptoeing forward with a mischievous grin, Koko in coral-pink jacket watching suspiciously, bright neon lighting, smooth character motion, high quality render.",
+      "nvidia_negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human.",
+      "continuity_in": "Opening frame establishes arcade layout and character positions.",
+      "continuity_out": "Bobby's finger hovers precisely over the giant shiny button, holding the pose for a match-cut."
+    },
+    {
+      "scene_number": 2,
+      "start_seconds": 7.0,
+      "end_seconds": 14.0,
+      "camera": {
+        "angle": "Medium",
+        "lens_framing": "Close-up action framing",
+        "movement": "Subtle push-in on button press",
+        "subject_placement": "Bobby centered as button triggers burst",
+        "screen_direction": "Center focused"
+      },
+      "setting": {
+        "time_ofday": "Sunny afternoon",
+        "location": "Arcade center near button pedestal",
+        "weather": "Sunny",
+        "lighting": "Bright colorful flashes from bubble release",
+        "set_dressing": "Pedestal button and expanding pastel bubbles"
+      },
+      "gestures_expressions": {
+        "bobby": "Presses button once, eyes wide open, mouth forms surprised 'O', arms pop up",
+        "koko": "ducks down, then peeks up through bubbles with an amused expression"
+      },
+      "story_action": "Bobby presses the button, releasing a massive colorful bubble burst that fills the arcade while both react with surprise and amusement.",
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Whoa! So many bubbles!",
+          "start_seconds": 7.45
+        }
+      ],
+      "audio_cues": {
+        "music": "Upbeat arcade music swells slightly",
+        "sfx": "Soft satisfying mechanical click followed by gentle bubble rush sound"
+      },
+      "nvidia_positive_prompt": "3D Roblox gameplay animation, medium closeup of Bobby pressing a shiny arcade button, sudden burst of large colorful pastel bubbles filling the bright arcade, Bobby looking surprised with wide eyes and open mouth, Koko ducking and peeking through bubbles, smooth motion, high quality render.",
+      "nvidia_negative_prompt": "text, logos, UI, watermark, smoke, fire, explosion, dark, gritty.",
+      "continuity_in": "Match-cut from Bobby's hovering finger pressing the button.",
+      "continuity_out": "One oversized bubble drifts toward the right of the frame."
+    },
+    {
+      "scene_number": 3,
+      "start_seconds": 14.0,
+      "end_seconds": 21.0,
+      "camera": {
+        "angle": "Dynamic tracking",
+        "lens_framing": "Medium full shot",
+        "movement": "Smooth tracking camera following the floating oversized bubble",
+        "subject_placement": "Bobby and Koko running left-to-right chasing the bubble",
+        "screen_direction": "Left to right movement"
+      },
+      "setting": {
+        "time_ofday": "Sunny afternoon",
+        "location": "Main arcade floor",
+        "weather": "Sunny",
+        "lighting": "Bright arcade interior lighting reflecting on giant bubbles",
+        "set_dressing": "Arcade game cabinets passing in background"
+      },
+      "gestures_expressions": {
+        "bobby": "Running with short game-avatar strides and windmilling arms, bubble bounces on his head with wobbly hair",
+        "koko": "Hopping sideways, pointing at bubble path, laughing"
+      },
+      "story_action": "Bobby and Koko chase the oversized bubble through the arcade; it bounces harmlessly on Bobby's head, leaving him dizzy-but-happy while Koko spots the cleanup fan.",
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Catch it if you can!",
+          "start_seconds": 14.45
+        },
+        {
+          "speaker": "Bobby",
+          "text": "It's bouncing on my head!",
+          "start_seconds": 17.8
+        }
+      ],
+      "audio_cues": {
+        "music": "Playful chase music tempo increases",
+        "sfx": "Light running footsteps, playful boing sound when bubble bounces"
+      },
+      "nvidia_positive_prompt": "3D Roblox gameplay animation, dynamic tracking shot of Bobby and Koko running through a bright arcade chasing a giant floating bubble, Bobby's avatar running with blocky strides and windmilling arms, bubble bouncing on his head making his hair wobble, Koko pointing and hopping, smooth motion, vibrant colors.",
+      "nvidia_negative_prompt": "text, logos, UI, watermark, dark, horror, blurry, slow.",
+      "continuity_in": "Picks up motion from the drifting oversized bubble in scene 2.",
+      "continuity_out": "Koko spots the wall-mounted cleanup fan and gestures toward it."
+    },
+    {
+      "scene_number": 4,
+      "start_seconds": 21.0,
+      "end_seconds": 28.0,
+      "camera": {
+        "angle": "Medium two-shot",
+        "lens_framing": "Stable two-shot framing",
+        "movement": "Slow gentle push-in to final hold",
+        "subject_placement": "Koko and Bobby centered together near cleanup fan",
+        "screen_direction": "Centered face-on"
+      },
+      "setting": {
+        "time_ofday": "Sunny afternoon",
+        "location": "Arcade back wall near cleanup lever",
+        "weather": "Sunny",
+        "lighting": "Warm glowing arcade lights",
+        "set_dressing": "Large futuristic fan vent on wall with glowing green indicator"
+      },
+      "gestures_expressions": {
+        "koko": "Confident grin, activates cleanup lever, laughs heartily",
+        "bobby": "Tiptoes innocently behind Koko, giant bubble settles over his head like a crown, then freezes with a wide-eyed grin and high-fives"
+      },
+      "story_action": "Koko activates the cleanup fan which gathers bubbles into one giant bubble that settles over Bobby's head like a crown before popping softly, ending in a joyful high-five and final hold.",
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Leave it to me!",
+          "start_seconds": 21.45
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Best crown ever!",
+          "start_seconds": 24.8
+        }
+      ],
+      "audio_cues": {
+        "music": "Upbeat cheerful arcade theme resolves into a happy cadence",
+        "sfx": "Low hum of fan activating, soft gentle pop, cheerful chime"
+      },
+      "nvidia_positive_prompt": "3D Roblox gameplay animation, medium two-shot of Koko pulling a wall lever in a bright arcade, cleanup fan gathering floating bubbles into one giant bubble that settles over Bobby's head like a transparent crown, soft sparkle pop, Bobby and Koko laughing and high-fiving, stable final hold pose, high quality render.",
+      "nvidia_negative_prompt": "text, logos, UI, watermark, dark, horror, sudden jump cuts, blurry.",
+      "continuity_in": "Matches Koko's hand pointing toward the cleanup fan from scene 3.",
+      "continuity_out": "Stable final hold on happy high-five pose for the episode outro."
+    }
+  ],
+  "continuity_map": {
+    "character_consistency": "Bobby and Koko maintain identical wardrobe, colors, proportions, and facial features across all four scenes.",
+    "prop_consistency": "Arcade layout, giant shiny button, cleanup fan/lever, and bubble scale remain consistent across matching spatial coordinates.",
+    "screen_direction": "Continuous left-to-right movement maintained during chases and positioning."
+  }
+}
