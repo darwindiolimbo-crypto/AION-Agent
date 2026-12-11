@@ -12,14 +12,14 @@ from scripts.pixel_art_pipeline import Image as PixelImage, _character, WIDTH, H
 from modules.departments import youtube_ops
 from modules.departments.metadata_workflow import file_digest, metadata_digest
 
-DURATION_PER_SCENE = 8
-SCENE_COUNT = 8
-SOURCE_FPS = 12
+DURATION_PER_SCENE = 7
+SCENE_COUNT = 4
+SOURCE_FPS = 24
 OUTPUT_FPS = 24
 WIDTH_OUT, HEIGHT_OUT = 1280, 720
 AUDIO_RATE = 24000
 TOTAL_DURATION = DURATION_PER_SCENE * SCENE_COUNT
-NVIDIA_ENDPOINT = "https://ai.api.nvidia.com/v1/cosmos/nvidia/cosmos3-nano"
+NVIDIA_ENDPOINT = os.getenv("NVIDIA_COSMOS_ENDPOINT", "").strip() or "https://ai.api.nvidia.com/v1/cosmos/nvidia/cosmos3-nano"
 PALETTE_A = ((255,210,156,255),(61,116,210,255),(44,58,99,255),(248,203,75,255))
 PALETTE_B = ((235,184,139,255),(210,77,105,255),(68,53,82,255),(102,220,171,255))
 LOCATIONS = {"town_square","park","schoolyard","beach","arcade","forest","rooftop","obstacle_course"}
@@ -89,51 +89,94 @@ def validate_task(task_id, episode_id):
     return task
 
 def generate_story(task, episode_id):
+    prompt_path = ROOT / "production" / "roblox_story_game" / "episodes" / episode_id / "GEMINI_VIDEO_PROMPT.md"
+    if not prompt_path.is_file():
+        prompt_path = ROOT / "production" / "roblox_story_game" / "episodes" / "2026-12-11-episode-2" / "GEMINI_VIDEO_PROMPT.md"
+    memory_path = ROOT / "memory" / "ROBLOX_COMEDY_EPISODE_STANDARD.md"
+    if not prompt_path.is_file() or not memory_path.is_file():
+        raise RuntimeError("Canonical Roblox Gemini prompt or owner-pinned episode standard is missing.")
+    canonical_prompt = prompt_path.read_text(encoding="utf-8")
+    owner_standard = memory_path.read_text(encoding="utf-8")
     prompt = (
-        "Create a complete, original, child-directed 80-second Roblox-inspired 2D pixel story for KoalaTV. "
-        "Use Bobby and Koko only. Return JSON with title, logline, youtube_description, youtube_tags, "
-        "thumbnail_brief, made_for_kids:true, and scenes. Exactly 8 scenes, each containing scene_number, "
-        "location, action_type, prop, visual_action, and exactly two dialogue records: Bobby first, Koko second. "
-        "Allowed locations: town_square, park, schoolyard, beach, arcade, forest, rooftop, obstacle_course. "
-        "Allowed actions: walk, run, jump, hide, slip, chase, celebrate, sneak. "
-        "Allowed props: banana, hat, bubbles, pancake, umbrella, book, kite, sock_puppet, paper_plane, paint, flag, shoes. "
-        "Each spoken line max 60 characters and short enough to speak clearly in under 3.6 seconds. All scenes must form a coherent story with a hook, escalating funny mishap, "
-        "reversal and satisfying resolution. Use nonviolent slapstick only; no profanity, adult themes, dangerous stunts, "
-        "weapons, bullying, hate, gambling, drugs, alcohol, or copied game/movie characters. "
-        "Do not claim this is actual Roblox gameplay or official Roblox content. JSON only. Episode " + episode_id
+        "You are Gemini, the sole creative director and prompt author for this Roblox episode. "
+        "Follow the owner-pinned standard and canonical episode prompt below; these supersede every "
+        "older task description, pixel-art requirement, eight-scene format, and 64/80-second format. "
+        "Return ONE complete JSON object only. Exactly four scene objects with scene_number 1..4, "
+        "start_seconds/end_seconds [0,7],[7,14],[14,21],[21,28]. Every scene must include camera, "
+        "setting, gestures_expressions, story_action, dialogue (array; each record speaker and text), "
+        "audio_cues, nvidia_positive_prompt and nvidia_negative_prompt, continuity_in and continuity_out. "
+        "Each positive prompt must be a self-contained moving-action prompt suitable for NVIDIA Cosmos 3 Nano "
+        "image2video, and must include camera motion, environment, Bobby and Koko's locked appearance, "
+        "specific action, gestures and expressions. Include all metadata fields needed for YouTube. "
+        "Use optional short dialogue only; no more than 6 words per line. Use common English. "
+        "No pixel-art, sprites, PNG frame sequences, still slideshows, text overlays or logos. "
+        "Output keys: episode_title, logline, story_arc, character_lock, global_visual_style, "
+        "audio_master_spec, scenes, negative_prompt_global, continuity_map, youtube_metadata, "
+        "thumbnail_brief, made_for_kids. youtube_metadata must include title, description and at least "
+        "six tags. The story is the Great Bubble Button Prank specified in the canonical prompt. "
+        "Episode ID: " + episode_id + "\n\n"
+        "OWNER-PINNED STANDARD:\n" + owner_standard + "\n\n"
+        "CANONICAL GEMINI PROMPT:\n" + canonical_prompt
     )
-    story, provider = gemini_json(prompt, "Episode script")
+    story, provider = gemini_json(prompt, "Four-scene Roblox episode")
     scenes = story.get("scenes")
-    if not isinstance(scenes, list) or len(scenes) != SCENE_COUNT:
-        raise ValueError("Script must contain exactly eight scenes.")
-    all_text = [str(story.get("title","")), str(story.get("youtube_description",""))]
-    for n, scene in enumerate(scenes, 1):
-        if scene.get("scene_number") != n or scene.get("location") not in LOCATIONS or scene.get("action_type") not in ACTIONS or scene.get("prop") not in PROPS:
-            raise ValueError(f"Scene {n} failed the location/action/prop contract.")
-        if len(str(scene.get("visual_action","")).strip()) < 20:
-            raise ValueError(f"Scene {n} has no visual action.")
-        dialogue = scene.get("dialogue")
-        if not isinstance(dialogue, list) or len(dialogue) != 2:
-            raise ValueError(f"Scene {n} must have two dialogue lines.")
-        for speaker, line in zip(("Bobby","Koko"), dialogue):
-            if line.get("speaker") != speaker or not str(line.get("line","")).strip() or len(line["line"]) > 90:
-                raise ValueError(f"Scene {n} has invalid {speaker} dialogue.")
-            all_text.append(line["line"])
-        all_text.append(scene["visual_action"])
-    if story.get("made_for_kids") is not True:
+    if not isinstance(scenes, list) or len(scenes) != 4:
+        raise ValueError("Gemini must return exactly four scenes.")
+    metadata = story.get("youtube_metadata") or {}
+    story["title"] = str(story.get("episode_title") or metadata.get("title") or "").strip()
+    story["youtube_description"] = str(metadata.get("description") or story.get("youtube_description") or "").strip()
+    story["youtube_tags"] = metadata.get("tags") or story.get("youtube_tags") or []
+    story["thumbnail_brief"] = str(story.get("thumbnail_brief") or metadata.get("thumbnail_brief") or "").strip()
+    story["made_for_kids"] = story.get("made_for_kids") is True
+    all_text = [story["title"], story["youtube_description"], str(story.get("logline", ""))]
+    normalized = []
+    for number, scene in enumerate(scenes, 1):
+        if not isinstance(scene, dict):
+            raise ValueError(f"Scene {number} is not an object.")
+        scene_number = int(scene.get("scene_number", scene.get("number", 0)) or 0)
+        start = float(scene.get("start_seconds", scene.get("start", -1)))
+        end = float(scene.get("end_seconds", scene.get("end", -1)))
+        if scene_number != number or start != (number - 1) * 7 or end != number * 7:
+            raise ValueError(f"Scene {number} must use the exact {((number-1)*7)}-{number*7}s boundary.")
+        for required in ("camera", "setting", "gestures_expressions", "story_action", "nvidia_positive_prompt", "nvidia_negative_prompt", "continuity_in", "continuity_out"):
+            if not str(scene.get(required, "")).strip():
+                raise ValueError(f"Scene {number} is missing {required}.")
+        dialogue = scene.get("dialogue") or []
+        if not isinstance(dialogue, list):
+            raise ValueError(f"Scene {number} dialogue must be an array.")
+        normalized_dialogue = []
+        for item in dialogue:
+            if not isinstance(item, dict):
+                raise ValueError(f"Scene {number} has an invalid dialogue record.")
+            text_value = str(item.get("text") or item.get("line") or "").strip()
+            speaker = str(item.get("speaker") or "").strip()
+            if speaker not in {"Bobby", "Koko"} or not text_value or len(text_value) > 90:
+                raise ValueError(f"Scene {number} has invalid {speaker or 'unknown'} dialogue.")
+            normalized_dialogue.append({**item, "speaker": speaker, "text": text_value})
+            all_text.append(text_value)
+        scene["scene_number"] = number
+        scene["start_seconds"] = start
+        scene["end_seconds"] = end
+        scene["dialogue"] = normalized_dialogue
+        all_text.extend(str(scene.get(key, "")) for key in ("story_action", "setting", "gestures_expressions"))
+        normalized.append(scene)
+    story["scenes"] = normalized
+    if story["made_for_kids"] is not True:
         raise ValueError("Made for Kids classification must be explicit.")
     if BANNED.search("\n".join(all_text)):
         raise ValueError("The story contains disallowed content.")
-    tags = story.get("youtube_tags")
+    tags = story["youtube_tags"]
     if not isinstance(tags, list) or len(tags) < 6:
-        raise ValueError("Script has insufficient YouTube tags.")
+        raise ValueError("YouTube metadata requires at least six tags.")
     story["youtube_tags"] = list(dict.fromkeys(str(x).strip()[:30] for x in tags if str(x).strip()))
     if len(story["youtube_tags"]) < 6:
         raise ValueError("YouTube tags are empty or duplicated.")
-    if not story.get("title") or len(story["title"]) > 100:
+    if not story["title"] or len(story["title"]) > 100:
         raise ValueError("Invalid YouTube title.")
-    if not story.get("youtube_description") or not story.get("thumbnail_brief"):
+    if not story["youtube_description"] or not story["thumbnail_brief"]:
         raise ValueError("YouTube description or thumbnail brief is missing.")
+    if not any(scene["dialogue"] for scene in story["scenes"]):
+        raise ValueError("At least one short, timed dialogue line is required.")
     return story, provider
 
 def background(location, scene_no):
@@ -195,105 +238,122 @@ def draw_prop(img, name, x, y):
         img.rect(x+3,y+9,14,5,(57,63,87,255)); img.rect(x+4,y+4,12,5,(236,184,95,255))
 
 def nvidia_call(payload, label, timeout=2400):
-    key=os.getenv("NVIDIA_API_KEY","").strip()
+    key = os.getenv("NVIDIA_API_KEY", "").strip()
     if not key:
         raise RuntimeError("NVIDIA_API_KEY is missing from GitHub Actions secrets.")
-    body=json.dumps(payload).encode("utf-8")
-    request=urllib.request.Request(NVIDIA_ENDPOINT,data=body,headers={
-        "Authorization":"Bearer "+key,
-        "Content-Type":"application/json",
-        "Accept":"application/json",
-        "User-Agent":"AION-Agent/Roblox-Episode-Producer",
-    },method="POST")
+    body = json.dumps(payload).encode("utf-8")
+    request = urllib.request.Request(NVIDIA_ENDPOINT, data=body, headers={
+        "Authorization": "Bearer " + key,
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "User-Agent": "AION-Agent/Roblox-Episode-Producer",
+    }, method="POST")
     try:
-        with urllib.request.urlopen(request,timeout=timeout) as response:
-            raw=response.read()
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            raw = response.read()
     except urllib.error.HTTPError as error:
-        detail=error.read().decode("utf-8","replace")[:1800]
+        detail = error.read().decode("utf-8", "replace")[:1800]
+        if error.code == 404:
+            raise RuntimeError(
+                "NVIDIA Cosmos 3 Nano returned plain-text HTTP 404 at " + NVIDIA_ENDPOINT +
+                ". The endpoint path matches NVIDIA's published API, so this response is consistent "
+                "with missing Public API Endpoints permission or Cosmos3-Nano model provisioning for "
+                "the NVIDIA organization. Verify that NVIDIA has enabled public API inference for this "
+                "organization, or set NVIDIA_COSMOS_ENDPOINT to the exact provisioned URL supplied by NVIDIA. "
+                "No provider fallback was attempted. Response: " + detail
+            ) from error
+        if error.code in (401, 403):
+            raise RuntimeError("NVIDIA authentication/authorization failed (HTTP " + str(error.code) + "): " + detail) from error
+        if error.code == 429:
+            raise RuntimeError("NVIDIA quota/rate limit reached (HTTP 429): " + detail) from error
         raise RuntimeError(f"NVIDIA {label} failed with HTTP {error.code}: {detail}") from error
     except Exception as error:
         raise RuntimeError(f"NVIDIA {label} request failed: {type(error).__name__}: {error}") from error
     try:
-        result=json.loads(raw)
+        result = json.loads(raw)
     except ValueError as error:
         raise RuntimeError(f"NVIDIA {label} returned invalid JSON.") from error
     return result
 
+
 def render_frames(story, output):
-    if not os.getenv("NVIDIA_API_KEY","").strip():
+    if not os.getenv("NVIDIA_API_KEY", "").strip():
         raise RuntimeError("NVIDIA_API_KEY is required; procedural/FFmpeg video generation is disabled.")
-    scenes_dir=output/"nvidia_scenes"
-    scenes_dir.mkdir(parents=True,exist_ok=True)
-    reference_prompt=(
-        "Create a polished high-end 3D animated character reference image for an original family-friendly "
-        "Roblox-inspired comedy series, widescreen 16:9. Show exactly two full-body, unmistakably different "
-        "blocky toy-like game avatars standing side by side against a simple softly lit studio background. "
-        "BOBBY: short blocky boy avatar, warm tan skin, dark swept hair, bright cobalt-blue hoodie, navy shorts, "
-        "white sneakers, expressive eyebrows and friendly mischievous grin. "
-        "KOKO: short blocky girl avatar, warm peach skin, dark twin-bun hair, coral-pink jacket, teal skirt, "
-        "white sneakers, expressive large eyes and playful smile. Distinct silhouettes, consistent outfit colors, "
-        "appealing professional 3D game cinematics, detailed materials, soft cinematic lighting, crisp focus. "
-        "No words, no lettering, no logos, no watermark, no extra characters."
+    scenes_dir = output / "nvidia_scenes"
+    scenes_dir.mkdir(parents=True, exist_ok=True)
+    character_lock = json.dumps(story.get("character_lock", {}), ensure_ascii=False)
+    global_style = str(story.get("global_visual_style", "Polished 3D Roblox-inspired cinematic game animation."))
+    reference_prompt = (
+        "Create one polished 3D character identity reference image, 16:9, showing exactly two original "
+        "blocky toy-like Roblox-inspired avatars, full body, side by side, neutral studio background. "
+        "Bobby: same short blocky boy avatar, warm tan skin, dark swept hair, cobalt-blue hoodie, navy shorts, "
+        "white sneakers, expressive eyebrows. Koko: same short blocky girl avatar, warm peach skin, dark twin-bun "
+        "hair, coral-pink jacket, teal skirt, white sneakers, expressive eyes. Preserve the supplied character lock: "
+        + character_lock + ". Style: " + global_style +
+        " Exact stable face, hair, silhouette, proportions, wardrobe and colors. No extra people, words, logos or watermark."
     )
-    reference=nvidia_call({
-        "model_mode":"text2image","prompt":reference_prompt,"resolution":"720_16_9",
-        "num_inference_steps":35,"guidance_scale":6,"flow_shift":10
-    },"character reference generation")
-    encoded_image=reference.get("b64_image")
-    if not encoded_image:
-        raise RuntimeError("NVIDIA did not return b64_image for the character reference.")
+    reference = nvidia_call({
+        "model_mode": "text2image",
+        "prompt": reference_prompt[:20000],
+        "resolution": "720_16_9",
+        "num_inference_steps": 35,
+        "guidance_scale": 6,
+        "flow_shift": 10,
+    }, "character reference generation")
+    encoded_image = reference.get("b64_image")
+    if not isinstance(encoded_image, str) or not encoded_image:
+        raise RuntimeError("NVIDIA returned no b64_image for the shared character reference.")
     try:
-        image_bytes=base64.b64decode(encoded_image,validate=True)
+        image_bytes = base64.b64decode(encoded_image, validate=True)
     except Exception as error:
         raise RuntimeError("NVIDIA character reference was not valid base64.") from error
-    reference_path=output/"character_reference.jpg"
-    reference_path.write_bytes(image_bytes)
-    if len(image_bytes)<10000 or not image_bytes.startswith(b"\xff\xd8"):
+    if len(image_bytes) < 10000 or not image_bytes.startswith(b"\xff\xd8"):
         raise RuntimeError("NVIDIA character reference is not a valid JPEG.")
-    reference_data="data:image/jpeg;base64,"+base64.b64encode(image_bytes).decode("ascii")
-    clips=[]
-    for index,scene in enumerate(story["scenes"],1):
-        prompt=(
-            "Create an 8-second polished 3D animated comedy-game cinematic in widescreen 16:9. "
-            "Use the supplied image strictly as the visual identity reference: preserve Bobby and Koko's "
-            "exact faces, hair, body proportions, clothing, colors and toy-like blocky avatar design. "
-            "Show only these two recurring characters. Scene location: "+scene["location"].replace("_"," ")+". "
-            "Action: "+scene["action_type"]+". Prop: "+scene["prop"].replace("_"," ")+". "
-            "Visual story beat: "+str(scene["visual_action"])[:500]+". "
-            "Animate clear full-body movement, expressive facial acting, readable cause-and-effect and "
-            "playful physical comedy. Use dynamic but smooth cinematic camera movement, attractive detailed "
-            "environment, professional lighting, coherent motion and clean composition. "
-            "No dialogue text, captions, subtitles, UI, logos, watermarks, weapons or additional characters. "
-            "Maintain the exact two character designs from the reference."
-        )
-        response=nvidia_call({
-            "model_mode":"image2video","prompt":prompt,"input_reference":reference_data,
-            "resolution":"720_16_9","num_frames":192,"fps":24,
-            "num_inference_steps":35,"guidance_scale":6,"flow_shift":10,
-            "negative_prompt":"pixel art, 2D sprites, static slideshow, text, captions, logos, extra people, character redesign, flicker, distorted faces, malformed limbs, violence"
-        },f"scene {index} video generation")
-        encoded=response.get("b64_video")
-        if not encoded:
+    reference_path = output / "character_reference.jpg"
+    reference_path.write_bytes(image_bytes)
+    reference_data = "data:image/jpeg;base64," + base64.b64encode(image_bytes).decode("ascii")
+    clips = []
+    for index, scene in enumerate(story["scenes"], 1):
+        positive = str(scene["nvidia_positive_prompt"]).strip()
+        negative = str(scene["nvidia_negative_prompt"]).strip()
+        if len(positive) > 20000 or len(negative) > 20000:
+            raise RuntimeError(f"Gemini scene {index} prompt exceeds NVIDIA's 20,000-character limit.")
+        response = nvidia_call({
+            "model_mode": "image2video",
+            "prompt": positive,
+            "negative_prompt": negative,
+            "input_reference": reference_data,
+            "resolution": "720_16_9",
+            "num_frames": 168,
+            "fps": 24,
+            "num_inference_steps": 35,
+            "guidance_scale": 6,
+            "flow_shift": 10,
+        }, f"scene {index} video generation")
+        encoded = response.get("b64_video")
+        if not isinstance(encoded, str) or not encoded:
             raise RuntimeError(f"NVIDIA scene {index} returned no b64_video.")
         try:
-            video_bytes=base64.b64decode(encoded,validate=True)
+            video_bytes = base64.b64decode(encoded, validate=True)
         except Exception as error:
             raise RuntimeError(f"NVIDIA scene {index} returned invalid base64 video.") from error
-        clip=scenes_dir/f"scene_{index:02d}.mp4"
+        clip = scenes_dir / f"scene_{index:02d}.mp4"
         clip.write_bytes(video_bytes)
-        if len(video_bytes)<50000 or b"ftyp" not in video_bytes[:32]:
+        if len(video_bytes) < 50000 or b"ftyp" not in video_bytes[:32]:
             raise RuntimeError(f"NVIDIA scene {index} is not a valid MP4 container.")
-        probe=json.loads(run(["ffprobe","-v","error","-show_entries","format=duration,size","-show_entries","stream=codec_type,codec_name,width,height","-of","json",str(clip)],90))
-        stream=next((x for x in probe.get("streams",[]) if x.get("codec_type")=="video"),None)
-        duration=float(probe.get("format",{}).get("duration") or 0)
-        if not stream or stream.get("width")!=1280 or stream.get("height")!=720 or duration<7.5:
-            raise RuntimeError(f"NVIDIA scene {index} failed native 720p/duration validation: {probe}")
+        probe = json.loads(run(["ffprobe", "-v", "error", "-show_entries", "format=duration,size",
+            "-show_entries", "stream=codec_type,codec_name,width,height,r_frame_rate", "-of", "json", str(clip)], 90))
+        stream = next((x for x in probe.get("streams", []) if x.get("codec_type") == "video"), None)
+        duration = float(probe.get("format", {}).get("duration") or 0)
+        if not stream or stream.get("width") != 1280 or stream.get("height") != 720 or not 6.8 <= duration <= 7.25:
+            raise RuntimeError(f"NVIDIA scene {index} failed 720p/7-second validation: {probe}")
         clips.append(clip)
-        print(json.dumps({"generator":"NVIDIA Cosmos 3 Nano","scene":index,"clip":str(clip.relative_to(ROOT)),
-            "duration_seconds":round(duration,3),"resolution":[stream["width"],stream["height"]],
-            "codec":stream.get("codec_name"),"bytes":len(video_bytes)}),flush=True)
-    if len(clips)!=SCENE_COUNT:
-        raise RuntimeError("NVIDIA did not generate all eight required scenes.")
+        print(json.dumps({"generator": "NVIDIA Cosmos 3 Nano", "scene": index,
+            "clip": str(clip.relative_to(ROOT)), "duration_seconds": round(duration, 3),
+            "resolution": [stream["width"], stream["height"]], "codec": stream.get("codec_name"),
+            "bytes": len(video_bytes)}), flush=True)
+    if len(clips) != 4:
+        raise RuntimeError("NVIDIA did not generate all four required scenes.")
     return clips
 
 def pil_image(pixel):
@@ -322,10 +382,10 @@ def make_thumbnail(story, output, clips):
 
 def make_contact_sheet(clips, output):
     from PIL import Image, ImageDraw
-    if len(clips)!=SCENE_COUNT:
-        raise RuntimeError("Contact sheet requires all NVIDIA-generated scenes.")
+    if len(clips)!=4:
+        raise RuntimeError("Contact sheet requires exactly four NVIDIA-generated scenes.")
     tile_w,tile_h=320,180
-    sheet=Image.new("RGB",(tile_w*4,tile_h*2),(20,24,38)); draw=ImageDraw.Draw(sheet)
+    sheet=Image.new("RGB",(tile_w*4,tile_h),(20,24,38)); draw=ImageDraw.Draw(sheet)
     for i,clip in enumerate(clips):
         still=output/f"scene_review_{i+1:02d}.png"
         run(["ffmpeg","-nostdin","-hide_banner","-loglevel","error","-y","-ss","3.5","-i",str(clip),"-frames:v","1",str(still)],120)
@@ -347,7 +407,7 @@ async def synthesize_lines(lines, output):
     result=[]
     for i,item in enumerate(lines,1):
         path=output/f"dialogue_{i:02d}.mp3"
-        await edge_tts.Communicate(text=item["line"],voice=voices[item["speaker"]],rate="+12%").save(str(path))
+        await edge_tts.Communicate(text=item["text"],voice=voices[item["speaker"]],rate="+12%").save(str(path))
         if not path.is_file() or path.stat().st_size<1000: raise RuntimeError(f"TTS clip {i} is missing.")
         result.append(path)
     return result
@@ -408,7 +468,7 @@ def render_video(clips, voice, music, sfx, subtitles, output):
     run(["ffmpeg","-nostdin","-hide_banner","-loglevel","error","-y",
         "-f","concat","-safe","0","-i",str(concat),
         "-i",str(voice),"-i",str(music),"-i",str(sfx),
-        "-filter_complex","[1:a]aresample=48000,volume=1.0[v];[2:a]aresample=48000,volume=0.16[m];[3:a]aresample=48000,volume=0.20[s];[v][m][s]amix=inputs=3:duration=longest:dropout_transition=0:normalize=0,alimiter=limit=0.94,atrim=duration=64[a]",
+        "-filter_complex","[1:a]aresample=48000,volume=1.0[v];[2:a]aresample=48000,volume=0.16[m];[3:a]aresample=48000,volume=0.20[s];[v][m][s]amix=inputs=3:duration=longest:dropout_transition=0:normalize=0,alimiter=limit=0.94,atrim=duration=28[a]",
         "-vf",subtitle_filter,"-map","0:v:0","-map","[a]",
         "-c:v","libx264","-preset","medium","-crf","18","-pix_fmt","yuv420p","-r",str(OUTPUT_FPS),
         "-c:a","aac","-b:a","192k","-ar","48000","-movflags","+faststart","-shortest",str(output)],1800)
@@ -417,7 +477,7 @@ def render_video(clips, voice, music, sfx, subtitles, output):
     video=next((x for x in probe.get("streams",[]) if x.get("codec_type")=="video"),None)
     audio=next((x for x in probe.get("streams",[]) if x.get("codec_type")=="audio"),None)
     duration=float(probe.get("format",{}).get("duration") or 0)
-    if not video or not audio or video.get("codec_name")!="h264" or video.get("width")!=WIDTH_OUT or video.get("height")!=HEIGHT_OUT or audio.get("codec_name")!="aac" or duration<63:
+    if not video or not audio or video.get("codec_name")!="h264" or video.get("width")!=WIDTH_OUT or video.get("height")!=HEIGHT_OUT or audio.get("codec_name")!="aac" or not 27.5 <= duration <= 30.0:
         raise RuntimeError("Final MP4 failed codec, resolution, audio-stream or duration QA.")
     run(["ffmpeg","-nostdin","-v","error","-i",str(output),"-f","null","-"],1200)
     volume=run(["ffmpeg","-nostdin","-hide_banner","-i",str(output),"-map","0:a:0","-af","volumedetect","-f","null","-"],180)
