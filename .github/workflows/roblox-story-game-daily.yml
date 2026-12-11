@@ -134,6 +134,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          NVIDIA_COSMOS_ENDPOINT: ${{ secrets.NVIDIA_COSMOS_ENDPOINT }}
           AION_GEMINI_MODEL: gemini-3.5-flash-lite
           AION_MAX_OUTPUT_TOKENS: "4500"
           AION_ALLOW_PAID: "false"
