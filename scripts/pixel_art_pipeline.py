@@ -195,7 +195,7 @@ def _compose(background, frame_a, frame_b, tick):
 
 
 def build_pixel_episode_assets(task):
-    """Generate verified original PNG assets once all five pixel specialists respond."""
+    """Generate real task-scoped PNG assets for the five-worker pixel-art handoff."""
     assigned = set(task.get("assigned_agents") or [])
     missing = sorted(set(PIXEL_WORKERS) - assigned)
     if missing:
@@ -260,7 +260,7 @@ def build_pixel_episode_assets(task):
     # dimensions, timing, frame grids and SHA-256 values; none claims a full episode.
     def write_manifest(filename, payload):
         path = output / filename
-        path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+        path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         data = path.read_bytes()
         return {"path": path.relative_to(ROOT).as_posix(), "sha256": hashlib.sha256(data).hexdigest()}
 
@@ -306,7 +306,7 @@ def build_pixel_episode_assets(task):
     manifest["characters"] = ["Bobby", "Koko"]
     manifest["contract_manifests"] = contract_files
     manifest_path = output / "manifest.json"
-    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     manifest_bytes = manifest_path.read_bytes()
     return {
         "status": "generated",
