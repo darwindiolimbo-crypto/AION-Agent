@@ -1316,14 +1316,24 @@ def process_independent_task_team(task, description, growth_team_context=""):
     assigned = list(task.get("assigned_agents", []))
     specialist_agents = [name for name in assigned if name != "task_supervisor"]
     statuses = task.setdefault("agent_statuses", {})
+    cycle_started_at = str(task.get("started_at") or task.get("updated") or "")
 
-    # The supervisor is a gate over specialist execution, never a parallel
-    # success signal. Clear stale supervisor state before every cycle and
-    # persist the incomplete state before dispatching any specialist.
+    def specialist_handoff_is_fresh(agent_id):
+        record = statuses.get(agent_id, {})
+        if record.get("status") not in {"responded", "successful", "passed"}:
+            return False
+        try:
+            cycle_start = datetime.fromisoformat(cycle_started_at.replace("Z", "+00:00"))
+            handoff_time = datetime.fromisoformat(str(record.get("updated_at", "")).replace("Z", "+00:00"))
+            return handoff_time >= cycle_start
+        except (TypeError, ValueError):
+            return False
+
+    # Historical RESPONDED records are not evidence for this execution cycle.
+    # Every assigned specialist must produce a fresh handoff after started_at.
     task["agent_cycle_complete"] = False
     specialists_complete = bool(specialist_agents) and all(
-        statuses.get(name, {}).get("status") in {"responded", "successful", "passed"}
-        for name in specialist_agents
+        specialist_handoff_is_fresh(name) for name in specialist_agents
     )
     record_agent_event(
         task,
@@ -1348,13 +1358,13 @@ def process_independent_task_team(task, description, growth_team_context=""):
         return receipt["text"]
 
     for agent_id in specialist_agents:
-        if statuses.get(agent_id, {}).get("status") not in {"responded", "successful", "passed"}:
+        if not specialist_handoff_is_fresh(agent_id):
             record_agent_event(task, agent_id, "pending",
-                               reason="Assigned specialist is waiting for its bounded dispatch slot.")
+                               reason="A fresh handoff is required for this execution cycle; historical responses do not count.")
 
     selected = [
         name for name in specialist_agents
-        if statuses.get(name, {}).get("status") not in {"responded", "successful", "passed"}
+        if not specialist_handoff_is_fresh(name)
     ]
 
     # Generate the actual base sprite sheets/background before dispatching the
