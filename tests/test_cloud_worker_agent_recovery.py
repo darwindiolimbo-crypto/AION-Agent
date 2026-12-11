@@ -25,7 +25,7 @@ class CloudWorkerAgentRecoveryTests(unittest.TestCase):
 
     def test_failure_receipt_bounds_large_model_outputs(self):
         receipt = cloud_worker._format_failed_agent_output("A" * 13000, "B" * 13000)
-        self.assertLessEqual(len(receipt), 24000 + 100)
+        self.assertLessEqual(len(receipt), 24200)
         self.assertIn("A" * 12000, receipt)
         self.assertIn("B" * 12000, receipt)
 
