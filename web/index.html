@@ -5,10 +5,34 @@
 
 /* Pixel-art command floor */
 #pixelStudio{background:#09111d;border:1px solid #34506b;border-radius:16px;padding:14px;margin-top:18px}#pixelStage{display:block;width:100%;height:360px;image-rendering:pixelated;background:#101d2d;border:2px solid #34506b;border-radius:10px}#pixelRoster{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin-top:12px}.pixel-worker{background:#142238;border:1px solid #34506b;border-radius:9px;padding:9px;font-size:13px}.pixel-worker b{display:block;color:#d8eaff}.pixel-worker small{color:#9aabc0}.pixel-board{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}.pixel-board>div{background:#101d2d;border:1px solid #34506b;border-radius:10px;padding:12px}.pixel-assets{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px}.pixel-asset{background:#142238;border:1px solid #34506b;border-radius:8px;padding:9px;min-width:0}.pixel-asset img,.pixel-asset video{width:100%;max-height:180px;object-fit:contain;background:#08111b;image-rendering:pixelated}.pixel-asset a{color:#9fd0ff;overflow-wrap:anywhere}.pixel-asset small{display:block;color:#9aabc0;overflow-wrap:anywhere}.pixel-empty{padding:16px;border:1px dashed #58708a;border-radius:8px;color:#e7bd78}@media(max-width:650px){#pixelStage{height:250px}}
-</style></head><body><header><b>AION / 2D PIXEL WORKPLACE</b><span id="connection">Connecting…</span></header><main>
+
+/* Pixel-art shell: keep every Workplace surface in one crisp game-studio style. */
+body{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#080f1b;letter-spacing:.01em}
+header{background:#101e30;border-bottom:3px solid #385675;align-items:center;gap:10px}
+header b{font-size:15px;letter-spacing:.08em}header small{display:inline-block;margin-left:8px;color:#8ecbff;font-size:10px}
+main{max-width:1440px}nav{padding:8px;background:#101e30;border:2px solid #2f4c68}
+button,select,textarea,input{border-radius:2px!important;border:2px solid #385675!important;box-shadow:3px 3px 0 #050a12}
+button{font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:.04em}
+button:hover:not(:disabled){border-color:#8ecbff!important;transform:translate(-1px,-1px)}
+button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+button.active{background:#294c6d;border-color:#9bd4ff!important}
+.card,.item{border-radius:2px;border:2px solid #2f4c68;box-shadow:4px 4px 0 #050a12}
+.grid{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}.metric{font-family:ui-monospace,monospace;color:#9bd4ff}
+textarea,input{box-shadow:none}.pill{border-radius:2px}
+#pixelStudio{border-radius:2px;border:3px solid #456a8d;box-shadow:6px 6px 0 #040912;background:#091523}
+#pixelStage{height:390px;border-radius:2px;border:3px solid #456a8d;background:#0b1420;image-rendering:pixelated}
+.pixel-worker,.pixel-board>div,.pixel-asset{border-radius:2px}.pixel-worker{border-width:2px}
+.pixel-worker b{font-size:11px;letter-spacing:.04em}.pixel-worker small{display:block;margin-top:4px;overflow-wrap:anywhere}
+.pixel-board{grid-template-columns:1fr}.pixel-assets{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+#pixelDispatchBar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px;margin:12px 0;background:#14243a;border:2px solid #456a8d}
+#pixelDispatchBar strong{color:#9bd4ff}#pixelStartWorker{background:#285c4c;border-color:#69c7a0!important}
+.pixel-led{display:inline-block;width:9px;height:9px;background:#7fe0a8;margin-right:6px;box-shadow:0 0 0 2px #264638}
+.pixel-led.off{background:#f2c14e;box-shadow:0 0 0 2px #594622}
+@media(max-width:650px){#pixelStage{height:260px}header{padding:12px;align-items:flex-start;flex-direction:column}main{padding:0 10px}}
+</style></head><body><header><b>AION / 2D PIXEL WORKPLACE <small id="buildId">BUILD · WAITING FOR API</small></b><span id="connection">CONNECTING…</span></header><main>
 <nav><button class="active" data-page="pixelStudioPage">Pixel Production Floor</button><button data-page="overview">Operations</button><button data-page="chat">AI Chat</button><button data-page="schedules">Schedules</button><button data-page="departments">Agents</button><button data-page="approvals">Approvals</button><button data-page="logs">Activity</button></nav>
 
-<section id="pixelStudioPage"><div id="pixelStudio"><h2>2D Pixel-Art Studio</h2><p class="muted">Production workspace · five specialist workers · live task state · verified source-art and render inventory. The floor animation is a UI visualization; only files listed below count as production assets.</p><canvas id="pixelStage" width="960" height="360" aria-label="Animated 2D pixel art worker studio"></canvas><div id="pixelRoster"></div><div class="pixel-board"><div><h3>Episode production status</h3><div id="pixelTaskStatus" class="muted">Loading task evidence…</div></div><div><h3>Actual pixel assets and renders</h3><div id="pixelAssetSummary" class="muted">Scanning production files…</div><div id="pixelAssets" class="pixel-assets"></div></div></div></div></section>
+<section id="pixelStudioPage"><div id="pixelStudio"><h2>2D PIXEL PRODUCTION FLOOR</h2><p class="muted">Five animated pixel workers · live owner-scoped task state · actual artifact inventory. Sprite animation is the Workplace interface; production assets are listed separately below.</p><div id="pixelDispatchBar"><div><span class="pixel-led off" id="pixelGeminiLed"></span><strong id="pixelGeminiState">GEMINI · CHECKING</strong><div class="muted" id="pixelQueueState">Checking eligible production tasks…</div></div><div><button id="pixelStartWorker" disabled>DISPATCH EPISODE WORK</button></div></div><canvas id="pixelStage" width="960" height="360" aria-label="Animated 2D pixel art worker studio"></canvas><div id="pixelRoster"></div><div class="pixel-board"><div><h3>Episode production status</h3><div id="pixelTaskStatus" class="muted">Loading task evidence…</div></div><div><h3>Actual pixel assets and renders</h3><div id="pixelAssetSummary" class="muted">Scanning production files…</div><div id="pixelAssets" class="pixel-assets"></div></div></div></div></section>
 <section id="overview" class="hidden"><div class="grid"><div class="card">Tasks<div class="metric" id="total">—</div></div><div class="card">Pending<div class="metric" id="pending">—</div></div><div class="card">Working<div class="metric" id="working">—</div></div><div class="card">Review<div class="metric" id="review">—</div></div></div><div class="card"><h3>AI providers</h3><div id="providers" class="muted">Loading…</div><p class="muted" id="updated"></p></div><div class="card"><h3>AI agent activity</h3><p id="agentActivity" class="muted">Loading specialist activity…</p></div><div class="card"><h3>AION dispatcher</h3><p id="workerState" class="muted">Checking worker…</p><p id="workerQueue" class="muted">Checking eligible queue…</p><button id="startWorker">Start pending work</button><p class="muted">Workplace runs three Uvicorn web processes with shared SQLite dispatcher state; only one local task batch can claim the queue at a time. Each batch processes one eligible task, with up to three independent specialists running concurrently for normal tasks. Weekly Music specialists remain sequential. The Schedules view reads the live repository inventory and workflow cron expressions, showing upcoming events and missed occurrences. Each agent's live status appears in Agents.</p></div></section>
 <section id="chat" class="hidden"><div class="card"><h2>Chat with AION</h2><p class="muted">AI provider: <strong>Gemini-only reasoning · 2D pixel production</strong></p><div id="chatlog" class="chat"></div><textarea id="message" placeholder="Give AION an instruction"></textarea><button id="send">Send</button></div><div class="card"><h3>Long-term memory</h3><p class="muted">Only save facts you explicitly approve. Do not save passwords, API keys or other secrets.</p><textarea id="memoryText" placeholder="A fact or project decision AION should remember"></textarea><button id="saveMemory">Save approved memory</button><div id="memoryItems" class="muted"></div></div></section>
 <section id="schedules" class="hidden"><div class="card"><h2>Schedule health</h2><p class="muted" id="scheduleUpdated">Loading registered schedules…</p><div id="scheduleSummary" class="grid"></div></div><div class="card"><h2>Next 24 hours</h2><div id="upcomingSchedules"></div></div><div class="card"><h2>Missed schedule occurrences · last 24 hours</h2><div id="overdueSchedules"></div></div><div class="card"><h2>Registered agents and workflow cadences</h2><div id="scheduleInventory"></div></div></section>
@@ -70,9 +94,39 @@ async function refreshPixelRoster(){
 async function api(url,opt){const r=await fetch(url,{...opt,headers:{"Content-Type":"application/json",...(opt&&opt.headers||{})}});const d=await r.json().catch(()=>({detail:r.statusText}));if(!r.ok)throw Error(d.detail||"Request failed");return d}
 function node(tag,txt,cls){const n=document.createElement(tag);n.textContent=txt||"";if(cls)n.className=cls;return n}
 function pill(t){return node("span",t,"pill")}
-let localWorkerEnabled=false,brainReady=false;
-async function worker(){const w=await api("/api/worker");$("workerState").textContent="Worker: "+w.status+(w.started_at?" · started "+new Date(w.started_at).toLocaleTimeString():"")+(w.finished_at?" · finished "+new Date(w.finished_at).toLocaleTimeString():"")+(w.error?" · "+w.error:"");if(w.recent_output)$("workerState").textContent+="\n"+w.recent_output;$("startWorker").disabled=!localWorkerEnabled||!brainReady||w.status==="running";$("startWorker").textContent=w.status==="running"?"AION is processing…":!localWorkerEnabled?"Local worker disabled":!brainReady?"No AI provider configured":"Run eligible pending tasks"}
-async function status(){const s=await api("/api/status");localWorkerEnabled=!!s.local_worker_enabled;brainReady=!!(s.providers&&Object.values(s.providers).some(p=>p.configured));const q=s.worker_queue||{};$("workerQueue").textContent=(q.eligible_pending??0)+" eligible pending · "+(q.deferred_pending??0)+" deferred (dedicated workflows/reserved tasks)";$("connection").textContent="● Connected";$("total").textContent=s.task_total;$("pending").textContent=s.task_counts.pending||0;$("working").textContent=s.task_counts.in_progress||0;$("review").textContent=s.task_counts.review_required||0;$("providers").textContent=Object.keys(s.providers).map(k=>{const p=s.providers[k];const state=p.last_status==="success"?"last success "+new Date(p.last_success_at).toLocaleString():p.last_status==="error"?"last error: "+(p.last_error||"unknown"):p.configured?"key configured · no request yet":"not configured/disabled";return k+" ("+p.model+"): "+state}).join(" · ");const a=s.agent_activity||{counts:{}};const ac=a.counts||{};$("agentActivity").textContent=(ac.running||0)+" active · "+(ac.pending||0)+" pending · "+(ac.failed||0)+" failed · "+(ac.completed||0)+" completed. Open Agents for live specialist status and task ownership.";$("updated").textContent="Updated "+new Date(s.time).toLocaleString();await worker()}
+let localWorkerEnabled=false,brainReady=false,workerRunning=false,lastQueue={};
+async function worker(){
+ const w=await api("/api/worker");workerRunning=w.status==="running";
+ const message="WORKER · "+String(w.status||"unknown").toUpperCase()+(w.started_at?" · STARTED "+new Date(w.started_at).toLocaleTimeString():"")+(w.finished_at?" · FINISHED "+new Date(w.finished_at).toLocaleTimeString():"")+(w.error?" · "+w.error:"");
+ $("workerState").textContent=message+(w.recent_output?"\\n"+w.recent_output:"");
+ const eligible=Number(lastQueue.eligible_tasks||0)>0;
+ const unavailable=!localWorkerEnabled?"LOCAL WORKER DISABLED":!brainReady?"GEMINI NOT LOADED":!eligible?"NO ELIGIBLE EPISODE TASK":workerRunning?"DISPATCHER BUSY":"DISPATCH EPISODE WORK";
+ ["startWorker","pixelStartWorker"].forEach(id=>{const b=$(id);if(!b)return;b.disabled=!localWorkerEnabled||!brainReady||!eligible||workerRunning;b.textContent=workerRunning?"AION IS WORKING…":unavailable});
+}
+async function status(){
+ const s=await api("/api/status");
+ localWorkerEnabled=!!s.local_worker_enabled;
+ brainReady=!!s.gemini_ready;
+ lastQueue=s.worker_queue||{};
+ const q=lastQueue,gem=s.providers?.gemini||{};
+ $("connection").textContent="● CONNECTED · 2D PIXEL FLOOR";
+ $("buildId").textContent="BUILD · "+(s.build_id||"UNKNOWN");
+ $("total").textContent=s.task_total;
+ $("pending").textContent=s.task_counts.pending||0;
+ $("working").textContent=s.task_counts.in_progress||0;
+ $("review").textContent=s.task_counts.review_required||0;
+ $("workerQueue").textContent=(q.eligible_tasks??0)+" eligible tasks · "+(q.eligible_pending??0)+" pending · "+(q.eligible_retryable_failed??0)+" retryable failed · "+(q.deferred_scope??0)+" outside scope · "+(q.deferred_retry??0)+" waiting for retry";
+ const providerState=!gem.configured?"NOT LOADED / KEY UNAVAILABLE":gem.health_stale?"KEY LOADED · LAST SUCCESS STALE":"KEY LOADED · RECENT SUCCESS";
+ $("providers").textContent="GEMINI ("+(gem.model||"model unknown")+") · "+providerState+(gem.last_success_at?" · last success "+new Date(gem.last_success_at).toLocaleString():"")+(gem.last_status==="error"?" · last error "+(gem.last_error||"unknown"):"");
+ if(s.providers?.openai?.configured)$("providers").textContent+=" · OPENAI DISABLED FOR ACTIVE ROBLOX SCOPE";
+ $("pixelGeminiState").textContent=brainReady?"GEMINI · KEY LOADED":"GEMINI · NOT LOADED";
+ $("pixelGeminiLed").className=brainReady?"pixel-led":"pixel-led off";
+ $("pixelQueueState").textContent=(q.eligible_tasks??0)+" eligible · "+(q.eligible_pending??0)+" pending · "+(q.eligible_retryable_failed??0)+" retryable failed · scope "+(q.active_scope_mode||"unknown");
+ const a=s.agent_activity||{counts:{}},ac=a.counts||{};
+ $("agentActivity").textContent=(ac.running||0)+" active · "+(ac.pending||0)+" pending · "+(ac.failed||0)+" failed · "+(ac.completed||0)+" completed · active owner scope only";
+ $("updated").textContent="Updated "+new Date(s.time).toLocaleString()+" · UI "+(s.ui_mode||"unknown")+" · process count "+(s.process_model?.uvicorn_workers??"unknown");
+ await worker();
+}
 async function schedules(){
  const d=await api("/api/schedules");
  $("scheduleUpdated").textContent="Repository-backed schedule inventory · "+new Date(d.checked_at).toLocaleString()+(d.error?" · "+d.error:"");
@@ -89,11 +143,27 @@ async function departments(){const [ds,agentData]=await Promise.all([api("/api/d
 async function approvals(){const d=await api("/api/approvals");$("approvalList").replaceChildren();d.pending.forEach(t=>{const box=node("div","","item");box.append(node("b","Task #"+t.id));box.append(node("p",t.description||t.title||""));["approved","rejected"].forEach(v=>{const b=node("button",v);b.onclick=async()=>{try{const result=await api("/api/approvals/"+t.id,{method:"POST",body:JSON.stringify({decision:v,note:"Reviewed in AION Workplace"})});alert(result.notice);approvals()}catch(e){alert(e.message)}};box.append(b)});$("approvalList").append(box)});if(!d.pending.length)$("approvalList").textContent="No pending approvals."}
 async function logs(){const d=await api("/api/logs");$("loglines").textContent=(d.lines||[]).join("\n")||"No logs yet."}
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("main>section").forEach(s=>s.classList.add("hidden"));$(""+b.dataset.page).classList.remove("hidden");document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));({overview:status,schedules,departments,approvals,logs}[b.dataset.page]||(()=>{}))().catch(e=>alert(e.message))});
-$("startWorker").onclick=async()=>{try{await api("/api/worker/start",{method:"POST"});await status()}catch(e){alert(e.message)}};
+async function dispatchEpisodeWork(){
+ ["startWorker","pixelStartWorker"].forEach(id=>{const b=$(id);if(b)b.disabled=true});
+ try{
+  const result=await api("/api/worker/start",{method:"POST"});
+  $("workerState").textContent=result.started?"Dispatcher started · "+(result.worker?.status||"running"):"Dispatcher already owns the queue";
+  await status();
+ }catch(e){
+  $("workerState").textContent="DISPATCH BLOCKED · "+e.message;
+  alert(e.message);
+  await status().catch(()=>{});
+ }
+}
+$("startWorker").onclick=dispatchEpisodeWork;
+$("pixelStartWorker").onclick=dispatchEpisodeWork;
 setInterval(()=>{status().catch(e=>$("connection").textContent=e.message);if(!$("schedules").classList.contains("hidden"))schedules().catch(()=>{});if(!$("logs").classList.contains("hidden"))logs().catch(()=>{})},2500);
 $("send").onclick=async()=>{const m=$("message").value.trim();if(!m)return;$("chatlog").append(node("div",m,"bubble user"));$("message").value="";$("send").disabled=true;try{const d=await api("/api/chat",{method:"POST",body:JSON.stringify({message:m,provider:"gemini"})});$("chatlog").append(node("div","["+d.provider+" / "+d.model+"] "+d.response,"bubble assistant"))}catch(e){$("chatlog").append(node("div",e.message,"bubble assistant"))}finally{$("send").disabled=false}};
 async function loadMemory(){const d=await api("/api/memory");$("memoryItems").replaceChildren();if(!d.items.length){$("memoryItems").textContent="No approved long-term facts or matching task episodes yet.";return}d.items.forEach(item=>{const content=item.content||item.summary||"";const source=item.source||item.agent||"memory";$("memoryItems").append(node("p","["+source+"] "+content,"muted"))})}
 $("saveMemory").onclick=async()=>{const content=$("memoryText").value.trim();if(!content)return;try{await api("/api/memory",{method:"POST",body:JSON.stringify({content,category:"general"})});$("memoryText").value="";await loadMemory()}catch(e){$("memoryItems").textContent=e.message}};
-status().catch(e=>$("connection").textContent=e.message);
-loadMemory().catch(e=>$('memoryItems').textContent=e.message);
+drawPixelStudio();
+refreshPixelRoster();
+setInterval(()=>refreshPixelRoster().catch(()=>{}),4500);
+status().catch(e=>$("connection").textContent="● DISCONNECTED · "+e.message);
+loadMemory().catch(e=>$("memoryItems").textContent=e.message);
 </script></body></html>
