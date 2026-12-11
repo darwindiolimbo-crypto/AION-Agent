@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "task_id": 202612112,
+  "episode_id": "2026-12-11-episode-2",
+  "status": "BLOCKED",
+  "started_at": "2026-12-11T08:55:44.807965+00:00",
+  "blocked_at": "2026-12-11T08:55:48.187314+00:00",
+  "error": "ValueError: Scene 1 has invalid Bobby dialogue.",
+  "production_complete": false
+}

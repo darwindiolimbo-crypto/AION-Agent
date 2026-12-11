@@ -1977,7 +1977,7 @@
     "cadence": "once",
     "timezone": "Asia/Manila",
     "created": "2026-12-11T09:45:43+08:00",
-    "updated": "2026-12-11T08:23:04.562752Z",
+    "updated": "2026-12-11T08:55:48.188546Z",
     "agent_statuses": {
       "task_completion_auditor": {
         "status": "successful",
@@ -1990,8 +1990,8 @@
       },
       "task_supervisor": {
         "status": "responded",
-        "updated_at": "2026-12-11T08:21:26+00:00",
-        "log_path": "reports/agent_runs/task_202612112/20261211T082126168927Z_task_supervisor_responded.md",
+        "updated_at": "2026-12-11T08:55:44+00:00",
+        "log_path": "reports/agent_runs/task_202612112/20261211T085544643850Z_task_supervisor_responded.md",
         "provider": "gemini",
         "model": "gemini-3.5-flash-lite",
         "repair_attempt": 0,
@@ -2359,7 +2359,7 @@
     "parent_task_id": 42,
     "episode_sequence": 2,
     "next_action": "Repair the exact recorded blocker and retry this same episode ID.",
-    "started_at": "2026-12-11T08:21:06.115863Z",
+    "started_at": "2026-12-11T08:55:36.575485Z",
     "last_attempt_at": "2026-12-10T17:50:50.714960Z",
     "recovery": {
       "failure_count": 1,
@@ -2776,10 +2776,10 @@
       ],
       "generated_at": "2026-12-11T08:21:09+00:00"
     },
-    "processed_at": "2026-12-11T08:21:26.169895Z",
-    "report": "reports/task_202612112_20261211T082126Z.md",
-    "last_error": "RuntimeError: YouTube OAuth refresh failed (400): {\n  \"error\": \"invalid_grant\",\n  \"error_description\": \"Token has been expired or revoked.\"\n}",
-    "last_production_attempt": "2026-12-11T08:23:04.561220+00:00",
-    "production_receipt": "production/roblox_story_game/episodes/2026-12-11-episode-2/deliveries/20261211T082126Z/episode_receipt.json"
+    "processed_at": "2026-12-11T08:55:44.645311Z",
+    "report": "reports/task_202612112_20261211T085544Z.md",
+    "last_production_attempt": "2026-12-11T08:55:48.187314+00:00",
+    "production_receipt": "production/roblox_story_game/episodes/2026-12-11-episode-2/deliveries/20261211T085544Z/episode_receipt.json",
+    "last_error": "ValueError: Scene 1 has invalid Bobby dialogue."
   }
 ]
