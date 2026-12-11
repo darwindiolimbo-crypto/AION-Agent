@@ -3,6 +3,7 @@ import json
 import os
 import random
 import time
+import threading
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
@@ -118,6 +119,8 @@ CONFIG = {
 }
 AUTO_ORDER = ("openai", "gemini")
 RETRYABLE_STATUS = (408, 425, 429, 500, 502, 503, 504)
+GEMINI_REQUEST_LOCK = threading.Lock()
+GEMINI_LAST_REQUEST_MONOTONIC = 0.0
 HEALTH_FILE = Path(__file__).resolve().parents[2] / "assets" / "memory" / "provider_health.json"
 
 
@@ -232,16 +235,39 @@ def request_json(url, headers, payload, retries=2, timeout=120):
     for attempt in range(max(0, retries) + 1):
         req = urllib.request.Request(url, data=data, headers=request_headers, method="POST")
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as response:
-                body = response.read().decode("utf-8")
-                result = json.loads(body)
-                return result, {
-                    "request_id": response.headers.get("x-request-id")
-                    or response.headers.get("request-id")
-                    or response.headers.get("x-goog-request-id"),
-                    "http_status": getattr(response, "status", 200),
-                    "usage": result.get("usageMetadata") or result.get("usage"),
-                }
+            if "generativelanguage.googleapis.com" in url:
+                # Gemini free-tier limit is 15 requests/minute. Serialize all
+                # in-process calls and stay below that ceiling with a 5s gap.
+                global GEMINI_LAST_REQUEST_MONOTONIC
+                with GEMINI_REQUEST_LOCK:
+                    try:
+                        interval = max(4.0, min(float(os.getenv("AION_GEMINI_MIN_REQUEST_INTERVAL_SECONDS", "5.0")), 30.0))
+                    except ValueError:
+                        interval = 5.0
+                    wait = GEMINI_LAST_REQUEST_MONOTONIC + interval - time.monotonic()
+                    if wait > 0:
+                        time.sleep(wait)
+                    GEMINI_LAST_REQUEST_MONOTONIC = time.monotonic()
+                    with urllib.request.urlopen(req, timeout=timeout) as response:
+                        body = response.read().decode("utf-8")
+                        result = json.loads(body)
+                        return result, {
+                            "request_id": response.headers.get("x-request-id")
+                            or response.headers.get("request-id")
+                            or response.headers.get("x-goog-request-id"),
+                            "http_status": getattr(response, "status", 200),
+                            "usage": result.get("usageMetadata") or result.get("usage"),
+                        }
+            else:
+                with urllib.request.urlopen(req, timeout=timeout) as response:
+                    body = response.read().decode("utf-8")
+                    result = json.loads(body)
+                    return result, {
+                        "request_id": response.headers.get("x-request-id")
+                        or response.headers.get("request-id"),
+                        "http_status": getattr(response, "status", 200),
+                        "usage": result.get("usageMetadata") or result.get("usage"),
+                    }
         except urllib.error.HTTPError as error:
             detail = error.read().decode("utf-8", errors="replace")
             retry_after_header = error.headers.get("Retry-After") if error.headers else None
@@ -264,6 +290,12 @@ def request_json(url, headers, payload, retries=2, timeout=120):
                 max_wait = 120.0
             max_wait = min(max(1.0, max_wait), 600.0)
             delay = parse_retry_after(retry_after_header)
+            if delay is None and error.code == 429:
+                # Google often supplies its required cooldown in the JSON message
+                # ("Please retry in 50.8s") rather than the Retry-After header.
+                match = re.search(r"Please retry in\\s+([0-9]+(?:\\.[0-9]+)?)s", detail, re.IGNORECASE)
+                if match:
+                    delay = float(match.group(1))
             if delay is not None:
                 if delay > max_wait:
                     raise RetryAfterDeferredError(error.code, delay, max_wait) from error
@@ -271,7 +303,7 @@ def request_json(url, headers, payload, retries=2, timeout=120):
                 delay = max(delay, 0.2)
             else:
                 # Quota responses need deliberately slower pacing than transient 5xx.
-                base_delay = 30.0 if error.code == 429 else 4.0
+                base_delay = 60.0 if error.code == 429 else 4.0
                 delay = min(base_delay * (2 ** attempt) + random.uniform(0.5, 2.0), max_wait)
             print(
                 f"AION provider retry {attempt + 1}/{retries}: HTTP {error.code}; "
