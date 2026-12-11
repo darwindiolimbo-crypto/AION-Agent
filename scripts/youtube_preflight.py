@@ -44,7 +44,12 @@ def main():
     try:
         from modules.departments.youtube_ops import _token, verify_upload_channel
         channel = verify_upload_channel()
-        access_token = _token(force_refresh=True)
+        # Scope inspection must use the access token that just authenticated the
+        # channel. Forcing a refresh here incorrectly rejects valid access tokens
+        # when OAuth did not return a refresh_token; refresh is only needed when
+        # the access token expires or an API request returns 401.
+        access_token = _token()
+        refresh_token_available = bool(token.get("refresh_token"))
         tokeninfo_url = "https://oauth2.googleapis.com/tokeninfo?" + urllib.parse.urlencode({
             "access_token": access_token,
         })
@@ -73,6 +78,12 @@ def main():
         "status": "YOUTUBE_CHANNEL_AND_UPLOAD_SCOPE_VERIFIED",
         "channel": channel,
         "upload_scope": "https://www.googleapis.com/auth/youtube.upload",
+        "refresh_token_available": refresh_token_available,
+        "refresh_warning": (
+            None if refresh_token_available else
+            "Current access token authenticated successfully, but AION cannot renew it after expiry. "
+            "A fresh offline-access grant is required before long-term unattended publishing."
+        ),
         "quota_or_account_upload_limit": "NOT_TESTED_NO_UPLOAD_ATTEMPTED",
     }, indent=2))
     return 0
