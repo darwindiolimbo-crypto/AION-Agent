@@ -1947,7 +1947,14 @@ def _main_without_worker_lock():
 
         print(f"AION: SINGLE-WORKER MODE — task #{task_id}; one Gemini specialist at a time using the free-first provider router")
         task["status"] = "in_progress"
-        task["started_at"] = iso_utc(utc_now())
+        if task.get("agent_cycle_complete") is not False or not task.get("started_at"):
+            task["started_at"] = iso_utc(utc_now())
+        else:
+            print(
+                f"AION: recovering incomplete specialist cycle for task #{task_id}; "
+                f"preserving cycle start {task['started_at']} and completed fresh handoffs.",
+                flush=True,
+            )
         task.pop("last_error", None)
         save_tasks(tasks)
         try:
