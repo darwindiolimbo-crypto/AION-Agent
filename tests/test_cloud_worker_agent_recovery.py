@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 
 import cloud_worker
 
@@ -28,6 +29,32 @@ class CloudWorkerAgentRecoveryTests(unittest.TestCase):
         self.assertLessEqual(len(receipt), 24200)
         self.assertIn("A" * 12000, receipt)
         self.assertIn("B" * 12000, receipt)
+
+
+    def test_opencode_dispatch_checks_task_with_active_scope_argument(self):
+        task = {
+            "id": 202612112,
+            "department": "roblox_story_game",
+            "assigned_agents": ["aion_developer_repair"],
+        }
+        scope = {
+            "active_departments": ["roblox_story_game"],
+            "allowed_task_ids": [202612112],
+        }
+        output = (
+            "OPEN_CODE_REPAIR_REQUEST:\n"
+            "Fix the exact failing call site.\n"
+            "END_OPEN_CODE_REPAIR_REQUEST"
+        )
+        with patch("cloud_worker._read_json_file", return_value=scope):
+            with patch.dict(cloud_worker.os.environ, {
+                "AION_GITHUB_TOKEN": "",
+                "GITHUB_TOKEN": "",
+                "GITHUB_REPOSITORY": "",
+            }):
+                result = cloud_worker.dispatch_opencode_repair(task, output)
+        self.assertEqual(result["status"], "blocked")
+        self.assertIn("GitHub Actions dispatch permission", result["reason"])
 
 
 if __name__ == "__main__":
