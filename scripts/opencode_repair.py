@@ -123,6 +123,12 @@ def main() -> int:
         return fail("working tree is not clean before repair; refusing to overwrite or mix existing changes: " + ", ".join(before[:20]))
 
     description = str(task.get("description", ""))[:14000] if task else "Dedicated Workplace source repair. Do not modify task state or production data."
+    agent_name = "aion-workplace-repair" if scope_mode == "workplace" else "aion-repair"
+    agent_instruction = (
+        ".opencode/agents/aion-workplace-repair.md"
+        if scope_mode == "workplace"
+        else ".opencode/agents/aion-repair.md"
+    )
     prompt = f"""AION {("WORKPLACE" if scope_mode == "workplace" else "TASK #" + task_id)} — CONTROLLED DEVELOPER REPAIR
 
 CURRENT TASK DESCRIPTION (authoritative):
@@ -131,7 +137,7 @@ CURRENT TASK DESCRIPTION (authoritative):
 OWNER'S SPECIFIC REPAIR REQUEST:
 {request}
 
-Follow the project agent instructions in .opencode/agents/aion-repair.md exactly.
+Follow the project agent instructions in {agent_instruction} exactly.
 You have repository read and write access for approved source, script, documentation,
 configuration, and workflow files. Make the smallest safe coherent repair. Use only the
 read-only diagnostic commands explicitly allowed by the agent permission policy; use
@@ -162,16 +168,16 @@ Return the required structured repair report. Do not claim tests or runtime veri
         "PYTHONPYCACHEPREFIX": "/tmp/aion-opencode-pycache",
     }
     command = [
-        "opencode", "run", "--standalone", "--agent", "aion-repair",
+        "opencode", "run", "--standalone", "--agent", agent_name,
         "--model", model, "--format", "json", prompt,
     ]
     try:
         completed = subprocess.run(
             command, cwd=ROOT, env=env, text=True, capture_output=True,
-            timeout=1200, check=False,
+            timeout=3300, check=False,
         )
     except subprocess.TimeoutExpired:
-        return fail("OpenCode exceeded the 20-minute execution limit.")
+        return fail("OpenCode exceeded the 55-minute execution limit.")
     except OSError as error:
         return fail(f"OpenCode CLI could not start: {error}")
 
