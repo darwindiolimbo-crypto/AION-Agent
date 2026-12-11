@@ -19,7 +19,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-ENDPOINT = "https://ai.api.nvidia.com/v1/cosmos/nvidia/cosmos3-nano"
+ENDPOINT = os.environ.get("NVIDIA_COSMOS_ENDPOINT", "https://ai.api.nvidia.com/v1/cosmos/nvidia/cosmos3-nano").strip()
 MAX_PROMPT = 20_000
 
 
@@ -88,8 +88,11 @@ def main() -> None:
         if exc.code == 404:
             fail(
                 "NVIDIA returned HTTP 404 for the documented Cosmos3-Nano route. "
-                "The route is published, but this account/endpoint may not be provisioned "
-                "for API inference. Check NVIDIA Build API endpoint access; no fallback was attempted. "
+                "The request reached the documented route, but NVIDIA returned a plain-text 404. This is consistent "
+                "with missing Public API Endpoints permission or Cosmos3-Nano model provisioning for this "
+                "NVIDIA organization. Verify the account entitlement with NVIDIA Build support, or set "
+                "NVIDIA_COSMOS_ENDPOINT to the exact endpoint URL supplied by NVIDIA for a provisioned deployment. "
+                "The request schema and key are not treated as proven faulty by this response; no provider fallback was attempted. "
                 f"Response: {body}"
             )
         if exc.code in (401, 403):
