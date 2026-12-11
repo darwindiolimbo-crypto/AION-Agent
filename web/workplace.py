@@ -25,6 +25,7 @@ from modules.departments.manager import DEPARTMENTS
 from modules.tasking.assurance import task_in_active_scope, task_is_dispatchable
 
 ROOT = Path(__file__).resolve().parents[1]
+WORKPLACE_BUILD_ID = "2026.12.11-pixel-floor-r3"
 TASK_FILE = ROOT / "data" / "tasks.json"
 LOG_FILE = ROOT / "logs" / "agent.log"
 APPROVAL_FILE = ROOT / "data" / "web_approval_decisions.json"
@@ -113,10 +114,14 @@ def tasks_snapshot():
 
 
 
-def agent_activity_snapshot(tasks):
-    """Summarize the latest real per-agent execution state across all tasks."""
+def agent_activity_snapshot(tasks, scope=None):
+    """Summarize the latest per-agent state inside the active owner scope."""
+    scoped_tasks = (
+        tasks if scope is None
+        else [task for task in tasks if task_in_active_scope(task, scope)]
+    )
     latest = {}
-    for task in tasks:
+    for task in scoped_tasks:
         for agent_id, state in (task.get("agent_statuses") or {}).items():
             if not isinstance(state, dict):
                 continue
@@ -128,16 +133,63 @@ def agent_activity_snapshot(tasks):
             previous = latest.get(str(agent_id))
             if previous is None or str(candidate.get("updated_at", "")) >= str(previous.get("updated_at", "")):
                 latest[str(agent_id)] = candidate
+
     counts = {"running": 0, "pending": 0, "failed": 0, "completed": 0}
     for state in latest.values():
-        status_value = state.get("status")
+        status_value = str(state.get("status", "pending")).lower()
         bucket = (
-            "running" if status_value == "in_progress" else
-            "completed" if status_value in {"successful", "passed"} else
+            "running" if status_value in {"in_progress", "running"} else
+            "completed" if status_value in {"successful", "passed", "responded", "completed"} else
             "failed" if status_value == "failed" else "pending"
         )
         counts[bucket] += 1
-    return {"counts": counts, "agents": list(latest.values())}
+    return {
+        "counts": counts,
+        "agents": list(latest.values()),
+        "scope_filtered": scope is not None,
+    }
+
+
+def dispatcher_queue_snapshot(tasks, active_scope):
+    """Use the same status, retry and owner-scope rules as the live dispatcher."""
+    excluded = {"5", "34"}
+    eligible_pending = []
+    eligible_failed = []
+    deferred_scope = 0
+    deferred_retry = 0
+    reserved = 0
+    for task in tasks:
+        task_status = str(task.get("status", "pending")).lower()
+        if task_status not in {"pending", "failed"}:
+            continue
+        task_id = str(task.get("id", ""))
+        if task_id in excluded:
+            reserved += 1
+            continue
+        if not task_is_dispatchable(task):
+            deferred_retry += 1
+            continue
+        if not task_in_active_scope(task, active_scope):
+            deferred_scope += 1
+            continue
+        if task_status == "failed":
+            eligible_failed.append(task)
+        else:
+            eligible_pending.append(task)
+
+    return {
+        "eligible_pending": len(eligible_pending),
+        "eligible_retryable_failed": len(eligible_failed),
+        "eligible_tasks": len(eligible_pending) + len(eligible_failed),
+        "eligible_task_ids": [str(task.get("id")) for task in eligible_pending + eligible_failed],
+        "deferred_pending": deferred_scope + deferred_retry + reserved,
+        "deferred_scope": deferred_scope,
+        "deferred_retry": deferred_retry,
+        "reserved_tasks": reserved,
+        "active_scope_mode": (active_scope or {}).get("mode", "unrestricted"),
+        "active_departments": (active_scope or {}).get("active_departments", []),
+    }
+
 
 def now():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -201,6 +253,7 @@ def workplace_home(_: str = Depends(require_auth)):
         html,
         headers={
             "Cache-Control": "no-store",
+            "X-AION-Workplace-Build": WORKPLACE_BUILD_ID,
             "X-Content-Type-Options": "nosniff",
             "Referrer-Policy": "no-referrer",
             "Content-Security-Policy": (
@@ -215,38 +268,49 @@ def workplace_home(_: str = Depends(require_auth)):
 
 @app.get("/api/status")
 def api_status(_: str = Depends(require_auth)):
-    # The Workplace process may have started before provider.env was created or updated.
+    # Refresh provider credentials on every poll so newly-created/updated provider.env
+    # files work without requiring a process restart.
     brain.load_local_env()
     tasks = tasks_snapshot()
     counts = {}
     for task in tasks:
         key = str(task.get("status", "unknown"))
         counts[key] = counts.get(key, 0) + 1
+
     os.environ["AION_ALLOW_PAID"] = "true" if paid_ai_enabled() else "false"
     providers = brain.provider_status()
+    gemini = providers.get("gemini", {})
+    active_scope = read_json(ROOT / "data" / "active_task_scope.json", {})
+    queue = dispatcher_queue_snapshot(tasks, active_scope)
     local_enabled = local_worker_enabled()
-    worker_excluded = {"5", "34"}
-    eligible_pending = [
-        task for task in tasks
-        if task.get("status") == "pending"
-        and str(task.get("id", "")) not in worker_excluded
-    ]
-    deferred_pending = [task for task in tasks if task.get("status") == "pending" and task not in eligible_pending]
+
     return {
         "agent": "AION",
         "workplace": "online",
+        "ui_mode": "2d_pixel_floor",
+        "build_id": WORKPLACE_BUILD_ID,
         "time": now(),
         "task_counts": counts,
         "task_total": len(tasks),
-        "task_execution_owner": ("AION local worker (enabled; manually started from Workplace)" if local_enabled else "GitHub Actions on main"),
+        "task_execution_owner": (
+            "AION local worker (enabled; started from Workplace)"
+            if local_enabled else "GitHub Actions on main"
+        ),
         "local_worker_enabled": local_enabled,
-        "worker_queue": {
-            "eligible_pending": len(eligible_pending),
-            "deferred_pending": len(deferred_pending),
-            "deferred_reasons": {"weekly_music": sum(1 for t in deferred_pending if t.get("department") == "weekly_music"), "reserved_tasks_5_34": sum(1 for t in deferred_pending if str(t.get("id", "")) in worker_excluded)},
-        },
+        "worker_queue": queue,
         "providers": providers,
-        "agent_activity": agent_activity_snapshot(tasks),
+        "gemini_ready": bool(gemini.get("configured")),
+        "gemini_health_stale": bool(gemini.get("health_stale", True)),
+        "agent_activity": agent_activity_snapshot(tasks, active_scope),
+        "active_task_scope": {
+            "mode": active_scope.get("mode", "unrestricted") if isinstance(active_scope, dict) else "unrestricted",
+            "active_departments": active_scope.get("active_departments", []) if isinstance(active_scope, dict) else [],
+            "allowed_task_ids": active_scope.get("allowed_task_ids", []) if isinstance(active_scope, dict) else [],
+        },
+        "process_model": {
+            "uvicorn_workers": 1,
+            "dispatcher": "single Workplace process with a cross-process SQLite claim",
+        },
         "free_only_mode": not paid_ai_enabled(),
         "worker": worker_snapshot(),
     }
@@ -346,16 +410,11 @@ def start_worker(_: str = Depends(require_auth)):
         )
     tasks = tasks_snapshot()
     active_scope = read_json(ROOT / "data" / "active_task_scope.json", {})
-    eligible = [
-        task for task in tasks
-        if task_is_dispatchable(task)
-        and str(task.get("id", "")) not in {"5", "34"}
-        and task_in_active_scope(task, active_scope)
-    ]
-    if not eligible:
+    queue = dispatcher_queue_snapshot(tasks, active_scope)
+    if not queue["eligible_tasks"]:
         raise HTTPException(
             409,
-            "No eligible pending or retry-due failed tasks under the active owner task scope. Only explicitly allowed task IDs may dispatch during strict focus mode.",
+            "No dispatchable tasks under the active owner scope. Check retry timing, reserved task IDs, and the active task allow-list.",
         )
     # General queue mode deliberately has no targeted task filter.
     claimed, _ = claim_worker(os.getpid(), now())
@@ -368,6 +427,7 @@ def start_worker(_: str = Depends(require_auth)):
             name="aion-local-worker",
             daemon=True,
         )
+        WORKER_THREAD = thread
         thread.start()
     except Exception as error:
         finish_worker(os.getpid(), "error", now(), error=f"{type(error).__name__}: {str(error)[:700]}")
@@ -588,18 +648,18 @@ def api_pixel_studio(_: str = Depends(require_auth)):
     production_root = (ROOT / "production").resolve()
     allowed_suffixes = {".png", ".gif", ".webp", ".jpg", ".jpeg", ".mp4", ".webm", ".json", ".aseprite"}
     assets = []
-    scan_roots = ["production/**/(roblox|pixel|children_animation)"]
-    if production_root.is_dir():
-        for path in sorted(production_root.rglob("*")):
+    scan_roots = ["production/roblox_story_game"]
+    # The active Workplace project is Roblox Story Game. Do not repeatedly walk
+    # every historical production department on each browser poll.
+    scan_root = production_root / "roblox_story_game"
+    if scan_root.is_dir():
+        for path in scan_root.rglob("*"):
             if path.is_symlink() or not path.is_file() or path.suffix.lower() not in allowed_suffixes:
                 continue
             resolved_path = path.resolve()
             if not resolved_path.is_relative_to(production_root):
                 continue
             rel = resolved_path.relative_to(ROOT).as_posix()
-            lowered = rel.lower()
-            if not any(token in lowered for token in ("roblox", "pixel", "children_animation")):
-                continue
             try:
                 size = path.stat().st_size
             except OSError:
@@ -674,7 +734,8 @@ def api_departments(_: str = Depends(require_auth)):
 @app.get("/api/agents")
 def api_agents(_: str = Depends(require_auth)):
     tasks = tasks_snapshot()
-    activity = agent_activity_snapshot(tasks)
+    active_scope = read_json(ROOT / "data" / "active_task_scope.json", {})
+    activity = agent_activity_snapshot(tasks, active_scope)
     catalog = {}
     for department_id, department in DEPARTMENTS.items():
         for agent_id, agent_name in department.get("bots", {}).items():
