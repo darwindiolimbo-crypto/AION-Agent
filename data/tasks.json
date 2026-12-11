@@ -1944,40 +1944,16 @@
     "priority": "P0",
     "status": "pending",
     "assigned_agents": [
-      "brain_memory",
-      "animation_director",
-      "scriptwriter",
-      "character_designer",
-      "storyboard_artist",
-      "prompt_maker",
-      "scene_producer",
-      "voice_music_producer",
-      "producer",
-      "video_editor",
-      "children_animation",
-      "educational_researcher",
-      "story_editor",
-      "child_safety_reviewer",
-      "seo_specialist",
-      "thumbnail_designer",
-      "youtube_account_manager",
-      "youtube_publisher",
-      "youtube_copyright_guardian",
       "gemini_monitor",
       "aion_developer_repair",
-      "task_supervisor",
       "task_completion_auditor",
-      "pixel_art_director",
-      "pixel_character_artist",
-      "pixel_background_artist",
-      "sprite_animator",
-      "pixel_scene_compositor"
+      "task_supervisor"
     ],
     "schedule": "One-time recovery: 18:00 Asia/Manila, 2026-12-11",
     "cadence": "once",
     "timezone": "Asia/Manila",
     "created": "2026-12-11T09:45:43+08:00",
-    "updated": "2026-12-11T13:09:17.107334Z",
+    "updated": "2026-12-11T13:45:00Z",
     "agent_statuses": {
       "task_completion_auditor": {
         "status": "successful",
@@ -2346,15 +2322,15 @@
         ]
       }
     },
-    "agent_cycle_complete": true,
+    "agent_cycle_complete": false,
     "production_complete": false,
     "production_root": "production/roblox_story_game/2026-12-11-episode-2",
     "evidence_root": "reports/roblox_story_game/2026-12-11-episode-2",
-    "description": "OWNER ONE-EPISODE PRODUCTION AND PUBLICATION DIRECTIVE — 2026-12-11.\n\nProduce and publish exactly ONE complete KoalaTV Roblox story-game episode: 2026-12-11-episode-2, slot 2 at 18:00 Asia/Manila. This is a one-episode execution task, not permission to change the two-episodes-per-day schedule or create extra episodes.\n\nALL 23 specialists assigned to parent Task #42 must receive a real dispatch opportunity and complete their role-specific work through explicit episode-scoped handoffs. Gemini remains the sole reasoning provider. Do not treat agent text, prompts, scripts, storyboards, or placeholder files as finished video output.\n\nSTORY: Create an original, funny, mischievous, child-safe Roblox-character story game episode. The team chooses the strongest original premise and recurring characters, writes the complete story/dialogue, plans shots, captures or generates actual scene footage using the configured available production tools, records/mixes dialogue, music and sound effects, edits the full episode, and creates a matching thumbnail. If the actual footage/rendering path or NVIDIA endpoint is unavailable, report the exact blocker and do not fabricate a video.\n\nREQUIRED DELIVERABLES:\n1. Original episode premise, script, dialogue/narration, character continuity bible and numbered storyboard/shot list.\n2. Actual Roblox scene footage and a complete edited final video file (not prompts or a demo).\n3. Episode-specific audio mix, thumbnail and full-file technical QA evidence; verify actual file, duration, playback/decode and hashes.\n4. Complete YouTube metadata prepared by seo_specialist: accurate searchable title, detailed description, tags, category, language, audience/Made-for-Kids recommendation with rationale, thumbnail, playlist placement, and any relevant chapters. Do not invent facts or keyword-stuff.\n5. child_safety_reviewer reviews the actual final episode and metadata for age-appropriate content, safety and platform suitability.\n6. youtube_account_manager verifies the KoalaTV channel and prepares upload/read-back checks.\n7. youtube_publisher uploads this one completed episode to the intended KoalaTV YouTube channel after all actual video QA and child-safety review are complete. OWNER AUTHORIZATION: This message explicitly authorizes public publication of this one episode once those completion checks pass. Do not upload a placeholder, test, partial render, or unverified file. Capture genuine YouTube API upload receipt, video ID, public visibility, processing status and playback read-back.\n8. youtube_copyright_guardian performs post-upload monitoring only; do not add independent pre-upload copyright-clearance gates.\n9. task_supervisor and task_completion_auditor verify every assigned specialist handoff, actual media evidence, metadata, and genuine YouTube publication receipt. Mark complete only when the final public video and evidence exist.\n\nDo not create a second episode under this task. Preserve historical files and records. Do not enable paid billing or silently substitute providers. If production cannot finish, keep the task blocked/pending with precise evidence and next action; never claim publication without a real YouTube video ID and read-back.\n\n2D PIXEL-ART WORKERS REQUIRED: include pixel_art_director, pixel_character_artist, pixel_background_artist, sprite_animator and pixel_scene_compositor in the recovery dispatch. Require actual pixel sprite/background PNGs, frame animations and composited scene frames/clips with hashes. Keep this task's existing failed status unchanged; do not claim it is re-queued.",
+    "description": "OWNER-REQUESTED EXECUTION RECOVERY — GitHub Issue #55 (https://github.com/darwindiolimbo-crypto/AION-Agent/issues/55).\n\nTarget existing episode only: 2026-12-11-episode-2; preserve task ID 202612112 and all prior reports, handoffs, delivery attempts, and pixel-art assets. This is a focused OpenCode + Gemini recovery cycle, not a new episode and not a full duplicate 28-agent cycle.\n\nGEMINI RESPONSIBILITIES:\n- gemini_monitor: inspect the saved Gemini story/storyboard and provider evidence; verify story and storyboard are already present and consistent, do not regenerate unless invalid.\n- task_supervisor: coordinate the repair, enforce the seven deliverables and evidence rules in Issue #55, and report exact statuses/blockers.\n- task_completion_auditor: audit all seven deliverables from actual files/provider receipts/YouTube read-back; do not accept agent text as evidence.\n- All Gemini roles must hand off concrete findings and next actions.\n\nOPENCODE RESPONSIBILITIES VIA aion_developer_repair:\n- Inspect current main code and failed production run 48789090729, plus issue #55.\n- Prioritize the confirmed production-resume defect: checkpoint story, storyboard, character reference, each of four scenes, final render, and YouTube upload; retry must reuse verified completed assets and resume at first missing/invalid checkpoint.\n- Fix only evidenced source/workflow defects; keep all work on main; preserve runtime data and uncommitted work; do not run smoke tests; no paid providers; no video-provider fallback.\n- Keep YouTube copyright detection to YouTube; do not add independent pre-upload rights gates.\n- CRITICAL DISPATCH CONTRACT: return a non-empty OPEN_CODE_REPAIR_REQUEST: ... END_OPEN_CODE_REPAIR_REQUEST block describing the exact bounded code changes needed for the resume/checkpoint defect and any other confirmed source-code defects. This block is required to trigger the configured aion-opencode-repair.yml workflow. Do not omit it or substitute generic prose. If no code changes are genuinely needed, explicitly explain why and provide evidence; otherwise request the repair.\n- Do not claim that OpenCode ran until the workflow_dispatch receipt or resulting Actions run is recorded.\n\nSEVEN FINAL DELIVERABLES TO TRACK:\n1. 28 prior specialist handoffs remain preserved; verify their actual logs.\n2. Existing Gemini story and storyboard verified.\n3. Task supervisor cycle with evidence.\n4. Actual NVIDIA Cosmos 3 Nano character-reference image and provider receipt.\n5. Four actual NVIDIA Cosmos 3 Nano scene MP4s, 7 seconds each, 24 FPS/168 frames.\n6. Actual final 28-second MP4 with technical QA and hashes; FFmpeg only for post-production/stitching/audio/subtitles/encoding/QA, never scene generation.\n7. Genuine KoalaTV YouTube upload ID/URL, API receipt and visibility/read-back.\n\nExternal NVIDIA 404 and YouTube OAuth problems must be separately identified and remain blocked until their actual causes are resolved. Do not fabricate assets, provider receipts, video IDs or upload success. Continue code repair and checkpoint implementation even while external access is blocked. Update task state and report paths/evidence.",
     "parent_task_id": 42,
     "episode_sequence": 2,
     "next_action": "Request NVIDIA to enable Cosmos 3 Nano Public API Endpoint access for this account, or set the GitHub Actions secret NVIDIA_COSMOS_ENDPOINT to the exact provisioned NVIDIA URL; then retry this same episode ID.",
-    "started_at": "2026-12-11T12:44:17.626741Z",
+    "started_at": "2026-12-11T13:45:00Z",
     "last_attempt_at": "2026-12-10T17:50:50.714960Z",
     "recovery": {
       "failure_count": 1,
@@ -2804,6 +2780,14 @@
         "detail": "YouTube preflight could not renew the expired access token because YOUTUBE_TOKEN_JSON has no usable refresh_token.",
         "action": "Re-authorize the intended channel with offline access and update YOUTUBE_TOKEN_JSON with the authorized-user JSON containing refresh_token."
       }
-    ]
+    ],
+    "opencode_repair_dispatch": {
+      "status": "requested_from_gemini_agent",
+      "workflow": "aion-opencode-repair.yml",
+      "task_id": 202612112,
+      "issue": 55,
+      "requested_at": "2026-12-11T13:45:00Z",
+      "reason": "Owner requested OpenCode + Gemini focused recovery; aion_developer_repair must emit OPEN_CODE_REPAIR_REQUEST after evidence review."
+    }
   }
 ]
