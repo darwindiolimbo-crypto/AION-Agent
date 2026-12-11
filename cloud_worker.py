@@ -1355,6 +1355,62 @@ def process_independent_task_team(task, description, growth_team_context=""):
         name for name in specialist_agents
         if statuses.get(name, {}).get("status") not in {"responded", "successful", "passed"}
     ]
+
+    # Generate the actual base sprite sheets/background before dispatching the
+    # animator and compositor. Their previous handoff asked them to consume files
+    # that this worker only created AFTER they had already failed (circular order).
+    pixel_workers = {
+        "pixel_art_director", "pixel_character_artist",
+        "pixel_background_artist", "sprite_animator",
+        "pixel_scene_compositor",
+    }
+    pixel_context = "No pixel-art worker pipeline is assigned to this task."
+    if pixel_workers.intersection(assigned):
+        pixel_receipt = task.get("pixel_art_pipeline") or {}
+        pixel_manifest_path = ROOT / str(pixel_receipt.get("manifest_path") or "")
+        pixel_manifest_valid = False
+        if pixel_receipt.get("status") == "generated" and pixel_manifest_path.is_file():
+            try:
+                existing_manifest_bytes = pixel_manifest_path.read_bytes()
+                pixel_manifest_valid = hashlib.sha256(existing_manifest_bytes).hexdigest() == pixel_receipt.get("manifest_sha256")
+            except OSError:
+                pixel_manifest_valid = False
+        if not pixel_manifest_valid:
+            try:
+                from scripts.pixel_art_pipeline import build_pixel_episode_assets
+                pixel_receipt = build_pixel_episode_assets(task)
+                task["pixel_art_pipeline"] = pixel_receipt
+                persist_agent_activity(task)
+            except Exception as pixel_error:
+                pixel_receipt = {
+                    "status": "failed",
+                    "error": f"{type(pixel_error).__name__}: {str(pixel_error)[:700]}",
+                    "failed_at": iso_utc(utc_now()),
+                }
+                task["pixel_art_pipeline"] = pixel_receipt
+                persist_agent_activity(task)
+        if pixel_receipt.get("status") == "generated":
+            try:
+                pixel_manifest = json.loads(pixel_manifest_path.read_text(encoding="utf-8"))
+            except (OSError, ValueError) as manifest_error:
+                raise RuntimeError(
+                    "Pixel-art generator reported success but its manifest cannot be read: "
+                    + f"{type(manifest_error).__name__}: {manifest_error}"
+                ) from manifest_error
+            pixel_context = (
+                "VERIFIED PIXEL BASE-ASSET HANDOFF — these files already exist before your work. "
+                "Use these exact assets; do not claim they are missing.\n"
+                + json.dumps({
+                    "receipt": pixel_receipt,
+                    "manifest": pixel_manifest,
+                }, ensure_ascii=False)[:14000]
+            )
+        else:
+            pixel_context = (
+                "PIXEL BASE-ASSET GENERATION FAILED; do not pretend to animate or composite. "
+                + json.dumps(pixel_receipt, ensure_ascii=False)[:3000]
+            )
+
     specialist_prompts = {}
     from modules.skills.engine import render_skill_context, select_skills
     from modules.communication.store import message_context
@@ -1377,6 +1433,7 @@ def process_independent_task_team(task, description, growth_team_context=""):
             + "TASK ID: " + str(task.get("id")) + "\n"
             + "DEPARTMENT: " + str(task.get("department", "unspecified")) + "\n"
             + "SPECIALIST: " + agent_id + "\n\n"
+            + (pixel_context + "\n\n" if agent_id in pixel_workers or agent_id in {"animation_director", "scene_producer", "producer", "video_editor"} else "")
             + AION_GEMINI_AGENT_REQUEST_PROTOCOL + "\n\n"
             + "SPECIALIST INSTRUCTIONS:\n" + BOT_INSTRUCTIONS.get(agent_id, "Perform only the assigned role described in the task brief; state any capability gap.") + "\n\n"
             + "GEMINI SUPPORT DUTY: Identify what this specialist needs from Gemini, answer using verified context and reasoning, label unavailable external resources, and provide concrete next actions. The specialist must evaluate and act on that support.\n\n"
@@ -1529,7 +1586,10 @@ def process_independent_task_team(task, description, growth_team_context=""):
         "pixel_background_artist", "sprite_animator",
         "pixel_scene_compositor",
     }
-    if pixel_workers.intersection(task.get("assigned_agents", [])):
+    if (
+        pixel_workers.intersection(task.get("assigned_agents", []))
+        and (task.get("pixel_art_pipeline") or {}).get("status") != "generated"
+    ):
         try:
             from scripts.pixel_art_pipeline import build_pixel_episode_assets
             pipeline_receipt = build_pixel_episode_assets(task)
