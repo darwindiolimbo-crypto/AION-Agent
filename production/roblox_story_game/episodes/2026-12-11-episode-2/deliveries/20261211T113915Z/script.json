@@ -1,0 +1,154 @@
+{
+  "title": "The Great Obstacle Slip-Up",
+  "logline": "Bobby tries to set a speed record at the obstacle course, but Koko's slippery banana peel turns the race upside down into a victory celebration.",
+  "youtube_description": "Join Bobby and Koko in this fun 80-second Roblox-inspired 2D pixel adventure on KoalaTV! Bobby races through the obstacle course, but a surprise banana peel leads to hilarious nonviolent slapstick and a joyful finish. Made for kids!\n\n#KoalaTV #BobbyAndKoko #PixelAnimation #KidsAnimation",
+  "youtube_tags": [
+    "KoalaTV",
+    "Bobby and Koko",
+    "pixel animation",
+    "kids animation",
+    "obstacle course",
+    "funny cartoon",
+    "family friendly"
+  ],
+  "thumbnail_brief": "Pixel art of Bobby slipping on a banana peel at an obstacle course while Koko laughs holding a flag in a bright colorful style.",
+  "made_for_kids": true,
+  "scenes": [
+    {
+      "scene_number": 1,
+      "location": "obstacle_course",
+      "action_type": "walk",
+      "prop": "flag",
+      "visual_action": "Bobby marches proudly to the starting line holding a checkered flag while Koko watches from the sidelines.",
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "line": "I will win this gold medal today!"
+        },
+        {
+          "speaker": "Koko",
+          "line": "Watch out for my silly traps!"
+        }
+      ]
+    },
+    {
+      "scene_number": 2,
+      "location": "obstacle_course",
+      "action_type": "run",
+      "prop": "shoes",
+      "visual_action": "Bobby sprints fast past colorful pixel blocks wearing his squeaky running shoes.",
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "line": "Fast shoes go zoom all the way!"
+        },
+        {
+          "speaker": "Koko",
+          "line": "You are super speedy today!"
+        }
+      ]
+    },
+    {
+      "scene_number": 3,
+      "location": "obstacle_course",
+      "action_type": "slip",
+      "prop": "banana",
+      "visual_action": "Bobby steps right onto a bright yellow banana peel and spins wobbily in the air.",
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "line": "Whoa! My feet are floating!"
+        },
+        {
+          "speaker": "Koko",
+          "line": "Oopsie daisy on the peel!"
+        }
+      ]
+    },
+    {
+      "scene_number": 4,
+      "location": "obstacle_course",
+      "action_type": "jump",
+      "prop": "hat",
+      "visual_action": "Bobby tumbles forward in a clumsy somersault, his pixel hat flying off into the air.",
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "line": "My favorite hat is flying!"
+        },
+        {
+          "speaker": "Koko",
+          "line": "Catch it before it lands!"
+        }
+      ]
+    },
+    {
+      "scene_number": 5,
+      "location": "obstacle_course",
+      "action_type": "hide",
+      "prop": "umbrella",
+      "visual_action": "Bobby bounces off a trampoline and hides underneath a giant polka-dot umbrella in a funny pose.",
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "line": "Nobody can see me right here."
+        },
+        {
+          "speaker": "Koko",
+          "line": "I see your big red boots!"
+        }
+      ]
+    },
+    {
+      "scene_number": 6,
+      "location": "obstacle_course",
+      "action_type": "chase",
+      "prop": "paper_plane",
+      "visual_action": "Koko tosses a paper airplane across the course while Bobby chases after it in a zig-zag.",
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "line": "Come back here, airplane!"
+        },
+        {
+          "speaker": "Koko",
+          "line": "Keep running, almost there!"
+        }
+      ]
+    },
+    {
+      "scene_number": 7,
+      "location": "obstacle_course",
+      "action_type": "sneak",
+      "prop": "sock_puppet",
+      "visual_action": "Bobby sneaks past the final wall waving a funny sock puppet to distract Koko.",
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "line": "Sneaking past the final wall now."
+        },
+        {
+          "speaker": "Koko",
+          "line": "That sock puppet is funny!"
+        }
+      ]
+    },
+    {
+      "scene_number": 8,
+      "location": "obstacle_course",
+      "action_type": "celebrate",
+      "prop": "bubbles",
+      "visual_action": "Bobby and Koko dance together as colorful pixel bubbles float all around the finish line.",
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "line": "We crossed the finish line!"
+        },
+        {
+          "speaker": "Koko",
+          "line": "Teamwork is the biggest win!"
+        }
+      ]
+    }
+  ]
+}

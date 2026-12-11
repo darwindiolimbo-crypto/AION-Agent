@@ -42,7 +42,7 @@
   "cadence": "once",
   "timezone": "Asia/Manila",
   "created": "2026-12-11T09:45:43+08:00",
-  "updated": "2026-12-11T08:55:48.188546Z",
+  "updated": "2026-12-11T11:39:23.123759Z",
   "agent_statuses": {
     "task_completion_auditor": {
       "status": "successful",
@@ -55,8 +55,8 @@
     },
     "task_supervisor": {
       "status": "responded",
-      "updated_at": "2026-12-11T08:55:44+00:00",
-      "log_path": "reports/agent_runs/task_202612112/20261211T085544643850Z_task_supervisor_responded.md",
+      "updated_at": "2026-12-11T11:39:15+00:00",
+      "log_path": "reports/agent_runs/task_202612112/20261211T113915684740Z_task_supervisor_responded.md",
       "provider": "gemini",
       "model": "gemini-3.5-flash-lite",
       "repair_attempt": 0,
@@ -424,7 +424,7 @@
   "parent_task_id": 42,
   "episode_sequence": 2,
   "next_action": "Repair the exact recorded blocker and retry this same episode ID.",
-  "started_at": "2026-12-11T08:55:36.575485Z",
+  "started_at": "2026-12-11T11:39:05.448298Z",
   "last_attempt_at": "2026-12-10T17:50:50.714960Z",
   "recovery": {
     "failure_count": 1,
@@ -829,9 +829,9 @@
     "status": "generated",
     "task_id": "202612112",
     "episode_id": "2026-12-11-episode-2",
-    "output_dir": "production/roblox_story_game/episodes/2026-12-11-episode-2/pixel_art/20261211T082106Z",
-    "manifest_path": "production/roblox_story_game/episodes/2026-12-11-episode-2/pixel_art/20261211T082106Z/manifest.json",
-    "manifest_sha256": "c09575b0792af9766b4ca8e3df8e041cf58a9ccecdd74dd19bebb52f5576bd45",
+    "output_dir": "production/roblox_story_game/episodes/2026-12-11-episode-2/pixel_art/20261211T113905Z",
+    "manifest_path": "production/roblox_story_game/episodes/2026-12-11-episode-2/pixel_art/20261211T113905Z/manifest.json",
+    "manifest_sha256": "a1372f113a8249a588dfebfa50082c588319fb63698da3f4fab2a526ae2e5cc7",
     "asset_count": 59,
     "frame_count": 48,
     "duration_seconds": 4,
@@ -839,11 +839,11 @@
       640,
       360
     ],
-    "generated_at": "2026-12-11T08:21:09+00:00"
+    "generated_at": "2026-12-11T11:39:09+00:00"
   },
-  "processed_at": "2026-12-11T08:55:44.645311Z",
-  "report": "reports/task_202612112_20261211T085544Z.md",
-  "last_production_attempt": "2026-12-11T08:55:48.187314+00:00",
-  "production_receipt": "production/roblox_story_game/episodes/2026-12-11-episode-2/deliveries/20261211T085544Z/episode_receipt.json",
-  "last_error": "ValueError: Scene 1 has invalid Bobby dialogue."
+  "processed_at": "2026-12-11T11:39:15.686152Z",
+  "report": "reports/task_202612112_20261211T113915Z.md",
+  "last_production_attempt": "2026-12-11T11:39:23.121963+00:00",
+  "production_receipt": "production/roblox_story_game/episodes/2026-12-11-episode-2/deliveries/20261211T113915Z/episode_receipt.json",
+  "last_error": "RuntimeError: NVIDIA character reference generation failed with HTTP 404: 404 page not found\n"
 }
