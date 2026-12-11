@@ -42,11 +42,30 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+def get_nvidia_api_key() -> str:
+    """Extract one NVIDIA API token from the configured secret.
+
+    This tolerates a secret value that accidentally contains a pasted curl
+    command, while ensuring that only the nvapi token is sent as the bearer
+    credential. It never prints or persists the secret value.
+    """
+    raw = os.environ.get("NVIDIA_API_KEY", "").strip()
+    if not raw:
+        fail("NVIDIA_API_KEY is not configured in the job environment.")
+
+    matches = re.findall(r"(?<![A-Za-z0-9_-])nvapi-[A-Za-z0-9_-]{20,}(?![A-Za-z0-9_-])", raw)
+    unique = list(dict.fromkeys(matches))
+    if len(unique) != 1:
+        fail(
+            "NVIDIA_API_KEY must contain exactly one recognizable nvapi- token. "
+            "No request was sent; update the GitHub Actions secret with one NVIDIA API key."
+        )
+    return unique[0]
+
+
 def main() -> None:
     args = parse_args()
-    api_key = os.environ.get("NVIDIA_API_KEY", "").strip()
-    if not api_key:
-        fail("NVIDIA_API_KEY is not configured in the job environment.")
+    api_key = get_nvidia_api_key()
     prompt = args.prompt.strip()
     if not prompt or len(prompt) > MAX_PROMPT:
         fail(f"Prompt must contain 1-{MAX_PROMPT} characters.")
