@@ -104,6 +104,15 @@ jobs:
             python3 scripts/roblox_story_game_scheduler.py
           fi
 
+      - name: Verify YouTube OAuth, channel identity and upload scope
+        id: youtube_preflight
+        if: steps.episode.outputs.task_id != ''
+        env:
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          YOUTUBE_OAUTH_CLIENT_JSON: ${{ secrets.YOUTUBE_OAUTH_CLIENT_JSON }}
+          YOUTUBE_CHANNEL_ID: ${{ secrets.YOUTUBE_CHANNEL_ID }}
+        run: python3 scripts/youtube_preflight.py
+
       - name: Dispatch assigned Roblox episode specialists through Gemini
         id: agent_dispatch
         continue-on-error: true
@@ -121,7 +130,7 @@ jobs:
 
       - name: Produce full episode, review it, and publish to YouTube
         id: production
-        if: always() && steps.dependencies.outcome == 'success' && steps.episode.outputs.task_id != ''
+        if: always() && steps.dependencies.outcome == 'success' && steps.episode.outputs.task_id != '' && steps.youtube_preflight.outcome == 'success'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
