@@ -26,20 +26,20 @@
     ],
     "audience_safety": "Keep language, stunts, conflict, visuals and metadata age-appropriate; no dangerous real-world imitation, harassment, exploitation or deceptive links.",
     "deliverable": "Complete edited episode video with real footage/rendered scenes, clean audio, thumbnail, metadata and evidence. Text-only outputs never count as completed episodes.",
-    "visual_style": "2D pixel-art game animation with consistent original characters, layered environments, readable silhouettes and frame-based sprite motion."
+    "visual_style": "High-quality 3D Roblox-inspired game cinematics with consistent original blocky avatars, expressive facial animation, dynamic camera movement, detailed environments and polished lighting."
   },
   "episode_pipeline": [
     "memory and continuity review",
-    "Gemini story ideation and script",
-    "pixel-art visual bible and shot breakdown",
-    "original pixel character sprites and sprite sheets",
-    "layered pixel-art backgrounds, tiles and props",
-    "frame-based sprite animation",
-    "pixel scene compositing and timed scene rendering",
-    "voice, original music and SFX",
-    "full episode edit and MP4 export",
-    "technical QA on exact final MP4",
-    "story and child-safety review",
+    "Gemini story ideation and timed dialogue script",
+    "NVIDIA Cosmos 3 Nano character-reference image generation",
+    "NVIDIA Cosmos 3 Nano image-to-video generation for every story scene",
+    "verify each original NVIDIA MP4 clip and native 720p resolution",
+    "voice generation and timed dialogue",
+    "original music and sound effects",
+    "edit NVIDIA-generated clips with synchronized audio and subtitles",
+    "full episode MP4 export",
+    "exact-final-MP4 technical and audio QA",
+    "story and child-safety review of actual generated footage",
     "thumbnail and metadata",
     "owner release authorization",
     "YouTube upload and API read-back"
@@ -56,11 +56,11 @@
     "thumbnail and metadata hashes",
     "owner authorization",
     "YouTube upload receipt and visibility read-back",
-    "pixel-art visual bible and palette",
-    "character sprite sheets and hashes",
-    "background/prop PNGs and hashes",
-    "animation frame manifests",
-    "rendered scene frame/clip manifests and hashes"
+    "NVIDIA Cosmos model and generation mode",
+    "NVIDIA character reference image and SHA-256",
+    "all eight original NVIDIA-generated scene MP4 clips and SHA-256 hashes",
+    "per-scene native resolution, duration and codec probe reports",
+    "NVIDIA generation request/response metadata with credentials excluded"
   ],
   "production_policy": {
     "gemini_only": true,
@@ -68,16 +68,17 @@
     "provider_fallback": false,
     "no_test_or_demo_media": true,
     "no_placeholder_video": true,
-    "preserve_historical_music_records": true
+    "preserve_historical_music_records": true,
+    "video_generator": "nvidia_cosmos3_nano",
+    "no_procedural_video_fallback": true,
+    "ffmpeg_role": "editing, audio muxing, subtitles and technical encoding only; never generate scenes"
   },
   "open_implementation_items": [
-    "Expand the generated four-second opening scene into a complete storyboard-driven episode with multiple distinct scenes, actions and continuity.",
-    "Implement and connect a Roblox-specific FFmpeg editor that assembles real scene clips with verified voice, music and SFX into a full-length MP4.",
-    "Add exact-final-MP4 FFprobe and full-decode QA, audio QA, thumbnail generation and metadata evidence before release review.",
-    "Verify an authorized free media-generation backend before enabling external AI video generation; do not assume paid Veo, NVIDIA or WeVideo access."
+    "Run the NVIDIA Cosmos scene-generation workflow and inspect the actual generated character consistency, motion and footage quality.",
+    "Resolve any YouTube OAuth invalid_grant before public upload; do not claim publication without API read-back."
   ],
   "pixel_art_pipeline": {
-    "enabled": true,
+    "enabled": false,
     "worker_sequence": [
       "pixel_art_director",
       "pixel_character_artist",
@@ -113,6 +114,7 @@
       "no_prompt_only_deliverables": true,
       "no_static_slideshow_substitution": true
     },
-    "scene_render_contract": "Composite actual animated sprite frames over actual pixel-art backgrounds into timed scene frames or lossless clips; pass rendered scenes to the existing video editor for audio synchronization and MP4 export."
+    "scene_render_contract": "Disabled for new episodes. NVIDIA Cosmos 3 Nano supplies the actual moving scene footage.",
+    "disabled_reason": "Replaced by NVIDIA Cosmos 3 Nano 3D video generation at the repository owner's direction."
   }
 }
