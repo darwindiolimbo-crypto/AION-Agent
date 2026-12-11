@@ -25,11 +25,18 @@ def main() -> None:
     raw_cfg = json.loads(secret_path.read_text(encoding="utf-8"))
     installed = raw_cfg.get("installed") or raw_cfg.get("web") or {}
 
-    print("\n=== COPY THESE INTO GITHUB ACTIONS SECRETS ===")
-    print(f"YT_CLIENT_ID={installed.get('client_id', '')}")
-    print(f"YT_CLIENT_SECRET={installed.get('client_secret', '')}")
-    print(f"YT_REFRESH_TOKEN={creds.refresh_token or ''}")
-    print("============================================\n")
+    token_secret = {
+        "access_token": creds.token,
+        "refresh_token": creds.refresh_token,
+        "token_type": creds.token_type or "Bearer",
+        "expiry": creds.expiry.isoformat().replace("+00:00", "Z") if creds.expiry else None,
+    }
+    print("\\n=== UPDATE THESE TWO GITHUB ACTIONS SECRETS ===")
+    print("YOUTUBE_TOKEN_JSON=" + json.dumps(token_secret, separators=(",", ":")))
+    print("YOUTUBE_OAUTH_CLIENT_JSON=" + json.dumps(raw_cfg, separators=(",", ":")))
+    print("Required scopes: " + " ".join(SCOPES))
+    print("Keep both JSON values private; never commit them.")
+    print("==============================================\\n")
 
 
 if __name__ == "__main__":
