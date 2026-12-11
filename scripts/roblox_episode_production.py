@@ -271,9 +271,15 @@ def render_frames(story, output):
     reference_path.write_bytes(image_bytes)
     reference_data = "data:image/jpeg;base64," + base64.b64encode(image_bytes).decode("ascii")
     clips = []
+    scene_receipts = []
     for index, scene in enumerate(story["scenes"], 1):
         positive = str(scene["nvidia_positive_prompt"]).strip()
-        negative = str(scene["nvidia_negative_prompt"]).strip()
+        negative = "\\n".join(
+            value for value in (
+                str(story.get("negative_prompt_global", "")).strip(),
+                str(scene["nvidia_negative_prompt"]).strip(),
+            ) if value
+        )
         if len(positive) > 20000 or len(negative) > 20000:
             raise RuntimeError(f"Gemini scene {index} prompt exceeds NVIDIA's 20,000-character limit.")
         response = nvidia_call({
@@ -306,12 +312,33 @@ def render_frames(story, output):
         if not stream or stream.get("width") != 1280 or stream.get("height") != 720 or not 6.8 <= duration <= 7.25:
             raise RuntimeError(f"NVIDIA scene {index} failed 720p/7-second validation: {probe}")
         clips.append(clip)
-        print(json.dumps({"generator": "NVIDIA Cosmos 3 Nano", "scene": index,
-            "clip": str(clip.relative_to(ROOT)), "duration_seconds": round(duration, 3),
-            "resolution": [stream["width"], stream["height"]], "codec": stream.get("codec_name"),
-            "bytes": len(video_bytes)}), flush=True)
+        scene_receipts.append({
+            "scene_number": index,
+            "model": "nvidia/cosmos3-nano",
+            "mode": "image2video",
+            "endpoint": NVIDIA_ENDPOINT,
+            "num_frames": 168,
+            "fps": 24,
+            "resolution": "720_16_9",
+            "clip_path": str(clip.relative_to(ROOT)),
+            "duration_seconds": round(duration, 3),
+            "resolution_pixels": [stream["width"], stream["height"]],
+            "codec": stream.get("codec_name"),
+            "bytes": len(video_bytes),
+            "sha256": file_digest(clip),
+        })
+        print(json.dumps({"generator": "NVIDIA Cosmos 3 Nano", **scene_receipts[-1]}), flush=True)
     if len(clips) != 4:
         raise RuntimeError("NVIDIA did not generate all four required scenes.")
+    write_json(output / "nvidia_generation_receipt.json", {
+        "provider": "NVIDIA",
+        "model": "nvidia/cosmos3-nano",
+        "endpoint": NVIDIA_ENDPOINT,
+        "reference_image": str(reference_path.relative_to(ROOT)),
+        "reference_image_sha256": hashlib.sha256(image_bytes).hexdigest(),
+        "scene_count": len(scene_receipts),
+        "scenes": scene_receipts,
+    })
     return clips
 
 def make_thumbnail(story, output, clips):
