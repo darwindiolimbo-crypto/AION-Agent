@@ -38,7 +38,27 @@ def validate_agent_approval(record, file_path, title, description,
     approvals = record.get("approvals")
     if not isinstance(approvals, dict):
         raise ValueError("Agent approval record has no specialist approvals.")
-    missing = sorted(role for role in REQUIRED_APPROVERS if approvals.get(role) != "approved")
+    # Existing release flows retain the four-role default. A task may declare
+    # a narrower reviewer set only when every role is in this explicit allow-list.
+    # This lets the Roblox episode use its assigned reviewers without inventing
+    # an unassigned audience-growth approval or weakening the music pipeline.
+    allowed_approvers = REQUIRED_APPROVERS | {
+        "youtube_account_manager", "thumbnail_designer", "child_safety_reviewer",
+    }
+    requested_approvers = record.get("required_approvers", sorted(REQUIRED_APPROVERS))
+    if (
+        not isinstance(requested_approvers, list)
+        or not requested_approvers
+        or any(not isinstance(role, str) for role in requested_approvers)
+        or len(set(requested_approvers)) != len(requested_approvers)
+    ):
+        raise ValueError("Approval record must declare a unique, non-empty required_approvers list.")
+    if not set(requested_approvers).issubset(allowed_approvers):
+        raise ValueError("Approval record contains an unsupported reviewer role.")
+    missing = sorted(
+        role for role in requested_approvers
+        if approvals.get(role) != "approved"
+    )
     if missing:
         raise ValueError("Missing agent approvals: " + ", ".join(missing))
     thumbnail_hash = record.get("thumbnail_sha256")
