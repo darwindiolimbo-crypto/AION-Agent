@@ -216,6 +216,14 @@ Return the required structured repair report. Do not claim tests or runtime veri
     receipt["changed_paths"] = changed
     receipt["run_status"] = "completed_with_source_changes" if changed else "completed_no_source_changes"
     report_path.write_text(json.dumps(receipt, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if scope_mode == "workplace" and not changed:
+        print("OpenCode made no Workplace source changes; refusing to report a successful repair.")
+        print("OpenCode stdout (last 8000 chars):")
+        print(stdout[-8000:])
+        if stderr.strip():
+            print("OpenCode stderr (last 3000 chars):", file=sys.stderr)
+            print(stderr[-3000:], file=sys.stderr)
+        return fail(f"zero Workplace source changes; inspect {report_path.relative_to(ROOT)}")
     print(f"OpenCode repair finished for {scope_mode} scope ({task_id}).")
     print(f"Changed source files: {len(changed)}")
     for path in changed:
