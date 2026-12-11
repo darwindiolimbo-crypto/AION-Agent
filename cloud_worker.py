@@ -1349,7 +1349,7 @@ def process_independent_task_team(task, description, growth_team_context=""):
 
     if not specialist_agents:
         receipt = ask_with_metadata(
-            make_prompt(int(task.get("id", 0)), description, task, growth_team_context),
+            make_prompt(int(task.get("id", 0)), specialist_description, task, growth_team_context),
             provider="gemini", history=[],
         )
         record_agent_event(task, "task_supervisor", "responded", output=receipt["text"],
@@ -1685,7 +1685,7 @@ def process_independent_task_team(task, description, growth_team_context=""):
         statuses.get(name, {}).get("status") in {"responded", "successful", "passed"}
         for name in specialist_agents
     )
-    pixel_required = bool(pixel_workers.intersection(task.get("assigned_agents", [])))
+    pixel_required = bool(pixel_workers.intersection(task.get("assigned_agents", []))) and not nvidia_video_mode
     pixel_pipeline_complete = (
         not pixel_required
         or (task.get("pixel_art_pipeline") or {}).get("status") == "generated"
