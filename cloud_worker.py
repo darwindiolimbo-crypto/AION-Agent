@@ -1432,6 +1432,15 @@ def process_independent_task_team(task, description, growth_team_context=""):
                     + json.dumps(pixel_receipt, ensure_ascii=False)[:3000]
                 )
 
+    specialist_description = description
+    if nvidia_video_mode:
+        specialist_description = re.sub(
+            r"\n*2D PIXEL-ART WORKERS REQUIRED:.*$",
+            "\n\nOWNER OVERRIDE: NVIDIA Cosmos 3 Nano is the only scene-video generator. The five pixel_* roles are text-only 3D visual, character, environment, motion and shot-composition reviewers. Do not create or require PNG sprites, pixel backgrounds, frame sequences or pixel-rendered scenes.",
+            specialist_description,
+            flags=re.IGNORECASE | re.DOTALL,
+        )
+
     specialist_prompts = {}
     from modules.skills.engine import render_skill_context, select_skills
     from modules.communication.store import message_context
@@ -1487,7 +1496,7 @@ def process_independent_task_team(task, description, growth_team_context=""):
             + AION_GEMINI_AGENT_REQUEST_PROTOCOL + "\n\n"
             + "SPECIALIST INSTRUCTIONS:\n" + BOT_INSTRUCTIONS.get(agent_id, "Perform only the assigned role described in the task brief; state any capability gap.") + "\n\n"
             + "GEMINI SUPPORT DUTY: Identify what this specialist needs from Gemini, answer using verified context and reasoning, label unavailable external resources, and provide concrete next actions. The specialist must evaluate and act on that support.\n\n"
-            + "TASK BRIEF (authoritative):\n" + description + "\n\n"
+            + "TASK BRIEF (authoritative, NVIDIA 3D override):\n" + specialist_description + "\n\n"
             + "RETRIEVED MEMORY:\n" + (role_memory or "No matching approved memory found.") + "\n\n"
             + "INTER-AGENT HANDOFFS — REVIEW BEFORE WORK:\n" + handoff + "\n\n"
             + "Review earlier specialists' evidence. State what you accept, correct or dispute, and explain why. "
