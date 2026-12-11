@@ -244,7 +244,7 @@ def request_json(url, headers, payload, retries=2, timeout=120):
                     try:
                         interval = max(5.5, min(float(os.getenv("AION_GEMINI_MIN_REQUEST_INTERVAL_SECONDS", "6.0")), 30.0))
                     except ValueError:
-                        interval = 5.0
+                        interval = 6.0
                     wait = GEMINI_LAST_REQUEST_MONOTONIC + interval - time.monotonic()
                     if wait > 0:
                         time.sleep(wait)
