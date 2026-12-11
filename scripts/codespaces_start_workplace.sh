@@ -86,7 +86,7 @@ PY
 then
   :
 else
-  echo "ERROR: Port 8765 is occupied by an unmanaged process; refusing to stop it."
+  echo "ERROR: Port $PORT is occupied by an unmanaged process; refusing to stop it."
   exit 1
 fi
 
@@ -106,9 +106,10 @@ for attempt in {1..20}; do
   if ! kill -0 "$pid" 2>/dev/null; then
     break
   fi
-  if python - <<'PY' >/dev/null 2>&1
+  if python - "$PORT" <<'PY' >/dev/null 2>&1
 import socket
-s = socket.create_connection(("127.0.0.1", 8765), timeout=1)
+import sys
+s = socket.create_connection(("127.0.0.1", int(sys.argv[1])), timeout=1)
 s.close()
 PY
   then
@@ -125,5 +126,5 @@ if [[ "$ready" != "1" ]]; then
   exit 1
 fi
 
-echo "AION Workplace is listening on port 8765 (private Codespaces forwarding)."
+echo "AION Workplace is listening on port $PORT (private Codespaces forwarding)."
 echo "Use the Ports tab to open AION Workplace. SSH is provided by Codespaces."
