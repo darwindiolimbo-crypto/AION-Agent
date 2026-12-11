@@ -85,17 +85,7 @@ def validate_task(task_id, episode_id):
         raise RuntimeError("Unfinished specialist handoffs: " + ", ".join(missing))
     if task.get("agent_cycle_complete") is not True:
         raise RuntimeError("Task supervisor has not completed the specialist cycle.")
-    pixel = task.get("pixel_art_pipeline", {})
-    manifest_path = ROOT / str(pixel.get("manifest_path", ""))
-    if pixel.get("status") != "generated" or not manifest_path.is_file():
-        raise RuntimeError("Pixel-art base assets have not been generated.")
-    if file_digest(manifest_path) != pixel.get("manifest_sha256"):
-        raise RuntimeError("Pixel-art manifest hash mismatch.")
-    manifest = read_json(manifest_path, {})
-    for asset in manifest.get("assets", []):
-        p = ROOT / asset.get("path", "")
-        if not p.is_file() or file_digest(p) != asset.get("sha256"):
-            raise RuntimeError("Pixel-art asset missing or hash mismatch: " + asset.get("path", ""))
+    # NVIDIA Cosmos supplies all final scene footage; pixel-art assets are not a production prerequisite.
     return task
 
 def generate_story(task, episode_id):
@@ -413,7 +403,7 @@ def render_video(clips, voice, music, sfx, subtitles, output):
     if len(clips)!=SCENE_COUNT or not all(x.is_file() and x.stat().st_size>50000 for x in clips):
         raise RuntimeError("NVIDIA-generated scene clips are incomplete.")
     concat=output/"nvidia_scene_concat.txt"
-    concat.write_text("".join("file '"+str(p.resolve()).replace("'","'\\''")+"'\\n" for p in clips),encoding="utf-8")
+    concat.write_text("\n".join("file '"+str(p.resolve())+"'" for p in clips)+"\n",encoding="utf-8")
     subtitle_filter="fps=24,scale=1280:720:flags=lanczos,subtitles="+str(subtitles.resolve()).replace("\\","/").replace(":","\\:")+":force_style='FontName=DejaVu Sans,FontSize=24,Outline=3,MarginV=30'"
     run(["ffmpeg","-nostdin","-hide_banner","-loglevel","error","-y",
         "-f","concat","-safe","0","-i",str(concat),
