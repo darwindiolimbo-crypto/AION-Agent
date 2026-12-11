@@ -52,11 +52,11 @@ DEPARTMENTS = {
             "youtube_account_manager": "YouTube Account Manager",
             "youtube_publisher": "YouTube Publisher",
             "youtube_copyright_guardian": "YouTube Copyright Guardian",
-            "pixel_art_director": "2D Pixel-Art Animation Director",
-            "pixel_character_artist": "Pixel Character and Sprite Artist",
-            "pixel_background_artist": "Pixel Environment and Background Artist",
-            "sprite_animator": "2D Sprite Animator",
-            "pixel_scene_compositor": "Pixel Scene Compositor and Video Assembler"
+            "pixel_art_director": "3D Roblox Visual Director (Text Review)",
+            "pixel_character_artist": "3D Roblox Character Continuity Reviewer",
+            "pixel_background_artist": "3D Roblox Environment Reviewer",
+            "sprite_animator": "3D Roblox Motion Continuity Reviewer",
+            "pixel_scene_compositor": "3D Roblox Shot Composition Reviewer"
         }
     },
     "youtube": {
