@@ -274,7 +274,7 @@ def render_frames(story, output):
     scene_receipts = []
     for index, scene in enumerate(story["scenes"], 1):
         positive = str(scene["nvidia_positive_prompt"]).strip()
-        negative = "\\n".join(
+        negative = "\n".join(
             value for value in (
                 str(story.get("negative_prompt_global", "")).strip(),
                 str(scene["nvidia_negative_prompt"]).strip(),
