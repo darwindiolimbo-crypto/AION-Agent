@@ -1,0 +1,154 @@
+{
+  "title": "The Great Blocky Pancake Heist",
+  "logline": "When Bobby's giant pancake goes flying in the town square, Koko's slippery banana peel leads to an epic comedic chase across the pixel blocks!",
+  "youtube_description": "Join Bobby and Koko in this original 80-second pixel-art comedy adventure on KoalaTV! When a stack of pancakes takes flight, our blocky friends embark on a bouncy, funny chase across town. Made for kids with non-stop silly fun! Don't forget to like and subscribe for more block-tastic stories!",
+  "youtube_tags": [
+    "KoalaTV",
+    "Bobby and Koko",
+    "Pixel Animation",
+    "Kids Cartoons",
+    "Funny Animation",
+    "Blocky Adventure",
+    "Slapstick Comedy"
+  ],
+  "thumbnail_brief": "Pixel-art style thumbnail showing Bobby running with a flying pancake on his head while Koko slips on a yellow banana peel against a bright town square backdrop.",
+  "made_for_kids": true,
+  "scenes": [
+    {
+      "scene_number": 1,
+      "location": "town_square",
+      "action_type": "walk",
+      "prop": "pancake",
+      "visual_action": "Bobby and Koko stroll into the pixel town square sharing a giant square pancake.",
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "line": "Mmm, this pixel pancake smells so sweet today!"
+        },
+        {
+          "speaker": "Koko",
+          "line": "Save some of the sticky syrup for me, Bobby!"
+        }
+      ]
+    },
+    {
+      "scene_number": 2,
+      "location": "park",
+      "action_type": "run",
+      "prop": "banana",
+      "visual_action": "A sudden gust of wind blows the pancake away, causing Bobby to run after it while Koko drops a banana.",
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "line": "Oh no, my breakfast is running away from me!"
+        },
+        {
+          "speaker": "Koko",
+          "line": "Oopsie, watch out for my yellow banana peel!"
+        }
+      ]
+    },
+    {
+      "scene_number": 3,
+      "location": "schoolyard",
+      "action_type": "slip",
+      "prop": "hat",
+      "visual_action": "Bobby slips hilariously on the banana peel, sending his blue blocky hat spinning into the air.",
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "line": "Whoa! My boots are sliding all over the grass!"
+        },
+        {
+          "speaker": "Koko",
+          "line": "Catch your spinning hat before it flies away!"
+        }
+      ]
+    },
+    {
+      "scene_number": 4,
+      "location": "obstacle_course",
+      "action_type": "jump",
+      "prop": "shoes",
+      "visual_action": "Bobby bounces high over colourful pixel hurdles in his squeaky shoes to keep up with the floating pancake.",
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "line": "Boing! My squeaky shoes make me jump so high!"
+        },
+        {
+          "speaker": "Koko",
+          "line": "You look like a bouncing block of jelly!"
+        }
+      ]
+    },
+    {
+      "scene_number": 5,
+      "location": "forest",
+      "action_type": "sneak",
+      "prop": "umbrella",
+      "visual_action": "The pancake lands under a leafy pixel tree, and Koko tiptoes quietly holding an open umbrella.",
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "line": "Shh, let us sneak up on it very quietly now."
+        },
+        {
+          "speaker": "Koko",
+          "line": "I have my trusty umbrella ready just in case!"
+        }
+      ]
+    },
+    {
+      "scene_number": 6,
+      "location": "rooftop",
+      "action_type": "chase",
+      "prop": "kite",
+      "visual_action": "The pancake hitches a ride on a soaring paper kite, and Bobby chases it across the high pixel rooftops.",
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "line": "It turned into a flying breakfast kite!"
+        },
+        {
+          "speaker": "Koko",
+          "line": "Hurry up, do not let it reach the clouds!"
+        }
+      ]
+    },
+    {
+      "scene_number": 7,
+      "location": "arcade",
+      "action_type": "hide",
+      "prop": "bubbles",
+      "visual_action": "The pancake drops right down into the arcade, where Bobby hides behind a wall of soapy floating bubbles.",
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "line": "Pop these bubbly bubbles so I can peek through!"
+        },
+        {
+          "speaker": "Koko",
+          "line": "I found it resting on the neon arcade machine!"
+        }
+      ]
+    },
+    {
+      "scene_number": 8,
+      "location": "town_square",
+      "action_type": "celebrate",
+      "prop": "flag",
+      "visual_action": "Back where they started, Bobby and Koko happily wave a victory flag and share the rescued pancake.",
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "line": "We caught the pancake! Time to celebrate!"
+        },
+        {
+          "speaker": "Koko",
+          "line": "Hooray for the best pixel snack ever!"
+        }
+      ]
+    }
+  ]
+}

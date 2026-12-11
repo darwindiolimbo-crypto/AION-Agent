@@ -1,0 +1,39 @@
+{
+  "reviews": [
+    {
+      "role": "story_editor",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "review": {
+        "verdict": "approved",
+        "issues": [],
+        "summary": "The story 'The Great Blocky Pancake Heist' is charming, coherent, and maintains excellent continuity across its 8-scene structure. Character consistency between Bobby and Koko is strong, the pacing is lively and appropriate for an 80-second kids' pixel-art comedy, and the narrative arc achieves a satisfying comedic resolution by looping back to the town square."
+      }
+    },
+    {
+      "role": "seo_specialist",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "review": {
+        "verdict": "approved",
+        "issues": [],
+        "summary": "Metadata is completely accurate, family-friendly, non-misleading, and properly reflects the provided thumbnail brief and content description."
+      }
+    },
+    {
+      "role": "child_safety_reviewer",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "review": {
+        "verdict": "approved",
+        "issues": [],
+        "summary": "The content is a wholesome, lighthearted pixel-art cartoon suitable for children. It features harmless slapstick comedy (slipping on a banana peel), a fun chase adventure, and positive resolution with no dangerous stunts, frightening imagery, bullying, or adult themes present."
+      }
+    }
+  ],
+  "approvals": {
+    "story_editor": "approved",
+    "seo_specialist": "approved",
+    "child_safety_reviewer": "approved"
+  }
+}

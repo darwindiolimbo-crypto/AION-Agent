@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "episode_id": "2026-12-11-episode-2",
+  "format": "PNG RGBA",
+  "characters": {
+    "bobby": {
+      "sheet": {
+        "path": "production/roblox_story_game/episodes/2026-12-11-episode-2/pixel_art/20261211T082106Z/bobby_spritesheet.png",
+        "size_bytes": 269,
+        "sha256": "07a7eec66b3ca585c0b7304126424310c52003a5ef3a7b34788b32755ad7f86b"
+      },
+      "frame_size": [
+        16,
+        28
+      ],
+      "columns": 4,
+      "rows": 1,
+      "frames": [
+        {
+          "path": "production/roblox_story_game/episodes/2026-12-11-episode-2/pixel_art/20261211T082106Z/bobby_walk_00.png",
+          "size_bytes": 184,
+          "sha256": "873a17feb29ab0bb5f871e257d7a6ba2ad38411f3378c2ddfcabf58ff24c006a"
+        },
+        {
+          "path": "production/roblox_story_game/episodes/2026-12-11-episode-2/pixel_art/20261211T082106Z/bobby_walk_01.png",
+          "size_bytes": 189,
+          "sha256": "920d8995a879d315e8592f1fd697eaed2473c26b7bb5dc1c4787813de325c789"
+        },
+        {
+          "path": "production/roblox_story_game/episodes/2026-12-11-episode-2/pixel_art/20261211T082106Z/bobby_walk_02.png",
+          "size_bytes": 184,
+          "sha256": "873a17feb29ab0bb5f871e257d7a6ba2ad38411f3378c2ddfcabf58ff24c006a"
+        },
+        {
+          "path": "production/roblox_story_game/episodes/2026-12-11-episode-2/pixel_art/20261211T082106Z/bobby_walk_03.png",
+          "size_bytes": 189,
+          "sha256": "920d8995a879d315e8592f1fd697eaed2473c26b7bb5dc1c4787813de325c789"
+        }
+      ],
+      "pivot": [
+        8,
+        27
+      ]
+    },
+    "koko": {
+      "sheet": {
+        "path": "production/roblox_story_game/episodes/2026-12-11-episode-2/pixel_art/20261211T082106Z/koko_spritesheet.png",
+        "size_bytes": 284,
+        "sha256": "d71f76091a05808fca1b1ee0fd151fadc236b8e84ce0f3bdd0ef50ec42806327"
+      },
+      "frame_size": [
+        16,
+        28
+      ],
+      "columns": 4,
+      "rows": 1,
+      "frames": [
+        {
+          "path": "production/roblox_story_game/episodes/2026-12-11-episode-2/pixel_art/20261211T082106Z/koko_walk_00.png",
+          "size_bytes": 195,
+          "sha256": "a128f66713ee64fa78f02cfb65c76630a888ad36fc999c12a15a4af239d09f25"
+        },
+        {
+          "path": "production/roblox_story_game/episodes/2026-12-11-episode-2/pixel_art/20261211T082106Z/koko_walk_01.png",
+          "size_bytes": 199,
+          "sha256": "960ce3375d68b39157b286eb5260bd3be361c0031d256f188851db130266d3c5"
+        },
+        {
+          "path": "production/roblox_story_game/episodes/2026-12-11-episode-2/pixel_art/20261211T082106Z/koko_walk_02.png",
+          "size_bytes": 195,
+          "sha256": "a128f66713ee64fa78f02cfb65c76630a888ad36fc999c12a15a4af239d09f25"
+        },
+        {
+          "path": "production/roblox_story_game/episodes/2026-12-11-episode-2/pixel_art/20261211T082106Z/koko_walk_03.png",
+          "size_bytes": 199,
+          "sha256": "960ce3375d68b39157b286eb5260bd3be361c0031d256f188851db130266d3c5"
+        }
+      ],
+      "pivot": [
+        8,
+        27
+      ]
+    }
+  }
+}
