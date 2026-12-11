@@ -94,7 +94,7 @@ def _token(force_refresh=False):
     if not refresh_token:
         if token and not force_refresh:
             return token
-        raise RuntimeError("YouTube refresh token missing; re-authorize the channel with offline access.")
+        raise RuntimeError("YOUTUBE_TOKEN_JSON.refresh_token is missing or the access token is expired; re-authorize the intended channel with offline access and update the YOUTUBE_TOKEN_JSON GitHub secret. YOUTUBE_OAUTH_CLIENT_JSON must remain the OAuth client credentials JSON.")
     oauth_path = ROOT / "credentials" / "youtube_oauth.json"
     if not oauth_path.exists():
         raise RuntimeError("YouTube OAuth client JSON missing.")
