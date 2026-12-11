@@ -111,7 +111,6 @@ jobs:
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
           YOUTUBE_OAUTH_CLIENT_JSON: ${{ secrets.YOUTUBE_OAUTH_CLIENT_JSON }}
           YOUTUBE_CHANNEL_ID: ${{ secrets.YOUTUBE_CHANNEL_ID }}
-          AION_YOUTUBE_PREFLIGHT_STATUS: ${{ steps.youtube_preflight.outcome }}
         run: python3 scripts/youtube_preflight.py
 
       - name: Dispatch assigned Roblox episode specialists through Gemini
@@ -142,6 +141,7 @@ jobs:
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
           YOUTUBE_OAUTH_CLIENT_JSON: ${{ secrets.YOUTUBE_OAUTH_CLIENT_JSON }}
           YOUTUBE_CHANNEL_ID: ${{ secrets.YOUTUBE_CHANNEL_ID }}
+          AION_YOUTUBE_PREFLIGHT_STATUS: ${{ steps.youtube_preflight.outcome }}
         run: |
           python3 scripts/roblox_episode_production.py \
             --task-id "${{ steps.episode.outputs.task_id }}" \
