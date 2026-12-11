@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Run one Roblox episode through Gemini, pixel rendering, audio, QA, and YouTube."""
+"""Run one Roblox episode through Gemini, NVIDIA Cosmos video generation, editing, QA, and YouTube."""
 from __future__ import annotations
-import argparse, asyncio, array, hashlib, json, math, os, re, shutil, subprocess, sys, time, wave
+import argparse, asyncio, array, base64, hashlib, json, math, os, re, shutil, subprocess, sys, time, wave, urllib.error, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -12,13 +12,14 @@ from scripts.pixel_art_pipeline import Image as PixelImage, _character, WIDTH, H
 from modules.departments import youtube_ops
 from modules.departments.metadata_workflow import file_digest, metadata_digest
 
-DURATION_PER_SCENE = 10
+DURATION_PER_SCENE = 8
 SCENE_COUNT = 8
 SOURCE_FPS = 12
 OUTPUT_FPS = 24
 WIDTH_OUT, HEIGHT_OUT = 1280, 720
 AUDIO_RATE = 24000
 TOTAL_DURATION = DURATION_PER_SCENE * SCENE_COUNT
+NVIDIA_ENDPOINT = "https://ai.api.nvidia.com/v1/cosmos/nvidia/cosmos3-nano"
 PALETTE_A = ((255,210,156,255),(61,116,210,255),(44,58,99,255),(248,203,75,255))
 PALETTE_B = ((235,184,139,255),(210,77,105,255),(68,53,82,255),(102,220,171,255))
 LOCATIONS = {"town_square","park","schoolyard","beach","arcade","forest","rooftop","obstacle_course"}
@@ -203,68 +204,154 @@ def draw_prop(img, name, x, y):
     else:
         img.rect(x+3,y+9,14,5,(57,63,87,255)); img.rect(x+4,y+4,12,5,(236,184,95,255))
 
+def nvidia_call(payload, label, timeout=2400):
+    key=os.getenv("NVIDIA_API_KEY","").strip()
+    if not key:
+        raise RuntimeError("NVIDIA_API_KEY is missing from GitHub Actions secrets.")
+    body=json.dumps(payload).encode("utf-8")
+    request=urllib.request.Request(NVIDIA_ENDPOINT,data=body,headers={
+        "Authorization":"Bearer "+key,
+        "Content-Type":"application/json",
+        "Accept":"application/json",
+        "User-Agent":"AION-Agent/Roblox-Episode-Producer",
+    },method="POST")
+    try:
+        with urllib.request.urlopen(request,timeout=timeout) as response:
+            raw=response.read()
+    except urllib.error.HTTPError as error:
+        detail=error.read().decode("utf-8","replace")[:1800]
+        raise RuntimeError(f"NVIDIA {label} failed with HTTP {error.code}: {detail}") from error
+    except Exception as error:
+        raise RuntimeError(f"NVIDIA {label} request failed: {type(error).__name__}: {error}") from error
+    try:
+        result=json.loads(raw)
+    except ValueError as error:
+        raise RuntimeError(f"NVIDIA {label} returned invalid JSON.") from error
+    return result
+
 def render_frames(story, output):
-    frames_dir=output/"frames"; frames_dir.mkdir(parents=True,exist_ok=True)
-    bobby=[_character(i,PALETTE_A,"bobby").scaled(2) for i in range(4)]
-    koko=[_character(i,PALETTE_B,"koko").scaled(2) for i in range(4)]
-    paths=[]; frame_no=0
-    for si, scene in enumerate(story["scenes"]):
-        bg=background(scene["location"],si); action=scene["action_type"]
-        for tick in range(DURATION_PER_SCENE*SOURCE_FPS):
-            p=tick/max(1,DURATION_PER_SCENE*SOURCE_FPS-1); beat=math.sin(p*math.pi*4)
-            if action in {"run","chase"}: xa=12+int(p*57); xb=123-int(p*51)
-            elif action=="sneak": xa=20+int(p*18); xb=116-int(p*13)
-            elif action=="hide": xa=23+int(p*7); xb=113
-            elif action=="celebrate": xa=35+int(beat*5); xb=91-int(beat*5)
-            else: xa=22+int(p*37); xb=105-int(p*27)
-            ja=int(abs(beat)*7) if action in {"jump","run","chase","celebrate"} else 0
-            jb=int(abs(math.sin(p*math.pi*4+1.4))*6) if action in {"jump","slip","chase"} else 0
-            ya=55+int(abs(beat)*5) if action=="slip" else 57-ja
-            yb=57-jb
-            frame=PixelImage(WIDTH,HEIGHT); frame.blit(bg,0,0)
-            draw_prop(frame,scene["prop"],68+int(math.sin(p*math.pi*2)*10),49+int(math.cos(p*math.pi*2)*2))
-            frame.blit(bobby[(tick//3)%4],xa,ya); frame.blit(koko[(tick//3+2)%4],xb,yb)
-            if tick%9 in (0,1):
-                frame.rect(max(2,xa-4),84,2,2,(250,244,181,255))
-                frame.rect(min(155,xb+26),82,2,2,(250,244,181,255))
-            path=frames_dir/f"frame_{frame_no:06d}.png"
-            frame.scaled(4).save(path); paths.append(path); frame_no+=1
-    if frame_no != SCENE_COUNT*DURATION_PER_SCENE*SOURCE_FPS: raise RuntimeError("Incomplete frame sequence.")
-    return paths
+    if not os.getenv("NVIDIA_API_KEY","").strip():
+        raise RuntimeError("NVIDIA_API_KEY is required; procedural/FFmpeg video generation is disabled.")
+    scenes_dir=output/"nvidia_scenes"
+    scenes_dir.mkdir(parents=True,exist_ok=True)
+    reference_prompt=(
+        "Create a polished high-end 3D animated character reference image for an original family-friendly "
+        "Roblox-inspired comedy series, widescreen 16:9. Show exactly two full-body, unmistakably different "
+        "blocky toy-like game avatars standing side by side against a simple softly lit studio background. "
+        "BOBBY: short blocky boy avatar, warm tan skin, dark swept hair, bright cobalt-blue hoodie, navy shorts, "
+        "white sneakers, expressive eyebrows and friendly mischievous grin. "
+        "KOKO: short blocky girl avatar, warm peach skin, dark twin-bun hair, coral-pink jacket, teal skirt, "
+        "white sneakers, expressive large eyes and playful smile. Distinct silhouettes, consistent outfit colors, "
+        "appealing professional 3D game cinematics, detailed materials, soft cinematic lighting, crisp focus. "
+        "No words, no lettering, no logos, no watermark, no extra characters."
+    )
+    reference=nvidia_call({
+        "model_mode":"text2image","prompt":reference_prompt,"resolution":"720_16_9",
+        "num_inference_steps":35,"guidance_scale":6,"flow_shift":10
+    },"character reference generation")
+    encoded_image=reference.get("b64_image")
+    if not encoded_image:
+        raise RuntimeError("NVIDIA did not return b64_image for the character reference.")
+    try:
+        image_bytes=base64.b64decode(encoded_image,validate=True)
+    except Exception as error:
+        raise RuntimeError("NVIDIA character reference was not valid base64.") from error
+    reference_path=output/"character_reference.jpg"
+    reference_path.write_bytes(image_bytes)
+    if len(image_bytes)<10000 or not image_bytes.startswith(b"\xff\xd8"):
+        raise RuntimeError("NVIDIA character reference is not a valid JPEG.")
+    reference_data="data:image/jpeg;base64,"+base64.b64encode(image_bytes).decode("ascii")
+    clips=[]
+    for index,scene in enumerate(story["scenes"],1):
+        prompt=(
+            "Create an 8-second polished 3D animated comedy-game cinematic in widescreen 16:9. "
+            "Use the supplied image strictly as the visual identity reference: preserve Bobby and Koko's "
+            "exact faces, hair, body proportions, clothing, colors and toy-like blocky avatar design. "
+            "Show only these two recurring characters. Scene location: "+scene["location"].replace("_"," ")+". "
+            "Action: "+scene["action_type"]+". Prop: "+scene["prop"].replace("_"," ")+". "
+            "Visual story beat: "+str(scene["visual_action"])[:500]+". "
+            "Animate clear full-body movement, expressive facial acting, readable cause-and-effect and "
+            "playful physical comedy. Use dynamic but smooth cinematic camera movement, attractive detailed "
+            "environment, professional lighting, coherent motion and clean composition. "
+            "No dialogue text, captions, subtitles, UI, logos, watermarks, weapons or additional characters. "
+            "Maintain the exact two character designs from the reference."
+        )
+        response=nvidia_call({
+            "model_mode":"image2video","prompt":prompt,"input_reference":reference_data,
+            "resolution":"720_16_9","num_frames":192,"fps":24,
+            "num_inference_steps":35,"guidance_scale":6,"flow_shift":10,
+            "negative_prompt":"pixel art, 2D sprites, static slideshow, text, captions, logos, extra people, character redesign, flicker, distorted faces, malformed limbs, violence"
+        },f"scene {index} video generation")
+        encoded=response.get("b64_video")
+        if not encoded:
+            raise RuntimeError(f"NVIDIA scene {index} returned no b64_video.")
+        try:
+            video_bytes=base64.b64decode(encoded,validate=True)
+        except Exception as error:
+            raise RuntimeError(f"NVIDIA scene {index} returned invalid base64 video.") from error
+        clip=scenes_dir/f"scene_{index:02d}.mp4"
+        clip.write_bytes(video_bytes)
+        if len(video_bytes)<50000 or b"ftyp" not in video_bytes[:32]:
+            raise RuntimeError(f"NVIDIA scene {index} is not a valid MP4 container.")
+        probe=json.loads(run(["ffprobe","-v","error","-show_entries","format=duration,size","-show_entries","stream=codec_type,codec_name,width,height","-of","json",str(clip)],90))
+        stream=next((x for x in probe.get("streams",[]) if x.get("codec_type")=="video"),None)
+        duration=float(probe.get("format",{}).get("duration") or 0)
+        if not stream or stream.get("width")!=1280 or stream.get("height")!=720 or duration<7.5:
+            raise RuntimeError(f"NVIDIA scene {index} failed native 720p/duration validation: {probe}")
+        clips.append(clip)
+        print(json.dumps({"generator":"NVIDIA Cosmos 3 Nano","scene":index,"clip":str(clip.relative_to(ROOT)),
+            "duration_seconds":round(duration,3),"resolution":[stream["width"],stream["height"]],
+            "codec":stream.get("codec_name"),"bytes":len(video_bytes)}),flush=True)
+    if len(clips)!=SCENE_COUNT:
+        raise RuntimeError("NVIDIA did not generate all eight required scenes.")
+    return clips
+
+def pil_image(pixel):
 
 def pil_image(pixel):
     from PIL import Image
     rgba=bytes(component for row in pixel.pixels for component in row)
     return Image.frombytes("RGBA",(pixel.width,pixel.height),rgba)
 
-def make_thumbnail(story, output):
+def make_thumbnail(story, output, clips):
     from PIL import Image, ImageDraw, ImageFont
-    scene=background(story["scenes"][0]["location"],0)
-    scene.blit(_character(1,PALETTE_A,"bobby").scaled(5),16,25)
-    scene.blit(_character(2,PALETTE_B,"koko").scaled(5),100,25)
-    canvas=pil_image(scene).resize((WIDTH_OUT,HEIGHT_OUT),Image.Resampling.NEAREST).convert("RGB")
+    still=output/"thumbnail_source.png"
+    run(["ffmpeg","-nostdin","-hide_banner","-loglevel","error","-y","-ss","3.5","-i",str(clips[0]),"-frames:v","1",str(still)],120)
+    if not still.is_file() or still.stat().st_size<1000:
+        raise RuntimeError("Cannot create thumbnail from NVIDIA-generated footage.")
+    with Image.open(still) as source:
+        canvas=source.convert("RGB").resize((WIDTH_OUT,HEIGHT_OUT),Image.Resampling.LANCZOS)
     draw=ImageDraw.Draw(canvas)
     font_path="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-    font=ImageFont.truetype(font_path,74) if Path(font_path).is_file() else ImageFont.load_default()
-    draw.rounded_rectangle((42,34,1238,190),radius=28,fill=(18,25,45),outline=(255,218,86),width=8)
-    draw.text((75,60),"BOBBY & KOKO",font=font,fill=(255,236,142),stroke_width=4,stroke_fill=(23,28,42))
-    small=ImageFont.truetype(font_path,38) if Path(font_path).is_file() else ImageFont.load_default()
-    draw.text((58,625),story["title"][:50],font=small,fill=(255,255,255),stroke_width=4,stroke_fill=(20,26,42))
-    path=output/"thumbnail.jpg"; canvas.save(path,quality=93,optimize=True)
+    font=ImageFont.truetype(font_path,58) if Path(font_path).is_file() else ImageFont.load_default()
+    draw.rounded_rectangle((34,28,1246,148),radius=24,fill=(18,25,45),outline=(255,218,86),width=7)
+    draw.text((58,53),"BOBBY & KOKO",font=font,fill=(255,236,142),stroke_width=3,stroke_fill=(23,28,42))
+    small=ImageFont.truetype(font_path,34) if Path(font_path).is_file() else ImageFont.load_default()
+    draw.text((48,635),story["title"][:54],font=small,fill=(255,255,255),stroke_width=4,stroke_fill=(20,26,42))
+    path=output/"thumbnail.jpg"; canvas.save(path,quality=94,optimize=True)
     if path.stat().st_size<10000: raise RuntimeError("Thumbnail output is invalid.")
     return path
 
-def make_contact_sheet(frames, output):
+def make_contact_sheet
+
+def make_contact_sheet(clips, output):
     from PIL import Image, ImageDraw
+    if len(clips)!=SCENE_COUNT:
+        raise RuntimeError("Contact sheet requires all NVIDIA-generated scenes.")
     tile_w,tile_h=320,180
     sheet=Image.new("RGB",(tile_w*4,tile_h*2),(20,24,38)); draw=ImageDraw.Draw(sheet)
-    for i in range(SCENE_COUNT):
-        index=i*DURATION_PER_SCENE*SOURCE_FPS + (DURATION_PER_SCENE*SOURCE_FPS)//2
-        with Image.open(frames[index]) as source:
-            tile=source.convert("RGB").resize((tile_w,tile_h),Image.Resampling.NEAREST)
+    for i,clip in enumerate(clips):
+        still=output/f"scene_review_{i+1:02d}.png"
+        run(["ffmpeg","-nostdin","-hide_banner","-loglevel","error","-y","-ss","3.5","-i",str(clip),"-frames:v","1",str(still)],120)
+        if not still.is_file() or still.stat().st_size<1000:
+            raise RuntimeError(f"Could not extract review frame from NVIDIA scene {i+1}.")
+        with Image.open(still) as source:
+            tile=source.convert("RGB").resize((tile_w,tile_h),Image.Resampling.LANCZOS)
         x=(i%4)*tile_w; y=(i//4)*tile_h; sheet.paste(tile,(x,y))
         draw.rectangle((x+5,y+5,x+36,y+31),fill=(19,27,43)); draw.text((x+12,y+8),str(i+1),fill=(255,242,166))
     path=output/"contact_sheet.png"; sheet.save(path,optimize=True); return path
+
+def time_srt(seconds):
 
 def time_srt(seconds):
     ms=int(round(seconds*1000)); h,rem=divmod(ms,3600000); m,rem=divmod(rem,60000); s,millis=divmod(rem,1000)
@@ -292,8 +379,8 @@ def make_voice_track(story, output, clips):
             params=audio.getparams()
             if (params.nchannels,params.sampwidth,params.framerate)!=(2,2,AUDIO_RATE): raise RuntimeError("TTS audio is not normalized.")
             data=audio.readframes(params.nframes); duration=params.nframes/AUDIO_RATE
-        if duration>4.25: raise RuntimeError(f"Dialogue {i+1} exceeds the scene voice slot ({duration:.2f}s).")
-        start=line["scene"]*DURATION_PER_SCENE+(0.7 if i%2==0 else 5.0)
+        if duration>3.65: raise RuntimeError(f"Dialogue {i+1} exceeds the NVIDIA scene voice slot ({duration:.2f}s).")
+        start=line["scene"]*DURATION_PER_SCENE+(0.45 if i%2==0 else 4.0)
         offset=int(start*AUDIO_RATE)*4; end=offset+len(data)
         if end>len(track) or any(track[offset:end]): raise RuntimeError("Dialogue audio timeline overlaps or exceeds the episode.")
         track[offset:end]=data
@@ -328,30 +415,37 @@ def make_soundtracks(output):
         audio.setnchannels(1); audio.setsampwidth(2); audio.setframerate(AUDIO_RATE); audio.writeframes(sfx.tobytes())
     return music_path,sfx_path
 
-def render_video(frames, voice, music, sfx, subtitles, output):
-    expected=SCENE_COUNT*DURATION_PER_SCENE*SOURCE_FPS
-    if len(frames)!=expected or not all(x.is_file() and x.stat().st_size>100 for x in frames):
-        raise RuntimeError("Missing rendered scene frames.")
-    subtitle_filter="fps=24,scale=1280:720:flags=neighbor,subtitles="+str(subtitles.resolve()).replace("\\","/").replace(":","\\:")+":force_style='FontName=DejaVu Sans,FontSize=24,Outline=3,MarginV=30'"
+def render_video(clips, voice, music, sfx, subtitles, output):
+    if len(clips)!=SCENE_COUNT or not all(x.is_file() and x.stat().st_size>50000 for x in clips):
+        raise RuntimeError("NVIDIA-generated scene clips are incomplete.")
+    concat=output/"nvidia_scene_concat.txt"
+    concat.write_text("".join("file '"+str(p.resolve()).replace("'","'\\''")+"'
+" for p in clips),encoding="utf-8")
+    subtitle_filter="fps=24,scale=1280:720:flags=lanczos,subtitles="+str(subtitles.resolve()).replace("\\","/").replace(":","\\:")+":force_style='FontName=DejaVu Sans,FontSize=24,Outline=3,MarginV=30'"
     run(["ffmpeg","-nostdin","-hide_banner","-loglevel","error","-y",
-        "-framerate",str(SOURCE_FPS),"-i",str(frames[0].parent/"frame_%06d.png"),
+        "-f","concat","-safe","0","-i",str(concat),
         "-i",str(voice),"-i",str(music),"-i",str(sfx),
-        "-filter_complex","[1:a]aresample=48000,volume=1.0[v];[2:a]aresample=48000,volume=0.16[m];[3:a]aresample=48000,volume=0.20[s];[v][m][s]amix=inputs=3:duration=longest:dropout_transition=0:normalize=0,alimiter=limit=0.94,atrim=duration=80[a]",
+        "-filter_complex","[1:a]aresample=48000,volume=1.0[v];[2:a]aresample=48000,volume=0.16[m];[3:a]aresample=48000,volume=0.20[s];[v][m][s]amix=inputs=3:duration=longest:dropout_transition=0:normalize=0,alimiter=limit=0.94,atrim=duration=64[a]",
         "-vf",subtitle_filter,"-map","0:v:0","-map","[a]",
-        "-c:v","libx264","-preset","medium","-crf","19","-pix_fmt","yuv420p","-r",str(OUTPUT_FPS),
+        "-c:v","libx264","-preset","medium","-crf","18","-pix_fmt","yuv420p","-r",str(OUTPUT_FPS),
         "-c:a","aac","-b:a","192k","-ar","48000","-movflags","+faststart","-shortest",str(output)],1800)
-    if not output.is_file() or output.stat().st_size<100000: raise RuntimeError("FFmpeg did not create a valid MP4.")
+    if not output.is_file() or output.stat().st_size<1000000: raise RuntimeError("Editor did not create a valid full-quality MP4.")
     probe=json.loads(run(["ffprobe","-v","error","-show_entries","format=format_name,duration,size","-show_entries","stream=codec_type,codec_name,width,height,sample_rate","-of","json",str(output)],90))
     video=next((x for x in probe.get("streams",[]) if x.get("codec_type")=="video"),None)
     audio=next((x for x in probe.get("streams",[]) if x.get("codec_type")=="audio"),None)
     duration=float(probe.get("format",{}).get("duration") or 0)
-    if not video or not audio or video.get("codec_name")!="h264" or video.get("width")!=WIDTH_OUT or video.get("height")!=HEIGHT_OUT or audio.get("codec_name")!="aac" or duration<79:
+    if not video or not audio or video.get("codec_name")!="h264" or video.get("width")!=WIDTH_OUT or video.get("height")!=HEIGHT_OUT or audio.get("codec_name")!="aac" or duration<63:
         raise RuntimeError("Final MP4 failed codec, resolution, audio-stream or duration QA.")
     run(["ffmpeg","-nostdin","-v","error","-i",str(output),"-f","null","-"],1200)
     volume=run(["ffmpeg","-nostdin","-hide_banner","-i",str(output),"-map","0:a:0","-af","volumedetect","-f","null","-"],180)
-    match=re.search(r"mean_volume:\s*(-?\d+(?:\.\d+)?)\s*dB",volume)
+    match=re.search(r"mean_volume:\\s*(-?\\d+(?:\\.\\d+)?)\\s*dB",volume)
     if not match or float(match.group(1))<=-42: raise RuntimeError("Final audio failed audible-level QA.")
-    return {"status":"passed","duration_seconds":round(duration,3),"resolution":[WIDTH_OUT,HEIGHT_OUT],"frame_rate":OUTPUT_FPS,"video_codec":"h264","audio_codec":"aac","audio_mean_volume_db":float(match.group(1)),"file_bytes":output.stat().st_size,"sha256":file_digest(output),"full_decode":"passed","ffprobe":probe}
+    return {"status":"passed","video_generator":"NVIDIA Cosmos 3 Nano","editor":"FFmpeg mux/transcode only; no generated scenes",
+        "duration_seconds":round(duration,3),"resolution":[WIDTH_OUT,HEIGHT_OUT],"frame_rate":OUTPUT_FPS,
+        "video_codec":"h264","audio_codec":"aac","audio_mean_volume_db":float(match.group(1)),
+        "file_bytes":output.stat().st_size,"sha256":file_digest(output),"full_decode":"passed","ffprobe":probe}
+
+def review_text(role,prompt):
 
 def review_text(role,prompt):
     obj,provider=gemini_json(prompt,role)
@@ -414,11 +508,11 @@ def produce(task_id,episode_id):
     write_json(out/"episode_receipt.json",receipt)
     try:
         story,provider=generate_story(task,episode_id); write_json(out/"script.json",story); receipt["script_provider"]=provider
-        frames=render_frames(story,out); thumbnail=make_thumbnail(story,out); contact=make_contact_sheet(frames,out)
+        clips=render_frames(story,out); contact=make_contact_sheet(clips,out); thumbnail=make_thumbnail(story,out,clips)
         lines=[line for scene in story["scenes"] for line in scene["dialogue"]]
         clips=asyncio.run(synthesize_lines(lines,out)); voice,subtitles=make_voice_track(story,out,clips)
         music,sfx=make_soundtracks(out); video=out/"episode_final.mp4"
-        technical=render_video(frames,voice,music,sfx,subtitles,video); write_json(out/"technical_qc.json",technical)
+        technical=render_video(clips,voice,music,sfx,subtitles,video); write_json(out/"technical_qc.json",technical)
         reviews=[
             review_text("story_editor","Review story coherence, originality, continuity, pacing, resolution and character consistency. Return JSON only: {\"verdict\":\"approved|blocked\",\"issues\":[],\"summary\":\"...\"}.\n"+json.dumps(story,ensure_ascii=False)),
             review_text("seo_specialist","Review exact YouTube title/description/tags for accuracy and non-misleading metadata. Return JSON only: {\"verdict\":\"approved|blocked\",\"issues\":[],\"summary\":\"...\"}.\n"+json.dumps({"title":story["title"],"description":story["youtube_description"],"tags":story["youtube_tags"],"thumbnail_brief":story["thumbnail_brief"]},ensure_ascii=False)),
@@ -447,7 +541,8 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__); parser.add_argument("--task-id",type=int,required=True); parser.add_argument("--episode-id",required=True)
     args=parser.parse_args()
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{2,79}",args.episode_id): parser.error("Invalid episode ID.")
-    if not shutil.which("ffmpeg") or not shutil.which("ffprobe"): raise SystemExit("FFmpeg and FFprobe are required.")
+    if not os.getenv("NVIDIA_API_KEY","").strip(): raise SystemExit("NVIDIA_API_KEY is required; refusing procedural video fallback.")
+    if not shutil.which("ffmpeg") or not shutil.which("ffprobe"): raise SystemExit("FFmpeg/FFprobe are required only for editing and technical QA.")
     print(json.dumps(produce(args.task_id,args.episode_id),ensure_ascii=False,indent=2)); return 0
 
 if __name__=="__main__":
