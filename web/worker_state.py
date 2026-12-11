@@ -135,8 +135,7 @@ def get_worker_state(db_path=None):
     """Read state without taking a write lock on every dashboard refresh.
 
     If the owning process died, use a compare-and-update transaction to mark the
-    abandoned lease interrupted. Existing SQLite state is retained and migrated
-    in place by the table's CREATE/INSERT statements above.
+    abandoned lease interrupted. Existing SQLite state and history are preserved.
     """
     connection = _connect(db_path)
     try:
