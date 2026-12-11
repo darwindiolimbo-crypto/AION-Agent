@@ -3,7 +3,8 @@
   "task_id": 202612112,
   "episode_id": "2026-12-11-episode-2",
   "slot": 2,
-  "requested_at": "2026-12-11T16:20:00+08:00",
+  "requested_at": "2026-12-11T08:54:52.249Z",
   "requested_by": "repository_owner",
-  "request": "Produce the complete Episode 2 using the verified pixel assets, Gemini story, full audio/video render, child-safety and metadata review, then publish publicly only after all checks pass."
+  "request": "Produce Episode 2 using NVIDIA Cosmos 3 Nano for the character reference and all eight moving 720p scene clips; use FFmpeg only for editing, audio/subtitle muxing and technical QA, then review and publish only after all checks pass.",
+  "video_generator": "nvidia_cosmos3_nano"
 }
