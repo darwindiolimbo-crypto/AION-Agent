@@ -68,10 +68,19 @@ def main():
             }, indent=2))
             return 2
     except Exception as exc:
+        error_text = str(exc)
+        next_action = "Correct OAuth scopes or YOUTUBE_CHANNEL_ID, then rerun preflight."
+        if "YouTube refresh token missing" in error_text:
+            next_action = (
+                "Update the GitHub Actions secret YOUTUBE_TOKEN_JSON with the authorized-user token JSON "
+                "containing refresh_token. Re-authorize with offline access (access_type=offline and consent). "
+                "Keep YOUTUBE_OAUTH_CLIENT_JSON as the OAuth client credentials JSON; do not put the refresh "
+                "token there. Then rerun this preflight."
+            )
         print(json.dumps({
             "status": "BLOCKED_CHANNEL_AUTH_CHECK",
-            "error": f"{type(exc).__name__}: {str(exc)[:700]}",
-            "next_action": "Correct OAuth scopes/token refresh or YOUTUBE_CHANNEL_ID, then rerun preflight.",
+            "error": f"{type(exc).__name__}: {error_text[:700]}",
+            "next_action": next_action,
         }, indent=2))
         return 2
     print(json.dumps({
