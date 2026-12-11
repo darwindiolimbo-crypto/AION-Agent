@@ -59,24 +59,31 @@ jobs:
           if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch" and (event.get("inputs") or {}):
               values = event.get("inputs") or {}
           else:
-              # Use the push event's own commit file list. Do not inspect a later
-              # checkout of main: concurrent marker pushes can otherwise route this
-              # run using a different marker than the commit that triggered it.
-              changed = []
-              head_commit = event.get("head_commit") or {}
-              changed.extend(head_commit.get("added") or [])
-              changed.extend(head_commit.get("modified") or [])
-              markers = sorted({
-                  p for p in changed
-                  if p.startswith(".github/opencode-dispatch/") and p.endswith(".json")
-              })
-              if len(markers) != 1:
+              # Dispatch commits must name their exact marker in the commit message.
+              # This avoids races between concurrent marker pushes and does not rely
+              # on incomplete push-event changed-file arrays.
+              import subprocess
+              commit_sha = os.environ["GITHUB_SHA"]
+              message = subprocess.check_output(
+                  ["git", "show", "-s", "--format=%B", commit_sha], text=True
+              )
+              marker_lines = [
+                  line.split(":", 1)[1].strip()
+                  for line in message.splitlines()
+                  if line.startswith("AION-DISPATCH-MARKER:")
+              ]
+              if len(marker_lines) != 1:
                   raise SystemExit(
-                      "OpenCode dispatch must change exactly one marker in the triggering commit; "
-                      f"found {len(markers)}: {markers}. Refusing ambiguous routing."
+                      "Push commit must contain exactly one AION-DISPATCH-MARKER: path line; "
+                      f"found {len(marker_lines)}."
                   )
-              marker_path = markers[0]
-              values = json.loads(Path(marker_path).read_text())
+              marker_path = marker_lines[0]
+              if not marker_path.startswith(".github/opencode-dispatch/") or not marker_path.endswith(".json"):
+                  raise SystemExit(f"Invalid OpenCode dispatch marker path: {marker_path}")
+              raw_marker = subprocess.check_output(
+                  ["git", "show", f"{commit_sha}:{marker_path}"], text=True
+              )
+              values = json.loads(raw_marker)
           task_id = str(values.get("task_id", "")).strip()
           scope = str(values.get("scope", "task")).strip().lower()
           if marker_path:
