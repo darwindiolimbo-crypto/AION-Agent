@@ -73,12 +73,28 @@ def validate_task(task_id, episode_id):
     allowed = {int(x) for x in scope.get("allowed_task_ids", [])}
     if task_id not in allowed or "roblox_story_game" not in scope.get("active_departments", []):
         raise RuntimeError("Task is outside active owner scope.")
-    missing = [
-        role for role in task.get("assigned_agents", []) if role != "task_supervisor"
-        and (task.get("agent_statuses", {}).get(role, {}).get("status") not in {"responded","successful","passed"})
-    ]
+    cycle_started_at = str(task.get("started_at") or task.get("updated") or "")
+    try:
+        cycle_start = datetime.fromisoformat(cycle_started_at.replace("Z", "+00:00"))
+    except ValueError:
+        raise RuntimeError("Task execution cycle has no valid started_at timestamp.")
+    missing = []
+    for role in task.get("assigned_agents", []):
+        if role == "task_supervisor":
+            continue
+        record = task.get("agent_statuses", {}).get(role, {})
+        if record.get("status") not in {"responded", "successful", "passed"}:
+            missing.append(role)
+            continue
+        try:
+            handoff_time = datetime.fromisoformat(str(record.get("updated_at", "")).replace("Z", "+00:00"))
+        except ValueError:
+            missing.append(role)
+            continue
+        if handoff_time < cycle_start:
+            missing.append(role + " (stale handoff)")
     if missing:
-        raise RuntimeError("Unfinished specialist handoffs: " + ", ".join(missing))
+        raise RuntimeError("Missing fresh specialist handoffs for this execution cycle: " + ", ".join(missing))
     if task.get("agent_cycle_complete") is not True:
         raise RuntimeError("Task supervisor has not completed the specialist cycle.")
     # NVIDIA Cosmos supplies all final scene footage; pixel-art assets are not a production prerequisite.
