@@ -2,5 +2,5 @@
   "task_id": 202612112,
   "episode_id": "2026-12-11-episode-2",
   "scope": "roblox_story_game",
-  "reason": "Recovery attempt after free Gemini API returned HTTP 429 at its 15 requests/minute limit. Retry only failed/stale specialists; preserve already completed fresh handoffs from the same cycle. Gemini requests are now serialized with a 5-second minimum interval and provider-supplied retry delay."
+  "reason": "Retry the single remaining failed specialist (scene_producer) after updating its role to a text-only NVIDIA 3D staging planner. Preserve the 26 completed fresh handoffs from the same execution cycle. Gemini free-tier pacing is now 6 seconds/request."
 }
