@@ -98,10 +98,11 @@ jobs:
                           f"OpenCode marker routing mismatch: {marker_path} expects task #{expected_task_id}, "
                           f"but payload resolved scope={scope!r}, task_id={task_id!r}."
                       )
-              elif marker_stem.startswith("workplace-") and (scope != "workplace" or task_id != "workplace"):
-                  raise SystemExit(
-                      f"OpenCode marker routing mismatch: {marker_path} must resolve to workplace scope."
-                  )
+              elif marker_stem.startswith("workplace-"):
+                  if scope != "workplace" or task_id != "workplace":
+                      raise SystemExit(
+                          f"OpenCode marker routing mismatch: {marker_path} must resolve to workplace scope."
+                      )
               else:
                   raise SystemExit(f"Unsupported OpenCode marker filename: {marker_path}")
               print(f"Resolved OpenCode marker {marker_path}: scope={scope}, task_id={task_id}")
