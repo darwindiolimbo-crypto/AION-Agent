@@ -1402,13 +1402,13 @@ def process_independent_task_team(task, description, growth_team_context=""):
             character_standard_path = ROOT / "memory" / "ROBLOX_COMEDY_EPISODE_STANDARD.md"
             try:
                 pixel_context += (
-                    "\\n\\nCANONICAL EPISODE SHOT PLAN:\\n"
+                    "\n\nCANONICAL EPISODE SHOT PLAN:\n"
                     + canonical_prompt_path.read_text(encoding="utf-8")[:12000]
-                    + "\\n\\nOWNER CHARACTER/EPISODE STANDARD:\\n"
+                    + "\n\nOWNER CHARACTER/EPISODE STANDARD:\n"
                     + character_standard_path.read_text(encoding="utf-8")[:6000]
                 )
             except OSError as context_error:
-                pixel_context += "\\nCanonical shot context unavailable: " + str(context_error)[:300]
+                pixel_context += "\nCanonical shot context unavailable: " + str(context_error)[:300]
 
         else:
             pixel_receipt = task.get("pixel_art_pipeline") or {}
@@ -1445,7 +1445,7 @@ def process_independent_task_team(task, description, growth_team_context=""):
                     ) from manifest_error
                 pixel_context = (
                     "VERIFIED PIXEL BASE-ASSET HANDOFF — these files already exist before your work. "
-                    "Use these exact assets; do not claim they are missing.\\n"
+                    "Use these exact assets; do not claim they are missing.\n"
                     + json.dumps({"receipt": pixel_receipt, "manifest": pixel_manifest}, ensure_ascii=False)[:14000]
                 )
             else:
@@ -1480,28 +1480,28 @@ def process_independent_task_team(task, description, growth_team_context=""):
             "pixel_art_director": (
                 "3D VISUAL DIRECTION REVIEW: Review Gemini's 3D Roblox visual style, character lock, "
                 "shot-to-shot art direction, lighting, palette, arcade layout and camera language. "
-                "Return text-only corrections; do not create pixel art or request PNGs.\\n\\n"
+                "Return text-only corrections; do not create pixel art or request PNGs.\n\n"
             ),
             "pixel_character_artist": (
                 "3D CHARACTER CONTINUITY REVIEW: Check Bobby and Koko's same blocky 3D silhouettes, "
                 "faces, hair, proportions, cobalt-blue hoodie/navy shorts/white sneakers and coral-pink "
                 "jacket/teal skirt/white sneakers across all four shots. Return text-only reference and "
-                "continuity notes; do not create sprites or PNGs.\\n\\n"
+                "continuity notes; do not create sprites or PNGs.\n\n"
             ),
             "pixel_background_artist": (
                 "3D ENVIRONMENT REVIEW: Review the arcade layout, bubble button, cleanup fan/lever, "
                 "lighting, materials, weather/time cues and prop continuity. Return text-only set and "
-                "camera notes; do not draw backgrounds or generate PNGs.\\n\\n"
+                "camera notes; do not draw backgrounds or generate PNGs.\n\n"
             ),
             "sprite_animator": (
                 "3D MOTION REVIEW: Review full-body Roblox avatar acting, facial expressions, timing, "
                 "screen direction, smooth movement and handoff poses across the four 7-second shots. "
-                "Return text-only motion corrections; do not produce sprite sheets or frame cycles.\\n\\n"
+                "Return text-only motion corrections; do not produce sprite sheets or frame cycles.\n\n"
             ),
             "pixel_scene_compositor": (
                 "3D SHOT COMPOSITION REVIEW: Review framing, depth, subject placement, camera movement, "
                 "scene transitions and continuity of NVIDIA-generated 3D footage. Return text-only "
-                "composition notes; do not composite pixel frames or create replacement scenes.\\n\\n"
+                "composition notes; do not composite pixel frames or create replacement scenes.\n\n"
             ),
         }.get(agent_id, "")
         specialist_prompts[agent_id] = (
@@ -1596,7 +1596,7 @@ def process_independent_task_team(task, description, growth_team_context=""):
                     if "Gemini Brain dispatch failed" not in failure_text and configured("gemini"):
                         from modules.communication.store import message_context
                         repair_context = message_context(task_id=task.get("id"), recipient=agent_id, limit=12)
-                        repair_prompt = specialist_prompts[agent_id] + "\\n\nRECENT COMMUNICATIONS FOR RECOVERY:\n" + repair_context
+                        repair_prompt = specialist_prompts[agent_id] + "\n\nRECENT COMMUNICATIONS FOR RECOVERY:\n" + repair_context
                         repair = _repair_agent_once(task, agent_id, repair_prompt, failure_text)
                         repaired_output = str(repair.get("text", "")).strip()
                         repair_output = repaired_output
