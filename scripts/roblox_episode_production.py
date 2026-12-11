@@ -13,14 +13,11 @@ from modules.departments.metadata_workflow import file_digest, metadata_digest
 
 DURATION_PER_SCENE = 7
 SCENE_COUNT = 4
-SOURCE_FPS = 24
 OUTPUT_FPS = 24
 WIDTH_OUT, HEIGHT_OUT = 1280, 720
 AUDIO_RATE = 24000
 TOTAL_DURATION = DURATION_PER_SCENE * SCENE_COUNT
 NVIDIA_ENDPOINT = os.getenv("NVIDIA_COSMOS_ENDPOINT", "").strip() or "https://ai.api.nvidia.com/v1/cosmos/nvidia/cosmos3-nano"
-ACTIONS = {"walk","run","jump","hide","slip","chase","celebrate","sneak"}
-PROPS = {"banana","hat","bubbles","pancake","umbrella","book","kite","sock_puppet","paper_plane","paint","flag","shoes"}
 BANNED = re.compile(r"\b(weapon|gun|knife|blood|murder|suicide|sexual|porn|drug|alcohol|gambling)\b", re.I)
 TASKS_PATH = ROOT / "data" / "tasks.json"
 ALLOWED_REVIEWERS = ["seo_specialist","story_editor","child_safety_reviewer"]
@@ -410,7 +407,7 @@ def make_soundtracks(output):
         for i in range(length):
             p=i/max(1,length-1); value=int(32767*0.20*(1-p)*math.sin(2*math.pi*(980-620*p)*(i/AUDIO_RATE)))
             if start+i<count: sfx[start+i]=value
-    sfx_path=output/"original_pixel_sfx.wav"
+    sfx_path=output/"original_sfx.wav"
     with wave.open(str(sfx_path),"wb") as audio:
         audio.setnchannels(1); audio.setsampwidth(2); audio.setframerate(AUDIO_RATE); audio.writeframes(sfx.tobytes())
     return music_path,sfx_path
