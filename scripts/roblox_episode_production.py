@@ -107,7 +107,7 @@ def generate_story(task, episode_id):
         "Allowed locations: town_square, park, schoolyard, beach, arcade, forest, rooftop, obstacle_course. "
         "Allowed actions: walk, run, jump, hide, slip, chase, celebrate, sneak. "
         "Allowed props: banana, hat, bubbles, pancake, umbrella, book, kite, sock_puppet, paper_plane, paint, flag, shoes. "
-        "Each spoken line max 90 characters. All scenes must form a coherent story with a hook, escalating funny mishap, "
+        "Each spoken line max 60 characters and short enough to speak clearly in under 3.6 seconds. All scenes must form a coherent story with a hook, escalating funny mishap, "
         "reversal and satisfying resolution. Use nonviolent slapstick only; no profanity, adult themes, dangerous stunts, "
         "weapons, bullying, hate, gambling, drugs, alcohol, or copied game/movie characters. "
         "Do not claim this is actual Roblox gameplay or official Roblox content. JSON only. Episode " + episode_id
@@ -413,8 +413,7 @@ def render_video(clips, voice, music, sfx, subtitles, output):
     if len(clips)!=SCENE_COUNT or not all(x.is_file() and x.stat().st_size>50000 for x in clips):
         raise RuntimeError("NVIDIA-generated scene clips are incomplete.")
     concat=output/"nvidia_scene_concat.txt"
-    concat.write_text("".join("file '"+str(p.resolve()).replace("'","'\\''")+"'
-" for p in clips),encoding="utf-8")
+    concat.write_text("".join("file '"+str(p.resolve()).replace("'","'\\''")+"'\\n" for p in clips),encoding="utf-8")
     subtitle_filter="fps=24,scale=1280:720:flags=lanczos,subtitles="+str(subtitles.resolve()).replace("\\","/").replace(":","\\:")+":force_style='FontName=DejaVu Sans,FontSize=24,Outline=3,MarginV=30'"
     run(["ffmpeg","-nostdin","-hide_banner","-loglevel","error","-y",
         "-f","concat","-safe","0","-i",str(concat),
