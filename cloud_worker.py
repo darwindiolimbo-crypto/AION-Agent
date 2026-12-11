@@ -686,6 +686,22 @@ AION_GEMINI_AGENT_REQUEST_PROTOCOL = """AION GEMINI BRAIN ↔ SPECIALIST REQUEST
 8. Use free-tier configured providers only. Never trigger paid services or endpoints.
 REQUIRED SECTIONS: SPECIALIST_REQUEST_TO_GEMINI (task_id, correlation_id, need, why_needed, required_format_or_evidence, dependencies); GEMINI_BRAIN_RESPONSE (VERIFIED facts with evidence, REASONED guidance with assumptions/confidence, UNAVAILABLE resources, recommended_next_actions, recovery_path); SPECIALIST_DECISION_AND_EXECUTION (accepted_guidance, corrections_or_disputes, action_receipts, changed_or_created_artifacts, evidence, unresolved_needs_and_next_owner, acceptance_criteria). Each action receipt must state attempted/completed/blocked; never label an attempted action completed.
 """
+def _format_failed_agent_output(original_output, repair_output):
+    """Keep both specialist attempts in the failure receipt for actionable recovery."""
+    sections = []
+    if original_output:
+        sections.append(
+            "ORIGINAL SPECIALIST OUTPUT (rejected or incomplete):\\n"
+            + str(original_output)[:12000]
+        )
+    if repair_output:
+        sections.append(
+            "RESPONSIBLE-AGENT REPAIR OUTPUT (still blocked or incomplete):\\n"
+            + str(repair_output)[:12000]
+        )
+    return "\\n\\n".join(sections)
+
+
 def _agent_result_status(agent_id, output, *, response_is_deliverable=False):
     """Classify model output without confusing a reply with verified production.
 
@@ -1491,12 +1507,7 @@ def process_independent_task_team(task, description, growth_team_context=""):
                                 json.dumps(dispatch_receipt, ensure_ascii=False)[:1200],
                             )
                             persist_agent_activity(task)
-                    diagnostic_parts = []
-                    if output:
-                        diagnostic_parts.append("ORIGINAL SPECIALIST OUTPUT (rejected or incomplete):\n" + output[:12000])
-                    if repair_output:
-                        diagnostic_parts.append("RESPONSIBLE-AGENT REPAIR OUTPUT (still blocked or incomplete):\n" + repair_output[:12000])
-                    diagnostic_output = "\n\n".join(diagnostic_parts)
+                    diagnostic_output = _format_failed_agent_output(output, repair_output)
                     record_agent_event(
                         task, agent_id, "failed", output=diagnostic_output or None,
                         error=failure_text, repair_attempt=1,
