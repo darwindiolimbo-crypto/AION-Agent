@@ -163,6 +163,7 @@ jobs:
             production/roblox_story_game/episodes/*/deliveries/*/nvidia_scenes/*.mp4
             production/roblox_story_game/episodes/*/deliveries/*/character_reference.jpg
             production/roblox_story_game/episodes/*/deliveries/*/episode_receipt.json
+            production/roblox_story_game/episodes/*/deliveries/*/nvidia_generation_receipt.json
             production/roblox_story_game/episodes/*/deliveries/*/script.json
             production/roblox_story_game/episodes/*/deliveries/*/storyboard.json
             production/roblox_story_game/episodes/*/deliveries/*/technical_qc.json
