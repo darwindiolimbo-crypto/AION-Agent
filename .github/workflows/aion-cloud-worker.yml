@@ -89,6 +89,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
           AION_ALLOW_PAID: "false"
+          AION_GEMINI_MIN_REQUEST_INTERVAL_SECONDS: "6.0"
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: python3 scripts/aion_schedule_monitor.py
