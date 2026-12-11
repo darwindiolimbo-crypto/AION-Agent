@@ -116,6 +116,7 @@ jobs:
 
       - name: Dispatch assigned Roblox episode specialists through Gemini
         id: agent_dispatch
+        if: ${{ !contains(github.event.head_commit.message || '', 'AION-AGENTS-ALREADY-DISPATCHED') }}
         continue-on-error: true
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
