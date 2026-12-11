@@ -1472,7 +1472,7 @@ def process_independent_task_team(task, description, growth_team_context=""):
                 "scene transitions and continuity of NVIDIA-generated 3D footage. Return text-only "
                 "composition notes; do not composite pixel frames or create replacement scenes.\\n\\n"
             ),
-        }.get(agent_id, ""))
+        }.get(agent_id, "")
         specialist_prompts[agent_id] = (
             "SELECTED AION SKILLS: " + ", ".join(selected_skill_ids) + "\n\n"
             + skill_context + "\n\n"
