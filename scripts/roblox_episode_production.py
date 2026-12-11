@@ -8,7 +8,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from modules.brain.router import ask_with_metadata, configured
-from scripts.pixel_art_pipeline import Image as PixelImage, _character, WIDTH, HEIGHT
 from modules.departments import youtube_ops
 from modules.departments.metadata_workflow import file_digest, metadata_digest
 
@@ -20,9 +19,6 @@ WIDTH_OUT, HEIGHT_OUT = 1280, 720
 AUDIO_RATE = 24000
 TOTAL_DURATION = DURATION_PER_SCENE * SCENE_COUNT
 NVIDIA_ENDPOINT = os.getenv("NVIDIA_COSMOS_ENDPOINT", "").strip() or "https://ai.api.nvidia.com/v1/cosmos/nvidia/cosmos3-nano"
-PALETTE_A = ((255,210,156,255),(61,116,210,255),(44,58,99,255),(248,203,75,255))
-PALETTE_B = ((235,184,139,255),(210,77,105,255),(68,53,82,255),(102,220,171,255))
-LOCATIONS = {"town_square","park","schoolyard","beach","arcade","forest","rooftop","obstacle_course"}
 ACTIONS = {"walk","run","jump","hide","slip","chase","celebrate","sneak"}
 PROPS = {"banana","hat","bubbles","pancake","umbrella","book","kite","sock_puppet","paper_plane","paint","flag","shoes"}
 BANNED = re.compile(r"\b(weapon|gun|knife|blood|murder|suicide|sexual|porn|drug|alcohol|gambling)\b", re.I)
@@ -179,64 +175,6 @@ def generate_story(task, episode_id):
         raise ValueError("At least one short, timed dialogue line is required.")
     return story, provider
 
-def background(location, scene_no):
-    colours = {
-        "town_square":((107,190,235,255),(84,162,104,255),(229,175,105,255)),
-        "park":((120,202,241,255),(68,160,91,255),(93,179,108,255)),
-        "schoolyard":((144,201,237,255),(86,157,91,255),(245,190,102,255)),
-        "beach":((104,190,239,255),(222,192,125,255),(70,166,215,255)),
-        "arcade":((51,50,91,255),(52,47,83,255),(236,88,176,255)),
-        "forest":((105,173,129,255),(61,121,75,255),(49,93,60,255)),
-        "rooftop":((84,133,190,255),(74,82,105,255),(51,63,88,255)),
-        "obstacle_course":((119,195,238,255),(79,158,102,255),(239,151,68,255)),
-    }
-    sky, ground, accent = colours[location]
-    img = PixelImage(WIDTH, HEIGHT, sky)
-    img.rect(0,0,WIDTH,48,sky)
-    for x in (10 + (scene_no*7)%24, 95):
-        img.rect(x,12,18,4,(239,248,255,255)); img.rect(x+4,8,10,4,(239,248,255,255))
-    img.rect(0,48,WIDTH,42,ground); img.rect(0,48,WIDTH,3,(153,211,128,255))
-    for x in range(0,WIDTH,16): img.rect(x,72+(x//16%3),2,2,(39,109,73,255))
-    if location in {"town_square","schoolyard","arcade","rooftop"}:
-        img.rect(10,24,34,27,accent); img.rect(16,32,8,11,(53,68,94,255))
-        img.rect(28,32,8,11,(53,68,94,255)); img.rect(52,18,6,34,(54,58,79,255))
-        img.rect(58,20,18,4,accent); img.rect(82,37,31,14,(178,128,94,255))
-    elif location in {"park","forest"}:
-        for x,y in ((12,34),(43,28),(121,31),(145,37)):
-            img.rect(x+5,y+12,4,21,(111,75,50,255)); img.rect(x,y,14,17,(34,126,79,255))
-            img.rect(x+3,y-4,9,10,(57,156,86,255))
-    elif location == "beach":
-        img.rect(0,51,WIDTH,9,(60,171,224,255)); img.rect(0,60,WIDTH,30,(228,193,123,255))
-    else:
-        img.rect(98,37,18,14,(250,166,55,255)); img.rect(119,29,18,22,(213,82,91,255))
-        img.rect(140,39,12,12,(65,126,212,255))
-    return img
-
-def draw_prop(img, name, x, y):
-    ink=(29,34,48,255)
-    if name == "banana":
-        img.rect(x,y+4,17,3,(250,219,77,255)); img.rect(x+2,y+2,12,3,(250,219,77,255)); img.rect(x+14,y+4,3,3,ink)
-    elif name == "hat":
-        img.rect(x+3,y+1,11,7,(237,75,83,255)); img.rect(x,y+7,18,3,ink)
-    elif name == "bubbles":
-        img.ellipse(x,y+1,7,7,(194,240,255,230)); img.ellipse(x+9,y-3,9,9,(194,240,255,230)); img.ellipse(x+20,y+3,6,6,(194,240,255,230))
-    elif name == "pancake":
-        img.ellipse(x,y+4,18,8,(212,146,75,255)); img.ellipse(x+2,y+2,14,6,(255,221,143,255))
-    elif name == "umbrella":
-        img.ellipse(x,y,20,12,(226,83,96,255)); img.rect(x+9,y+7,2,12,ink)
-    elif name == "book":
-        img.rect(x,y,18,13,(68,105,192,255)); img.rect(x+8,y+1,2,11,(247,238,194,255))
-    elif name in {"kite","paper_plane"}:
-        img.rect(x+5,y,10,10,(238,94,110,255)); img.rect(x+9,y+8,2,2,ink); img.rect(x+11,y+12,2,5,(238,94,110,255))
-    elif name == "sock_puppet":
-        img.rect(x+3,y,12,15,(243,207,97,255)); img.rect(x+5,y+3,2,2,ink); img.rect(x+11,y+3,2,2,ink)
-    elif name == "paint":
-        img.rect(x+3,y+6,15,9,(69,137,203,255)); img.rect(x+8,y,5,8,(246,197,78,255))
-    elif name == "flag":
-        img.rect(x+5,y,2,20,ink); img.rect(x+7,y,13,8,(235,80,92,255))
-    else:
-        img.rect(x+3,y+9,14,5,(57,63,87,255)); img.rect(x+4,y+4,12,5,(236,184,95,255))
-
 def nvidia_call(payload, label, timeout=2400):
     key = os.getenv("NVIDIA_API_KEY", "").strip()
     if not key:
@@ -355,11 +293,6 @@ def render_frames(story, output):
     if len(clips) != 4:
         raise RuntimeError("NVIDIA did not generate all four required scenes.")
     return clips
-
-def pil_image(pixel):
-    from PIL import Image
-    rgba=bytes(component for row in pixel.pixels for component in row)
-    return Image.frombytes("RGBA",(pixel.width,pixel.height),rgba)
 
 def make_thumbnail(story, output, clips):
     from PIL import Image, ImageDraw, ImageFont
