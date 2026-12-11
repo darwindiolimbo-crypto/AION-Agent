@@ -124,9 +124,11 @@ async function status(){
  const providerState=!gem.configured?"NOT LOADED / KEY UNAVAILABLE":!gem.last_success_at?"KEY LOADED · NEVER VERIFIED":gem.health_stale?"KEY LOADED · LAST SUCCESS STALE":"KEY LOADED · RECENT SUCCESS";
  $("providers").textContent="GEMINI ("+(gem.model||"model unknown")+") · "+providerState+(gem.last_success_at?" · last success "+new Date(gem.last_success_at).toLocaleString():"")+(gem.last_status==="error"?" · last error "+(gem.last_error||"unknown"):"");
  if(s.providers?.openai?.configured)$("providers").textContent+=" · OPENAI DISABLED FOR ACTIVE ROBLOX SCOPE";
- $("pixelGeminiState").textContent=brainReady?"GEMINI · KEY LOADED":"GEMINI · NOT LOADED";
- $("pixelGeminiLed").className=brainReady?"pixel-led":"pixel-led off";
- $("pixelQueueState").textContent=(q.eligible_tasks??0)+" eligible · "+(q.eligible_pending??0)+" pending · "+(q.eligible_retryable_failed??0)+" retryable failed · dependencies "+(q.deferred_dependencies??0)+" · scope "+(q.active_scope_mode||"unknown");
+ const geminiLabel=!gem.configured?"GEMINI · NOT LOADED":!gem.last_success_at?"GEMINI · KEY LOADED / NEVER VERIFIED":gem.health_stale?"GEMINI · KEY LOADED / LAST SUCCESS STALE":"GEMINI · RECENTLY VERIFIED";
+ $("pixelGeminiState").textContent=geminiLabel;
+ $("pixelGeminiLed").className=brainReady&&!gem.health_stale&&!!gem.last_success_at?"pixel-led":"pixel-led off";
+ const taskIds=Array.isArray(q.eligible_task_ids)?q.eligible_task_ids.map(id=>"#"+id).join(", "):"";
+ $("pixelQueueState").textContent=(q.eligible_tasks??0)+" eligible · "+(q.eligible_pending??0)+" pending · "+(q.eligible_retryable_failed??0)+" retryable failed · dependencies "+(q.deferred_dependencies??0)+" · "+(taskIds||"no eligible task ID")+" · scope "+(q.active_scope_mode||"unknown");
  const a=s.agent_activity||{counts:{}},ac=a.counts||{};
  $("agentActivity").textContent=(ac.running||0)+" active · "+(ac.pending||0)+" pending · "+(ac.failed||0)+" failed · "+(ac.completed||0)+" completed · active owner scope only";
  $("updated").textContent="Updated "+new Date(s.time).toLocaleString()+" · UI "+(s.ui_mode||"unknown")+" · process count "+(s.process_model?.uvicorn_workers??"unknown");
