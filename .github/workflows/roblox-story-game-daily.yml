@@ -124,6 +124,7 @@ jobs:
         if: always() && steps.dependencies.outcome == 'success' && steps.episode.outputs.task_id != ''
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           AION_GEMINI_MODEL: gemini-3.5-flash-lite
           AION_MAX_OUTPUT_TOKENS: "4500"
           AION_ALLOW_PAID: "false"
@@ -144,8 +145,10 @@ jobs:
             data/tasks.json
             data/task_state/task_202612112.json
             reports/agent_runs/task_202612112/
-            production/roblox_story_game/episodes/*/pixel_art/
+
             production/roblox_story_game/episodes/*/deliveries/*/episode_final.mp4
+            production/roblox_story_game/episodes/*/deliveries/*/nvidia_scenes/*.mp4
+            production/roblox_story_game/episodes/*/deliveries/*/character_reference.jpg
             production/roblox_story_game/episodes/*/deliveries/*/episode_receipt.json
             production/roblox_story_game/episodes/*/deliveries/*/script.json
             production/roblox_story_game/episodes/*/deliveries/*/storyboard.json
