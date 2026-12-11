@@ -1256,7 +1256,8 @@ def dispatch_opencode_repair(task, agent_output):
             "reason": "The identical repair request was already dispatched; duplicate workflow runs are suppressed.",
         }
     task_id = str(task.get("id", ""))
-    if not task_id.isdigit() or not task_in_active_scope(task):
+    active_scope = _read_json_file(ROOT / "data" / "active_task_scope.json", {})
+    if not task_id.isdigit() or not task_in_active_scope(task, active_scope):
         return {"status": "blocked", "reason": "Task is not in the active AION task scope."}
     token = os.getenv("AION_GITHUB_TOKEN") or os.getenv("GITHUB_TOKEN")
     repository = os.getenv("GITHUB_REPOSITORY", "").strip()
@@ -1425,6 +1426,32 @@ def process_independent_task_team(task, description, growth_team_context=""):
         }
         skill_context = render_skill_context(task, agent_id, task.get("department", ""))
         communication_context = message_context(task_id=task.get("id"), recipient=agent_id, limit=12)
+        pixel_role_instructions = {
+            "sprite_animator": (
+                "SPRITE ANIMATOR EXECUTION CONTRACT: The exact Bobby/Koko PNG sprite sheets, "
+                "four-frame walk cycles, pivots, frame dimensions, and SHA-256 hashes are already "
+                "generated and included in the verified manifest immediately above. Do not claim "
+                "those files are missing. This repository uses a dependency-free Python pixel renderer "
+                "and FFmpeg; GPU, Roblox Studio, or a paid editor are not prerequisites. Review the "
+                "provided assets and produce a concrete animation timing/mapping specification for "
+                "walk, run, jump, hide, slip, chase, celebrate and sneak. Reuse the verified four-frame "
+                "walk cycle for limb motion while the local renderer handles position and jump height. "
+                "Do not claim you wrote files; return the specification and any real validation findings.\n\n"
+            ),
+            "pixel_scene_compositor": (
+                "PIXEL COMPOSITOR EXECUTION CONTRACT: The background, transparent Bobby/Koko sprites, "
+                "and deterministic 48-frame example sequence already exist in the verified asset manifest. "
+                "The local Python/FFmpeg pipeline performs scene frame composition and final editing; "
+                "you must review the supplied assets and report composition, staging, and continuity "
+                "specifications. Do not claim missing GPU/editor access blocks this software pipeline.\n\n"
+            ),
+            "pixel_background_artist": (
+                "PIXEL BACKGROUND EXECUTION CONTRACT: The background PNG and its hash are already "
+                "included in the verified manifest. Review the actual palette, layout and environment "
+                "structure, then provide scene-specific design adjustments for the episode. Do not "
+                "report the file as missing when its verified path is supplied.\n\n"
+            ),
+        }.get(agent_id, "")
         specialist_prompts[agent_id] = (
             "SELECTED AION SKILLS: " + ", ".join(selected_skill_ids) + "\n\n"
             + skill_context + "\n\n"
@@ -1435,6 +1462,7 @@ def process_independent_task_team(task, description, growth_team_context=""):
             + "DEPARTMENT: " + str(task.get("department", "unspecified")) + "\n"
             + "SPECIALIST: " + agent_id + "\n\n"
             + (pixel_context + "\n\n" if agent_id in pixel_workers or agent_id in {"animation_director", "scene_producer", "producer", "video_editor"} else "")
+            + pixel_role_instructions
             + AION_GEMINI_AGENT_REQUEST_PROTOCOL + "\n\n"
             + "SPECIALIST INSTRUCTIONS:\n" + BOT_INSTRUCTIONS.get(agent_id, "Perform only the assigned role described in the task brief; state any capability gap.") + "\n\n"
             + "GEMINI SUPPORT DUTY: Identify what this specialist needs from Gemini, answer using verified context and reasoning, label unavailable external resources, and provide concrete next actions. The specialist must evaluate and act on that support.\n\n"
