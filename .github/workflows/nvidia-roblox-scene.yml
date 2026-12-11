@@ -68,6 +68,7 @@ jobs:
       - name: Generate real video using NVIDIA Cosmos3-Nano
         env:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          NVIDIA_COSMOS_ENDPOINT: ${{ secrets.NVIDIA_COSMOS_ENDPOINT }}
           EPISODE_ID: ${{ inputs.episode_id }}
           SCENE_PROMPT: ${{ inputs.prompt }}
           RESOLUTION: ${{ inputs.resolution }}
