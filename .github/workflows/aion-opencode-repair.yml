@@ -31,9 +31,10 @@ permissions:
   actions: write
 
 concurrency:
-  # Workplace availability repairs must not queue behind long-running task repairs.
-  # Push dispatches identify their scope in the exact marker path in the commit message.
-  group: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'workplace-') && 'aion-opencode-repair-workplace' || github.event_name == 'workflow_dispatch' && inputs.task_id == 'workplace' && 'aion-opencode-repair-workplace' || 'aion-opencode-repair-task' }}
+  # Keep each dispatch marker in its own queue. A hung repair for one task must
+  # never block a different task; repeat pushes for the same marker stay ordered.
+  # Workplace repairs retain a dedicated queue.
+  group: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'workplace-') && 'aion-opencode-repair-workplace' || github.event_name == 'push' && github.event.head_commit.message || inputs.task_id == 'workplace' && 'aion-opencode-repair-workplace' || format('aion-opencode-repair-task-{0}', inputs.task_id) }}
   cancel-in-progress: false
 
 jobs:
@@ -103,6 +104,8 @@ jobs:
                       raise SystemExit(
                           f"OpenCode marker routing mismatch: {marker_path} must resolve to workplace scope."
                       )
+              elif marker_stem.startswith("task-"):
+                  raise SystemExit(f"Invalid task marker filename: {marker_path}")
               else:
                   raise SystemExit(f"Unsupported OpenCode marker filename: {marker_path}")
               print(f"Resolved OpenCode marker {marker_path}: scope={scope}, task_id={task_id}")
