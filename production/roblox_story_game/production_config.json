@@ -71,8 +71,10 @@
     "preserve_historical_music_records": true
   },
   "open_implementation_items": [
-    "Connect and verify an execution backend capable of generating PNG sprite/background assets and frame sequences",
-    "Connect the pixel scene compositor output to the existing final video editor and validate full MP4 QA"
+    "Expand the generated four-second opening scene into a complete storyboard-driven episode with multiple distinct scenes, actions and continuity.",
+    "Implement and connect a Roblox-specific FFmpeg editor that assembles real scene clips with verified voice, music and SFX into a full-length MP4.",
+    "Add exact-final-MP4 FFprobe and full-decode QA, audio QA, thumbnail generation and metadata evidence before release review.",
+    "Verify an authorized free media-generation backend before enabling external AI video generation; do not assume paid Veo, NVIDIA or WeVideo access."
   ],
   "pixel_art_pipeline": {
     "enabled": true,
