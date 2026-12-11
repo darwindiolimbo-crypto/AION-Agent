@@ -15,33 +15,51 @@ from pathlib import Path
 
 
 def load_local_env():
-    """Load repo-local and persistent runner credentials without overwriting process env."""
+    """Load persistent runner credentials, replacing only missing/blank process values."""
     root = Path(__file__).resolve().parents[2]
-    # Prefer an explicit provider file, then the active runtime, then common
-    # Android Termux locations. GitHub-hosted runners use /home/runner; Termux
-    # uses /data/data/com.termux/files/home, so a fixed runner path is not portable.
-    runtime_dir = Path(os.getenv("AION_RUNTIME_DIR", str(Path.home() / "aion-runtime")))
+    runtime_dir = Path(
+        os.getenv("AION_RUNTIME_DIR", str(Path.home() / "aion-runtime"))
+    ).expanduser()
+    explicit_provider_file = os.getenv("AION_PROVIDER_ENV_FILE", "").strip()
     candidates = [
-        Path(os.getenv("AION_PROVIDER_ENV_FILE", str(runtime_dir / "provider.env"))),
+        Path(explicit_provider_file).expanduser() if explicit_provider_file
+        else runtime_dir / "provider.env",
         root / ".env",
+        runtime_dir / "provider.env",
         Path.home() / "aion-runtime" / "provider.env",
         Path.home() / ".config" / "aion" / "provider.env",
         Path.home() / ".aion" / "provider.env",
         Path("/home/runner/aion-runtime/provider.env"),
     ]
+
+    seen = set()
     for env_file in candidates:
+        key = str(env_file)
+        if key in seen:
+            continue
+        seen.add(key)
         try:
-            for line in env_file.read_text(encoding="utf-8").splitlines():
-                line = line.strip()
-                if not line or line.startswith("#") or "=" not in line:
-                    continue
-                name, value = line.split("=", 1)
-                name = name.strip()
-                value = value.strip()
-                if name and name not in os.environ:
-                    os.environ[name] = value
+            lines = env_file.read_text(encoding="utf-8-sig").splitlines()
         except OSError:
             continue
+        for raw_line in lines:
+            line = raw_line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            if line.startswith("export "):
+                line = line[7:].lstrip()
+            name, value = line.split("=", 1)
+            name = name.strip()
+            value = value.strip()
+            if not name or not value:
+                continue
+            # Accept standard KEY="value" / KEY='value' provider.env entries.
+            if len(value) >= 2 and value[0] == value[-1] and value[0] in {"'", '"'}:
+                value = value[1:-1]
+            elif " #" in value:
+                value = value.split(" #", 1)[0].rstrip()
+            if value and not os.getenv(name, "").strip():
+                os.environ[name] = value
 
 
 load_local_env()
