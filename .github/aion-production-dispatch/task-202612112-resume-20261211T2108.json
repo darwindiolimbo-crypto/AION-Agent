@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "task_id": 202612112,
+  "episode_id": "2026-12-11-episode-2",
+  "reason": "Resume production after owner updated YOUTUBE_TOKEN_JSON; reuse fresh completed specialist handoffs; verify YouTube preflight and continue NVIDIA Cosmos generation.",
+  "requested_at": "2026-12-11T21:08:00+08:00"
+}
