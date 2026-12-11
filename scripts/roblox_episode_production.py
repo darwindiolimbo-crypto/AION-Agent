@@ -582,9 +582,32 @@ def produce(task_id,episode_id):
         persist_task(task_id,{"status":"completed","production_complete":True,"agent_cycle_complete":True,"completed_at":receipt["completed_at"],"youtube_video_id":youtube["video_id"],"youtube_url":youtube["video_url"],"production_video_sha256":technical["sha256"],"production_receipt":str((out/"episode_receipt.json").relative_to(ROOT)),"next_action":"Episode produced, fully QA-checked, uploaded and public visibility verified."})
         return receipt
     except Exception as error:
-        receipt.update({"status":"BLOCKED","blocked_at":datetime.now(timezone.utc).isoformat(),"error":f"{type(error).__name__}: {str(error)[:1800]}","production_complete":False})
+        error_text = f"{type(error).__name__}: {str(error)[:1800]}"
+        blocker_category = "PRODUCTION_PIPELINE_ERROR"
+        next_action = "Repair the exact recorded blocker and retry this same episode ID."
+        if "NVIDIA Cosmos 3 Nano returned plain-text HTTP 404" in error_text:
+            blocker_category = "NVIDIA_PUBLIC_API_ENDPOINT_ACCESS"
+            next_action = (
+                "Request NVIDIA to enable Cosmos 3 Nano Public API Endpoint access for this account, "
+                "or set the GitHub Actions secret NVIDIA_COSMOS_ENDPOINT to the exact provisioned NVIDIA URL; "
+                "then retry this same episode ID."
+            )
+        elif "rate limit or free-tier quota reached" in error_text or "RESOURCE_EXHAUSTED" in error_text:
+            blocker_category = "GEMINI_FREE_TIER_RATE_LIMIT"
+            next_action = "Wait for the provider-supplied cooldown and retry this same episode ID; keep the configured Gemini request pacing."
+        elif "YOUTUBE_TOKEN_JSON.refresh_token" in error_text or "YouTube refresh token missing" in error_text:
+            blocker_category = "YOUTUBE_REFRESH_TOKEN_MISSING"
+            next_action = "Add refresh_token to the YOUTUBE_TOKEN_JSON GitHub secret using an offline-access YouTube authorization, then retry upload."
+        receipt.update({
+            "status": "BLOCKED",
+            "blocker_category": blocker_category,
+            "blocked_at": datetime.now(timezone.utc).isoformat(),
+            "error": error_text,
+            "next_action": next_action,
+            "production_complete": False,
+        })
         write_json(out/"episode_receipt.json",receipt)
-        persist_task(task_id,{"status":"pending","production_complete":False,"last_error":receipt["error"],"last_production_attempt":receipt["blocked_at"],"production_receipt":str((out/"episode_receipt.json").relative_to(ROOT)),"next_action":"Repair the exact recorded blocker and retry this same episode ID."})
+        persist_task(task_id,{"status":"pending","production_complete":False,"last_error":receipt["error"],"last_production_attempt":receipt["blocked_at"],"production_receipt":str((out/"episode_receipt.json").relative_to(ROOT)),"next_action":next_action})
         raise
 
 def main():
