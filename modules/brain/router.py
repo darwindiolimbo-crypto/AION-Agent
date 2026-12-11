@@ -2,6 +2,7 @@
 import json
 import os
 import random
+import re
 import time
 import threading
 import urllib.error
@@ -293,7 +294,7 @@ def request_json(url, headers, payload, retries=2, timeout=120):
             if delay is None and error.code == 429:
                 # Google often supplies its required cooldown in the JSON message
                 # ("Please retry in 50.8s") rather than the Retry-After header.
-                match = re.search(r"Please retry in\\s+([0-9]+(?:\\.[0-9]+)?)s", detail, re.IGNORECASE)
+                match = re.search(r"Please retry in\s+([0-9]+(?:\.[0-9]+)?)s", detail, re.IGNORECASE)
                 if match:
                     delay = float(match.group(1))
             if delay is not None:
