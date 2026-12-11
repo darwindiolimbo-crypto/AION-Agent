@@ -49,8 +49,8 @@ class PixelArtPipelineTests(unittest.TestCase):
             self.assertTrue(expected.issubset({path.name for path in output.iterdir()}))
             bobby = (output / "bobby_spritesheet.png").read_bytes()
             koko = (output / "koko_spritesheet.png").read_bytes()
-            self.assertTrue(bobby.startswith(b"\\x89PNG\\r\\n\\x1a\\n"))
-            self.assertTrue(koko.startswith(b"\\x89PNG\\r\\n\\x1a\\n"))
+            self.assertTrue(bobby.startswith(b"\x89PNG\r\n\x1a\n"))
+            self.assertTrue(koko.startswith(b"\x89PNG\r\n\x1a\n"))
             self.assertNotEqual(bobby, koko)
 
             bible = json.loads((output / "visual_bible.json").read_text(encoding="utf-8"))
