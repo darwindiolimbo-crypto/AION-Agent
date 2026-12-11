@@ -66,6 +66,37 @@ class MetadataWorkflowTests(unittest.TestCase):
                 self.category, self.tags
             )
 
+    def test_task_scoped_three_role_approval_is_supported(self):
+        self.record["required_approvers"] = [
+            "seo_specialist", "story_editor", "child_safety_reviewer"
+        ]
+        self.record["approvals"] = {
+            role: "approved" for role in self.record["required_approvers"]
+        }
+        self.assertTrue(validate_agent_approval(
+            self.record, self.video, self.title, self.description,
+            self.category, self.tags
+        ))
+
+    def test_task_scoped_unknown_approver_is_rejected(self):
+        self.record["required_approvers"] = ["seo_specialist", "unassigned_role"]
+        self.record["approvals"] = {
+            role: "approved" for role in self.record["required_approvers"]
+        }
+        with self.assertRaisesRegex(ValueError, "unsupported reviewer role"):
+            validate_agent_approval(
+                self.record, self.video, self.title, self.description,
+                self.category, self.tags
+            )
+
+    def test_duplicate_required_approver_is_rejected(self):
+        self.record["required_approvers"] = ["seo_specialist", "seo_specialist"]
+        with self.assertRaisesRegex(ValueError, "unique"):
+            validate_agent_approval(
+                self.record, self.video, self.title, self.description,
+                self.category, self.tags
+            )
+
 
 if __name__ == "__main__":
     unittest.main()
