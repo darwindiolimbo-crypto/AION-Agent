@@ -23,6 +23,7 @@ from modules.brain import router as brain
 from modules.brain.memory import (load as memory_load, save as memory_save, remember as memory_remember, recall as memory_recall, context_for as memory_context)
 from modules.departments.manager import DEPARTMENTS
 from modules.tasking.assurance import task_in_active_scope, task_is_dispatchable
+from modules.tasking.policy import dependencies_ready
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKPLACE_BUILD_ID = "2026.12.11-pixel-floor-r3"
@@ -157,6 +158,7 @@ def dispatcher_queue_snapshot(tasks, active_scope):
     eligible_failed = []
     deferred_scope = 0
     deferred_retry = 0
+    deferred_dependencies = 0
     reserved = 0
     for task in tasks:
         task_status = str(task.get("status", "pending")).lower()
@@ -172,6 +174,9 @@ def dispatcher_queue_snapshot(tasks, active_scope):
         if not task_in_active_scope(task, active_scope):
             deferred_scope += 1
             continue
+        if not dependencies_ready(task, tasks):
+            deferred_dependencies += 1
+            continue
         if task_status == "failed":
             eligible_failed.append(task)
         else:
@@ -182,9 +187,10 @@ def dispatcher_queue_snapshot(tasks, active_scope):
         "eligible_retryable_failed": len(eligible_failed),
         "eligible_tasks": len(eligible_pending) + len(eligible_failed),
         "eligible_task_ids": [str(task.get("id")) for task in eligible_pending + eligible_failed],
-        "deferred_pending": deferred_scope + deferred_retry + reserved,
+        "deferred_pending": deferred_scope + deferred_retry + deferred_dependencies + reserved,
         "deferred_scope": deferred_scope,
         "deferred_retry": deferred_retry,
+        "deferred_dependencies": deferred_dependencies,
         "reserved_tasks": reserved,
         "active_scope_mode": (active_scope or {}).get("mode", "unrestricted"),
         "active_departments": (active_scope or {}).get("active_departments", []),
@@ -416,6 +422,27 @@ def start_worker(_: str = Depends(require_auth)):
             409,
             "No dispatchable tasks under the active owner scope. Check retry timing, reserved task IDs, and the active task allow-list.",
         )
+    # Verify Gemini is actually answering now, not merely configured in provider.env.
+    # This happens only after an explicit authenticated dispatch request.
+    try:
+        receipt = brain.ask_with_metadata(
+            "Reply with exactly AION_PROVIDER_PREFLIGHT_OK and no other text.",
+            provider="gemini",
+            history=[],
+            system_prompt=(
+                "AION Workplace dispatcher preflight. Do not perform task work. "
+                "Reply exactly AION_PROVIDER_PREFLIGHT_OK."
+            ),
+        )
+        if receipt.get("provider") != "gemini" or str(receipt.get("text", "")).strip() != "AION_PROVIDER_PREFLIGHT_OK":
+            raise RuntimeError("Gemini did not return the exact provider preflight response.")
+    except Exception as error:
+        raise HTTPException(
+            502,
+            "Gemini live preflight failed; no task was dispatched: "
+            + f"{type(error).__name__}: {str(error)[:300]}",
+        ) from error
+
     # General queue mode deliberately has no targeted task filter.
     claimed, _ = claim_worker(os.getpid(), now())
     if not claimed:
@@ -432,7 +459,19 @@ def start_worker(_: str = Depends(require_auth)):
     except Exception as error:
         finish_worker(os.getpid(), "error", now(), error=f"{type(error).__name__}: {str(error)[:700]}")
         raise HTTPException(500, "AION worker thread could not be started.") from error
-    return {"started": True, "worker": worker_snapshot()}
+    return {
+        "started": True,
+        "provider_preflight": {
+            "status": "successful",
+            "provider": receipt.get("provider"),
+            "model": receipt.get("model"),
+            "request_id": receipt.get("request_id"),
+            "latency_ms": receipt.get("latency_ms"),
+            "checked_at": now(),
+        },
+        "eligible_task_ids": queue["eligible_task_ids"],
+        "worker": worker_snapshot(),
+    }
 
 
 @app.get("/api/schedules")
