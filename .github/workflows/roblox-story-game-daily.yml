@@ -57,9 +57,9 @@ jobs:
         env:
           EVENT_SCHEDULE: "${{ github.event.schedule || '' }}"
           INPUT_SLOT: "${{ inputs.episode_slot || '' }}"
-          GITHUB_EVENT_NAME: "${{ github.event_name }}"
+          AION_EVENT_NAME: "${{ github.event_name }}"
         run: |
-          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+          if [ "$AION_EVENT_NAME" = "push" ]; then
             SLOT="$(python -c 'import json; print(json.load(open("production/roblox_story_game/episode_dispatch.json"))["slot"])')"
           elif [ -n "$INPUT_SLOT" ]; then
             SLOT="$INPUT_SLOT"
@@ -80,9 +80,9 @@ jobs:
         id: episode
         env:
           AION_EPISODE_SLOT: ${{ steps.slot.outputs.value }}
-          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          AION_EVENT_NAME: ${{ github.event_name }}
         run: |
-          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+          if [ "$AION_EVENT_NAME" = "push" ]; then
             python3 - <<'PY'
           import json, os
           from pathlib import Path
@@ -110,7 +110,6 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
           AION_GITHUB_TOKEN: ${{ github.token }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
           AION_GEMINI_MODEL: gemini-3.5-flash-lite
           AION_MAX_OUTPUT_TOKENS: "4500"
           AION_MAX_TASKS_PER_RUN: "1"
