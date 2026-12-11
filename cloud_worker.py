@@ -1523,7 +1523,7 @@ def process_independent_task_team(task, description, growth_team_context=""):
     # metadata and publisher evidence instead of racing those agents.
     deferred_auditor = "task_completion_auditor" in selected
     dispatch_agents = [name for name in selected if name != "task_completion_auditor"]
-    parallel_limit = min(3, max(1, len(dispatch_agents)))
+    parallel_limit = 1 if nvidia_video_mode else min(3, max(1, len(dispatch_agents)))
     dispatch_batches = [
         dispatch_agents[start:start + parallel_limit]
         for start in range(0, len(dispatch_agents), parallel_limit)
