@@ -59,22 +59,31 @@ jobs:
           if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch" and (event.get("inputs") or {}):
               values = event.get("inputs") or {}
           else:
-              import subprocess
-              commit_sha = os.environ["GITHUB_SHA"]
-              changed = subprocess.check_output(
-                  ["git", "show", "--pretty=", "--name-only", commit_sha], text=True
-              ).splitlines()
-              markers = sorted(p for p in changed if p.startswith(".github/opencode-dispatch/") and p.endswith(".json"))
-              if not markers:
-                  raise SystemExit("No OpenCode dispatch marker found in triggering commit.")
-              marker_path = markers[-1]
+              # Use the push event's own commit file list. Do not inspect a later
+              # checkout of main: concurrent marker pushes can otherwise route this
+              # run using a different marker than the commit that triggered it.
+              changed = []
+              head_commit = event.get("head_commit") or {}
+              changed.extend(head_commit.get("added") or [])
+              changed.extend(head_commit.get("modified") or [])
+              markers = sorted({
+                  p for p in changed
+                  if p.startswith(".github/opencode-dispatch/") and p.endswith(".json")
+              })
+              if len(markers) != 1:
+                  raise SystemExit(
+                      "OpenCode dispatch must change exactly one marker in the triggering commit; "
+                      f"found {len(markers)}: {markers}. Refusing ambiguous routing."
+                  )
+              marker_path = markers[0]
               values = json.loads(Path(marker_path).read_text())
           task_id = str(values.get("task_id", "")).strip()
           scope = str(values.get("scope", "task")).strip().lower()
           if marker_path:
               marker_stem = Path(marker_path).stem
-              if marker_stem.startswith("task-"):
-                  expected_task_id = marker_stem.split("-", 2)[1]
+              task_match = __import__("re").match(r"^task-(\\d+)(?:-|$)", marker_stem)
+              if task_match:
+                  expected_task_id = task_match.group(1)
                   if scope != "task" or task_id != expected_task_id:
                       raise SystemExit(
                           f"OpenCode marker routing mismatch: {marker_path} expects task #{expected_task_id}, "
@@ -84,6 +93,8 @@ jobs:
                   raise SystemExit(
                       f"OpenCode marker routing mismatch: {marker_path} must resolve to workplace scope."
                   )
+              else:
+                  raise SystemExit(f"Unsupported OpenCode marker filename: {marker_path}")
               print(f"Resolved OpenCode marker {marker_path}: scope={scope}, task_id={task_id}")
           request = str(values.get("repair_request", "")).strip()
           model = str(values.get("model", "")).strip()
