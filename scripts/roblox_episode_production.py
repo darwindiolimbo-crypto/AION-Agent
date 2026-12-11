@@ -213,7 +213,7 @@ def nvidia_call(payload, label, timeout=2400):
         detail = error.read().decode("utf-8", "replace")[:1800]
         if error.code == 404:
             raise RuntimeError(
-                "NVIDIA Cosmos 3 Nano returned plain-text HTTP 404 at " + NVIDIA_ENDPOINT +
+                "NVIDIA Cosmos 3 Nano returned plain-text HTTP 404 during " + label + " (model_mode=" + str(payload.get("model_mode")) + ") at " + NVIDIA_ENDPOINT +
                 ". The endpoint path matches NVIDIA's published API, so this response is consistent "
                 "with missing Public API Endpoints permission or Cosmos3-Nano model provisioning for "
                 "the NVIDIA organization. Verify that NVIDIA has enabled public API inference for this "
