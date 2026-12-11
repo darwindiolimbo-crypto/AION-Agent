@@ -1,10 +1,20 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "task_id": 202612112,
   "episode_id": "2026-12-11-episode-2",
   "slot": 2,
-  "requested_at": "2026-12-11T08:54:52.249Z",
+  "requested_at": "2026-12-11T09:00:00Z",
   "requested_by": "repository_owner",
-  "request": "Produce Episode 2 using NVIDIA Cosmos 3 Nano for the character reference and all eight moving 720p scene clips; use FFmpeg only for editing, audio/subtitle muxing and technical QA, then review and publish only after all checks pass.",
-  "video_generator": "nvidia_cosmos3_nano"
+  "request": "OWNER DIRECTIVE: Read memory/ROBLOX_COMEDY_EPISODE_STANDARD.md and production/roblox_story_game/episodes/2026-12-11-episode-2/GEMINI_VIDEO_PROMPT.md. Gemini must author the final structured story, storyboard and exactly four timestamped 7-second NVIDIA prompts. NVIDIA Cosmos 3 Nano must generate four actual moving 720p 16:9 MP4 scene clips (168 frames at 24fps each), maintaining one character reference and visual continuity. Episode story duration 28 seconds with up to 2-second final hold inside scene 4. Funny mischievous childlike Roblox gameplay, harmless slapstick, no horror. FFmpeg is editor/QA only, never a scene generator. Fix the current production code so its schema validation accepts only valid structured dialogue speaker/text, its timing is four scenes x seven seconds, audio is clean and synced, final video is 28-30 seconds, and real media QA runs. OpenCode owns source/router/agent-dispatch repairs; Gemini owns creative prompts; NVIDIA owns scene generation. Re-dispatch every assigned agent with episode-specific work and evidence. Preserve task state and all user/runtime/production data. No smoke tests, no branches, no fake artifacts, no placeholder uploads. Publishing only after actual final MP4 review and valid channel authorization.",
+  "video_generator": "nvidia_cosmos3_nano",
+  "reasoning_provider": "gemini",
+  "engineering_executor": "opencode",
+  "scene_count": 4,
+  "scene_duration_seconds": 7,
+  "target_total_duration_seconds": 28,
+  "maximum_total_duration_seconds": 30,
+  "resolution": "720_16_9",
+  "fps": 24,
+  "frames_per_scene": 168,
+  "editor_scope": ["stitching", "audio_mix", "subtitles", "technical_qa"]
 }
