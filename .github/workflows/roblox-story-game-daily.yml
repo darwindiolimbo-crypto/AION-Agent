@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - production/roblox_story_game/episode_dispatch.json
+      - .github/aion-production-dispatch/*.json
   schedule:
     - cron: "0 1 * * *"
     - cron: "0 10 * * *"
