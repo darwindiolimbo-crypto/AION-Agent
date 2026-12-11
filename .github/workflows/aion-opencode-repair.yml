@@ -160,6 +160,10 @@ jobs:
           fi
           git diff --cached --check
           git commit -m "AION: OpenCode developer repair for task #$TASK_ID"
+          # Preserve the OpenCode patch while integrating owner/worker commits
+          # that landed after this runner checked out main. Never force-push.
+          git fetch origin main
+          git rebase origin/main
           git push origin HEAD:refs/heads/main
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
