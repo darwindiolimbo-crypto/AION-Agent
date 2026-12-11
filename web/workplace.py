@@ -26,7 +26,7 @@ from modules.tasking.assurance import task_in_active_scope, task_is_dispatchable
 from modules.tasking.policy import dependencies_ready
 
 ROOT = Path(__file__).resolve().parents[1]
-WORKPLACE_BUILD_ID = "2026.12.11-pixel-floor-r3"
+WORKPLACE_BUILD_ID = "2026.12.11-pixel-floor-r4"
 TASK_FILE = ROOT / "data" / "tasks.json"
 LOG_FILE = ROOT / "logs" / "agent.log"
 APPROVAL_FILE = ROOT / "data" / "web_approval_decisions.json"
