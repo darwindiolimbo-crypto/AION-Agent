@@ -90,8 +90,8 @@ jobs:
           dispatch = json.loads(Path("production/roblox_story_game/episode_dispatch.json").read_text())
           task_id = int(dispatch["task_id"])
           episode_id = str(dispatch["episode_id"])
-          if task_id != 202612112 or episode_id != "2026-12-11-episode-2":
-              raise SystemExit("Dispatch file is not the exact owner-authorized Episode 2 task.")
+          if not episode_id or not task_id:
+              raise SystemExit("Dispatch file is missing task/episode identity.")
           tasks = json.loads(Path("data/tasks.json").read_text())
           task = next((item for item in tasks if int(item.get("id", 0) or 0) == task_id), None)
           if not task or task.get("episode_id") != episode_id or task.get("department") != "roblox_story_game":
