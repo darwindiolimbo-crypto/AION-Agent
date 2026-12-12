@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "task_id": 202612112,
-  "episode_id": "2026-12-11-episode-2",
+  "task_id": 202612122,
+  "episode_id": "2026-12-12-episode-2",
   "slot": 2,
-  "requested_at": "2026-12-11T09:00:00Z",
+  "requested_at": "2026-12-12T14:05:00Z",
   "requested_by": "repository_owner",
-  "request": "OWNER DIRECTIVE: Read memory/ROBLOX_COMEDY_EPISODE_STANDARD.md and production/roblox_story_game/episodes/2026-12-11-episode-2/GEMINI_VIDEO_PROMPT.md. Gemini must author the final structured story, storyboard and exactly four timestamped 7-second NVIDIA prompts. NVIDIA Cosmos 3 Nano must generate four actual moving 720p 16:9 MP4 scene clips (168 frames at 24fps each), maintaining one character reference and visual continuity. Episode story duration 28 seconds with up to 2-second final hold inside scene 4. Funny mischievous childlike Roblox gameplay, harmless slapstick, no horror. FFmpeg is editor/QA only, never a scene generator. Fix the current production code so its schema validation accepts only valid structured dialogue speaker/text, its timing is four scenes x seven seconds, audio is clean and synced, final video is 28-30 seconds, and real media QA runs. OpenCode owns source/router/agent-dispatch repairs; Gemini owns creative prompts; NVIDIA owns scene generation. Re-dispatch every assigned agent with episode-specific work and evidence. Preserve task state and all user/runtime/production data. No smoke tests, no branches, no fake artifacts, no placeholder uploads. Publishing only after actual final MP4 review and valid channel authorization.",
+  "request": "OWNER DIRECTIVE: Recover today's Episode 2 production. Run Gemini's assigned episode specialists and task supervisor first; generate a unique original four-scene story from this episode task brief (never reuse a prior episode prompt); use NVIDIA Cosmos 3 Nano for one shared character reference and four real 720p 16:9 MP4 scenes at 24fps, 168 frames each; use FFmpeg only to stitch and mix audio/subtitles and perform technical QA; require complete 28-30 second MP4, thumbnail, metadata, safety/story reviews, hashes and evidence. Run YouTube preflight independently; if OAuth is unavailable, preserve the finished reviewed video and block only the upload. Do not publish placeholders. Preserve all existing history and runtime data.",
   "video_generator": "nvidia_cosmos3_nano",
   "reasoning_provider": "gemini",
   "engineering_executor": "opencode",
@@ -16,5 +16,10 @@
   "resolution": "720_16_9",
   "fps": 24,
   "frames_per_scene": 168,
-  "editor_scope": ["stitching", "audio_mix", "subtitles", "technical_qa"]
+  "editor_scope": [
+    "stitching",
+    "audio_mix",
+    "subtitles",
+    "technical_qa"
+  ]
 }
