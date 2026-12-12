@@ -2869,7 +2869,7 @@
     "department": "roblox_story_game",
     "title": "KoalaTV Roblox Story Game — 2026-12-12 Episode 2",
     "priority": "P0",
-    "status": "blocked",
+    "status": "pending",
     "assigned_agents": [
       "brain_memory",
       "animation_director",
@@ -2893,12 +2893,7 @@
       "gemini_monitor",
       "aion_developer_repair",
       "task_supervisor",
-      "task_completion_auditor",
-      "pixel_art_director",
-      "pixel_character_artist",
-      "pixel_background_artist",
-      "sprite_animator",
-      "pixel_scene_compositor"
+      "task_completion_auditor"
     ],
     "schedule": "episode_2 at 18:00 Asia/Manila",
     "cadence": "daily",
@@ -2920,13 +2915,15 @@
     "production_complete": false,
     "production_root": "production/roblox_story_game/2026-12-12-episode-2",
     "evidence_root": "reports/roblox_story_game/2026-12-12-episode-2",
-    "description": "OWNER DIRECTIVE — 2026-12-11. Replace the Top 10 music lyric-video program with a funny, mischievous Roblox-character story-game series. Produce TWO COMPLETE EPISODES PER DAY. Each episode must be an original comedic story with recognizable recurring Roblox avatars, a strong opening hook, escalating mischievous gameplay/story events, clear character dialogue or narration, visual comedy, a satisfying ending and continuity into future episodes. Production must create actual scene footage and a finished edited video; prompts, scripts, storyboards, agent responses and placeholder assets do not count as video output. Each episode requires its own script, storyboard/shot list, character and scene assets, actual recorded/rendered footage, voice/music/SFX mix, final edit, thumbnail, metadata, full-file technical QA, child-safety review, hashes and evidence. Preserve the existing KoalaTV channel identity and publish only complete owner-authorized episodes with genuine YouTube API receipts and public-visibility read-back. Gemini remains the sole reasoning provider; no paid billing or silent provider fallback. Keep two daily episode slots in Asia/Manila time. The exact capture/render method must be verified before production is marked operational. Preserve all previous music tasks and assets as historical records; do not delete them.\n\nMANDATORY 2D PIXEL-ART WORKER PIPELINE: dispatch pixel_art_director, pixel_character_artist, pixel_background_artist, sprite_animator and pixel_scene_compositor for every episode; require actual PNG sprites/backgrounds, frame animation and composited scene frames/clips with hashes before final video editing.\n\nEPISODE SLOT EXECUTION: Create episode 2026-12-12-episode-2 for 2026-12-12, slot 2 at 18:00 Asia/Manila. Use isolated episode-specific assets, state, logs, hashes and review evidence. Do not reuse another episode's assets or mark this slot complete without the actual final video file and QA evidence.",
+    "description": "OWNER DIRECTIVE — 2026-12-11. Replace the Top 10 music lyric-video program with a funny, mischievous Roblox-character story-game series. Produce TWO COMPLETE EPISODES PER DAY. Each episode must be an original comedic story with recognizable recurring Roblox avatars, a strong opening hook, escalating mischievous gameplay/story events, clear character dialogue or narration, visual comedy, a satisfying ending and continuity into future episodes. Production must create actual scene footage and a finished edited video; prompts, scripts, storyboards, agent responses and placeholder assets do not count as video output. Each episode requires its own script, storyboard/shot list, character and scene assets, actual recorded/rendered footage, voice/music/SFX mix, final edit, thumbnail, metadata, full-file technical QA, child-safety review, hashes and evidence. Preserve the existing KoalaTV channel identity and publish only complete owner-authorized episodes with genuine YouTube API receipts and public-visibility read-back. Gemini remains the sole reasoning provider; no paid billing or silent provider fallback. Keep two daily episode slots in Asia/Manila time. The exact capture/render method must be verified before production is marked operational. Preserve all previous music tasks and assets as historical records; do not delete them.\n\nMANDATORY NVIDIA VIDEO PIPELINE: Gemini creates one original episode story and exactly four seven-second timestamped scene prompts. NVIDIA Cosmos 3 Nano generates one shared character reference and four real 720p MP4 scene clips at 24fps. FFmpeg is restricted to stitching, audio mix, subtitles and technical QA; it must never generate replacement scenes. Require per-scene MP4 hashes, final 28-30 second MP4, full decode/audio QA, thumbnail, metadata and evidence.\n\nEPISODE SLOT EXECUTION: Create episode 2026-12-12-episode-2 for 2026-12-12, slot 2 at 18:00 Asia/Manila. Use isolated episode-specific assets, state, logs, hashes and review evidence. Do not reuse another episode's assets or mark this slot complete without the actual final video file and QA evidence.",
     "parent_task_id": 42,
     "episode_sequence": 2,
-    "next_action": "Dispatch all assigned episode specialists, then capture/render and verify actual complete episode footage.",
-    "paused_previous_status": "pending",
-    "paused_by_owner_directive": "2026-12-11: Replace the Top 10 music lyric-video department with funny, mischievous Roblox-character story-game production, two complete episodes per day.",
-    "blocked_reason": "PAUSED_BY_OWNER_SCOPE: this department/task is outside the current owner-approved active scope.",
-    "resume_condition": "Only a new explicit owner instruction may reactivate another department."
+    "next_action": "Dispatch the episode's active Gemini specialist team, confirm fresh handoffs and supervisor cycle, then generate and QA the four NVIDIA scenes before attempting YouTube upload.",
+    "previous_scope_block": {
+      "paused_previous_status": "pending",
+      "paused_by_owner_directive": "2026-12-11: Replace the Top 10 music lyric-video department with funny, mischievous Roblox-character story-game production, two complete episodes per day.",
+      "blocked_reason": "PAUSED_BY_OWNER_SCOPE: this department/task is outside the current owner-approved active scope.",
+      "resume_condition": "Only a new explicit owner instruction may reactivate another department."
+    }
   }
 ]
