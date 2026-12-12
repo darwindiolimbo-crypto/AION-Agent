@@ -31,6 +31,19 @@ else
   echo "WARNING: Checkout is not on main; skipping automatic update." | tee -a "$LOG_FILE"
 fi
 
+# Install OpenCode on every Codespace start as well as on first container creation.
+# This also repairs long-lived Codespaces after main has been fast-forwarded above.
+# Installation failure must not prevent the Workplace web app from starting.
+if [[ -f "$ROOT/.devcontainer/install-opencode.sh" ]]; then
+  if bash "$ROOT/.devcontainer/install-opencode.sh" >>"$LOG_FILE" 2>&1; then
+    echo "OpenCode CLI is available for this Codespace session." | tee -a "$LOG_FILE"
+  else
+    echo "WARNING: OpenCode CLI installation failed; Workplace startup will continue." | tee -a "$LOG_FILE"
+  fi
+else
+  echo "WARNING: OpenCode installer is absent from this checkout; Workplace startup will continue." | tee -a "$LOG_FILE"
+fi
+
 # The Codespaces-only auth bypass relies on GitHub's private forwarded-port access control.
 # Keep port 8765 private in .devcontainer/devcontainer.json; never make it public.
 if ! python -c 'import fastapi, uvicorn' >/dev/null 2>&1; then
