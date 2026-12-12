@@ -881,7 +881,7 @@ def process_growth_team_task(task):
         growth_executor.shutdown(wait=True)
     completed = all(
         statuses.get(agent_id, {}).get("status") in {"successful", "passed"}
-        for agent_id in assigned
+        for agent_id in specialist_agents
     )
     task["agent_cycle_complete"] = completed
     if not completed:
@@ -1322,7 +1322,13 @@ def process_independent_task_team(task, description, growth_team_context=""):
 
     task_id = int(task.get("id", 0) or 0)
     assigned = list(task.get("assigned_agents", []))
-    specialist_agents = [name for name in assigned if name != "task_supervisor"]
+    # Safety review consumes the finished script and rendered evidence, so it
+    # must not be part of the pre-production specialist quorum.
+    specialist_agents = [
+        name for name in assigned
+        if name != "task_supervisor"
+        and not (task.get("department") == "roblox_story_game" and name == "child_safety_reviewer")
+    ]
     statuses = task.setdefault("agent_statuses", {})
     cycle_started_at = str(task.get("started_at") or task.get("updated") or "")
 
