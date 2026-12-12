@@ -1,0 +1,273 @@
+{
+  "episode_title": "The Infinite Elevator Prank",
+  "logline": "Bobby and Koko convince a robotic in-game security guard that an elevator button leads to an elite VIP loot vault, leading to a dizzying comedic chase.",
+  "story_arc": "Bobby and Koko spot a glowing, unauthorized VIP elevator button in the Roblox lobby. When the stern security guard blocks their way, Koko distracts him with a fake dance emote while Bobby presses the button, triggering a hilarious vertical glitch that launches all three characters into the stratosphere before floating gently back down.",
+  "character_lock": {
+    "Bobby": "Blocky Roblox avatar with bright cyan hoodie, dark denim jeans, spiked blonde anime hair, expressive yellow block eyes, cheerful mischievous grin, and glowing blue sneakers.",
+    "Koko": "Blocky Roblox avatar with vibrant magenta beanie, oversized neon-green puffer jacket, black cargo pants, wide curious pink eyes, cheeky sideways smirk, and purple high-top shoes."
+  },
+  "global_visual_style": "Vibrant Roblox studio aesthetic, high-contrast saturated primary colors, clean glossy plastic textures, dynamic cinematic lighting, smooth 60fps-style camera motion suited for NVIDIA Cosmos 3 Nano generation.",
+  "audio_master_spec": {
+    "music": "Bouncy, playful chiptune synth-pop with upbeat percussion and quirky comedic stings.",
+    "sound_effects": "Cartoony elevator ding, squeaky Roblox walking sounds, energetic spin-dash swishes, comical boing spring bounces, and cheerful giggles.",
+    "dialogue_mix": "Clean vocal tracks, normalized loudness at -18 LUFS, perfectly balanced above background music and sound effects."
+  },
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_seconds": 0.0,
+      "end_seconds": 7.0,
+      "camera": {
+        "angle": "Low-angle medium shot",
+        "lens_framing": "35mm cinematic lens, framing Bobby and Koko from the waist up looking excitedly at a glowing gold elevator panel",
+        "camera_movement": "Slow steady push-in towards the glowing gold button at 00:00:03, shifting focus to Bobby's glowing eyes",
+        "subject_placement": "Bobby and Koko on the left side of the frame, towering gold elevator doors on the right",
+        "screen_direction": "Characters facing screen-right toward the elevator panel"
+      },
+      "setting": {
+        "time_of_day": "Bright midday virtual sunlight",
+        "exact_place": "Roblox Grand Lobby, floor 42 by the restricted executive elevators",
+        "weather": "Indoor climate-controlled, dust motes floating in sunbeams streaming through glass atrium",
+        "lighting": "Warm golden key light from the side, cool blue fill light from the lobby floor",
+        "set_dressing": "Polished reflective marble floors, neon directional arrows, sleek futuristic planters",
+        "environmental_motion": "Faint holographic security banners scrolling overhead in the background"
+      },
+      "gestures_expressions": {
+        "Bobby": "Excited body lean forward at 00:00:01, wide grin, rapidly tapping index finger toward the button, blinking twice in anticipation at 00:00:04",
+        "Koko": "Leaning over Bobby's shoulder, pointing dramatically at the glowing button with wide curious eyes, breaking into a mischievous giggling grin at 00:00:05",
+        "timing_and_reactions": "Synchronized gasp at 00:00:02, simultaneous playful nudge at 00:00:06"
+      },
+      "story_action": "Bobby and Koko discover a secret, glowing VIP elevator button behind a velvet rope in the lobby and plot to press it before security notices.",
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Look at that golden glow!",
+          "delivery": "Excited whisper, wide-eyed",
+          "timecode": "00:00:01.200",
+          "start_seconds": 0.45
+        },
+        {
+          "speaker": "Koko",
+          "text": "Press it right now!",
+          "delivery": "Mischievous giggle",
+          "timecode": "00:00:04.500",
+          "start_seconds": 3.8
+        }
+      ],
+      "audio_cues": [
+        {
+          "timestamp": "00:00:00.500",
+          "effect": "Upbeat chiptune intro swell"
+        },
+        {
+          "timestamp": "00:00:03.200",
+          "effect": "Soft electric hum from the elevator button"
+        }
+      ],
+      "nvidia_positive_prompt": "NVIDIA Cosmos 3 Nano high-quality Roblox 3D animation, medium low-angle shot, two blocky avatar friends Bobby in cyan hoodie and Koko in magenta beanie standing inside a glossy marble lobby next to a glowing gold elevator button, vibrant neon lighting, expressive facial reactions, smooth cinematic push-in camera movement, 720p, 24fps.",
+      "nvidia_negative_prompt": "blurry, low quality, distorted anatomy, realistic human skin, watermark, UI text, logos, pixel art, black and white",
+      "continuity_in": "Establish lobby environment and character starting positions.",
+      "continuity_out": "Bobby's finger is millimeters away from touching the glowing gold button as security guard enters frame left."
+    },
+    {
+      "scene_number": 2,
+      "start_seconds": 7.0,
+      "end_seconds": 14.0,
+      "camera": {
+        "angle": "Over-the-shoulder tracking shot",
+        "lens_framing": "50mm medium close-up focusing on Koko executing a sudden comical dance distraction",
+        "camera_movement": "Quick pan right to follow Koko spinning, then whip-pan back to Bobby's finger hitting the button at 00:00:09.500",
+        "subject_placement": "Koko center-frame spinning, security guard robotic avatar blocking background view",
+        "screen_direction": "Koko spinning counter-clockwise, security guard striding in from left"
+      },
+      "setting": {
+        "time_of_day": "Bright midday virtual sunlight",
+        "exact_place": "Roblox Grand Lobby, elevator foyer",
+        "weather": "Indoor climate-controlled",
+        "lighting": "Bright overhead fluorescent lights casting crisp shadows",
+        "set_dressing": "Polished floor reflecting Koko's colorful jacket, velvet ropes",
+        "environmental_motion": "Security guard's robotic antenna twitching rhythmically"
+      },
+      "gestures_expressions": {
+        "Bobby": "Quick glance back at security guard with worried expression at 00:00:08, then determined smash of the elevator button at 00:00:09.500, celebratory fist pump at 00:00:12",
+        "Koko": "Bursting into an exaggerated robotic breakdance spin at 00:00:07.500, arms flailing cheerfully, wide comical grin with tongue poking out",
+        "timing_and_reactions": "Security guard stops abruptly at 00:00:08.200, tilting head in utter robotic confusion"
+      },
+      "story_action": "Koko distracts the approaching security guard with a goofy dance routine while Bobby successfully slams the forbidden golden elevator button.",
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Check my new dance moves!",
+          "delivery": "Loud, theatrical, playful",
+          "timecode": "00:00:07.800",
+          "start_seconds": 7.45
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Button down! Run!",
+          "delivery": "Triumphant giggle",
+          "timecode": "00:00:11.200",
+          "start_seconds": 10.8
+        }
+      ],
+      "audio_cues": [
+        {
+          "timestamp": "00:00:07.500",
+          "effect": "Funky comedic beat drop"
+        },
+        {
+          "timestamp": "00:00:09.500",
+          "effect": "Loud satisfying elevator button chime and mechanical click"
+        }
+      ],
+      "nvidia_positive_prompt": "NVIDIA Cosmos 3 Nano high-quality Roblox 3D animation, over-the-shoulder tracking shot, blocky avatar Koko in magenta beanie breakdancing to distract a robotic security guard while blocky avatar Bobby in cyan hoodie presses a glowing gold elevator button, vibrant colors, expressive cartoon facial expressions, dynamic whip-pan camera movement, 720p, 24fps.",
+      "nvidia_negative_prompt": "blurry, dark, low resolution, realistic textures, text overlays, watermark, logo, jittery frames",
+      "continuity_in": "Picks up exact millisecond Bobby presses the glowing gold elevator button initiated in Scene 1.",
+      "continuity_out": "Elevator doors slide open with a flash of light, enveloping Bobby, Koko, and the confused security guard."
+    },
+    {
+      "scene_number": 3,
+      "start_seconds": 14.0,
+      "end_seconds": 21.0,
+      "camera": {
+        "angle": "Interior low-angle wide shot",
+        "lens_framing": "24mm ultra-wide lens inside the compact elevator cabin looking upward at the characters",
+        "camera_movement": "Rapid vertical tilt-up simulating intense upward acceleration, camera shaking playfully",
+        "subject_placement": "Bobby, Koko, and the stiff security guard crammed tightly together in the center",
+        "screen_direction": "Vertical upward movement, characters bouncing vertically"
+      },
+      "setting": {
+        "time_of_day": "Neon-lit interior elevator shaft",
+        "exact_place": "Inside VIP elevator cabin shooting upward past glowing floor numbers",
+        "weather": "Wind rush effect inside shaft",
+        "lighting": "Flashing neon purple and gold interior hazard lights pulsing rapidly",
+        "set_dressing": "Metallic chrome walls, glowing digital floor counter spinning wildly past 100, 500, 999",
+        "environmental_motion": "Digital floor numbers blurring upward past the glass elevator walls"
+      },
+      "gestures_expressions": {
+        "Bobby": "Hair flattened straight up from G-force, eyes wide in comical shock, holding onto Koko's puffer jacket with both hands, laughing uncontrollably at 00:00:17",
+        "Koko": "Arms raised in the air like a roller coaster rider, big joyful open-mouthed cheer, beanie nearly flying off at 00:00:16",
+        "timing_and_reactions": "Security guard stiffly holding a clipboard, blinking in dizzy confusion as numbers blur past"
+      },
+      "story_action": "The elevator activates with an extreme rocket-like vertical launch, hurtling Bobby, Koko, and the bewildered security guard straight up through the skyscraper floors.",
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "We are flying too fast!",
+          "delivery": "Strained, giggling, high-pitched",
+          "timecode": "00:00:15.100",
+          "start_seconds": 14.45
+        },
+        {
+          "speaker": "Koko",
+          "text": "Best ride ever!",
+          "delivery": "Ecstatic, triumphant cheer",
+          "timecode": "00:00:18.900",
+          "start_seconds": 17.8
+        }
+      ],
+      "audio_cues": [
+        {
+          "timestamp": "00:00:14.200",
+          "effect": "Rocket engine whoosh and ascending tone chime"
+        },
+        {
+          "timestamp": "00:00:17.500",
+          "effect": "Comical cartoon wind whistling sound"
+        }
+      ],
+      "nvidia_positive_prompt": "NVIDIA Cosmos 3 Nano high-quality Roblox 3D animation, interior wide shot looking up, blocky avatars Bobby, Koko, and a robotic security guard inside a shaking chrome elevator cabin shooting upward at extreme speed past flashing neon digital numbers, vibrant purple and gold lighting, expressive shocked and happy faces, vertical tilt-up camera motion, 720p, 24fps.",
+      "nvidia_negative_prompt": "blurry, static background, realistic humans, low poly artifacts, watermark, text, UI, logos",
+      "continuity_in": "Seamless transition from the open elevator doors into the vertical elevator shaft ascent.",
+      "continuity_out": "Elevator reaches peak altitude, doors pop open revealing a fluffy cloud platform in the sky."
+    },
+    {
+      "scene_number": 4,
+      "start_seconds": 21.0,
+      "end_seconds": 28.0,
+      "camera": {
+        "angle": "Eye-level wide panning shot",
+        "lens_framing": "40mm full-body framing capturing the cloud rooftop and the three characters floating gently",
+        "camera_movement": "Smooth pan right following Bobby and Koko stepping out onto fluffy clouds as security guard spins dizzyly",
+        "subject_placement": "Bobby and Koko on fluffy white cloud platform center-right, security guard dizzy center-left",
+        "screen_direction": "Characters stepping forward out of elevator toward screen-right"
+      },
+      "setting": {
+        "time_of_day": "Golden hour sunset above the Roblox city clouds",
+        "exact_place": "Secret Cloud Lounge VIP rooftop above floor 1000",
+        "weather": "Gentle floating wisps of pink and orange cloud mist",
+        "lighting": "Warm glowing sunset orange rim light, soft pastel sky gradients",
+        "set_dressing": "Fluffy white cloud blocks, floating neon Roblox logo sign, glowing arcade machine",
+        "environmental_motion": "Soft drifting cloud particles floating across the foreground"
+      },
+      "gestures_expressions": {
+        "Bobby": "Landing gracefully on bouncy clouds, giving a cheerful thumbs up to camera, smiling brightly at 00:00:23",
+        "Koko": "Doing a happy little victory hop on the clouds, pointing at the secret arcade machine with a cheeky grin at 00:00:25",
+        "timing_and_reactions": "Security guard stumbles out of elevator, spins in a circle with dizzy spiral eyes, then shrugs good-naturedly and joins the fun at 00:00:26.500"
+      },
+      "story_action": "The elevator arrives at the secret sky rooftop where Bobby, Koko, and the reformed security guard celebrate their wild ride with a goofy group dance.",
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "We made it to the cloud lounge!",
+          "delivery": "Proud, cheerful, celebratory",
+          "timecode": "00:00:22.400",
+          "start_seconds": 21.45
+        },
+        {
+          "speaker": "Koko",
+          "text": "Security guard approves!",
+          "delivery": "Playful laugh, joyful",
+          "timecode": "00:00:26.100",
+          "start_seconds": 24.8
+        }
+      ],
+      "audio_cues": [
+        {
+          "timestamp": "00:00:21.800",
+          "effect": "Soft magical ding and gentle harp strum"
+        },
+        {
+          "timestamp": "00:00:25.000",
+          "effect": "Upbeat happy outro chiptune melody"
+        }
+      ],
+      "nvidia_positive_prompt": "NVIDIA Cosmos 3 Nano high-quality Roblox 3D animation, eye-level wide shot, blocky avatars Bobby in cyan hoodie and Koko in magenta beanie stepping out onto fluffy sunset cloud platforms alongside a dizzy robotic security guard, warm golden hour lighting, vibrant pastel sky, joyful expressions, smooth panning camera movement, 720p, 24fps.",
+      "nvidia_negative_prompt": "blurry, dark, realistic textures, low quality, watermarks, UI, subtitles, text overlays, logos",
+      "continuity_in": "Elevator doors opening at the top of the shaft onto the cloud platform.",
+      "continuity_out": "Final freeze-frame celebratory pose with KoalaTV color grading and bright satisfying end beat."
+    }
+  ],
+  "negative_prompt_global": "realistic human skin, photorealism, horror, blood, weapons, dangerous stunts, bullying, hateful symbols, blurry, grainy, low resolution, watermark, UI text, logos, pixel art, static slideshow, 2D sprites",
+  "continuity_map": {
+    "character_consistency": "Bobby wears his cyan hoodie, dark denim, and spiked blonde hair in every scene. Koko wears her magenta beanie and neon-green puffer jacket continuously.",
+    "prop_continuity": "The glowing gold elevator button and futuristic chrome elevator cabin remain visually identical across scenes 1, 2, and 3.",
+    "location_progression": "Smooth progression from Roblox lobby floor 42 (scenes 1-2) to the vertical elevator shaft (scene 3) to the secret sky cloud lounge (scene 4)."
+  },
+  "youtube_metadata": {
+    "title": "The Infinite Elevator Prank! 🛗✨ Roblox Comedy Story",
+    "description": "Bobby and Koko discover a secret VIP elevator button in the Roblox lobby! Watch what happens when they trick the security guard and take the ultimate rocket elevator ride up to the secret cloud lounge. Fun, family-friendly Roblox comedy for everyone!",
+    "tags": [
+      "Roblox",
+      "RobloxStory",
+      "RobloxComedy",
+      "BobbyAndKoko",
+      "GamingComedy",
+      "FunnyRoblox",
+      "KoalaTV"
+    ]
+  },
+  "thumbnail_brief": "Vibrant, high-contrast thumbnail featuring Bobby in his cyan hoodie and Koko in her magenta beanie soaring upward in a shiny chrome elevator past glowing gold numbers, with wide cartoon eyes and joyful expressions against a bright neon Roblox lobby background.",
+  "made_for_kids": true,
+  "title": "The Infinite Elevator Prank",
+  "youtube_description": "Bobby and Koko discover a secret VIP elevator button in the Roblox lobby! Watch what happens when they trick the security guard and take the ultimate rocket elevator ride up to the secret cloud lounge. Fun, family-friendly Roblox comedy for everyone!",
+  "youtube_tags": [
+    "Roblox",
+    "RobloxStory",
+    "RobloxComedy",
+    "BobbyAndKoko",
+    "GamingComedy",
+    "FunnyRoblox",
+    "KoalaTV"
+  ]
+}
