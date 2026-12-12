@@ -99,13 +99,26 @@ def validate_task(task_id, episode_id):
 
 def generate_story(task, episode_id):
     prompt_path = ROOT / "production" / "roblox_story_game" / "episodes" / episode_id / "GEMINI_VIDEO_PROMPT.md"
-    if not prompt_path.is_file():
-        raise RuntimeError(f"Episode-specific Gemini prompt is missing: {prompt_path.relative_to(ROOT)}; refusing to reuse another episode prompt.")
     memory_path = ROOT / "memory" / "ROBLOX_COMEDY_EPISODE_STANDARD.md"
-    if not prompt_path.is_file() or not memory_path.is_file():
-        raise RuntimeError("Canonical Roblox Gemini prompt or owner-pinned episode standard is missing.")
-    canonical_prompt = prompt_path.read_text(encoding="utf-8")
+    if not memory_path.is_file():
+        raise RuntimeError("Owner-pinned Roblox episode standard is missing.")
     owner_standard = memory_path.read_text(encoding="utf-8")
+    if prompt_path.is_file():
+        canonical_prompt = prompt_path.read_text(encoding="utf-8")
+        prompt_source = "episode-specific canonical prompt"
+    else:
+        # Never silently reuse another episode's story. When the scheduled prompt
+        # package is absent, Gemini creates a fresh story from this task's own brief.
+        canonical_prompt = (
+            "No episode-specific prompt package exists yet for " + episode_id + ". "
+            "Create a completely original, harmless, funny Roblox gameplay story "
+            "for recurring characters Bobby and Koko. Use this task brief as the "
+            "episode-specific creative seed: " + str(task.get("description", "")).strip()
+            + ". Do not reuse the plot, scene beats, dialogue, or visual gags from any "
+            "previous episode. Follow the four-scene, seven-second-per-scene format."
+        )
+        prompt_source = "fresh Gemini story from episode task brief"
+
     prompt = (
         "You are Gemini, the sole creative director and prompt author for this Roblox episode. "
         "Follow the owner-pinned standard and canonical episode prompt below; these supersede every "
