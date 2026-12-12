@@ -6,7 +6,8 @@
   ],
   "allowed_task_ids": [
     42,
-    202612112
+    202612112,
+    202612122
   ],
   "pause_all_other_departments": true,
   "owner_directive": "2026-12-11: Replace the Top 10 music lyric-video department with funny, mischievous Roblox-character story-game production, two complete episodes per day.",
@@ -23,20 +24,20 @@
     "YouTube performs copyright detection and enforcement on submitted episodes; do not add independent pre-upload rights-clearance gates or predict Content ID outcomes."
   ],
   "last_materialized_episode": {
-    "episode_id": "2026-12-11-episode-2",
-    "task_id": 202612112,
+    "episode_id": "2026-12-12-episode-2",
+    "task_id": 202612122,
     "slot": "episode_2",
-    "materialized_at": "2026-12-11T09:45:43+08:00",
-    "created_by": "owner_directive"
+    "materialized_at": "2026-12-12T10:58:13.791266+08:00",
+    "created_by": "daily_scheduler"
   },
   "dispatch_request": {
     "task_ids": [
-      202612112
+      202612122
     ],
-    "requested_at": "2026-12-11T05:47:00Z",
+    "requested_at": "2026-12-12T13:55:00Z",
     "requested_by": "owner",
-    "purpose": "Single recovery dispatch after specialist evidence preservation and recovery regression tests passed.",
+    "purpose": "Owner-requested recovery of today's Roblox Episode 2 production after repairing preflight/dispatch ordering.",
     "one_shot": true,
-    "retry": 3
+    "retry": 1
   }
 }
