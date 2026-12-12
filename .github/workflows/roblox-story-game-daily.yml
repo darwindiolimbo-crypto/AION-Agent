@@ -161,8 +161,8 @@ jobs:
           name: roblox-story-game-${{ steps.episode.outputs.episode_id || github.run_number }}
           path: |
             data/tasks.json
-            data/task_state/task_202612112.json
-            reports/agent_runs/task_202612112/
+            data/task_state/task_${{ steps.episode.outputs.task_id }}.json
+            reports/agent_runs/task_${{ steps.episode.outputs.task_id }}/
 
             production/roblox_story_game/episodes/*/deliveries/*/episode_final.mp4
             production/roblox_story_game/episodes/*/deliveries/*/nvidia_scenes/*.mp4
