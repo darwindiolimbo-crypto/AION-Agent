@@ -750,7 +750,15 @@ def process_growth_team_task(task):
     context = load_supervisor_context(task)
     campaign_targets = _read_json_file(GROWTH_TARGETS, {})
     assigned = list(task.get("assigned_agents", []))
-    specialist_agents = [name for name in assigned if name != "task_supervisor"]
+    # Roblox child-safety review is intentionally deferred until the production
+    # pipeline has generated the actual episode script, rendered contact sheet,
+    # and technical QA. The production runner performs that independent review
+    # before approval/publication; dispatching it here creates a dependency loop.
+    specialist_agents = [
+        name for name in assigned
+        if name != "task_supervisor"
+        and not (task.get("department") == "roblox_story_game" and name == "child_safety_reviewer")
+    ]
     statuses = task.setdefault("agent_statuses", {})
     for agent_id in assigned:
         if statuses.get(agent_id, {}).get("status") not in {"successful", "passed"}:
