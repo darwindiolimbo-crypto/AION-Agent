@@ -1,0 +1,40 @@
+{
+  "run_id": "20261212_episode2",
+  "completed_at": "2026-12-12T15:12:47.229801+00:00",
+  "video_path": "/home/runner/work/AION-Agent/AION-Agent/production/video_out/aion_20261212_episode2.mp4",
+  "video_url": "",
+  "publication_verified": false,
+  "plan": {
+    "topic_slug": "kokos-gumtree-capers-ep-2",
+    "title": "Mischievous Little Koala: The Great Eucalyptus-Sneeze Caper",
+    "description": "Join Koa in Episode 2 for a hilarious jungle adventure packed with sticky situations, big sneezes, and sweet forest friendships! #KoalaCapers #KidsAnimation",
+    "tags": [
+      "koala",
+      "kidsanimation",
+      "familyfriendly",
+      "gumtreecapers"
+    ],
+    "scenes": [
+      {
+        "narration": "Uh-oh... eucalyptus fluff incoming! ACHOO-KOALA!",
+        "headline": "Part 1: The Tickly Treehouse",
+        "accent_color": "#22C55E"
+      },
+      {
+        "narration": "Hark! King Koa the First decrees that all eucalyptus leaves must be worn as stylish headwear today!",
+        "headline": "Part 2: The Gum-Leaf Giggles",
+        "accent_color": "#EAB308"
+      },
+      {
+        "narration": "My tail is glued to a gum nut! Let's pull together for a massive rescue pop and splash!",
+        "headline": "Part 3: The Sticky Situation",
+        "accent_color": "#F97316"
+      },
+      {
+        "narration": "Why do koalas love gum trees? Because they always stick together! Goodnight, forest friends.",
+        "headline": "Part 4: Sunset Songs",
+        "accent_color": "#8B5CF6"
+      }
+    ]
+  }
+}
