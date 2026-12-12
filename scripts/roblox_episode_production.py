@@ -100,7 +100,7 @@ def validate_task(task_id, episode_id):
 def generate_story(task, episode_id):
     prompt_path = ROOT / "production" / "roblox_story_game" / "episodes" / episode_id / "GEMINI_VIDEO_PROMPT.md"
     if not prompt_path.is_file():
-        prompt_path = ROOT / "production" / "roblox_story_game" / "episodes" / "2026-12-11-episode-2" / "GEMINI_VIDEO_PROMPT.md"
+        raise RuntimeError(f"Episode-specific Gemini prompt is missing: {prompt_path.relative_to(ROOT)}; refusing to reuse another episode prompt.")
     memory_path = ROOT / "memory" / "ROBLOX_COMEDY_EPISODE_STANDARD.md"
     if not prompt_path.is_file() or not memory_path.is_file():
         raise RuntimeError("Canonical Roblox Gemini prompt or owner-pinned episode standard is missing.")
@@ -122,7 +122,7 @@ def generate_story(task, episode_id):
         "Output keys: episode_title, logline, story_arc, character_lock, global_visual_style, "
         "audio_master_spec, scenes, negative_prompt_global, continuity_map, youtube_metadata, "
         "thumbnail_brief, made_for_kids. youtube_metadata must include title, description and at least "
-        "six tags. The story is the Great Bubble Button Prank specified in the canonical prompt. "
+        "six tags. Follow the unique story seed and creative direction in this episode-specific canonical prompt; do not reuse another episode's plot. "
         "Episode ID: " + episode_id + "\n\n"
         "OWNER-PINNED STANDARD:\n" + owner_standard + "\n\n"
         "CANONICAL GEMINI PROMPT:\n" + canonical_prompt
@@ -195,10 +195,19 @@ def generate_story(task, episode_id):
         raise ValueError("At least one short, timed dialogue line is required.")
     return story, provider
 
-def nvidia_call(payload, label, timeout=2400):
-    key = os.getenv("NVIDIA_API_KEY", "").strip()
-    if not key:
+def nvidia_api_key():
+    """Extract exactly one NVIDIA token, tolerating an accidentally pasted curl command."""
+    raw = os.getenv("NVIDIA_API_KEY", "").strip()
+    if not raw:
         raise RuntimeError("NVIDIA_API_KEY is missing from GitHub Actions secrets.")
+    matches = list(dict.fromkeys(re.findall(r"(?<![A-Za-z0-9_-])nvapi-[A-Za-z0-9_-]{20,}(?![A-Za-z0-9_-])", raw)))
+    if len(matches) != 1:
+        raise RuntimeError("NVIDIA_API_KEY must contain exactly one recognizable nvapi- token; no NVIDIA request was sent.")
+    return matches[0]
+
+
+def nvidia_call(payload, label, timeout=2400):
+    key = nvidia_api_key()
     body = json.dumps(payload).encode("utf-8")
     request = urllib.request.Request(NVIDIA_ENDPOINT, data=body, headers={
         "Authorization": "Bearer " + key,
@@ -461,7 +470,7 @@ def render_video(clips, voice, music, sfx, subtitles, output):
         raise RuntimeError("Final MP4 failed codec, resolution, audio-stream or duration QA.")
     run(["ffmpeg","-nostdin","-v","error","-i",str(output),"-f","null","-"],1200)
     volume=run(["ffmpeg","-nostdin","-hide_banner","-i",str(output),"-map","0:a:0","-af","volumedetect","-f","null","-"],180)
-    match=re.search(r"mean_volume:\\s*(-?\\d+(?:\\.\\d+)?)\\s*dB",volume)
+    match=re.search(r"mean_volume:\s*(-?\d+(?:\.\d+)?)\s*dB",volume)
     if not match or float(match.group(1))<=-42: raise RuntimeError("Final audio failed audible-level QA.")
     return {"status":"passed","video_generator":"NVIDIA Cosmos 3 Nano","editor":"FFmpeg mux/transcode only; no generated scenes",
         "duration_seconds":round(duration,3),"resolution":[WIDTH_OUT,HEIGHT_OUT],"frame_rate":OUTPUT_FPS,
@@ -556,7 +565,7 @@ def produce(task_id,episode_id):
             "metadata_sha256":metadata_digest(story["title"],story["youtube_description"],"20",story["youtube_tags"],thumbnail_sha256=file_digest(thumbnail),thumbnail_brief=story["thumbnail_brief"]),
             "file_sha256":file_digest(video),"approved_at":datetime.now(timezone.utc).isoformat()}
         write_json(out/"episode_approval.json",approval)
-        if os.getenv("AION_YOUTUBE_PREFLIGHT_STATUS", "success").strip().lower() != "success":
+        if os.getenv("AION_YOUTUBE_PREFLIGHT_STATUS", "").strip().lower() != "success":
             receipt.update({
                 "status": "VIDEO_READY_UPLOAD_BLOCKED",
                 "completed_at": datetime.now(timezone.utc).isoformat(),
@@ -614,7 +623,10 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__); parser.add_argument("--task-id",type=int,required=True); parser.add_argument("--episode-id",required=True)
     args=parser.parse_args()
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{2,79}",args.episode_id): parser.error("Invalid episode ID.")
-    if not os.getenv("NVIDIA_API_KEY","").strip(): raise SystemExit("NVIDIA_API_KEY is required; refusing procedural video fallback.")
+    try:
+        nvidia_api_key()
+    except RuntimeError as error:
+        raise SystemExit(str(error))
     if not shutil.which("ffmpeg") or not shutil.which("ffprobe"): raise SystemExit("FFmpeg/FFprobe are required only for editing and technical QA.")
     print(json.dumps(produce(args.task_id,args.episode_id),ensure_ascii=False,indent=2)); return 0
 
