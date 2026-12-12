@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T15:56:57.000379Z",
+  "generated_at": "2026-12-12T15:13:02.456761Z",
   "scope": "read_only_youtube_data_api_and_local_upload_ledger",
   "api_visibility_limit": "The standard YouTube Data API does not expose monetization-only Content ID claims, Studio Copyright column details, or strike counts. Absence of API alerts is NOT proof of no claims.",
   "status": "BLOCKED_AUTH",
