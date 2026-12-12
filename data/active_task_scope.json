@@ -7,6 +7,7 @@
   "allowed_task_ids": [
     42,
     202612112,
+    202612121,
     202612122
   ],
   "pause_all_other_departments": true,
@@ -24,11 +25,10 @@
     "YouTube performs copyright detection and enforcement on submitted episodes; do not add independent pre-upload rights-clearance gates or predict Content ID outcomes."
   ],
   "last_materialized_episode": {
-    "episode_id": "2026-12-12-episode-2",
-    "task_id": 202612122,
-    "slot": "episode_2",
-    "materialized_at": "2026-12-12T10:58:13.791266+08:00",
-    "created_by": "daily_scheduler"
+    "episode_id": "2026-12-12-episode-1",
+    "task_id": 202612121,
+    "slot": "episode_1",
+    "materialized_at": "2026-12-12T23:26:23.126725+08:00"
   },
   "dispatch_request": {
     "task_ids": [
