@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "task_id": 202612122,
+  "agent_id": "gemini_monitor",
+  "inputs": [
+    {
+      "task_id": 202612122,
+      "agent_status": "responded"
+    }
+  ],
+  "outputs": [
+    {
+      "log_path": "reports/agent_runs/task_202612122/20261212T135435986769Z_gemini_monitor_responded.md"
+    }
+  ],
+  "evidence": [],
+  "next_owner": "task_supervisor",
+  "created_at": "2026-12-12T13:54:35+00:00"
+}

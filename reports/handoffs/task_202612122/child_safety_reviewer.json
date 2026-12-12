@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "task_id": 202612122,
+  "agent_id": "child_safety_reviewer",
+  "inputs": [
+    {
+      "task_id": 202612122,
+      "agent_status": "failed"
+    }
+  ],
+  "outputs": [
+    {
+      "log_path": "reports/agent_runs/task_202612122/20261212T135232514670Z_child_safety_reviewer_failed.md"
+    }
+  ],
+  "evidence": [],
+  "next_owner": "task_supervisor",
+  "created_at": "2026-12-12T13:52:32+00:00"
+}
