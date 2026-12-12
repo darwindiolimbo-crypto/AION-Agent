@@ -77,7 +77,10 @@ def validate_task(task_id, episode_id):
         raise RuntimeError("Task execution cycle has no valid started_at timestamp.")
     missing = []
     for role in task.get("assigned_agents", []):
-        if role == "task_supervisor":
+        # This role cannot review the episode before Gemini creates it. The
+        # independent production-stage reviewer below inspects the actual
+        # generated story, representative rendered frames and technical QA.
+        if role in {"task_supervisor", "child_safety_reviewer"}:
             continue
         record = task.get("agent_statuses", {}).get(role, {})
         if record.get("status") not in {"responded", "successful", "passed"}:
@@ -93,7 +96,7 @@ def validate_task(task_id, episode_id):
     if missing:
         raise RuntimeError("Missing fresh specialist handoffs for this execution cycle: " + ", ".join(missing))
     if task.get("agent_cycle_complete") is not True:
-        raise RuntimeError("Task supervisor has not completed the specialist cycle.")
+        raise RuntimeError("Task supervisor has not completed the pre-production specialist cycle.")
     # NVIDIA Cosmos supplies all final scene footage; pixel-art assets are not a production prerequisite.
     return task
 
