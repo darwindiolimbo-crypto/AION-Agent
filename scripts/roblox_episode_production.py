@@ -80,7 +80,9 @@ def validate_task(task_id, episode_id):
         # This role cannot review the episode before Gemini creates it. The
         # independent production-stage reviewer below inspects the actual
         # generated story, representative rendered frames and technical QA.
-        if role in {"task_supervisor", "child_safety_reviewer"}:
+        # Publisher and child-safety review require the rendered episode.
+        # They must run after rendering, not block the render they depend on.
+        if role in {"task_supervisor", "child_safety_reviewer", "youtube_publisher"}:
             continue
         record = task.get("agent_statuses", {}).get(role, {})
         if record.get("status") not in {"responded", "successful", "passed"}:
