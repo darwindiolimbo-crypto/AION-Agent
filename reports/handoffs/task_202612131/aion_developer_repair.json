@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "task_id": 202612131,
+  "agent_id": "aion_developer_repair",
+  "inputs": [
+    {
+      "task_id": 202612131,
+      "agent_status": "responded"
+    }
+  ],
+  "outputs": [
+    {
+      "log_path": "reports/agent_runs/task_202612131/20261213T142006822044Z_aion_developer_repair_responded.md"
+    }
+  ],
+  "evidence": [],
+  "next_owner": "task_supervisor",
+  "created_at": "2026-12-13T14:20:06+00:00"
+}
