@@ -1322,12 +1322,16 @@ def process_independent_task_team(task, description, growth_team_context=""):
 
     task_id = int(task.get("id", 0) or 0)
     assigned = list(task.get("assigned_agents", []))
-    # Safety review consumes the finished script and rendered evidence, so it
-    # must not be part of the pre-production specialist quorum.
+    # Safety review and YouTube publication consume rendered deliverables.
+    # They are downstream gates/actions, not prerequisites for starting production:
+    # requiring youtube_publisher here deadlocks the render because no MP4 exists yet.
     specialist_agents = [
         name for name in assigned
         if name != "task_supervisor"
-        and not (task.get("department") == "roblox_story_game" and name == "child_safety_reviewer")
+        and not (
+            task.get("department") == "roblox_story_game"
+            and name in {"child_safety_reviewer", "youtube_publisher"}
+        )
     ]
     statuses = task.setdefault("agent_statuses", {})
     cycle_started_at = str(task.get("started_at") or task.get("updated") or "")
