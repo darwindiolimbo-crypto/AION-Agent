@@ -40,19 +40,13 @@
   "updated": "2026-12-12T14:08:00.949569Z",
   "agent_statuses": {
     "task_completion_auditor": {
-      "status": "responded",
-      "updated_at": "2026-12-13T00:10:47+00:00",
-      "log_path": "reports/agent_runs/task_202612122/20261213T001047184459Z_task_completion_auditor_responded.md",
+      "status": "successful",
+      "updated_at": "2026-12-13T04:51:53+00:00",
+      "log_path": "reports/agent_runs/task_202612122/20261213T045153080847Z_task_completion_auditor_successful.md",
       "provider": "gemini",
       "model": "gemini-3.5-flash-lite",
       "repair_attempt": 0,
-      "error": null,
-      "communication_message_ids": [
-        "dfacc0c9-3cfa-4f89-944b-98985ce0196c",
-        "1c7dc347-176d-4fd2-8f2d-c026b99474ce",
-        "fbaab0c8-330d-445f-a072-bfe89812908c",
-        "f6f937ea-44ed-43f8-806f-f8236cab51bb"
-      ]
+      "error": null
     },
     "task_supervisor": {
       "status": "responded",
