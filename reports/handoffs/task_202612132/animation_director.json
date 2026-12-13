@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "task_id": 202612132,
+  "agent_id": "animation_director",
+  "inputs": [
+    {
+      "task_id": 202612132,
+      "agent_status": "responded"
+    }
+  ],
+  "outputs": [
+    {
+      "log_path": "reports/agent_runs/task_202612132/20261213T014031990835Z_animation_director_responded.md"
+    }
+  ],
+  "evidence": [],
+  "next_owner": "task_supervisor",
+  "created_at": "2026-12-13T01:40:31+00:00"
+}

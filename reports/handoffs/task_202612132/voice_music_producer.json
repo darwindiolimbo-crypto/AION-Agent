@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "task_id": 202612132,
+  "agent_id": "voice_music_producer",
+  "inputs": [
+    {
+      "task_id": 202612132,
+      "agent_status": "failed"
+    }
+  ],
+  "outputs": [
+    {
+      "log_path": "reports/agent_runs/task_202612132/20261213T014227023875Z_voice_music_producer_failed.md"
+    }
+  ],
+  "evidence": [],
+  "next_owner": "task_supervisor",
+  "created_at": "2026-12-13T01:42:27+00:00"
+}
