@@ -291,17 +291,13 @@
       ]
     },
     "task_completion_auditor": {
-      "status": "responded",
-      "updated_at": "2026-12-14T15:35:37+00:00",
-      "log_path": "reports/agent_runs/task_202612141/20261214T153537470391Z_task_completion_auditor_responded.md",
+      "status": "successful",
+      "updated_at": "2026-12-14T22:32:05+00:00",
+      "log_path": "reports/agent_runs/task_202612141/20261214T223205304933Z_task_completion_auditor_successful.md",
       "provider": "gemini",
-      "model": "gemini-3.1-flash-lite",
+      "model": "gemini-3.5-flash-lite",
       "repair_attempt": 0,
-      "error": null,
-      "communication_message_ids": [
-        "e4dbe7dc-05aa-4db8-b187-bb587a2b3c32",
-        "1771b27f-d713-4e6a-bdd4-8a713fb34e84"
-      ]
+      "error": null
     },
     "pixel_art_director": {
       "status": "responded",
