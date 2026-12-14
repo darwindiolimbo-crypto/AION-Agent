@@ -7,7 +7,7 @@
   "department": "roblox_story_game",
   "title": "KoalaTV Roblox Story Game — 2026-12-14 Episode 2",
   "priority": "P0",
-  "status": "review_required",
+  "status": "pending",
   "assigned_agents": [
     "brain_memory",
     "animation_director",
@@ -42,7 +42,7 @@
   "cadence": "daily",
   "timezone": "Asia/Manila",
   "created": "2026-12-14T09:28:15.137851+08:00",
-  "updated": "2026-12-14T09:28:15.137851+08:00",
+  "updated": "2026-12-14T09:11:36.035395Z",
   "agent_statuses": {
     "task_supervisor": {
       "status": "responded",
@@ -410,7 +410,7 @@
   "description": "OWNER DIRECTIVE — 2026-12-11. Replace the Top 10 music lyric-video program with a funny, mischievous Roblox-character story-game series. Produce TWO COMPLETE EPISODES PER DAY. Each episode must be an original comedic story with recognizable recurring Roblox avatars, a strong opening hook, escalating mischievous gameplay/story events, clear character dialogue or narration, visual comedy, a satisfying ending and continuity into future episodes. Production must create actual scene footage and a finished edited video; prompts, scripts, storyboards, agent responses and placeholder assets do not count as video output. Each episode requires its own script, storyboard/shot list, character and scene assets, actual recorded/rendered footage, voice/music/SFX mix, final edit, thumbnail, metadata, full-file technical QA, child-safety review, hashes and evidence. Preserve the existing KoalaTV channel identity and publish only complete owner-authorized episodes with genuine YouTube API receipts and public-visibility read-back. Gemini remains the sole reasoning provider; no paid billing or silent provider fallback. Keep two daily episode slots in Asia/Manila time. The exact capture/render method must be verified before production is marked operational. Preserve all previous music tasks and assets as historical records; do not delete them.\n\nMANDATORY 2D PIXEL-ART WORKER PIPELINE: dispatch pixel_art_director, pixel_character_artist, pixel_background_artist, sprite_animator and pixel_scene_compositor for every episode; require actual PNG sprites/backgrounds, frame animation and composited scene frames/clips with hashes before final video editing.\n\nEPISODE SLOT EXECUTION: Create episode 2026-12-14-episode-2 for 2026-12-14, slot 2 at 18:00 Asia/Manila. Use isolated episode-specific assets, state, logs, hashes and review evidence. Do not reuse another episode's assets or mark this slot complete without the actual final video file and QA evidence.",
   "parent_task_id": 42,
   "episode_sequence": 2,
-  "next_action": "Dispatch all assigned episode specialists, then capture/render and verify actual complete episode footage.",
+  "next_action": "Request NVIDIA to enable Cosmos 3 Nano Public API Endpoint access for this account, or set the GitHub Actions secret NVIDIA_COSMOS_ENDPOINT to the exact provisioned NVIDIA URL; then retry this same episode ID.",
   "started_at": "2026-12-14T01:28:15.439820Z",
   "skill_usage": {
     "brain_memory": {
@@ -760,5 +760,8 @@
     "generated_at": "2026-12-14T01:38:11+00:00"
   },
   "processed_at": "2026-12-14T09:09:23.039176Z",
-  "report": "reports/task_202612142_20261214T090923Z.md"
+  "report": "reports/task_202612142_20261214T090923Z.md",
+  "last_error": "RuntimeError: NVIDIA Cosmos 3 Nano returned plain-text HTTP 404 during character reference generation (model_mode=text2image) at https://ai.api.nvidia.com/v1/cosmos/nvidia/cosmos3-nano. The endpoint path matches NVIDIA's published API, so this response is consistent with missing Public API Endpoints permission or Cosmos3-Nano model provisioning for the NVIDIA organization. Verify that NVIDIA has enabled public API inference for this organization, or set NVIDIA_COSMOS_ENDPOINT to the exact provisioned URL supplied by NVIDIA. No provider fallback was attempted. Response: 404 page not found\n",
+  "last_production_attempt": "2026-12-14T09:11:36.033419+00:00",
+  "production_receipt": "production/roblox_story_game/episodes/2026-12-14-episode-2/deliveries/20261214T091124Z/episode_receipt.json"
 }

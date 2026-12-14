@@ -1,0 +1,114 @@
+{
+  "episode_id": "2026-12-14-episode-2",
+  "duration_seconds": 28,
+  "scene_count": 4,
+  "fps": 24,
+  "frames_per_scene": 168,
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_seconds": 0.0,
+      "end_seconds": 7.0,
+      "camera": "Wide shot, kitchen, low angle, static, capturing floor to ceiling.",
+      "setting": "Modern Roblox kitchen with wooden cabinets and a kitchen island.",
+      "gestures_expressions": "Bobby looks excited holding glowing boots; Koko watching curiously.",
+      "story_action": "Bobby puts on the boots, his feet lift instantly off the ground, he looks surprised.",
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Check these cool boots!",
+          "start_seconds": 0.45
+        },
+        {
+          "speaker": "Koko",
+          "text": "Wait, are they heavy?",
+          "start_seconds": 3.8
+        }
+      ],
+      "audio_cues": "00:00 Mechanical boot click, 00:03 Whimsical floating 'whoosh' sound.",
+      "nvidia_positive_prompt": "Roblox character Bobby wearing neon boots, floating upwards in a kitchen, wide shot, high quality, 3D render, expressive shocked face.",
+      "nvidia_negative_prompt": "pixel art, 2d, logo, text, horror, dark, blurry, low resolution, multiple characters.",
+      "continuity_in": "Beginning of episode.",
+      "continuity_out": "Bobby is floating mid-air near the ceiling."
+    },
+    {
+      "scene_number": 2,
+      "start_seconds": 7.0,
+      "end_seconds": 14.0,
+      "camera": "Medium tracking shot, following Bobby drifting toward the ceiling.",
+      "setting": "Kitchen ceiling area with hanging pot rack.",
+      "gestures_expressions": "Bobby flailing arms, Koko grabbing Bobby's hand to pull him down.",
+      "story_action": "Bobby reaches the ceiling, Koko holds onto him, Koko starts floating too.",
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Oh no, I'm stuck!",
+          "start_seconds": 7.45
+        },
+        {
+          "speaker": "Koko",
+          "text": "Let me pull you down!",
+          "start_seconds": 10.8
+        }
+      ],
+      "audio_cues": "00:08 Clattering of pots, 00:12 Funny 'boing' sound effect.",
+      "nvidia_positive_prompt": "Roblox characters Bobby and Koko floating on the kitchen ceiling, struggling, bright kitchen lighting, 3D render, funny expression.",
+      "nvidia_negative_prompt": "pixel art, 2d, logo, text, horror, dark, blurry, low resolution.",
+      "continuity_in": "Bobby floating near the ceiling.",
+      "continuity_out": "Both characters stuck on the ceiling."
+    },
+    {
+      "scene_number": 3,
+      "start_seconds": 14.0,
+      "end_seconds": 21.0,
+      "camera": "Close-up, focusing on their upside-down expressions.",
+      "setting": "Upside-down perspective of the kitchen island below.",
+      "gestures_expressions": "Koko looking dizzy, Bobby trying to tap the boot buttons.",
+      "story_action": "Bobby hits the button on the boot, sparking occurs, they start spinning slowly.",
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Button is jammed, help!",
+          "start_seconds": 14.45
+        },
+        {
+          "speaker": "Koko",
+          "text": "Stop spinning, I'm dizzy!",
+          "start_seconds": 17.8
+        }
+      ],
+      "audio_cues": "00:15 Electric spark sound, 00:18 Dizziness chime.",
+      "nvidia_positive_prompt": "Close-up on two Roblox characters upside down, swirling motion, kitchen ceiling in background, 3D render, funny reaction.",
+      "nvidia_negative_prompt": "pixel art, 2d, logo, text, horror, dark, blurry, low resolution.",
+      "continuity_in": "Both stuck on the ceiling.",
+      "continuity_out": "Boots sparking and malfunctioning."
+    },
+    {
+      "scene_number": 4,
+      "start_seconds": 21.0,
+      "end_seconds": 28.0,
+      "camera": "Wide shot, suddenly dropping to the floor view.",
+      "setting": "Kitchen floor with characters landing in a pile of snacks.",
+      "gestures_expressions": "Characters laughing, relief expressions, looking at the camera.",
+      "story_action": "Boots power down, they drop safely onto the floor mat.",
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Well, that was fun.",
+          "start_seconds": 21.45
+        },
+        {
+          "speaker": "Koko",
+          "text": "Never doing that again!",
+          "start_seconds": 24.8
+        }
+      ],
+      "audio_cues": "00:22 'Thud' sound, 00:25 Cheerful laughter, 00:27 Upbeat closing music.",
+      "nvidia_positive_prompt": "Roblox characters landing on kitchen floor, laughing, happy faces, 3D render, bright environment.",
+      "nvidia_negative_prompt": "pixel art, 2d, logo, text, horror, dark, blurry, low resolution.",
+      "continuity_in": "Falling from the ceiling.",
+      "continuity_out": "Final landing shot."
+    }
+  ],
+  "continuity_map": "Scene 1 -> 2: Bobby floats to ceiling. Scene 2 -> 3: Koko caught on ceiling. Scene 3 -> 4: Malfunction causes sudden drop."
+}
