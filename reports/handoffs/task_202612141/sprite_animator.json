@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "task_id": 202612141,
+  "agent_id": "sprite_animator",
+  "inputs": [
+    {
+      "task_id": 202612141,
+      "agent_status": "responded"
+    }
+  ],
+  "outputs": [
+    {
+      "log_path": "reports/agent_runs/task_202612141/20261214T153435433456Z_sprite_animator_responded.md"
+    }
+  ],
+  "evidence": [],
+  "next_owner": "task_supervisor",
+  "created_at": "2026-12-14T15:34:35+00:00"
+}
