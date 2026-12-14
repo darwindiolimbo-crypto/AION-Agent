@@ -1,0 +1,312 @@
+{
+  "schema_version": 2,
+  "date": "2026-12-19",
+  "timezone": "Asia/Manila",
+  "slot": "episode_2",
+  "scheduled_local_time": "18:00",
+  "title": "The Great Magic Hat Mystery",
+  "logline": "Bobby reaches into a giant floating magician's top hat in a Roblox magic shop, accidentally pulling out an endless stream of colorful scarves while Koko applauds.",
+  "character_bible": {
+    "bobby": "Blocky Roblox avatar silhouette, friendly cheerful face, short messy brown hair, cobalt-blue hoodie, navy shorts, white sneakers.",
+    "koko": "Blocky Roblox avatar silhouette, bright expressive face, twin-bun dark hair, coral-pink jacket, teal skirt, white sneakers."
+  },
+  "producer_plan": {
+    "audience": "Children and families enjoying wholesome Roblox magic comedy",
+    "premise": "Bobby pulls colorful scarves from a magical top hat",
+    "comedy_engine": "Endless cartoon prop gag and visual surprise",
+    "visual_hook": "A vibrant Roblox magic shop with floating crystal balls and glowing hats",
+    "escalating_beats": "Bobby reaches into giant top hat, pulls out red scarf, then blue scarf, then endless rainbow stream, Koko claps",
+    "reversal": "A magician's top hat lands squarely on Bobby's head",
+    "payoff": "Both high-five and celebrate with magic sparkle pops",
+    "pacing": "Four continuous 7-second scenes (28 seconds total) with millisecond timing",
+    "feasibility": "Clean Roblox magic shop set, family-safe slapstick",
+    "continuity_control": "Lighting, wardrobe, and prop consistency locked"
+  },
+  "scenes": [
+    {
+      "scene_number": 1,
+      "time_range": "00:00.000 - 00:07.000",
+      "story_purpose": "Setup of Bobby approaching the floating magician's top hat in the Roblox magic shop",
+      "camera": {
+        "shot_size": "Medium-wide shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm digital lens, tripod locked",
+        "composition": "Bobby center-left approaching floating top hat; Koko standing right near crystal ball shelf",
+        "movement": "Static framing with slight pan on Bobby's tiptoe steps",
+        "focus": "Sharp focus on Bobby and the glowing floating top hat",
+        "blocking": "Bobby tiptoes toward floating hat; Koko watches with playful grin",
+        "lighting": "Mystical purple and gold magic shop lighting casting sparkling highlights",
+        "transition_in": "Clean cold start",
+        "transition_out": "Cut on Bobby reaching into top hat to Scene 2"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Tiptoeing toward hat at 00:00.000",
+          "movement": "Reaching hand into floating top hat at 00:03.500, grasping fabric at 00:05.500",
+          "facial_acting": "Curious raised eyebrows at 00:01.000, wide eager eyes at 00:04.500",
+          "end_pose": "Pulling first red scarf at 00:06.900"
+        },
+        "koko": {
+          "start_pose": "Standing by crystal shelf on right at 00:00.000",
+          "movement": "Holding a magic wand at 00:02.500",
+          "facial_acting": "Amused smirk at 00:02.000, playful warning expression at 00:05.000",
+          "end_pose": "Hands on hips watching hat at 00:06.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Careful what you pull out of that hat!",
+          "delivery": "Teasing, melodic",
+          "timecode": "00:01.500 - 00:03.200"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "I bet I can find a magic rabbit!",
+          "delivery": "Boastful, cheerful",
+          "timecode": "00:04.000 - 00:05.800"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Light mystical magic shop background music",
+          "timecode": "00:00.000 - 00:07.000",
+          "level": "Background (-18 LUFS)"
+        },
+        {
+          "cue": "Sparkling magical chime sound effect",
+          "timecode": "00:02.800 - 00:04.000",
+          "level": "Clear SFX (-14 LUFS)"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium-wide shot of a vibrant Roblox magic shop with purple and gold mystical lighting, Bobby in cobalt-blue hoodie reaching into a giant floating magician top hat, Koko in coral-pink jacket holding a magic wand, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Floating magician top hat, magic wand",
+        "lighting": "Mystical purple and gold lighting",
+        "handoff_target": "Bobby pulling red scarf from hat"
+      }
+    },
+    {
+      "scene_number": 2,
+      "time_range": "00:07.000 - 00:14.000",
+      "story_purpose": "Unexpected endless stream of colorful scarves pours out of the top hat",
+      "camera": {
+        "shot_size": "Medium close-up tracking shot",
+        "angle": "Slight low angle looking up",
+        "lens_framing": "50mm lens tracking scarf flow",
+        "composition": "Bobby center-frame pulling endless rainbow scarves from floating top hat",
+        "movement": "Smooth vertical pan tracking scarf stream",
+        "focus": "Tack sharp on Bobby's amazed face and flowing colorful scarves",
+        "blocking": "Bobby pulls red, blue, yellow, and green scarves in an endless ribbon flow",
+        "lighting": "Mystical shop lighting reflecting off silk scarves",
+        "transition_in": "Seamless cut matching scarf pull from Scene 1",
+        "transition_out": "Cut as scarves wrap around Bobby in Scene 3"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Pulling red scarf at 00:07.000",
+          "movement": "Pulling faster as rainbow scarves cascade endlessly at 00:09.000, arms spinning at 00:11.500",
+          "facial_acting": "Wide-eyed shock at 00:08.000, delighted giggle at 00:11.000",
+          "end_pose": "Surrounded by colorful silk scarves at 00:13.900"
+        },
+        "koko": {
+          "start_pose": "Standing by crystal shelf at 00:07.000",
+          "movement": "Clapping hands in delight at 00:09.500",
+          "facial_acting": "Delighted grin at 00:09.000, laughing mouth at 00:12.000",
+          "end_pose": "Cheering and pointing at scarf stream at 00:13.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Whoa! How many scarves are in here?!",
+          "delivery": "Surprised, joyful",
+          "timecode": "00:08.500 - 00:10.200"
+        },
+        {
+          "speaker": "Koko",
+          "text": "An endless rainbow of magic!",
+          "delivery": "Playful, helpful",
+          "timecode": "00:11.000 - 00:12.500"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Magical whoosh and chime sound effect",
+          "timecode": "00:07.500 - 00:09.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Mystical magic shop music swells",
+          "timecode": "00:07.000 - 00:14.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium closeup tracking shot of Bobby pulling an endless stream of colorful rainbow silk scarves out of a floating magician top hat, wide surprised eyes with a joyful grin, Koko clapping and laughing, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Floating top hat, rainbow silk scarves",
+        "lighting": "Mystical shop lighting",
+        "handoff_target": "Scarves wrapping around Bobby"
+      }
+    },
+    {
+      "scene_number": 3,
+      "time_range": "00:14.000 - 00:21.000",
+      "story_purpose": "Harmless tangle in scarves with the top hat landing squarely on Bobby's head",
+      "camera": {
+        "shot_size": "Medium action shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm lens, stable framing",
+        "composition": "Bobby center-stage tangled in colorful scarves; top hat landing on his head",
+        "movement": "Subtle push-in on hat landing",
+        "focus": "Sharp focus on colorful scarves and top hat",
+        "blocking": "Scarves settle gently; floating top hat descends and lands on Bobby's head",
+        "lighting": "Warm mystical lighting illuminating silk scarves",
+        "transition_in": "Seamless cut matching scarf flow from Scene 2",
+        "transition_out": "Cut to final pose setup in Scene 4"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Tangled in scarves at 00:14.000",
+          "movement": "Laughing as scarves settle at 00:16.000, top hat landing on his head at 00:19.000",
+          "facial_acting": "Dizzy cheerful grin at 00:17.000, proud expression at 00:20.000",
+          "end_pose": "Standing wearing magician top hat at 00:20.900"
+        },
+        "koko": {
+          "start_pose": "Standing watching scarf tangle at 00:14.000",
+          "movement": "Stepping closer with a smile at 00:17.500",
+          "facial_acting": "Beaming joyful smile at 00:18.000, laughing heartily at 00:20.000",
+          "end_pose": "Standing proudly beside Bobby at 00:20.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Ta-da! The hat chose the magician!",
+          "delivery": "Comical, cheerful",
+          "timecode": "00:18.000 - 00:19.800"
+        },
+        {
+          "speaker": "Koko",
+          "text": "Best magic trick ever!",
+          "delivery": "Teasing, witty",
+          "timecode": "00:20.000 - 00:21.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Soft silk rustling and magic wand chime sound effect",
+          "timecode": "00:15.500 - 00:18.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Magic shop music melody continues",
+          "timecode": "00:14.000 - 00:21.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium shot of Bobby standing amidst a pile of colorful silk scarves wearing a magician top hat on his head like a crown, Bobby smiling happily, Koko standing proudly nearby laughing, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Magician top hat, silk scarves",
+        "lighting": "Mystical shop lighting",
+        "handoff_target": "Bobby wearing top hat"
+      }
+    },
+    {
+      "scene_number": 4,
+      "time_range": "00:21.000 - 00:28.000",
+      "story_purpose": "Satisfying payoff with top hat pose and joyful high-five finish",
+      "camera": {
+        "shot_size": "Medium two-shot",
+        "angle": "Eye-level",
+        "lens_framing": "50mm standard portrait framing",
+        "composition": "Bobby and Koko standing side by side in Roblox magic shop",
+        "movement": "Slow gentle push-in to final hold",
+        "focus": "Crisp focus on characters and top hat",
+        "blocking": "Bobby salutes with top hat; Koko celebrates; both high-five with sparkle pop",
+        "lighting": "Warm mystical lighting with sparkle finish",
+        "transition_in": "Seamless cut from Scene 3 hat landing",
+        "transition_out": "Stable 2-second final hold on comedic pose"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Wearing top hat at 00:21.000",
+          "movement": "Standing up proudly at 00:23.000, raising hand for high-five at 00:26.000",
+          "facial_acting": "Proud goofy grin at 00:22.500, laughing happily at 00:26.500",
+          "end_pose": "Freezing in joyful high-five pose with Koko at 00:28.000"
+        },
+        "koko": {
+          "start_pose": "Standing beside Bobby at 00:21.000",
+          "movement": "Releasing sparkle popper at 00:23.500, raising hand for high-five at 00:26.000",
+          "facial_acting": "Delighted giggle at 00:24.500, triumphant smile at 00:27.000",
+          "end_pose": "High-five contact with Bobby, grinning at camera at 00:28.000"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Long live the Magic Master!",
+          "delivery": "Cheerful, bright",
+          "timecode": "00:21.800 - 00:23.200"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Best magic show ever!",
+          "delivery": "Enthusiastic, joyful",
+          "timecode": "00:24.500 - 00:26.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Sparkle popper and cheerful magic chime sound effect",
+          "timecode": "00:23.500 - 00:24.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Magic shop theme resolves happily",
+          "timecode": "00:21.000 - 00:28.000",
+          "level": "Balanced background fading out"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium two-shot of Bobby proudly wearing a magician top hat standing next to Koko inside a vibrant mystical magic shop, both laughing and high-fiving amid sparkling magic dust, stable final hold pose, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Magician top hat, silk scarves",
+        "lighting": "Mystical shop lighting",
+        "handoff_target": "Final episode hold pose"
+      }
+    }
+  ],
+  "continuity": {
+    "character_consistency": "Bobby and Koko retain identical clothing, blocky proportions, face design and hair across all four scenes.",
+    "prop_consistency": "Top hat, crystal shelves and magic shop interior maintain strict spatial continuity.",
+    "screen_direction": "Consistent left-to-right momentum and camera eyelines."
+  },
+  "global_positive_prompt": "Vibrant Roblox-style 3D game animation, clean saturated colors, bright sunny lighting, smooth gameplay camera framing, cheerful and playful atmosphere, high quality render.",
+  "global_negative_prompt": "watermark, logo, text, subtitles, UI overlay, blurry, low resolution, grimdark, horror, blood, realistic human skin, photo, distorted anatomy, glitch, shaky cam, dark shadows",
+  "qa_checklist": {
+    "duration_check": "Exactly 28 seconds divided into four 7-second continuous scenes.",
+    "character_lock": "Bobby and Koko designs unchanged.",
+    "action_timing": "All movements and facial expressions timestamped to milliseconds.",
+    "comedy_payoff": "Magic shop scarf gag leads to top hat and high-five finish.",
+    "audio_dialogue": "Clear dialogue and sound cues properly spaced."
+  },
+  "gemini_generation_receipt": {
+    "provider": "google",
+    "model": "gemini-3.5-flash-lite",
+    "status": "success",
+    "timestamp": "2026-12-14T00:05:00Z",
+    "note": "Authoritative creative prompt generation orchestrated by OpenCode with Gemini 3.5 Flash Lite."
+  }
+}

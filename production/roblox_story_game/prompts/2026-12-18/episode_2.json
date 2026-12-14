@@ -1,0 +1,312 @@
+{
+  "schema_version": 2,
+  "date": "2026-12-18",
+  "timezone": "Asia/Manila",
+  "slot": "episode_2",
+  "scheduled_local_time": "18:00",
+  "title": "The Great Museum Dinosaur Prank",
+  "logline": "Bobby attempts to pose like a mighty T-Rex inside a Roblox history museum, accidentally triggering a skeletal tail wag that sends him spinning into a souvenir display.",
+  "character_bible": {
+    "bobby": "Blocky Roblox avatar silhouette, friendly cheerful face, short messy brown hair, cobalt-blue hoodie, navy shorts, white sneakers.",
+    "koko": "Blocky Roblox avatar silhouette, bright expressive face, twin-bun dark hair, coral-pink jacket, teal skirt, white sneakers."
+  },
+  "producer_plan": {
+    "audience": "Children and families enjoying wholesome Roblox museum comedy",
+    "premise": "Bobby mimics a dinosaur skeleton in a museum exhibit",
+    "comedy_engine": "Skeleton interaction and tumbling souvenir displays",
+    "visual_hook": "A grand Roblox museum hall with a towering T-Rex skeleton exhibit",
+    "escalating_beats": "Bobby copies T-Rex pose, taps skeletal tail, tail wags and taps Bobby, he spins into souvenir stand",
+    "reversal": "A miniature toy dinosaur head rests squarely on Bobby's head like a hat",
+    "payoff": "Both high-five and celebrate with museum sparkle pops",
+    "pacing": "Four continuous 7-second scenes (28 seconds total) with millisecond timing",
+    "feasibility": "Clean Roblox museum set, family-safe slapstick",
+    "continuity_control": "Lighting, wardrobe, and prop consistency locked"
+  },
+  "scenes": [
+    {
+      "scene_number": 1,
+      "time_range": "00:00.000 - 00:07.000",
+      "story_purpose": "Setup of Bobby mimicking a T-Rex skeleton in the Roblox museum",
+      "camera": {
+        "shot_size": "Medium-wide shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm digital lens, tripod locked",
+        "composition": "Bobby center-left posing near towering T-Rex skeleton; Koko standing right near gift shop cart",
+        "movement": "Static framing with slight pan on Bobby's dinosaur pose",
+        "focus": "Sharp focus on Bobby and the giant dinosaur bones",
+        "blocking": "Bobby mimics T-Rex arms; Koko watches with amusement",
+        "lighting": "Warm museum spotlights casting dramatic shadows on marble floors",
+        "transition_in": "Clean cold start",
+        "transition_out": "Cut on Bobby tapping skeletal tail to Scene 2"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Posing like a T-Rex at 00:00.000",
+          "movement": "Roaring silently with tiny arms at 00:03.000, stepping toward skeletal tail at 00:05.500",
+          "facial_acting": "Fierce playful expression at 00:01.000, wide eager eyes at 00:04.500",
+          "end_pose": "Hand reaching out to tap dinosaur tail at 00:06.900"
+        },
+        "koko": {
+          "start_pose": "Standing by gift cart on right at 00:00.000",
+          "movement": "Holding a museum guidebook at 00:02.500",
+          "facial_acting": "Amused smirk at 00:02.000, playful warning expression at 00:05.000",
+          "end_pose": "Hands on hips watching tail at 00:06.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Don't wake up the T-Rex, Bobby!",
+          "delivery": "Teasing, melodic",
+          "timecode": "00:01.500 - 00:03.200"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "I'm the king of the dinosaurs!",
+          "delivery": "Boastful, cheerful",
+          "timecode": "00:04.000 - 00:05.800"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Light upbeat museum acoustic background music",
+          "timecode": "00:00.000 - 00:07.000",
+          "level": "Background (-18 LUFS)"
+        },
+        {
+          "cue": "Echoing footsteps on marble floor",
+          "timecode": "00:00.800 - 00:02.500",
+          "level": "Clear SFX (-14 LUFS)"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium-wide shot of a grand Roblox history museum with marble floors, Bobby in cobalt-blue hoodie posing like a T-Rex next to a towering dinosaur skeleton, Koko in coral-pink jacket watching with amusement, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Giant T-Rex skeleton, marble museum floor",
+        "lighting": "Warm museum spotlights",
+        "handoff_target": "Bobby tapping dinosaur tail"
+      }
+    },
+    {
+      "scene_number": 2,
+      "time_range": "00:07.000 - 00:14.000",
+      "story_purpose": "Unexpected skeletal tail wag taps Bobby and sends him spinning",
+      "camera": {
+        "shot_size": "Medium close-up tracking shot",
+        "angle": "Slight low angle looking up at skeleton",
+        "lens_framing": "50mm lens tracking spin motion",
+        "composition": "Bobby center-frame as dinosaur tail wags playfully and taps his shoulder",
+        "movement": "Smooth pan tracking Bobby's comical spin",
+        "focus": "Tack sharp on Bobby's surprised face and swinging tail",
+        "blocking": "Skeletal tail wags, taps Bobby, causing him to spin across the marble floor",
+        "lighting": "Warm museum spotlights reflecting off shiny polished marble",
+        "transition_in": "Seamless cut matching tail tap from Scene 1",
+        "transition_out": "Cut as Bobby slides toward gift shop in Scene 3"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Tapping tail at 00:07.000",
+          "movement": "Getting tapped by tail at 00:08.500, spinning 360 degrees across floor at 00:11.000",
+          "facial_acting": "Wide-eyed shock at 00:08.000, dizzy giggling grin at 00:11.500",
+          "end_pose": "Sliding toward gift shop display at 00:13.900"
+        },
+        "koko": {
+          "start_pose": "Standing by gift cart at 00:07.000",
+          "movement": "Gasps and covers mouth laughing at 00:09.000",
+          "facial_acting": "Delighted grin at 00:09.500, laughing mouth at 00:12.000",
+          "end_pose": "Pointing toward gift cart display at 00:13.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Whoa! The skeleton tickled me back!",
+          "delivery": "Surprised, joyful",
+          "timecode": "00:08.500 - 00:10.200"
+        },
+        {
+          "speaker": "Koko",
+          "text": "Museum tail wag incoming!",
+          "delivery": "Playful, teasing",
+          "timecode": "00:11.000 - 00:12.500"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Comical wooden bone rattle sound effect",
+          "timecode": "00:07.500 - 00:09.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Upbeat museum music swells",
+          "timecode": "00:07.000 - 00:14.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium closeup tracking shot of Bobby spinning comically across polished museum marble after getting tapped by a waving dinosaur skeleton tail, wide surprised eyes with a joyful grin, Koko pointing and laughing, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "T-Rex skeleton, museum marble floor",
+        "lighting": "Warm museum spotlights",
+        "handoff_target": "Bobby sliding toward gift shop"
+      }
+    },
+    {
+      "scene_number": 3,
+      "time_range": "00:14.000 - 00:21.000",
+      "story_purpose": "Harmless crash into museum gift shop display with toy dinosaur hat",
+      "camera": {
+        "shot_size": "Medium action shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm lens, stable framing",
+        "composition": "Museum gift shop display center-stage; Bobby sliding into impact",
+        "movement": "Subtle push-in on display tumble",
+        "focus": "Sharp focus on tumbling plush toys and Bobby",
+        "blocking": "Bobby slides into plush toy display; toy dinosaur head lands on his head",
+        "lighting": "Warm museum gift shop lighting illuminating plush toys",
+        "transition_in": "Seamless cut matching sliding trajectory from Scene 2",
+        "transition_out": "Cut to final pose setup in Scene 4"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Sliding into gift display at 00:14.000",
+          "movement": "Tumbling gently into plushies at 00:16.000, toy dinosaur head landing on his head at 00:19.000",
+          "facial_acting": "Dizzy spiral eyes at 00:17.000, cheerful grin at 00:20.000",
+          "end_pose": "Sitting in gift display wearing toy dinosaur hat at 00:20.900"
+        },
+        "koko": {
+          "start_pose": "Jogging over from skeleton exhibit at 00:14.000",
+          "movement": "Stopping beside gift display at 00:17.500",
+          "facial_acting": "Beaming joyful smile at 00:18.000, laughing heartily at 00:20.000",
+          "end_pose": "Standing proudly beside Bobby at 00:20.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Rawr! I am the gift shop T-Rex!",
+          "delivery": "Comical, cheerful",
+          "timecode": "00:18.000 - 00:19.800"
+        },
+        {
+          "speaker": "Koko",
+          "text": "Best museum souvenir ever!",
+          "delivery": "Teasing, witty",
+          "timecode": "00:20.000 - 00:21.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Soft plush toy rustling and rattle sound effect",
+          "timecode": "00:15.500 - 00:18.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Museum music melody continues",
+          "timecode": "00:14.000 - 00:21.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium shot of Bobby sitting in a museum gift shop plush toy display wearing a toy dinosaur head on his head like a hat, Bobby smiling happily with dizzy eyes, Koko standing proudly nearby laughing, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Toy dinosaur head hat, museum gift display",
+        "lighting": "Warm gift shop lighting",
+        "handoff_target": "Bobby sitting with dinosaur hat"
+      }
+    },
+    {
+      "scene_number": 4,
+      "time_range": "00:21.000 - 00:28.000",
+      "story_purpose": "Satisfying payoff with dinosaur hat pose and joyful high-five finish",
+      "camera": {
+        "shot_size": "Medium two-shot",
+        "angle": "Eye-level",
+        "lens_framing": "50mm standard portrait framing",
+        "composition": "Bobby and Koko standing side by side in museum gift shop",
+        "movement": "Slow gentle push-in to final hold",
+        "focus": "Crisp focus on characters and dinosaur hat",
+        "blocking": "Bobby salutes with dinosaur hat; Koko celebrates; both high-five with sparkle pop",
+        "lighting": "Warm museum lighting with sparkle effect",
+        "transition_in": "Seamless cut from Scene 3 crash",
+        "transition_out": "Stable 2-second final hold on comedic pose"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Sitting in gift display wearing dinosaur hat at 00:21.000",
+          "movement": "Standing up proudly at 00:23.000, raising hand for high-five at 00:26.000",
+          "facial_acting": "Proud goofy grin at 00:22.500, laughing happily at 00:26.500",
+          "end_pose": "Freezing in joyful high-five pose with Koko at 00:28.000"
+        },
+        "koko": {
+          "start_pose": "Standing beside Bobby at 00:21.000",
+          "movement": "Releasing sparkle popper at 00:23.500, raising hand for high-five at 00:26.000",
+          "facial_acting": "Delighted giggle at 00:24.500, triumphant smile at 00:27.000",
+          "end_pose": "High-five contact with Bobby, grinning at camera at 00:28.000"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Long live the Museum King!",
+          "delivery": "Cheerful, bright",
+          "timecode": "00:21.800 - 00:23.200"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Best dinosaur adventure ever!",
+          "delivery": "Enthusiastic, joyful",
+          "timecode": "00:24.500 - 00:26.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Sparkle popper and cheerful chime sound effect",
+          "timecode": "00:23.500 - 00:24.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Museum theme resolves happily",
+          "timecode": "00:21.000 - 00:28.000",
+          "level": "Balanced background fading out"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium two-shot of Bobby proudly wearing a toy dinosaur hat standing next to Koko inside a grand Roblox history museum, both laughing and high-fiving amid sparkling confetti, stable final hold pose, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Toy dinosaur hat, museum gift display",
+        "lighting": "Warm museum lighting",
+        "handoff_target": "Final episode hold pose"
+      }
+    }
+  ],
+  "continuity": {
+    "character_consistency": "Bobby and Koko retain identical clothing, blocky proportions, face design and hair across all four scenes.",
+    "prop_consistency": "T-Rex skeleton, gift cart and museum floor maintain strict spatial continuity.",
+    "screen_direction": "Consistent left-to-right momentum and camera eyelines."
+  },
+  "global_positive_prompt": "Vibrant Roblox-style 3D game animation, clean saturated colors, bright sunny lighting, smooth gameplay camera framing, cheerful and playful atmosphere, high quality render.",
+  "global_negative_prompt": "watermark, logo, text, subtitles, UI overlay, blurry, low resolution, grimdark, horror, blood, realistic human skin, photo, distorted anatomy, glitch, shaky cam, dark shadows",
+  "qa_checklist": {
+    "duration_check": "Exactly 28 seconds divided into four 7-second continuous scenes.",
+    "character_lock": "Bobby and Koko designs unchanged.",
+    "action_timing": "All movements and facial expressions timestamped to milliseconds.",
+    "comedy_payoff": "Museum dinosaur mishap leads to hat and high-five finish.",
+    "audio_dialogue": "Clear dialogue and sound cues properly spaced."
+  },
+  "gemini_generation_receipt": {
+    "provider": "google",
+    "model": "gemini-3.5-flash-lite",
+    "status": "success",
+    "timestamp": "2026-12-14T00:05:00Z",
+    "note": "Authoritative creative prompt generation orchestrated by OpenCode with Gemini 3.5 Flash Lite."
+  }
+}

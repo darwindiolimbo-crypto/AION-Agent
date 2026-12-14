@@ -1,0 +1,312 @@
+{
+  "schema_version": 2,
+  "date": "2026-12-15",
+  "timezone": "Asia/Manila",
+  "slot": "episode_2",
+  "scheduled_local_time": "18:00",
+  "title": "The Great Pizza Tower Bounce",
+  "logline": "Bobby attempts to balance a giant inflatable pizza slice in a Roblox pizzeria, accidentally springing across the room into a towering stack of pizza boxes.",
+  "character_bible": {
+    "bobby": "Blocky Roblox avatar silhouette, friendly cheerful face, short messy brown hair, cobalt-blue hoodie, navy shorts, white sneakers.",
+    "koko": "Blocky Roblox avatar silhouette, bright expressive face, twin-bun dark hair, coral-pink jacket, teal skirt, white sneakers."
+  },
+  "producer_plan": {
+    "audience": "Children and families enjoying wholesome Roblox food-comedy",
+    "premise": "Bobby balances an inflatable pizza slice prop",
+    "comedy_engine": "Bouncy spring physics and tumbling pizza boxes",
+    "visual_hook": "A gigantic pepperoni pizza slice floating on a spring pad",
+    "escalating_beats": "Bobby steps on spring pad, bounces into air with pizza slice, lands in tower of pizza boxes",
+    "reversal": "A pizza box lid lands on Bobby's head like a chef hat",
+    "payoff": "Koko snaps a photo while both share a laugh in a high-five finish",
+    "pacing": "Four continuous 7-second scenes (28 seconds total) with millisecond timing",
+    "feasibility": "Clean Roblox pizzeria set, family-safe slapstick",
+    "continuity_control": "Lighting, wardrobe, and prop consistency locked"
+  },
+  "scenes": [
+    {
+      "scene_number": 1,
+      "time_range": "00:00.000 - 00:07.000",
+      "story_purpose": "Setup of Bobby approaching the giant inflatable pizza slice in the pizzeria",
+      "camera": {
+        "shot_size": "Medium-wide shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm digital lens, tripod locked",
+        "composition": "Bobby center-left approaching spring pad; Koko standing right near pizza oven counter",
+        "movement": "Static framing with slight pan on Bobby's footsteps",
+        "focus": "Sharp focus on Bobby and the giant inflatable pizza slice",
+        "blocking": "Bobby tiptoes toward spring pad; Koko watches with raised eyebrow",
+        "lighting": "Warm glowing evening neon pizzeria lighting",
+        "transition_in": "Clean cold start",
+        "transition_out": "Cut on Bobby stepping onto spring pad to Scene 2"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Tiptoeing on left at 00:00.000",
+          "movement": "Stepping onto red spring pad at 00:03.200, extending arms at 00:05.000",
+          "facial_acting": "Mischievous grin at 00:01.000, wide eager eyes at 00:04.500",
+          "end_pose": "Balanced on spring pad ready to bounce at 00:06.900"
+        },
+        "koko": {
+          "start_pose": "Leaning against pizza counter on right at 00:00.000",
+          "movement": "Pointing at spring pad with spatula at 00:02.500",
+          "facial_acting": "Amused smirk at 00:02.000, playful eye-roll at 00:05.000",
+          "end_pose": "Resting hands on counter at 00:06.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "That bounce pad is for dough only!",
+          "delivery": "Teasing, melodic",
+          "timecode": "00:01.500 - 00:03.200"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "I am the master pizza jumper!",
+          "delivery": "Boastful, cheerful",
+          "timecode": "00:04.000 - 00:05.800"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Light upbeat pizzeria accordion background music",
+          "timecode": "00:00.000 - 00:07.000",
+          "level": "Background (-18 LUFS)"
+        },
+        {
+          "cue": "Squeaky footsteps on checkerboard floor",
+          "timecode": "00:00.800 - 00:02.500",
+          "level": "Clear SFX (-14 LUFS)"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium-wide shot of a bright warm Roblox pizzeria, Bobby in cobalt-blue hoodie stepping onto a red spring pad near a giant inflatable pepperoni pizza slice, Koko in coral-pink jacket holding a pizza spatula by the counter, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Giant inflatable pizza slice, red spring pad",
+        "lighting": "Warm pizzeria lighting",
+        "handoff_target": "Bobby stepping onto spring pad"
+      }
+    },
+    {
+      "scene_number": 2,
+      "time_range": "00:07.000 - 00:14.000",
+      "story_purpose": "Unexpected bounce launching Bobby into the air holding the pizza slice",
+      "camera": {
+        "shot_size": "Medium close-up tracking shot",
+        "angle": "Slight low angle",
+        "lens_framing": "50mm lens tracking vertical motion",
+        "composition": "Bobby springing upward center-frame holding the giant pizza slice",
+        "movement": "Smooth vertical pan tracking Bobby's bounce",
+        "focus": "Tack sharp on Bobby's surprised face and floating pizza slice",
+        "blocking": "Spring pad launches Bobby 4 feet in the air; arms windmilling",
+        "lighting": "Warm pizzeria lights reflecting off glossy pizza crust",
+        "transition_in": "Seamless cut matching spring pad trigger from Scene 1",
+        "transition_out": "Cut as Bobby flies toward pizza box tower in Scene 3"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Crouched on spring pad at 00:07.000",
+          "movement": "Springing violently upward into the air at 00:08.200, hugging giant pizza slice at 00:10.500",
+          "facial_acting": "Wide-eyed shock at 00:07.800, amused giggle at 00:11.000",
+          "end_pose": "Floating mid-air heading toward right side of room at 00:13.900"
+        },
+        "koko": {
+          "start_pose": "Standing at counter at 00:07.000",
+          "movement": "Gasps and points upward at 00:08.500",
+          "facial_acting": "Delighted grin at 00:09.000, laughing mouth at 00:12.000",
+          "end_pose": "Following Bobby's flight path with gaze at 00:13.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Boing! Delivery in flight!",
+          "delivery": "Surprised, joyful",
+          "timecode": "00:08.500 - 00:10.200"
+        },
+        {
+          "speaker": "Koko",
+          "text": "Look out for the stack!",
+          "delivery": "Playful warning",
+          "timecode": "00:11.000 - 00:12.500"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Boing spring sound effect",
+          "timecode": "00:07.500 - 00:08.200",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Upbeat pizzeria music swells",
+          "timecode": "00:07.000 - 00:14.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium closeup tracking shot of Bobby springing high into the air holding a giant inflatable pepperoni pizza slice, wide surprised eyes with a joyful grin, Koko pointing and laughing in the background, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Inflatable pizza slice, spring pad",
+        "lighting": "Warm pizzeria lighting",
+        "handoff_target": "Bobby flying toward pizza box tower"
+      }
+    },
+    {
+      "scene_number": 3,
+      "time_range": "00:14.000 - 00:21.000",
+      "story_purpose": "Harmless crash into a towering stack of empty pizza boxes",
+      "camera": {
+        "shot_size": "Medium action shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm lens, stable framing",
+        "composition": "Tower of pizza boxes center-stage; Bobby sliding into impact",
+        "movement": "Subtle push-in on box tumble",
+        "focus": "Sharp focus on tumbling cardboard boxes and Bobby",
+        "blocking": "Bobby lands softly inside the tower of boxes; boxes cascade outward in cartoon fashion",
+        "lighting": "Warm restaurant lights illuminating fluttering cardboard boxes",
+        "transition_in": "Seamless cut matching flight trajectory from Scene 2",
+        "transition_out": "Cut to final pose setup in Scene 4"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Mid-air descent toward boxes at 00:14.000",
+          "movement": "Landing gently amidst tumbling pizza boxes at 00:16.000, a pizza box lid landing perfectly on his head at 00:18.500",
+          "facial_acting": "Dizzy spiral eyes at 00:16.800, blinking in amusement at 00:19.000",
+          "end_pose": "Sitting in box pile with pizza box lid hat at 00:20.900"
+        },
+        "koko": {
+          "start_pose": "Jogging over from counter at 00:14.000",
+          "movement": "Stopping beside box pile with hands on hips at 00:17.500",
+          "facial_acting": "Beaming joyful smile at 00:18.000, laughing heartily at 00:20.000",
+          "end_pose": "Pulling out phone for photo at 00:20.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Extra cheese on my head, please!",
+          "delivery": "Comical, cheerful",
+          "timecode": "00:18.000 - 00:19.800"
+        },
+        {
+          "speaker": "Koko",
+          "text": "That's one spicy landing!",
+          "delivery": "Teasing, witty",
+          "timecode": "00:20.000 - 00:21.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Cardboard rustling and soft box tumble sound effect",
+          "timecode": "00:15.500 - 00:18.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Upbeat pizzeria music melody continues",
+          "timecode": "00:14.000 - 00:21.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium shot of Bobby tumbling gently into a towering stack of empty pizza boxes, a pizza box lid landing squarely on his head like a chef hat, Bobby smiling with dizzy eyes, Koko laughing heartily, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Empty pizza boxes, pizza box lid hat",
+        "lighting": "Warm pizzeria lighting",
+        "handoff_target": "Bobby sitting with box lid hat"
+      }
+    },
+    {
+      "scene_number": 4,
+      "time_range": "00:21.000 - 00:28.000",
+      "story_purpose": "Satisfying payoff with chef hat pose and joyful high-five finish",
+      "camera": {
+        "shot_size": "Medium two-shot",
+        "angle": "Eye-level",
+        "lens_framing": "50mm standard portrait framing",
+        "composition": "Bobby and Koko standing side by side amidst pizza boxes",
+        "movement": "Slow gentle push-in to final hold",
+        "focus": "Crisp focus on characters and box hat",
+        "blocking": "Bobby salutes with box lid hat; Koko gives camera flash; both high-five",
+        "lighting": "Warm restaurant lighting with cheerful flash effect",
+        "transition_in": "Seamless cut from Scene 3 crash",
+        "transition_out": "Stable 2-second final hold on comedic pose"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Sitting in box pile wearing pizza box hat at 00:21.000",
+          "movement": "Standing up proudly with box hat at 00:23.000, raising hand for high-five at 00:26.000",
+          "facial_acting": "Proud goofy grin at 00:22.500, laughing happily at 00:26.500",
+          "end_pose": "Freezing in joyful high-five pose with Koko at 00:28.000"
+        },
+        "koko": {
+          "start_pose": "Standing beside Bobby with virtual camera at 00:21.000",
+          "movement": "Flashing camera icon at 00:23.500, raising hand for high-five at 00:26.000",
+          "facial_acting": "Delighted giggle at 00:24.500, triumphant smile at 00:27.000",
+          "end_pose": "High-five contact with Bobby, grinning at camera at 00:28.000"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Master Chef Bobby reporting for duty!",
+          "delivery": "Cheerful, bright",
+          "timecode": "00:21.800 - 00:23.500"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Best pizza delivery ever!",
+          "delivery": "Enthusiastic, joyful",
+          "timecode": "00:24.500 - 00:26.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Camera shutter click and flash sound effect",
+          "timecode": "00:23.500 - 00:24.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Pizzeria accordion theme resolves happily",
+          "timecode": "00:21.000 - 00:28.000",
+          "level": "Balanced background fading out"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium two-shot of Bobby proudly wearing a pizza box lid on his head like a chef hat next to Koko in a warm Roblox pizzeria, both laughing and high-fiving, pizza boxes scattered around, stable final hold pose, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Pizza box lid hat, empty pizza boxes",
+        "lighting": "Warm pizzeria lighting",
+        "handoff_target": "Final episode hold pose"
+      }
+    }
+  ],
+  "continuity": {
+    "character_consistency": "Bobby and Koko retain identical clothing, blocky proportions, face design and hair across all four scenes.",
+    "prop_consistency": "Spring pad, pizza boxes and pizzeria counter maintain strict spatial continuity.",
+    "screen_direction": "Consistent left-to-right momentum and camera eyelines."
+  },
+  "global_positive_prompt": "Vibrant Roblox-style 3D game animation, clean saturated colors, bright sunny lighting, smooth gameplay camera framing, cheerful and playful atmosphere, high quality render.",
+  "global_negative_prompt": "watermark, logo, text, subtitles, UI overlay, blurry, low resolution, grimdark, horror, blood, realistic human skin, photo, distorted anatomy, glitch, shaky cam, dark shadows",
+  "qa_checklist": {
+    "duration_check": "Exactly 28 seconds divided into four 7-second continuous scenes.",
+    "character_lock": "Bobby and Koko designs unchanged.",
+    "action_timing": "All movements and facial expressions timestamped to milliseconds.",
+    "comedy_payoff": "Pizzeria bounce leads to chef hat and high-five finish.",
+    "audio_dialogue": "Clear dialogue and sound cues properly spaced."
+  },
+  "gemini_generation_receipt": {
+    "provider": "google",
+    "model": "gemini-3.5-flash-lite",
+    "status": "success",
+    "timestamp": "2026-12-14T00:05:00Z",
+    "note": "Authoritative creative prompt generation orchestrated by OpenCode with Gemini 3.5 Flash Lite."
+  }
+}

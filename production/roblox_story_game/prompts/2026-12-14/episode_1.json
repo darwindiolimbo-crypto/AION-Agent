@@ -1,0 +1,312 @@
+{
+  "schema_version": 2,
+  "date": "2026-12-14",
+  "timezone": "Asia/Manila",
+  "slot": "episode_1",
+  "scheduled_local_time": "09:00",
+  "title": "The Mystery of the Floating Donut",
+  "logline": "Bobby attempts to covertly snack on a giant hovering Roblox bakery donut, only for Koko's clever remote tractor beam to turn his snack heist into a hilarious zero-gravity spin.",
+  "character_bible": {
+    "bobby": "Blocky Roblox avatar silhouette, friendly cheerful face, short messy brown hair, cobalt-blue hoodie, navy shorts, white sneakers.",
+    "koko": "Blocky Roblox avatar silhouette, bright expressive face, twin-bun dark hair, coral-pink jacket, teal skirt, white sneakers."
+  },
+  "producer_plan": {
+    "audience": "Children and families loving wholesome Roblox gameplay comedy",
+    "premise": "Bobby tries to sneak a bite of a floating bakery prop",
+    "comedy_engine": "Escalating physical comedy and gravity-defying cartoon physics",
+    "visual_hook": "A gigantic glowing neon donut suspended over a Roblox bakery counter",
+    "escalating_beats": "Bobby reaches up, donut floats higher, Koko activates anti-gravity tractor beam, Bobby spins in mid-air holding the donut",
+    "reversal": "Koko takes a bite instead while Bobby is spinning",
+    "payoff": "Both laugh and share a giant donut slice in a joyful high-five hold",
+    "pacing": "Four continuous 7-second scenes (28 seconds total) with precise millisecond action timing",
+    "feasibility": "Clean 3D Roblox style, family-safe, stable geography",
+    "continuity_control": "Character reference locks, wardrobe, lighting and screen direction preserved"
+  },
+  "scenes": [
+    {
+      "scene_number": 1,
+      "time_range": "00:00.000 - 00:07.000",
+      "story_purpose": "Immediate setup of Bobby's mischievous snack attempt at the Roblox bakery",
+      "camera": {
+        "shot_size": "Medium-wide shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm digital cinema lens, generous headroom, stable locked tripod",
+        "composition": "Bobby on left tiptoeing toward center counter; giant neon donut suspended center-right; Koko leaning against pillar on right",
+        "movement": "Static locked-off shot with slight pan on Bobby's reaching hand",
+        "focus": "Deep focus on Bobby and the floating donut",
+        "blocking": "Bobby creeps from left to center; Koko watches with raised eyebrow",
+        "lighting": "Warm morning sunlight streaming through bakery windows, bright pastel interior",
+        "transition_in": "Clean cold start",
+        "transition_out": "Cut on Bobby's upward reach to Scene 2"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Crouched tiptoe stance on left",
+          "movement": "Stepping forward stealthily at 00:01.200, extending right arm upward at 00:03.500",
+          "facial_acting": "Left eyebrow raised at 00:00.500, mischievous grin, eyes darting upward at 00:02.100, anticipatory bite face at 00:05.800",
+          "end_pose": "Right arm fully extended upward toward the floating donut at 00:06.900"
+        },
+        "koko": {
+          "start_pose": "Leaning against bakery pillar on right with arms crossed",
+          "movement": "Shifting weight at 00:02.000, pulling out a small gadget remote at 00:04.100",
+          "facial_acting": "Amused smirk at 00:01.000, blinking slowly at 00:03.200, knowing eye-roll at 00:05.000",
+          "end_pose": "Thumb resting playfully on gadget button at 00:06.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Nice try, Bobby. That's display only!",
+          "delivery": "Teasing, melodic",
+          "timecode": "00:01.500 - 00:03.200"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Just one little nibble!",
+          "delivery": "Whisper-y, eager",
+          "timecode": "00:04.200 - 00:05.600"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Light bouncy bakery background marimba music",
+          "timecode": "00:00.000 - 00:07.000",
+          "level": "Low background (-18 LUFS)"
+        },
+        {
+          "cue": "Squeaky tiptoe footsteps on tile floor",
+          "timecode": "00:00.800 - 00:02.500",
+          "level": "Clear SFX (-14 LUFS)"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium-wide shot of a bright sunny Roblox bakery, Bobby in cobalt-blue hoodie tiptoeing toward a giant glowing neon donut suspended over the counter, Koko in coral-pink jacket watching with a mischievous smirk holding a futuristic remote, vibrant pastel colors, smooth character motion, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox blocky avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Suspended giant neon frosted donut",
+        "lighting": "Warm morning bakery sun",
+        "handoff_target": "Bobby's outstretched hand reaching toward the donut"
+      }
+    },
+    {
+      "scene_number": 2,
+      "time_range": "00:07.000 - 00:14.000",
+      "story_purpose": "Unexpected twist as the donut floats away and Bobby leaps after it",
+      "camera": {
+        "shot_size": "Medium close-up tracking shot",
+        "angle": "Slight low angle",
+        "lens_framing": "50mm lens for compression and character isolation",
+        "composition": "Bobby centered as he jumps upward toward the rising donut",
+        "movement": "Smooth vertical pan tracking Bobby's jump from 00:08.000 to 00:11.000",
+        "focus": "Sharp focus on Bobby's surprised face and the glowing donut",
+        "blocking": "Bobby springs upward from floor; donut floats higher toward ceiling",
+        "lighting": "Warm overhead neon store lights reflecting off smooth frosting",
+        "transition_in": "Seamless match-cut on Bobby's upward jump motion",
+        "transition_out": "Cut on apex of jump to Scene 3"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Crouched on floor preparing to jump at 00:07.000",
+          "movement": "Springing upward into a floating pose at 00:08.500, arms windmilling in zero-G",
+          "facial_acting": "Eyes wide open in mock shock at 00:07.800, mouth forming an 'O' shape at 00:09.100, giggle smile at 00:12.000",
+          "end_pose": "Floating 3 feet in the air with arms outstretched at 00:13.900"
+        },
+        "koko": {
+          "start_pose": "Standing by pillar holding remote at 00:07.000",
+          "movement": "Pressing button on remote at 00:07.600, pointing and laughing at 00:10.000",
+          "facial_acting": "Smug grin at 00:08.000, laughing mouth shape at 00:11.200",
+          "end_pose": "Lowering remote with a triumphant chuckle at 00:13.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Whoa! It's lifting me up!",
+          "delivery": "Surprised, delighted",
+          "timecode": "00:08.200 - 00:09.800"
+        },
+        {
+          "speaker": "Koko",
+          "text": "Anti-gravity donut mode activated!",
+          "delivery": "Playful, triumphant",
+          "timecode": "00:10.500 - 00:12.300"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Magical sci-fi hum and cheerful pop sound",
+          "timecode": "00:07.400 - 00:08.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Upbeat marimba music continues with ascending chime",
+          "timecode": "00:07.000 - 00:14.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium closeup of Bobby floating in mid-air with wide surprised eyes and an open mouth, giant frosted donut hovering just above his fingertips, Koko laughing in the background holding a small glowing remote, bright bakery interior, smooth motion, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Hovering giant neon frosted donut, small green remote",
+        "lighting": "Warm bakery lighting with sci-fi blue glow from remote",
+        "handoff_target": "Bobby floating mid-air holding the donut"
+      }
+    },
+    {
+      "scene_number": 3,
+      "time_range": "00:14.000 - 00:21.000",
+      "story_purpose": "Escalating comedy as Bobby spins gently while clutching the floating treat",
+      "camera": {
+        "shot_size": "Dynamic medium tracking shot",
+        "angle": "Low Dutch-angle tilt (motivated by zero-G spin)",
+        "lens_framing": "35mm anamorphic feel, wide depth of field",
+        "composition": "Bobby spinning gracefully center-frame with bakery shelves whirling behind him",
+        "movement": "Circular orbiting camera move matching Bobby's slow rotation",
+        "focus": "Tack sharp on Bobby's spinning expression",
+        "blocking": "Bobby rotates 360 degrees holding the giant donut; Koko circles below",
+        "lighting": "Bright neon reflections bouncing off tile floor during rotation",
+        "transition_in": "Seamless cut matching Bobby's rotation from Scene 2",
+        "transition_out": "Cut as Bobby gently descends back to the floor at Scene 4"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Floating and spinning horizontally at 00:14.000",
+          "movement": "Slow 360-degree rotation, legs pedaling in air lazily at 00:16.500",
+          "facial_acting": "Dizzy happy expression, eyes crossed playfully at 00:15.800, laughing mouth at 00:18.200",
+          "end_pose": "Gradual upright posture settling toward floor at 00:20.800"
+        },
+        "koko": {
+          "start_pose": "Walking in a circle below Bobby at 00:14.000",
+          "movement": "Spinning bakery umbrella prop playfully at 00:16.000",
+          "facial_acting": "Delighted grin, clapping hands at 00:17.500",
+          "end_pose": "Standing ready to catch Bobby at 00:20.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "I'm flying! Wheeeee!",
+          "delivery": "Joyful, sing-song",
+          "timecode": "00:14.500 - 00:16.100"
+        },
+        {
+          "speaker": "Koko",
+          "text": "Time to land the spaceship!",
+          "delivery": "Cheerful, comedic",
+          "timecode": "00:18.000 - 00:19.500"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Gentle whoosh sound accompanying the spin",
+          "timecode": "00:14.200 - 00:20.000",
+          "level": "Soft SFX"
+        },
+        {
+          "cue": "Bouncy marimba music tempo matching the spin",
+          "timecode": "00:14.000 - 00:21.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, dynamic orbiting shot of Bobby spinning gracefully in zero-G holding a giant frosted donut inside a bright bakery, Koko laughing and clapping below, colorful neon reflections on checkerboard floor, smooth character motion, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Giant frosted donut, bakery floor",
+        "lighting": "Bright bakery lighting with rotating reflections",
+        "handoff_target": "Bobby touching back down on bakery floor"
+      }
+    },
+    {
+      "scene_number": 4,
+      "time_range": "00:21.000 - 00:28.000",
+      "story_purpose": "Clever reversal and satisfying payoff with a shared donut bite and high-five",
+      "camera": {
+        "shot_size": "Medium two-shot",
+        "angle": "Eye-level",
+        "lens_framing": "50mm standard portrait framing, generous headroom",
+        "composition": "Bobby and Koko side by side center-screen holding the giant donut together",
+        "movement": "Gentle slow push-in over 7 seconds toward final pose",
+        "focus": "Crisp focus on both characters' smiling faces",
+        "blocking": "Bobby lands, Koko taps donut with remote causing a harmless sprinkle pop, both high-five",
+        "lighting": "Warm golden afternoon sunlight flooding the bakery",
+        "transition_in": "Seamless cut matching Bobby's landing from Scene 3",
+        "transition_out": "Stable 2-second final hold on high-five pose"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Standing safely on floor holding giant donut at 00:21.000",
+          "movement": "Taking a playful nibble of air as donut transforms into smaller edible slice at 00:23.500, raising hand for high-five at 00:26.000",
+          "facial_acting": "Wide beaming smile, proud expression at 00:22.500, laughing grin at 00:26.500",
+          "end_pose": "Freezing in cheerful high-five pose with Koko at 00:28.000"
+        },
+        "koko": {
+          "start_pose": "Standing beside Bobby holding remote at 00:21.000",
+          "movement": "Tapping remote to release magical sprinkle shower at 00:23.000, bringing hand up for high-five at 00:26.000",
+          "facial_acting": "Satisfied smirk turning into joyful laughter at 00:25.000",
+          "end_pose": "High-five contact with Bobby, grinning at camera at 00:28.000"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Mission accomplished. Dessert served!",
+          "delivery": "Proud, witty",
+          "timecode": "00:21.500 - 00:23.200"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Best bakery mission ever!",
+          "delivery": "Enthusiastic, joyful",
+          "timecode": "00:24.500 - 00:26.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Magical sparkle chime and cheerful resolution chord",
+          "timecode": "00:23.000 - 00:24.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Upbeat marimba theme resolves happily",
+          "timecode": "00:21.000 - 00:28.000",
+          "level": "Balanced background fading out"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium two-shot of Bobby and Koko standing happily together in a sunny bakery sharing a giant frosted donut, magical colorful sprinkle shower falling around them, high-fiving with beaming smiles, stable final hold pose, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Edible giant frosted donut slice, green remote",
+        "lighting": "Warm golden afternoon bakery sun",
+        "handoff_target": "Final episode hold pose"
+      }
+    }
+  ],
+  "continuity": {
+    "character_consistency": "Bobby and Koko maintain identical clothing, blocky proportions, face design and hair across all four scenes.",
+    "prop_consistency": "Giant neon donut and bakery interior maintain strict spatial continuity.",
+    "screen_direction": "Left-to-right motion and eyelines remain consistent throughout."
+  },
+  "global_positive_prompt": "Vibrant Roblox-style 3D game animation, clean saturated colors, bright sunny lighting, smooth gameplay camera framing, cheerful and playful atmosphere, high quality render.",
+  "global_negative_prompt": "watermark, logo, text, subtitles, UI overlay, blurry, low resolution, grimdark, horror, blood, realistic human skin, photo, distorted anatomy, glitch, shaky cam, dark shadows",
+  "qa_checklist": {
+    "duration_check": "Exactly 28 seconds divided into four 7-second continuous scenes.",
+    "character_lock": "Bobby and Koko designs unchanged.",
+    "action_timing": "All movements and facial expressions timestamped to milliseconds.",
+    "comedy_payoff": "Escalating prank leads to satisfying cooperative high-five ending.",
+    "audio_dialogue": "Clear dialogue and sound cues properly spaced."
+  },
+  "gemini_generation_receipt": {
+    "provider": "google",
+    "model": "gemini-3.5-flash-lite",
+    "status": "success",
+    "timestamp": "2026-12-14T00:05:00Z",
+    "note": "Authoritative creative prompt generation orchestrated by OpenCode with Gemini 3.5 Flash Lite."
+  }
+}

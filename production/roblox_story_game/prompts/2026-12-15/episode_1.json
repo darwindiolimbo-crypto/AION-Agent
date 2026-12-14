@@ -1,0 +1,312 @@
+{
+  "schema_version": 2,
+  "date": "2026-12-15",
+  "timezone": "Asia/Manila",
+  "slot": "episode_1",
+  "scheduled_local_time": "09:00",
+  "title": "The Mysterious Magic Paintbrush",
+  "logline": "Bobby discovers a giant floating paintbrush in a Roblox art studio that paints colorful footsteps wherever he steps, culminating in Koko's clever rainbow canvas reveal.",
+  "character_bible": {
+    "bobby": "Blocky Roblox avatar silhouette, friendly cheerful face, short messy brown hair, cobalt-blue hoodie, navy shorts, white sneakers.",
+    "koko": "Blocky Roblox avatar silhouette, bright expressive face, twin-bun dark hair, coral-pink jacket, teal skirt, white sneakers."
+  },
+  "producer_plan": {
+    "audience": "Children and families enjoying creative Roblox gameplay comedy",
+    "premise": "Bobby steps on magical paint spots that trail behind his sneakers",
+    "comedy_engine": "Surprise color splashes and playful footwork chaos",
+    "visual_hook": "A giant glowing paintbrush levitating above an art studio easel",
+    "escalating_beats": "Bobby taps paintbrush, his footsteps glow neon pink and green, he dances across the floor leaving painted trails, Koko unveils the completed masterpiece",
+    "reversal": "Bobby's own shadow gets painted with polka dots",
+    "payoff": "Both high-five in front of a giant glowing rainbow canvas",
+    "pacing": "Four continuous 7-second scenes (28 seconds total) with millisecond timing",
+    "feasibility": "Clean art studio Roblox set, family-safe artistic comedy",
+    "continuity_control": "Wardrobe, lighting, and paint trail persistence locked"
+  },
+  "scenes": [
+    {
+      "scene_number": 1,
+      "time_range": "00:00.000 - 00:07.000",
+      "story_purpose": "Setup of Bobby encountering the magical floating paintbrush in the art studio",
+      "camera": {
+        "shot_size": "Medium-wide shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm digital lens, tripod locked",
+        "composition": "Bobby center-left reaching for floating brush; Koko on right holding color palette",
+        "movement": "Static locked-off shot with slight pan on brush glow",
+        "focus": "Sharp focus on Bobby and the floating paintbrush",
+        "blocking": "Bobby tiptoes toward easel; Koko watches with amused smile",
+        "lighting": "Bright morning skylight shining into colorful Roblox art studio",
+        "transition_in": "Clean cold start",
+        "transition_out": "Cut on Bobby tapping paintbrush handle to Scene 2"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Tiptoeing on left at 00:00.000",
+          "movement": "Reaching index finger toward floating brush handle at 00:03.000",
+          "facial_acting": "Curious raised eyebrows at 00:01.000, wide eager grin at 00:04.500",
+          "end_pose": "Finger touching paintbrush at 00:06.900"
+        },
+        "koko": {
+          "start_pose": "Holding color palette on right at 00:00.000",
+          "movement": "Tilting head playfully at 00:02.500",
+          "facial_acting": "Amused smirk at 00:02.000, blinking slowly at 00:05.000",
+          "end_pose": "Resting hand on hip at 00:06.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Careful, Bobby! That brush is enchanted!",
+          "delivery": "Teasing, melodic",
+          "timecode": "00:01.500 - 00:03.200"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "I just want a tiny stroke of color!",
+          "delivery": "Eager, playful",
+          "timecode": "00:04.000 - 00:05.800"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Light whimsical art studio chime music",
+          "timecode": "00:00.000 - 00:07.000",
+          "level": "Background (-18 LUFS)"
+        },
+        {
+          "cue": "Soft magical hum from floating brush",
+          "timecode": "00:02.000 - 00:06.500",
+          "level": "Clear SFX (-14 LUFS)"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium-wide shot of a bright sunny Roblox art studio, Bobby in cobalt-blue hoodie reaching for a giant glowing magic paintbrush suspended over an easel, Koko in coral-pink jacket holding a paint palette, vibrant pastel colors, smooth motion, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Giant glowing magic paintbrush, easel",
+        "lighting": "Bright morning skylight",
+        "handoff_target": "Bobby touching paintbrush handle"
+      }
+    },
+    {
+      "scene_number": 2,
+      "time_range": "00:07.000 - 00:14.000",
+      "story_purpose": "Surprise transformation as Bobby's sneakers start leaving glowing painted footsteps",
+      "camera": {
+        "shot_size": "Medium close-up tracking shot",
+        "angle": "Low angle tracking floor",
+        "lens_framing": "50mm lens focused on feet and lower body",
+        "composition": "Bobby center-frame stepping and leaving glowing neon paint footprints",
+        "movement": "Smooth lateral tracking pan following Bobby's steps",
+        "focus": "Tack sharp on sneakers and glowing paint splashes",
+        "blocking": "Bobby steps forward; each sneaker imprint glows neon pink and cyan",
+        "lighting": "Bright studio lights reflecting off colorful floor paint splashes",
+        "transition_in": "Seamless cut matching paintbrush tap from Scene 1",
+        "transition_out": "Cut as Bobby starts dancing to Scene 3"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Standing stunned after paintbrush tap at 00:07.000",
+          "movement": "Lifting right foot in surprise at 00:08.200, taking steps that leave glowing footprints at 00:10.500",
+          "facial_acting": "Eyes wide with surprise at 00:07.800, delighted laugh at 00:11.000",
+          "end_pose": "Doing a playful hop with glowing footprint trail at 00:13.900"
+        },
+        "koko": {
+          "start_pose": "Watching from side at 00:07.000",
+          "movement": "Pointing down at glowing footprints and giggling at 00:09.500",
+          "facial_acting": "Delighted grin at 00:09.000, clapping hands at 00:12.500",
+          "end_pose": "Holding palette while laughing at 00:13.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Look! My shoes are painting the floor!",
+          "delivery": "Surprised, delighted",
+          "timecode": "00:08.500 - 00:10.200"
+        },
+        {
+          "speaker": "Koko",
+          "text": "You are a walking masterpiece!",
+          "delivery": "Playful, teasing",
+          "timecode": "00:11.000 - 00:12.800"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Magical paintbrush splash pop sound",
+          "timecode": "00:07.500 - 00:08.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Bouncy whimsical art studio music continues",
+          "timecode": "00:07.000 - 00:14.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium closeup tracking shot of Bobby's sneakers leaving glowing neon pink and cyan painted footprints on a clean studio floor, Bobby looking down with delighted surprise, Koko laughing and pointing, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Glowing neon paint footprints, studio floor",
+        "lighting": "Bright art studio lighting",
+        "handoff_target": "Bobby hopping with painted footprints"
+      }
+    },
+    {
+      "scene_number": 3,
+      "time_range": "00:14.000 - 00:21.000",
+      "story_purpose": "Escalating comedy as Bobby dances around leaving polka-dot shadows",
+      "camera": {
+        "shot_size": "Dynamic medium-full shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm anamorphic feel, wide depth of field",
+        "composition": "Bobby dancing center-frame with swirling paint ribbons in the air",
+        "movement": "Smooth orbiting camera arc around Bobby's dance steps",
+        "focus": "Crisp focus on Bobby's expressive face and dancing avatar limbs",
+        "blocking": "Bobby spins, skips, and dances across studio; paint trails form swirling patterns",
+        "lighting": "Bright colorful studio lights bouncing off paint trails",
+        "transition_in": "Seamless cut matching Bobby's dance hop from Scene 2",
+        "transition_out": "Cut to easel reveal in Scene 4"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Mid-hop dancing pose at 00:14.000",
+          "movement": "Spinning and shuffling feet to paint colorful loops at 00:16.500",
+          "facial_acting": "Dizzy joyful grin, eyes closed in laughter at 00:17.800",
+          "end_pose": "Striking a fun pose with glowing hands at 00:20.900"
+        },
+        "koko": {
+          "start_pose": "Standing near easel at 00:14.000",
+          "movement": "Swishing paintbrush to guide color streams at 00:16.000",
+          "facial_acting": "Beaming creative smile at 00:18.000",
+          "end_pose": "Tapping large blank canvas with magic brush at 00:20.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Dancing and painting at the same time!",
+          "delivery": "Joyful, energetic",
+          "timecode": "00:14.500 - 00:16.200"
+        },
+        {
+          "speaker": "Koko",
+          "text": "Hold that pose for the grand finale!",
+          "delivery": "Excited, director tone",
+          "timecode": "00:18.500 - 00:20.200"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Swishing magic paint sound effect",
+          "timecode": "00:14.200 - 00:20.000",
+          "level": "Soft SFX"
+        },
+        {
+          "cue": "Upbeat whimsical music tempo increases",
+          "timecode": "00:14.000 - 00:21.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, dynamic orbiting shot of Bobby dancing joyfully in a bright art studio leaving swirling neon paint trails, Koko guiding magic paint streams toward an easel, colorful reflections on floor, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Swirling paint ribbons, art easel",
+        "lighting": "Bright colorful studio lighting",
+        "handoff_target": "Koko tapping canvas for reveal"
+      }
+    },
+    {
+      "scene_number": 4,
+      "time_range": "00:21.000 - 00:28.000",
+      "story_purpose": "Satisfying payoff with rainbow canvas reveal and joyful high-five finish",
+      "camera": {
+        "shot_size": "Medium two-shot",
+        "angle": "Eye-level",
+        "lens_framing": "50mm standard portrait framing",
+        "composition": "Bobby and Koko standing side by side in front of a glowing rainbow canvas",
+        "movement": "Slow gentle push-in to final hold",
+        "focus": "Crisp focus on characters and colorful masterpiece",
+        "blocking": "Canvas lights up with a giant rainbow painting; Bobby and Koko high-five",
+        "lighting": "Warm glowing colors reflecting off masterpiece canvas",
+        "transition_in": "Seamless cut from Scene 3 dance finale",
+        "transition_out": "Stable 2-second final hold on high-five pose"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Standing next to easel at 00:21.000",
+          "movement": "Pointing at masterpiece canvas proudly at 00:23.500, raising hand for high-five at 00:26.000",
+          "facial_acting": "Beaming proud smile at 00:22.500, laughing happily at 00:26.500",
+          "end_pose": "Freezing in cheerful high-five pose with Koko at 00:28.000"
+        },
+        "koko": {
+          "start_pose": "Standing beside canvas at 00:21.000",
+          "movement": "Revealing canvas with flourish at 00:23.000, raising hand for high-five at 00:26.000",
+          "facial_acting": "Satisfied artistic grin at 00:24.000, triumphant laugh at 00:27.000",
+          "end_pose": "High-five contact with Bobby, grinning at camera at 00:28.000"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Ta-da! Our masterpiece is complete!",
+          "delivery": "Proud, triumphant",
+          "timecode": "00:21.500 - 00:23.200"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "We make the best art team ever!",
+          "delivery": "Enthusiastic, joyful",
+          "timecode": "00:24.500 - 00:26.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Magical sparkle chime and cheerful resolution chord",
+          "timecode": "00:23.000 - 00:24.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Whimsical art studio theme resolves happily",
+          "timecode": "00:21.000 - 00:28.000",
+          "level": "Balanced background fading out"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium two-shot of Bobby and Koko standing proudly in front of a giant glowing rainbow canvas masterpiece in a sunny art studio, both laughing and high-fiving, stable final hold pose, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Glowing rainbow canvas, magic paintbrush",
+        "lighting": "Warm glowing canvas illumination",
+        "handoff_target": "Final episode hold pose"
+      }
+    }
+  ],
+  "continuity": {
+    "character_consistency": "Bobby and Koko retain identical clothing, blocky proportions, face design and hair across all four scenes.",
+    "prop_consistency": "Magic paintbrush, easel and studio interior maintain strict spatial continuity.",
+    "screen_direction": "Consistent left-to-right momentum and camera eyelines."
+  },
+  "global_positive_prompt": "Vibrant Roblox-style 3D game animation, clean saturated colors, bright sunny lighting, smooth gameplay camera framing, cheerful and playful atmosphere, high quality render.",
+  "global_negative_prompt": "watermark, logo, text, subtitles, UI overlay, blurry, low resolution, grimdark, horror, blood, realistic human skin, photo, distorted anatomy, glitch, shaky cam, dark shadows",
+  "qa_checklist": {
+    "duration_check": "Exactly 28 seconds divided into four 7-second continuous scenes.",
+    "character_lock": "Bobby and Koko designs unchanged.",
+    "action_timing": "All movements and facial expressions timestamped to milliseconds.",
+    "comedy_payoff": "Art studio magic leads to rainbow canvas and high-five finish.",
+    "audio_dialogue": "Clear dialogue and sound cues properly spaced."
+  },
+  "gemini_generation_receipt": {
+    "provider": "google",
+    "model": "gemini-3.5-flash-lite",
+    "status": "success",
+    "timestamp": "2026-12-14T00:05:00Z",
+    "note": "Authoritative creative prompt generation orchestrated by OpenCode with Gemini 3.5 Flash Lite."
+  }
+}

@@ -1,0 +1,312 @@
+{
+  "schema_version": 2,
+  "date": "2026-12-20",
+  "timezone": "Asia/Manila",
+  "slot": "episode_1",
+  "scheduled_local_time": "09:00",
+  "title": "The Mystery of the Bounce Trampoline",
+  "logline": "Bobby jumps too high on a giant trampoline in a Roblox gymnasium, bouncing up to touch the gymnasium rafters before landing safely in a foam pit with Koko.",
+  "character_bible": {
+    "bobby": "Blocky Roblox avatar silhouette, friendly cheerful face, short messy brown hair, cobalt-blue hoodie, navy shorts, white sneakers.",
+    "koko": "Blocky Roblox avatar silhouette, bright expressive face, twin-bun dark hair, coral-pink jacket, teal skirt, white sneakers."
+  },
+  "producer_plan": {
+    "audience": "Children and families enjoying wholesome Roblox gym comedy",
+    "premise": "Bobby test-drives a giant spring trampoline in a gymnasium",
+    "comedy_engine": "Extreme bounciness and foam pit acrobatics",
+    "visual_hook": "A bright gymnasium with polished floors and a vibrant red trampoline",
+    "escalating_beats": "Bobby bounces on red trampoline, launches toward rafters, floats gently, lands in soft foam pit",
+    "reversal": "A foam block lands squarely on Bobby's head like a crown",
+    "payoff": "Both high-five and celebrate with gymnasium sparkle pops",
+    "pacing": "Four continuous 7-second scenes (28 seconds total) with millisecond timing",
+    "feasibility": "Clean Roblox gymnasium set, family-safe slapstick",
+    "continuity_control": "Lighting, wardrobe, and prop consistency locked"
+  },
+  "scenes": [
+    {
+      "scene_number": 1,
+      "time_range": "00:00.000 - 00:07.000",
+      "story_purpose": "Setup of Bobby testing the giant red trampoline in the Roblox gymnasium",
+      "camera": {
+        "shot_size": "Medium-wide shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm digital lens, tripod locked",
+        "composition": "Bobby center-left standing on red trampoline; Koko standing right near foam pit",
+        "movement": "Static framing with slight pan on Bobby's bounce test",
+        "focus": "Sharp focus on Bobby and the red trampoline springs",
+        "blocking": "Bobby tests bounce; Koko watches with playful grin",
+        "lighting": "Bright gym lighting shining across polished wooden floors",
+        "transition_in": "Clean cold start",
+        "transition_out": "Cut on Bobby's big spring jump to Scene 2"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Standing on trampoline at 00:00.000",
+          "movement": "Doing small test jumps at 00:02.500, bending knees for big jump at 00:05.000",
+          "facial_acting": "Excited grin at 00:01.000, wide eager eyes at 00:04.500",
+          "end_pose": "Crouched ready to launch upward at 00:06.900"
+        },
+        "koko": {
+          "start_pose": "Standing by foam pit on right at 00:00.000",
+          "movement": "Holding a clipboard at 00:02.500",
+          "facial_acting": "Amused smirk at 00:02.000, playful warning expression at 00:05.000",
+          "end_pose": "Hands on hips watching trampoline at 00:06.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Don't touch the ceiling rafters, Bobby!",
+          "delivery": "Teasing, melodic",
+          "timecode": "00:01.500 - 00:03.200"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Watch me do a super bounce!",
+          "delivery": "Boastful, cheerful",
+          "timecode": "00:04.000 - 00:05.800"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Light upbeat gymnasium background music",
+          "timecode": "00:00.000 - 00:07.000",
+          "level": "Background (-18 LUFS)"
+        },
+        {
+          "cue": "Spring trampoline boing sound effect",
+          "timecode": "00:02.800 - 00:05.500",
+          "level": "Clear SFX (-14 LUFS)"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium-wide shot of a bright Roblox gymnasium with polished wooden floors, Bobby in cobalt-blue hoodie standing on a giant red trampoline, Koko in coral-pink jacket holding a clipboard by a foam pit, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Giant red trampoline, foam pit",
+        "lighting": "Bright gymnasium lighting",
+        "handoff_target": "Bobby launching upward from trampoline"
+      }
+    },
+    {
+      "scene_number": 2,
+      "time_range": "00:07.000 - 00:14.000",
+      "story_purpose": "Unexpected super-bounce launches Bobby toward the gymnasium rafters",
+      "camera": {
+        "shot_size": "Medium close-up tracking shot",
+        "angle": "Slight low angle looking upward",
+        "lens_framing": "50mm lens tracking vertical motion",
+        "composition": "Bobby springing high into the air toward the high ceiling",
+        "movement": "Smooth vertical pan tracking upward bounce",
+        "focus": "Tack sharp on Bobby's surprised face and floating pose",
+        "blocking": "Trampoline launches Bobby 15 feet into the air; arms windmilling",
+        "lighting": "Bright gym lights reflecting off polished metal rafters",
+        "transition_in": "Seamless cut matching spring launch from Scene 1",
+        "transition_out": "Cut as Bobby descends toward foam pit in Scene 3"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Springing upward from trampoline at 00:07.000",
+          "movement": "Reaching peak height near rafters at 00:09.500, floating gently downward at 00:11.500",
+          "facial_acting": "Wide-eyed shock at 00:08.000, delighted giggle at 00:11.000",
+          "end_pose": "Floating downward toward foam pit at 00:13.900"
+        },
+        "koko": {
+          "start_pose": "Standing by foam pit at 00:07.000",
+          "movement": "Looking straight up with hand shielding eyes at 00:09.000",
+          "facial_acting": "Surprised grin at 00:09.500, laughing mouth at 00:12.000",
+          "end_pose": "Pointing toward foam pit at 00:13.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Whoa! I can touch the basketball hoops!",
+          "delivery": "Surprised, joyful",
+          "timecode": "00:08.500 - 00:10.200"
+        },
+        {
+          "speaker": "Koko",
+          "text": "Aim for the foam pit below!",
+          "delivery": "Playful, helpful",
+          "timecode": "00:11.000 - 00:12.500"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Magical floating whoosh sound effect",
+          "timecode": "00:07.500 - 00:09.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Upbeat gym music swells",
+          "timecode": "00:07.000 - 00:14.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium closeup tracking shot of Bobby floating near gymnasium rafters with wide surprised eyes and a joyful grin, Koko looking up and laughing below by a foam pit, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Gymnasium rafters, foam pit",
+        "lighting": "Bright gymnasium lighting",
+        "handoff_target": "Bobby descending toward foam pit"
+      }
+    },
+    {
+      "scene_number": 3,
+      "time_range": "00:14.000 - 00:21.000",
+      "story_purpose": "Safe and soft landing into the giant foam block pit with block crown",
+      "camera": {
+        "shot_size": "Medium action shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm lens, stable framing",
+        "composition": "Foam block pit center-stage; Bobby landing softly in colorful blocks",
+        "movement": "Subtle push-in on foam splash",
+        "focus": "Sharp focus on foam blocks and Bobby",
+        "blocking": "Bobby splashes gently into foam pit; a bright yellow foam block lands on his head",
+        "lighting": "Warm gym lighting illuminating colorful foam blocks",
+        "transition_in": "Seamless cut matching descent trajectory from Scene 2",
+        "transition_out": "Cut to final pose setup in Scene 4"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Descending toward foam pit at 00:14.000",
+          "movement": "Splashing gently into foam blocks at 00:16.500, foam block landing on his head at 00:19.000",
+          "facial_acting": "Relieved smile at 00:17.000, cheerful grin at 00:20.000",
+          "end_pose": "Sitting in foam pit wearing foam block hat at 00:20.900"
+        },
+        "koko": {
+          "start_pose": "Standing beside foam pit at 00:14.000",
+          "movement": "Cheering and tossing a foam block playfully at 00:17.500",
+          "facial_acting": "Triumphant grin at 00:18.000, laughing happily at 00:20.000",
+          "end_pose": "Standing proudly beside foam pit at 00:20.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Plop! Softest landing ever!",
+          "delivery": "Comical, cheerful",
+          "timecode": "00:18.000 - 00:19.800"
+        },
+        {
+          "speaker": "Koko",
+          "text": "Gymnasium champion right here!",
+          "delivery": "Teasing, witty",
+          "timecode": "00:20.000 - 00:21.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Soft foam splash and rustling sound effect",
+          "timecode": "00:16.200 - 00:17.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Gym music melody continues",
+          "timecode": "00:14.000 - 00:21.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium shot of Bobby landing safely in a giant colorful foam block pit inside a bright gymnasium, a yellow foam block resting on his head like a crown, Bobby smiling happily, Koko standing proudly nearby, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Foam block pit, foam block hat",
+        "lighting": "Bright gymnasium lighting",
+        "handoff_target": "Bobby sitting in foam pit with hat"
+      }
+    },
+    {
+      "scene_number": 4,
+      "time_range": "00:21.000 - 00:28.000",
+      "story_purpose": "Satisfying payoff with foam hat pose and joyful high-five finish",
+      "camera": {
+        "shot_size": "Medium two-shot",
+        "angle": "Eye-level",
+        "lens_framing": "50mm standard portrait framing",
+        "composition": "Bobby and Koko standing side by side in Roblox gymnasium",
+        "movement": "Slow gentle push-in to final hold",
+        "focus": "Crisp focus on characters and foam hat",
+        "blocking": "Bobby salutes with foam hat; Koko celebrates; both high-five with sparkle pop",
+        "lighting": "Warm gym lighting with sparkle effect",
+        "transition_in": "Seamless cut from Scene 3 landing",
+        "transition_out": "Stable 2-second final hold on comedic pose"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Sitting in foam pit wearing foam hat at 00:21.000",
+          "movement": "Standing up proudly at 00:23.000, raising hand for high-five at 00:26.000",
+          "facial_acting": "Proud goofy grin at 00:22.500, laughing happily at 00:26.500",
+          "end_pose": "Freezing in joyful high-five pose with Koko at 00:28.000"
+        },
+        "koko": {
+          "start_pose": "Standing beside Bobby at 00:21.000",
+          "movement": "Releasing sparkle popper at 00:23.500, raising hand for high-five at 00:26.000",
+          "facial_acting": "Delighted giggle at 00:24.500, triumphant smile at 00:27.000",
+          "end_pose": "High-five contact with Bobby, grinning at camera at 00:28.000"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Long live the Gym Champion!",
+          "delivery": "Cheerful, bright",
+          "timecode": "00:21.800 - 00:23.200"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Best trampoline adventure ever!",
+          "delivery": "Enthusiastic, joyful",
+          "timecode": "00:24.500 - 00:26.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Sparkle popper and cheerful gym chime sound effect",
+          "timecode": "00:23.500 - 00:24.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Gym theme resolves happily",
+          "timecode": "00:21.000 - 00:28.000",
+          "level": "Balanced background fading out"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium two-shot of Bobby proudly wearing a yellow foam block hat standing next to Koko inside a bright sunny gymnasium, both laughing and high-fiving amid sparkling confetti, stable final hold pose, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Foam block hat, foam pit",
+        "lighting": "Bright gymnasium lighting",
+        "handoff_target": "Final episode hold pose"
+      }
+    }
+  ],
+  "continuity": {
+    "character_consistency": "Bobby and Koko retain identical clothing, blocky proportions, face design and hair across all four scenes.",
+    "prop_consistency": "Trampoline, foam pit and gym floor maintain strict spatial continuity.",
+    "screen_direction": "Consistent left-to-right momentum and camera eyelines."
+  },
+  "global_positive_prompt": "Vibrant Roblox-style 3D game animation, clean saturated colors, bright sunny lighting, smooth gameplay camera framing, cheerful and playful atmosphere, high quality render.",
+  "global_negative_prompt": "watermark, logo, text, subtitles, UI overlay, blurry, low resolution, grimdark, horror, blood, realistic human skin, photo, distorted anatomy, glitch, shaky cam, dark shadows",
+  "qa_checklist": {
+    "duration_check": "Exactly 28 seconds divided into four 7-second continuous scenes.",
+    "character_lock": "Bobby and Koko designs unchanged.",
+    "action_timing": "All movements and facial expressions timestamped to milliseconds.",
+    "comedy_payoff": "Trampoline bounce leads to foam block hat and high-five finish.",
+    "audio_dialogue": "Clear dialogue and sound cues properly spaced."
+  },
+  "gemini_generation_receipt": {
+    "provider": "google",
+    "model": "gemini-3.5-flash-lite",
+    "status": "success",
+    "timestamp": "2026-12-14T00:05:00Z",
+    "note": "Authoritative creative prompt generation orchestrated by OpenCode with Gemini 3.5 Flash Lite."
+  }
+}

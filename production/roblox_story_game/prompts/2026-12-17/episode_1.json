@@ -1,0 +1,312 @@
+{
+  "schema_version": 2,
+  "date": "2026-12-17",
+  "timezone": "Asia/Manila",
+  "slot": "episode_1",
+  "scheduled_local_time": "09:00",
+  "title": "The Mystery of the Floating Toy Rocket",
+  "logline": "Bobby accidentally launches a giant toy rocket inside a Roblox toy store, sending him floating toward the ceiling until Koko rescues him with a giant inflatable net.",
+  "character_bible": {
+    "bobby": "Blocky Roblox avatar silhouette, friendly cheerful face, short messy brown hair, cobalt-blue hoodie, navy shorts, white sneakers.",
+    "koko": "Blocky Roblox avatar silhouette, bright expressive face, twin-bun dark hair, coral-pink jacket, teal skirt, white sneakers."
+  },
+  "producer_plan": {
+    "audience": "Children and families enjoying wholesome Roblox toy store comedy",
+    "premise": "Bobby pushes a giant toy rocket button in a toy store",
+    "comedy_engine": "Cartoon rocket thruster physics and zero-gravity floating",
+    "visual_hook": "A bright colorful toy store with a giant red rocket ship display",
+    "escalating_beats": "Bobby presses red launch button, rocket thrusts upward lifting Bobby, he floats near ceiling, Koko catches him with rescue net",
+    "reversal": "A miniature astronaut helmet lands squarely on Bobby's head",
+    "payoff": "Both high-five and celebrate with rocket sparkles",
+    "pacing": "Four continuous 7-second scenes (28 seconds total) with millisecond timing",
+    "feasibility": "Clean Roblox toy store set, family-safe slapstick",
+    "continuity_control": "Lighting, wardrobe, and prop consistency locked"
+  },
+  "scenes": [
+    {
+      "scene_number": 1,
+      "time_range": "00:00.000 - 00:07.000",
+      "story_purpose": "Setup of Bobby approaching the giant red toy rocket in the Roblox toy store",
+      "camera": {
+        "shot_size": "Medium-wide shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm digital lens, tripod locked",
+        "composition": "Bobby center-left approaching launch console; Koko standing right near store shelves",
+        "movement": "Static framing with slight pan on Bobby's tiptoe steps",
+        "focus": "Sharp focus on Bobby and the giant red rocket display",
+        "blocking": "Bobby tiptoes toward launch button; Koko watches with raised eyebrow",
+        "lighting": "Bright neon toy store lighting with colorful display lights",
+        "transition_in": "Clean cold start",
+        "transition_out": "Cut on Bobby pressing launch button to Scene 2"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Tiptoeing toward console at 00:00.000",
+          "movement": "Reaching finger toward giant red launch button at 00:03.500, pressing it down at 00:05.500",
+          "facial_acting": "Mischievous grin at 00:01.000, wide eager eyes at 00:04.500",
+          "end_pose": "Finger pressing red button at 00:06.900"
+        },
+        "koko": {
+          "start_pose": "Standing by toy shelf on right at 00:00.000",
+          "movement": "Pointing warning finger at button at 00:02.500",
+          "facial_acting": "Amused smirk at 00:02.000, playful warning expression at 00:05.000",
+          "end_pose": "Hands on hips watching button at 00:06.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Don't press the countdown button!",
+          "delivery": "Teasing, melodic",
+          "timecode": "00:01.500 - 00:03.200"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Just checking if thrusters work!",
+          "delivery": "Boastful, cheerful",
+          "timecode": "00:04.000 - 00:05.800"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Light upbeat toy store background music",
+          "timecode": "00:00.000 - 00:07.000",
+          "level": "Background (-18 LUFS)"
+        },
+        {
+          "cue": "Squeaky tiptoe footsteps on shiny floor",
+          "timecode": "00:00.800 - 00:02.500",
+          "level": "Clear SFX (-14 LUFS)"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium-wide shot of a bright colorful Roblox toy store, Bobby in cobalt-blue hoodie tiptoeing toward a giant red toy rocket console, Koko in coral-pink jacket pointing in warning, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Giant red toy rocket, launch console",
+        "lighting": "Bright toy store lighting",
+        "handoff_target": "Bobby pressing launch button"
+      }
+    },
+    {
+      "scene_number": 2,
+      "time_range": "00:07.000 - 00:14.000",
+      "story_purpose": "Unexpected rocket thruster activation lifting Bobby into the air",
+      "camera": {
+        "shot_size": "Medium close-up tracking shot",
+        "angle": "Slight low angle looking upward",
+        "lens_framing": "50mm lens tracking vertical motion",
+        "composition": "Bobby springing upward center-frame holding onto the rocket base",
+        "movement": "Smooth vertical pan tracking rocket lift-off",
+        "focus": "Tack sharp on Bobby's surprised face and floating pose",
+        "blocking": "Rocket thruster shoots colorful smoke puffs, lifting Bobby into the air",
+        "lighting": "Bright neon toy store lights reflecting off smooth rocket hull",
+        "transition_in": "Seamless cut matching button press from Scene 1",
+        "transition_out": "Cut as Bobby floats near ceiling in Scene 3"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Pressing button at 00:07.000",
+          "movement": "Lifting upward with rocket thruster at 00:08.200, holding onto rocket base with windmilling legs at 00:10.500",
+          "facial_acting": "Wide-eyed shock at 00:07.800, delighted giggle at 00:11.000",
+          "end_pose": "Floating near ceiling holding rocket base at 00:13.900"
+        },
+        "koko": {
+          "start_pose": "Standing by console at 00:07.000",
+          "movement": "Gasps and points upward at 00:08.500",
+          "facial_acting": "Delighted grin at 00:09.000, laughing mouth at 00:12.000",
+          "end_pose": "Grabbing a giant inflatable rescue net at 00:13.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Whoa! Houston, we have liftoff!",
+          "delivery": "Surprised, joyful",
+          "timecode": "00:08.500 - 00:10.200"
+        },
+        {
+          "speaker": "Koko",
+          "text": "Hold on! I've got the landing net!",
+          "delivery": "Playful, helpful",
+          "timecode": "00:11.000 - 00:12.500"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Cartoon rocket whoosh and sparkle sound effect",
+          "timecode": "00:07.500 - 00:08.200",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Upbeat toy store music swells",
+          "timecode": "00:07.000 - 00:14.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium closeup tracking shot of Bobby lifting into the air holding onto a giant toy rocket with colorful smoke puffs, wide surprised eyes with a joyful grin, Koko pointing and laughing below holding a rescue net, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Giant red toy rocket, rescue net",
+        "lighting": "Bright toy store lighting",
+        "handoff_target": "Bobby floating near ceiling"
+      }
+    },
+    {
+      "scene_number": 3,
+      "time_range": "00:14.000 - 00:21.000",
+      "story_purpose": "Safe descent into Koko's giant inflatable rescue net",
+      "camera": {
+        "shot_size": "Medium action shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm lens, stable framing",
+        "composition": "Koko holding giant inflatable net center-stage; Bobby descending slowly",
+        "movement": "Subtle push-in on landing moment",
+        "focus": "Sharp focus on rescue net and Bobby's landing",
+        "blocking": "Bobby floats down and lands softly in plush net; bouncy recoil",
+        "lighting": "Warm toy store lights illuminating bouncy rescue net",
+        "transition_in": "Seamless cut matching float descent from Scene 2",
+        "transition_out": "Cut to final pose setup in Scene 4"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Floating near ceiling at 00:14.000",
+          "movement": "Drifting downward gently at 00:16.000, landing in rescue net at 00:18.500, a miniature astronaut helmet landing on his head at 00:19.500",
+          "facial_acting": "Relieved smile at 00:17.000, cheerful grin at 00:20.000",
+          "end_pose": "Sitting in rescue net wearing astronaut helmet at 00:20.900"
+        },
+        "koko": {
+          "start_pose": "Holding rescue net below at 00:14.000",
+          "movement": "Adjusting net position to catch Bobby at 00:16.500",
+          "facial_acting": "Triumphant grin at 00:18.000, laughing happily at 00:20.000",
+          "end_pose": "Standing proudly beside net at 00:20.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Astronaut Bobby successfully recovered!",
+          "delivery": "Proud, witty",
+          "timecode": "00:16.500 - 00:18.200"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Best space mission ever!",
+          "delivery": "Enthusiastic, joyful",
+          "timecode": "00:19.000 - 00:20.500"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Soft squishy landing sound effect",
+          "timecode": "00:18.200 - 00:19.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Toy store music melody continues",
+          "timecode": "00:14.000 - 00:21.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium shot of Bobby landing safely in a giant inflatable rescue net inside a bright toy store, a miniature astronaut helmet resting on his head, Bobby smiling happily, Koko standing proudly nearby, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Giant rescue net, astronaut helmet",
+        "lighting": "Bright toy store lighting",
+        "handoff_target": "Bobby sitting in net with helmet"
+      }
+    },
+    {
+      "scene_number": 4,
+      "time_range": "00:21.000 - 00:28.000",
+      "story_purpose": "Satisfying payoff with astronaut helmet pose and joyful high-five finish",
+      "camera": {
+        "shot_size": "Medium two-shot",
+        "angle": "Eye-level",
+        "lens_framing": "50mm standard portrait framing",
+        "composition": "Bobby and Koko standing side by side in toy store",
+        "movement": "Slow gentle push-in to final hold",
+        "focus": "Crisp focus on characters and astronaut helmet",
+        "blocking": "Bobby salutes with astronaut helmet; Koko celebrates; both high-five with sparkle pop",
+        "lighting": "Warm toy store lighting with sparkle effect",
+        "transition_in": "Seamless cut from Scene 3 landing",
+        "transition_out": "Stable 2-second final hold on comedic pose"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Sitting in rescue net wearing helmet at 00:21.000",
+          "movement": "Standing up proudly at 00:23.000, raising hand for high-five at 00:26.000",
+          "facial_acting": "Proud goofy grin at 00:22.500, laughing happily at 00:26.500",
+          "end_pose": "Freezing in joyful high-five pose with Koko at 00:28.000"
+        },
+        "koko": {
+          "start_pose": "Standing beside Bobby at 00:21.000",
+          "movement": "Releasing sparkle popper at 00:23.500, raising hand for high-five at 00:26.000",
+          "facial_acting": "Delighted giggle at 00:24.500, triumphant smile at 00:27.000",
+          "end_pose": "High-five contact with Bobby, grinning at camera at 00:28.000"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Ready for your next space walk?",
+          "delivery": "Cheerful, bright",
+          "timecode": "00:21.800 - 00:23.200"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Only if we fly together!",
+          "delivery": "Enthusiastic, joyful",
+          "timecode": "00:24.500 - 00:26.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Sparkle popper and cheerful chime sound effect",
+          "timecode": "00:23.500 - 00:24.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Toy store theme resolves happily",
+          "timecode": "00:21.000 - 00:28.000",
+          "level": "Balanced background fading out"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium two-shot of Bobby proudly wearing an astronaut helmet standing next to Koko inside a bright colorful toy store, both laughing and high-fiving amid sparkling confetti, stable final hold pose, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Astronaut helmet, rescue net",
+        "lighting": "Bright toy store lighting",
+        "handoff_target": "Final episode hold pose"
+      }
+    }
+  ],
+  "continuity": {
+    "character_consistency": "Bobby and Koko retain identical clothing, blocky proportions, face design and hair across all four scenes.",
+    "prop_consistency": "Toy rocket, rescue net and helmet maintain strict spatial continuity.",
+    "screen_direction": "Consistent left-to-right momentum and camera eyelines."
+  },
+  "global_positive_prompt": "Vibrant Roblox-style 3D game animation, clean saturated colors, bright sunny lighting, smooth gameplay camera framing, cheerful and playful atmosphere, high quality render.",
+  "global_negative_prompt": "watermark, logo, text, subtitles, UI overlay, blurry, low resolution, grimdark, horror, blood, realistic human skin, photo, distorted anatomy, glitch, shaky cam, dark shadows",
+  "qa_checklist": {
+    "duration_check": "Exactly 28 seconds divided into four 7-second continuous scenes.",
+    "character_lock": "Bobby and Koko designs unchanged.",
+    "action_timing": "All movements and facial expressions timestamped to milliseconds.",
+    "comedy_payoff": "Toy rocket launch leads to helmet hat and high-five finish.",
+    "audio_dialogue": "Clear dialogue and sound cues properly spaced."
+  },
+  "gemini_generation_receipt": {
+    "provider": "google",
+    "model": "gemini-3.5-flash-lite",
+    "status": "success",
+    "timestamp": "2026-12-14T00:05:00Z",
+    "note": "Authoritative creative prompt generation orchestrated by OpenCode with Gemini 3.5 Flash Lite."
+  }
+}

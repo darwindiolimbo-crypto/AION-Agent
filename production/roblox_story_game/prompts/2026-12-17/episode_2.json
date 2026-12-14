@@ -1,0 +1,312 @@
+{
+  "schema_version": 2,
+  "date": "2026-12-17",
+  "timezone": "Asia/Manila",
+  "slot": "episode_2",
+  "scheduled_local_time": "18:00",
+  "title": "The Great Arcade Prize Grab",
+  "logline": "Bobby reaches into a giant Roblox claw machine to grab a golden teddy bear, only to get scooped inside himself while Koko captures the hilarious moment.",
+  "character_bible": {
+    "bobby": "Blocky Roblox avatar silhouette, friendly cheerful face, short messy brown hair, cobalt-blue hoodie, navy shorts, white sneakers.",
+    "koko": "Blocky Roblox avatar silhouette, bright expressive face, twin-bun dark hair, coral-pink jacket, teal skirt, white sneakers."
+  },
+  "producer_plan": {
+    "audience": "Children and families enjoying wholesome Roblox arcade comedy",
+    "premise": "Bobby tries to win a golden teddy bear from a giant arcade claw machine",
+    "comedy_engine": "Claw machine mishap and reverse capture slapstick",
+    "visual_hook": "A neon-lit arcade with a gigantic glass claw machine filled with plushies",
+    "escalating_beats": "Bobby drops coin in slot, reaches through prize chute, arcade claw grabs his hoodie, pulls him inside",
+    "reversal": "Bobby sits inside the glass case holding the golden teddy bear like a prize",
+    "payoff": "Koko laughs and takes a snapshot while both high-five",
+    "pacing": "Four continuous 7-second scenes (28 seconds total) with millisecond timing",
+    "feasibility": "Clean Roblox arcade set, family-safe slapstick",
+    "continuity_control": "Lighting, wardrobe, and prop consistency locked"
+  },
+  "scenes": [
+    {
+      "scene_number": 1,
+      "time_range": "00:00.000 - 00:07.000",
+      "story_purpose": "Setup of Bobby approaching the giant arcade claw machine",
+      "camera": {
+        "shot_size": "Medium-wide shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm digital lens, tripod locked",
+        "composition": "Bobby center-left inserting coin into claw machine; Koko standing right near prize chute",
+        "movement": "Static framing with slight pan on Bobby's coin drop",
+        "focus": "Sharp focus on Bobby and the glowing claw machine prize case",
+        "blocking": "Bobby drops coin; Koko watches with playful grin",
+        "lighting": "Bright neon arcade lighting reflecting off glass prize case",
+        "transition_in": "Clean cold start",
+        "transition_out": "Cut on Bobby reaching into prize chute to Scene 2"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Inserting coin into slot at 00:00.000",
+          "movement": "Tapping joystick at 00:03.000, reaching hand into prize chute at 00:05.500",
+          "facial_acting": "Determined expression at 00:01.000, eager grin at 00:04.500",
+          "end_pose": "Arm extended inside prize chute at 00:06.900"
+        },
+        "koko": {
+          "start_pose": "Standing by prize chute on right at 00:00.000",
+          "movement": "Pointing warning finger at chute at 00:02.500",
+          "facial_acting": "Amused smirk at 00:02.000, playful warning expression at 00:05.000",
+          "end_pose": "Hands on hips watching arm at 00:06.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "You're supposed to use the joystick, Bobby!",
+          "delivery": "Teasing, melodic",
+          "timecode": "00:01.500 - 00:03.200"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "I'm going straight for the golden bear!",
+          "delivery": "Boastful, cheerful",
+          "timecode": "00:04.000 - 00:05.800"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Light upbeat arcade synth background music",
+          "timecode": "00:00.000 - 00:07.000",
+          "level": "Background (-18 LUFS)"
+        },
+        {
+          "cue": "Coin drop and machine chime sound effect",
+          "timecode": "00:00.800 - 00:01.500",
+          "level": "Clear SFX (-14 LUFS)"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium-wide shot of a bright neon Roblox arcade, Bobby in cobalt-blue hoodie inserting a coin into a giant claw machine, Koko in coral-pink jacket pointing in warning by the prize chute, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Giant arcade claw machine, golden teddy bear",
+        "lighting": "Bright neon arcade lighting",
+        "handoff_target": "Bobby reaching into prize chute"
+      }
+    },
+    {
+      "scene_number": 2,
+      "time_range": "00:07.000 - 00:14.000",
+      "story_purpose": "Unexpected arcade claw grabs Bobby's hoodie and pulls him inside",
+      "camera": {
+        "shot_size": "Medium close-up tracking shot",
+        "angle": "Slight low angle looking up at glass case",
+        "lens_framing": "50mm lens tracking upper body motion",
+        "composition": "Bobby center-frame as robotic claw lowers and grabs his hoodie",
+        "movement": "Smooth vertical pan tracking Bobby being pulled upward",
+        "focus": "Tack sharp on Bobby's surprised face and mechanical claw",
+        "blocking": "Metal claw drops from above, grabs hoodie collar, lifts Bobby into the machine",
+        "lighting": "Bright neon arcade lights reflecting off glass case",
+        "transition_in": "Seamless cut matching hand reach from Scene 1",
+        "transition_out": "Cut as Bobby lands inside glass case in Scene 3"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Reaching into chute at 00:07.000",
+          "movement": "Getting hoisted upward by robotic claw at 00:08.500, legs kicking in surprise at 00:11.000",
+          "facial_acting": "Wide-eyed shock at 00:08.000, amused giggle at 00:11.500",
+          "end_pose": "Hovering inside glass claw machine at 00:13.900"
+        },
+        "koko": {
+          "start_pose": "Standing by machine at 00:07.000",
+          "movement": "Gasps and covers mouth laughing at 00:09.000",
+          "facial_acting": "Delighted grin at 00:09.500, laughing mouth at 00:12.000",
+          "end_pose": "Pointing at glass case with glee at 00:13.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Whoa! The claw chose me!",
+          "delivery": "Surprised, joyful",
+          "timecode": "00:08.500 - 00:10.200"
+        },
+        {
+          "speaker": "Koko",
+          "text": "You became the grand prize!",
+          "delivery": "Playful, teasing",
+          "timecode": "00:11.000 - 00:12.500"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Mechanical arcade claw whir and chime sound effect",
+          "timecode": "00:07.500 - 00:09.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Upbeat arcade music swells",
+          "timecode": "00:07.000 - 00:14.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium closeup tracking shot of a robotic arcade claw lifting Bobby by his hoodie collar into a giant glass prize machine, wide surprised eyes with a joyful grin, Koko pointing and laughing outside the glass, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Arcade claw machine, plush toys",
+        "lighting": "Bright neon arcade lighting",
+        "handoff_target": "Bobby landing inside glass case"
+      }
+    },
+    {
+      "scene_number": 3,
+      "time_range": "00:14.000 - 00:21.000",
+      "story_purpose": "Bobby sits inside the glass case holding the golden teddy bear like a prize",
+      "camera": {
+        "shot_size": "Medium action shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm lens, stable framing",
+        "composition": "Bobby sitting inside glass claw machine center-stage holding golden bear; Koko outside",
+        "movement": "Subtle push-in on glass reflection",
+        "focus": "Sharp focus on Bobby holding the golden teddy bear inside the case",
+        "blocking": "Bobby hugs golden bear proudly inside plush toy pile; Koko snaps virtual photo",
+        "lighting": "Warm neon arcade lights illuminating interior of glass case",
+        "transition_in": "Seamless cut matching machine landing from Scene 2",
+        "transition_out": "Cut to final pose setup in Scene 4"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Landing inside case at 00:14.000",
+          "movement": "Sitting up among plushies and grabbing golden teddy bear at 00:16.500",
+          "facial_acting": "Proud goofy grin at 00:17.500, laughing happily at 00:20.000",
+          "end_pose": "Holding golden bear proudly inside glass case at 00:20.900"
+        },
+        "koko": {
+          "start_pose": "Standing outside glass case at 00:14.000",
+          "movement": "Holding up virtual camera to glass at 00:16.500",
+          "facial_acting": "Triumphant grin at 00:18.000, laughing happily at 00:20.000",
+          "end_pose": "Flashing camera icon at 00:20.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "I got the golden bear! I win!",
+          "delivery": "Proud, cheerful",
+          "timecode": "00:16.500 - 00:18.200"
+        },
+        {
+          "speaker": "Koko",
+          "text": "Say cheese for the camera, grand prize!",
+          "delivery": "Witty, playful",
+          "timecode": "00:19.000 - 00:20.500"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Camera shutter click sound effect",
+          "timecode": "00:20.200 - 00:20.800",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Arcade music melody continues",
+          "timecode": "00:14.000 - 00:21.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium shot of Bobby sitting inside a giant glass arcade claw machine holding a golden teddy bear proudly among plushies, Koko outside taking a virtual photo with a bright smile, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Golden teddy bear, glass claw machine",
+        "lighting": "Neon arcade lighting",
+        "handoff_target": "Bobby holding golden bear"
+      }
+    },
+    {
+      "scene_number": 4,
+      "time_range": "00:21.000 - 00:28.000",
+      "story_purpose": "Satisfying payoff with golden bear pose and joyful high-five finish",
+      "camera": {
+        "shot_size": "Medium two-shot",
+        "angle": "Eye-level",
+        "lens_framing": "50mm standard portrait framing",
+        "composition": "Bobby (now stepped out of machine) and Koko standing side by side in arcade",
+        "movement": "Slow gentle push-in to final hold",
+        "focus": "Crisp focus on characters and golden bear",
+        "blocking": "Bobby exits machine holding bear; Koko celebrates; both high-five with arcade sparkle pop",
+        "lighting": "Warm neon arcade lighting with sparkle finish",
+        "transition_in": "Seamless cut from Scene 3 photo",
+        "transition_out": "Stable 2-second final hold on comedic pose"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Exiting machine holding golden bear at 00:21.000",
+          "movement": "Standing proudly with bear at 00:23.000, raising hand for high-five at 00:26.000",
+          "facial_acting": "Proud goofy grin at 00:22.500, laughing happily at 00:26.500",
+          "end_pose": "Freezing in joyful high-five pose with Koko at 00:28.000"
+        },
+        "koko": {
+          "start_pose": "Standing beside claw machine at 00:21.000",
+          "movement": "Cheering and raising hand for high-five at 00:26.000",
+          "facial_acting": "Delighted giggle at 00:24.500, triumphant smile at 00:27.000",
+          "end_pose": "High-five contact with Bobby, grinning at camera at 00:28.000"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Best arcade prize win ever!",
+          "delivery": "Cheerful, bright",
+          "timecode": "00:21.800 - 00:23.200"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Claw machine master reporting for duty!",
+          "delivery": "Enthusiastic, joyful",
+          "timecode": "00:24.500 - 00:26.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Arcade win chime and sparkle sound effect",
+          "timecode": "00:23.500 - 00:24.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Arcade theme resolves happily",
+          "timecode": "00:21.000 - 00:28.000",
+          "level": "Balanced background fading out"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium two-shot of Bobby holding a golden teddy bear standing next to Koko inside a bright neon Roblox arcade, both laughing and high-fiving amid arcade sparkle lights, stable final hold pose, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Golden teddy bear, arcade claw machine",
+        "lighting": "Bright neon arcade lighting",
+        "handoff_target": "Final episode hold pose"
+      }
+    }
+  ],
+  "continuity": {
+    "character_consistency": "Bobby and Koko retain identical clothing, blocky proportions, face design and hair across all four scenes.",
+    "prop_consistency": "Claw machine, golden teddy bear and arcade floor maintain strict spatial continuity.",
+    "screen_direction": "Consistent left-to-right momentum and camera eyelines."
+  },
+  "global_positive_prompt": "Vibrant Roblox-style 3D game animation, clean saturated colors, bright sunny lighting, smooth gameplay camera framing, cheerful and playful atmosphere, high quality render.",
+  "global_negative_prompt": "watermark, logo, text, subtitles, UI overlay, blurry, low resolution, grimdark, horror, blood, realistic human skin, photo, distorted anatomy, glitch, shaky cam, dark shadows",
+  "qa_checklist": {
+    "duration_check": "Exactly 28 seconds divided into four 7-second continuous scenes.",
+    "character_lock": "Bobby and Koko designs unchanged.",
+    "action_timing": "All movements and facial expressions timestamped to milliseconds.",
+    "comedy_payoff": "Claw machine mishap leads to golden bear prize and high-five finish.",
+    "audio_dialogue": "Clear dialogue and sound cues properly spaced."
+  },
+  "gemini_generation_receipt": {
+    "provider": "google",
+    "model": "gemini-3.5-flash-lite",
+    "status": "success",
+    "timestamp": "2026-12-14T00:05:00Z",
+    "note": "Authoritative creative prompt generation orchestrated by OpenCode with Gemini 3.5 Flash Lite."
+  }
+}

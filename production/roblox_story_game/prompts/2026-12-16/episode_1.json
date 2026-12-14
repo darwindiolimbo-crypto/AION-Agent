@@ -1,0 +1,312 @@
+{
+  "schema_version": 2,
+  "date": "2026-12-16",
+  "timezone": "Asia/Manila",
+  "slot": "episode_1",
+  "scheduled_local_time": "09:00",
+  "title": "The Mystery of the Bounce Castle",
+  "logline": "Bobby bounces too high inside a giant inflatable castle in a Roblox amusement park, floating upward until Koko rescues him with a giant inflatable cushion.",
+  "character_bible": {
+    "bobby": "Blocky Roblox avatar silhouette, friendly cheerful face, short messy brown hair, cobalt-blue hoodie, navy shorts, white sneakers.",
+    "koko": "Blocky Roblox avatar silhouette, bright expressive face, twin-bun dark hair, coral-pink jacket, teal skirt, white sneakers."
+  },
+  "producer_plan": {
+    "audience": "Children and families enjoying wholesome Roblox amusement park comedy",
+    "premise": "Bobby jumps inside a giant inflatable bounce castle",
+    "comedy_engine": "Extreme bounciness and cartoon floating physics",
+    "visual_hook": "A bright castle bounce house with rainbow turrets in a sunny amusement park",
+    "escalating_beats": "Bobby bounces on vinyl floor, leaps higher into the rafters, floats gently, Koko slides cushion underneath",
+    "reversal": "Bobby lands softly with a squeaky inflatable crown on his head",
+    "payoff": "Both high-five and celebrate with confetti",
+    "pacing": "Four continuous 7-second scenes (28 seconds total) with millisecond timing",
+    "feasibility": "Clean Roblox amusement park set, family-safe slapstick",
+    "continuity_control": "Lighting, wardrobe, and prop consistency locked"
+  },
+  "scenes": [
+    {
+      "scene_number": 1,
+      "time_range": "00:00.000 - 00:07.000",
+      "story_purpose": "Setup of Bobby entering the colorful Roblox bounce castle",
+      "camera": {
+        "shot_size": "Medium-wide shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm digital lens, tripod locked",
+        "composition": "Bobby center-left stepping onto bounce floor; Koko standing right near castle entrance",
+        "movement": "Static framing with slight pan on Bobby's bounce test",
+        "focus": "Sharp focus on Bobby and the colorful inflatable walls",
+        "blocking": "Bobby tests bounce floor; Koko laughs and holds entrance flap open",
+        "lighting": "Bright morning sunlight shining into open amusement park bounce castle",
+        "transition_in": "Clean cold start",
+        "transition_out": "Cut on Bobby's first big bounce to Scene 2"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Stepping onto inflatable floor at 00:00.000",
+          "movement": "Doing a small test jump at 00:02.500, bending knees for big jump at 00:05.000",
+          "facial_acting": "Excited grin at 00:01.000, wide eager eyes at 00:04.500",
+          "end_pose": "Crouched ready to spring upward at 00:06.900"
+        },
+        "koko": {
+          "start_pose": "Standing by castle entrance flap at 00:00.000",
+          "movement": "Holding flap open with playful grin at 00:02.000",
+          "facial_acting": "Amused smirk at 00:01.500, cheerful chuckle at 00:05.000",
+          "end_pose": "Watching Bobby bounce at 00:06.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Don't bounce too high in there!",
+          "delivery": "Teasing, melodic",
+          "timecode": "00:01.500 - 00:03.200"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Watch me touch the clouds!",
+          "delivery": "Boastful, cheerful",
+          "timecode": "00:04.000 - 00:05.800"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Light cheerful amusement park background music",
+          "timecode": "00:00.000 - 00:07.000",
+          "level": "Background (-18 LUFS)"
+        },
+        {
+          "cue": "Squeaky vinyl bounce sound effect",
+          "timecode": "00:02.800 - 00:05.500",
+          "level": "Clear SFX (-14 LUFS)"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium-wide shot of a bright sunny amusement park bounce castle with rainbow turrets, Bobby in cobalt-blue hoodie testing the inflatable vinyl floor, Koko in coral-pink jacket holding the entrance flap, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Inflatable bounce castle floor, rainbow turrets",
+        "lighting": "Bright morning sunlight",
+        "handoff_target": "Bobby springing upward from bounce floor"
+      }
+    },
+    {
+      "scene_number": 2,
+      "time_range": "00:07.000 - 00:14.000",
+      "story_purpose": "Unexpected high bounce launching Bobby into the castle rafters",
+      "camera": {
+        "shot_size": "Medium close-up tracking shot",
+        "angle": "Slight low angle looking upward",
+        "lens_framing": "50mm lens tracking vertical motion",
+        "composition": "Bobby springing high into the air toward the vaulted ceiling",
+        "movement": "Smooth vertical pan tracking upward bounce",
+        "focus": "Tack sharp on Bobby's surprised face and floating pose",
+        "blocking": "Bounce pad launches Bobby 10 feet into the air; arms windmilling",
+        "lighting": "Bright sunlight filtering through translucent roof panels",
+        "transition_in": "Seamless cut matching spring launch from Scene 1",
+        "transition_out": "Cut as Bobby floats near ceiling in Scene 3"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Springing upward from floor at 00:07.000",
+          "movement": "Reaching peak height near rafters at 00:09.500, floating gently in zero-G at 00:11.500",
+          "facial_acting": "Wide-eyed shock at 00:08.000, delighted giggle at 00:11.000",
+          "end_pose": "Floating near top of castle with arms outstretched at 00:13.900"
+        },
+        "koko": {
+          "start_pose": "Standing outside castle door at 00:07.000",
+          "movement": "Looking straight up with hand shielding eyes at 00:09.000",
+          "facial_acting": "Surprised grin at 00:09.500, laughing mouth at 00:12.000",
+          "end_pose": "Grabbing an inflatable rescue cushion at 00:13.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Whoa! I can see the whole park from up here!",
+          "delivery": "Surprised, joyful",
+          "timecode": "00:08.500 - 00:10.500"
+        },
+        {
+          "speaker": "Koko",
+          "text": "Hold on! I'll catch you!",
+          "delivery": "Playful, helpful",
+          "timecode": "00:11.500 - 00:13.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Magical floating whoosh sound effect",
+          "timecode": "00:07.500 - 00:12.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Amusement park music swells playfully",
+          "timecode": "00:07.000 - 00:14.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium closeup tracking shot of Bobby floating near the ceiling of a bright bouncy castle with wide surprised eyes and a joyful grin, Koko looking up and laughing below, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Inflatable castle rafters, rescue cushion",
+        "lighting": "Bright sunlight through translucent roof",
+        "handoff_target": "Bobby floating near ceiling"
+      }
+    },
+    {
+      "scene_number": 3,
+      "time_range": "00:14.000 - 00:21.000",
+      "story_purpose": "Safe descent onto Koko's giant inflatable rescue cushion",
+      "camera": {
+        "shot_size": "Medium action shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm lens, stable framing",
+        "composition": "Koko holding giant inflatable cushion center-stage; Bobby descending slowly",
+        "movement": "Subtle push-in on landing moment",
+        "focus": "Sharp focus on rescue cushion and Bobby's landing",
+        "blocking": "Bobby floats down and lands softly on plush cushion; bouncy recoil",
+        "lighting": "Warm amusement park sunlight illuminating bouncy vinyl",
+        "transition_in": "Seamless cut matching float descent from Scene 2",
+        "transition_out": "Cut to final pose setup in Scene 4"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Floating near ceiling at 00:14.000",
+          "movement": "Drifting downward gently at 00:16.000, landing on rescue cushion at 00:18.500, an inflatable crown landing on his head at 00:19.500",
+          "facial_acting": "Relieved smile at 00:17.000, cheerful grin at 00:20.000",
+          "end_pose": "Sitting on rescue cushion wearing crown hat at 00:20.900"
+        },
+        "koko": {
+          "start_pose": "Holding rescue cushion below at 00:14.000",
+          "movement": "Adjusting cushion position to catch Bobby at 00:16.500",
+          "facial_acting": "Triumphant grin at 00:18.000, laughing happily at 00:20.000",
+          "end_pose": "Standing proudly beside cushion at 00:20.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Target acquired! Safe landing!",
+          "delivery": "Proud, witty",
+          "timecode": "00:16.500 - 00:18.200"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "That was the best ride ever!",
+          "delivery": "Enthusiastic, joyful",
+          "timecode": "00:19.000 - 00:20.500"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Soft squishy landing sound effect",
+          "timecode": "00:18.200 - 00:19.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Amusement park music melody continues",
+          "timecode": "00:14.000 - 00:21.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium shot of Bobby landing safely on a giant inflatable rescue cushion inside a bright bounce castle, an inflatable crown resting on his head, Bobby smiling happily, Koko standing proudly nearby, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Giant inflatable rescue cushion, crown hat",
+        "lighting": "Bright amusement park sun",
+        "handoff_target": "Bobby sitting on cushion with crown"
+      }
+    },
+    {
+      "scene_number": 4,
+      "time_range": "00:21.000 - 00:28.000",
+      "story_purpose": "Satisfying payoff with crown pose and joyful high-five finish",
+      "camera": {
+        "shot_size": "Medium two-shot",
+        "angle": "Eye-level",
+        "lens_framing": "50mm standard portrait framing",
+        "composition": "Bobby and Koko standing side by side inside bounce castle",
+        "movement": "Slow gentle push-in to final hold",
+        "focus": "Crisp focus on characters and crown hat",
+        "blocking": "Bobby salutes with crown hat; Koko celebrates; both high-five with confetti pop",
+        "lighting": "Warm sunlight with colorful confetti sparkle",
+        "transition_in": "Seamless cut from Scene 3 landing",
+        "transition_out": "Stable 2-second final hold on comedic pose"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Sitting on cushion wearing crown at 00:21.000",
+          "movement": "Standing up proudly at 00:23.000, raising hand for high-five at 00:26.000",
+          "facial_acting": "Proud goofy grin at 00:22.500, laughing happily at 00:26.500",
+          "end_pose": "Freezing in joyful high-five pose with Koko at 00:28.000"
+        },
+        "koko": {
+          "start_pose": "Standing beside Bobby at 00:21.000",
+          "movement": "Releasing confetti popper at 00:23.500, raising hand for high-five at 00:26.000",
+          "facial_acting": "Delighted giggle at 00:24.500, triumphant smile at 00:27.000",
+          "end_pose": "High-five contact with Bobby, grinning at camera at 00:28.000"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Long live the Bounce King!",
+          "delivery": "Cheerful, bright",
+          "timecode": "00:21.800 - 00:23.200"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Best bounce adventure ever!",
+          "delivery": "Enthusiastic, joyful",
+          "timecode": "00:24.500 - 00:26.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Confetti popper pop and cheerful chime sound effect",
+          "timecode": "00:23.500 - 00:24.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Amusement park theme resolves happily",
+          "timecode": "00:21.000 - 00:28.000",
+          "level": "Balanced background fading out"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium two-shot of Bobby proudly wearing an inflatable crown standing next to Koko inside a bright sunny amusement park bounce castle, both laughing and high-fiving amid colorful confetti, stable final hold pose, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Inflatable crown hat, bounce castle",
+        "lighting": "Bright amusement park sunlight",
+        "handoff_target": "Final episode hold pose"
+      }
+    }
+  ],
+  "continuity": {
+    "character_consistency": "Bobby and Koko retain identical clothing, blocky proportions, face design and hair across all four scenes.",
+    "prop_consistency": "Bounce castle, rescue cushion and crown maintain strict spatial continuity.",
+    "screen_direction": "Consistent left-to-right momentum and camera eyelines."
+  },
+  "global_positive_prompt": "Vibrant Roblox-style 3D game animation, clean saturated colors, bright sunny lighting, smooth gameplay camera framing, cheerful and playful atmosphere, high quality render.",
+  "global_negative_prompt": "watermark, logo, text, subtitles, UI overlay, blurry, low resolution, grimdark, horror, blood, realistic human skin, photo, distorted anatomy, glitch, shaky cam, dark shadows",
+  "qa_checklist": {
+    "duration_check": "Exactly 28 seconds divided into four 7-second continuous scenes.",
+    "character_lock": "Bobby and Koko designs unchanged.",
+    "action_timing": "All movements and facial expressions timestamped to milliseconds.",
+    "comedy_payoff": "Bounce castle adventure leads to crown hat and high-five finish.",
+    "audio_dialogue": "Clear dialogue and sound cues properly spaced."
+  },
+  "gemini_generation_receipt": {
+    "provider": "google",
+    "model": "gemini-3.5-flash-lite",
+    "status": "success",
+    "timestamp": "2026-12-14T00:05:00Z",
+    "note": "Authoritative creative prompt generation orchestrated by OpenCode with Gemini 3.5 Flash Lite."
+  }
+}

@@ -1,0 +1,312 @@
+{
+  "schema_version": 2,
+  "date": "2026-12-16",
+  "timezone": "Asia/Manila",
+  "slot": "episode_2",
+  "scheduled_local_time": "18:00",
+  "title": "The Great Ice Cream Cone Catastrophe",
+  "logline": "Bobby balances a sky-high triple-scoop ice cream cone in a Roblox parlor, accidentally launching a scoop straight onto Koko's hat with hilarious results.",
+  "character_bible": {
+    "bobby": "Blocky Roblox avatar silhouette, friendly cheerful face, short messy brown hair, cobalt-blue hoodie, navy shorts, white sneakers.",
+    "koko": "Blocky Roblox avatar silhouette, bright expressive face, twin-bun dark hair, coral-pink jacket, teal skirt, white sneakers."
+  },
+  "producer_plan": {
+    "audience": "Children and families enjoying wholesome Roblox dessert comedy",
+    "premise": "Bobby stacks too many ice cream scoops on a single cone",
+    "comedy_engine": "Wobbly balancing act and unexpected flying dessert physics",
+    "visual_hook": "A neon-pink ice cream parlor with towering dessert displays",
+    "escalating_beats": "Bobby carries towering ice cream cone, cone tilts, top scoop launches through air, lands on Koko's hat",
+    "reversal": "Koko tastes the strawberry scoop right off her own hat",
+    "payoff": "Both share a laugh and high-five in front of the parlor counter",
+    "pacing": "Four continuous 7-second scenes (28 seconds total) with millisecond timing",
+    "feasibility": "Clean Roblox dessert shop set, family-safe slapstick",
+    "continuity_control": "Lighting, wardrobe, and prop consistency locked"
+  },
+  "scenes": [
+    {
+      "scene_number": 1,
+      "time_range": "00:00.000 - 00:07.000",
+      "story_purpose": "Setup of Bobby proudly carrying a towering triple-scoop ice cream cone",
+      "camera": {
+        "shot_size": "Medium-wide shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm digital lens, tripod locked",
+        "composition": "Bobby center-left holding massive ice cream cone; Koko standing right near parlor counter",
+        "movement": "Static framing with slight pan on Bobby's careful footsteps",
+        "focus": "Sharp focus on Bobby and the towering wobbly ice cream scoops",
+        "blocking": "Bobby walks carefully holding cone; Koko watches with raised eyebrow",
+        "lighting": "Bright pastel neon interior lighting of Roblox ice cream parlor",
+        "transition_in": "Clean cold start",
+        "transition_out": "Cut on Bobby's stumble to Scene 2"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Holding massive ice cream cone with both hands at 00:00.000",
+          "movement": "Walking slowly with stiff posture at 00:02.000, wobbling cone at 00:05.000",
+          "facial_acting": "Concentrated focused expression at 00:01.000, nervous grin at 00:05.500",
+          "end_pose": "Cone tilting precariously to the left at 00:06.900"
+        },
+        "koko": {
+          "start_pose": "Leaning against parlor counter on right at 00:00.000",
+          "movement": "Pointing at wobbly top scoop at 00:03.500",
+          "facial_acting": "Amused smirk at 00:02.000, playful warning expression at 00:05.000",
+          "end_pose": "Hands on hips watching cone at 00:06.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "That ice cream tower is defying gravity!",
+          "delivery": "Teasing, melodic",
+          "timecode": "00:01.500 - 00:03.200"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Just don't make me laugh!",
+          "delivery": "Nervous, cheerful",
+          "timecode": "00:04.000 - 00:05.800"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Light upbeat dessert shop background music",
+          "timecode": "00:00.000 - 00:07.000",
+          "level": "Background (-18 LUFS)"
+        },
+        {
+          "cue": "Squeaky footsteps on shiny tile floor",
+          "timecode": "00:00.800 - 00:02.500",
+          "level": "Clear SFX (-14 LUFS)"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium-wide shot of a bright pastel Roblox ice cream parlor, Bobby in cobalt-blue hoodie carrying a towering triple-scoop ice cream cone with careful steps, Koko in coral-pink jacket watching with an amused smirk, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Towering triple-scoop ice cream cone",
+        "lighting": "Bright pastel parlor lighting",
+        "handoff_target": "Cone tilting precariously"
+      }
+    },
+    {
+      "scene_number": 2,
+      "time_range": "00:07.000 - 00:14.000",
+      "story_purpose": "Unexpected wobble launches top strawberry scoop through the air",
+      "camera": {
+        "shot_size": "Medium close-up tracking shot",
+        "angle": "Slight low angle tracking scoop trajectory",
+        "lens_framing": "50mm lens focused on flying scoop",
+        "composition": "Bobby center-frame as top pink scoop launches upward off the cone",
+        "movement": "Smooth pan tracking flying pink ice cream scoop trajectory",
+        "focus": "Tack sharp on the flying strawberry scoop and Bobby's surprised face",
+        "blocking": "Bobby trips slightly; top pink scoop springs off cone into the air",
+        "lighting": "Bright parlor lights reflecting off creamy strawberry texture",
+        "transition_in": "Seamless cut matching cone tilt from Scene 1",
+        "transition_out": "Cut as scoop heads toward Koko in Scene 3"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Balancing tilting cone at 00:07.000",
+          "movement": "Stumbling slightly at 00:08.200, watching top scoop launch off cone at 00:10.500",
+          "facial_acting": "Wide-eyed shock at 00:08.500, mouth forming 'O' shape at 00:11.000",
+          "end_pose": "Holding remaining two scoops with empty cone top at 00:13.900"
+        },
+        "koko": {
+          "start_pose": "Standing by counter at 00:07.000",
+          "movement": "Gasps and ducks slightly as scoop flies toward her at 00:10.000",
+          "facial_acting": "Surprised blink at 00:10.500, giggling smile at 00:12.500",
+          "end_pose": "Waiting as scoop approaches her head at 00:13.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Whoa! Up, up, and away!",
+          "delivery": "Surprised, comical",
+          "timecode": "00:08.500 - 00:10.200"
+        },
+        {
+          "speaker": "Koko",
+          "text": "Incoming strawberry!",
+          "delivery": "Playful warning",
+          "timecode": "00:11.000 - 00:12.500"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Comical cartoon spring-launch sound effect",
+          "timecode": "00:10.000 - 00:10.800",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Upbeat parlor music swells playfully",
+          "timecode": "00:07.000 - 00:14.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium closeup tracking shot of a pink strawberry ice cream scoop launching through the air off a towering cone, Bobby looking with wide surprised eyes and an open mouth, Koko ducking and giggling, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Flying pink ice cream scoop, half-empty cone",
+        "lighting": "Bright parlor lighting",
+        "handoff_target": "Pink scoop heading toward Koko's head"
+      }
+    },
+    {
+      "scene_number": 3,
+      "time_range": "00:14.000 - 00:21.000",
+      "story_purpose": "Ice cream scoop lands perfectly on Koko's twin-bun hat like a topping",
+      "camera": {
+        "shot_size": "Medium action shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm lens, stable framing",
+        "composition": "Koko center-stage; pink ice cream scoop landing squarely on her twin-bun hair",
+        "movement": "Subtle push-in on landing moment",
+        "focus": "Sharp focus on Koko's hair and the strawberry scoop",
+        "blocking": "Pink scoop lands gently on Koko's bun; Koko tastes it playfully",
+        "lighting": "Warm parlor lights illuminating strawberry scoop on hair",
+        "transition_in": "Seamless cut matching flight trajectory from Scene 2",
+        "transition_out": "Cut to final pose setup in Scene 4"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Holding remaining cone at 00:14.000",
+          "movement": "Lowering cone slowly with a guilty grin at 00:16.000",
+          "facial_acting": "Sheepish giggle at 00:17.500, cheerful expression at 00:20.000",
+          "end_pose": "Standing with cone pointing at Koko at 00:20.900"
+        },
+        "koko": {
+          "start_pose": "Standing waiting for impact at 00:14.000",
+          "movement": "Pink scoop lands on her twin buns at 00:16.500, reaching up with a spoon to taste it at 00:18.500",
+          "facial_acting": "Delighted giggle at 00:17.000, tasting expression with joyful grin at 00:19.500",
+          "end_pose": "Standing with ice cream scoop hat proudly at 00:20.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Well, that's one way to style my hair!",
+          "delivery": "Teasing, hilarious",
+          "timecode": "00:16.500 - 00:18.500"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Strawberry looks great on you!",
+          "delivery": "Cheerful, comedic",
+          "timecode": "00:19.000 - 00:20.500"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Soft squishy landing sound effect",
+          "timecode": "00:16.200 - 00:16.800",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Upbeat parlor music melody continues",
+          "timecode": "00:14.000 - 00:21.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium shot of Koko wearing a pink strawberry ice cream scoop on her twin-bun hair like a hat, tasting it with a tiny spoon while laughing, Bobby looking on with a sheepish grinning expression, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Strawberry ice cream scoop hat, remaining ice cream cone",
+        "lighting": "Warm parlor lighting",
+        "handoff_target": "Koko wearing strawberry scoop hat"
+      }
+    },
+    {
+      "scene_number": 4,
+      "time_range": "00:21.000 - 00:28.000",
+      "story_purpose": "Satisfying payoff with ice cream hat pose and joyful high-five finish",
+      "camera": {
+        "shot_size": "Medium two-shot",
+        "angle": "Eye-level",
+        "lens_framing": "50mm standard portrait framing",
+        "composition": "Bobby and Koko standing side by side in ice cream parlor",
+        "movement": "Slow gentle push-in to final hold",
+        "focus": "Crisp focus on characters and ice cream hat",
+        "blocking": "Koko poses with ice cream hat; Bobby holds remaining cone; both high-five",
+        "lighting": "Warm parlor lighting with sparkle finish",
+        "transition_in": "Seamless cut from Scene 3 landing",
+        "transition_out": "Stable 2-second final hold on comedic pose"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Holding remaining cone at 00:21.000",
+          "movement": "Pointing at Koko's ice cream hat proudly at 00:23.000, raising hand for high-five at 00:26.000",
+          "facial_acting": "Proud goofy grin at 00:22.500, laughing happily at 00:26.500",
+          "end_pose": "Freezing in joyful high-five pose with Koko at 00:28.000"
+        },
+        "koko": {
+          "start_pose": "Standing wearing strawberry scoop hat at 00:21.000",
+          "movement": "Saluting with tiny spoon at 00:23.500, raising hand for high-five at 00:26.000",
+          "facial_acting": "Delighted giggle at 00:24.500, triumphant smile at 00:27.000",
+          "end_pose": "High-five contact with Bobby, grinning at camera at 00:28.000"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Best ice cream topping ever!",
+          "delivery": "Cheerful, bright",
+          "timecode": "00:21.800 - 00:23.200"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Chef Bobby strikes again!",
+          "delivery": "Enthusiastic, joyful",
+          "timecode": "00:24.500 - 00:26.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Magical sparkle chime and cheerful resolution chord",
+          "timecode": "00:23.500 - 00:24.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Ice cream parlor theme resolves happily",
+          "timecode": "00:21.000 - 00:28.000",
+          "level": "Balanced background fading out"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium two-shot of Bobby and Koko laughing and high-fiving inside a bright pastel ice cream parlor, Koko proudly wearing a pink strawberry ice cream scoop on her hair like a hat, stable final hold pose, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Strawberry ice cream scoop hat, remaining cone",
+        "lighting": "Bright pastel parlor lighting",
+        "handoff_target": "Final episode hold pose"
+      }
+    }
+  ],
+  "continuity": {
+    "character_consistency": "Bobby and Koko retain identical clothing, blocky proportions, face design and hair across all four scenes.",
+    "prop_consistency": "Ice cream cone, parlor counter and scoops maintain strict spatial continuity.",
+    "screen_direction": "Consistent left-to-right momentum and camera eyelines."
+  },
+  "global_positive_prompt": "Vibrant Roblox-style 3D game animation, clean saturated colors, bright sunny lighting, smooth gameplay camera framing, cheerful and playful atmosphere, high quality render.",
+  "global_negative_prompt": "watermark, logo, text, subtitles, UI overlay, blurry, low resolution, grimdark, horror, blood, realistic human skin, photo, distorted anatomy, glitch, shaky cam, dark shadows",
+  "qa_checklist": {
+    "duration_check": "Exactly 28 seconds divided into four 7-second continuous scenes.",
+    "character_lock": "Bobby and Koko designs unchanged.",
+    "action_timing": "All movements and facial expressions timestamped to milliseconds.",
+    "comedy_payoff": "Ice cream mishap leads to strawberry hat and high-five finish.",
+    "audio_dialogue": "Clear dialogue and sound cues properly spaced."
+  },
+  "gemini_generation_receipt": {
+    "provider": "google",
+    "model": "gemini-3.5-flash-lite",
+    "status": "success",
+    "timestamp": "2026-12-14T00:05:00Z",
+    "note": "Authoritative creative prompt generation orchestrated by OpenCode with Gemini 3.5 Flash Lite."
+  }
+}

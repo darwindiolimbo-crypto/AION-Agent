@@ -1,0 +1,312 @@
+{
+  "schema_version": 2,
+  "date": "2026-12-19",
+  "timezone": "Asia/Manila",
+  "slot": "episode_1",
+  "scheduled_local_time": "09:00",
+  "title": "The Mystery of the Magic Toy Train",
+  "logline": "Bobby rides a miniature toy train around a Roblox playroom, accidentally derailing onto a fluffy pillow pile while Koko orchestrates the rescue.",
+  "character_bible": {
+    "bobby": "Blocky Roblox avatar silhouette, friendly cheerful face, short messy brown hair, cobalt-blue hoodie, navy shorts, white sneakers.",
+    "koko": "Blocky Roblox avatar silhouette, bright expressive face, twin-bun dark hair, coral-pink jacket, teal skirt, white sneakers."
+  },
+  "producer_plan": {
+    "audience": "Children and families enjoying wholesome Roblox playroom comedy",
+    "premise": "Bobby test drives a miniature electric toy train on carpet tracks",
+    "comedy_engine": "Train derailment and soft pillow cushion landing",
+    "visual_hook": "A vibrant Roblox playroom with colorful wooden toy tracks and giant pillows",
+    "escalating_beats": "Bobby hops onto toy train, train speeds around carpet loop, derails toward pillow pile, Koko signals switch",
+    "reversal": "A miniature train conductor hat lands squarely on Bobby's head",
+    "payoff": "Both high-five and celebrate with playroom sparkle pops",
+    "pacing": "Four continuous 7-second scenes (28 seconds total) with millisecond timing",
+    "feasibility": "Clean Roblox playroom set, family-safe slapstick",
+    "continuity_control": "Lighting, wardrobe, and prop consistency locked"
+  },
+  "scenes": [
+    {
+      "scene_number": 1,
+      "time_range": "00:00.000 - 00:07.000",
+      "story_purpose": "Setup of Bobby boarding the miniature electric toy train in the Roblox playroom",
+      "camera": {
+        "shot_size": "Medium-wide shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm digital lens, tripod locked",
+        "composition": "Bobby center-left hopping onto toy train engine; Koko standing right near track switch",
+        "movement": "Static framing with slight pan on Bobby's boarding motion",
+        "focus": "Sharp focus on Bobby and the wooden toy train tracks",
+        "blocking": "Bobby steps into train cabin; Koko waves green flag",
+        "lighting": "Bright warm playroom lighting shining across colorful carpets",
+        "transition_in": "Clean cold start",
+        "transition_out": "Cut on toy train starting engine to Scene 2"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Stepping onto train cabin at 00:00.000",
+          "movement": "Pulling toy train whistle cord at 00:03.000, grasping steering lever at 00:05.500",
+          "facial_acting": "Excited grin at 00:01.000, wide eager eyes at 00:04.500",
+          "end_pose": "Holding steering lever ready for takeoff at 00:06.900"
+        },
+        "koko": {
+          "start_pose": "Standing by track switch on right at 00:00.000",
+          "movement": "Holding green starter flag at 00:02.500",
+          "facial_acting": "Amused smirk at 00:02.000, playful warning expression at 00:05.000",
+          "end_pose": "Lowering flag to start train at 00:06.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "All aboard the playroom express!",
+          "delivery": "Teasing, melodic",
+          "timecode": "00:01.500 - 00:03.200"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Full steam ahead!",
+          "delivery": "Boastful, cheerful",
+          "timecode": "00:04.000 - 00:05.800"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Light upbeat playroom background music",
+          "timecode": "00:00.000 - 00:07.000",
+          "level": "Background (-18 LUFS)"
+        },
+        {
+          "cue": "Toy train whistle sound effect",
+          "timecode": "00:03.200 - 00:04.000",
+          "level": "Clear SFX (-14 LUFS)"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium-wide shot of a bright colorful Roblox playroom with wooden toy tracks on carpet, Bobby in cobalt-blue hoodie boarding a miniature electric toy train, Koko in coral-pink jacket holding a green flag by the track switch, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Miniature toy train, wooden tracks",
+        "lighting": "Bright warm playroom lighting",
+        "handoff_target": "Toy train starting engine"
+      }
+    },
+    {
+      "scene_number": 2,
+      "time_range": "00:07.000 - 00:14.000",
+      "story_purpose": "Unexpected train acceleration derails toward a giant pile of fluffy pillows",
+      "camera": {
+        "shot_size": "Medium close-up tracking shot",
+        "angle": "Slight low angle tracking motion",
+        "lens_framing": "50mm lens tracking train speed",
+        "composition": "Bobby center-frame in train engine zooming across playroom floor",
+        "movement": "Smooth pan tracking toy train velocity",
+        "focus": "Tack sharp on Bobby's surprised face and rushing tracks",
+        "blocking": "Toy train speeds up, leaves wooden tracks, heads toward giant pillow pile",
+        "lighting": "Bright playroom lights reflecting off smooth train wheels",
+        "transition_in": "Seamless cut matching engine start from Scene 1",
+        "transition_out": "Cut as train enters pillow pile in Scene 3"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Steering train at 00:07.000",
+          "movement": "Leaning back as train speeds up at 00:08.500, holding steering wheel tight at 00:11.000",
+          "facial_acting": "Wide-eyed shock at 00:08.000, delighted giggle at 00:11.500",
+          "end_pose": "Approaching pillow pile with wide grin at 00:13.900"
+        },
+        "koko": {
+          "start_pose": "Standing by switch at 00:07.000",
+          "movement": "Running alongside track to keep pace at 00:09.000",
+          "facial_acting": "Delighted grin at 00:09.500, laughing mouth at 00:12.000",
+          "end_pose": "Pointing toward pillow pile at 00:13.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Whoa! The brakes are too fast!",
+          "delivery": "Surprised, joyful",
+          "timecode": "00:08.500 - 00:10.200"
+        },
+        {
+          "speaker": "Koko",
+          "text": "Target pillows ahead!",
+          "delivery": "Playful, helpful",
+          "timecode": "00:11.000 - 00:12.500"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Toy train chugging and wheels clacking sound effect",
+          "timecode": "00:07.500 - 00:09.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Upbeat playroom music swells",
+          "timecode": "00:07.000 - 00:14.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium closeup tracking shot of Bobby zooming in a miniature toy train across a bright playroom floor toward giant fluffy pillows, wide surprised eyes with a joyful grin, Koko running alongside laughing, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Toy train, fluffy pillows",
+        "lighting": "Bright playroom lighting",
+        "handoff_target": "Train entering pillow pile"
+      }
+    },
+    {
+      "scene_number": 3,
+      "time_range": "00:14.000 - 00:21.000",
+      "story_purpose": "Harmless derailment into fluffy pillow pile with conductor hat landing",
+      "camera": {
+        "shot_size": "Medium action shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm lens, stable framing",
+        "composition": "Fluffy pillow pile center-stage; train sliding into soft cushions",
+        "movement": "Subtle push-in on cushion tumble",
+        "focus": "Sharp focus on fluffy pillows and Bobby",
+        "blocking": "Train derails softly into pillow pile; conductor hat lands on Bobby's head",
+        "lighting": "Warm playroom lighting illuminating soft pillow cushions",
+        "transition_in": "Seamless cut matching tracking trajectory from Scene 2",
+        "transition_out": "Cut to final pose setup in Scene 4"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Entering pillow pile at 00:14.000",
+          "movement": "Tumbling gently into cushions at 00:16.000, conductor hat landing on his head at 00:19.000",
+          "facial_acting": "Dizzy spiral eyes at 00:17.000, cheerful grin at 00:20.000",
+          "end_pose": "Sitting in pillows wearing conductor hat at 00:20.900"
+        },
+        "koko": {
+          "start_pose": "Jogging over to pillow pile at 00:14.000",
+          "movement": "Stopping beside pillow pile at 00:17.500",
+          "facial_acting": "Beaming joyful smile at 00:18.000, laughing heartily at 00:20.000",
+          "end_pose": "Standing proudly beside Bobby at 00:20.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Choo choo! Softest landing ever!",
+          "delivery": "Comical, cheerful",
+          "timecode": "00:18.000 - 00:19.800"
+        },
+        {
+          "speaker": "Koko",
+          "text": "Best conductor parking job!",
+          "delivery": "Teasing, witty",
+          "timecode": "00:20.000 - 00:21.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Soft cushion rustling and train steam sound effect",
+          "timecode": "00:15.500 - 00:18.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Playroom music melody continues",
+          "timecode": "00:14.000 - 00:21.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium shot of Bobby sitting in a fluffy playroom pillow pile wearing a miniature conductor hat on his head like a crown, Bobby smiling happily with dizzy eyes, Koko standing proudly nearby laughing, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Conductor hat, fluffy pillows",
+        "lighting": "Warm playroom lighting",
+        "handoff_target": "Bobby sitting with conductor hat"
+      }
+    },
+    {
+      "scene_number": 4,
+      "time_range": "00:21.000 - 00:28.000",
+      "story_purpose": "Satisfying payoff with conductor hat pose and joyful high-five finish",
+      "camera": {
+        "shot_size": "Medium two-shot",
+        "angle": "Eye-level",
+        "lens_framing": "50mm standard portrait framing",
+        "composition": "Bobby and Koko standing side by side in Roblox playroom",
+        "movement": "Slow gentle push-in to final hold",
+        "focus": "Crisp focus on characters and conductor hat",
+        "blocking": "Bobby salutes with conductor hat; Koko celebrates; both high-five with sparkle pop",
+        "lighting": "Warm playroom lighting with sparkle effect",
+        "transition_in": "Seamless cut from Scene 3 crash",
+        "transition_out": "Stable 2-second final hold on comedic pose"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Sitting in pillows wearing conductor hat at 00:21.000",
+          "movement": "Standing up proudly at 00:23.000, raising hand for high-five at 00:26.000",
+          "facial_acting": "Proud goofy grin at 00:22.500, laughing happily at 00:26.500",
+          "end_pose": "Freezing in joyful high-five pose with Koko at 00:28.000"
+        },
+        "koko": {
+          "start_pose": "Standing beside Bobby at 00:21.000",
+          "movement": "Releasing sparkle popper at 00:23.500, raising hand for high-five at 00:26.000",
+          "facial_acting": "Delighted giggle at 00:24.500, triumphant smile at 00:27.000",
+          "end_pose": "High-five contact with Bobby, grinning at camera at 00:28.000"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Long live the Train Conductor!",
+          "delivery": "Cheerful, bright",
+          "timecode": "00:21.800 - 00:23.200"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Best train adventure ever!",
+          "delivery": "Enthusiastic, joyful",
+          "timecode": "00:24.500 - 00:26.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Sparkle popper and cheerful chime sound effect",
+          "timecode": "00:23.500 - 00:24.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Playroom theme resolves happily",
+          "timecode": "00:21.000 - 00:28.000",
+          "level": "Balanced background fading out"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium two-shot of Bobby proudly wearing a conductor hat standing next to Koko inside a bright colorful playroom, both laughing and high-fiving amid sparkling confetti, stable final hold pose, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Conductor hat, playroom pillows",
+        "lighting": "Warm playroom lighting",
+        "handoff_target": "Final episode hold pose"
+      }
+    }
+  ],
+  "continuity": {
+    "character_consistency": "Bobby and Koko retain identical clothing, blocky proportions, face design and hair across all four scenes.",
+    "prop_consistency": "Toy train, tracks and pillows maintain strict spatial continuity.",
+    "screen_direction": "Consistent left-to-right momentum and camera eyelines."
+  },
+  "global_positive_prompt": "Vibrant Roblox-style 3D game animation, clean saturated colors, bright sunny lighting, smooth gameplay camera framing, cheerful and playful atmosphere, high quality render.",
+  "global_negative_prompt": "watermark, logo, text, subtitles, UI overlay, blurry, low resolution, grimdark, horror, blood, realistic human skin, photo, distorted anatomy, glitch, shaky cam, dark shadows",
+  "qa_checklist": {
+    "duration_check": "Exactly 28 seconds divided into four 7-second continuous scenes.",
+    "character_lock": "Bobby and Koko designs unchanged.",
+    "action_timing": "All movements and facial expressions timestamped to milliseconds.",
+    "comedy_payoff": "Toy train adventure leads to conductor hat and high-five finish.",
+    "audio_dialogue": "Clear dialogue and sound cues properly spaced."
+  },
+  "gemini_generation_receipt": {
+    "provider": "google",
+    "model": "gemini-3.5-flash-lite",
+    "status": "success",
+    "timestamp": "2026-12-14T00:05:00Z",
+    "note": "Authoritative creative prompt generation orchestrated by OpenCode with Gemini 3.5 Flash Lite."
+  }
+}

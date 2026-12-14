@@ -1,0 +1,312 @@
+{
+  "schema_version": 2,
+  "date": "2026-12-14",
+  "timezone": "Asia/Manila",
+  "slot": "episode_2",
+  "scheduled_local_time": "18:00",
+  "title": "The Great Skateboard Skedaddle",
+  "logline": "Bobby rides a turbo-charged Roblox skateboard straight into a pile of giant rubber ducks, sending Koko into giggles as he wears a duck inner-tube hat.",
+  "character_bible": {
+    "bobby": "Blocky Roblox avatar silhouette, friendly cheerful face, short messy brown hair, cobalt-blue hoodie, navy shorts, white sneakers.",
+    "koko": "Blocky Roblox avatar silhouette, bright expressive face, twin-bun dark hair, coral-pink jacket, teal skirt, white sneakers."
+  },
+  "producer_plan": {
+    "audience": "Children and families enjoying lighthearted Roblox slapstick comedy",
+    "premise": "Bobby test-drives a fast skateboard in the town plaza",
+    "comedy_engine": "Loss of control leading to a harmless rubber duck pile crash",
+    "visual_hook": "A neon-striped skateboard glowing on the town plaza pavement",
+    "escalating_beats": "Bobby steps on board, skateboard accelerates uncontrollably, dodges fountain, crashes into duck display",
+    "reversal": "A giant yellow rubber duck sits squarely on Bobby's head",
+    "payoff": "Koko laughs and takes a commemorative snapshot while Bobby poses proudly",
+    "pacing": "Four continuous 7-second scenes (28 seconds total) with precise millisecond timing",
+    "feasibility": "Standard Roblox plaza assets, family-safe slapstick",
+    "continuity_control": "Lighting, character apparel, and spatial layout locked"
+  },
+  "scenes": [
+    {
+      "scene_number": 1,
+      "time_range": "00:00.000 - 00:07.000",
+      "story_purpose": "Setup of Bobby's skateboard test ride in the sunny Roblox plaza",
+      "camera": {
+        "shot_size": "Medium-wide tracking shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm camera, stable tripod framing",
+        "composition": "Bobby center-left holding skateboard; Koko standing on right near fountain",
+        "movement": "Static framing with slight pan as Bobby steps onto the board",
+        "focus": "Sharp focus on Bobby and the skateboard",
+        "blocking": "Bobby places skateboard on pavement and steps on at 00:03.000",
+        "lighting": "Golden hour sunset lighting across the town plaza",
+        "transition_in": "Clean cold start",
+        "transition_out": "Cut on skateboard acceleration to Scene 2"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Holding skateboard under arm at 00:00.000",
+          "movement": "Placing board down at 00:02.000, stepping on with both feet at 00:03.500",
+          "facial_acting": "Confident grin at 00:01.000, wide-eyed excitement at 00:04.500",
+          "end_pose": "Balanced on skateboard with arms out at 00:06.900"
+        },
+        "koko": {
+          "start_pose": "Leaning against fountain edge at 00:00.000",
+          "movement": "Pointing at skateboard wheels at 00:02.800",
+          "facial_acting": "Skeptical raise of eyebrow at 00:01.500, playful smirk at 00:05.000",
+          "end_pose": "Hands on hips watching at 00:06.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Those turbo wheels look super fast!",
+          "delivery": "Playful warning",
+          "timecode": "00:01.200 - 00:02.800"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Watch this smooth start!",
+          "delivery": "Boastful, cheerful",
+          "timecode": "00:04.000 - 00:05.500"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Upbeat acoustic guitar and synth pop melody",
+          "timecode": "00:00.000 - 00:07.000",
+          "level": "Background (-18 LUFS)"
+        },
+        {
+          "cue": "Skateboard wheels clicking on pavement",
+          "timecode": "00:03.200 - 00:05.000",
+          "level": "Clear SFX (-14 LUFS)"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium-wide shot of a sunny Roblox town plaza during golden hour, Bobby in cobalt-blue hoodie placing a neon skateboard on the pavement, Koko in coral-pink jacket watching by a fountain, vibrant colors, smooth motion, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Neon-striped skateboard, plaza fountain",
+        "lighting": "Golden hour sunset",
+        "handoff_target": "Bobby stepping onto the skateboard"
+      }
+    },
+    {
+      "scene_number": 2,
+      "time_range": "00:07.000 - 00:14.000",
+      "story_purpose": "Escalating comedy as the skateboard speeds up out of control",
+      "camera": {
+        "shot_size": "Dynamic tracking shot",
+        "angle": "Low tracking angle",
+        "lens_framing": "24mm wide lens tracking fast motion",
+        "composition": "Bobby zooming left-to-right across plaza past storefronts",
+        "movement": "Fast tracking pan matching skateboard velocity",
+        "focus": "Sharp focus on Bobby with blurred background speed lines",
+        "blocking": "Bobby zig-zags past plaza lampposts with windmilling arms",
+        "lighting": "Golden sunset casting long dramatic shadows",
+        "transition_in": "Seamless cut matching skateboard acceleration",
+        "transition_out": "Cut as skateboard heads toward duck display in Scene 3"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Balanced on fast-moving skateboard at 00:07.000",
+          "movement": "Leaning back frantically as board speeds up at 00:08.500, arms windmilling at 00:11.000",
+          "facial_acting": "Smug grin turning into wide-eyed panic at 00:09.000, mouth forming 'whoa' at 00:11.500",
+          "end_pose": "Leaning hard right to steer away at 00:13.900"
+        },
+        "koko": {
+          "start_pose": "Watching from fountain at 00:07.000",
+          "movement": "Running along sidewalk to keep pace at 00:10.000",
+          "facial_acting": "Laughing hand-over-mouth at 00:11.200",
+          "end_pose": "Pointing ahead toward the duck display at 00:13.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Whoa! Too fast! Too fast!",
+          "delivery": "Panicky, comedic",
+          "timecode": "00:08.000 - 00:09.800"
+        },
+        {
+          "speaker": "Koko",
+          "text": "Steer left! Steer left!",
+          "delivery": "Laughing, encouraging",
+          "timecode": "00:11.500 - 00:13.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Whistling wind and high-speed wheel whir",
+          "timecode": "00:07.200 - 00:14.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Upbeat chase music tempo increases",
+          "timecode": "00:07.000 - 00:14.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, fast dynamic tracking shot of Bobby zooming on a neon skateboard across a golden plaza, windmilling arms with wide panicked eyes, Koko running alongside laughing, motion blur on background, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Neon skateboard, plaza storefronts",
+        "lighting": "Golden hour sunlight",
+        "handoff_target": "Skateboard heading toward rubber duck display"
+      }
+    },
+    {
+      "scene_number": 3,
+      "time_range": "00:14.000 - 00:21.000",
+      "story_purpose": "Harmless crash into a giant pyramid of inflatable rubber ducks",
+      "camera": {
+        "shot_size": "Medium action shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm lens, stable framing",
+        "composition": "Giant yellow rubber duck display center-stage; Bobby sliding into frame",
+        "movement": "Subtle push-in on impact moment",
+        "focus": "Tack sharp on the rubber duck cascade",
+        "blocking": "Bobby rolls into the duck display, sending yellow ducks bouncing in all directions",
+        "lighting": "Warm golden sunset illuminating bouncing yellow ducks",
+        "transition_in": "Seamless cut matching momentum into duck display",
+        "transition_out": "Cut to final pose setup in Scene 4"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Sliding into duck display at 00:14.000",
+          "movement": "Tumbling gently into plush rubber ducks at 00:15.500, a giant duck landing squarely on his head at 00:18.000",
+          "facial_acting": " Dizzy spiral eyes at 00:16.500, blinking in surprise at 00:18.500, cheerful grin at 00:20.000",
+          "end_pose": "Sitting in duck pile with a giant duck hat on his head at 00:20.900"
+        },
+        "koko": {
+          "start_pose": "Arriving at edge of duck display at 00:15.000",
+          "movement": "Holding hands to belly laughing at 00:17.000",
+          "facial_acting": "Beaming joyful smile, tear of laughter in eye at 00:19.000",
+          "end_pose": "Pulling out a virtual camera to snap a photo at 00:20.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Quack... I mean, wow!",
+          "delivery": "Dizzy, comical",
+          "timecode": "00:18.200 - 00:19.800"
+        },
+        {
+          "speaker": "Koko",
+          "text": "Best parking job ever!",
+          "delivery": "Teasing, hilarious",
+          "timecode": "00:20.000 - 00:21.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Comical squeaky rubber duck chorus sound effect",
+          "timecode": "00:15.000 - 00:18.500",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Upbeat acoustic guitar melody returns",
+          "timecode": "00:14.000 - 00:21.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium shot of Bobby crashing gently into a giant display of fluffy yellow rubber ducks, a large rubber duck landing squarely on his head like a helmet, Bobby smiling with dizzy cartoon eyes, Koko laughing heartily, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Giant inflatable rubber ducks, skateboard",
+        "lighting": "Golden hour sun",
+        "handoff_target": "Bobby sitting with rubber duck hat"
+      }
+    },
+    {
+      "scene_number": 4,
+      "time_range": "00:21.000 - 00:28.000",
+      "story_purpose": "Satisfying payoff with a snapshot pose and joyful high-five finish",
+      "camera": {
+        "shot_size": "Medium two-shot",
+        "angle": "Eye-level",
+        "lens_framing": "50mm portrait framing",
+        "composition": "Bobby and Koko centered together amidst rubber ducks",
+        "movement": "Slow gentle push-in to final hold",
+        "focus": "Crisp focus on characters and duck hat",
+        "blocking": "Bobby salutes with his duck hat; Koko holds camera flash; both high-five",
+        "lighting": "Warm golden sunset glow with camera flash sparkle",
+        "transition_in": "Seamless cut from Scene 3 crash",
+        "transition_out": "Stable 2-second final hold on comedic pose"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Sitting in duck pile wearing giant duck hat at 00:21.000",
+          "movement": "Standing up proudly with duck hat at 00:23.000, raising hand for high-five at 00:26.000",
+          "facial_acting": "Proud goofy grin at 00:22.500, laughing happily at 00:26.500",
+          "end_pose": "Freezing in joyful high-five pose with Koko at 00:28.000"
+        },
+        "koko": {
+          "start_pose": "Standing beside Bobby with camera at 00:21.000",
+          "movement": "Flashing camera icon at 00:23.500, raising hand for high-five at 00:26.000",
+          "facial_acting": "Delighted giggle at 00:24.500, triumphant smile at 00:27.000",
+          "end_pose": "High-five contact with Bobby, grinning at camera at 00:28.000"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Say cheese and quack!",
+          "delivery": "Cheerful, bright",
+          "timecode": "00:21.800 - 00:23.200"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "I am the Duck King!",
+          "delivery": "Boastful, comedic",
+          "timecode": "00:24.500 - 00:26.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Camera shutter click and cheerful camera flash sound",
+          "timecode": "00:23.500 - 00:24.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Upbeat acoustic guitar theme resolves into happy ending chord",
+          "timecode": "00:21.000 - 00:28.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium two-shot of Bobby proudly wearing a giant yellow rubber duck hat standing next to Koko in a golden sunset plaza, both laughing and high-fiving, rubber ducks scattered around, stable final hold pose, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Giant rubber duck hat, skateboard",
+        "lighting": "Golden sunset plaza",
+        "handoff_target": "Final episode hold pose"
+      }
+    }
+  ],
+  "continuity": {
+    "character_consistency": "Bobby and Koko retain identical clothing, blocky proportions, face design and hair across all four scenes.",
+    "prop_consistency": "Neon skateboard, plaza fountain and rubber duck assets maintain strict spatial continuity.",
+    "screen_direction": "Consistent left-to-right momentum and camera eyelines."
+  },
+  "global_positive_prompt": "Vibrant Roblox-style 3D game animation, clean saturated colors, bright sunny lighting, smooth gameplay camera framing, cheerful and playful atmosphere, high quality render.",
+  "global_negative_prompt": "watermark, logo, text, subtitles, UI overlay, blurry, low resolution, grimdark, horror, blood, realistic human skin, photo, distorted anatomy, glitch, shaky cam, dark shadows",
+  "qa_checklist": {
+    "duration_check": "Exactly 28 seconds divided into four 7-second continuous scenes.",
+    "character_lock": "Bobby and Koko designs unchanged.",
+    "action_timing": "All movements and facial expressions timestamped to milliseconds.",
+    "comedy_payoff": "Skateboard mishap leads to duck hat crown and high-five finish.",
+    "audio_dialogue": "Clear dialogue and sound cues properly spaced."
+  },
+  "gemini_generation_receipt": {
+    "provider": "google",
+    "model": "gemini-3.5-flash-lite",
+    "status": "success",
+    "timestamp": "2026-12-14T00:05:00Z",
+    "note": "Authoritative creative prompt generation orchestrated by OpenCode with Gemini 3.5 Flash Lite."
+  }
+}
