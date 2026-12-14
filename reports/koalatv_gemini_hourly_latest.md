@@ -1,14 +1,14 @@
 # KoalaTV Gemini Hourly Supervisor
 
-- Checked: 2026-12-13T20:17:23.373082+00:00
+- Checked: 2026-12-14T09:07:44.065727+00:00
 - AI supervisor: Gemini/gemini-3.1-flash-lite
 - Overall status: attention
-- Summary: The Roblox story-game production remains in 'planned' status despite being P0; Task 202612112 is marked 'review_required' but lacks final YouTube API receipts for completion. Task 4 (music) is blocked by persistent media-acquisition gaps and rendering failures. The automated supervisor workflow is active but failing to bridge the gap between plan and execution.
+- Summary: Production of music lyric videos (Task #4) is blocked by significant missing assets, including missing background art, lyrics, and SRT files for nearly all chart entries. The Roblox story-game department (Task #42) is planned but currently lacks materialized episodes and production footage.
 
 ## Findings
-- [critical] roblox_story_game: Task 42 remains 'planned'; Task 202612112 is 'review_required' without final publication evidence/API receipts. — Action: Execute the materialization step for current date slots and finalize the review for 2026-12-11-episode-2 by submitting the YouTube upload API receipt.
-- [high] music_lyric_videos: 20 chart entries manifest but only 1 entry has a background image; 19 entries are missing lyric/SRT files. 0 MP4s rendered. — Action: Prioritize pixel-art worker pipeline for Roblox episodes per owner directive; Music Task #4 intake is blocked by source availability.
-- [medium] infrastructure: Supervisor workflow 49158585321 is stuck 'in_progress'. — Action: Verify if the GitHub Action hang is due to worker resource exhaustion or transient API latency; do not retry the supervisor itself.
+- [critical] music_lyric_videos: 18 out of 20 manifest entries are missing background artwork; 17 entries are missing lyric files and SRT files. — Action: Execute the lyric_video_producer and artist agents to generate missing assets for Task #4, ensuring hash-bound verification per the KoalaTV policy.
+- [high] roblox_story_game: Task #42 is status 'planned' with no materialized episodes or scene footage produced since the owner's 2026-12-11 directive. — Action: Dispatch animation_director, scriptwriter, and scene_producer to initialize production for the 2026-12-14 episode slots as per the owner directive.
+- [medium] youtube_publisher: Previous YouTube upload attempts reached limit 400 (uploadLimitExceeded) or were invalidated due to media quality (1:01 instrumentals). — Action: Verify current YouTube quota/limits before attempting new uploads; ensure renders are full-length MP4s per policy.
 
 ## Automatic recovery attempts
 - No safe transient retry was justified.
@@ -77,11 +77,12 @@
 - entry 16 srt_file missing
 
 ## Blockers
-- Missing media assets for Task #4 prevent rendering
-- Roblox Story-Game production loop not yet operational (no rendered MP4s)
-- YouTube uploadLimitExceeded on previous attempts for Task #4
+- Missing lyric, SRT, and background asset files for Task #4 entries.
+- No materialized scene footage or edited video for Task #42 (Roblox episodes).
+- Exceeded YouTube upload limits (HTTP 400) from prior production attempts.
 
 ## Next actions
-- Dispatch Roblox story-game agents to render 2026-12-13-episode-1 and 2026-12-13-episode-2
-- Finalize review for 2026-12-11-episode-2 by recording YouTube API receipts
-- Maintain Task #4 as BLOCKED_AUDIO_SOURCE until MP3 assets are ingested
+- Dispatch specialist agents to materialize episode assets for Task #42.
+- Task_supervisor to trigger scene_producer and lyric_video_producer to fulfill missing Task #4 assets.
+- Verify YouTube API quota status prior to any new publication attempt.
+- Perform technical QA on any newly produced files before hash-bound independent review.
