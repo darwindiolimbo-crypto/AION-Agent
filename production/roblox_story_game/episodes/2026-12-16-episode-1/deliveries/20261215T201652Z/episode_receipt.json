@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "task_id": 202612161,
+  "episode_id": "2026-12-16-episode-1",
+  "status": "BLOCKED",
+  "started_at": "2026-12-15T20:16:52.117054+00:00",
+  "blocker_category": "PRODUCTION_PIPELINE_ERROR",
+  "blocked_at": "2026-12-15T20:17:09.239310+00:00",
+  "error": "TypeError: float() argument must be a string or a real number, not 'list'",
+  "next_action": "Repair the exact recorded blocker and retry this same episode ID.",
+  "production_complete": false
+}
