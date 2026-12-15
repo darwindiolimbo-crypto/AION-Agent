@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "task_id": 202612152,
+  "agent_id": "youtube_account_manager",
+  "inputs": [
+    {
+      "task_id": 202612152,
+      "agent_status": "failed"
+    }
+  ],
+  "outputs": [
+    {
+      "log_path": "reports/agent_runs/task_202612152/20261215T071704386600Z_youtube_account_manager_failed.md"
+    }
+  ],
+  "evidence": [],
+  "next_owner": "task_supervisor",
+  "created_at": "2026-12-15T07:17:04+00:00"
+}
