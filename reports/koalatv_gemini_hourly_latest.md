@@ -1,14 +1,13 @@
 # KoalaTV Gemini Hourly Supervisor
 
-- Checked: 2026-12-14T09:07:44.065727+00:00
+- Checked: 2026-12-15T07:00:02.880482+00:00
 - AI supervisor: Gemini/gemini-3.1-flash-lite
 - Overall status: attention
-- Summary: Production of music lyric videos (Task #4) is blocked by significant missing assets, including missing background art, lyrics, and SRT files for nearly all chart entries. The Roblox story-game department (Task #42) is planned but currently lacks materialized episodes and production footage.
+- Summary: Roblox story-game production is the current owner-authorized priority (Task 42), while the weekly music lyric-video program (Task 4) is currently in a blocked state for source-media/production. Today's Roblox episode production for episode slots 1 and 2 remains outstanding despite the start of the supervisor workflow.
 
 ## Findings
-- [critical] music_lyric_videos: 18 out of 20 manifest entries are missing background artwork; 17 entries are missing lyric files and SRT files. — Action: Execute the lyric_video_producer and artist agents to generate missing assets for Task #4, ensuring hash-bound verification per the KoalaTV policy.
-- [high] roblox_story_game: Task #42 is status 'planned' with no materialized episodes or scene footage produced since the owner's 2026-12-11 directive. — Action: Dispatch animation_director, scriptwriter, and scene_producer to initialize production for the 2026-12-14 episode slots as per the owner directive.
-- [medium] youtube_publisher: Previous YouTube upload attempts reached limit 400 (uploadLimitExceeded) or were invalidated due to media quality (1:01 instrumentals). — Action: Verify current YouTube quota/limits before attempting new uploads; ensure renders are full-length MP4s per policy.
+- [critical] roblox_story_game: Task 42 is marked as 'planned'. No episodes have been produced or uploaded for the current Asia/Manila calendar day. Actual scene footage and MP4 deliverables are absent. — Action: Dispatch the assigned specialists in Task 42 to commence the Roblox production pipeline for today's two episodes.
+- [medium] music_lyric_videos: Task 4 shows 10 historical invalidated receipts and 10 rejected attempts; 0 valid releases. 68 files are reported missing across the 20-entry manifest. — Action: Maintain historical records as evidence; do not attempt further music production while strict owner focus on Roblox animation is active.
 
 ## Automatic recovery attempts
 - No safe transient retry was justified.
@@ -77,12 +76,10 @@
 - entry 16 srt_file missing
 
 ## Blockers
-- Missing lyric, SRT, and background asset files for Task #4 entries.
-- No materialized scene footage or edited video for Task #42 (Roblox episodes).
-- Exceeded YouTube upload limits (HTTP 400) from prior production attempts.
+- Missing operational scene footage for Roblox story-game episodes (Task 42).
+- Source-acquisition and technical rendering limitations for music lyric-video assets (Task 4).
 
 ## Next actions
-- Dispatch specialist agents to materialize episode assets for Task #42.
-- Task_supervisor to trigger scene_producer and lyric_video_producer to fulfill missing Task #4 assets.
-- Verify YouTube API quota status prior to any new publication attempt.
-- Perform technical QA on any newly produced files before hash-bound independent review.
+- Materialize today's slot-specific tasks (09:00 and 18:00) for Task 42.
+- Dispatch assigned specialists for the Roblox 2D pixel-art worker pipeline to generate sprites, backgrounds and scenes.
+- Perform technical QA and generate hash-bound evidence for completed scene frames before editing the final episode MP4s.
