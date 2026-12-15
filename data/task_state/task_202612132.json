@@ -324,10 +324,10 @@
     },
     "task_completion_auditor": {
       "status": "successful",
-      "updated_at": "2026-12-14T22:32:05+00:00",
-      "log_path": "reports/agent_runs/task_202612132/20261214T223205303601Z_task_completion_auditor_successful.md",
+      "updated_at": "2026-12-15T07:00:30+00:00",
+      "log_path": "reports/agent_runs/task_202612132/20261215T070030088693Z_task_completion_auditor_successful.md",
       "provider": "gemini",
-      "model": "gemini-3.5-flash-lite",
+      "model": "gemini-3.1-flash-lite",
       "repair_attempt": 0,
       "error": null
     },

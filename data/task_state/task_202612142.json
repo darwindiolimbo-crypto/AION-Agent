@@ -311,17 +311,13 @@
       ]
     },
     "task_completion_auditor": {
-      "status": "responded",
-      "updated_at": "2026-12-14T22:40:36+00:00",
-      "log_path": "reports/agent_runs/task_202612142/20261214T224036999184Z_task_completion_auditor_responded.md",
+      "status": "successful",
+      "updated_at": "2026-12-15T07:00:30+00:00",
+      "log_path": "reports/agent_runs/task_202612142/20261215T070030089097Z_task_completion_auditor_successful.md",
       "provider": "gemini",
-      "model": "gemini-3.5-flash-lite",
+      "model": "gemini-3.1-flash-lite",
       "repair_attempt": 0,
-      "error": null,
-      "communication_message_ids": [
-        "268149d2-650b-44f5-9e56-bd0d96b3058d",
-        "aa30e81a-eff7-4442-af93-c7d8be6938f1"
-      ]
+      "error": null
     },
     "pixel_art_director": {
       "status": "responded",
