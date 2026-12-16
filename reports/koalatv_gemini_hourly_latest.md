@@ -1,13 +1,14 @@
 # KoalaTV Gemini Hourly Supervisor
 
-- Checked: 2026-12-15T07:00:02.880482+00:00
+- Checked: 2026-12-16T03:07:44.884831+00:00
 - AI supervisor: Gemini/gemini-3.1-flash-lite
 - Overall status: attention
-- Summary: Roblox story-game production is the current owner-authorized priority (Task 42), while the weekly music lyric-video program (Task 4) is currently in a blocked state for source-media/production. Today's Roblox episode production for episode slots 1 and 2 remains outstanding despite the start of the supervisor workflow.
+- Summary: The Roblox story-game department production is currently planned but not operational; Task #4 remains in a backlog state despite owner directives. Music production assets for the historical 20-entry chart slate remain incomplete and unrendered, with no valid releases from the prior 20-entry batch.
 
 ## Findings
-- [critical] roblox_story_game: Task 42 is marked as 'planned'. No episodes have been produced or uploaded for the current Asia/Manila calendar day. Actual scene footage and MP4 deliverables are absent. — Action: Dispatch the assigned specialists in Task 42 to commence the Roblox production pipeline for today's two episodes.
-- [medium] music_lyric_videos: Task 4 shows 10 historical invalidated receipts and 10 rejected attempts; 0 valid releases. 68 files are reported missing across the 20-entry manifest. — Action: Maintain historical records as evidence; do not attempt further music production while strict owner focus on Roblox animation is active.
+- [critical] roblox_story_game: Task #42 is status 'planned'. The mandatory 2D pixel-art worker pipeline (pixel_art_director, etc.) has not been triggered and no footage or renders exist. — Action: Execute the materialized Roblox episode workflow for Task #42 to begin asset production.
+- [high] music_lyric_videos: Task #4 (weekly music) has 20 manifest entries but 0 rendered MP4s. 66 media assets are missing across the 20 entries. — Action: Complete the media acquisition for the 20-entry chart slate according to the source-intake policy.
+- [medium] youtube_account_manager: 10 historical global entries were flagged 'invalidated_bad_media_quality'; 10 Philippines entries received 'uploadLimitExceeded' (HTTP 400). — Action: Perform a fresh YouTube read-back for existing video IDs and monitor quota reset status before further publishing.
 
 ## Automatic recovery attempts
 - No safe transient retry was justified.
@@ -76,10 +77,10 @@
 - entry 16 srt_file missing
 
 ## Blockers
-- Missing operational scene footage for Roblox story-game episodes (Task 42).
-- Source-acquisition and technical rendering limitations for music lyric-video assets (Task 4).
+- Missing assets for Task #4 (Music)
+- Uninitialized pixel-art production pipeline for Task #42 (Roblox)
 
 ## Next actions
-- Materialize today's slot-specific tasks (09:00 and 18:00) for Task 42.
-- Dispatch assigned specialists for the Roblox 2D pixel-art worker pipeline to generate sprites, backgrounds and scenes.
-- Perform technical QA and generate hash-bound evidence for completed scene frames before editing the final episode MP4s.
+- Materialize Task #42 (Roblox) for the current Asia/Manila date and initiate the pixel-art production pipeline.
+- Continue acquisition of missing media assets for Task #4 entries sequentially.
+- Run a fresh YouTube visibility audit for video IDs: gji6faI8b3M, X0h4BMDmlUY, W71IWe9NhrY, DGIRluPCyWY, 6cQjRqlz9uw, 6qgyx-ESUIA, yaVa883Y45U, qWXrHDy1UWQ, xlBI9DRYLas, mQ3OztsKwd4.
