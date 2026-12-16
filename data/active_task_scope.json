@@ -32,10 +32,10 @@
     "YouTube performs copyright detection and enforcement on submitted episodes; do not add independent pre-upload rights-clearance gates or predict Content ID outcomes."
   ],
   "last_materialized_episode": {
-    "episode_id": "2026-12-16-episode-2",
-    "task_id": 202612162,
-    "slot": "episode_2",
-    "materialized_at": "2026-12-16T12:36:38.867885+08:00"
+    "episode_id": "2026-12-16-episode-1",
+    "task_id": 202612161,
+    "slot": "episode_1",
+    "materialized_at": "2026-12-16T20:08:13.781497+08:00"
   },
   "dispatch_request": {
     "task_ids": [
