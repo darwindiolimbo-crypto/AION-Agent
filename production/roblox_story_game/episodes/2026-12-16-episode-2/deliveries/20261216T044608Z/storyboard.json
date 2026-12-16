@@ -1,0 +1,114 @@
+{
+  "episode_id": "2026-12-16-episode-2",
+  "duration_seconds": 28,
+  "scene_count": 4,
+  "fps": 24,
+  "frames_per_scene": 168,
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_seconds": 0.0,
+      "end_seconds": 7.0,
+      "camera": "Static wide shot, centered, eye-level, smooth zoom in as they enter.",
+      "setting": "Roblox modern mansion living room with a glowing blue door.",
+      "gestures_expressions": "Bobby and Koko look curious, wide-eyed, pointing at the glowing door.",
+      "story_action": "Bobby and Koko approach the mysterious glowing blue door in the mansion, push it open, and step inside simultaneously.",
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Look at that blue glow!",
+          "start_seconds": 0.45
+        },
+        {
+          "speaker": "Koko",
+          "text": "It looks super mysterious, Bobby.",
+          "start_seconds": 3.8
+        }
+      ],
+      "audio_cues": "Humming magical chime, heavy door creaking, footsteps on hardwood.",
+      "nvidia_positive_prompt": "Roblox characters Bobby and Koko standing in a bright mansion, blue glow coming from a doorway, high quality, cinematic lighting, 4k, moving forward into the room.",
+      "nvidia_negative_prompt": "pixel art, blurry, distorted, extra limbs, text, logo, dark, scary, low resolution.",
+      "continuity_in": "Starts at mansion hallway.",
+      "continuity_out": "Characters fully inside the blue-lit room."
+    },
+    {
+      "scene_number": 2,
+      "start_seconds": 7.0,
+      "end_seconds": 14.0,
+      "camera": "Low angle tracking shot following their ascent.",
+      "setting": "Inside the room, everything starts floating, blue ambient lighting.",
+      "gestures_expressions": "Surprise, arms flailing slightly, floating hair physics.",
+      "story_action": "They realize they are in low gravity; Bobby slowly lifts off the floor, arms out for balance.",
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Whoa! My feet are floating!",
+          "start_seconds": 7.45
+        },
+        {
+          "speaker": "Koko",
+          "text": "Everything is weightless in here!",
+          "start_seconds": 10.8
+        }
+      ],
+      "audio_cues": "Whoosh sound, floating bubbly effects, whimsical music.",
+      "nvidia_positive_prompt": "Roblox characters Bobby and Koko floating in a room with zero gravity, blue light, expressive faces, high detail, smooth motion.",
+      "nvidia_negative_prompt": "still image, static, pixel art, grainy, bad anatomy, text, UI elements.",
+      "continuity_in": "Continues from room entry.",
+      "continuity_out": "Both characters suspended in mid-air."
+    },
+    {
+      "scene_number": 3,
+      "start_seconds": 14.0,
+      "end_seconds": 21.0,
+      "camera": "Medium close-up, panning with the donut.",
+      "setting": "Mid-air in the floating room.",
+      "gestures_expressions": "Mouths open, reaching, wide grins, excitement.",
+      "story_action": "A giant powdered donut floats between them; they try to grab it but it drifts further away.",
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "A giant donut! Catch it!",
+          "start_seconds": 14.45
+        },
+        {
+          "speaker": "Bobby",
+          "text": "I'm trying, it's too fast!",
+          "start_seconds": 17.8
+        }
+      ],
+      "audio_cues": "Funny cartoon reach sound, 'boing' SFX for movement.",
+      "nvidia_positive_prompt": "Roblox characters Bobby and Koko reaching for a floating giant donut, funny expressions, zero gravity, cinematic depth, bright colors.",
+      "nvidia_negative_prompt": "dark, low quality, pixelated, static, extra characters, watermark, text.",
+      "continuity_in": "Continues from floating state.",
+      "continuity_out": "Donut drifts toward the ceiling."
+    },
+    {
+      "scene_number": 4,
+      "start_seconds": 21.0,
+      "end_seconds": 28.0,
+      "camera": "Upward tilt toward the ceiling, capturing their goofy reaction.",
+      "setting": "Ceiling of the floating room.",
+      "gestures_expressions": "Bumping into the ceiling, laughing, spinning slowly.",
+      "story_action": "They bump into the ceiling gently, laugh, and try to catch the last floating sugar crumbs.",
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "We hit the ceiling, Koko!",
+          "start_seconds": 21.45
+        },
+        {
+          "speaker": "Koko",
+          "text": "At least we're together, silly!",
+          "start_seconds": 24.8
+        }
+      ],
+      "audio_cues": "Soft bump SFX, playful laughter, fade out music.",
+      "nvidia_positive_prompt": "Roblox characters Bobby and Koko bumping into a mansion ceiling, laughing, floating, high quality 3d render, expressive faces, bright.",
+      "nvidia_negative_prompt": "pixel art, blurry, distorted, static, dark, scary, text, UI.",
+      "continuity_in": "Continues from reaching for the donut.",
+      "continuity_out": "Freeze frame on them laughing at 28s."
+    }
+  ],
+  "continuity_map": "Blue-lit gravity room is the anchor; Bobby and Koko maintain consistent outfits; gravity effect is constant throughout all 4 scenes."
+}
