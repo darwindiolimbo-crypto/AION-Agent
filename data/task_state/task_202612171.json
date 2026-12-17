@@ -1,0 +1,739 @@
+{
+  "id": 202612171,
+  "episode_id": "2026-12-17-episode-1",
+  "episode_date": "2026-12-17",
+  "episode_slot": "episode_1",
+  "idempotency_key": "2026-12-17/episode_1",
+  "department": "roblox_story_game",
+  "title": "KoalaTV Roblox Story Game — 2026-12-17 Episode 1",
+  "priority": "P0",
+  "status": "pending",
+  "assigned_agents": [
+    "brain_memory",
+    "animation_director",
+    "scriptwriter",
+    "character_designer",
+    "storyboard_artist",
+    "prompt_maker",
+    "scene_producer",
+    "voice_music_producer",
+    "producer",
+    "video_editor",
+    "children_animation",
+    "educational_researcher",
+    "story_editor",
+    "child_safety_reviewer",
+    "seo_specialist",
+    "thumbnail_designer",
+    "youtube_account_manager",
+    "youtube_publisher",
+    "youtube_copyright_guardian",
+    "gemini_monitor",
+    "aion_developer_repair",
+    "task_supervisor",
+    "task_completion_auditor",
+    "pixel_art_director",
+    "pixel_character_artist",
+    "pixel_background_artist",
+    "sprite_animator",
+    "pixel_scene_compositor"
+  ],
+  "schedule": "episode_1 at 09:00 Asia/Manila",
+  "cadence": "daily",
+  "timezone": "Asia/Manila",
+  "created": "2026-12-17T14:56:23.191821+08:00",
+  "updated": "2026-12-17T07:07:40.141686Z",
+  "agent_statuses": {
+    "task_supervisor": {
+      "status": "responded",
+      "updated_at": "2026-12-17T07:07:24+00:00",
+      "log_path": "reports/agent_runs/task_202612171/20261217T070724615265Z_task_supervisor_responded.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null
+    },
+    "brain_memory": {
+      "status": "responded",
+      "updated_at": "2026-12-17T06:56:40+00:00",
+      "log_path": "reports/agent_runs/task_202612171/20261217T065640577217Z_brain_memory_responded.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null,
+      "communication_message_ids": [
+        "7b3f0071-b745-4c06-a489-22a6481c5d28",
+        "19f40eb0-4f57-4e3d-a432-dc6ad93cd51c",
+        "21e4d652-94d7-4526-9afd-83d71c7ee84b",
+        "ea242a82-3e1a-450a-8814-adce7d4d41f5"
+      ]
+    },
+    "animation_director": {
+      "status": "responded",
+      "updated_at": "2026-12-17T06:57:05+00:00",
+      "log_path": "reports/agent_runs/task_202612171/20261217T065705002027Z_animation_director_responded.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null,
+      "communication_message_ids": [
+        "6f2fb896-ab07-442d-9578-658e0a613923",
+        "c059ffdf-a251-469a-9180-c4aef1823cbb"
+      ]
+    },
+    "scriptwriter": {
+      "status": "responded",
+      "updated_at": "2026-12-17T06:57:32+00:00",
+      "log_path": "reports/agent_runs/task_202612171/20261217T065732462632Z_scriptwriter_responded.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null,
+      "communication_message_ids": [
+        "bef4c0cb-b768-4ae1-bb5a-d9de158f874c",
+        "2183fbe2-b19d-4769-9f2f-bbaa9a76cd2e",
+        "71ea9fe5-e3e6-4f1d-9465-e7cd2fef004b"
+      ]
+    },
+    "character_designer": {
+      "status": "responded",
+      "updated_at": "2026-12-17T06:57:49+00:00",
+      "log_path": "reports/agent_runs/task_202612171/20261217T065749257710Z_character_designer_responded.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null,
+      "communication_message_ids": [
+        "5eef892e-ea6b-4fb8-b968-1732820da169",
+        "e8140185-dc91-484f-beaa-fe6443da4b78",
+        "026a4729-b7ff-4ef7-8d30-e648321e7ed2",
+        "09e4cabe-9623-4c57-b47a-1e3506b9f00f"
+      ]
+    },
+    "storyboard_artist": {
+      "status": "responded",
+      "updated_at": "2026-12-17T06:58:13+00:00",
+      "log_path": "reports/agent_runs/task_202612171/20261217T065813722043Z_storyboard_artist_responded.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null,
+      "communication_message_ids": [
+        "59716e79-9758-4125-aca1-d5f5d4402241",
+        "d133156e-db69-44f5-9976-c69504035fc6"
+      ]
+    },
+    "prompt_maker": {
+      "status": "responded",
+      "updated_at": "2026-12-17T06:58:35+00:00",
+      "log_path": "reports/agent_runs/task_202612171/20261217T065835311017Z_prompt_maker_responded.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null,
+      "communication_message_ids": [
+        "a0535ac6-b612-47ef-b74c-2abcddf69456",
+        "96c03f2d-c035-43be-b88e-593b7d7a08f3",
+        "a498883d-7b8f-4e8b-b04a-0a1c00ca22b2",
+        "f64a4502-d7d7-4012-b999-80846f6b45ed"
+      ]
+    },
+    "scene_producer": {
+      "status": "responded",
+      "updated_at": "2026-12-17T06:59:25+00:00",
+      "log_path": "reports/agent_runs/task_202612171/20261217T065925867363Z_scene_producer_responded.md",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "repair_attempt": 0,
+      "error": null,
+      "communication_message_ids": [
+        "bb5f40e8-6ad0-4fdc-9400-742c27228376",
+        "0407bb98-9c7f-420b-a4ae-801fe8ae805c"
+      ]
+    },
+    "voice_music_producer": {
+      "status": "responded",
+      "updated_at": "2026-12-17T06:59:54+00:00",
+      "log_path": "reports/agent_runs/task_202612171/20261217T065954344502Z_voice_music_producer_responded.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 1,
+      "error": null
+    },
+    "producer": {
+      "status": "responded",
+      "updated_at": "2026-12-17T07:00:24+00:00",
+      "log_path": "reports/agent_runs/task_202612171/20261217T070024765775Z_producer_responded.md",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "repair_attempt": 0,
+      "error": null,
+      "communication_message_ids": [
+        "ce29005b-67ad-4baf-86a9-1bdaaacfd346",
+        "7d803456-e70c-497a-ac60-7ab522249052",
+        "95c3e1ab-eafd-4545-a08c-3a270a9d3a55"
+      ]
+    },
+    "video_editor": {
+      "status": "responded",
+      "updated_at": "2026-12-17T07:01:03+00:00",
+      "log_path": "reports/agent_runs/task_202612171/20261217T070103817091Z_video_editor_responded.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 1,
+      "error": null
+    },
+    "children_animation": {
+      "status": "responded",
+      "updated_at": "2026-12-17T07:01:24+00:00",
+      "log_path": "reports/agent_runs/task_202612171/20261217T070124993104Z_children_animation_responded.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null,
+      "communication_message_ids": [
+        "2b15d974-2c70-4307-93ac-4569d1f4925b",
+        "aeb60ac9-7293-45eb-b50a-37d5ffd02917",
+        "224c6d54-d166-4465-ae70-7acca6850736"
+      ]
+    },
+    "educational_researcher": {
+      "status": "responded",
+      "updated_at": "2026-12-17T07:01:52+00:00",
+      "log_path": "reports/agent_runs/task_202612171/20261217T070152842844Z_educational_researcher_responded.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null,
+      "communication_message_ids": [
+        "fbcccc3b-f90b-41b9-bbce-554ae5995309",
+        "87d12ea2-a9f0-4fdb-a263-58d5514df620"
+      ]
+    },
+    "story_editor": {
+      "status": "responded",
+      "updated_at": "2026-12-17T07:02:29+00:00",
+      "log_path": "reports/agent_runs/task_202612171/20261217T070229739335Z_story_editor_responded.md",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "repair_attempt": 1,
+      "error": null
+    },
+    "seo_specialist": {
+      "status": "responded",
+      "updated_at": "2026-12-17T07:02:55+00:00",
+      "log_path": "reports/agent_runs/task_202612171/20261217T070255246749Z_seo_specialist_responded.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 1,
+      "error": null
+    },
+    "thumbnail_designer": {
+      "status": "responded",
+      "updated_at": "2026-12-17T07:03:23+00:00",
+      "log_path": "reports/agent_runs/task_202612171/20261217T070323210246Z_thumbnail_designer_responded.md",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "repair_attempt": 0,
+      "error": null,
+      "communication_message_ids": [
+        "cb24d282-c28c-4631-85df-164d97e58542",
+        "b58961f5-2c61-4464-899d-13b6c624219b"
+      ]
+    },
+    "youtube_account_manager": {
+      "status": "responded",
+      "updated_at": "2026-12-17T07:03:41+00:00",
+      "log_path": "reports/agent_runs/task_202612171/20261217T070341906198Z_youtube_account_manager_responded.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null,
+      "communication_message_ids": [
+        "454fb96c-af83-4e4d-96a4-d825563305a9",
+        "1f53d93f-1eeb-4af1-b8cd-aa4beca87937"
+      ]
+    },
+    "youtube_copyright_guardian": {
+      "status": "responded",
+      "updated_at": "2026-12-17T07:04:03+00:00",
+      "log_path": "reports/agent_runs/task_202612171/20261217T070403686930Z_youtube_copyright_guardian_responded.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null,
+      "communication_message_ids": [
+        "4b25aadc-79a6-46e3-9d99-c378101b9c45",
+        "4db89327-806b-458f-bdca-bff71927e73f",
+        "b29e9177-b65c-453d-b296-2eb5f8f38a93",
+        "3ecfdeb8-2993-4254-be4e-92d69d74e10c"
+      ]
+    },
+    "gemini_monitor": {
+      "status": "responded",
+      "updated_at": "2026-12-17T07:04:23+00:00",
+      "log_path": "reports/agent_runs/task_202612171/20261217T070423136478Z_gemini_monitor_responded.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null,
+      "communication_message_ids": [
+        "bd628374-591b-456d-b40b-fc591ffe8df7",
+        "0009c728-3db5-4e3b-abb3-6e4561082e9f"
+      ]
+    },
+    "aion_developer_repair": {
+      "status": "responded",
+      "updated_at": "2026-12-17T07:04:47+00:00",
+      "log_path": "reports/agent_runs/task_202612171/20261217T070447712670Z_aion_developer_repair_responded.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null,
+      "communication_message_ids": [
+        "189928eb-4f12-482b-b3e7-4b53bed9532e",
+        "28ea01f3-b340-4ff4-bb16-aef319e457bf",
+        "c259b615-95a8-44e2-be59-0c5234f3b529",
+        "8d9f013a-da5d-4ef7-95bb-c446fd397535"
+      ]
+    },
+    "task_completion_auditor": {
+      "status": "responded",
+      "updated_at": "2026-12-17T07:07:10+00:00",
+      "log_path": "reports/agent_runs/task_202612171/20261217T070710734094Z_task_completion_auditor_responded.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 1,
+      "error": null
+    },
+    "pixel_art_director": {
+      "status": "responded",
+      "updated_at": "2026-12-17T07:05:04+00:00",
+      "log_path": "reports/agent_runs/task_202612171/20261217T070504182687Z_pixel_art_director_responded.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null,
+      "communication_message_ids": [
+        "3bb3ad79-a488-4f1f-9abf-8a34ae0072fa",
+        "de8b5198-14bc-4dc2-af62-92f27636e239"
+      ]
+    },
+    "pixel_character_artist": {
+      "status": "responded",
+      "updated_at": "2026-12-17T07:05:31+00:00",
+      "log_path": "reports/agent_runs/task_202612171/20261217T070531478560Z_pixel_character_artist_responded.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null,
+      "communication_message_ids": [
+        "a63f2662-3a7c-4365-9530-e8f74ca11219",
+        "70149be5-af4a-4e88-9288-726e3594c04c",
+        "ae964035-b616-404d-ba85-bddfd8535927",
+        "afbcb274-fa18-4eba-ac96-e523d664d200"
+      ]
+    },
+    "pixel_background_artist": {
+      "status": "responded",
+      "updated_at": "2026-12-17T07:05:52+00:00",
+      "log_path": "reports/agent_runs/task_202612171/20261217T070552744046Z_pixel_background_artist_responded.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null,
+      "communication_message_ids": [
+        "ba2fb2d9-cfea-4cf4-9347-f949688aa5c5",
+        "8417714b-84ea-40ed-b522-edaed88161b7",
+        "7f187016-23d7-4565-8326-4a9cce231350"
+      ]
+    },
+    "sprite_animator": {
+      "status": "responded",
+      "updated_at": "2026-12-17T07:06:20+00:00",
+      "log_path": "reports/agent_runs/task_202612171/20261217T070620895079Z_sprite_animator_responded.md",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "repair_attempt": 0,
+      "error": null,
+      "communication_message_ids": [
+        "304b1e97-9190-4d41-a038-551c7c94062c",
+        "4702b05c-bcaf-49c0-8bce-bd6bfd1fc68e"
+      ]
+    },
+    "pixel_scene_compositor": {
+      "status": "responded",
+      "updated_at": "2026-12-17T07:06:45+00:00",
+      "log_path": "reports/agent_runs/task_202612171/20261217T070645934574Z_pixel_scene_compositor_responded.md",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "repair_attempt": 0,
+      "error": null,
+      "communication_message_ids": [
+        "32d92e57-fd50-493e-9521-ee26e80377ed",
+        "6b2a79cb-152c-48a7-8901-6aab19f5d68d"
+      ]
+    }
+  },
+  "agent_cycle_complete": true,
+  "production_complete": false,
+  "production_root": "production/roblox_story_game/2026-12-17-episode-1",
+  "evidence_root": "reports/roblox_story_game/2026-12-17-episode-1",
+  "description": "OWNER DIRECTIVE — 2026-12-11. Replace the Top 10 music lyric-video program with a funny, mischievous Roblox-character story-game series. Produce TWO COMPLETE EPISODES PER DAY. Each episode must be an original comedic story with recognizable recurring Roblox avatars, a strong opening hook, escalating mischievous gameplay/story events, clear character dialogue or narration, visual comedy, a satisfying ending and continuity into future episodes. Production must create actual scene footage and a finished edited video; prompts, scripts, storyboards, agent responses and placeholder assets do not count as video output. Each episode requires its own script, storyboard/shot list, character and scene assets, actual recorded/rendered footage, voice/music/SFX mix, final edit, thumbnail, metadata, full-file technical QA, child-safety review, hashes and evidence. Preserve the existing KoalaTV channel identity and publish only complete owner-authorized episodes with genuine YouTube API receipts and public-visibility read-back. Gemini remains the sole reasoning provider; no paid billing or silent provider fallback. Keep two daily episode slots in Asia/Manila time. The exact capture/render method must be verified before production is marked operational. Preserve all previous music tasks and assets as historical records; do not delete them.\n\nMANDATORY 2D PIXEL-ART WORKER PIPELINE: dispatch pixel_art_director, pixel_character_artist, pixel_background_artist, sprite_animator and pixel_scene_compositor for every episode; require actual PNG sprites/backgrounds, frame animation and composited scene frames/clips with hashes before final video editing.\n\nEPISODE SLOT EXECUTION: Create episode 2026-12-17-episode-1 for 2026-12-17, slot 1 at 09:00 Asia/Manila. Use isolated episode-specific assets, state, logs, hashes and review evidence. Do not reuse another episode's assets or mark this slot complete without the actual final video file and QA evidence.",
+  "parent_task_id": 42,
+  "episode_sequence": 1,
+  "next_action": "Request NVIDIA to enable Cosmos 3 Nano Public API Endpoint access for this account, or set the GitHub Actions secret NVIDIA_COSMOS_ENDPOINT to the exact provisioned NVIDIA URL; then retry this same episode ID.",
+  "started_at": "2026-12-17T06:56:23.549654Z",
+  "skill_usage": {
+    "brain_memory": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "executing-plans",
+        "requesting-code-review",
+        "verification-before-completion",
+        "writing-skills",
+        "aion-gemini-bridge"
+      ],
+      "selected_at": "2026-12-17T06:56:23.650774Z"
+    },
+    "animation_director": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "executing-plans",
+        "requesting-code-review",
+        "verification-before-completion",
+        "writing-skills",
+        "aion-gemini-bridge"
+      ],
+      "selected_at": "2026-12-17T06:56:23.663121Z"
+    },
+    "scriptwriter": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "executing-plans",
+        "requesting-code-review",
+        "verification-before-completion",
+        "writing-skills",
+        "aion-gemini-bridge"
+      ],
+      "selected_at": "2026-12-17T06:56:23.669330Z"
+    },
+    "character_designer": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "executing-plans",
+        "requesting-code-review",
+        "verification-before-completion",
+        "writing-skills",
+        "aion-gemini-bridge"
+      ],
+      "selected_at": "2026-12-17T06:56:23.675423Z"
+    },
+    "storyboard_artist": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "executing-plans",
+        "requesting-code-review",
+        "verification-before-completion",
+        "writing-skills",
+        "aion-gemini-bridge"
+      ],
+      "selected_at": "2026-12-17T06:56:23.681551Z"
+    },
+    "prompt_maker": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "executing-plans",
+        "requesting-code-review",
+        "verification-before-completion",
+        "writing-skills",
+        "aion-gemini-bridge"
+      ],
+      "selected_at": "2026-12-17T06:56:23.687749Z"
+    },
+    "scene_producer": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "executing-plans",
+        "requesting-code-review",
+        "verification-before-completion",
+        "writing-skills",
+        "aion-gemini-bridge"
+      ],
+      "selected_at": "2026-12-17T06:56:23.693753Z"
+    },
+    "voice_music_producer": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "executing-plans",
+        "requesting-code-review",
+        "verification-before-completion",
+        "writing-skills",
+        "aion-gemini-bridge"
+      ],
+      "selected_at": "2026-12-17T06:56:23.699988Z"
+    },
+    "producer": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "executing-plans",
+        "requesting-code-review",
+        "verification-before-completion",
+        "writing-skills",
+        "aion-gemini-bridge"
+      ],
+      "selected_at": "2026-12-17T06:56:23.706249Z"
+    },
+    "video_editor": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "executing-plans",
+        "requesting-code-review",
+        "verification-before-completion",
+        "writing-skills",
+        "aion-gemini-bridge"
+      ],
+      "selected_at": "2026-12-17T06:56:23.712240Z"
+    },
+    "children_animation": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "executing-plans",
+        "requesting-code-review",
+        "verification-before-completion",
+        "writing-skills",
+        "aion-gemini-bridge"
+      ],
+      "selected_at": "2026-12-17T06:56:23.718334Z"
+    },
+    "educational_researcher": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "executing-plans",
+        "requesting-code-review",
+        "verification-before-completion",
+        "writing-skills",
+        "aion-gemini-bridge"
+      ],
+      "selected_at": "2026-12-17T06:56:23.724445Z"
+    },
+    "story_editor": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "executing-plans",
+        "requesting-code-review",
+        "verification-before-completion",
+        "writing-skills",
+        "aion-gemini-bridge"
+      ],
+      "selected_at": "2026-12-17T06:56:23.730368Z"
+    },
+    "seo_specialist": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "executing-plans",
+        "subagent-driven-development",
+        "requesting-code-review",
+        "verification-before-completion",
+        "writing-skills",
+        "aion-gemini-bridge"
+      ],
+      "selected_at": "2026-12-17T06:56:23.736322Z"
+    },
+    "thumbnail_designer": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "executing-plans",
+        "requesting-code-review",
+        "verification-before-completion",
+        "writing-skills",
+        "aion-gemini-bridge"
+      ],
+      "selected_at": "2026-12-17T06:56:23.742470Z"
+    },
+    "youtube_account_manager": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "executing-plans",
+        "requesting-code-review",
+        "verification-before-completion",
+        "writing-skills",
+        "aion-gemini-bridge"
+      ],
+      "selected_at": "2026-12-17T06:56:23.748559Z"
+    },
+    "youtube_copyright_guardian": {
+      "selected": [
+        "using-superpowers",
+        "koalatv-youtube-copyright-guardian",
+        "brainstorming",
+        "writing-plans",
+        "executing-plans",
+        "requesting-code-review",
+        "verification-before-completion",
+        "writing-skills",
+        "aion-gemini-bridge"
+      ],
+      "selected_at": "2026-12-17T06:56:23.754559Z"
+    },
+    "gemini_monitor": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "executing-plans",
+        "requesting-code-review",
+        "verification-before-completion",
+        "writing-skills",
+        "aion-gemini-bridge"
+      ],
+      "selected_at": "2026-12-17T06:56:23.760519Z"
+    },
+    "aion_developer_repair": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "systematic-debugging",
+        "test-driven-development",
+        "executing-plans",
+        "requesting-code-review",
+        "verification-before-completion",
+        "writing-skills",
+        "aion-gemini-bridge"
+      ],
+      "selected_at": "2026-12-17T06:56:23.766622Z"
+    },
+    "task_completion_auditor": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "executing-plans",
+        "requesting-code-review",
+        "verification-before-completion",
+        "writing-skills",
+        "aion-gemini-bridge"
+      ],
+      "selected_at": "2026-12-17T06:56:23.772881Z"
+    },
+    "pixel_art_director": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "executing-plans",
+        "requesting-code-review",
+        "verification-before-completion",
+        "writing-skills",
+        "aion-gemini-bridge"
+      ],
+      "selected_at": "2026-12-17T06:56:23.778863Z"
+    },
+    "pixel_character_artist": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "executing-plans",
+        "requesting-code-review",
+        "verification-before-completion",
+        "writing-skills",
+        "aion-gemini-bridge"
+      ],
+      "selected_at": "2026-12-17T06:56:23.785031Z"
+    },
+    "pixel_background_artist": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "executing-plans",
+        "requesting-code-review",
+        "verification-before-completion",
+        "writing-skills",
+        "aion-gemini-bridge"
+      ],
+      "selected_at": "2026-12-17T06:56:23.791112Z"
+    },
+    "sprite_animator": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "executing-plans",
+        "requesting-code-review",
+        "verification-before-completion",
+        "writing-skills",
+        "aion-gemini-bridge"
+      ],
+      "selected_at": "2026-12-17T06:56:23.797354Z"
+    },
+    "pixel_scene_compositor": {
+      "selected": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "executing-plans",
+        "requesting-code-review",
+        "verification-before-completion",
+        "writing-skills",
+        "aion-gemini-bridge"
+      ],
+      "selected_at": "2026-12-17T06:56:23.803554Z"
+    }
+  },
+  "pixel_art_pipeline": {
+    "status": "generated",
+    "task_id": "202612171",
+    "episode_id": "2026-12-17-episode-1",
+    "output_dir": "production/roblox_story_game/episodes/2026-12-17-episode-1/pixel_art/20261217T070710Z",
+    "manifest_path": "production/roblox_story_game/episodes/2026-12-17-episode-1/pixel_art/20261217T070710Z/manifest.json",
+    "manifest_sha256": "6296ffddc9bbb790f1ef987d4d321491bb6f563385c706df2f7903911273cfd1",
+    "asset_count": 59,
+    "frame_count": 48,
+    "duration_seconds": 4,
+    "resolution": [
+      640,
+      360
+    ],
+    "generated_at": "2026-12-17T07:07:14+00:00"
+  },
+  "processed_at": "2026-12-17T07:07:24.616521Z",
+  "report": "reports/task_202612171_20261217T070724Z.md",
+  "last_error": "RuntimeError: NVIDIA Cosmos 3 Nano returned plain-text HTTP 404 during character reference generation (model_mode=text2image) at https://ai.api.nvidia.com/v1/cosmos/nvidia/cosmos3-nano. The endpoint path matches NVIDIA's published API, so this response is consistent with missing Public API Endpoints permission or Cosmos3-Nano model provisioning for the NVIDIA organization. Verify that NVIDIA has enabled public API inference for this organization, or set NVIDIA_COSMOS_ENDPOINT to the exact provisioned URL supplied by NVIDIA. No provider fallback was attempted. Response: 404 page not found\n",
+  "last_production_attempt": "2026-12-17T07:07:40.138373+00:00",
+  "production_receipt": "production/roblox_story_game/episodes/2026-12-17-episode-1/deliveries/20261217T070724Z/episode_receipt.json"
+}

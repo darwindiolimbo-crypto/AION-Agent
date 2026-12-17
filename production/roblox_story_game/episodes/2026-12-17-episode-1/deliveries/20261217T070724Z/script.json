@@ -1,0 +1,277 @@
+{
+  "episode_title": "Bobby & Koko: The Great Gravity Glove Glitch",
+  "logline": "When Bobby equips a glitched zero-gravity glove in Roblox, he accidentally lifts Koko and every snack in the plaza sky-high, leading to an epic mid-air scramble.",
+  "story_arc": "Immediate visual hook of Bobby floating upside down in the plaza; mischievous setup as Koko tries to grab the glowing glove; escalating consequence where the snack stand lifts off the ground; clever reversal when Koko sneezes and resets the gravity; satisfying payoff as everyone lands softly in a pile of cotton candy.",
+  "character_lock": {
+    "bobby": {
+      "avatar_type": "Roblox R15 Blocky/Smooth Hybrid",
+      "height_proportion": "Medium boy avatar",
+      "hair": "Messy neon-blue spiky hair",
+      "clothing": "Bright orange hoodie with a white lightning bolt graphic, dark blue cargo shorts, white sneakers",
+      "face": "Cheeky grin, large expressive anime-style eyes, freckles",
+      "accessories": "Glitched glowing purple zero-gravity glove on left hand"
+    },
+    "koko": {
+      "avatar_type": "Roblox R15 Blocky/Smooth Hybrid",
+      "height_proportion": "Medium girl avatar",
+      "hair": "Twin high pink pigtails with star hair clips",
+      "clothing": "Mint-green overall dress over a yellow striped t-shirt, pink high-top sneakers",
+      "face": "Determined expression, round eyes, cute button nose",
+      "accessories": "Small yellow backpack shaped like a duck"
+    }
+  },
+  "global_visual_style": "High-vibrancy Roblox 3D style, clean lighting, smooth 24fps camera choreography, bright saturated colors, playful whimsical atmosphere, zero pixel-art or sprites.",
+  "audio_master_spec": {
+    "sample_rate": 48000,
+    "channels": 2,
+    "target_lufs": -14.0,
+    "dialogue_peak_db": -3.0,
+    "music_ducking_db": -12.0,
+    "master_limiter": true
+  },
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_seconds": 0.0,
+      "end_seconds": 7.0,
+      "timestamp": "00:00:00 - 00:00:07",
+      "story_purpose": "Establish immediate visual hook with Bobby floating upside down due to the glitched glove in the plaza.",
+      "camera": {
+        "angle": "Low-angle tracking shot looking up",
+        "framing": "Medium full shot",
+        "movement": "Slow upward crane shot following Bobby's drift",
+        "lens_intent": "35mm anamorphic, clean depth of field focusing on Bobby",
+        "screen_direction": "Bobby drifts from center-left upward to top-right"
+      },
+      "setting": {
+        "time_of_day": "Bright sunny midday",
+        "place": "Roblox Town Plaza central fountain",
+        "weather": "Clear blue sky with fluffy stylized block clouds",
+        "lighting": "Warm golden sun overhead with crisp shadow casters",
+        "set_dressing": "Cobblestone plaza, sparkling blue water fountain, colorful vendor carts",
+        "environmental_motion": "Fountain water splashing gently, floating neon butterfly particles"
+      },
+      "gestures_expressions": {
+        "bobby": "Upside-down posture, arms flailing comically, eyes wide in mock panic, wide mischievous grin",
+        "koko": "Standing on plaza ground looking straight up, hand shielding eyes, jaw dropped in astonishment"
+      },
+      "story_action": "Bobby's left hand glows bright purple. The zero-gravity glove activates unexpectedly, lifting Bobby two meters into the air upside down while Koko watches from the ground below.",
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Whoa! I'm floating!",
+          "delivery": "Excited, giggling",
+          "timecode": "00:00:01 - 00:00:03",
+          "start_seconds": 0.45
+        },
+        {
+          "speaker": "Koko",
+          "text": "Give me that glove!",
+          "delivery": "Demanding, playful",
+          "timecode": "00:00:04 - 00:00:06",
+          "start_seconds": 3.8
+        }
+      ],
+      "audio_cues": [
+        "Sci-fi anti-gravity hum startup sound",
+        "Playful bouncy electronic plaza background music kicks in",
+        "Soft wind swoosh effect"
+      ],
+      "nvidia_positive_prompt": "3D Roblox animation, low-angle tracking shot, bright sunny plaza, male Roblox avatar Bobby with neon blue spiky hair and orange lightning hoodie floating upside down two meters in the air, left hand wearing a glowing purple zero-gravity glove, flailing arms with a cheeky grin. Below him, female Roblox avatar Koko with pink pigtails and mint-green overalls looks up with wide eyes. Vibrant colors, smooth 24fps motion, cinematic lighting.",
+      "nvidia_negative_prompt": "pixel art, 2D sprites, flat textures, low resolution, blurry, dark lighting, scary, horror, realistic human skin, watermark, UI text, logos.",
+      "continuity_in": "Opening frame establishing the sunny Roblox plaza and Bobby's initial lift-off.",
+      "continuity_out": "Bobby reaches apex height near the snack cart awning as Koko leaps to catch his shoe."
+    },
+    {
+      "scene_number": 2,
+      "start_seconds": 7.0,
+      "end_seconds": 14.0,
+      "timestamp": "00:00:07 - 00:00:14",
+      "story_purpose": "Mischievous setup as Koko leaps to grab Bobby's shoe, accidentally triggering the area-of-effect glove.",
+      "camera": {
+        "angle": "Eye-level side profile panning shot",
+        "framing": "Medium close-up",
+        "movement": "Rapid pan right tracking Koko's mid-air jump",
+        "lens_intent": "50mm standard lens, crisp subject tracking",
+        "screen_direction": "Motion moves diagonally from bottom-left to top-right"
+      },
+      "setting": {
+        "time_of_day": "Bright sunny midday",
+        "place": "Beside the plaza snack vendor cart",
+        "weather": "Clear blue sky",
+        "lighting": "Bright overhead directional sunlight",
+        "set_dressing": "Red-and-white striped awning snack cart, stacked boxes of Roblox burgers",
+        "environmental_motion": "Snack cart wheels beginning to rumble and lift off the ground"
+      },
+      "gestures_expressions": {
+        "bobby": "Reaching down toward Koko, pointing at the glove with a laughing expression, eyes crinkled in amusement",
+        "koko": "Mid-air jump with arms outstretched, determined pout turning into a surprised giggle"
+      },
+      "story_action": "Koko jumps high to grab Bobby's sneaker. Her hand brushes the glowing purple glove, causing a shockwave pulse that lifts the nearby snack cart into the air alongside them.",
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Gotcha!",
+          "delivery": "Triumphant shout",
+          "timecode": "00:00:08 - 00:00:09",
+          "start_seconds": 7.45
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Not just us!",
+          "delivery": "Teasing warning",
+          "timecode": "00:00:11 - 00:00:13",
+          "start_seconds": 10.8
+        }
+      ],
+      "audio_cues": [
+        "Cartoon spring boing sound as Koko jumps",
+        "Magical energy pulse chord",
+        "Rumbling cart wheels lifting off paving stones"
+      ],
+      "nvidia_positive_prompt": "3D Roblox animation, eye-level side profile panning shot, bright sunny plaza next to a red-and-white striped snack cart. Female avatar Koko with pink pigtails leaps mid-air, hands touching the glowing purple zero-gravity glove on Bobby's hand. Bobby laughs while floating upside down. Burger boxes begin lifting off the snack cart into the air. Vibrant colors, smooth 24fps motion, expressive cartoon faces.",
+      "nvidia_negative_prompt": "pixel art, 2D sprites, grainy, dark, scary, static image, text overlays, logos, low poly count.",
+      "continuity_in": "Picks up right as Koko jumps toward Bobby near the snack cart from Scene 1.",
+      "continuity_out": "Both characters and the snack cart float higher toward the clouds, spinning gently."
+    },
+    {
+      "scene_number": 3,
+      "start_seconds": 14.0,
+      "end_seconds": 21.0,
+      "timestamp": "00:00:14 - 00:00:21",
+      "story_purpose": "Escalating funny consequence as burgers and soda cups orbit the floating duo in zero gravity.",
+      "camera": {
+        "angle": "Dynamic 360-degree rotating orbit shot",
+        "framing": "Wide action shot",
+        "movement": "Fast circular orbit around Bobby, Koko, and the floating snack cart",
+        "lens_intent": "24mm wide angle, immersive spatial depth",
+        "screen_direction": "Clockwise orbital camera rotation"
+      },
+      "setting": {
+        "time_of_day": "Bright sunny midday high altitude",
+        "place": "Ten meters above the Roblox Town Plaza",
+        "weather": "Clear sky with passing block clouds",
+        "lighting": "Dazzling sunlight glinting off soda cans and shiny avatars",
+        "set_dressing": "Floating burgers, tumbling soda cups, upside-down vendor cart",
+        "environmental_motion": "Food items slowly rotating in zero-g orbit around the characters"
+      },
+      "gestures_expressions": {
+        "bobby": "Dog-paddling through the air with a goofy grin, trying to catch a floating burger",
+        "koko": "Crossing arms with a playful pout while floating upright, giggling at a soda cup floating past her nose"
+      },
+      "story_action": "Bobby and Koko swim through the air in zero gravity surrounded by orbiting Roblox burgers and spinning soda cups. Koko tries to swat a floating cheeseburger away.",
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "A floating lunch party?",
+          "delivery": "Sarcastic amusement",
+          "timecode": "00:00:15 - 00:00:17",
+          "start_seconds": 14.45
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Catch it if you can!",
+          "delivery": "Playful challenge",
+          "timecode": "00:00:19 - 00:00:20",
+          "start_seconds": 17.8
+        }
+      ],
+      "audio_cues": [
+        "Whooshing zero-g floating sound effects",
+        "Comedic cartoon bubble pops",
+        "Upbeat bouncy synth rhythm continuing"
+      ],
+      "nvidia_positive_prompt": "3D Roblox animation, dynamic 360-degree rotating orbit shot ten meters above a Roblox plaza. Male avatar Bobby and female avatar Koko floating in zero gravity, surrounded by orbiting floating burgers, french fries, and spinning soda cups. Bright sunny lighting, vivid colors, smooth 24fps motion, expressive smiling faces, playful action.",
+      "nvidia_negative_prompt": "pixel art, 2D sprites, blurry, dark, horror, terrifying, messy composition, watermarks, UI text.",
+      "continuity_in": "Continues directly from the upward float of Scene 2 into mid-air zero-gravity orbit.",
+      "continuity_out": "Koko takes a deep breath preparing to sneeze, her nose twitching funny."
+    },
+    {
+      "scene_number": 4,
+      "start_seconds": 21.0,
+      "end_seconds": 28.0,
+      "timestamp": "00:00:21 - 00:00:28",
+      "story_purpose": "Clever reversal and satisfying payoff as Koko's sneeze deactivates the glitched glove, landing everyone safely in cotton candy.",
+      "camera": {
+        "angle": "High-angle plunging shot looking straight down",
+        "framing": "Wide establishing shot down to the plaza",
+        "movement": "Rapid zoom-out and downward tilt landing on the plush landing spot",
+        "lens_intent": "35mm lens, rapid dynamic framing shift",
+        "screen_direction": "Vertical descent from sky to plaza floor"
+      },
+      "setting": {
+        "time_of_day": "Bright sunny midday",
+        "place": "Roblox Town Plaza giant cotton candy cart",
+        "weather": "Clear sky",
+        "lighting": "Warm afternoon sun casting soft shadows",
+        "set_dressing": "Giant pink fluffy cotton candy cart workstation on the plaza tiles",
+        "environmental_motion": "Cotton candy fluff wobbling as characters descend softly"
+      },
+      "gestures_expressions": {
+        "bobby": "Eyes shut tight in mock terror turning into a relieved grin, arms spread wide",
+        "koko": "Scrunching face for a giant sneeze ('Achoo!'), then smiling triumphantly"
+      },
+      "story_action": "Koko lets out a huge cartoon sneeze that short-circuits the glowing purple glove with a comic zap. Gravity restores instantly, and Bobby, Koko, and the snack cart land with a soft bounce right inside a giant pile of pink cotton candy.",
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Ah-choo! Gravity back!",
+          "delivery": "Sneeze burst followed by a cheerful shout",
+          "timecode": "00:00:23 - 00:00:25",
+          "start_seconds": 21.45
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Best landing ever!",
+          "delivery": "Joyful laughter",
+          "timecode": "00:00:26 - 00:00:27",
+          "start_seconds": 24.8
+        }
+      ],
+      "audio_cues": [
+        "Giant cartoon sneeze sound effect",
+        "Electric zap deactivation sound",
+        "Soft squishy plush landing sound and cheerful chime end beat"
+      ],
+      "nvidia_positive_prompt": "3D Roblox animation, high-angle plunging shot looking down at a Roblox plaza. Female avatar Koko sneezes, causing the purple glove on Bobby's hand to emit a small comic electric spark. Both avatars and the snack cart drop gently downward, landing softly into a giant fluffy pink pile of cotton candy. Bright sunny lighting, vibrant colors, smooth 24fps motion, happy laughing expressions.",
+      "nvidia_negative_prompt": "pixel art, 2D sprites, static frame, dark, scary crash, injury, blood, watermarks, text overlays.",
+      "continuity_in": "Follows directly from the zero-g floating scene above the plaza in Scene 3.",
+      "continuity_out": "Final holding beat at 00:28 showing Bobby and Koko covered in pink cotton candy with big grins."
+    }
+  ],
+  "negative_prompt_global": "pixel art, 2D sprites, low quality, blurry, dark, horror, violence, weapons, blood, terrifying imagery, realistic human skin, UI overlays, subtitles, channel logos, watermarks.",
+  "continuity_map": {
+    "character_consistency": "Bobby wears his orange lightning hoodie and neon-blue spiky hair with the glowing purple glove on his left hand in every scene; Koko wears her mint-green overalls and pink pigtails across all four scenes.",
+    "prop_continuity": "The glitched zero-gravity glove persists on Bobby's left hand until the final sneeze deactivates it in Scene 4.",
+    "location_continuity": "Every scene takes place in and directly above the Roblox Town Plaza central square.",
+    "color_palette": "Saturated vibrant primary and pastel tones matching modern Roblox storytelling aesthetics."
+  },
+  "youtube_metadata": {
+    "title": "Roblox Zero-Gravity Glove Chaos! 🎮 Bobby & Koko Comedy",
+    "description": "When Bobby equips a glitched zero-gravity glove in the Roblox plaza, hilarity ensues as Koko, snack carts, and burgers float into the sky! Watch this fun 4-scene Roblox comedy adventure with Bobby and Koko. Perfect for kids and family-friendly gaming laughs!",
+    "tags": [
+      "Roblox",
+      "Roblox Comedy",
+      "Roblox Story Game",
+      "Bobby and Koko",
+      "Roblox Animation",
+      "Funny Roblox",
+      "Kids Gaming",
+      "Zero Gravity"
+    ]
+  },
+  "thumbnail_brief": "Vibrant 16:9 thumbnail featuring Bobby floating upside down with his glowing purple zero-gravity glove, Koko reaching up mid-air with a surprised grin, and floating burgers against a bright sunny Roblox plaza sky. Bold colorful text overlay saying 'ZERO-G CHAOS!'",
+  "made_for_kids": true,
+  "title": "Bobby & Koko: The Great Gravity Glove Glitch",
+  "youtube_description": "When Bobby equips a glitched zero-gravity glove in the Roblox plaza, hilarity ensues as Koko, snack carts, and burgers float into the sky! Watch this fun 4-scene Roblox comedy adventure with Bobby and Koko. Perfect for kids and family-friendly gaming laughs!",
+  "youtube_tags": [
+    "Roblox",
+    "Roblox Comedy",
+    "Roblox Story Game",
+    "Bobby and Koko",
+    "Roblox Animation",
+    "Funny Roblox",
+    "Kids Gaming",
+    "Zero Gravity"
+  ]
+}
