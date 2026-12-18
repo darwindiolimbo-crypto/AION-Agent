@@ -1,13 +1,14 @@
 # KoalaTV Gemini Hourly Supervisor
 
-- Checked: 2026-12-18T19:13:52.939873+00:00
+- Checked: 2026-12-18T23:01:52.465285+00:00
 - AI supervisor: Gemini/gemini-3.1-flash-lite
 - Overall status: attention
-- Summary: The KoalaTV music department is currently blocked by source-acquisition and media-integrity limitations for the 20-entry chart slate. All 20 entries remain incomplete, with no background artwork assets and widespread missing lyric/audio files. Historical uploads remain invalidated by bad media quality.
+- Summary: Task #4 (Top 10 music lyric videos) remains blocked by persistent media-acquisition and technical-QA deficiencies. The Roblox story-game department (Task #42) is the current primary focus per owner directive, with episode production scheduled but requiring materialization. Previous Global Top 10 music releases remain in the ledger as 'invalidated_bad_media_quality'.
 
 ## Findings
-- [critical] media_integrity: 0 of 20 requested entries have completed background files; 13 entries are missing the primary audio source file. — Action: Execute the music_producer and lyric_video_producer agent cycles to fulfill the mandatory media requirements per the Task #4 specification.
-- [high] dispatch: Targeted dispatch via `/task-run 4` is not functioning; historical upload attempts resulted in 400 'uploadLimitExceeded' errors. — Action: Verify local storage and Termux Android sync; ensure only valid, high-quality full-track media are prepared before triggering the publisher agent.
+- [critical] Roblox Story Game Production: Task #42 status is 'planned' but no actual footage or MP4 video files have been generated/materialized for the scheduled daily slots. — Action: Execute the materialization of today's slot-specific tasks for Task #42 as required by the scheduling protocol.
+- [high] Music Lyric Video Assets: Deterministic evidence shows 20 manifest entries with widespread missing audio, lyrics, SRT, and background files; 0 rendered 1080p MP4 files exist. — Action: Complete the ingestion of valid full-length MP3 files and associated assets into the production pipeline.
+- [medium] GitHub Actions: Hourly supervisor run 50406703130 is currently 'in_progress'. — Action: Monitor existing hourly supervisor run completion; do not initiate concurrent supervisor runs.
 
 ## Automatic recovery attempts
 - No safe transient retry was justified.
@@ -76,12 +77,11 @@
 - entry 16 srt_file missing
 
 ## Blockers
-- Missing background, lyric, and audio assets for entries 1-20
-- YouTube API upload limit exhaustion
-- Invalidated media quality of existing historical uploads
+- Missing audio/lyric/visual assets for Task #4 manifest entries.
+- Lack of rendered video output for Task #42 (Roblox Story Game).
+- Previous Top 10 music upload failures (uploadLimitExceeded).
 
 ## Next actions
-- Run music_chart_researcher to refresh the 20-entry manifest against current chart data.
-- Dispatch music_producer to verify local MP3 availability for the pending entry list.
-- Perform technical QA on the first entry before any new upload attempts.
-- Monitor YouTube API quotas before re-attempting publishing.
+- Materialize current slot tasks for Task #42 to ensure two episodes are produced as per owner directive.
+- Verify integrity of existing MP3 files in the local production path for Task #4.
+- Continue monitoring hourly supervisor workflow run 50406703130 for completion.
