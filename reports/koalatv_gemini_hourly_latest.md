@@ -1,14 +1,14 @@
 # KoalaTV Gemini Hourly Supervisor
 
-- Checked: 2026-12-18T07:08:54.107966+00:00
+- Checked: 2026-12-18T14:20:22.816783+00:00
 - AI supervisor: Gemini/gemini-3.1-flash-lite
 - Overall status: attention
-- Summary: Production of Task #4 (weekly Top 10 music) is currently stalled due to significant asset-acquisition and QA failures. No 1080p MP4 lyric videos have been rendered for the current 20-entry chart slate. All previous historical uploads were marked invalidated by technical QA, and subsequent attempts were rejected by YouTube's API (upload limit).
+- Summary: Roblox production tasks are at a standstill due to lack of footage/rendered assets; music lyric video Task #4 is stalled due to unverified media and missing files. Hourly supervisor is active but requires manual trigger of specialized production workflows.
 
 ## Findings
-- [critical] media_acquisition: 19 out of 20 entries are missing required MP3 audio files; 20/20 entries are missing lyrics, SRT, and unique Gemini-generated background artwork. — Action: Execute the dedicated asset acquisition and generation pipeline for the manifest entries in sequence.
-- [high] production_pipeline: Zero MP4 lyric videos have been rendered; production/music_lyric_videos/rendered_offline_top10 is empty. — Action: Initiate FFmpeg rendering only after mandatory files (MP3, LRC/SRT, unique Gemini JPG) pass integrity checks.
-- [medium] api_status: Previous upload attempts were rejected by YouTube (HTTP 400: uploadLimitExceeded). — Action: Wait for daily upload quota reset before attempting new publications; do not retry failed API calls during the same cycle.
+- [critical] roblox_story_game: Task #42 is status 'planned'; no footage, sprites, or rendered MP4s exist. Mandatory 2D pixel-art worker pipeline has not produced assets. — Action: Manually trigger the 2D pixel-art worker for episode slots to generate required PNG sprites and composites.
+- [high] music_lyric_videos: Task #4 manifest is heavily populated with missing files (20 entries, zero MP4 renders, zero artwork, partial lyrics/SRT). — Action: Verify local repository for MP3 assets; if absent, source according to policy; proceed to lyric alignment and image generation.
+- [medium] youtube_ledger: 10 historical entries invalidated; YouTube API upload initiation rejected due to rate limits on other attempts. — Action: Do not re-upload invalidated entries until media quality is corrected and rate limits reset; update ledger with fresh YouTube visibility checks.
 
 ## Automatic recovery attempts
 - No safe transient retry was justified.
@@ -77,13 +77,12 @@
 - entry 16 srt_file missing
 
 ## Blockers
-- Missing source media (audio/lyrics/backgrounds) for the current 20-entry manifest.
-- YouTube API upload limit exceeded.
-- Lack of verified 1080p rendered outputs for final QA/independent review.
+- Missing media files (MP3s, lyrics, artwork) for Task #4 prevent rendering.
+- No generated footage or sprite assets for Task #42.
+- Rate limiting on YouTube API requires waiting period.
 
 ## Next actions
-- Prioritize acquisition of confirmed MP3/lyrics for indices 1-20.
-- Generate unique Gemini JPGs for each track, ensuring SHA-256 and prompt provenance.
-- Perform technical QA on each asset before rendering final MP4s.
-- Submit for independent four-agent hash-bound review once assets are ready.
-- Monitor YouTube API quota status before scheduling next upload attempt.
+- Submit task-specific dispatch for Task #42 to initialize pixel-art worker pipeline.
+- Perform full directory audit for Task #4 source media to clear missing-file status.
+- Execute fresh YouTube API read-back for all existing Video IDs to determine current visibility.
+- Schedule session for manual review of pending Task #42 scene-footage generation.
