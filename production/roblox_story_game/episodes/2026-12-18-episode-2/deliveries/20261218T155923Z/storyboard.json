@@ -1,0 +1,114 @@
+{
+  "episode_id": "2026-12-18-episode-2",
+  "duration_seconds": 28,
+  "scene_count": 4,
+  "fps": 24,
+  "frames_per_scene": 168,
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_seconds": 0.0,
+      "end_seconds": 7.0,
+      "camera": "Medium tracking shot, eye-level, smooth follow-pan as characters approach the center square.",
+      "setting": "Sunny Roblox Town Square, colorful brick plaza, clear blue sky.",
+      "gestures_expressions": "Bobby skipping happily, Koko pointing at a glowing object with wide eyes.",
+      "story_action": "Bobby and Koko spot a mysterious glowing neon trampoline placed in the middle of the path.",
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Whoa! Look at that shine!",
+          "start_seconds": 0.45
+        },
+        {
+          "speaker": "Koko",
+          "text": "Is it a secret gift?",
+          "start_seconds": 3.8
+        }
+      ],
+      "audio_cues": "Bouncy, light acoustic guitar background; 'ooh' sounds from characters at [00:04].",
+      "nvidia_positive_prompt": "Bobby in red hoodie and Koko in green cap walking together, sunny Roblox plaza, glowing neon circular trampoline in center, joyful faces, vibrant colors, medium shot, high quality.",
+      "nvidia_negative_prompt": "pixel art, text, logos, UI elements, distortion, extra limbs, dark horror elements, blurry, static.",
+      "continuity_in": "Start of episode, characters entering from the left.",
+      "continuity_out": "Bobby is standing directly on the trampoline edge."
+    },
+    {
+      "scene_number": 2,
+      "start_seconds": 7.0,
+      "end_seconds": 14.0,
+      "camera": "Low-angle shot looking up, static base with slight camera shake during the bounce action.",
+      "setting": "Same plaza, focus on the neon trampoline.",
+      "gestures_expressions": "Bobby laughing with arms wide as he bounces, Koko jumping up and down excitedly.",
+      "story_action": "Bobby steps on the trampoline and gets launched high into the air, creating a funny 'wobbly' pose.",
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Wheee! I can fly!",
+          "start_seconds": 7.45
+        },
+        {
+          "speaker": "Koko",
+          "text": "Wait for me, Bobby!",
+          "start_seconds": 10.8
+        }
+      ],
+      "audio_cues": "Boing! sound effect at [00:08], upward rushing wind sound.",
+      "nvidia_positive_prompt": "Bobby in red hoodie flying high in air after bounce, Koko in green cap looking up with smile, trampoline vibrating, sunny Roblox park, low angle, vibrant colors.",
+      "nvidia_negative_prompt": "pixel art, text, logos, UI elements, blur, horror, blurry, low resolution.",
+      "continuity_in": "Bobby leaves the trampoline surface.",
+      "continuity_out": "Bobby is suspended in mid-air above the plaza."
+    },
+    {
+      "scene_number": 3,
+      "start_seconds": 14.0,
+      "end_seconds": 21.0,
+      "camera": "High-angle crane shot descending towards the ground, following Bobby's descent.",
+      "setting": "Plaza benches and colorful street lamps.",
+      "gestures_expressions": "Bobby flailing arms playfully, Koko covering eyes and peeking through fingers.",
+      "story_action": "Bobby lands softly on a giant pile of plush virtual pillows that magically appeared, creating a puff of confetti.",
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Soft landing! That was close!",
+          "start_seconds": 14.45
+        },
+        {
+          "speaker": "Koko",
+          "text": "That was pure luck!",
+          "start_seconds": 17.8
+        }
+      ],
+      "audio_cues": "Soft thud and magical 'pop' sound at [00:16], light sparkling chime.",
+      "nvidia_positive_prompt": "Bobby in red hoodie landing safely on fluffy giant pillows, confetti burst, Koko watching happily, sunny plaza, crane shot, high definition.",
+      "nvidia_negative_prompt": "pixel art, text, logos, UI elements, collision issues, distorted faces.",
+      "continuity_in": "Bobby descending from the air.",
+      "continuity_out": "Bobby is sitting safely on the pillows."
+    },
+    {
+      "scene_number": 4,
+      "start_seconds": 21.0,
+      "end_seconds": 28.0,
+      "camera": "Close-up of Bobby and Koko, slightly rotating around them to signify resolution.",
+      "setting": "Plaza square, evening transition lighting.",
+      "gestures_expressions": "Both characters giggling, high-fiving.",
+      "story_action": "Bobby and Koko celebrate their fun afternoon, realizing the trampoline is gone.",
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Best day ever, Koko!",
+          "start_seconds": 21.45
+        },
+        {
+          "speaker": "Koko",
+          "text": "Let's do it again!",
+          "start_seconds": 24.8
+        }
+      ],
+      "audio_cues": "Upbeat music swells, fading out with a comedic 'ding'.",
+      "nvidia_positive_prompt": "Bobby and Koko high-fiving, smiling at camera, sunset lighting in plaza, close up, high quality, expressive faces.",
+      "nvidia_negative_prompt": "pixel art, text, logos, UI elements, sad faces, grainy.",
+      "continuity_in": "Bobby standing up from pillows.",
+      "continuity_out": "Final freeze frame on the two characters waving."
+    }
+  ],
+  "continuity_map": "Bobby and Koko remain in consistent outfits. Plaza location is maintained throughout."
+}
