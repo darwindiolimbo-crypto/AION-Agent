@@ -1,14 +1,13 @@
 # KoalaTV Gemini Hourly Supervisor
 
-- Checked: 2026-12-18T14:20:22.816783+00:00
+- Checked: 2026-12-18T19:13:52.939873+00:00
 - AI supervisor: Gemini/gemini-3.1-flash-lite
 - Overall status: attention
-- Summary: Roblox production tasks are at a standstill due to lack of footage/rendered assets; music lyric video Task #4 is stalled due to unverified media and missing files. Hourly supervisor is active but requires manual trigger of specialized production workflows.
+- Summary: The KoalaTV music department is currently blocked by source-acquisition and media-integrity limitations for the 20-entry chart slate. All 20 entries remain incomplete, with no background artwork assets and widespread missing lyric/audio files. Historical uploads remain invalidated by bad media quality.
 
 ## Findings
-- [critical] roblox_story_game: Task #42 is status 'planned'; no footage, sprites, or rendered MP4s exist. Mandatory 2D pixel-art worker pipeline has not produced assets. — Action: Manually trigger the 2D pixel-art worker for episode slots to generate required PNG sprites and composites.
-- [high] music_lyric_videos: Task #4 manifest is heavily populated with missing files (20 entries, zero MP4 renders, zero artwork, partial lyrics/SRT). — Action: Verify local repository for MP3 assets; if absent, source according to policy; proceed to lyric alignment and image generation.
-- [medium] youtube_ledger: 10 historical entries invalidated; YouTube API upload initiation rejected due to rate limits on other attempts. — Action: Do not re-upload invalidated entries until media quality is corrected and rate limits reset; update ledger with fresh YouTube visibility checks.
+- [critical] media_integrity: 0 of 20 requested entries have completed background files; 13 entries are missing the primary audio source file. — Action: Execute the music_producer and lyric_video_producer agent cycles to fulfill the mandatory media requirements per the Task #4 specification.
+- [high] dispatch: Targeted dispatch via `/task-run 4` is not functioning; historical upload attempts resulted in 400 'uploadLimitExceeded' errors. — Action: Verify local storage and Termux Android sync; ensure only valid, high-quality full-track media are prepared before triggering the publisher agent.
 
 ## Automatic recovery attempts
 - No safe transient retry was justified.
@@ -77,12 +76,12 @@
 - entry 16 srt_file missing
 
 ## Blockers
-- Missing media files (MP3s, lyrics, artwork) for Task #4 prevent rendering.
-- No generated footage or sprite assets for Task #42.
-- Rate limiting on YouTube API requires waiting period.
+- Missing background, lyric, and audio assets for entries 1-20
+- YouTube API upload limit exhaustion
+- Invalidated media quality of existing historical uploads
 
 ## Next actions
-- Submit task-specific dispatch for Task #42 to initialize pixel-art worker pipeline.
-- Perform full directory audit for Task #4 source media to clear missing-file status.
-- Execute fresh YouTube API read-back for all existing Video IDs to determine current visibility.
-- Schedule session for manual review of pending Task #42 scene-footage generation.
+- Run music_chart_researcher to refresh the 20-entry manifest against current chart data.
+- Dispatch music_producer to verify local MP3 availability for the pending entry list.
+- Perform technical QA on the first entry before any new upload attempts.
+- Monitor YouTube API quotas before re-attempting publishing.
