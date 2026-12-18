@@ -1,14 +1,14 @@
 # KoalaTV Gemini Hourly Supervisor
 
-- Checked: 2026-12-18T00:57:47.044198+00:00
+- Checked: 2026-12-18T07:08:54.107966+00:00
 - AI supervisor: Gemini/gemini-3.1-flash-lite
 - Overall status: attention
-- Summary: Task #4 is stalled due to incomplete source media and lack of rendering progress for the 20-entry chart slate; 10 legacy uploads remain invalidated and 10 were rejected due to limits. Roblox production (Task 42) is active but pending episode-specific materialization.
+- Summary: Production of Task #4 (weekly Top 10 music) is currently stalled due to significant asset-acquisition and QA failures. No 1080p MP4 lyric videos have been rendered for the current 20-entry chart slate. All previous historical uploads were marked invalidated by technical QA, and subsequent attempts were rejected by YouTube's API (upload limit).
 
 ## Findings
-- [critical] music_production: 0 of 20 MP4 renders completed; 10 legacy Global entries are invalidated (bad media quality) and 10 Philippines entries are upload-rejected (uploadLimitExceeded). — Action: Verify local repository for full-length MP3 assets and resume FFmpeg rendering pipeline sequentially for Task #4.
-- [high] roblox_story_game: Task #42 is planned but production_complete is false; no episode footage or final MP4 evidence generated for required slots. — Action: Execute materialize/dispatch for the next required episode slot to begin production.
-- [medium] infrastructure: Hourly supervisor workflow 50196998259 is in_progress; last successful run 50161855198. — Action: Allow current workflow to complete; do not trigger manual retries.
+- [critical] media_acquisition: 19 out of 20 entries are missing required MP3 audio files; 20/20 entries are missing lyrics, SRT, and unique Gemini-generated background artwork. — Action: Execute the dedicated asset acquisition and generation pipeline for the manifest entries in sequence.
+- [high] production_pipeline: Zero MP4 lyric videos have been rendered; production/music_lyric_videos/rendered_offline_top10 is empty. — Action: Initiate FFmpeg rendering only after mandatory files (MP3, LRC/SRT, unique Gemini JPG) pass integrity checks.
+- [medium] api_status: Previous upload attempts were rejected by YouTube (HTTP 400: uploadLimitExceeded). — Action: Wait for daily upload quota reset before attempting new publications; do not retry failed API calls during the same cycle.
 
 ## Automatic recovery attempts
 - No safe transient retry was justified.
@@ -77,11 +77,13 @@
 - entry 16 srt_file missing
 
 ## Blockers
-- Missing audio/lyric/visual assets for entries 1-20 (Task #4).
-- YouTube upload limit exceeded (Task #4, legacy).
-- Lack of rendered episode master for current Roblox slot (Task #42).
+- Missing source media (audio/lyrics/backgrounds) for the current 20-entry manifest.
+- YouTube API upload limit exceeded.
+- Lack of verified 1080p rendered outputs for final QA/independent review.
 
 ## Next actions
-- Confirm availability of full-length local MP3s for entry 1-20 before resuming rendering.
-- Materialize and dispatch pending slot for Task #42 per owner directive.
-- Perform YouTube read-back for existing IDs to confirm current visibility status.
+- Prioritize acquisition of confirmed MP3/lyrics for indices 1-20.
+- Generate unique Gemini JPGs for each track, ensuring SHA-256 and prompt provenance.
+- Perform technical QA on each asset before rendering final MP4s.
+- Submit for independent four-agent hash-bound review once assets are ready.
+- Monitor YouTube API quota status before scheduling next upload attempt.
