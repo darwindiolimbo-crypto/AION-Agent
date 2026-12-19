@@ -1,14 +1,14 @@
 # KoalaTV Gemini Hourly Supervisor
 
-- Checked: 2026-12-19T18:48:24.705036+00:00
+- Checked: 2026-12-19T22:30:00.726588+00:00
 - AI supervisor: Gemini/gemini-3.1-flash-lite
-- Overall status: attention
-- Summary: Production of Task #4 (Weekly Top 10) is currently stalled due to missing media assets (lyrics, SRT, and backgrounds) for 19 of 20 entries. The system has 10 invalidated historical receipts and 10 rejected upload attempts; no new videos have been produced for the current cycle. The Roblox story-game department is the primary active focus, but production of the required 14 prompt packages/week is not reflected in the ledger as materialized video output.
+- Overall status: blocked
+- Summary: The Roblox story-game production remains in a 'planned' state with no materialized episodes or actual footage/rendered video output. The weekly Top 10 music task (#4) is blocked by multiple missing media files and source-intake limitations, with 0 valid releases recorded.
 
 ## Findings
-- [critical] media_assets: 19 of 20 manifest entries in Task #4 lack mandatory lyrics, SRT, and background files. Only one entry has an audio file and lyrics present. — Action: Execute the music_producer and lyric_video_producer workflow steps to acquire and align missing assets for the 20-entry chart slate.
-- [high] roblox_story_game: Task #42 is marked as 'planned' but lacks materialized episode footage, rendered MP4s, and associated evidence for the required two-episode-per-day production schedule. — Action: Dispatch assigned specialists to finalize the script, storyboard, and pixel-art rendering pipeline for episode materialization.
-- [medium] upload_ledger: The ledger contains 10 'invalidated_bad_media_quality' receipts and 10 'uploadLimitExceeded' rejections. No new uploads have occurred. — Action: Perform a fresh YouTube visibility read-back for existing video IDs and resolve technical metadata blockers before further upload attempts.
+- [critical] roblox_story_game: Task #42 is planned but contains no episode assets, scene footage, or rendered MP4s; no pixel-art assets were generated as required. — Action: Dispatch the mandatory pixel-art worker pipeline and verify initial sprite/background generation.
+- [high] Task #4 (Music): 10 Global chart entries are invalidated due to poor media quality (approx. 1:01 duration); 10 Philippines entries are rejected due to YouTube upload limits. — Action: Do not re-attempt these uploads until full-length high-quality assets are verified and account limits are cleared.
+- [medium] media_intake: Manifest lists 20 entries with widespread missing audio, lyrics, and background assets; only 10 entries have audio files present. — Action: Verify source integrity for remaining 10 entries and complete missing LRC/SRT files.
 
 ## Automatic recovery attempts
 - No safe transient retry was justified.
@@ -77,12 +77,12 @@
 - entry 16 srt_file missing
 
 ## Blockers
-- Missing lyrics, SRT, and background assets for Task #4 entries.
-- Roblox story-game pipeline has not materialized footage or final video renders.
-- YouTube account 'uploadLimitExceeded' error for Philippines-territory entries.
+- Missing audio/lyrics/background assets for majority of Task #4 entries.
+- YouTube uploadLimitExceeded error for Philippines chart entries.
+- Roblox Story Game production has not materialized any actual episode footage or rendered video master.
 
 ## Next actions
-- Execute missing media acquisition for Task #4 entries 2-20.
-- Materialize Roblox Episode 2026-12-19-episode-1 and episode-2 per owner mandate.
-- Verify YouTube upload capacity and resolve metadata/quality issues before initiating new uploads.
-- Confirm pixel-art assets and hashes for current episode production.
+- Materialize Task #42 episode-specific production slots for 2026-12-20.
+- Initialize mandatory pixel-art worker pipeline for the first Roblox story-game episode.
+- Perform media audit on remaining 10 entries for Task #4 and confirm full-length MP3 integrity.
+- Record YouTube read-back visibility for the 10 invalidated global videos to verify current status.
