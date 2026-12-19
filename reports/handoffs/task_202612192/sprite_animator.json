@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "task_id": 202612192,
+  "agent_id": "sprite_animator",
+  "inputs": [
+    {
+      "task_id": 202612192,
+      "agent_status": "failed"
+    }
+  ],
+  "outputs": [
+    {
+      "log_path": "reports/agent_runs/task_202612192/20261219T152433348012Z_sprite_animator_failed.md"
+    }
+  ],
+  "evidence": [],
+  "next_owner": "task_supervisor",
+  "created_at": "2026-12-19T15:24:33+00:00"
+}
