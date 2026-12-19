@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "task_id": 202612191,
+  "agent_id": "youtube_copyright_guardian",
+  "inputs": [
+    {
+      "task_id": 202612191,
+      "agent_status": "responded"
+    }
+  ],
+  "outputs": [
+    {
+      "log_path": "reports/agent_runs/task_202612191/20261219T060351015856Z_youtube_copyright_guardian_responded.md"
+    }
+  ],
+  "evidence": [],
+  "next_owner": "task_supervisor",
+  "created_at": "2026-12-19T06:03:51+00:00"
+}
