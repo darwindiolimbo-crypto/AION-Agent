@@ -1,14 +1,14 @@
 # KoalaTV Gemini Hourly Supervisor
 
-- Checked: 2026-12-19T14:35:59.923639+00:00
+- Checked: 2026-12-19T18:48:24.705036+00:00
 - AI supervisor: Gemini/gemini-3.1-flash-lite
 - Overall status: attention
-- Summary: Task #4 (Weekly Music) production is currently blocked due to missing source media, missing asset files (lyrics, SRT, background artwork), and historical upload limits (uploadLimitExceeded). Roblox production for Task #42 is in a planned state but requires materialization of the episode-specific slots.
+- Summary: Production of Task #4 (Weekly Top 10) is currently stalled due to missing media assets (lyrics, SRT, and backgrounds) for 19 of 20 entries. The system has 10 invalidated historical receipts and 10 rejected upload attempts; no new videos have been produced for the current cycle. The Roblox story-game department is the primary active focus, but production of the required 14 prompt packages/week is not reflected in the ledger as materialized video output.
 
 ## Findings
-- [critical] media_assets: 19 out of 20 manifest entries lack required lyric, SRT, or background files. Multiple entries lack audio files. — Action: Verify local repository for MP3 availability matching manifest entries; trigger discovery for missing metadata/artwork as per policy.
-- [high] publishing: Historical Philippines upload attempts rejected with 'uploadLimitExceeded' (400) error. — Action: Pause publishing until account quota resets; do not retry blocked upload attempts.
-- [medium] workflow: Roblox Story Game (Task 42) is in 'planned' status; no daily episodes materialized since 2026-12-11. — Action: Materialize upcoming episode slots per the daily 09:00/18:00 Asia/Manila schedule.
+- [critical] media_assets: 19 of 20 manifest entries in Task #4 lack mandatory lyrics, SRT, and background files. Only one entry has an audio file and lyrics present. — Action: Execute the music_producer and lyric_video_producer workflow steps to acquire and align missing assets for the 20-entry chart slate.
+- [high] roblox_story_game: Task #42 is marked as 'planned' but lacks materialized episode footage, rendered MP4s, and associated evidence for the required two-episode-per-day production schedule. — Action: Dispatch assigned specialists to finalize the script, storyboard, and pixel-art rendering pipeline for episode materialization.
+- [medium] upload_ledger: The ledger contains 10 'invalidated_bad_media_quality' receipts and 10 'uploadLimitExceeded' rejections. No new uploads have occurred. — Action: Perform a fresh YouTube visibility read-back for existing video IDs and resolve technical metadata blockers before further upload attempts.
 
 ## Automatic recovery attempts
 - No safe transient retry was justified.
@@ -77,11 +77,12 @@
 - entry 16 srt_file missing
 
 ## Blockers
-- Insufficient source media (audio/lyrics/artwork) for Task #4
-- YouTube API upload limit (uploadLimitExceeded) for current channel
-- Roblox story-game episode materialization pending for Task 42
+- Missing lyrics, SRT, and background assets for Task #4 entries.
+- Roblox story-game pipeline has not materialized footage or final video renders.
+- YouTube account 'uploadLimitExceeded' error for Philippines-territory entries.
 
 ## Next actions
-- Materialize Task 42 episodes for current date (Dec 19) per schedule
-- Run media validation script to identify specific missing audio/lyric paths for Task #4 entries
-- Check YouTube account status for quota reset to clear 'uploadLimitExceeded' state
+- Execute missing media acquisition for Task #4 entries 2-20.
+- Materialize Roblox Episode 2026-12-19-episode-1 and episode-2 per owner mandate.
+- Verify YouTube upload capacity and resolve metadata/quality issues before initiating new uploads.
+- Confirm pixel-art assets and hashes for current episode production.
