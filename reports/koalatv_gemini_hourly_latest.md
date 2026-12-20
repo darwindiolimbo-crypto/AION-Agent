@@ -1,14 +1,14 @@
 # KoalaTV Gemini Hourly Supervisor
 
-- Checked: 2026-12-19T22:30:00.726588+00:00
+- Checked: 2026-12-20T01:23:57.025679+00:00
 - AI supervisor: Gemini/gemini-3.1-flash-lite
 - Overall status: blocked
-- Summary: The Roblox story-game production remains in a 'planned' state with no materialized episodes or actual footage/rendered video output. The weekly Top 10 music task (#4) is blocked by multiple missing media files and source-intake limitations, with 0 valid releases recorded.
+- Summary: The Roblox story-game production is currently at a standstill; while Task #4 (weekly music) remains in the codebase as a legacy P0/Backlog item, the owner explicitly directed a pivot to daily Roblox episodes. Production for Roblox Episode 2 (Task 202612112/202612192) has materialized, but no actual render output or YouTube upload receipt has been recorded for the current daily cadence. The music lyric-video production (Task #4) is stalled due to an unresolved source-acquisition limitation and lack of valid media.
 
 ## Findings
-- [critical] roblox_story_game: Task #42 is planned but contains no episode assets, scene footage, or rendered MP4s; no pixel-art assets were generated as required. — Action: Dispatch the mandatory pixel-art worker pipeline and verify initial sprite/background generation.
-- [high] Task #4 (Music): 10 Global chart entries are invalidated due to poor media quality (approx. 1:01 duration); 10 Philippines entries are rejected due to YouTube upload limits. — Action: Do not re-attempt these uploads until full-length high-quality assets are verified and account limits are cleared.
-- [medium] media_intake: Manifest lists 20 entries with widespread missing audio, lyrics, and background assets; only 10 entries have audio files present. — Action: Verify source integrity for remaining 10 entries and complete missing LRC/SRT files.
+- [critical] production_pipeline: Roblox story-game production is 'planned' with no materialized video assets for active daily slots. Music lyric-video assets for Task #4 are missing audio files for 10 of 20 entries and contain zero valid render outputs. — Action: Execute the 2D pixel-art worker pipeline as specified in the Task #42 definition; prioritize rendering assets for the current Roblox episode slot before addressing legacy music assets.
+- [high] media_integrity: 10 historical YouTube uploads for Task #4 are invalidated for media quality (1:01 duration vs full track); 10 subsequent attempts were rejected by YouTube due to upload limits. — Action: Do not attempt further music uploads until full-length assets are rendered and verified; prioritize compliance with YouTube upload limits.
+- [medium] infrastructure: The KoalaTV Hourly Gemini Supervisor workflow is currently 'in_progress' (Run 50564626455). — Action: Monitor existing workflow completion; do not trigger manual retries while the supervisor is active.
 
 ## Automatic recovery attempts
 - No safe transient retry was justified.
@@ -77,12 +77,12 @@
 - entry 16 srt_file missing
 
 ## Blockers
-- Missing audio/lyrics/background assets for majority of Task #4 entries.
-- YouTube uploadLimitExceeded error for Philippines chart entries.
-- Roblox Story Game production has not materialized any actual episode footage or rendered video master.
+- Missing render output/media assets for Roblox story-game episodes.
+- Unresolved source-acquisition limitation for Task #4 music files.
+- YouTube platform upload limits (400 uploadLimitExceeded).
 
 ## Next actions
-- Materialize Task #42 episode-specific production slots for 2026-12-20.
-- Initialize mandatory pixel-art worker pipeline for the first Roblox story-game episode.
-- Perform media audit on remaining 10 entries for Task #4 and confirm full-length MP3 integrity.
-- Record YouTube read-back visibility for the 10 invalidated global videos to verify current status.
+- Verify materialize task state for current Asia/Manila calendar day.
+- Run pixel-art worker pipeline for Roblox story-game assets.
+- Perform technical QA on pixel-art components before FFmpeg assembly.
+- Verify YouTube API connectivity once valid media assets are finalized.
