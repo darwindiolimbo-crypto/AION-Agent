@@ -46,8 +46,8 @@
   "agent_statuses": {
     "task_supervisor": {
       "status": "pending",
-      "updated_at": "2026-12-20T07:02:31+00:00",
-      "log_path": "reports/agent_runs/task_202612201/20261220T070231861234Z_task_supervisor_pending.md",
+      "updated_at": "2026-12-20T08:04:53+00:00",
+      "log_path": "reports/agent_runs/task_202612201/20261220T080453431842Z_task_supervisor_pending.md",
       "provider": null,
       "model": null,
       "repair_attempt": 0,
@@ -262,8 +262,8 @@
     },
     "youtube_account_manager": {
       "status": "failed",
-      "updated_at": "2026-12-20T07:07:43+00:00",
-      "log_path": "reports/agent_runs/task_202612201/20261220T070743998426Z_youtube_account_manager_failed.md",
+      "updated_at": "2026-12-20T08:05:15+00:00",
+      "log_path": "reports/agent_runs/task_202612201/20261220T080515497995Z_youtube_account_manager_failed.md",
       "provider": null,
       "model": null,
       "repair_attempt": 1,
@@ -619,7 +619,7 @@
         "writing-skills",
         "aion-gemini-bridge"
       ],
-      "selected_at": "2026-12-20T07:02:32.052305Z"
+      "selected_at": "2026-12-20T08:04:53.462324Z"
     },
     "youtube_copyright_guardian": {
       "selected": [
@@ -758,8 +758,8 @@
     ],
     "generated_at": "2026-12-20T06:05:54+00:00"
   },
-  "processed_at": "2026-12-20T07:10:27.239540Z",
-  "report": "reports/task_202612201_20261220T071027Z.md",
+  "processed_at": "2026-12-20T08:05:15.534936Z",
+  "report": "reports/task_202612201_20261220T080515Z.md",
   "last_production_attempt": "2026-12-20T06:06:13.218355+00:00",
   "production_receipt": "production/roblox_story_game/episodes/2026-12-20-episode-1/deliveries/20261220T060601Z/episode_receipt.json",
   "last_error": "Agent handoff cycle incomplete; waiting for: brain_memory, animation_director, scriptwriter, character_designer, storyboard_artist, prompt_maker, scene_producer, voice_music_producer, producer, video_editor, children_animation, educational_researcher, story_editor, child_safety_reviewer, seo_specialist, thumbnail_designer, youtube_account_manager, youtube_publisher, youtube_copyright_guardian, gemini_monitor, aion_developer_repair, task_supervisor, task_completion_auditor, pixel_art_director, pixel_character_artist, pixel_background_artist, sprite_animator, pixel_scene_compositor"
