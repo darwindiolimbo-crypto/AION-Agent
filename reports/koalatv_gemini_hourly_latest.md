@@ -1,14 +1,14 @@
 # KoalaTV Gemini Hourly Supervisor
 
-- Checked: 2026-12-20T01:23:57.025679+00:00
+- Checked: 2026-12-20T07:01:59.762704+00:00
 - AI supervisor: Gemini/gemini-3.1-flash-lite
 - Overall status: blocked
-- Summary: The Roblox story-game production is currently at a standstill; while Task #4 (weekly music) remains in the codebase as a legacy P0/Backlog item, the owner explicitly directed a pivot to daily Roblox episodes. Production for Roblox Episode 2 (Task 202612112/202612192) has materialized, but no actual render output or YouTube upload receipt has been recorded for the current daily cadence. The music lyric-video production (Task #4) is stalled due to an unresolved source-acquisition limitation and lack of valid media.
+- Summary: Production for Task #4 is currently blocked by source-availability and asset-acquisition limitations in the music production pipeline, compounded by YouTube upload limits encountered during previous attempts.
 
 ## Findings
-- [critical] production_pipeline: Roblox story-game production is 'planned' with no materialized video assets for active daily slots. Music lyric-video assets for Task #4 are missing audio files for 10 of 20 entries and contain zero valid render outputs. — Action: Execute the 2D pixel-art worker pipeline as specified in the Task #42 definition; prioritize rendering assets for the current Roblox episode slot before addressing legacy music assets.
-- [high] media_integrity: 10 historical YouTube uploads for Task #4 are invalidated for media quality (1:01 duration vs full track); 10 subsequent attempts were rejected by YouTube due to upload limits. — Action: Do not attempt further music uploads until full-length assets are rendered and verified; prioritize compliance with YouTube upload limits.
-- [medium] infrastructure: The KoalaTV Hourly Gemini Supervisor workflow is currently 'in_progress' (Run 50564626455). — Action: Monitor existing workflow completion; do not trigger manual retries while the supervisor is active.
+- [critical] Asset Acquisition: Deterministic manifest check indicates 0 background files, 17 missing lyrics/SRT sets, and 10 missing audio files for the 20-entry chart slate. — Action: Execute audio/lyric/artwork intake for remaining entries following the KoalaTV free-first discovery policy.
+- [high] YouTube Publishing: 10 historical entries in the ledger have `invalidated_bad_media_quality` status; 10 subsequent attempts were rejected with `uploadLimitExceeded` (HTTP 400). — Action: Verify YouTube account quota status; proceed with new uploads only after technical QA passes.
+- [medium] Workflow Orchestration: Active owner scope is restricted to Task #4, yet the current production state has 0 valid releases. — Action: Complete assets for the first sequential entry and obtain four independent hash-bound reviews before publishing.
 
 ## Automatic recovery attempts
 - No safe transient retry was justified.
@@ -77,12 +77,12 @@
 - entry 16 srt_file missing
 
 ## Blockers
-- Missing render output/media assets for Roblox story-game episodes.
-- Unresolved source-acquisition limitation for Task #4 music files.
-- YouTube platform upload limits (400 uploadLimitExceeded).
+- Missing audio, lyrics, and artwork assets for the majority of the 20-entry chart manifest.
+- YouTube `uploadLimitExceeded` error persists from prior attempts.
+- No hash-bound independent reviews for the current production slate.
 
 ## Next actions
-- Verify materialize task state for current Asia/Manila calendar day.
-- Run pixel-art worker pipeline for Roblox story-game assets.
-- Perform technical QA on pixel-art components before FFmpeg assembly.
-- Verify YouTube API connectivity once valid media assets are finalized.
+- Prioritize sequential asset intake for entry 1 (Wham! - Last Christmas) starting with background artwork generation.
+- Verify audio file integrity and codec for the remaining 10 missing audio sources.
+- Re-run technical QA on the FFmpeg rendering pipeline to ensure output quality meets YouTube standards.
+- Conduct independent hash-bound review for entry 1 once assets are complete.
