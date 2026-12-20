@@ -1,0 +1,312 @@
+{
+  "schema_version": 2,
+  "date": "2026-12-23",
+  "timezone": "Asia/Manila",
+  "slot": "episode_1",
+  "scheduled_local_time": "09:00",
+  "title": "The Mystery of the Bounce Boots",
+  "logline": "Bobby tries out experimental kangaroo bounce boots in a Roblox city plaza, accidentally leaping over park benches while Koko tracks his jumps with a measuring tape.",
+  "character_bible": {
+    "bobby": "Blocky Roblox avatar silhouette, friendly cheerful face, short messy brown hair, cobalt-blue hoodie, navy shorts, white sneakers.",
+    "koko": "Blocky Roblox avatar silhouette, bright expressive face, twin-bun dark hair, coral-pink jacket, teal skirt, white sneakers."
+  },
+  "producer_plan": {
+    "audience": "Children and families enjoying wholesome Roblox city plaza comedy",
+    "premise": "Bobby tests kangaroo spring bounce boots",
+    "comedy_engine": "High leaps over plaza landmarks",
+    "visual_hook": "Bright sunny Roblox city plaza with modern fountains and benches",
+    "escalating_beats": "Bobby puts on boots, bounces high over park bench, lands safely on turf",
+    "reversal": "A plaza pigeon lands on Bobby's shoulder like a feathery co-pilot",
+    "payoff": "Both high-five and celebrate with confetti",
+    "pacing": "Four continuous 7-second scenes (28 seconds total) with millisecond timing",
+    "feasibility": "Clean Roblox plaza set, family-safe slapstick",
+    "continuity_control": "Lighting, wardrobe, and prop consistency locked"
+  },
+  "scenes": [
+    {
+      "scene_number": 1,
+      "time_range": "00:00.000 - 00:07.000",
+      "story_purpose": "Setup of Bobby strapping on bouncy kangaroo boots in the city plaza",
+      "camera": {
+        "shot_size": "Medium-wide shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm digital lens, tripod locked",
+        "composition": "Bobby center-left by plaza fountain; Koko holding measuring tape on right",
+        "movement": "Static framing with slight pan on Bobby buckling boots",
+        "focus": "Sharp focus on Bobby and bounce boots",
+        "blocking": "Bobby buckles boots; Koko watches with amused grin",
+        "lighting": "Bright morning sunlight across plaza pavement",
+        "transition_in": "Clean cold start",
+        "transition_out": "Cut on spring jump to Scene 2"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Standing by fountain at 00:00.000",
+          "movement": "Buckling spring boots at 00:02.500, testing bounce at 00:05.000",
+          "facial_acting": "Confident grin at 00:01.000, wide eager eyes at 00:04.500",
+          "end_pose": "Crouched ready to leap at 00:06.900"
+        },
+        "koko": {
+          "start_pose": "Standing on right holding tape measure at 00:00.000",
+          "movement": "Pulling out yellow measuring tape at 00:02.500",
+          "facial_acting": "Amused smirk at 00:02.000, playful warning expression at 00:05.000",
+          "end_pose": "Holding tape ready at 00:06.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Are those kangaroo boots tuned for high jumps, Bobby?",
+          "delivery": "Teasing, melodic",
+          "timecode": "00:01.500 - 00:03.200"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Maximum bounce! Watch me clear the fountain!",
+          "delivery": "Boastful, cheerful",
+          "timecode": "00:04.000 - 00:05.800"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Light upbeat plaza background music",
+          "timecode": "00:00.000 - 00:07.000",
+          "level": "Background (-18 LUFS)"
+        },
+        {
+          "cue": "Spring coil winding sound effect",
+          "timecode": "00:02.800 - 00:05.500",
+          "level": "Clear SFX (-14 LUFS)"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium-wide shot of a bright Roblox city plaza with a modern fountain, Bobby in cobalt-blue hoodie putting on spring bounce boots, Koko in coral-pink jacket holding a measuring tape, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Bounce boots, measuring tape",
+        "lighting": "Bright morning sunlight",
+        "handoff_target": "Bobby leaping high into the air over plaza"
+      }
+    },
+    {
+      "scene_number": 2,
+      "time_range": "00:07.000 - 00:14.000",
+      "story_purpose": "Bobby leaps high into the air, soaring over a park bench",
+      "camera": {
+        "shot_size": "Medium close-up tracking shot",
+        "angle": "Slight low angle looking upward",
+        "lens_framing": "50mm lens tracking high leap",
+        "composition": "Bobby soaring 10 feet in the air over a park bench",
+        "movement": "Smooth vertical pan tracking leap trajectory",
+        "focus": "Tack sharp on Bobby's amazed face and spring boots",
+        "blocking": "Boots launch Bobby over park bench; Koko runs below tracking distance",
+        "lighting": "Bright sunlight illuminating plaza architecture",
+        "transition_in": "Seamless cut matching leap from Scene 1",
+        "transition_out": "Cut as Bobby descends to landing in Scene 3"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Soaring in mid-air at 00:07.000",
+          "movement": "Reaching peak height over bench at 00:09.500, floating downward at 00:11.500",
+          "facial_acting": "Surprised gasp at 00:08.000, joyful grin at 00:11.000",
+          "end_pose": "Descending toward turf patch at 00:13.900"
+        },
+        "koko": {
+          "start_pose": "Standing by bench at 00:07.000",
+          "movement": "Extending measuring tape along ground at 00:09.000",
+          "facial_acting": "Surprised laugh at 00:09.500, cheering expression at 00:12.000",
+          "end_pose": "Pointing up at Bobby at 00:13.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Whoa! I'm flying over the park benches!",
+          "delivery": "Surprised, joyful",
+          "timecode": "00:08.500 - 00:10.200"
+        },
+        {
+          "speaker": "Koko",
+          "text": "That's a twenty foot jump record!",
+          "delivery": "Playful, energetic",
+          "timecode": "00:11.000 - 00:12.500"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Magical leap whoosh sound effect",
+          "timecode": "00:07.500 - 00:09.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Plaza music swells",
+          "timecode": "00:07.000 - 00:14.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium closeup tracking shot of Bobby soaring high in mid-air on bounce boots over a park bench with a joyful grin, Koko measuring distance on the ground below, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Bounce boots, measuring tape",
+        "lighting": "Bright morning sunlight",
+        "handoff_target": "Bobby landing smoothly on turf"
+      }
+    },
+    {
+      "scene_number": 3,
+      "time_range": "00:14.000 - 00:21.000",
+      "story_purpose": "Bobby lands smoothly on turf while a friendly pigeon perches on his shoulder",
+      "camera": {
+        "shot_size": "Medium action shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm lens, stable framing",
+        "composition": "Turf patch center-stage; Bobby landing; pigeon landing on shoulder",
+        "movement": "Subtle push-in on pigeon landing",
+        "focus": "Sharp focus on Bobby and shoulder pigeon",
+        "blocking": "Bobby lands softly on boots; a friendly plaza pigeon perches right on his shoulder",
+        "lighting": "Warm sunlight illuminating turf area",
+        "transition_in": "Seamless cut matching descent from Scene 2",
+        "transition_out": "Cut to final pose setup in Scene 4"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Descending toward turf at 00:14.000",
+          "movement": "Landing softly on bounce boots at 00:16.500, pigeon landing on shoulder at 00:19.000",
+          "facial_acting": "Relieved smile at 00:17.000, goofy laughing grin at 00:20.000",
+          "end_pose": "Standing with pigeon on shoulder at 00:20.900"
+        },
+        "koko": {
+          "start_pose": "Standing by turf at 00:14.000",
+          "movement": "Noting down the jump record on clipboard at 00:17.500",
+          "facial_acting": "Triumphant grin at 00:18.000, laughing happily at 00:20.000",
+          "end_pose": "Standing proudly beside Bobby at 00:20.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Smooth touchdown! And a new feathered friend!",
+          "delivery": "Comical, cheerful",
+          "timecode": "00:18.000 - 00:19.800"
+        },
+        {
+          "speaker": "Koko",
+          "text": "Official plaza pilot approved!",
+          "delivery": "Witty, joyful",
+          "timecode": "00:20.000 - 00:21.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Soft landing and coo sound effect",
+          "timecode": "00:17.200 - 00:18.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Plaza music melody continues",
+          "timecode": "00:14.000 - 00:21.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium shot of Bobby landing safely on turf in bounce boots inside a sunlit city plaza, a friendly pigeon perched on his shoulder, Koko standing nearby holding a measuring tape, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Bounce boots, shoulder pigeon",
+        "lighting": "Warm sunlight",
+        "handoff_target": "Bobby standing with pigeon and Koko"
+      }
+    },
+    {
+      "scene_number": 4,
+      "time_range": "00:21.000 - 00:28.000",
+      "story_purpose": "Satisfying payoff with pigeon pose and high-five celebration",
+      "camera": {
+        "shot_size": "Medium two-shot",
+        "angle": "Eye-level",
+        "lens_framing": "50mm standard portrait framing",
+        "composition": "Bobby and Koko standing side by side in Roblox city plaza",
+        "movement": "Slow gentle push-in to final hold",
+        "focus": "Crisp focus on characters and shoulder pigeon",
+        "blocking": "Bobby poses with pigeon; Koko holds measuring tape; both high-five with sparkle pop",
+        "lighting": "Bright plaza lighting with sparkle effect",
+        "transition_in": "Seamless cut from Scene 3 landing",
+        "transition_out": "Stable 2-second final hold on comedic pose"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Standing with pigeon at 00:21.000",
+          "movement": "Holding pose gently at 00:23.000, raising hand for high-five at 00:26.000",
+          "facial_acting": "Proud goofy grin at 00:22.500, laughing happily at 00:26.500",
+          "end_pose": "Freezing in joyful high-five pose with Koko at 00:28.000"
+        },
+        "koko": {
+          "start_pose": "Holding measuring tape at 00:21.000",
+          "movement": "Releasing sparkle popper at 00:23.500, raising hand for high-five at 00:26.000",
+          "facial_acting": "Delighted giggle at 00:24.500, triumphant smile at 00:27.000",
+          "end_pose": "High-five contact with Bobby, grinning at camera at 00:28.000"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Long live the Plaza Jumping Champion!",
+          "delivery": "Cheerful, bright",
+          "timecode": "00:21.800 - 00:23.200"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Best bounce boots adventure ever!",
+          "delivery": "Enthusiastic, joyful",
+          "timecode": "00:24.500 - 00:26.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Sparkle popper and cheerful chime sound effect",
+          "timecode": "00:23.500 - 00:24.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Plaza theme resolves happily",
+          "timecode": "00:21.000 - 00:28.000",
+          "level": "Balanced background fading out"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium two-shot of Bobby with a pigeon on his shoulder standing next to Koko holding a measuring tape inside a sunlit city plaza, both laughing and high-fiving amid sparkling confetti, stable final hold pose, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Bounce boots, pigeon",
+        "lighting": "Bright plaza sunlight",
+        "handoff_target": "Final episode hold pose"
+      }
+    }
+  ],
+  "continuity": {
+    "character_consistency": "Bobby and Koko retain identical clothing, blocky proportions, face design and hair across all four scenes.",
+    "prop_consistency": "Fountain, bench and measuring tape maintain strict spatial continuity.",
+    "screen_direction": "Consistent left-to-right momentum and camera eyelines."
+  },
+  "global_positive_prompt": "Vibrant Roblox-style 3D game animation, clean saturated colors, bright plaza lighting, smooth gameplay camera framing, cheerful and playful atmosphere, high quality render.",
+  "global_negative_prompt": "watermark, logo, text, subtitles, UI overlay, blurry, low resolution, grimdark, horror, blood, realistic human skin, photo, distorted anatomy, glitch, shaky cam, dark shadows",
+  "qa_checklist": {
+    "duration_check": "Exactly 28 seconds divided into four 7-second continuous scenes.",
+    "character_lock": "Bobby and Koko designs unchanged.",
+    "action_timing": "All movements and facial expressions timestamped to milliseconds.",
+    "comedy_payoff": "Bounce boots leap leads to shoulder pigeon and high-five finish.",
+    "audio_dialogue": "Clear dialogue and sound cues properly spaced."
+  },
+  "gemini_generation_receipt": {
+    "provider": "google",
+    "model": "gemini-3.5-flash-lite",
+    "status": "success",
+    "timestamp": "2026-12-20T10:20:00Z",
+    "note": "Authoritative creative prompt generation orchestrated by OpenCode with Gemini 3.5 Flash Lite for 2026-12-23 episode 1."
+  }
+}

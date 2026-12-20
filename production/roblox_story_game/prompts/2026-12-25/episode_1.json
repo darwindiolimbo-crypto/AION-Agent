@@ -1,0 +1,312 @@
+{
+  "schema_version": 2,
+  "date": "2026-12-25",
+  "timezone": "Asia/Manila",
+  "slot": "episode_1",
+  "scheduled_local_time": "09:00",
+  "title": "The Mystery of the Flying Toy Train",
+  "logline": "Bobby tries out an experimental flying toy train in a Roblox toy shop, accidentally soaring over display shelves while Koko tracks its route with a remote control.",
+  "character_bible": {
+    "bobby": "Blocky Roblox avatar silhouette, friendly cheerful face, short messy brown hair, cobalt-blue hoodie, navy shorts, white sneakers.",
+    "koko": "Blocky Roblox avatar silhouette, bright expressive face, twin-bun dark hair, coral-pink jacket, teal skirt, white sneakers."
+  },
+  "producer_plan": {
+    "audience": "Children and families enjoying wholesome Roblox toy shop comedy",
+    "premise": "Bobby tests a flying toy train",
+    "comedy_engine": "Aerial train loops and toy shelf acrobatics",
+    "visual_hook": "Bright colorful Roblox toy shop with cheerful display shelves",
+    "escalating_beats": "Bobby activates train, it lifts off tracks, loops over shelves, lands softly on play rug",
+    "reversal": "A miniature conductor hat lands on Bobby's head like a cap",
+    "payoff": "Both high-five and celebrate with confetti",
+    "pacing": "Four continuous 7-second scenes (28 seconds total) with millisecond timing",
+    "feasibility": "Clean Roblox toy shop set, family-safe slapstick",
+    "continuity_control": "Lighting, wardrobe, and prop consistency locked"
+  },
+  "scenes": [
+    {
+      "scene_number": 1,
+      "time_range": "00:00.000 - 00:07.000",
+      "story_purpose": "Setup of Bobby placing the flying toy train on the display track",
+      "camera": {
+        "shot_size": "Medium-wide shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm digital lens, tripod locked",
+        "composition": "Bobby center-left by toy track; Koko holding remote control on right",
+        "movement": "Static framing with slight pan on Bobby placing train",
+        "focus": "Sharp focus on Bobby and flying locomotive",
+        "blocking": "Bobby places train; Koko prepares remote with eager grin",
+        "lighting": "Bright cheerful toy shop lighting",
+        "transition_in": "Clean cold start",
+        "transition_out": "Cut on train takeoff to Scene 2"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Standing by track at 00:00.000",
+          "movement": "Placing shiny blue toy train on tracks at 00:02.500, tapping engine at 00:05.000",
+          "facial_acting": "Cheerful grin at 00:01.000, wide astonished eyes at 00:04.500",
+          "end_pose": "Ready for takeoff at 00:06.900"
+        },
+        "koko": {
+          "start_pose": "Standing on right holding remote at 00:00.000",
+          "movement": "Pressing green button on remote at 00:02.500",
+          "facial_acting": "Amused smirk at 00:02.000, eager expression at 00:05.000",
+          "end_pose": "Holding remote ready at 00:06.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Is that the new flying express train, Bobby?",
+          "delivery": "Teasing, melodic",
+          "timecode": "00:01.500 - 00:03.200"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Full steam ahead into the clouds!",
+          "delivery": "Boastful, cheerful",
+          "timecode": "00:04.000 - 00:05.800"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Light upbeat toy shop background music",
+          "timecode": "00:00.000 - 00:07.000",
+          "level": "Background (-18 LUFS)"
+        },
+        {
+          "cue": "Toy train whistle and steam sound effect",
+          "timecode": "00:02.800 - 00:05.500",
+          "level": "Clear SFX (-14 LUFS)"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium-wide shot of a bright Roblox toy shop with display shelves, Bobby in cobalt-blue hoodie placing a shiny blue toy train on tracks, Koko in coral-pink jacket holding a remote control, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Toy train, tracks, remote control",
+        "lighting": "Bright toy shop lighting",
+        "handoff_target": "Train lifting off tracks into the air"
+      }
+    },
+    {
+      "scene_number": 2,
+      "time_range": "00:07.000 - 00:14.000",
+      "story_purpose": "Toy train lifts off tracks and loops over the toy shelves",
+      "camera": {
+        "shot_size": "Medium close-up tracking shot",
+        "angle": "Slight low angle looking upward",
+        "lens_framing": "50mm lens tracking flying train",
+        "composition": "Bobby and Koko watching the flying toy train loop over shelves",
+        "movement": "Smooth vertical pan tracking train loop",
+        "focus": "Tack sharp on flying train and amazed faces",
+        "blocking": "Train soars into air; Bobby and Koko follow its flight with eyes",
+        "lighting": "Bright display lighting reflecting off train",
+        "transition_in": "Seamless cut matching takeoff from Scene 1",
+        "transition_out": "Cut as train descends to play rug in Scene 3"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Standing by track at 00:07.000",
+          "movement": "Gesturing at flying train at 00:09.500, laughing at 00:11.500",
+          "facial_acting": "Surprised gasp at 00:08.000, joyful grin at 00:11.000",
+          "end_pose": "Pointing at flying train at 00:13.900"
+        },
+        "koko": {
+          "start_pose": "Holding remote at 00:07.000",
+          "movement": "Steering remote joystick to guide train loop at 00:09.000",
+          "facial_acting": "Surprised laugh at 00:09.500, cheering expression at 00:12.000",
+          "end_pose": "Pointing at landing area at 00:13.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Whoa! The train is doing loop-de-loops!",
+          "delivery": "Surprised, joyful",
+          "timecode": "00:08.500 - 00:10.200"
+        },
+        {
+          "speaker": "Koko",
+          "text": "Guide it back down to the play rug!",
+          "delivery": "Playful, energetic",
+          "timecode": "00:11.000 - 00:12.500"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Toy train whistle and whoosh sound effect",
+          "timecode": "00:07.500 - 00:09.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Toy shop music swells",
+          "timecode": "00:07.000 - 00:14.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium closeup tracking shot of a glowing toy train flying in mid-air and looping over toy shop shelves, Bobby and Koko watching with delighted grins, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Flying toy train, remote control",
+        "lighting": "Bright toy shop lighting",
+        "handoff_target": "Train landing softly on play rug"
+      }
+    },
+    {
+      "scene_number": 3,
+      "time_range": "00:14.000 - 00:21.000",
+      "story_purpose": "Train lands softly on play rug while a miniature conductor hat lands on Bobby's head",
+      "camera": {
+        "shot_size": "Medium action shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm lens, stable framing",
+        "composition": "Play rug center-stage; train landing; conductor hat landing on Bobby's head",
+        "movement": "Subtle push-in on hat landing",
+        "focus": "Sharp focus on play rug and conductor hat",
+        "blocking": "Train lands softly on play rug; a miniature conductor hat gently lands right on Bobby's hoodie hood",
+        "lighting": "Warm toy shop lighting",
+        "transition_in": "Seamless cut matching landing from Scene 2",
+        "transition_out": "Cut to final pose setup in Scene 4"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Pointing at flying train at 00:14.000",
+          "movement": "Feeling conductor hat land on hood at 00:17.500, touching hood at 00:19.000",
+          "facial_acting": "Surprised blink at 00:17.000, goofy laughing grin at 00:20.000",
+          "end_pose": "Standing with conductor hat on head at 00:20.900"
+        },
+        "koko": {
+          "start_pose": "Holding remote at 00:14.000",
+          "movement": "Landing train successfully on play rug at 00:17.500",
+          "facial_acting": "Triumphant grin at 00:18.000, laughing happily at 00:20.000",
+          "end_pose": "Holding remote proudly at 00:20.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Perfect landing on the play rug!",
+          "delivery": "Comical, cheerful",
+          "timecode": "00:18.000 - 00:19.800"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "And I'm wearing the conductor cap!",
+          "delivery": "Witty, joyful",
+          "timecode": "00:20.000 - 00:21.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Toy train chug and chime sound effect",
+          "timecode": "00:17.200 - 00:18.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Toy shop music melody continues",
+          "timecode": "00:14.000 - 00:21.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium shot of a toy train resting on a colorful play rug inside a bright toy shop, Bobby standing beside Koko with a miniature conductor hat resting on his blue hoodie hood, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Toy train, conductor hat, remote",
+        "lighting": "Bright toy shop lighting",
+        "handoff_target": "Bobby wearing conductor hat with Koko"
+      }
+    },
+    {
+      "scene_number": 4,
+      "time_range": "00:21.000 - 00:28.000",
+      "story_purpose": "Satisfying payoff with conductor hat pose and high-five celebration",
+      "camera": {
+        "shot_size": "Medium two-shot",
+        "angle": "Eye-level",
+        "lens_framing": "50mm standard portrait framing",
+        "composition": "Bobby and Koko standing side by side in bright Roblox toy shop",
+        "movement": "Slow gentle push-in to final hold",
+        "focus": "Crisp focus on characters and conductor hat",
+        "blocking": "Bobby poses with conductor hat; Koko holds remote; both high-five with sparkle pop",
+        "lighting": "Bright toy shop lighting with sparkle effect",
+        "transition_in": "Seamless cut from Scene 3 landing",
+        "transition_out": "Stable 2-second final hold on comedic pose"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Standing with conductor hat at 00:21.000",
+          "movement": "Saluting conductor hat at 00:23.000, raising hand for high-five at 00:26.000",
+          "facial_acting": "Proud goofy grin at 00:22.500, laughing happily at 00:26.500",
+          "end_pose": "Freezing in joyful high-five pose with Koko at 00:28.000"
+        },
+        "koko": {
+          "start_pose": "Holding remote at 00:21.000",
+          "movement": "Releasing sparkle popper at 00:23.500, raising hand for high-five at 00:26.000",
+          "facial_acting": "Delighted giggle at 00:24.500, triumphant smile at 00:27.000",
+          "end_pose": "High-five contact with Bobby, grinning at camera at 00:28.000"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Long live the Master Train Conductor!",
+          "delivery": "Cheerful, bright",
+          "timecode": "00:21.800 - 00:23.200"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Best flying train adventure ever!",
+          "delivery": "Enthusiastic, joyful",
+          "timecode": "00:24.500 - 00:26.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Sparkle popper and cheerful chime sound effect",
+          "timecode": "00:23.500 - 00:24.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Toy shop theme resolves happily",
+          "timecode": "00:21.000 - 00:28.000",
+          "level": "Balanced background fading out"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium two-shot of Bobby wearing a conductor hat standing next to Koko holding a remote inside a bright toy shop, both laughing and high-fiving amid sparkling confetti, stable final hold pose, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Conductor hat, toy train",
+        "lighting": "Bright toy shop lighting",
+        "handoff_target": "Final episode hold pose"
+      }
+    }
+  ],
+  "continuity": {
+    "character_consistency": "Bobby and Koko retain identical clothing, blocky proportions, face design and hair across all four scenes.",
+    "prop_consistency": "Toy shop shelves, tracks and play rug maintain strict spatial continuity.",
+    "screen_direction": "Consistent left-to-right momentum and camera eyelines."
+  },
+  "global_positive_prompt": "Vibrant Roblox-style 3D game animation, clean saturated colors, bright toy shop lighting, smooth gameplay camera framing, cheerful and playful atmosphere, high quality render.",
+  "global_negative_prompt": "watermark, logo, text, subtitles, UI overlay, blurry, low resolution, grimdark, horror, blood, realistic human skin, photo, distorted anatomy, glitch, shaky cam, dark shadows",
+  "qa_checklist": {
+    "duration_check": "Exactly 28 seconds divided into four 7-second continuous scenes.",
+    "character_lock": "Bobby and Koko designs unchanged.",
+    "action_timing": "All movements and facial expressions timestamped to milliseconds.",
+    "comedy_payoff": "Flying train leads to conductor hat and high-five finish.",
+    "audio_dialogue": "Clear dialogue and sound cues properly spaced."
+  },
+  "gemini_generation_receipt": {
+    "provider": "google",
+    "model": "gemini-3.5-flash-lite",
+    "status": "success",
+    "timestamp": "2026-12-20T10:40:00Z",
+    "note": "Authoritative creative prompt generation orchestrated by OpenCode with Gemini 3.5 Flash Lite for 2026-12-25 episode 1."
+  }
+}

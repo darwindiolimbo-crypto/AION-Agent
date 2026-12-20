@@ -1,0 +1,312 @@
+{
+  "schema_version": 2,
+  "date": "2026-12-26",
+  "timezone": "Asia/Manila",
+  "slot": "episode_2",
+  "scheduled_local_time": "18:00",
+  "title": "The Mystery of the Floating Popcorn",
+  "logline": "Bobby tries out a glowing popcorn machine in a Roblox cinema, accidentally making popcorn kernels float like fluffy clouds while Koko catches them in a giant bucket.",
+  "character_bible": {
+    "bobby": "Blocky Roblox avatar silhouette, friendly cheerful face, short messy brown hair, cobalt-blue hoodie, navy shorts, white sneakers.",
+    "koko": "Blocky Roblox avatar silhouette, bright expressive face, twin-bun dark hair, coral-pink jacket, teal skirt, white sneakers."
+  },
+  "producer_plan": {
+    "audience": "Children and families enjoying wholesome Roblox cinema comedy",
+    "premise": "Bobby tests a magical popcorn machine",
+    "comedy_engine": "Floating fluffy popcorn kernels and bucket catching",
+    "visual_hook": "Cozy Roblox cinema lobby at evening with neon movie posters",
+    "escalating_beats": "Bobby pops corn, kernels float up, Koko catches them in giant bucket, both celebrate",
+    "reversal": "A giant butter cup lands on Bobby's hood like a chef hat",
+    "payoff": "Both high-five and celebrate with confetti",
+    "pacing": "Four continuous 7-second scenes (28 seconds total) with millisecond timing",
+    "feasibility": "Clean Roblox cinema set, family-safe slapstick",
+    "continuity_control": "Lighting, wardrobe, and prop consistency locked"
+  },
+  "scenes": [
+    {
+      "scene_number": 1,
+      "time_range": "00:00.000 - 00:07.000",
+      "story_purpose": "Setup of Bobby operating the glowing popcorn machine in the cinema lobby",
+      "camera": {
+        "shot_size": "Medium-wide shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm digital lens, tripod locked",
+        "composition": "Bobby center-left by popcorn machine; Koko holding giant bucket on right",
+        "movement": "Static framing with slight pan on Bobby pressing popcorn button",
+        "focus": "Sharp focus on Bobby and glowing popcorn popper",
+        "blocking": "Bobby presses pop button; Koko watches with eager grin",
+        "lighting": "Cozy evening cinema lobby lighting with neon glow",
+        "transition_in": "Clean cold start",
+        "transition_out": "Cut on popcorn pop to Scene 2"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Standing by popper at 00:00.000",
+          "movement": "Pressing glowing red button at 00:02.500, watching kernels pop at 00:05.000",
+          "facial_acting": "Cheerful grin at 00:01.000, wide astonished eyes at 00:04.500",
+          "end_pose": "Ready for popcorn float at 00:06.900"
+        },
+        "koko": {
+          "start_pose": "Standing on right holding giant bucket at 00:00.000",
+          "movement": "Polishing giant red-and-white popcorn bucket at 00:02.500",
+          "facial_acting": "Hungry smirk at 00:02.000, eager expression at 00:05.000",
+          "end_pose": "Holding bucket ready at 00:06.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Is that the magic movie theater popcorn, Bobby?",
+          "delivery": "Teasing, melodic",
+          "timecode": "00:01.500 - 00:03.200"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Extra buttery! Watch them float up!",
+          "delivery": "Boastful, cheerful",
+          "timecode": "00:04.000 - 00:05.800"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Light upbeat cinema lobby background music",
+          "timecode": "00:00.000 - 00:07.000",
+          "level": "Background (-18 LUFS)"
+        },
+        {
+          "cue": "Popcorn popping sound effect",
+          "timecode": "00:02.800 - 00:05.500",
+          "level": "Clear SFX (-14 LUFS)"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium-wide shot of a cozy Roblox cinema lobby with neon movie posters, Bobby in cobalt-blue hoodie operating a glowing popcorn machine, Koko in coral-pink jacket holding a giant popcorn bucket, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Popcorn machine, giant bucket",
+        "lighting": "Cozy evening neon lobby lighting",
+        "handoff_target": "Popcorn kernels floating upward into air"
+      }
+    },
+    {
+      "scene_number": 2,
+      "time_range": "00:07.000 - 00:14.000",
+      "story_purpose": "Popcorn kernels float into the air like fluffy clouds",
+      "camera": {
+        "shot_size": "Medium close-up tracking shot",
+        "angle": "Slight low angle looking upward",
+        "lens_framing": "50mm lens tracking floating popcorn",
+        "composition": "Bobby and Koko watching fluffy popcorn kernels float in mid-air",
+        "movement": "Smooth vertical pan tracking floating popcorn",
+        "focus": "Tack sharp on floating popcorn and amazed faces",
+        "blocking": "Popcorn lifts out of machine; Bobby and Koko track kernels with eyes",
+        "lighting": "Neon cinema glow reflecting off characters",
+        "transition_in": "Seamless cut matching popping action from Scene 1",
+        "transition_out": "Cut as Koko catches popcorn in bucket in Scene 3"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Standing by popper at 00:07.000",
+          "movement": "Gesturing at floating popcorn at 00:09.500, laughing at 00:11.500",
+          "facial_acting": "Surprised gasp at 00:08.000, joyful grin at 00:11.000",
+          "end_pose": "Pointing at floating popcorn at 00:13.900"
+        },
+        "koko": {
+          "start_pose": "Holding bucket ready at 00:07.000",
+          "movement": "Lifting giant bucket up to catch popcorn at 00:09.000",
+          "facial_acting": "Surprised laugh at 00:09.500, cheering expression at 00:12.000",
+          "end_pose": "Balancing bucket under floating popcorn at 00:13.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Whoa! The popcorn is turning into fluffy clouds!",
+          "delivery": "Surprised, joyful",
+          "timecode": "00:08.500 - 00:10.200"
+        },
+        {
+          "speaker": "Koko",
+          "text": "Catch them in the bucket quickly!",
+          "delivery": "Playful, energetic",
+          "timecode": "00:11.000 - 00:12.500"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Magical float whoosh sound effect",
+          "timecode": "00:07.500 - 00:09.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Cinema music swells",
+          "timecode": "00:07.000 - 00:14.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium closeup tracking shot of fluffy popcorn kernels floating in mid-air like clouds inside a cozy cinema lobby, Bobby and Koko watching with delighted grins, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Floating popcorn, giant bucket",
+        "lighting": "Cozy evening neon lighting",
+        "handoff_target": "Koko catching popcorn in giant bucket"
+      }
+    },
+    {
+      "scene_number": 3,
+      "time_range": "00:14.000 - 00:21.000",
+      "story_purpose": "Koko catches the popcorn while a giant butter cup lands on Bobby's hood",
+      "camera": {
+        "shot_size": "Medium action shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm lens, stable framing",
+        "composition": "Cinema counter center-stage; Koko catches popcorn in bucket; butter cup lands on Bobby's hood",
+        "movement": "Subtle push-in on comedic butter cup landing",
+        "focus": "Sharp focus on bucket and butter cup hat",
+        "blocking": "Koko catches popcorn in bucket; a giant butter cup gently lands right on Bobby's hoodie hood",
+        "lighting": "Warm evening cinema lighting",
+        "transition_in": "Seamless cut matching bucket action from Scene 2",
+        "transition_out": "Cut to final pose setup in Scene 4"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Pointing at floating popcorn at 00:14.000",
+          "movement": "Feeling butter cup land on hood at 00:17.500, touching hood at 00:19.000",
+          "facial_acting": "Surprised blink at 00:17.000, goofy laughing grin at 00:20.000",
+          "end_pose": "Standing with butter cup on head at 00:20.900"
+        },
+        "koko": {
+          "start_pose": "Balancing bucket at 00:14.000",
+          "movement": "Catching popcorn successfully in bucket at 00:17.500",
+          "facial_acting": "Triumphant grin at 00:18.000, laughing happily at 00:20.000",
+          "end_pose": "Holding popcorn bucket proudly at 00:20.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Popcorn bucket filled to the brim!",
+          "delivery": "Comical, cheerful",
+          "timecode": "00:18.000 - 00:19.800"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "And I'm wearing the butter cup hat!",
+          "delivery": "Witty, joyful",
+          "timecode": "00:20.000 - 00:21.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Soft pop and chime sound effect",
+          "timecode": "00:17.200 - 00:18.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Cinema music melody continues",
+          "timecode": "00:14.000 - 00:21.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium shot of Koko holding a giant popcorn bucket filled with fluffy popcorn inside a cozy cinema lobby, Bobby standing beside her with a giant golden butter cup resting on his blue hoodie hood, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Popcorn bucket, butter cup hat",
+        "lighting": "Cozy evening cinema lighting",
+        "handoff_target": "Bobby wearing butter cup hat with Koko"
+      }
+    },
+    {
+      "scene_number": 4,
+      "time_range": "00:21.000 - 00:28.000",
+      "story_purpose": "Satisfying payoff with butter cup hat pose and high-five celebration",
+      "camera": {
+        "shot_size": "Medium two-shot",
+        "angle": "Eye-level",
+        "lens_framing": "50mm standard portrait framing",
+        "composition": "Bobby and Koko standing side by side in cozy Roblox cinema lobby",
+        "movement": "Slow gentle push-in to final hold",
+        "focus": "Crisp focus on characters and butter cup hat",
+        "blocking": "Bobby poses with butter cup hat; Koko holds popcorn bucket; both high-five with sparkle pop",
+        "lighting": "Warm evening lighting with sparkle effect",
+        "transition_in": "Seamless cut from Scene 3 landing",
+        "transition_out": "Stable 2-second final hold on comedic pose"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Standing with butter cup hat at 00:21.000",
+          "movement": "Saluting butter cup hat at 00:23.000, raising hand for high-five at 00:26.000",
+          "facial_acting": "Proud goofy grin at 00:22.500, laughing happily at 00:26.500",
+          "end_pose": "Freezing in joyful high-five pose with Koko at 00:28.000"
+        },
+        "koko": {
+          "start_pose": "Holding popcorn bucket at 00:21.000",
+          "movement": "Releasing sparkle popper at 00:23.500, raising hand for high-five at 00:26.000",
+          "facial_acting": "Delighted giggle at 00:24.500, triumphant smile at 00:27.000",
+          "end_pose": "High-five contact with Bobby, grinning at camera at 00:28.000"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Long live the Movie Theater Popcorn King!",
+          "delivery": "Cheerful, bright",
+          "timecode": "00:21.800 - 00:23.200"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Best magical popcorn adventure ever!",
+          "delivery": "Enthusiastic, joyful",
+          "timecode": "00:24.500 - 00:26.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Sparkle popper and cheerful chime sound effect",
+          "timecode": "00:23.500 - 00:24.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Cinema theme resolves happily",
+          "timecode": "00:21.000 - 00:28.000",
+          "level": "Balanced background fading out"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium two-shot of Bobby wearing a butter cup hat standing next to Koko holding a giant popcorn bucket inside a cozy evening cinema lobby, both laughing and high-fiving amid sparkling confetti, stable final hold pose, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Butter cup hat, popcorn bucket",
+        "lighting": "Cozy evening lighting",
+        "handoff_target": "Final episode hold pose"
+      }
+    }
+  ],
+  "continuity": {
+    "character_consistency": "Bobby and Koko retain identical clothing, blocky proportions, face design and hair across all four scenes.",
+    "prop_consistency": "Popcorn machine, bucket and counter maintain strict spatial continuity.",
+    "screen_direction": "Consistent left-to-right momentum and camera eyelines."
+  },
+  "global_positive_prompt": "Vibrant Roblox-style 3D game animation, clean saturated colors, cozy evening lighting, smooth gameplay camera framing, cheerful and playful atmosphere, high quality render.",
+  "global_negative_prompt": "watermark, logo, text, subtitles, UI overlay, blurry, low resolution, grimdark, horror, blood, realistic human skin, photo, distorted anatomy, glitch, shaky cam, dark shadows",
+  "qa_checklist": {
+    "duration_check": "Exactly 28 seconds divided into four 7-second continuous scenes.",
+    "character_lock": "Bobby and Koko designs unchanged.",
+    "action_timing": "All movements and facial expressions timestamped to milliseconds.",
+    "comedy_payoff": "Floating popcorn leads to butter cup hat and high-five finish.",
+    "audio_dialogue": "Clear dialogue and sound cues properly spaced."
+  },
+  "gemini_generation_receipt": {
+    "provider": "google",
+    "model": "gemini-3.5-flash-lite",
+    "status": "success",
+    "timestamp": "2026-12-20T10:55:00Z",
+    "note": "Authoritative creative prompt generation orchestrated by OpenCode with Gemini 3.5 Flash Lite for 2026-12-26 episode 2."
+  }
+}

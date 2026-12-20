@@ -1,0 +1,312 @@
+{
+  "schema_version": 2,
+  "date": "2026-12-22",
+  "timezone": "Asia/Manila",
+  "slot": "episode_2",
+  "scheduled_local_time": "18:00",
+  "title": "The Mystery of the Floating Ice Cream",
+  "logline": "Bobby tries out a zero-gravity ice cream cone in a Roblox parlor, accidentally making scoops float around like planets while Koko catches them in a giant sundae bowl.",
+  "character_bible": {
+    "bobby": "Blocky Roblox avatar silhouette, friendly cheerful face, short messy brown hair, cobalt-blue hoodie, navy shorts, white sneakers.",
+    "koko": "Blocky Roblox avatar silhouette, bright expressive face, twin-bun dark hair, coral-pink jacket, teal skirt, white sneakers."
+  },
+  "producer_plan": {
+    "audience": "Children and families enjoying wholesome Roblox ice cream parlor comedy",
+    "premise": "Bobby tests zero-gravity ice cream scoops",
+    "comedy_engine": "Floating dessert planets and sundae stacking",
+    "visual_hook": "Bright pastel Roblox ice cream parlor with neon sundae signs",
+    "escalating_beats": "Bobby scoops ice cream, scoops lift into air, Koko catches them in sundae bowl, both celebrate",
+    "reversal": "A giant cherry lands on Bobby's head like a party topper",
+    "payoff": "Both high-five and celebrate with confetti",
+    "pacing": "Four continuous 7-second scenes (28 seconds total) with millisecond timing",
+    "feasibility": "Clean Roblox parlor set, family-safe slapstick",
+    "continuity_control": "Lighting, wardrobe, and prop consistency locked"
+  },
+  "scenes": [
+    {
+      "scene_number": 1,
+      "time_range": "00:00.000 - 00:07.000",
+      "story_purpose": "Setup of Bobby scooping zero-gravity ice cream at the parlor counter",
+      "camera": {
+        "shot_size": "Medium-wide shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm digital lens, tripod locked",
+        "composition": "Bobby center-left by parlor counter; Koko holding sundae bowl on right",
+        "movement": "Static framing with slight pan on Bobby scooping",
+        "focus": "Sharp focus on Bobby and ice cream tubs",
+        "blocking": "Bobby scoops ice cream; Koko watches with eager grin",
+        "lighting": "Bright pastel lighting with neon parlor glow",
+        "transition_in": "Clean cold start",
+        "transition_out": "Cut on scoop liftoff to Scene 2"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Standing by counter at 00:00.000",
+          "movement": "Scooping pink ice cream at 00:02.500, lifting scoop at 00:05.000",
+          "facial_acting": "Cheerful grin at 00:01.000, wide astonished eyes at 00:04.500",
+          "end_pose": "Holding cone ready at 00:06.900"
+        },
+        "koko": {
+          "start_pose": "Standing on right holding sundae bowl at 00:00.000",
+          "movement": "Polishing glass sundae bowl with napkin at 00:02.500",
+          "facial_acting": "Hungry smirk at 00:02.000, eager expression at 00:05.000",
+          "end_pose": "Holding bowl ready at 00:06.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Is that the zero-gravity strawberry flavor, Bobby?",
+          "delivery": "Teasing, melodic",
+          "timecode": "00:01.500 - 00:03.200"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Extra fluffy! Watch it float!",
+          "delivery": "Boastful, cheerful",
+          "timecode": "00:04.000 - 00:05.800"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Light upbeat parlor background music",
+          "timecode": "00:00.000 - 00:07.000",
+          "level": "Background (-18 LUFS)"
+        },
+        {
+          "cue": "Magical ice cream chime sound effect",
+          "timecode": "00:02.800 - 00:05.500",
+          "level": "Clear SFX (-14 LUFS)"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium-wide shot of a bright pastel Roblox ice cream parlor, Bobby in cobalt-blue hoodie scooping pink ice cream at a counter, Koko in coral-pink jacket holding a glass sundae bowl, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Ice cream scoop, sundae bowl",
+        "lighting": "Bright pastel parlor lighting",
+        "handoff_target": "Ice cream scoops floating upward into air"
+      }
+    },
+    {
+      "scene_number": 2,
+      "time_range": "00:07.000 - 00:14.000",
+      "story_purpose": "Ice cream scoops float into the air like colorful planets",
+      "camera": {
+        "shot_size": "Medium close-up tracking shot",
+        "angle": "Slight low angle looking upward",
+        "lens_framing": "50mm lens tracking floating scoops",
+        "composition": "Bobby and Koko watching pink and mint ice cream scoops orbit in mid-air",
+        "movement": "Smooth vertical pan tracking floating scoops",
+        "focus": "Tack sharp on floating ice cream scoops and amazed faces",
+        "blocking": "Scoops lift out of cone; Bobby and Koko track them with eyes",
+        "lighting": "Pastel parlor glow reflecting off characters",
+        "transition_in": "Seamless cut matching scoop lift from Scene 1",
+        "transition_out": "Cut as Koko catches scoop in sundae bowl in Scene 3"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Holding empty cone at 00:07.000",
+          "movement": "Gesturing at floating scoops at 00:09.500, laughing at 00:11.500",
+          "facial_acting": "Surprised gasp at 00:08.000, joyful grin at 00:11.000",
+          "end_pose": "Pointing at floating scoops at 00:13.900"
+        },
+        "koko": {
+          "start_pose": "Holding bowl ready at 00:07.000",
+          "movement": "Lifting glass bowl up to catch a scoop at 00:09.000",
+          "facial_acting": "Surprised laugh at 00:09.500, cheering expression at 00:12.000",
+          "end_pose": "Balancing bowl under floating scoop at 00:13.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Whoa! The ice cream became planets!",
+          "delivery": "Surprised, joyful",
+          "timecode": "00:08.500 - 00:10.200"
+        },
+        {
+          "speaker": "Koko",
+          "text": "Catch them in the sundae bowl!",
+          "delivery": "Playful, energetic",
+          "timecode": "00:11.000 - 00:12.500"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Magical float whoosh sound effect",
+          "timecode": "00:07.500 - 00:09.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Parlor music swells",
+          "timecode": "00:07.000 - 00:14.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium closeup tracking shot of colorful ice cream scoops floating in mid-air like planets inside a pastel parlor, Bobby and Koko watching with delighted grins, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Floating ice cream scoops, sundae bowl",
+        "lighting": "Bright pastel lighting",
+        "handoff_target": "Koko catching ice cream scoop in bowl"
+      }
+    },
+    {
+      "scene_number": 3,
+      "time_range": "00:14.000 - 00:21.000",
+      "story_purpose": "Koko catches the scoop while a giant cherry lands on Bobby's hood",
+      "camera": {
+        "shot_size": "Medium action shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm lens, stable framing",
+        "composition": "Parlor counter center-stage; Koko catches scoop in bowl; cherry lands on Bobby's hood",
+        "movement": "Subtle push-in on comedic cherry landing",
+        "focus": "Sharp focus on ice cream bowl and cherry hat",
+        "blocking": "Koko catches scoop in bowl; a shiny red cherry gently lands right on Bobby's hoodie hood",
+        "lighting": "Warm parlor lighting",
+        "transition_in": "Seamless cut matching bowl action from Scene 2",
+        "transition_out": "Cut to final pose setup in Scene 4"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Pointing at floating scoops at 00:14.000",
+          "movement": "Feeling cherry land on hood at 00:17.500, touching hood at 00:19.000",
+          "facial_acting": "Surprised blink at 00:17.000, goofy laughing grin at 00:20.000",
+          "end_pose": "Standing with cherry on hood at 00:20.900"
+        },
+        "koko": {
+          "start_pose": "Balancing bowl at 00:14.000",
+          "movement": "Catching floating scoop successfully in bowl at 00:17.500",
+          "facial_acting": "Triumphant grin at 00:18.000, laughing happily at 00:20.000",
+          "end_pose": "Holding sundae bowl proudly at 00:20.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Sundae bowl loaded successfully!",
+          "delivery": "Comical, cheerful",
+          "timecode": "00:18.000 - 00:19.800"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "And I'm wearing the cherry topper!",
+          "delivery": "Witty, joyful",
+          "timecode": "00:20.000 - 00:21.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Soft pop and chime sound effect",
+          "timecode": "00:17.200 - 00:18.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Parlor music melody continues",
+          "timecode": "00:14.000 - 00:21.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium shot of Koko holding a glass sundae bowl with strawberry ice cream inside a pastel parlor, Bobby standing beside her with a giant red cherry resting on his blue hoodie hood, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Sundae bowl, cherry hat",
+        "lighting": "Pastel parlor lighting",
+        "handoff_target": "Bobby wearing cherry hat with Koko"
+      }
+    },
+    {
+      "scene_number": 4,
+      "time_range": "00:21.000 - 00:28.000",
+      "story_purpose": "Satisfying payoff with cherry hat pose and high-five celebration",
+      "camera": {
+        "shot_size": "Medium two-shot",
+        "angle": "Eye-level",
+        "lens_framing": "50mm standard portrait framing",
+        "composition": "Bobby and Koko standing side by side in pastel Roblox parlor",
+        "movement": "Slow gentle push-in to final hold",
+        "focus": "Crisp focus on characters and cherry hat",
+        "blocking": "Bobby poses with cherry hat; Koko holds sundae bowl; both high-five with sparkle pop",
+        "lighting": "Pastel parlor lighting with sparkle effect",
+        "transition_in": "Seamless cut from Scene 3 landing",
+        "transition_out": "Stable 2-second final hold on comedic pose"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Standing with cherry hat at 00:21.000",
+          "movement": "Saluting cherry hat at 00:23.000, raising hand for high-five at 00:26.000",
+          "facial_acting": "Proud goofy grin at 00:22.500, laughing happily at 00:26.500",
+          "end_pose": "Freezing in joyful high-five pose with Koko at 00:28.000"
+        },
+        "koko": {
+          "start_pose": "Holding sundae bowl at 00:21.000",
+          "movement": "Releasing sparkle popper at 00:23.500, raising hand for high-five at 00:26.000",
+          "facial_acting": "Delighted giggle at 00:24.500, triumphant smile at 00:27.000",
+          "end_pose": "High-five contact with Bobby, grinning at camera at 00:28.000"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Long live the Sundae Master!",
+          "delivery": "Cheerful, bright",
+          "timecode": "00:21.800 - 00:23.200"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Best zero-gravity ice cream ever!",
+          "delivery": "Enthusiastic, joyful",
+          "timecode": "00:24.500 - 00:26.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Sparkle popper and cheerful chime sound effect",
+          "timecode": "00:23.500 - 00:24.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Parlor theme resolves happily",
+          "timecode": "00:21.000 - 00:28.000",
+          "level": "Balanced background fading out"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium two-shot of Bobby wearing a cherry hat standing next to Koko holding a sundae bowl inside a pastel ice cream parlor, both laughing and high-fiving amid sparkling confetti, stable final hold pose, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Cherry hat, sundae bowl",
+        "lighting": "Pastel parlor lighting",
+        "handoff_target": "Final episode hold pose"
+      }
+    }
+  ],
+  "continuity": {
+    "character_consistency": "Bobby and Koko retain identical clothing, blocky proportions, face design and hair across all four scenes.",
+    "prop_consistency": "Ice cream counter, bowl and cherry maintain strict spatial continuity.",
+    "screen_direction": "Consistent left-to-right momentum and camera eyelines."
+  },
+  "global_positive_prompt": "Vibrant Roblox-style 3D game animation, clean pastel colors, bright parlor lighting, smooth gameplay camera framing, cheerful and playful atmosphere, high quality render.",
+  "global_negative_prompt": "watermark, logo, text, subtitles, UI overlay, blurry, low resolution, grimdark, horror, blood, realistic human skin, photo, distorted anatomy, glitch, shaky cam, dark shadows",
+  "qa_checklist": {
+    "duration_check": "Exactly 28 seconds divided into four 7-second continuous scenes.",
+    "character_lock": "Bobby and Koko designs unchanged.",
+    "action_timing": "All movements and facial expressions timestamped to milliseconds.",
+    "comedy_payoff": "Floating ice cream leads to cherry hat and high-five finish.",
+    "audio_dialogue": "Clear dialogue and sound cues properly spaced."
+  },
+  "gemini_generation_receipt": {
+    "provider": "google",
+    "model": "gemini-3.5-flash-lite",
+    "status": "success",
+    "timestamp": "2026-12-20T10:15:00Z",
+    "note": "Authoritative creative prompt generation orchestrated by OpenCode with Gemini 3.5 Flash Lite for 2026-12-22 episode 2."
+  }
+}

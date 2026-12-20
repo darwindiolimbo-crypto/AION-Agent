@@ -1,0 +1,312 @@
+{
+  "schema_version": 2,
+  "date": "2026-12-24",
+  "timezone": "Asia/Manila",
+  "slot": "episode_2",
+  "scheduled_local_time": "18:00",
+  "title": "The Mystery of the Glowing Stocking",
+  "logline": "Bobby tries out a neon-glowing Christmas stocking in a Roblox holiday cabin, accidentally making holiday gifts float like bubbles while Koko catches them in a gift sack.",
+  "character_bible": {
+    "bobby": "Blocky Roblox avatar silhouette, friendly cheerful face, short messy brown hair, cobalt-blue hoodie, navy shorts, white sneakers.",
+    "koko": "Blocky Roblox avatar silhouette, bright expressive face, twin-bun dark hair, coral-pink jacket, teal skirt, white sneakers."
+  },
+  "producer_plan": {
+    "audience": "Children and families enjoying wholesome Roblox holiday cabin comedy",
+    "premise": "Bobby hangs a glowing neon Christmas stocking",
+    "comedy_engine": "Floating wrapped presents and sack juggling",
+    "visual_hook": "Cozy Roblox holiday cabin at evening with crackling fireplace glow",
+    "escalating_beats": "Bobby hangs stocking, presents float out, Koko catches them in sack, both celebrate",
+    "reversal": "A giant gift box lands on Bobby's hood like a festive hat",
+    "payoff": "Both high-five and celebrate with confetti",
+    "pacing": "Four continuous 7-second scenes (28 seconds total) with millisecond timing",
+    "feasibility": "Clean Roblox cabin set, family-safe slapstick",
+    "continuity_control": "Lighting, wardrobe, and prop consistency locked"
+  },
+  "scenes": [
+    {
+      "scene_number": 1,
+      "time_range": "00:00.000 - 00:07.000",
+      "story_purpose": "Setup of Bobby hanging the glowing neon Christmas stocking by the fireplace",
+      "camera": {
+        "shot_size": "Medium-wide shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm digital lens, tripod locked",
+        "composition": "Bobby center-left by brick fireplace; Koko holding gift sack on right",
+        "movement": "Static framing with slight pan on Bobby hanging stocking",
+        "focus": "Sharp focus on Bobby and neon glowing stocking",
+        "blocking": "Bobby hangs stocking; Koko watches with eager grin",
+        "lighting": "Warm evening fireplace glow and twinkling tree lights",
+        "transition_in": "Clean cold start",
+        "transition_out": "Cut on present liftoff to Scene 2"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Standing by fireplace at 00:00.000",
+          "movement": "Hanging glowing green stocking on mantel at 00:02.500, tapping it at 00:05.000",
+          "facial_acting": "Cheerful grin at 00:01.000, wide astonished eyes at 00:04.500",
+          "end_pose": "Ready for present float at 00:06.900"
+        },
+        "koko": {
+          "start_pose": "Standing on right holding gift sack at 00:00.000",
+          "movement": "Opening red velvet sack at 00:02.500",
+          "facial_acting": "Hungry smirk at 00:02.000, eager expression at 00:05.000",
+          "end_pose": "Holding sack ready at 00:06.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Is that the magic glowing holiday stocking, Bobby?",
+          "delivery": "Teasing, melodic",
+          "timecode": "00:01.500 - 00:03.200"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Extra festive! Watch the presents float!",
+          "delivery": "Boastful, cheerful",
+          "timecode": "00:04.000 - 00:05.800"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Light upbeat holiday cabin background music",
+          "timecode": "00:00.000 - 00:07.000",
+          "level": "Background (-18 LUFS)"
+        },
+        {
+          "cue": "Magical sparkle chime sound effect",
+          "timecode": "00:02.800 - 00:05.500",
+          "level": "Clear SFX (-14 LUFS)"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium-wide shot of a cozy Roblox holiday cabin at evening with a crackling fireplace, Bobby in cobalt-blue hoodie hanging a neon-glowing Christmas stocking, Koko in coral-pink jacket holding a velvet gift sack, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Stocking, fireplace, gift sack",
+        "lighting": "Warm fireplace glow",
+        "handoff_target": "Wrapped presents floating upward from stocking"
+      }
+    },
+    {
+      "scene_number": 2,
+      "time_range": "00:07.000 - 00:14.000",
+      "story_purpose": "Wrapped presents float upward from the stocking like colorful bubbles",
+      "camera": {
+        "shot_size": "Medium close-up tracking shot",
+        "angle": "Slight low angle looking upward",
+        "lens_framing": "50mm lens tracking floating presents",
+        "composition": "Bobby and Koko watching wrapped gift boxes float in mid-air",
+        "movement": "Smooth vertical pan tracking floating presents",
+        "focus": "Tack sharp on floating gift boxes and amazed faces",
+        "blocking": "Gifts lift out of stocking; Bobby and Koko track them with eyes",
+        "lighting": "Warm fireplace glow reflecting off characters",
+        "transition_in": "Seamless cut matching hanging action from Scene 1",
+        "transition_out": "Cut as Koko catches present in sack in Scene 3"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Standing by fireplace at 00:07.000",
+          "movement": "Gesturing at floating presents at 00:09.500, laughing at 00:11.500",
+          "facial_acting": "Surprised gasp at 00:08.000, joyful grin at 00:11.000",
+          "end_pose": "Pointing at floating presents at 00:13.900"
+        },
+        "koko": {
+          "start_pose": "Holding gift sack ready at 00:07.000",
+          "movement": "Lifting sack up to catch a present at 00:09.000",
+          "facial_acting": "Surprised laugh at 00:09.500, cheering expression at 00:12.000",
+          "end_pose": "Balancing sack under floating present at 00:13.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Whoa! The presents are floating on air!",
+          "delivery": "Surprised, joyful",
+          "timecode": "00:08.500 - 00:10.200"
+        },
+        {
+          "speaker": "Koko",
+          "text": "Catch them in the sack before they fly away!",
+          "delivery": "Playful, energetic",
+          "timecode": "00:11.000 - 00:12.500"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Magical float whoosh sound effect",
+          "timecode": "00:07.500 - 00:09.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Cabin music swells",
+          "timecode": "00:07.000 - 00:14.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium closeup tracking shot of colorful wrapped present boxes floating in mid-air like bubbles inside a cozy holiday cabin, Bobby and Koko watching with delighted grins, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Floating presents, gift sack",
+        "lighting": "Warm fireplace lighting",
+        "handoff_target": "Koko catching present box in sack"
+      }
+    },
+    {
+      "scene_number": 3,
+      "time_range": "00:14.000 - 00:21.000",
+      "story_purpose": "Koko catches the present while a giant gift box lands on Bobby's hood",
+      "camera": {
+        "shot_size": "Medium action shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm lens, stable framing",
+        "composition": "Fireplace mantel center-stage; Koko catches present in sack; gift box lands on Bobby's hood",
+        "movement": "Subtle push-in on comedic gift box landing",
+        "focus": "Sharp focus on gift sack and gift box hat",
+        "blocking": "Koko catches present in sack; a giant shiny gift box gently lands right on Bobby's hoodie hood",
+        "lighting": "Warm evening fireplace lighting",
+        "transition_in": "Seamless cut matching sack action from Scene 2",
+        "transition_out": "Cut to final pose setup in Scene 4"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Pointing at floating presents at 00:14.000",
+          "movement": "Feeling gift box land on hood at 00:17.500, touching hood at 00:19.000",
+          "facial_acting": "Surprised blink at 00:17.000, goofy laughing grin at 00:20.000",
+          "end_pose": "Standing with gift box on hood at 00:20.900"
+        },
+        "koko": {
+          "start_pose": "Balancing sack at 00:14.000",
+          "movement": "Catching present box successfully in sack at 00:17.500",
+          "facial_acting": "Triumphant grin at 00:18.000, laughing happily at 00:20.000",
+          "end_pose": "Holding gift sack proudly at 00:20.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Gift sack loaded successfully!",
+          "delivery": "Comical, cheerful",
+          "timecode": "00:18.000 - 00:19.800"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "And I'm wearing the giant present hat!",
+          "delivery": "Witty, joyful",
+          "timecode": "00:20.000 - 00:21.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Soft pop and chime sound effect",
+          "timecode": "00:17.200 - 00:18.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Cabin music melody continues",
+          "timecode": "00:14.000 - 00:21.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium shot of Koko holding a red velvet gift sack with a present inside a cozy holiday cabin, Bobby standing beside her with a giant wrapped gift box resting on his blue hoodie hood, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Gift sack, present hat",
+        "lighting": "Warm fireplace lighting",
+        "handoff_target": "Bobby wearing present hat with Koko"
+      }
+    },
+    {
+      "scene_number": 4,
+      "time_range": "00:21.000 - 00:28.000",
+      "story_purpose": "Satisfying payoff with present hat pose and high-five celebration",
+      "camera": {
+        "shot_size": "Medium two-shot",
+        "angle": "Eye-level",
+        "lens_framing": "50mm standard portrait framing",
+        "composition": "Bobby and Koko standing side by side in cozy Roblox holiday cabin",
+        "movement": "Slow gentle push-in to final hold",
+        "focus": "Crisp focus on characters and present hat",
+        "blocking": "Bobby poses with present hat; Koko holds gift sack; both high-five with sparkle pop",
+        "lighting": "Warm fireplace lighting with sparkle effect",
+        "transition_in": "Seamless cut from Scene 3 landing",
+        "transition_out": "Stable 2-second final hold on comedic pose"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Standing with present hat at 00:21.000",
+          "movement": "Saluting present hat at 00:23.000, raising hand for high-five at 00:26.000",
+          "facial_acting": "Proud goofy grin at 00:22.500, laughing happily at 00:26.500",
+          "end_pose": "Freezing in joyful high-five pose with Koko at 00:28.000"
+        },
+        "koko": {
+          "start_pose": "Holding gift sack at 00:21.000",
+          "movement": "Releasing sparkle popper at 00:23.500, raising hand for high-five at 00:26.000",
+          "facial_acting": "Delighted giggle at 00:24.500, triumphant smile at 00:27.000",
+          "end_pose": "High-five contact with Bobby, grinning at camera at 00:28.000"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Long live the Holiday Gift Master!",
+          "delivery": "Cheerful, bright",
+          "timecode": "00:21.800 - 00:23.200"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Best magical stocking adventure ever!",
+          "delivery": "Enthusiastic, joyful",
+          "timecode": "00:24.500 - 00:26.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Sparkle popper and cheerful chime sound effect",
+          "timecode": "00:23.500 - 00:24.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Cabin theme resolves happily",
+          "timecode": "00:21.000 - 00:28.000",
+          "level": "Balanced background fading out"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium two-shot of Bobby wearing a present box hat standing next to Koko holding a gift sack inside a cozy evening holiday cabin, both laughing and high-fiving amid sparkling confetti, stable final hold pose, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Present hat, gift sack",
+        "lighting": "Warm fireplace lighting",
+        "handoff_target": "Final episode hold pose"
+      }
+    }
+  ],
+  "continuity": {
+    "character_consistency": "Bobby and Koko retain identical clothing, blocky proportions, face design and hair across all four scenes.",
+    "prop_consistency": "Fireplace, stocking and sack maintain strict spatial continuity.",
+    "screen_direction": "Consistent left-to-right momentum and camera eyelines."
+  },
+  "global_positive_prompt": "Vibrant Roblox-style 3D game animation, clean saturated colors, cozy fireplace lighting, smooth gameplay camera framing, cheerful and playful atmosphere, high quality render.",
+  "global_negative_prompt": "watermark, logo, text, subtitles, UI overlay, blurry, low resolution, grimdark, horror, blood, realistic human skin, photo, distorted anatomy, glitch, shaky cam, dark shadows",
+  "qa_checklist": {
+    "duration_check": "Exactly 28 seconds divided into four 7-second continuous scenes.",
+    "character_lock": "Bobby and Koko designs unchanged.",
+    "action_timing": "All movements and facial expressions timestamped to milliseconds.",
+    "comedy_payoff": "Floating presents lead to present hat and high-five finish.",
+    "audio_dialogue": "Clear dialogue and sound cues properly spaced."
+  },
+  "gemini_generation_receipt": {
+    "provider": "google",
+    "model": "gemini-3.5-flash-lite",
+    "status": "success",
+    "timestamp": "2026-12-20T10:35:00Z",
+    "note": "Authoritative creative prompt generation orchestrated by OpenCode with Gemini 3.5 Flash Lite for 2026-12-24 episode 2."
+  }
+}

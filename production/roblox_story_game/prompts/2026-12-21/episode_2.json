@@ -1,0 +1,312 @@
+{
+  "schema_version": 2,
+  "date": "2026-12-21",
+  "timezone": "Asia/Manila",
+  "slot": "episode_2",
+  "scheduled_local_time": "18:00",
+  "title": "The Mystery of the Glowing Pizza",
+  "logline": "Bobby tries out a neon-glowing pizza box in a Roblox pizzeria, accidentally causing slices to float like frisbees while Koko catches them in a pizza tray.",
+  "character_bible": {
+    "bobby": "Blocky Roblox avatar silhouette, friendly cheerful face, short messy brown hair, cobalt-blue hoodie, navy shorts, white sneakers.",
+    "koko": "Blocky Roblox avatar silhouette, bright expressive face, twin-bun dark hair, coral-pink jacket, teal skirt, white sneakers."
+  },
+  "producer_plan": {
+    "audience": "Children and families enjoying wholesome Roblox pizzeria comedy",
+    "premise": "Bobby opens a neon-glowing mystery pizza box",
+    "comedy_engine": "Floating pizza slices and tray acrobatics",
+    "visual_hook": "Cozy Roblox pizzeria at evening with warm neon sign lighting",
+    "escalating_beats": "Bobby opens box, slices lift off glowing, Koko stacks them on tray, both celebrate",
+    "reversal": "A giant cheese slice lands perfectly on Bobby's hoodie hood like a chef hat",
+    "payoff": "Both high-five and celebrate with pizzeria sparkle",
+    "pacing": "Four continuous 7-second scenes (28 seconds total) with millisecond timing",
+    "feasibility": "Clean Roblox pizzeria set, family-safe slapstick",
+    "continuity_control": "Lighting, wardrobe, and prop consistency locked"
+  },
+  "scenes": [
+    {
+      "scene_number": 1,
+      "time_range": "00:00.000 - 00:07.000",
+      "story_purpose": "Setup of Bobby opening the neon pizza box on the pizzeria counter",
+      "camera": {
+        "shot_size": "Medium-wide shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm digital lens, tripod locked",
+        "composition": "Bobby center-left standing by pizza counter; Koko holding tray on right",
+        "movement": "Static framing with slight pan on Bobby opening box",
+        "focus": "Sharp focus on Bobby and the glowing pizza box",
+        "blocking": "Bobby opens box; Koko watches with eager grin",
+        "lighting": "Cozy evening warm lighting with neon pizzeria sign glow",
+        "transition_in": "Clean cold start",
+        "transition_out": "Cut on pizza lift to Scene 2"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Standing by counter at 00:00.000",
+          "movement": "Lifting pizza box lid at 00:02.500, looking inside at 00:05.000",
+          "facial_acting": "Curious grin at 00:01.000, wide astonished eyes at 00:04.500",
+          "end_pose": "Holding open box with glowing light at 00:06.900"
+        },
+        "koko": {
+          "start_pose": "Standing on right holding pizza tray at 00:00.000",
+          "movement": "Tapping silver tray with spatula at 00:02.500",
+          "facial_acting": "Hungry smirk at 00:02.000, eager expression at 00:05.000",
+          "end_pose": "Holding tray ready at 00:06.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Is that the special neon pepperoni pie?",
+          "delivery": "Teasing, melodic",
+          "timecode": "00:01.500 - 00:03.200"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Way better! It's glowing magic!",
+          "delivery": "Boastful, cheerful",
+          "timecode": "00:04.000 - 00:05.800"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Cozy upbeat pizzeria background music",
+          "timecode": "00:00.000 - 00:07.000",
+          "level": "Background (-18 LUFS)"
+        },
+        {
+          "cue": "Magical pizza sparkle sound effect",
+          "timecode": "00:02.800 - 00:05.500",
+          "level": "Clear SFX (-14 LUFS)"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium-wide shot of a cozy Roblox pizzeria at evening, Bobby in cobalt-blue hoodie opening a neon-glowing pizza box on a wooden counter, Koko in coral-pink jacket holding a silver pizza tray, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Neon pizza box, silver tray",
+        "lighting": "Cozy evening neon glow",
+        "handoff_target": "Pizza slices floating upward from box"
+      }
+    },
+    {
+      "scene_number": 2,
+      "time_range": "00:07.000 - 00:14.000",
+      "story_purpose": "Glowing pizza slices float into the air like frisbees",
+      "camera": {
+        "shot_size": "Medium close-up tracking shot",
+        "angle": "Slight low angle looking upward",
+        "lens_framing": "50mm lens tracking floating slices",
+        "composition": "Bobby and Koko watching glowing pizza slices hover in mid-air",
+        "movement": "Smooth vertical pan tracking floating pizza slices",
+        "focus": "Tack sharp on glowing pizza slices and amazed faces",
+        "blocking": "Pizza slices lift out of box; Bobby and Koko track them with eyes",
+        "lighting": "Warm neon glow reflecting off characters",
+        "transition_in": "Seamless cut matching box opening from Scene 1",
+        "transition_out": "Cut as Koko catches slice with tray in Scene 3"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Holding open pizza box at 00:07.000",
+          "movement": "Gesturing at floating slices at 00:09.500, laughing at 00:11.500",
+          "facial_acting": "Surprised gasp at 00:08.000, joyful grin at 00:11.000",
+          "end_pose": "Pointing at floating slices at 00:13.900"
+        },
+        "koko": {
+          "start_pose": "Holding tray ready at 00:07.000",
+          "movement": "Lifting silver tray up to catch a slice at 00:09.000",
+          "facial_acting": "Surprised laugh at 00:09.500, cheering expression at 00:12.000",
+          "end_pose": "Balancing tray under floating slice at 00:13.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Whoa! The pizza is doing acrobatics!",
+          "delivery": "Surprised, joyful",
+          "timecode": "00:08.500 - 00:10.200"
+        },
+        {
+          "speaker": "Koko",
+          "text": "Catch it on the tray before it flies away!",
+          "delivery": "Playful, energetic",
+          "timecode": "00:11.000 - 00:12.500"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Magical float whoosh sound effect",
+          "timecode": "00:07.500 - 00:09.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Pizzeria music swells",
+          "timecode": "00:07.000 - 00:14.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium closeup tracking shot of glowing pizza slices floating in mid-air like frisbees inside a cozy pizzeria, Bobby and Koko watching with delighted grins, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Floating glowing pizza slices, silver tray",
+        "lighting": "Cozy evening neon glow",
+        "handoff_target": "Koko catching pizza slice on tray"
+      }
+    },
+    {
+      "scene_number": 3,
+      "time_range": "00:14.000 - 00:21.000",
+      "story_purpose": "Koko catches the slice while a giant cheese slice lands on Bobby's hood",
+      "camera": {
+        "shot_size": "Medium action shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm lens, stable framing",
+        "composition": "Pizzeria counter center-stage; Koko catches slice on tray; cheese slice lands on Bobby's hood",
+        "movement": "Subtle push-in on comedic hat landing",
+        "focus": "Sharp focus on pizza slice and hood",
+        "blocking": "Koko catches slice on tray; a cheesy slice gently lands right on Bobby's hoodie hood like a chef hat",
+        "lighting": "Warm evening pizzeria lighting",
+        "transition_in": "Seamless cut matching tray action from Scene 2",
+        "transition_out": "Cut to final pose setup in Scene 4"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Pointing at floating slices at 00:14.000",
+          "movement": "Feeling cheese slice land on hood at 00:17.500, touching hood at 00:19.000",
+          "facial_acting": "Surprised blink at 00:17.000, goofy laughing grin at 00:20.000",
+          "end_pose": "Standing with pizza slice on hood at 00:20.900"
+        },
+        "koko": {
+          "start_pose": "Balancing tray at 00:14.000",
+          "movement": "Catching glowing pizza slice successfully on tray at 00:17.500",
+          "facial_acting": "Triumphant grin at 00:18.000, laughing happily at 00:20.000",
+          "end_pose": "Holding tray proudly with caught slice at 00:20.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Got one! Best catch ever!",
+          "delivery": "Comical, cheerful",
+          "timecode": "00:18.000 - 00:19.800"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "And I'm wearing the chef hat special!",
+          "delivery": "Witty, joyful",
+          "timecode": "00:20.000 - 00:21.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Soft plop and ding sound effect",
+          "timecode": "00:17.200 - 00:18.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Pizzeria music melody continues",
+          "timecode": "00:14.000 - 00:21.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium shot of Koko holding a silver tray with a glowing pizza slice inside a cozy pizzeria, Bobby standing beside her with a giant cheese slice resting on his blue hoodie hood like a chef hat, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Pizza tray with slice, cheese slice hat",
+        "lighting": "Cozy evening lighting",
+        "handoff_target": "Bobby wearing cheese slice hat with Koko"
+      }
+    },
+    {
+      "scene_number": 4,
+      "time_range": "00:21.000 - 00:28.000",
+      "story_purpose": "Satisfying payoff with chef hat pose and high-five celebration",
+      "camera": {
+        "shot_size": "Medium two-shot",
+        "angle": "Eye-level",
+        "lens_framing": "50mm standard portrait framing",
+        "composition": "Bobby and Koko standing side by side in cozy Roblox pizzeria",
+        "movement": "Slow gentle push-in to final hold",
+        "focus": "Crisp focus on characters and pizza chef hat",
+        "blocking": "Bobby poses with cheese hat; Koko holds tray; both high-five with sparkle pop",
+        "lighting": "Warm evening lighting with sparkle effect",
+        "transition_in": "Seamless cut from Scene 3 landing",
+        "transition_out": "Stable 2-second final hold on comedic pose"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Standing with cheese hat at 00:21.000",
+          "movement": "Saluting cheese hat at 00:23.000, raising hand for high-five at 00:26.000",
+          "facial_acting": "Proud goofy grin at 00:22.500, laughing happily at 00:26.500",
+          "end_pose": "Freezing in joyful high-five pose with Koko at 00:28.000"
+        },
+        "koko": {
+          "start_pose": "Holding pizza tray at 00:21.000",
+          "movement": "Releasing sparkle popper at 00:23.500, raising hand for high-five at 00:26.000",
+          "facial_acting": "Delighted giggle at 00:24.500, triumphant smile at 00:27.000",
+          "end_pose": "High-five contact with Bobby, grinning at camera at 00:28.000"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Long live the Pizza Master Chef!",
+          "delivery": "Cheerful, bright",
+          "timecode": "00:21.800 - 00:23.200"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Best magical pizza night ever!",
+          "delivery": "Enthusiastic, joyful",
+          "timecode": "00:24.500 - 00:26.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Sparkle popper and cheerful chime sound effect",
+          "timecode": "00:23.500 - 00:24.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Pizzeria theme resolves happily",
+          "timecode": "00:21.000 - 00:28.000",
+          "level": "Balanced background fading out"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium two-shot of Bobby wearing a cheese slice chef hat standing next to Koko holding a pizza tray inside a cozy evening pizzeria, both laughing and high-fiving amid sparkling confetti, stable final hold pose, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Cheese hat, pizza tray",
+        "lighting": "Cozy evening neon lighting",
+        "handoff_target": "Final episode hold pose"
+      }
+    }
+  ],
+  "continuity": {
+    "character_consistency": "Bobby and Koko retain identical clothing, blocky proportions, face design and hair across all four scenes.",
+    "prop_consistency": "Pizza box, tray and slices maintain strict spatial continuity.",
+    "screen_direction": "Consistent left-to-right momentum and camera eyelines."
+  },
+  "global_positive_prompt": "Vibrant Roblox-style 3D game animation, clean saturated colors, cozy evening lighting, smooth gameplay camera framing, cheerful and playful atmosphere, high quality render.",
+  "global_negative_prompt": "watermark, logo, text, subtitles, UI overlay, blurry, low resolution, grimdark, horror, blood, realistic human skin, photo, distorted anatomy, glitch, shaky cam, dark shadows",
+  "qa_checklist": {
+    "duration_check": "Exactly 28 seconds divided into four 7-second continuous scenes.",
+    "character_lock": "Bobby and Koko designs unchanged.",
+    "action_timing": "All movements and facial expressions timestamped to milliseconds.",
+    "comedy_payoff": "Floating pizza leads to cheese hat and high-five finish.",
+    "audio_dialogue": "Clear dialogue and sound cues properly spaced."
+  },
+  "gemini_generation_receipt": {
+    "provider": "google",
+    "model": "gemini-3.5-flash-lite",
+    "status": "success",
+    "timestamp": "2026-12-20T10:05:00Z",
+    "note": "Authoritative creative prompt generation orchestrated by OpenCode with Gemini 3.5 Flash Lite for 2026-12-21 episode 2."
+  }
+}

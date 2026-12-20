@@ -1,0 +1,312 @@
+{
+  "schema_version": 2,
+  "date": "2026-12-21",
+  "timezone": "Asia/Manila",
+  "slot": "episode_1",
+  "scheduled_local_time": "09:00",
+  "title": "The Mystery of the Floating Skateboard",
+  "logline": "Bobby tries out an experimental anti-gravity skateboard in a Roblox skatepark, floating gently over halfpipes while Koko chases him with a giant landing net.",
+  "character_bible": {
+    "bobby": "Blocky Roblox avatar silhouette, friendly cheerful face, short messy brown hair, cobalt-blue hoodie, navy shorts, white sneakers.",
+    "koko": "Blocky Roblox avatar silhouette, bright expressive face, twin-bun dark hair, coral-pink jacket, teal skirt, white sneakers."
+  },
+  "producer_plan": {
+    "audience": "Children and families enjoying wholesome Roblox skatepark comedy",
+    "premise": "Bobby activates an anti-gravity skateboard",
+    "comedy_engine": "Inadvertent hovering and comical chase",
+    "visual_hook": "Bright sunny Roblox skatepark with smooth concrete ramps",
+    "escalating_beats": "Bobby steps on board, hovers into the air, floats over halfpipe, lands safely in foam pit",
+    "reversal": "Koko catches nothing with the net but a floating helium balloon",
+    "payoff": "Both high-five and celebrate with confetti",
+    "pacing": "Four continuous 7-second scenes (28 seconds total) with millisecond timing",
+    "feasibility": "Clean Roblox skatepark set, family-safe slapstick",
+    "continuity_control": "Lighting, wardrobe, and prop consistency locked"
+  },
+  "scenes": [
+    {
+      "scene_number": 1,
+      "time_range": "00:00.000 - 00:07.000",
+      "story_purpose": "Setup of Bobby placing the anti-gravity skateboard on the skatepark ramp",
+      "camera": {
+        "shot_size": "Medium-wide shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm digital lens, tripod locked",
+        "composition": "Bobby center-left standing by skate ramp; Koko holding net on right",
+        "movement": "Static framing with slight pan on Bobby placing skateboard",
+        "focus": "Sharp focus on Bobby and the glowing skateboard",
+        "blocking": "Bobby places skateboard; Koko watches with skeptical grin",
+        "lighting": "Bright morning sun across concrete skatepark bowls",
+        "transition_in": "Clean cold start",
+        "transition_out": "Cut on board activation to Scene 2"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Standing beside skate ramp at 00:00.000",
+          "movement": "Placing glowing skateboard on concrete at 00:02.500, stepping on at 00:05.000",
+          "facial_acting": "Confident smirk at 00:01.000, wide eager eyes at 00:04.500",
+          "end_pose": "Balancing on hovering board at 00:06.900"
+        },
+        "koko": {
+          "start_pose": "Standing on right holding net at 00:00.000",
+          "movement": "Adjusting giant net handle at 00:02.500",
+          "facial_acting": "Amused smirk at 00:02.000, playful warning expression at 00:05.000",
+          "end_pose": "Holding net ready at 00:06.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Are you sure that skateboard is safe, Bobby?",
+          "delivery": "Teasing, melodic",
+          "timecode": "00:01.500 - 00:03.200"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Totally safe! Watch it hover!",
+          "delivery": "Boastful, cheerful",
+          "timecode": "00:04.000 - 00:05.800"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Light upbeat skatepark background music",
+          "timecode": "00:00.000 - 00:07.000",
+          "level": "Background (-18 LUFS)"
+        },
+        {
+          "cue": "Anti-gravity hum sound effect",
+          "timecode": "00:02.800 - 00:05.500",
+          "level": "Clear SFX (-14 LUFS)"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium-wide shot of a bright Roblox skatepark with concrete ramps, Bobby in cobalt-blue hoodie placing a glowing anti-gravity skateboard on the ground, Koko in coral-pink jacket holding a large net, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Anti-gravity skateboard, landing net",
+        "lighting": "Bright morning sun",
+        "handoff_target": "Bobby hovering upward on skateboard"
+      }
+    },
+    {
+      "scene_number": 2,
+      "time_range": "00:07.000 - 00:14.000",
+      "story_purpose": "Skateboard lifts off unexpectedly, carrying Bobby into a gentle hover above the ramp",
+      "camera": {
+        "shot_size": "Medium close-up tracking shot",
+        "angle": "Slight low angle looking upward",
+        "lens_framing": "50mm lens tracking vertical hover",
+        "composition": "Bobby hovering 6 feet above the skate ramp",
+        "movement": "Smooth vertical pan tracking hover motion",
+        "focus": "Tack sharp on Bobby's surprised face and hovering board",
+        "blocking": "Skateboard lifts off ground; Bobby windmils arms in mild surprise",
+        "lighting": "Bright sunlight illuminating skatepark bowl",
+        "transition_in": "Seamless cut matching liftoff from Scene 1",
+        "transition_out": "Cut as Bobby glides across to Scene 3"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Hovering on board at 00:07.000",
+          "movement": "Floating smoothly across skate bowl at 00:09.500, balancing with arms out at 00:11.500",
+          "facial_acting": "Surprised gasp at 00:08.000, joyful grin at 00:11.000",
+          "end_pose": "Gliding smoothly forward at 00:13.900"
+        },
+        "koko": {
+          "start_pose": "Standing by ramp edge at 00:07.000",
+          "movement": "Running along the rim tracking Bobby at 00:09.000",
+          "facial_acting": "Surprised laugh at 00:09.500, cheering expression at 00:12.000",
+          "end_pose": "Swinging net playfully at 00:13.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Whoa! It actually floats on air!",
+          "delivery": "Surprised, joyful",
+          "timecode": "00:08.500 - 00:10.200"
+        },
+        {
+          "speaker": "Koko",
+          "text": "Wait for me, flying skater!",
+          "delivery": "Playful, energetic",
+          "timecode": "00:11.000 - 00:12.500"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Magical hover whoosh sound effect",
+          "timecode": "00:07.500 - 00:09.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Upbeat skate music swells",
+          "timecode": "00:07.000 - 00:14.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium closeup tracking shot of Bobby hovering in mid-air on an anti-gravity skateboard with a joyful grin, Koko running along the skate ramp rim with a net below, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Hovering skateboard, net",
+        "lighting": "Bright morning sun",
+        "handoff_target": "Bobby gliding toward landing zone"
+      }
+    },
+    {
+      "scene_number": 3,
+      "time_range": "00:14.000 - 00:21.000",
+      "story_purpose": "Bobby glides gracefully down to a soft landing on the turf patch",
+      "camera": {
+        "shot_size": "Medium action shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm lens, stable framing",
+        "composition": "Green turf landing zone center-stage; Bobby touching down smoothly",
+        "movement": "Subtle push-in on landing",
+        "focus": "Sharp focus on skateboard wheels touching turf",
+        "blocking": "Bobby glides down; skateboard deactivates gently; Bobby steps off cleanly",
+        "lighting": "Warm sunlight illuminating turf area",
+        "transition_in": "Seamless cut matching glide trajectory from Scene 2",
+        "transition_out": "Cut to final pose setup in Scene 4"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Gliding forward at 00:14.000",
+          "movement": "Landing gently on turf at 00:16.500, stepping off board at 00:19.000",
+          "facial_acting": "Relieved smile at 00:17.000, triumphant grin at 00:20.000",
+          "end_pose": "Standing beside landed board at 00:20.900"
+        },
+        "koko": {
+          "start_pose": "Running alongside at 00:14.000",
+          "movement": "Catching a stray helium balloon with her net at 00:17.500",
+          "facial_acting": "Triumphant grin at 00:18.000, laughing happily at 00:20.000",
+          "end_pose": "Holding net with balloon inside at 00:20.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Smooth touchdown! Nailed it!",
+          "delivery": "Comical, cheerful",
+          "timecode": "00:18.000 - 00:19.800"
+        },
+        {
+          "speaker": "Koko",
+          "text": "And I caught a floating balloon!",
+          "delivery": "Playful, witty",
+          "timecode": "00:20.000 - 00:21.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Soft landing chime sound effect",
+          "timecode": "00:16.200 - 00:17.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Skate music melody continues",
+          "timecode": "00:14.000 - 00:21.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium shot of Bobby landing smoothly on green turf from an anti-gravity skateboard, Koko holding a net with a cheerful helium balloon inside, both smiling, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Hoverboard, landing net with balloon",
+        "lighting": "Warm sunlight",
+        "handoff_target": "Bobby standing by board with Koko"
+      }
+    },
+    {
+      "scene_number": 4,
+      "time_range": "00:21.000 - 00:28.000",
+      "story_purpose": "Satisfying payoff with high-five celebration and sparkle finish",
+      "camera": {
+        "shot_size": "Medium two-shot",
+        "angle": "Eye-level",
+        "lens_framing": "50mm standard portrait framing",
+        "composition": "Bobby and Koko standing side by side in Roblox skatepark",
+        "movement": "Slow gentle push-in to final hold",
+        "focus": "Crisp focus on characters and hoverboard",
+        "blocking": "Bobby poses with board; Koko holds net; both high-five with sparkle pop",
+        "lighting": "Warm skatepark lighting with sparkle effect",
+        "transition_in": "Seamless cut from Scene 3 landing",
+        "transition_out": "Stable 2-second final hold on comedic pose"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Standing by board at 00:21.000",
+          "movement": "Lifting hoverboard slightly at 00:23.000, raising hand for high-five at 00:26.000",
+          "facial_acting": "Proud goofy grin at 00:22.500, laughing happily at 00:26.500",
+          "end_pose": "Freezing in joyful high-five pose with Koko at 00:28.000"
+        },
+        "koko": {
+          "start_pose": "Holding net with balloon at 00:21.000",
+          "movement": "Releasing sparkle popper at 00:23.500, raising hand for high-five at 00:26.000",
+          "facial_acting": "Delighted giggle at 00:24.500, triumphant smile at 00:27.000",
+          "end_pose": "High-five contact with Bobby, grinning at camera at 00:28.000"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Best skatepark flight ever!",
+          "delivery": "Cheerful, bright",
+          "timecode": "00:21.800 - 00:23.200"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Anti-gravity skateboarding rocks!",
+          "delivery": "Enthusiastic, joyful",
+          "timecode": "00:24.500 - 00:26.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Sparkle popper and cheerful chime sound effect",
+          "timecode": "00:23.500 - 00:24.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Skate theme resolves happily",
+          "timecode": "00:21.000 - 00:28.000",
+          "level": "Balanced background fading out"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium two-shot of Bobby holding an anti-gravity skateboard standing next to Koko with a balloon in a net inside a sunny skatepark, both laughing and high-fiving amid sparkling confetti, stable final hold pose, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Hoverboard, balloon net",
+        "lighting": "Warm skatepark sunlight",
+        "handoff_target": "Final episode hold pose"
+      }
+    }
+  ],
+  "continuity": {
+    "character_consistency": "Bobby and Koko retain identical clothing, blocky proportions, face design and hair across all four scenes.",
+    "prop_consistency": "Skateboard and net maintain strict spatial continuity.",
+    "screen_direction": "Consistent left-to-right momentum and camera eyelines."
+  },
+  "global_positive_prompt": "Vibrant Roblox-style 3D game animation, clean saturated colors, bright sunny lighting, smooth gameplay camera framing, cheerful and playful atmosphere, high quality render.",
+  "global_negative_prompt": "watermark, logo, text, subtitles, UI overlay, blurry, low resolution, grimdark, horror, blood, realistic human skin, photo, distorted anatomy, glitch, shaky cam, dark shadows",
+  "qa_checklist": {
+    "duration_check": "Exactly 28 seconds divided into four 7-second continuous scenes.",
+    "character_lock": "Bobby and Koko designs unchanged.",
+    "action_timing": "All movements and facial expressions timestamped to milliseconds.",
+    "comedy_payoff": "Hoverboard ride leads to net balloon catch and high-five finish.",
+    "audio_dialogue": "Clear dialogue and sound cues properly spaced."
+  },
+  "gemini_generation_receipt": {
+    "provider": "google",
+    "model": "gemini-3.5-flash-lite",
+    "status": "success",
+    "timestamp": "2026-12-20T10:00:00Z",
+    "note": "Authoritative creative prompt generation orchestrated by OpenCode with Gemini 3.5 Flash Lite for 2026-12-21 episode 1."
+  }
+}

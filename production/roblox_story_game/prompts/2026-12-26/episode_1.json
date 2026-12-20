@@ -1,0 +1,312 @@
+{
+  "schema_version": 2,
+  "date": "2026-12-26",
+  "timezone": "Asia/Manila",
+  "slot": "episode_1",
+  "scheduled_local_time": "09:00",
+  "title": "The Mystery of the Bounce Pogo",
+  "logline": "Bobby tries out a futuristic neon pogo stick in a Roblox amusement park, accidentally bouncing over ticket booths while Koko tracks his leaps with a clipboard.",
+  "character_bible": {
+    "bobby": "Blocky Roblox avatar silhouette, friendly cheerful face, short messy brown hair, cobalt-blue hoodie, navy shorts, white sneakers.",
+    "koko": "Blocky Roblox avatar silhouette, bright expressive face, twin-bun dark hair, coral-pink jacket, teal skirt, white sneakers."
+  },
+  "producer_plan": {
+    "audience": "Children and families enjoying wholesome Roblox amusement park comedy",
+    "premise": "Bobby tests a neon pogo stick",
+    "comedy_engine": "High pogo bounces over amusement booths",
+    "visual_hook": "Bright colorful Roblox amusement park with carnival tents",
+    "escalating_beats": "Bobby hops on pogo stick, bounces high over ticket booth, lands safely on rubber mat",
+    "reversal": "A carnival clown hat lands on Bobby's hood like a party topper",
+    "payoff": "Both high-five and celebrate with confetti",
+    "pacing": "Four continuous 7-second scenes (28 seconds total) with millisecond timing",
+    "feasibility": "Clean Roblox amusement set, family-safe slapstick",
+    "continuity_control": "Lighting, wardrobe, and prop consistency locked"
+  },
+  "scenes": [
+    {
+      "scene_number": 1,
+      "time_range": "00:00.000 - 00:07.000",
+      "story_purpose": "Setup of Bobby gripping the neon pogo stick in the amusement park plaza",
+      "camera": {
+        "shot_size": "Medium-wide shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm digital lens, tripod locked",
+        "composition": "Bobby center-left by ticket booth; Koko holding clipboard on right",
+        "movement": "Static framing with slight pan on Bobby gripping pogo handles",
+        "focus": "Sharp focus on Bobby and glowing pogo stick",
+        "blocking": "Bobby grips pogo handles; Koko watches with eager grin",
+        "lighting": "Bright morning amusement park lighting",
+        "transition_in": "Clean cold start",
+        "transition_out": "Cut on pogo bounce to Scene 2"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Standing by ticket booth at 00:00.000",
+          "movement": "Stepping onto pogo footrests at 00:02.500, bouncing once at 00:05.000",
+          "facial_acting": "Cheerful grin at 00:01.000, wide astonished eyes at 00:04.500",
+          "end_pose": "Ready for high bounce at 00:06.900"
+        },
+        "koko": {
+          "start_pose": "Standing on right holding clipboard at 00:00.000",
+          "movement": "Writing notes with pencil at 00:02.500",
+          "facial_acting": "Amused smirk at 00:02.000, playful warning expression at 00:05.000",
+          "end_pose": "Holding clipboard ready at 00:06.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Is that pogo stick charged for mega bounces, Bobby?",
+          "delivery": "Teasing, melodic",
+          "timecode": "00:01.500 - 00:03.200"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Mega charge! Watch me clear the ticket booth!",
+          "delivery": "Boastful, cheerful",
+          "timecode": "00:04.000 - 00:05.800"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Light upbeat amusement park background music",
+          "timecode": "00:00.000 - 00:07.000",
+          "level": "Background (-18 LUFS)"
+        },
+        {
+          "cue": "Pogo spring compression sound effect",
+          "timecode": "00:02.800 - 00:05.500",
+          "level": "Clear SFX (-14 LUFS)"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium-wide shot of a bright Roblox amusement park with colorful carnival tents, Bobby in cobalt-blue hoodie holding a neon pogo stick, Koko in coral-pink jacket holding a clipboard, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Neon pogo stick, clipboard",
+        "lighting": "Bright morning amusement park lighting",
+        "handoff_target": "Bobby bouncing high into the air over ticket booth"
+      }
+    },
+    {
+      "scene_number": 2,
+      "time_range": "00:07.000 - 00:14.000",
+      "story_purpose": "Pogo stick launches Bobby high into the air over the ticket booth",
+      "camera": {
+        "shot_size": "Medium close-up tracking shot",
+        "angle": "Slight low angle looking upward",
+        "lens_framing": "50mm lens tracking high pogo leap",
+        "composition": "Bobby bouncing 12 feet in the air over the carnival ticket booth",
+        "movement": "Smooth vertical pan tracking pogo arc",
+        "focus": "Tack sharp on Bobby and neon pogo spring",
+        "blocking": "Pogo launches Bobby over booth; Koko tracks jump with clipboard",
+        "lighting": "Bright amusement park sunlight",
+        "transition_in": "Seamless cut matching bounce from Scene 1",
+        "transition_out": "Cut as Bobby descends to rubber mat in Scene 3"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Bouncing high in mid-air at 00:07.000",
+          "movement": "Reaching peak height over booth at 00:09.500, descending smoothly at 00:11.500",
+          "facial_acting": "Surprised gasp at 00:08.000, joyful grin at 00:11.000",
+          "end_pose": "Descending toward rubber mat at 00:13.900"
+        },
+        "koko": {
+          "start_pose": "Standing by booth at 00:07.000",
+          "movement": "Jogging along ground tracking Bobby's jump at 00:09.000",
+          "facial_acting": "Surprised laugh at 00:09.500, cheering expression at 00:12.000",
+          "end_pose": "Pointing at rubber mat landing zone at 00:13.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Whoa! I am bouncing over the carnival roofs!",
+          "delivery": "Surprised, joyful",
+          "timecode": "00:08.500 - 00:10.200"
+        },
+        {
+          "speaker": "Koko",
+          "text": "Aim for the rubber safety mat!",
+          "delivery": "Playful, energetic",
+          "timecode": "00:11.000 - 00:12.500"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Pogo spring boing sound effect",
+          "timecode": "00:07.500 - 00:09.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Amusement park music swells",
+          "timecode": "00:07.000 - 00:14.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium closeup tracking shot of Bobby bouncing high in mid-air on a neon pogo stick over a carnival ticket booth with a joyful grin, Koko tracking jump below, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Neon pogo stick, clipboard",
+        "lighting": "Bright amusement park sunlight",
+        "handoff_target": "Bobby landing smoothly on safety mat"
+      }
+    },
+    {
+      "scene_number": 3,
+      "time_range": "00:14.000 - 00:21.000",
+      "story_purpose": "Bobby lands smoothly on the safety mat while a carnival clown hat lands on his hood",
+      "camera": {
+        "shot_size": "Medium action shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm lens, stable framing",
+        "composition": "Rubber safety mat center-stage; Bobby landing; clown hat landing on hood",
+        "movement": "Subtle push-in on landing",
+        "focus": "Sharp focus on safety mat and clown hat",
+        "blocking": "Bobby lands softly on pogo; a colorful carnival clown hat gently lands right on his hoodie hood",
+        "lighting": "Warm amusement park lighting",
+        "transition_in": "Seamless cut matching descent from Scene 2",
+        "transition_out": "Cut to final pose setup in Scene 4"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Descending toward safety mat at 00:14.000",
+          "movement": "Landing softly on pogo at 00:16.500, clown hat landing on hood at 00:19.000",
+          "facial_acting": "Relieved smile at 00:17.000, goofy laughing grin at 00:20.000",
+          "end_pose": "Standing with clown hat on head at 00:20.900"
+        },
+        "koko": {
+          "start_pose": "Standing by safety mat at 00:14.000",
+          "movement": "Cheering and clapping at 00:17.500",
+          "facial_acting": "Triumphant grin at 00:18.000, laughing happily at 00:20.000",
+          "end_pose": "Standing proudly beside Bobby at 00:20.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Smooth pogo touchdown! Nailed it!",
+          "delivery": "Comical, cheerful",
+          "timecode": "00:18.000 - 00:19.800"
+        },
+        {
+          "speaker": "Koko",
+          "text": "And you earned the carnival clown crown!",
+          "delivery": "Witty, joyful",
+          "timecode": "00:20.000 - 00:21.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Soft landing and honk sound effect",
+          "timecode": "00:17.200 - 00:18.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Amusement park music melody continues",
+          "timecode": "00:14.000 - 00:21.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium shot of Bobby landing safely on a rubber safety mat with a pogo stick inside an amusement park, a colorful carnival clown hat resting on his blue hoodie hood, Koko standing nearby clapping, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Pogo stick, clown hat",
+        "lighting": "Warm amusement park lighting",
+        "handoff_target": "Bobby wearing clown hat with Koko"
+      }
+    },
+    {
+      "scene_number": 4,
+      "time_range": "00:21.000 - 00:28.000",
+      "story_purpose": "Satisfying payoff with clown hat pose and high-five celebration",
+      "camera": {
+        "shot_size": "Medium two-shot",
+        "angle": "Eye-level",
+        "lens_framing": "50mm standard portrait framing",
+        "composition": "Bobby and Koko standing side by side in Roblox amusement park",
+        "movement": "Slow gentle push-in to final hold",
+        "focus": "Crisp focus on characters and clown hat",
+        "blocking": "Bobby poses with clown hat; Koko holds clipboard; both high-five with sparkle pop",
+        "lighting": "Bright park lighting with sparkle effect",
+        "transition_in": "Seamless cut from Scene 3 landing",
+        "transition_out": "Stable 2-second final hold on comedic pose"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Standing with clown hat at 00:21.000",
+          "movement": "Saluting clown hat at 00:23.000, raising hand for high-five at 00:26.000",
+          "facial_acting": "Proud goofy grin at 00:22.500, laughing happily at 00:26.500",
+          "end_pose": "Freezing in joyful high-five pose with Koko at 00:28.000"
+        },
+        "koko": {
+          "start_pose": "Holding clipboard at 00:21.000",
+          "movement": "Releasing sparkle popper at 00:23.500, raising hand for high-five at 00:26.000",
+          "facial_acting": "Delighted giggle at 00:24.500, triumphant smile at 00:27.000",
+          "end_pose": "High-five contact with Bobby, grinning at camera at 00:28.000"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Long live the Pogo Park Champion!",
+          "delivery": "Cheerful, bright",
+          "timecode": "00:21.800 - 00:23.200"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Best pogo stick adventure ever!",
+          "delivery": "Enthusiastic, joyful",
+          "timecode": "00:24.500 - 00:26.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Sparkle popper and cheerful chime sound effect",
+          "timecode": "00:23.500 - 00:24.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Amusement theme resolves happily",
+          "timecode": "00:21.000 - 00:28.000",
+          "level": "Balanced background fading out"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium two-shot of Bobby wearing a clown hat standing next to Koko holding a clipboard inside a bright amusement park, both laughing and high-fiving amid sparkling confetti, stable final hold pose, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Clown hat, pogo stick",
+        "lighting": "Bright amusement park sunlight",
+        "handoff_target": "Final episode hold pose"
+      }
+    }
+  ],
+  "continuity": {
+    "character_consistency": "Bobby and Koko retain identical clothing, blocky proportions, face design and hair across all four scenes.",
+    "prop_consistency": "Ticket booth, pogo stick and safety mat maintain strict spatial continuity.",
+    "screen_direction": "Consistent left-to-right momentum and camera eyelines."
+  },
+  "global_positive_prompt": "Vibrant Roblox-style 3D game animation, clean saturated colors, bright amusement park lighting, smooth gameplay camera framing, cheerful and playful atmosphere, high quality render.",
+  "global_negative_prompt": "watermark, logo, text, subtitles, UI overlay, blurry, low resolution, grimdark, horror, blood, realistic human skin, photo, distorted anatomy, glitch, shaky cam, dark shadows",
+  "qa_checklist": {
+    "duration_check": "Exactly 28 seconds divided into four 7-second continuous scenes.",
+    "character_lock": "Bobby and Koko designs unchanged.",
+    "action_timing": "All movements and facial expressions timestamped to milliseconds.",
+    "comedy_payoff": "Pogo jump leads to clown hat and high-five finish.",
+    "audio_dialogue": "Clear dialogue and sound cues properly spaced."
+  },
+  "gemini_generation_receipt": {
+    "provider": "google",
+    "model": "gemini-3.5-flash-lite",
+    "status": "success",
+    "timestamp": "2026-12-20T10:50:00Z",
+    "note": "Authoritative creative prompt generation orchestrated by OpenCode with Gemini 3.5 Flash Lite for 2026-12-26 episode 1."
+  }
+}
