@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "task_id": 202612202,
+  "agent_id": "youtube_account_manager",
+  "inputs": [
+    {
+      "task_id": 202612202,
+      "agent_status": "responded"
+    }
+  ],
+  "outputs": [
+    {
+      "log_path": "reports/agent_runs/task_202612202/20261220T153513525035Z_youtube_account_manager_responded.md"
+    }
+  ],
+  "evidence": [],
+  "next_owner": "task_supervisor",
+  "created_at": "2026-12-20T15:35:13+00:00"
+}
