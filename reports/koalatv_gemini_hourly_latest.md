@@ -1,14 +1,14 @@
 # KoalaTV Gemini Hourly Supervisor
 
-- Checked: 2026-12-20T07:01:59.762704+00:00
+- Checked: 2026-12-20T13:43:53.728798+00:00
 - AI supervisor: Gemini/gemini-3.1-flash-lite
 - Overall status: blocked
-- Summary: Production for Task #4 is currently blocked by source-availability and asset-acquisition limitations in the music production pipeline, compounded by YouTube upload limits encountered during previous attempts.
+- Summary: Roblox story-game production remains stagnant; music lyric-video production (Task #4) remains blocked by persistent source-acquisition and rendering gaps.
 
 ## Findings
-- [critical] Asset Acquisition: Deterministic manifest check indicates 0 background files, 17 missing lyrics/SRT sets, and 10 missing audio files for the 20-entry chart slate. — Action: Execute audio/lyric/artwork intake for remaining entries following the KoalaTV free-first discovery policy.
-- [high] YouTube Publishing: 10 historical entries in the ledger have `invalidated_bad_media_quality` status; 10 subsequent attempts were rejected with `uploadLimitExceeded` (HTTP 400). — Action: Verify YouTube account quota status; proceed with new uploads only after technical QA passes.
-- [medium] Workflow Orchestration: Active owner scope is restricted to Task #4, yet the current production state has 0 valid releases. — Action: Complete assets for the first sequential entry and obtain four independent hash-bound reviews before publishing.
+- [critical] roblox_story_game: Task 42 remains 'planned' with zero materialized episodes; the mandated 2D pixel-art worker pipeline is not operational. — Action: Dispatch the animation_director and pixel-art specialists to define the technical render-pipeline for the first episode.
+- [critical] Task #4 Production: Manifest shows 0 full-length chart MP3s verified (most fields missing), 0 renders, and 0 valid releases. — Action: Verify local repository for MP3 files meeting the codec and SHA-256 requirements for the 20 chart entries.
+- [medium] YouTube API: Task #4 ledger contains 10 invalidated entries and 10 rejected upload attempts. — Action: Audit the YouTube quota status before attempting further uploads for the current chart slate.
 
 ## Automatic recovery attempts
 - No safe transient retry was justified.
@@ -77,12 +77,11 @@
 - entry 16 srt_file missing
 
 ## Blockers
-- Missing audio, lyrics, and artwork assets for the majority of the 20-entry chart manifest.
-- YouTube `uploadLimitExceeded` error persists from prior attempts.
-- No hash-bound independent reviews for the current production slate.
+- Missing audio_file, lyrics_file, srt_file, and background_file for the majority of the 20 Task #4 entries.
+- Lack of operational 2D pixel-art render-pipeline for the mandated Roblox story-game episodes.
+- Android-side technical execution path for asset acquisition remains disconnected from the GitHub cloud worker.
 
 ## Next actions
-- Prioritize sequential asset intake for entry 1 (Wham! - Last Christmas) starting with background artwork generation.
-- Verify audio file integrity and codec for the remaining 10 missing audio sources.
-- Re-run technical QA on the FFmpeg rendering pipeline to ensure output quality meets YouTube standards.
-- Conduct independent hash-bound review for entry 1 once assets are complete.
+- Initialize 2D pixel-art pipeline for Episode 1 (Task 42) per the mandatory 2026-12-11 owner directive.
+- Perform directory-based verification for Task #4 MP3 assets to resolve the source-intake limitation.
+- Run targeted dispatch via /api/tasks/4/run once file-system assets are verified against manifest expectations.
