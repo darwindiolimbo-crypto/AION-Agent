@@ -1,14 +1,14 @@
 # KoalaTV Hourly Supervisor Audit
 
-- Checked: 2026-12-20T21:43:52.225477+08:00
+- Checked: 2026-12-21T02:47:11.637974+08:00
 - Timezone: Asia/Manila
-- Owner focus: strict task-ID allowlist 202612112, 202612121, 202612122, 202612131, 202612132, 202612141, 202612142, 202612152, 202612161, 202612162, 202612171, 202612172, 202612181, 202612182, 202612191, 202612192, 202612201, 42; animation, growth campaigns, creator discovery and unrelated work are paused.
+- Owner focus: strict task-ID allowlist 202612112, 202612121, 202612122, 202612131, 202612132, 202612141, 202612142, 202612152, 202612161, 202612162, 202612171, 202612172, 202612181, 202612182, 202612191, 202612192, 202612201, 202612202, 42; animation, growth campaigns, creator discovery and unrelated work are paused.
 - Account Manager activity is limited to KoalaTV Top 10 release verification.
 
 ## Weekly department assignment audit
 
-- ISO week: 2026-W51
-- Assigned tasks: 18
+- ISO week: 2026-W52
+- Assigned tasks: 19
 - Still pending: 1
 - Task #42 (roblox_story_game): planned
 - Task #202612112 (roblox_story_game): review_required
@@ -27,8 +27,9 @@
 - Task #202612181 (roblox_story_game): review_required
 - Task #202612191 (roblox_story_game): review_required
 - Task #202612192 (roblox_story_game): review_required
-- Task #202612201 (roblox_story_game): pending
-- Worker recovery: {"status": "dispatched", "reason": "pending weekly department tasks", "at": "2026-12-20T21:43:52.225477+08:00"}
+- Task #202612201 (roblox_story_game): review_required
+- Task #202612202 (roblox_story_game): pending
+- Worker recovery: {"status": "dispatched", "reason": "pending weekly department tasks", "at": "2026-12-21T02:47:11.637974+08:00"}
 
 ## YouTube account baseline — BLOCKED
 
