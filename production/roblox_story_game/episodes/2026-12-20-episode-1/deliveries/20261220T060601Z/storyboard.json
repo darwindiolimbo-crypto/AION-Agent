@@ -1,0 +1,99 @@
+{
+  "episode_id": "2026-12-20-episode-1",
+  "duration_seconds": 28,
+  "scene_count": 4,
+  "fps": 24,
+  "frames_per_scene": 168,
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_seconds": 0.0,
+      "end_seconds": 7.0,
+      "camera": "Low-angle tracking shot, following Bobby as he approaches a glowing neon pizza oven.",
+      "setting": "Modern Roblox pizzeria interior, checkerboard floor, vibrant colors.",
+      "gestures_expressions": "Bobby has wide, excited eyes, mouth agape, tapping buttons on the oven panel.",
+      "story_action": "Bobby presses a button; the oven starts glowing intensely and emitting a fast stream of pizza boxes.",
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Check this out, infinite pizza!",
+          "start_seconds": 0.45
+        }
+      ],
+      "audio_cues": "Mechanical oven hum increasing in pitch; high-frequency 'ding' at 00:03.",
+      "nvidia_positive_prompt": "Roblox character Bobby, blue cap yellow shirt, standing before a glowing neon pizza oven. Oven ejects stacks of pizza boxes rapidly. Cinematic low-angle tracking shot, soft focus background, bright interior lighting.",
+      "nvidia_negative_prompt": "pixel art, text, blurry, dark, moody, scary, adult themes, low resolution, static, logo, watermark, UI elements.",
+      "continuity_in": "None (start of story).",
+      "continuity_out": "Bobby is looking back at Koko with excitement, pointing at the oven."
+    },
+    {
+      "scene_number": 2,
+      "start_seconds": 7.0,
+      "end_seconds": 14.0,
+      "camera": "Medium shot, side profile, capturing both characters.",
+      "setting": "Pizzeria counter, boxes starting to stack up quickly.",
+      "gestures_expressions": "Koko gasps, hands on her cheeks, eyes wide. Bobby looks proud.",
+      "story_action": "The pizza boxes continue to pile up rapidly, forcing Koko to take a step back.",
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Bobby, turn it off now!",
+          "start_seconds": 7.45
+        }
+      ],
+      "audio_cues": "Fast-paced 'thud-thud-thud' of boxes stacking; upbeat music becomes slightly chaotic.",
+      "nvidia_positive_prompt": "Roblox character Koko, purple hoodie, shocked facial expression, hands on cheeks. Bobby standing by a machine spewing stacks of pizza boxes. Piles of boxes filling the room rapidly. Medium side shot, clean studio lighting.",
+      "nvidia_negative_prompt": "pixel art, text, blurry, distorted anatomy, static background, low quality, UI, text overlays.",
+      "continuity_in": "Bobby gesturing to the growing pile of pizza boxes.",
+      "continuity_out": "Koko running towards the machine, Bobby trying to catch a falling box."
+    },
+    {
+      "scene_number": 3,
+      "start_seconds": 14.0,
+      "end_seconds": 21.0,
+      "camera": "Close-up of the control panel, followed by a quick pan to the mess.",
+      "setting": "The pizza machine control panel and the overflowing kitchen area.",
+      "gestures_expressions": "Bobby frantically clicking buttons with nervous sweat beads animation.",
+      "story_action": "Bobby tries to jam the machine, but it only speeds up, causing a cascade of pizza toppings to fly.",
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "The button is stuck! Help!",
+          "start_seconds": 14.45
+        }
+      ],
+      "audio_cues": "Aggressive mechanical grinding sound; squishing pizza noises.",
+      "nvidia_positive_prompt": "Roblox character Bobby, blue cap, frantically hitting buttons on a glitchy neon pizza oven. Close-up on hands and buttons, glowing interface. Dynamic camera pan, fast action motion blur, comical atmosphere.",
+      "nvidia_negative_prompt": "pixel art, static frame, blurry, dark, UI, logos, text, horror elements.",
+      "continuity_in": "Koko arriving behind Bobby at the machine.",
+      "continuity_out": "Both characters covered in pizza sauce and flour."
+    },
+    {
+      "scene_number": 4,
+      "start_seconds": 21.0,
+      "end_seconds": 28.0,
+      "camera": "Wide angle shot, zoom out.",
+      "setting": "Pizzeria floor now entirely covered in pizza boxes.",
+      "gestures_expressions": "Both Bobby and Koko covered in sauce, looking at each other and laughing, final hold gesture.",
+      "story_action": "The machine abruptly stops; silence fills the room. They stand amidst the pizza mountain, exhausted but smiling.",
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Pizza for a year, Bobby.",
+          "start_seconds": 21.45
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Who is hungry now?",
+          "start_seconds": 24.8
+        }
+      ],
+      "audio_cues": "Abrupt stop of the machine noise; chirping birds, light laughter, music ends on a playful note.",
+      "nvidia_positive_prompt": "Roblox characters Bobby and Koko, covered in pizza sauce, standing in a massive pile of pizza boxes. Wide angle shot, bright lighting, comedic expressions, laughing, final triumphant pose, high quality, 3D character design.",
+      "nvidia_negative_prompt": "pixel art, text, logos, blurry, sad, horror, low resolution, distorted faces, static, UI overlays.",
+      "continuity_in": "The machine stops smoking.",
+      "continuity_out": "Fade to black."
+    }
+  ],
+  "continuity_map": "Bobby: Blue cap, yellow shirt. Koko: Purple hoodie, pink hair ribbons. Setting: Pizzeria (fixed). Prop: Glowing pizza machine, pizza boxes. Lighting: Consistent bright indoor studio lighting."
+}
