@@ -1,14 +1,14 @@
 # KoalaTV Gemini Hourly Supervisor
 
-- Checked: 2026-12-20T22:45:04.090952+00:00
+- Checked: 2026-12-21T02:35:37.340321+00:00
 - AI supervisor: Gemini/gemini-3.1-flash-lite
 - Overall status: blocked
-- Summary: Production is blocked due to missing media assets for both current chart lists (Philippines and Billboard Global 200) and the lack of automated rendering progress. The current manifest shows 20 entries with zero completed renders. Historical upload receipts are present but invalidated due to quality issues; no fresh YouTube read-backs exist.
+- Summary: Production of Task #4 is stalled due to significant media acquisition and processing gaps. While the workplace API for targeted dispatch exists, the current workflow lacks necessary source media and lyric assets for the majority of the 20-entry chart list. No render output or valid YouTube releases exist.
 
 ## Findings
-- [critical] Asset Availability: 20 entries in the manifest are missing required components; 10 entries lack both audio and visual files, while the other 10 lack lyrics and background art. — Action: Verify local Android storage paths for MP3/artwork assets; ensure music_producer and lyric_video_producer are triggered to intake available media.
-- [critical] Rendering Workflow: Render count is 0/20. No output MP4 files exist in production/music_lyric_videos/rendered_offline_top10. — Action: Execute the FFmpeg rendering pipeline for entries where audio, lyrics, and artwork hashes are verified.
-- [medium] YouTube Ledger: 10 historical global entries are marked 'invalidated_bad_media_quality'; no fresh YouTube visibility check performed. — Action: Perform a fresh YouTube read-back to determine current status of these videos before further actions.
+- [critical] Asset Acquisition: 12 of 20 entries lack audio files; 19 of 20 entries lack lyric files, SRT, and background artwork in the current production environment. — Action: Verify local path configuration for media intake to ensure the cloud worker can access the required full-track MP3s.
+- [critical] Rendering: Zero MP4 files rendered; current manifestation status shows 0/20 QA-ready entries. — Action: Execute sequential media intake and processing for the first batch of entries as per the P0 mandate.
+- [medium] YouTube Ledger: 10 historical entries in Global territory are marked 'invalidated_bad_media_quality'; 10 Philippines entries were rejected via API error 'uploadLimitExceeded'. — Action: Perform a fresh YouTube read-back to verify current status of historical videos; do not retry rejected uploads without resetting quota or addressing limit constraints.
 
 ## Automatic recovery attempts
 - No safe transient retry was justified.
@@ -77,12 +77,12 @@
 - entry 16 srt_file missing
 
 ## Blockers
-- Missing audio/lyric/background assets for all 20 manifest entries.
-- Render pipeline failure/inactivity (0 output files).
-- YouTube API uploadLimitExceeded error from previous attempts remains unaddressed.
+- Missing audio and lyric source files for the majority of the 20-entry chart list.
+- YouTube uploadLimitExceeded error for Philippines chart entries.
+- Lack of rendered output and hash-bound reviewer approvals.
 
 ## Next actions
-- Verify and populate production/music_lyric_videos/source_assets with verified full-length MP3s and Gemini artwork.
-- Dispatch music_producer and lyric_video_producer to confirm asset integrity and generate missing SRT/LRC files.
-- Run the FFmpeg rendering pipeline only after all asset hashes (MP3, SRT, JPG) are validated.
-- Schedule YouTube visibility read-back for all existing video IDs (gji6faI8b3M, X0h4BMDmlUY, etc.) to confirm current channel state.
+- Music_chart_researcher: Update the manifest with verified source paths for the missing 12 audio files.
+- Lyric_video_producer: Align lyrics to the verified MP3s and generate LRC/SRT files.
+- Thumbnail_designer: Generate unique Gemini-prompted backgrounds for entry #1.
+- Reviewers: Perform mandatory hash-bound QA on the first completed audio/visual assembly once ready.
