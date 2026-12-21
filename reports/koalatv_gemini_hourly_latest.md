@@ -1,14 +1,14 @@
 # KoalaTV Gemini Hourly Supervisor
 
-- Checked: 2026-12-21T09:37:59.546981+00:00
+- Checked: 2026-12-21T19:55:43.862270+00:00
 - AI supervisor: Gemini/gemini-3.1-flash-lite
 - Overall status: blocked
-- Summary: The Roblox story-game production remains in a planned status with no materialized video assets. Weekly Top 10 music (Task #4) is blocked by missing source files and metadata. Previous YouTube uploads were invalidated due to quality issues or rejected by upload limits.
+- Summary: Production is blocked by a lack of source media and completed assets for the 20-entry Task #4 playlist. No valid releases exist for the current slate, and previous uploads are flagged with quality issues or channel-level upload limits.
 
 ## Findings
-- [critical] roblox_story_game: Production is in 'planned' status; no footage, rendering, or technical QA evidence exists for scheduled episodes. — Action: Execute the mandatory 2D pixel-art worker pipeline and verify composited scene frames.
-- [critical] music_lyric_videos: Manifest entries 1-20 lack required audio files, lyrics, SRTs, or background artwork for the majority of tracks. — Action: Acquire verified full-track MP3s and generate required LRC/SRT/Artwork assets.
-- [medium] youtube_publishing: 10 historical entries are marked 'invalidated_bad_media_quality'; 10 Philippines-region attempts were rejected due to 'uploadLimitExceeded'. — Action: Verify current channel upload quota and wait for reset before attempting new uploads.
+- [critical] media_assets: 18 of 20 entries are missing required MP3 audio, lyrics, SRT, and background artwork files. — Action: Execute the approved media acquisition and asset creation pipeline for entries 1-20.
+- [high] publishing: 10 historical entries are marked as invalidated_bad_media_quality; 10 Philippines entries are blocked by uploadLimitExceeded. — Action: Wait for YouTube upload limit reset; ensure future assets meet technical quality standards.
+- [medium] dispatch: Cloud worker is queued, but Task #4 remains in a blocked_external state due to lack of connected Android Termux/media-intake orchestration. — Action: Connect mobile media-intake assets to the cloud worker repository.
 
 ## Automatic recovery attempts
 - No safe transient retry was justified.
@@ -77,12 +77,12 @@
 - entry 16 srt_file missing
 
 ## Blockers
-- Missing audio and lyric assets for Task #4 manifest entries.
-- YouTube channel upload quota (400 uploadLimitExceeded).
-- Lack of materialized Roblox story-game video output.
+- Missing audio, lyric, and background media for entries 2-20
+- YouTube channel-level uploadLimitExceeded error
+- Lack of connectivity between Android media-intake and cloud production worker
 
 ## Next actions
-- Initialize 2D pixel-art pipeline for the next scheduled Roblox episode.
-- Acquire required MP3s and metadata for Task #4 entries as per owner-approved source policy.
-- Verify current YouTube upload capacity before attempting any new publication.
-- Materialize episode-specific storyboard and shot list for current Roblox slot.
+- Wait for YouTube upload limit reset to address the blocked Philippines chart entries.
+- Coordinate with the local Android worker to verify and hash-bind the remaining 19 MP3s and lyrics.
+- Run the established FFmpeg rendering pipeline only after full asset intake for each entry is verified.
+- Perform independent technical QA and hash-bound reviews before any further upload attempts.
