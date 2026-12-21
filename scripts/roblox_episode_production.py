@@ -684,6 +684,12 @@ def produce(task_id,episode_id):
                 "or set the GitHub Actions secret NVIDIA_COSMOS_ENDPOINT to the exact provisioned NVIDIA URL; "
                 "then retry this same episode ID."
             )
+        elif "ZHIPU_API_KEY" in error_text or "Zhipu video API" in error_text or "CogVideoX-Flash" in error_text:
+            blocker_category = "ZHIPU_COGVIDEOX_VIDEO_GENERATION"
+            next_action = (
+                "Check the ZHIPU_API_KEY repository secret, CogVideoX-Flash account eligibility, "
+                "and the provider's current free-tier concurrency/quota status; then retry this same episode ID."
+            )
         elif "rate limit or free-tier quota reached" in error_text or "RESOURCE_EXHAUSTED" in error_text:
             blocker_category = "GEMINI_FREE_TIER_RATE_LIMIT"
             next_action = "Wait for the provider-supplied cooldown and retry this same episode ID; keep the configured Gemini request pacing."
