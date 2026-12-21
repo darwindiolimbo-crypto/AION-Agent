@@ -132,8 +132,8 @@ def generate_story(task, episode_id):
         "start_seconds/end_seconds [0,7],[7,14],[14,21],[21,28]. Every scene must include camera, "
         "setting, gestures_expressions, story_action, dialogue (array; each record speaker and text), "
         "audio_cues, nvidia_positive_prompt and nvidia_negative_prompt, continuity_in and continuity_out. "
-        "Each positive prompt must be a self-contained moving-action prompt suitable for NVIDIA Cosmos 3 Nano "
-        "image2video, and must include camera motion, environment, Bobby and Koko's locked appearance, "
+        "Each positive prompt must be a self-contained moving-action prompt suitable for CogVideoX-Flash "
+        "text-to-video, and must include camera motion, environment, Bobby and Koko's locked appearance, "
         "specific action, gestures and expressions. Include all metadata fields needed for YouTube. "
         "Use optional short dialogue only; no more than 6 words per line. Use common English. "
         "No pixel-art, sprites, PNG frame sequences, still slideshows, text overlays or logos. "
@@ -553,7 +553,8 @@ def render_video(clips, voice, music, sfx, subtitles, output):
     volume=run(["ffmpeg","-nostdin","-hide_banner","-i",str(output),"-map","0:a:0","-af","volumedetect","-f","null","-"],180)
     match=re.search(r"mean_volume:\s*(-?\d+(?:\.\d+)?)\s*dB",volume)
     if not match or float(match.group(1))<=-42: raise RuntimeError("Final audio failed audible-level QA.")
-    return {"status":"passed","video_generator":"NVIDIA Cosmos 3 Nano","editor":"FFmpeg mux/transcode only; no generated scenes",
+    generator = "Zhipu CogVideoX-Flash" if os.getenv("AION_VIDEO_PROVIDER", "nvidia").strip().lower() == "zhipu" else "NVIDIA Cosmos 3 Nano"
+    return {"status":"passed","video_generator":generator,"editor":"FFmpeg mux/transcode only; no generated scenes",
         "duration_seconds":round(duration,3),"resolution":[WIDTH_OUT,HEIGHT_OUT],"frame_rate":OUTPUT_FPS,
         "video_codec":"h264","audio_codec":"aac","audio_mean_volume_db":float(match.group(1)),
         "file_bytes":output.stat().st_size,"sha256":file_digest(output),"full_decode":"passed","ffprobe":probe}
@@ -630,6 +631,7 @@ def produce(task_id,episode_id):
             "continuity_map": story.get("continuity_map", {}),
         })
         receipt["script_provider"]=provider
+        receipt["video_provider"]=os.getenv("AION_VIDEO_PROVIDER", "nvidia").strip().lower()
         scene_clips=render_frames(story,out); contact=make_contact_sheet(scene_clips,out); thumbnail=make_thumbnail(story,out,scene_clips)
         lines=[line for scene in story["scenes"] for line in scene["dialogue"]]
         audio_clips=asyncio.run(synthesize_lines(lines,out)); voice,subtitles=make_voice_track(story,out,audio_clips)
