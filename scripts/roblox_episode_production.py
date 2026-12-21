@@ -261,9 +261,72 @@ def nvidia_call(payload, label, timeout=2400):
     return result
 
 
+def render_zhipu_frames(story, output):
+    """Generate all four real scenes with free-tier CogVideoX-Flash; never use a slideshow fallback."""
+    from modules.zhipu_video import generate_clip
+    if not os.getenv("ZHIPU_API_KEY", "").strip():
+        raise RuntimeError("ZHIPU_API_KEY is missing; free CogVideoX-Flash production cannot start.")
+    scenes_dir = output / "cogvideox_scenes"
+    scenes_dir.mkdir(parents=True, exist_ok=True)
+    character_lock = json.dumps(story.get("character_lock", {}), ensure_ascii=False)
+    global_style = str(story.get("global_visual_style", "Polished 3D Roblox-inspired game animation."))
+    clips = []
+    receipts = []
+    for index, scene in enumerate(story["scenes"], 1):
+        prompt = (
+            "Original polished 3D Roblox-inspired game animation. Keep the same two blocky avatars "
+            "and exact outfits throughout. Character identity: " + character_lock + ". Visual style: "
+            + global_style + ". Scene action: " + str(scene["story_action"]) + ". Setting: "
+            + str(scene["setting"]) + ". Facial gestures and expressions: "
+            + str(scene["gestures_expressions"]) + ". Camera: " + str(scene["camera"])
+            + ". Continuous natural movement, expressive acting, playful family-friendly comedy, "
+            "stable character anatomy, no text, no logos."
+        )
+        raw_clip = scenes_dir / f"scene_{index:02d}_raw.mp4"
+        receipt = generate_clip(prompt, raw_clip, duration=10, size="1280x720", fps=30)
+        clip = scenes_dir / f"scene_{index:02d}.mp4"
+        run(["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-y",
+             "-i", str(raw_clip), "-t", str(DURATION_PER_SCENE), "-an",
+             "-vf", "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,fps=24",
+             "-c:v", "libx264", "-preset", "medium", "-crf", "18",
+             "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(clip)], 300)
+        probe = json.loads(run(["ffprobe", "-v", "error", "-show_entries",
+            "format=duration,size", "-show_entries", "stream=codec_type,codec_name,width,height",
+            "-of", "json", str(clip)], 90))
+        video_stream = next((x for x in probe.get("streams", []) if x.get("codec_type") == "video"), None)
+        duration = float(probe.get("format", {}).get("duration") or 0)
+        if not video_stream or video_stream.get("width") != WIDTH_OUT or video_stream.get("height") != HEIGHT_OUT or not 6.8 <= duration <= 7.2:
+            raise RuntimeError(f"CogVideoX scene {index} failed final 720p/7-second validation: {probe}")
+        receipt.update({
+            "scene_number": index,
+            "trimmed_output": str(clip.relative_to(ROOT)),
+            "trimmed_duration_seconds": round(duration, 3),
+            "trimmed_sha256": file_digest(clip),
+            "trimmed_bytes": clip.stat().st_size,
+        })
+        receipts.append(receipt)
+        clips.append(clip)
+        print(json.dumps({"generator": "Zhipu CogVideoX-Flash", **receipt}, ensure_ascii=False), flush=True)
+    if len(clips) != SCENE_COUNT:
+        raise RuntimeError("CogVideoX-Flash did not generate all four required scenes.")
+    write_json(output / "cogvideox_generation_receipt.json", {
+        "provider": "Zhipu AI",
+        "model": "cogvideox-flash",
+        "scene_count": len(receipts),
+        "generation_mode": "text-to-video",
+        "scenes": receipts,
+    })
+    return clips
+
+
 def render_frames(story, output):
+    video_provider = os.getenv("AION_VIDEO_PROVIDER", "nvidia").strip().lower()
+    if video_provider == "zhipu":
+        return render_zhipu_frames(story, output)
+    if video_provider != "nvidia":
+        raise RuntimeError("AION_VIDEO_PROVIDER must be explicitly set to 'zhipu' or 'nvidia'.")
     if not os.getenv("NVIDIA_API_KEY", "").strip():
-        raise RuntimeError("NVIDIA_API_KEY is required; procedural/FFmpeg video generation is disabled.")
+        raise RuntimeError("NVIDIA_API_KEY is required for the selected NVIDIA video provider.")
     scenes_dir = output / "nvidia_scenes"
     scenes_dir.mkdir(parents=True, exist_ok=True)
     character_lock = json.dumps(story.get("character_lock", {}), ensure_ascii=False)
@@ -641,10 +704,17 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__); parser.add_argument("--task-id",type=int,required=True); parser.add_argument("--episode-id",required=True)
     args=parser.parse_args()
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{2,79}",args.episode_id): parser.error("Invalid episode ID.")
-    try:
-        nvidia_api_key()
-    except RuntimeError as error:
-        raise SystemExit(str(error))
+    video_provider = os.getenv("AION_VIDEO_PROVIDER", "nvidia").strip().lower()
+    if video_provider == "zhipu":
+        if not os.getenv("ZHIPU_API_KEY", "").strip():
+            raise SystemExit("ZHIPU_API_KEY is missing. Add it as a GitHub Actions repository secret.")
+    elif video_provider == "nvidia":
+        try:
+            nvidia_api_key()
+        except RuntimeError as error:
+            raise SystemExit(str(error))
+    else:
+        raise SystemExit("AION_VIDEO_PROVIDER must be explicitly set to 'zhipu' or 'nvidia'.")
     if not shutil.which("ffmpeg") or not shutil.which("ffprobe"): raise SystemExit("FFmpeg/FFprobe are required only for editing and technical QA.")
     print(json.dumps(produce(args.task_id,args.episode_id),ensure_ascii=False,indent=2)); return 0
 
