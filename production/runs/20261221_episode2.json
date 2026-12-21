@@ -1,0 +1,40 @@
+{
+  "run_id": "20261221_episode2",
+  "completed_at": "2026-12-21T06:36:21.464377+00:00",
+  "video_path": "/home/runner/work/AION-Agent/AION-Agent/production/video_out/aion_20261221_episode2.mp4",
+  "video_url": "",
+  "publication_verified": false,
+  "plan": {
+    "topic_slug": "kokos-gumtree-capers-part-2",
+    "title": "The Great Eucalyptus Tickle Mystery",
+    "description": "Join Koko the mischievous koala in Episode 2 of Gumtree Capers as he solves the ultimate canopy tickle mystery! #KoalaAdventure #FamilyFun",
+    "tags": [
+      "Koala",
+      "KidsAnimation",
+      "GumtreeCapers",
+      "FamilyFun"
+    ],
+    "scenes": [
+      {
+        "narration": "Mmm... five more minutes, or five more eucalyptus drops? Whoa, is this branch doing the salsa without me?",
+        "headline": "Wake-Up Wiggles",
+        "accent_color": "#38BDF8"
+      },
+      {
+        "narration": "Morning Koko! Emergency alert, the leaves are having a laugh riot! Pip, my head is not a landing pad!",
+        "headline": "Enter Pip the Sugar Glider",
+        "accent_color": "#34D399"
+      },
+      {
+        "narration": "Target acquired! Prepare the tickle counter-attack. Gotcha, Uncle Koko! Tickle attack!",
+        "headline": "The Secret Blossom Grove",
+        "accent_color": "#F472B6"
+      },
+      {
+        "narration": "Alright giggle squad, naptime is officially open to everyone. Sweet dreams in the canopy!",
+        "headline": "Naptime Resolution",
+        "accent_color": "#FACC15"
+      }
+    ]
+  }
+}

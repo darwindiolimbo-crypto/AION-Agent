@@ -1,0 +1,39 @@
+{
+  "run_id": "20261221_episode1",
+  "completed_at": "2026-12-21T06:35:21.627069+00:00",
+  "video_path": "/home/runner/work/AION-Agent/AION-Agent/production/video_out/aion_20261221_episode1.mp4",
+  "video_url": "",
+  "publication_verified": false,
+  "plan": {
+    "topic_slug": "kokos-eucalyptus-escapade-part-1",
+    "title": "Koko's Mischievous Morning Munchies",
+    "description": "Join Koko the koala on an adorable animated morning adventure as he searches high and low for his favorite eucalyptus snacks. #KoalaAdventure #FamilyAnimation",
+    "tags": [
+      "Koala",
+      "Animation",
+      "FamilyViewing"
+    ],
+    "scenes": [
+      {
+        "narration": "Empty? Not a single crunchy leaf left? This is a national emergency of the highest snacking order!",
+        "headline": "A National Snacking Emergency",
+        "accent_color": "#38BDF8"
+      },
+      {
+        "narration": "Ah-ha! Where there are gardeners, there are gardens. And where there are gardens... there are mega-sized snacks!",
+        "headline": "The Search Begins Now",
+        "accent_color": "#38BDF8"
+      },
+      {
+        "narration": "Easy does it... steady paws... don't think about the drop... think about the crunchy green leaves!",
+        "headline": "Easy Does It Paws",
+        "accent_color": "#38BDF8"
+      },
+      {
+        "narration": "Jackpot! The eucalyptus gods have smiled upon my tummy and delivered the ultimate treasure.",
+        "headline": "The Ultimate Jackpots Found",
+        "accent_color": "#38BDF8"
+      }
+    ]
+  }
+}
