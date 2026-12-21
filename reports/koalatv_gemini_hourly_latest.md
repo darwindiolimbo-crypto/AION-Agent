@@ -1,14 +1,14 @@
 # KoalaTV Gemini Hourly Supervisor
 
-- Checked: 2026-12-21T02:35:37.340321+00:00
+- Checked: 2026-12-21T09:37:59.546981+00:00
 - AI supervisor: Gemini/gemini-3.1-flash-lite
 - Overall status: blocked
-- Summary: Production of Task #4 is stalled due to significant media acquisition and processing gaps. While the workplace API for targeted dispatch exists, the current workflow lacks necessary source media and lyric assets for the majority of the 20-entry chart list. No render output or valid YouTube releases exist.
+- Summary: The Roblox story-game production remains in a planned status with no materialized video assets. Weekly Top 10 music (Task #4) is blocked by missing source files and metadata. Previous YouTube uploads were invalidated due to quality issues or rejected by upload limits.
 
 ## Findings
-- [critical] Asset Acquisition: 12 of 20 entries lack audio files; 19 of 20 entries lack lyric files, SRT, and background artwork in the current production environment. — Action: Verify local path configuration for media intake to ensure the cloud worker can access the required full-track MP3s.
-- [critical] Rendering: Zero MP4 files rendered; current manifestation status shows 0/20 QA-ready entries. — Action: Execute sequential media intake and processing for the first batch of entries as per the P0 mandate.
-- [medium] YouTube Ledger: 10 historical entries in Global territory are marked 'invalidated_bad_media_quality'; 10 Philippines entries were rejected via API error 'uploadLimitExceeded'. — Action: Perform a fresh YouTube read-back to verify current status of historical videos; do not retry rejected uploads without resetting quota or addressing limit constraints.
+- [critical] roblox_story_game: Production is in 'planned' status; no footage, rendering, or technical QA evidence exists for scheduled episodes. — Action: Execute the mandatory 2D pixel-art worker pipeline and verify composited scene frames.
+- [critical] music_lyric_videos: Manifest entries 1-20 lack required audio files, lyrics, SRTs, or background artwork for the majority of tracks. — Action: Acquire verified full-track MP3s and generate required LRC/SRT/Artwork assets.
+- [medium] youtube_publishing: 10 historical entries are marked 'invalidated_bad_media_quality'; 10 Philippines-region attempts were rejected due to 'uploadLimitExceeded'. — Action: Verify current channel upload quota and wait for reset before attempting new uploads.
 
 ## Automatic recovery attempts
 - No safe transient retry was justified.
@@ -77,12 +77,12 @@
 - entry 16 srt_file missing
 
 ## Blockers
-- Missing audio and lyric source files for the majority of the 20-entry chart list.
-- YouTube uploadLimitExceeded error for Philippines chart entries.
-- Lack of rendered output and hash-bound reviewer approvals.
+- Missing audio and lyric assets for Task #4 manifest entries.
+- YouTube channel upload quota (400 uploadLimitExceeded).
+- Lack of materialized Roblox story-game video output.
 
 ## Next actions
-- Music_chart_researcher: Update the manifest with verified source paths for the missing 12 audio files.
-- Lyric_video_producer: Align lyrics to the verified MP3s and generate LRC/SRT files.
-- Thumbnail_designer: Generate unique Gemini-prompted backgrounds for entry #1.
-- Reviewers: Perform mandatory hash-bound QA on the first completed audio/visual assembly once ready.
+- Initialize 2D pixel-art pipeline for the next scheduled Roblox episode.
+- Acquire required MP3s and metadata for Task #4 entries as per owner-approved source policy.
+- Verify current YouTube upload capacity before attempting any new publication.
+- Materialize episode-specific storyboard and shot list for current Roblox slot.

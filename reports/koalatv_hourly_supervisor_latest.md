@@ -1,14 +1,14 @@
 # KoalaTV Hourly Supervisor Audit
 
-- Checked: 2026-12-21T10:35:37.179349+08:00
+- Checked: 2026-12-21T17:37:59.401387+08:00
 - Timezone: Asia/Manila
-- Owner focus: strict task-ID allowlist 202612112, 202612121, 202612122, 202612131, 202612132, 202612141, 202612142, 202612152, 202612161, 202612162, 202612171, 202612172, 202612181, 202612182, 202612191, 202612192, 202612201, 202612202, 42; animation, growth campaigns, creator discovery and unrelated work are paused.
+- Owner focus: strict task-ID allowlist 202612112, 202612121, 202612122, 202612131, 202612132, 202612141, 202612142, 202612152, 202612161, 202612162, 202612171, 202612172, 202612181, 202612182, 202612191, 202612192, 202612201, 202612202, 202612211, 42; animation, growth campaigns, creator discovery and unrelated work are paused.
 - Account Manager activity is limited to KoalaTV Top 10 release verification.
 
 ## Weekly department assignment audit
 
 - ISO week: 2026-W52
-- Assigned tasks: 19
+- Assigned tasks: 20
 - Still pending: 0
 - Task #42 (roblox_story_game): planned
 - Task #202612112 (roblox_story_game): review_required
@@ -29,6 +29,7 @@
 - Task #202612192 (roblox_story_game): review_required
 - Task #202612201 (roblox_story_game): review_required
 - Task #202612202 (roblox_story_game): review_required
+- Task #202612211 (roblox_story_game): review_required
 - No pending weekly assignments or priority Task 4 recovery needed.
 
 ## YouTube account baseline — BLOCKED
