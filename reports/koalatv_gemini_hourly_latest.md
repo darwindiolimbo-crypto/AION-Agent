@@ -1,14 +1,14 @@
 # KoalaTV Gemini Hourly Supervisor
 
-- Checked: 2026-12-21T19:55:43.862270+00:00
+- Checked: 2026-12-22T02:22:22.297134+00:00
 - AI supervisor: Gemini/gemini-3.1-flash-lite
 - Overall status: blocked
-- Summary: Production is blocked by a lack of source media and completed assets for the 20-entry Task #4 playlist. No valid releases exist for the current slate, and previous uploads are flagged with quality issues or channel-level upload limits.
+- Summary: The Roblox story-game production remains in a 'planned' status despite the 2026-12-11 directive. No episodes have been produced or materialized in the production directory. The music lyric-video program (Task #4) is currently blocked due to unfulfilled media assets and previous production failures.
 
 ## Findings
-- [critical] media_assets: 18 of 20 entries are missing required MP3 audio, lyrics, SRT, and background artwork files. — Action: Execute the approved media acquisition and asset creation pipeline for entries 1-20.
-- [high] publishing: 10 historical entries are marked as invalidated_bad_media_quality; 10 Philippines entries are blocked by uploadLimitExceeded. — Action: Wait for YouTube upload limit reset; ensure future assets meet technical quality standards.
-- [medium] dispatch: Cloud worker is queued, but Task #4 remains in a blocked_external state due to lack of connected Android Termux/media-intake orchestration. — Action: Connect mobile media-intake assets to the cloud worker repository.
+- [critical] roblox_story_game: Task #42 is status 'planned' with zero materialized episodes since 2026-12-11. No 2D pixel-art assets or rendered video files exist. — Action: Execute the materialized Roblox episode workflow for the current slot to generate initial assets and footage.
+- [high] music_lyric_videos: Task #4 remains blocked with 0 valid releases. 10 historical entries are marked 'invalidated_bad_media_quality' and 10 Philippines entries were rejected by YouTube with 'uploadLimitExceeded'. — Action: Do not attempt further uploads for Task #4 until the owner reviews the invalidation status and the YouTube account upload quota is reset.
+- [medium] infrastructure: The KoalaTV Hourly Gemini Supervisor workflow is currently 'in_progress' (run ID 50953238216). — Action: Monitor existing workflow completion; do not trigger overlapping supervisor runs.
 
 ## Automatic recovery attempts
 - No safe transient retry was justified.
@@ -77,12 +77,11 @@
 - entry 16 srt_file missing
 
 ## Blockers
-- Missing audio, lyric, and background media for entries 2-20
-- YouTube channel-level uploadLimitExceeded error
-- Lack of connectivity between Android media-intake and cloud production worker
+- Task #42 (Roblox) has no initialized production media.
+- Task #4 (Music) hit YouTube API 'uploadLimitExceeded' errors; quota reset required.
+- Missing audio and lyric assets for the majority of the 20-entry chart manifest.
 
 ## Next actions
-- Wait for YouTube upload limit reset to address the blocked Philippines chart entries.
-- Coordinate with the local Android worker to verify and hash-bind the remaining 19 MP3s and lyrics.
-- Run the established FFmpeg rendering pipeline only after full asset intake for each entry is verified.
-- Perform independent technical QA and hash-bound reviews before any further upload attempts.
+- Materialize and dispatch the Roblox episode workflow for the 2026-12-22-episode-2 slot.
+- Await YouTube account quota refresh before attempting further uploads for any department.
+- Verify availability of local audio/lyric assets for Task #4 entries before proceeding with render pipelines.
