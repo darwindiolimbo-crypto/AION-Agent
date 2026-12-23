@@ -1,14 +1,14 @@
 # KoalaTV Gemini Hourly Supervisor
 
-- Checked: 2026-12-22T22:24:39.865314+00:00
+- Checked: 2026-12-23T02:51:58.433375+00:00
 - AI supervisor: Gemini/gemini-3.1-flash-lite
 - Overall status: blocked
-- Summary: The KoalaTV supervisor audit confirms that the roblox_story_game department is the currently active production priority, yet the system remains blocked on the music-lyric-video Task #4 workflow with significant asset and media deficits. No new Roblox episodes have been materialized for the current date.
+- Summary: The KoalaTV music lyric production (Task #4) remains blocked due to critical missing assets across the required 20 entries and an unresolved source-acquisition limitation. No valid releases exist for the current slate, and no rendering operations have been executed.
 
 ## Findings
-- [critical] roblox_story_game: No episodes materialized for 2026-12-22 or 2026-12-23; the system is defaulting to the blocked music program. — Action: Execute the materialized episode production pipeline for Task 42 slot assignments.
-- [critical] music_lyric_videos: Task #4 remains in a backlog state with 20 manifest entries, 10 missing audio files, and 0 rendered MP4s. No YouTube releases are active or validated. — Action: Continue tracking Task #4 backlog per owner priority or transition focus fully to Roblox production as mandated by the 2026-12-11 directive.
-- [high] automation: The KoalaTV Hourly Gemini Supervisor workflow (Run 51185778508) is currently 'in_progress' and has not produced a completion artifact. — Action: Wait for current supervisor run completion before initiating further dispatch.
+- [critical] Asset Integrity: 19 of 20 entries lack background artwork; 19 of 20 lack LRC/SRT files; multiple entries lack valid audio files. — Action: Execute specialist discovery and intake workflow to acquire and verify all 20 required chart masters and corresponding lyric/artwork assets as per Task #4 spec.
+- [high] Cloud/Worker Connectivity: The Android-side asset discovery/intake path (Termux/Gemini Apps) is not connected to the GitHub Cloud Worker, preventing final render execution. — Action: Repair the integration between local Android asset intake and the GitHub Cloud Worker workflow.
+- [medium] Upload History: 10 historical global entries are marked as invalidated_bad_media_quality; 10 Philippines entries were rejected via 400 uploadLimitExceeded. — Action: Review YouTube account limits and media quality standards; do not re-upload existing invalidated files without resolution of identified defects.
 
 ## Automatic recovery attempts
 - No safe transient retry was justified.
@@ -77,11 +77,11 @@
 - entry 16 srt_file missing
 
 ## Blockers
-- Missing assets for Task 4 (music): 10 audio files, 20 lyric/SRT/background sets.
-- Lack of materialized episode assets for Task 42 (Roblox story-game).
-- Supervisory workflow is currently hung/in-progress.
+- Incomplete asset manifest for all 20 entries
+- Disconnected Android-to-Cloud production pipeline
+- YouTube upload limit exceeded for the current period
 
 ## Next actions
-- Supervisor to verify completion of Run 51185778508.
-- Materialize episode tasks for 2026-12-23 in the roblox_story_game department.
-- Perform asset integrity check on existing Task #4 audio holdings if production is to resume.
+- Establish direct synchronization between Android-side asset repositories and the cloud worker runtime.
+- Acquire and verify full-track audio, timed lyrics, and unique Gemini JPGs for all 20 entries before initiating any further render attempts.
+- Conduct formal technical QA and hash-bound review for each entry only after all assets are verified complete.
