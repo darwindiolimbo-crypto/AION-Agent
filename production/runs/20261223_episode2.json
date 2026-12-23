@@ -1,0 +1,39 @@
+{
+  "run_id": "20261223_episode2",
+  "completed_at": "2026-12-23T06:44:27.409788+00:00",
+  "video_path": "/home/runner/work/AION-Agent/AION-Agent/production/video_out/aion_20261223_episode2.mp4",
+  "video_url": "",
+  "publication_verified": false,
+  "plan": {
+    "topic_slug": "kips-eucalyptus-bubble-trouble-ep2",
+    "title": "Kip's Eucalyptus Bubble Trouble",
+    "description": "Join Kip the mischievous koala in Episode 2 as sticky eucalyptus bubbles take over the canopy! Watch our family-friendly adventures unfold with fun twists.",
+    "tags": [
+      "Koala",
+      "KidsAnimation",
+      "FamilyFun"
+    ],
+    "scenes": [
+      {
+        "narration": "Kip stirs up a batch of giant rainbow bubbles in the golden hour canopy, creating sticky chaos!",
+        "headline": "The Eucalyptus Elixir",
+        "accent_color": "#38BDF8"
+      },
+      {
+        "narration": "Pamela's polka-dot apron gets covered in sap as Kip tumbles headfirst into soft ferns.",
+        "headline": "The Sticky Situation",
+        "accent_color": "#34D399"
+      },
+      {
+        "narration": "With fresh river mint and teamwork, the canopy is restored just in time for twilight.",
+        "headline": "The Clever Clean-Up",
+        "accent_color": "#F43F5E"
+      },
+      {
+        "narration": "Under the silvery moonlight, Kip drifts off to sleep with a cozy yawn and a tiny snore.",
+        "headline": "The Twilight Giggles",
+        "accent_color": "#818CF8"
+      }
+    ]
+  }
+}

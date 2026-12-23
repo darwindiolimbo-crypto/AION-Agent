@@ -1,0 +1,41 @@
+{
+  "run_id": "20261223_episode1",
+  "completed_at": "2026-12-23T06:43:08.481179+00:00",
+  "video_path": "/home/runner/work/AION-Agent/AION-Agent/production/video_out/aion_20261223_episode1.mp4",
+  "video_url": "",
+  "publication_verified": false,
+  "plan": {
+    "topic_slug": "kokos-gum-leaf-giggles-ep1",
+    "title": "Koko's Gum-Leaf Giggles: Episode 1",
+    "description": "Join Koko the mischievous koala in Episode 1 for a morning awakening full of clumsy comedy and heart. #KoalaAdventures #KidsAnimation",
+    "tags": [
+      "Koala",
+      "Animation",
+      "FamilyFriendly",
+      "Comedy",
+      "Cartoon"
+    ],
+    "scenes": [
+      {
+        "narration": "Soft bushland sounds and marimba chords wake up a sleepy, furry koala with big plans for breakfast leaves.",
+        "headline": "The Eucalyptus Awakening",
+        "accent_color": "#38BDF8"
+      },
+      {
+        "narration": "Pizzicato strings set the mood for stealthy tip-toeing that leads right into a gravity-defying furry tumble.",
+        "headline": "The Breakfast Botch-Up",
+        "accent_color": "#34D399"
+      },
+      {
+        "narration": "Bounce into action with high-energy trampoline leaps and spirited climber chatter up the winding vine.",
+        "headline": "The Wobbly Rescue Mission",
+        "accent_color": "#FBBF24"
+      },
+      {
+        "narration": "Warm string melodies underscore a touching moment of sharing, sweet smiles, and a cheerful wink to finish.",
+        "headline": "The Great Gum-Leaf Sharing",
+        "accent_color": "#F472B6"
+      }
+    ]
+  }
+}
