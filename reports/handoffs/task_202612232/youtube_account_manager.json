@@ -10,10 +10,10 @@
   ],
   "outputs": [
     {
-      "log_path": "reports/agent_runs/task_202612232/20261223T105031749585Z_youtube_account_manager_failed.md"
+      "log_path": "reports/agent_runs/task_202612232/20261223T181213403226Z_youtube_account_manager_failed.md"
     }
   ],
   "evidence": [],
   "next_owner": "task_supervisor",
-  "created_at": "2026-12-23T10:50:31+00:00"
+  "created_at": "2026-12-23T18:12:13+00:00"
 }
