@@ -28,7 +28,8 @@
     202612221,
     202612222,
     202612231,
-    202612232
+    202612232,
+    202612242
   ],
   "pause_all_other_departments": true,
   "owner_directive": "2026-12-11: Replace the Top 10 music lyric-video department with funny, mischievous Roblox-character story-game production, two complete episodes per day.",
@@ -45,10 +46,10 @@
     "YouTube performs copyright detection and enforcement on submitted episodes; do not add independent pre-upload rights-clearance gates or predict Content ID outcomes."
   ],
   "last_materialized_episode": {
-    "episode_id": "2026-12-23-episode-1",
-    "task_id": 202612231,
-    "slot": "episode_1",
-    "materialized_at": "2026-12-23T14:56:30.875896+08:00"
+    "episode_id": "2026-12-24-episode-2",
+    "task_id": 202612242,
+    "slot": "episode_2",
+    "materialized_at": "2026-12-24T00:57:06.770929+08:00"
   },
   "dispatch_request": {
     "task_ids": [
