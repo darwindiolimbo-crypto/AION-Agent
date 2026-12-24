@@ -1,14 +1,14 @@
 # KoalaTV Gemini Hourly Supervisor
 
-- Checked: 2026-12-24T11:54:31.365312+00:00
+- Checked: 2026-12-24T19:12:44.316850+00:00
 - AI supervisor: Gemini/gemini-3.1-flash-lite
 - Overall status: blocked
-- Summary: Current production for Task #4 is blocked by a lack of source media assets (audio, lyrics, and artwork) for the 20-entry chart slate, compounded by the previous systemic invalidation of 10 Global Top 10 entries and the 10 Philippines Top 10 upload limit rejections. No valid video releases currently exist for the active production cycle.
+- Summary: Production of Task #4 (weekly music) is blocked by missing source assets and the prioritization of roblox_story_game under current owner directive. No new music lyric videos have been rendered or published.
 
 ## Findings
-- [critical] Asset Acquisition: Manifest shows 0 audio/lyrics/artwork files for entries 11-20; entries 1-10 are missing artwork, lyrics, and SRT files. — Action: Execute the source-intake adapter to ingest valid MP3s and generate/source missing lyrics and artwork per production requirements.
-- [critical] YouTube Publishing: 10 Philippines upload attempts failed with 'uploadLimitExceeded'; no new uploads attempted since rejections. — Action: Verify current daily quota availability with YouTube API before attempting further batch uploads.
-- [medium] Technical QA: 10 historical Global entries were invalidated due to distorted audio/shortened duration (approx 1:01). — Action: Re-render the 10 Global entries using the full-length MP3 source and verify duration/codec before re-submission.
+- [critical] production_pipeline: Owner directive 2026-12-11 mandates the suspension of the music program in favor of roblox_story_game. Task #4 music production remains stalled with 20/20 entries lacking required media/assets. — Action: Maintain current department focus on roblox_story_game per active scope settings.
+- [high] asset_integrity: 18 of 20 music entries lack the required audio source; all entries lack lyric files, SRT files, and unique Gemini-generated backgrounds. — Action: Do not attempt music production while Roblox department focus is active.
+- [medium] workplace_dispatch: No task-run command exists for the requested granular dispatch; current system is currently processing the Roblox series as per owner instruction. — Action: Continue with the scheduled Roblox episode releases.
 
 ## Automatic recovery attempts
 - No safe transient retry was justified.
@@ -77,13 +77,11 @@
 - entry 16 srt_file missing
 
 ## Blockers
-- Missing audio/lyrics/artwork assets for the current 20-entry chart cycle.
-- YouTube API upload limit (uploadLimitExceeded) for the Philippines territory.
-- Lack of verified full-length renders for the Global Top 10 entries.
+- Departmental focus is restricted to roblox_story_game by owner mandate.
+- Critical missing source assets for all 20 music entries.
+- Requirement for four independent hash-bound reviews remains unaddressed for music assets.
 
 ## Next actions
-- Ingest mandatory audio, lyric, and artwork assets for all 20 entries into the production pipeline.
-- Perform technical QA and hash-bound review for each complete asset package.
-- Retry rendering for the 10 Global Top 10 entries using corrected full-length source files.
-- Check daily YouTube quota status before queuing any further upload operations.
-- Run independent 4-person hash-bound approval cycle for QA-passed entries prior to publishing.
+- Execute scheduled Roblox episode production for the current day.
+- Verify integrity of existing Roblox episode assets.
+- Retain music production data as historical record only; do not attempt rendering until owner reverses department focus.
