@@ -1,14 +1,14 @@
 # KoalaTV Gemini Hourly Supervisor
 
-- Checked: 2026-12-23T23:28:07.378605+00:00
+- Checked: 2026-12-24T03:40:16.007957+00:00
 - AI supervisor: Gemini/gemini-3.1-flash-lite
 - Overall status: blocked
-- Summary: Roblox story-game production is failing to initiate due to missing localized 2D asset pipeline integration, and the weekly music Task #4 remains in a state of pending source acquisition with significant missing media files.
+- Summary: Production is currently blocked by an unresolved source-acquisition limitation and the suspension of the music department in favor of the Roblox Story Game program. Task #4 remains in the backlog without active assets, while the Roblox Story Game department lacks active materialization for current calendar dates.
 
 ## Findings
-- [critical] roblox_story_game: Production state is 'planned' but inactive; the mandatory 2D pixel-art worker pipeline (pixel_art_director, sprite_animator, etc.) has no registered execution receipts or production artifacts in production/roblox_story_game. — Action: Execute the mandatory pixel-art worker pipeline for the current episode slot to generate required PNG sprites and backgrounds before video assembly.
-- [high] weekly_music_task_4: Manifest shows 20 entries with widespread missing audio, lyrics, SRT and background files; 10 historical entries remain 'invalidated_bad_media_quality' with no valid new releases. — Action: Verify exact MP3 file integrity in local storage and re-run lyric synchronization for verified assets; ensure manifest status is updated only after asset validation.
-- [medium] supervisor_consistency: GitHub Actions run 51463572972 is currently in progress; recent hourly runs experienced intermittent failures. — Action: Await completion of current workflow run and monitor for consistent agent handoff success.
+- [critical] Departmental Scope: Owner directive 2026-12-11 mandates the replacement of the music department with the roblox_story_game department. Task #4 (Music) is blocked by owner-scope policy. — Action: Maintain department suspension as per owner directive; focus on materializing pending Roblox episodes.
+- [high] Production Execution: Roblox production (Task 42) is in 'planned' status; no recent episodes have been materialized or rendered since the 2026-12-24T00:57:06.770929+08:00 production of 2026-12-24-episode-2. — Action: Materialize subsequent slots per the daily 09:00/18:00 schedule and initiate the 2D pixel-art pipeline.
+- [medium] Technical Infrastructure: The KoalaTV Hourly Gemini Supervisor workflow is currently stuck in 'in_progress' (Run 51502359500) as of 2026-12-24T03:40:04Z. — Action: Allow the supervisor run to complete or timeout naturally before initiating manual intervention.
 
 ## Automatic recovery attempts
 - No safe transient retry was justified.
@@ -77,11 +77,11 @@
 - entry 16 srt_file missing
 
 ## Blockers
-- Missing 2D pixel-art production assets for Roblox story-game episodes.
-- Widespread missing media (audio/lyrics/backgrounds) for Task #4 music entries.
-- No valid YouTube releases for the current 20-entry chart slate.
+- Departmental focus is strictly restricted to roblox_story_game.
+- Music department assets (Task #4) are in a backlog state, disconnected from active production.
+- No active materialization for Roblox episodes post 2026-12-24-episode-2.
 
 ## Next actions
-- Dispatch pixel_art_director and character/background artists for Task 42 to satisfy mandatory 2D asset requirements.
-- Validate existing local MP3 repository against manifest requirements to isolate specific missing media for Task #4.
-- Verify YouTube API visibility for previous uploads before scheduling any new publishing events to avoid further uploadLimitExceeded errors.
+- Monitor active supervisor run 51502359500 completion.
+- Materialize the next available episode slot for the Roblox Story Game department.
+- Dispatch the mandatory pixel-art worker pipeline for upcoming episodes.
