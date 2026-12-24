@@ -1,14 +1,14 @@
 # KoalaTV Gemini Hourly Supervisor
 
-- Checked: 2026-12-24T19:12:44.316850+00:00
+- Checked: 2026-12-24T23:44:36.466757+00:00
 - AI supervisor: Gemini/gemini-3.1-flash-lite
 - Overall status: blocked
-- Summary: Production of Task #4 (weekly music) is blocked by missing source assets and the prioritization of roblox_story_game under current owner directive. No new music lyric videos have been rendered or published.
+- Summary: Task #4 (Weekly Top 10 Music) production is blocked by significant asset availability issues, missing media for 19 of 20 entries, and a lack of valid current releases. The underlying infrastructure (Android Termux/Gemini Apps integration) remains disconnected from the cloud worker, preventing automated asset intake and rendering.
 
 ## Findings
-- [critical] production_pipeline: Owner directive 2026-12-11 mandates the suspension of the music program in favor of roblox_story_game. Task #4 music production remains stalled with 20/20 entries lacking required media/assets. — Action: Maintain current department focus on roblox_story_game per active scope settings.
-- [high] asset_integrity: 18 of 20 music entries lack the required audio source; all entries lack lyric files, SRT files, and unique Gemini-generated backgrounds. — Action: Do not attempt music production while Roblox department focus is active.
-- [medium] workplace_dispatch: No task-run command exists for the requested granular dispatch; current system is currently processing the Roblox series as per owner instruction. — Action: Continue with the scheduled Roblox episode releases.
+- [critical] Asset Availability: 19 out of 20 manifest entries are missing core media (audio/lyrics/background). 0 of 20 entries have rendered MP4 files. — Action: Enable the bridge between Android Termux and the cloud worker for media synchronization.
+- [high] YouTube Ledger: 10 historical entries are marked 'invalidated_bad_media_quality'; 10 further attempts resulted in 'uploadLimitExceeded'. Zero valid releases exist for the current 20-entry chart slate. — Action: Verify current YouTube account status and clear any existing upload limits before proceeding with new renders.
+- [medium] Dispatch Logic: Cloud worker lacks the capability to perform media-intensive operations (rendering/uploading) which are gated to separate workflows. — Action: Standardize the workflow dispatch to explicitly route media-processing tasks to the authorized offline render environment.
 
 ## Automatic recovery attempts
 - No safe transient retry was justified.
@@ -77,11 +77,11 @@
 - entry 16 srt_file missing
 
 ## Blockers
-- Departmental focus is restricted to roblox_story_game by owner mandate.
-- Critical missing source assets for all 20 music entries.
-- Requirement for four independent hash-bound reviews remains unaddressed for music assets.
+- Disconnected Android Termux/Gemini Apps environment.
+- Missing audio/lyric/background files for 19/20 manifest entries.
+- YouTube upload limit (uploadLimitExceeded) reached for Philippines territory.
 
 ## Next actions
-- Execute scheduled Roblox episode production for the current day.
-- Verify integrity of existing Roblox episode assets.
-- Retain music production data as historical record only; do not attempt rendering until owner reverses department focus.
+- Perform a fresh YouTube read-back to verify the status of the 10 invalidated historical videos.
+- Coordinate with the offline render environment to verify if the 20-entry media package can be materialized.
+- Once media is available, initiate hash-bound independent reviews as per KoalaTV policy.
