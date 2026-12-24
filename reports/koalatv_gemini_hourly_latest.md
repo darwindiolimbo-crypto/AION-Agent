@@ -1,14 +1,14 @@
 # KoalaTV Gemini Hourly Supervisor
 
-- Checked: 2026-12-24T03:40:16.007957+00:00
+- Checked: 2026-12-24T11:54:31.365312+00:00
 - AI supervisor: Gemini/gemini-3.1-flash-lite
 - Overall status: blocked
-- Summary: Production is currently blocked by an unresolved source-acquisition limitation and the suspension of the music department in favor of the Roblox Story Game program. Task #4 remains in the backlog without active assets, while the Roblox Story Game department lacks active materialization for current calendar dates.
+- Summary: Current production for Task #4 is blocked by a lack of source media assets (audio, lyrics, and artwork) for the 20-entry chart slate, compounded by the previous systemic invalidation of 10 Global Top 10 entries and the 10 Philippines Top 10 upload limit rejections. No valid video releases currently exist for the active production cycle.
 
 ## Findings
-- [critical] Departmental Scope: Owner directive 2026-12-11 mandates the replacement of the music department with the roblox_story_game department. Task #4 (Music) is blocked by owner-scope policy. — Action: Maintain department suspension as per owner directive; focus on materializing pending Roblox episodes.
-- [high] Production Execution: Roblox production (Task 42) is in 'planned' status; no recent episodes have been materialized or rendered since the 2026-12-24T00:57:06.770929+08:00 production of 2026-12-24-episode-2. — Action: Materialize subsequent slots per the daily 09:00/18:00 schedule and initiate the 2D pixel-art pipeline.
-- [medium] Technical Infrastructure: The KoalaTV Hourly Gemini Supervisor workflow is currently stuck in 'in_progress' (Run 51502359500) as of 2026-12-24T03:40:04Z. — Action: Allow the supervisor run to complete or timeout naturally before initiating manual intervention.
+- [critical] Asset Acquisition: Manifest shows 0 audio/lyrics/artwork files for entries 11-20; entries 1-10 are missing artwork, lyrics, and SRT files. — Action: Execute the source-intake adapter to ingest valid MP3s and generate/source missing lyrics and artwork per production requirements.
+- [critical] YouTube Publishing: 10 Philippines upload attempts failed with 'uploadLimitExceeded'; no new uploads attempted since rejections. — Action: Verify current daily quota availability with YouTube API before attempting further batch uploads.
+- [medium] Technical QA: 10 historical Global entries were invalidated due to distorted audio/shortened duration (approx 1:01). — Action: Re-render the 10 Global entries using the full-length MP3 source and verify duration/codec before re-submission.
 
 ## Automatic recovery attempts
 - No safe transient retry was justified.
@@ -77,11 +77,13 @@
 - entry 16 srt_file missing
 
 ## Blockers
-- Departmental focus is strictly restricted to roblox_story_game.
-- Music department assets (Task #4) are in a backlog state, disconnected from active production.
-- No active materialization for Roblox episodes post 2026-12-24-episode-2.
+- Missing audio/lyrics/artwork assets for the current 20-entry chart cycle.
+- YouTube API upload limit (uploadLimitExceeded) for the Philippines territory.
+- Lack of verified full-length renders for the Global Top 10 entries.
 
 ## Next actions
-- Monitor active supervisor run 51502359500 completion.
-- Materialize the next available episode slot for the Roblox Story Game department.
-- Dispatch the mandatory pixel-art worker pipeline for upcoming episodes.
+- Ingest mandatory audio, lyric, and artwork assets for all 20 entries into the production pipeline.
+- Perform technical QA and hash-bound review for each complete asset package.
+- Retry rendering for the 10 Global Top 10 entries using corrected full-length source files.
+- Check daily YouTube quota status before queuing any further upload operations.
+- Run independent 4-person hash-bound approval cycle for QA-passed entries prior to publishing.
