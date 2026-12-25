@@ -1,0 +1,41 @@
+{
+  "run_id": "20261225_episode2",
+  "completed_at": "2026-12-25T07:12:21.955420+00:00",
+  "video_path": "/home/runner/work/AION-Agent/AION-Agent/production/video_out/aion_20261225_episode2.mp4",
+  "video_url": "",
+  "publication_verified": false,
+  "plan": {
+    "topic_slug": "kokos-gum-leaf-capers-ep2",
+    "title": "Koko's Gum-Leaf Capers: Episode 2 - The Cloud Bounce Playground",
+    "description": "Join Barnaby the mischievous koala in Episode 2 as he discovers colorful picnic cushions and creates a magical bounce-course for all his forest friends! #KoalaAdventure #KidsAnimation",
+    "tags": [
+      "Koala",
+      "KidsAnimation",
+      "CuteAnimals",
+      "FamilyFriendly",
+      "Storytime"
+    ],
+    "scenes": [
+      {
+        "narration": "Barnaby spots fluffy cloud-pillows dropped right from the sky for a brand new adventure!",
+        "headline": "The Secret Cushion Discovery",
+        "accent_color": "#38BDF8"
+      },
+      {
+        "narration": "Gravity is officially broken as Barnaby tests out the ultimate eucalyptus bounce-course.",
+        "headline": "The Wobbly Boing Test",
+        "accent_color": "#FB7185"
+      },
+      {
+        "narration": "Pip and Matilda arrive just in time to inspect Barnaby's surprise cushion arrangement.",
+        "headline": "Caught in the Act",
+        "accent_color": "#34D399"
+      },
+      {
+        "narration": "All the forest friends join in for a joyful evening of bouncing under the sunset.",
+        "headline": "The Great Forest Bounce",
+        "accent_color": "#FBBF24"
+      }
+    ]
+  }
+}
