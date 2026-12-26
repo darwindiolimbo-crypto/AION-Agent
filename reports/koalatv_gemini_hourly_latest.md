@@ -1,14 +1,14 @@
 # KoalaTV Gemini Hourly Supervisor
 
-- Checked: 2026-12-26T08:59:31.679544+00:00
+- Checked: 2026-12-26T15:51:49.428772+00:00
 - AI supervisor: Gemini/gemini-3.1-flash-lite
-- Overall status: attention
-- Summary: The Roblox story-game department is active and P0, but production of daily episodes is not materialized, while Task #4 (Music) remains blocked by source-acquisition and rendering gaps.
+- Overall status: blocked
+- Summary: Roblox story-game production (Task #42) is pending and lacks materialized episode assets; weekly music (Task #4) is stalled due to media-acquisition and renderer-path limitations.
 
 ## Findings
-- [critical] roblox_story_game: Task #42 is planned but no episode slots for 2026-12-26 have been materialized; production is behind schedule. — Action: Execute the materialization logic for 2026-12-26 episodes (slot 1 and 2) to trigger asset intake and scene composition.
-- [high] music_task_4: Manifest entries exist (20), but discovery has not resulted in successful audio acquisition for most entries; render_count is 0. — Action: Verify if the audio adapter is correctly pointed at the repository's local media storage as per current policy.
-- [medium] youtube_management: 10 historical music uploads are flagged as 'invalidated_bad_media_quality'; 10 subsequent Philippine uploads were rejected by YouTube API quota. — Action: Perform a fresh YouTube read-back to confirm current video visibility and check API quota status before scheduling further uploads.
+- [critical] roblox_story_game: Task #42 status is 'planned'. No episode assets (scripts, storyboards, sprites, rendered footage) have been created or materialized. — Action: Execute the materialized episode workflow for today's slots (09:00 and 18:00) using the pixel-art pipeline.
+- [high] music_lyric_videos: Task #4 has 20 manifest entries but 0 rendered MP4 files. The media-intake/discovery path remains disconnected from cloud-rendering. — Action: Continue independent work on Task #42; do not attempt further music renders until the media/render bridge is confirmed.
+- [medium] dispatch_infrastructure: Hourly supervisor GitHub Action #51970956163 is currently in_progress. — Action: Allow the supervisor run to complete; do not manual-trigger duplicate workflows.
 
 ## Automatic recovery attempts
 - No safe transient retry was justified.
@@ -77,12 +77,12 @@
 - entry 16 srt_file missing
 
 ## Blockers
-- Missing localized MP3 files for Task #4 entries
-- Unmaterialized episode tasks for 2026-12-26 Roblox story-game schedule
-- API upload limit exhaustion on YouTube channel
+- Missing materialization of daily episodes for Task #42
+- Music lyric video production (Task #4) audio/artwork asset availability in cloud worker
+- Lack of verified rendered MP4 outputs for active tasks
 
 ## Next actions
-- Materialize 2026-12-26 episode tasks for the Roblox story-game department.
-- Verify local storage path for audio files to resolve music intake blockers.
-- Perform YouTube API quota check and read-back for existing video IDs.
-- Dispatch specialist agents for the first scheduled Roblox episode of the day.
+- Dispatch specialist agents for today's Task #42 episode materialization.
+- Require hashes for all generated PNG sprites and scene clips before video assembly.
+- Verify YouTube API visibility for the last 10 invalidated music uploads before any new production activity.
+- Finalize technical QA for episode-specific assets.
