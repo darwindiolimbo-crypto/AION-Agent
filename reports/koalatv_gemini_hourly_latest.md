@@ -1,14 +1,14 @@
 # KoalaTV Gemini Hourly Supervisor
 
-- Checked: 2026-12-26T01:41:01.093056+00:00
+- Checked: 2026-12-26T08:59:31.679544+00:00
 - AI supervisor: Gemini/gemini-3.1-flash-lite
-- Overall status: blocked
-- Summary: Production of music lyric videos for Task #4 is currently blocked by multiple missing asset categories and unresolved source-acquisition limitations. While YouTube API receipts exist for historical global entries, those entries remain invalidated due to poor media quality. No valid releases have been achieved for the current chart slate.
+- Overall status: attention
+- Summary: The Roblox story-game department is active and P0, but production of daily episodes is not materialized, while Task #4 (Music) remains blocked by source-acquisition and rendering gaps.
 
 ## Findings
-- [critical] asset_integrity: 18 of 20 manifest entries are missing audio files; all 20 entries lack synchronized lyrics (LRC/SRT) and unique artwork files. — Action: Verify asset acquisition pipeline to ensure full-length MP3s and lyrics are correctly populated in the `production/music_lyric_videos/` directory.
-- [high] production_workflow: Current cloud worker logic lacks automated media discovery and rendering, resulting in 0 rendered MP4s. — Action: Integrate the Android Termux-based FFmpeg rendering pipeline to process verified MP3/lyric pairs into 1080p MP4s.
-- [medium] youtube_account: Historical Philippines upload attempts were rejected with 'uploadLimitExceeded' (HTTP 400). — Action: Monitor YouTube channel quota status and prioritize high-quality renders for remaining upload slots.
+- [critical] roblox_story_game: Task #42 is planned but no episode slots for 2026-12-26 have been materialized; production is behind schedule. — Action: Execute the materialization logic for 2026-12-26 episodes (slot 1 and 2) to trigger asset intake and scene composition.
+- [high] music_task_4: Manifest entries exist (20), but discovery has not resulted in successful audio acquisition for most entries; render_count is 0. — Action: Verify if the audio adapter is correctly pointed at the repository's local media storage as per current policy.
+- [medium] youtube_management: 10 historical music uploads are flagged as 'invalidated_bad_media_quality'; 10 subsequent Philippine uploads were rejected by YouTube API quota. — Action: Perform a fresh YouTube read-back to confirm current video visibility and check API quota status before scheduling further uploads.
 
 ## Automatic recovery attempts
 - No safe transient retry was justified.
@@ -77,11 +77,12 @@
 - entry 16 srt_file missing
 
 ## Blockers
-- Missing media files (audio, lyrics, background) for majority of manifest entries
-- No valid 1080p rendered MP4 outputs
-- Upload limit exceeded for Philippines-territory assets
+- Missing localized MP3 files for Task #4 entries
+- Unmaterialized episode tasks for 2026-12-26 Roblox story-game schedule
+- API upload limit exhaustion on YouTube channel
 
 ## Next actions
-- Initialize asset intake for current Philippines and Global 200 Top 10 chart entries per manifest.
-- Perform technical QA and hash-bound validation once assets are present.
-- Verify YouTube channel visibility and upload quota before executing further uploads.
+- Materialize 2026-12-26 episode tasks for the Roblox story-game department.
+- Verify local storage path for audio files to resolve music intake blockers.
+- Perform YouTube API quota check and read-back for existing video IDs.
+- Dispatch specialist agents for the first scheduled Roblox episode of the day.
