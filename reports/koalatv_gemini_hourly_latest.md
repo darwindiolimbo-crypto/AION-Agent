@@ -1,14 +1,14 @@
 # KoalaTV Gemini Hourly Supervisor
 
-- Checked: 2026-12-25T20:49:24.897867+00:00
+- Checked: 2026-12-26T01:41:01.093056+00:00
 - AI supervisor: Gemini/gemini-3.1-flash-lite
 - Overall status: blocked
-- Summary: Task #4 (Weekly Top 10) production is stalled due to unresolved source-asset availability and previous media-quality invalidations. The current workflow has no valid 1080p rendered outputs or authorized releases for the 20-entry chart slate. Roblox animation production is planned but currently lacks materialized daily episodes.
+- Summary: Production of music lyric videos for Task #4 is currently blocked by multiple missing asset categories and unresolved source-acquisition limitations. While YouTube API receipts exist for historical global entries, those entries remain invalidated due to poor media quality. No valid releases have been achieved for the current chart slate.
 
 ## Findings
-- [critical] Asset Availability: 16 of 20 entries in the current chart manifest lack required audio, lyric, or background assets. 0 full-length rendered MP4s exist for the current 20-entry cycle. — Action: Specialist agents must acquire verifiable full-length audio and generate required LRC/SRT/artwork for the remaining entries in Task #4.
-- [high] Historical Ledger: 10 historical global entries were marked 'invalidated_bad_media_quality'; no new valid renders or uploads have been generated to replace these. — Action: Do not delete historical records. Re-render affected entries with verified full-length audio and correct technical QA standards.
-- [medium] Workflow Status: Roblox story-game production (Task #42) is in 'planned' status without materialized daily episodes since inception. — Action: Execute the scheduled daily episode materialization for the Roblox department as per owner directive.
+- [critical] asset_integrity: 18 of 20 manifest entries are missing audio files; all 20 entries lack synchronized lyrics (LRC/SRT) and unique artwork files. — Action: Verify asset acquisition pipeline to ensure full-length MP3s and lyrics are correctly populated in the `production/music_lyric_videos/` directory.
+- [high] production_workflow: Current cloud worker logic lacks automated media discovery and rendering, resulting in 0 rendered MP4s. — Action: Integrate the Android Termux-based FFmpeg rendering pipeline to process verified MP3/lyric pairs into 1080p MP4s.
+- [medium] youtube_account: Historical Philippines upload attempts were rejected with 'uploadLimitExceeded' (HTTP 400). — Action: Monitor YouTube channel quota status and prioritize high-quality renders for remaining upload slots.
 
 ## Automatic recovery attempts
 - No safe transient retry was justified.
@@ -77,11 +77,11 @@
 - entry 16 srt_file missing
 
 ## Blockers
-- Missing audio, lyrics, and artwork for majority of chart entries.
-- No valid 1080p MP4 renders produced for current production cycle.
-- Roblox department requires materialization of daily episode slots.
+- Missing media files (audio, lyrics, background) for majority of manifest entries
+- No valid 1080p rendered MP4 outputs
+- Upload limit exceeded for Philippines-territory assets
 
 ## Next actions
-- Run asset acquisition for Task #4 missing files (audio, lyrics, background) in sequential order.
-- Materialize Roblox episodes for today's slots (Task #42).
-- Perform technical QA and hash-bound review for any new generated renders before queuing for YouTube upload.
+- Initialize asset intake for current Philippines and Global 200 Top 10 chart entries per manifest.
+- Perform technical QA and hash-bound validation once assets are present.
+- Verify YouTube channel visibility and upload quota before executing further uploads.
