@@ -1,14 +1,14 @@
 # KoalaTV Gemini Hourly Supervisor
 
-- Checked: 2026-12-27T06:26:37.169769+00:00
+- Checked: 2026-12-27T13:54:14.432196+00:00
 - AI supervisor: Gemini/gemini-3.1-flash-lite
 - Overall status: blocked
-- Summary: Roblox production workflow (Task #42) is in a 'planned' state without materialized episode footage or finalized technical assets. The legacy Task #4 music production is blocked due to unresolved media acquisition and rendering issues, as well as YouTube upload limitations. No production output (MP4s) has been generated for the new Roblox direction.
+- Summary: Production of Task #4 (Weekly Music) is blocked by missing source assets and the need to transition to the owner-authorized Roblox Story-Game program. The music chart manifests remain incomplete, with widespread missing audio, lyrics, and background assets. YouTube uploads remain suspended due to historical limit exceedance and media quality invalidations.
 
 ## Findings
-- [critical] roblox_story_game: Task #42 is status 'planned' with no materialized footage or rendered video assets, despite being the P0 priority mandate since 2026-12-11. — Action: Execute the pixel-art worker pipeline and trigger scene composition to produce the first mandated episodes.
-- [high] music_lyric_videos: 20 entries in the manifest lack consistent audio/lyric/background assets; 0 valid releases in the current chart slate. — Action: Verify existing local MP3 repository vs. manifest and trigger lyric alignment/render pipeline for available tracks.
-- [medium] youtube_publishing: Previous Philippines chart attempts rejected with 'uploadLimitExceeded' (HTTP 400). — Action: Monitor account status for quota reset before attempting further uploads; do not re-attempt until limit clears.
+- [critical] production_scope: Owner directive dated 2026-12-11 mandates a shift from music lyric-videos to Roblox Story-Game production. Task #4 (Music) remains in the backlog but is superseded by the new P0 daily Roblox series. — Action: Complete the transition to roblox_story_game series; preserve music production data as historical records only.
+- [high] asset_integrity: 19 of 20 entries in the current music manifest lack required audio, lyrics, or background files. Only 1 entry has a complete file set (minus background). — Action: Do not attempt to render music videos until all assets are verified present.
+- [medium] publishing: YouTube returns 'uploadLimitExceeded' (HTTP 400) for recent attempts. Previous uploads were invalidated due to poor media quality. — Action: Cease further upload attempts for music content until media quality and channel limits are addressed.
 
 ## Automatic recovery attempts
 - No safe transient retry was justified.
@@ -77,12 +77,11 @@
 - entry 16 srt_file missing
 
 ## Blockers
-- Missing episode footage and rendered assets for Task #42 (Roblox Story Game).
-- Missing audio, lyrics, and artwork for majority of Task #4 manifest entries.
-- YouTube account upload limit exceeded (uploadLimitExceeded).
+- Insufficient source media for weekly music chart entries.
+- YouTube API upload limit exhaustion.
+- Prioritized transition to roblox_story_game series.
 
 ## Next actions
-- Materialize Task 202612122 (Roblox Episode 2) per owner recovery request.
-- Dispatch pixel_art_director and sprite_animator for Task #42 episode asset generation.
-- Validate local MP3 repository against manifest requirements to isolate missing assets.
-- Await YouTube quota reset for Philippines-territory publishing; prioritize global-chart assets in the interim.
+- Materialize the current calendar day's Roblox episodes (Task 202612271) as per the 2026-12-11 owner directive.
+- Execute Roblox episode workflow per 2D pixel-art worker pipeline (sprites, composition, animation).
+- Maintain all historical music ledger entries and YouTube API receipts without modification or deletion.
