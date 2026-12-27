@@ -1,14 +1,14 @@
 # KoalaTV Gemini Hourly Supervisor
 
-- Checked: 2026-12-27T19:05:39.704039+00:00
+- Checked: 2026-12-27T23:13:16.813153+00:00
 - AI supervisor: Gemini/gemini-3.1-flash-lite
 - Overall status: blocked
-- Summary: The Roblox story-game production remains in a 'planned' status despite the 2026-12-11 owner directive to produce two daily episodes. Task #42 requires the materialization of daily episode tasks, but no footage, rendered videos, or hash-bound pixel art assets exist for any date since the transition. The music lyric-video program (Task #4) is paused by owner directive, yet remains in the active task scope despite the instruction to replace it.
+- Summary: The KoalaTV weekly music production (Task #4) is blocked due to a lack of complete assets and the presence of invalid media quality in historical entries. No new uploads have been attempted for the current chart slate, and the previous invalidation of 10 Global entries remains unaddressed.
 
 ## Findings
-- [critical] roblox_story_game: Task #42 remains in 'planned' status with 0 episodes materialized or produced; no footage, pixel-art assets, or edited MP4s exist. — Action: Materialize Task 42 episode slots for the current date and dispatch assigned specialists to begin asset production.
-- [high] task_scope: Task #4 (music lyric videos) remains in active scope despite the 2026-12-11 directive to replace it with Roblox story-game production. — Action: Remove Task #4 from active_task_scope.json to align with the owner-authorized department pivot.
-- [medium] cloud_worker: The AION Cloud Worker is queued (run #52157018079) but the supervisor cycle shows no active progress for the current day's Roblox episodes. — Action: Verify if the cloud worker is processing the correct queue for the Roblox department.
+- [critical] Asset Availability: 18 of 20 entries are missing audio files; 19 of 20 are missing lyrics/SRT files and artwork. — Action: Execute the source-intake adapter to acquire exact full-length chart MP3s and metadata; verify full-track coverage and SHA-256 for all 20 entries.
+- [high] Release Ledger: 10 historical Global entries are flagged as 'invalidated_bad_media_quality'; no new valid releases exist for the current 20-entry slate. — Action: Conduct a fresh YouTube read-back to verify current visibility of historical videos before further uploads; do not attempt new uploads until the production pipeline produces verified 1080p outputs.
+- [medium] Workflow Dispatch: The automated cloud-worker workflow is not integrated with the phone-side Android/Gemini Apps asset path, causing a consistent BLOCKED_EXTERNAL status. — Action: Verify if the local Termux environment has successfully materialized the missing assets; perform manual synchronization if the cloud-worker discovery continues to report 0 files.
 
 ## Automatic recovery attempts
 - No safe transient retry was justified.
@@ -77,12 +77,12 @@
 - entry 16 srt_file missing
 
 ## Blockers
-- Missing materialized episode tasks for daily 09:00/18:00 slots.
-- Lack of required pixel-art asset pipeline execution (PNG sprites/backgrounds).
-- Task scope contains deprecated music tasks instead of prioritizing Roblox episode IDs.
+- Missing audio, lyric, SRT, and background assets for nearly all entries.
+- Historical 400 uploadLimitExceeded rejections for Philippines entries.
+- Missing integration between phone-side Android asset production and cloud-worker repository.
 
 ## Next actions
-- Update active_task_scope.json to remove Task #4 and include only Roblox story-game tasks.
-- Materialize episode tasks for today's slot (2026-12-27) as per Task 42 requirements.
-- Dispatch pixel_art_director and team to generate mandatory sprite/background assets for the current episode.
-- Audit production/roblox_story_game directory for actual rendered video files to replace placeholders.
+- Perform a file-system audit in the production/music_lyric_videos/ directory to confirm if assets exist locally despite the manifest report.
+- Run the local asset verification script to generate the missing SHA-256 hashes for all existing full-track MP3s.
+- Request a fresh YouTube read-back for the 10 invalid entries to determine if they remain public or were removed by the platform.
+- Wait for the next scheduled supervisor cycle to confirm if the Android Termux environment has updated the repository with the missing media files.
