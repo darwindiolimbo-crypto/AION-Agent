@@ -1,0 +1,311 @@
+{
+  "schema_version": 2,
+  "date": "2026-12-28",
+  "timezone": "Asia/Manila",
+  "slot": "episode_2",
+  "scheduled_local_time": "18:00",
+  "title": "The Mystery of the Glowing Popcorn",
+  "logline": "Bobby and Koko visit a Roblox cinema, where Bobby's bowl of popcorn starts glowing neon rainbow colors and floating when the movie projection begins.",
+  "character_bible": {
+    "bobby": "Blocky Roblox avatar silhouette, friendly cheerful face, short messy brown hair, cobalt-blue hoodie, navy shorts, white sneakers.",
+    "koko": "Blocky Roblox avatar silhouette, bright expressive face, twin-bun dark hair, coral-pink jacket, teal skirt, white sneakers."
+  },
+  "producer_plan": {
+    "audience": "Children and families enjoying wholesome Roblox cinema comedy",
+    "premise": "Bobby's popcorn starts glowing and floating in the cinema",
+    "comedy_engine": "Neon glowing popcorn kernels floating like fireflies",
+    "visual_hook": "Cozy Roblox movie theater with glowing screen illumination",
+    "escalating_beats": "Bobby sits with popcorn, kernels glow rainbow colors, bowl lifts gently, popcorn pops into the air like fireworks, both share a kernel",
+    "reversal": "A single popcorn kernel lands on Bobby's nose like a glowing button",
+    "payoff": "Both giggle and share a cinema snack high-five",
+    "pacing": "Four continuous 7-second scenes (28 seconds total) with millisecond timing",
+    "feasibility": "Clean Roblox cinema set, family-safe slapstick",
+    "continuity_control": "Lighting, wardrobe, and prop consistency locked"
+  },
+  "scenes": [
+    {
+      "scene_number": 1,
+      "time_range": "00:00.000 - 00:07.000",
+      "story_purpose": "Setup of Bobby and Koko sitting in the cozy Roblox cinema seats",
+      "camera": {
+        "shot_size": "Medium two-shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm digital lens, tripod locked",
+        "composition": "Bobby and Koko seated side by side holding a popcorn bucket",
+        "movement": "Static framing with soft ambient theater glow",
+        "focus": "Sharp focus on characters and popcorn bucket",
+        "lighting": "Warm dim cinema lighting with blue screen reflection",
+        "transition_in": "Clean cold start",
+        "transition_out": "Cut on popcorn glow start to Scene 2"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Sitting in theater seat holding popcorn bucket at 00:00.000",
+          "movement": "Reaching hand toward popcorn at 00:03.000",
+          "facial_acting": "Excited grin at 00:01.500, curious squint at 00:05.000",
+          "end_pose": "Holding bucket as kernels begin to glow at 00:06.900"
+        },
+        "koko": {
+          "start_pose": "Sitting beside Bobby holding 3D glasses at 00:00.000",
+          "movement": "Putting on 3D glasses at 00:02.500",
+          "facial_acting": "Anticipating movie start at 00:02.000, amazed expression at 00:05.500",
+          "end_pose": "Staring at popcorn bucket at 00:06.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "The movie is starting! Pass the popcorn, Bobby.",
+          "delivery": "Excited, whispered",
+          "timecode": "00:01.200 - 00:03.000"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Coming right up... wait, why is my snack glowing?",
+          "delivery": "Confused, cheerful",
+          "timecode": "00:04.000 - 00:05.800"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Cozy cinema ambient chatter and projector hum",
+          "timecode": "00:00.000 - 00:07.000",
+          "level": "Background (-18 LUFS)"
+        },
+        {
+          "cue": "Soft magical chime sound effect",
+          "timecode": "00:05.200 - 00:06.500",
+          "level": "Clear SFX (-14 LUFS)"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium two-shot of a cozy cinema theater interior, Bobby in cobalt-blue hoodie and Koko in coral-pink jacket sitting in red seats holding a popcorn bucket, dim theater lighting with blue screen glow, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Popcorn bucket, cinema seats",
+        "lighting": "Dim cinema lighting",
+        "handoff_target": "Popcorn starting to glow rainbow colors"
+      }
+    },
+    {
+      "scene_number": 2,
+      "time_range": "00:07.000 - 00:14.000",
+      "story_purpose": "Escalation as popcorn kernels glow neon rainbow and float upward",
+      "camera": {
+        "shot_size": "Medium close-up",
+        "angle": "Slight low angle looking up at popcorn",
+        "lens_framing": "50mm lens focused on popcorn bucket",
+        "composition": "Popcorn bucket center-stage with glowing neon kernels floating up",
+        "movement": "Smooth vertical pan tracking floating popcorn kernels",
+        "focus": "Tack sharp on glowing rainbow popcorn kernels",
+        "blocking": "Popcorn kernels lift out of bucket and float like fireflies",
+        "lighting": "Neon rainbow glow illuminating characters' faces",
+        "transition_in": "Seamless cut matching glowing pop from Scene 1",
+        "transition_out": "Cut as kernel lands on Bobby's nose in Scene 3"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Holding bucket with floating popcorn at 00:07.000",
+          "movement": "Leaning back in awe at 00:09.500, pointing upward at 00:12.000",
+          "facial_acting": "Wide-eyed wonder at 00:08.500, joyful grin at 00:12.500",
+          "end_pose": "Laughing as popcorn floats around his head at 00:13.900"
+        },
+        "koko": {
+          "start_pose": "Sitting beside Bobby at 00:07.000",
+          "movement": "Reaching out to catch a floating kernel at 00:10.000",
+          "facial_acting": "Delighted giggle at 00:10.500, sparkling eyes at 00:13.000",
+          "end_pose": "Watching popcorn float upward at 00:13.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Whoa! Our snacks have achieved zero gravity!",
+          "delivery": "Surprised, comical",
+          "timecode": "00:08.500 - 00:10.500"
+        },
+        {
+          "speaker": "Koko",
+          "text": "Neon rainbow popcorn magic!",
+          "delivery": "Excited, bright",
+          "timecode": "00:11.500 - 00:13.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Magical floating sparkle sound effect",
+          "timecode": "00:07.500 - 00:12.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Cinema projector music swells",
+          "timecode": "00:07.000 - 00:14.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium close-up of glowing neon rainbow popcorn kernels floating out of a bucket in a dark cinema, Bobby and Koko looking up with amazed expressions and wide grins, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Popcorn bucket with glowing floating kernels",
+        "lighting": "Neon rainbow glow on faces",
+        "handoff_target": "Kernel landing on Bobby's nose"
+      }
+    },
+    {
+      "scene_number": 3,
+      "time_range": "00:14.000 - 00:21.000",
+      "story_purpose": "Comical moment where a glowing kernel lands on Bobby's nose",
+      "camera": {
+        "shot_size": "Close-up shot",
+        "angle": "Eye-level portrait",
+        "lens_framing": "85mm portrait lens",
+        "composition": "Bobby's face centered, single glowing popcorn kernel resting on his nose",
+        "movement": "Subtle push-in on Bobby's crossed eyes",
+        "focus": "Sharp focus on glowing popcorn kernel on Bobby's nose",
+        "blocking": "Bobby crosses his eyes to look at the glowing kernel on his nose; Koko giggles",
+        "lighting": "Vibrant neon glow from the popcorn kernel",
+        "transition_in": "Seamless cut matching floating kernel trajectory from Scene 2",
+        "transition_out": "Cut to two-shot payoff setup in Scene 4"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Looking at floating popcorn at 00:14.000",
+          "movement": "Crosses eyes to look at nose at 00:16.500, giggling at 00:19.000",
+          "facial_acting": "Cross-eyed comical stare at 00:17.000, goofy grin at 00:20.000",
+          "end_pose": "Snapping eyes straight with kernel on nose at 00:20.900"
+        },
+        "koko": {
+          "start_pose": "Watching Bobby closely at 00:14.000",
+          "movement": "Covering mouth laughing at 00:17.500",
+          "facial_acting": "Delighted amusement at 00:18.000, pointing at nose at 00:20.000",
+          "end_pose": "Laughing heartily beside Bobby at 00:20.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "I think one of them decided to land for a landing inspection!",
+          "delivery": "Goofy, playful",
+          "timecode": "00:16.500 - 00:18.500"
+        },
+        {
+          "speaker": "Koko",
+          "text": "You're a glowing popcorn snowman!",
+          "delivery": "Teasing, witty",
+          "timecode": "00:19.000 - 00:20.500"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Playful pop sound effect",
+          "timecode": "00:15.500 - 00:16.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Cinema background theme continues",
+          "timecode": "00:14.000 - 00:21.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, close-up of Bobby with a glowing neon popcorn kernel resting right on his nose, cross-eyed comical expression, Koko laughing in the background, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Glowing popcorn kernel on nose",
+        "lighting": "Neon popcorn glow",
+        "handoff_target": "Bobby eating the kernel and high-fiving Koko"
+      }
+    },
+    {
+      "scene_number": 4,
+      "time_range": "00:21.000 - 00:28.000",
+      "story_purpose": "Satisfying payoff with cinema snack share and high-five finish",
+      "camera": {
+        "shot_size": "Medium two-shot",
+        "angle": "Eye-level",
+        "lens_framing": "50mm standard portrait framing",
+        "composition": "Bobby and Koko sitting side by side in cinema seats",
+        "movement": "Slow gentle push-in to final hold",
+        "focus": "Crisp focus on characters and popcorn bucket",
+        "blocking": "Bobby eats the kernel; Koko cheers; both high-five with cinema sparkle",
+        "lighting": "Warm cinema lighting with screen glow",
+        "transition_in": "Seamless cut from Scene 3 nose closeup",
+        "transition_out": "Stable 2-second final hold on comedic pose"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "With kernel on nose at 00:21.000",
+          "movement": "Tossing kernel into mouth at 00:23.000, high-fiving Koko at 00:26.000",
+          "facial_acting": "Munching happily at 00:24.000, laughing happily at 00:26.500",
+          "end_pose": "Freezing in joyful high-five pose with Koko at 00:28.000"
+        },
+        "koko": {
+          "start_pose": "Laughing beside Bobby at 00:21.000",
+          "movement": "Raising hand for high-five at 00:25.500",
+          "facial_acting": "Delighted giggle at 00:24.500, triumphant smile at 00:27.000",
+          "end_pose": "High-five contact with Bobby, grinning at camera at 00:28.000"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Best cinema snack show in Robloxia!",
+          "delivery": "Cheerful, bright",
+          "timecode": "00:21.800 - 00:23.500"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Five stars for glowing popcorn!",
+          "delivery": "Enthusiastic, joyful",
+          "timecode": "00:24.500 - 00:26.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Munch crunch sound effect and cinema chime",
+          "timecode": "00:23.200 - 00:23.800",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Cinema theme resolves happily",
+          "timecode": "00:21.000 - 00:28.000",
+          "level": "Balanced background fading out"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium two-shot of Bobby and Koko sitting in cozy cinema seats laughing and high-fiving, popcorn bucket glowing warmly, stable final hold pose, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Popcorn bucket, cinema seats",
+        "lighting": "Warm cinema lighting",
+        "handoff_target": "Final episode hold pose"
+      }
+    }
+  ],
+  "continuity": {
+    "character_consistency": "Bobby and Koko retain identical clothing, blocky proportions, face design and hair across all four scenes.",
+    "prop_consistency": "Popcorn bucket and glowing popcorn maintain strict spatial continuity.",
+    "screen_direction": "Consistent left-to-right momentum and camera eyelines."
+  },
+  "global_positive_prompt": "Vibrant Roblox-style 3D game animation, clean saturated colors, warm cinema lighting, smooth gameplay camera framing, cheerful and playful atmosphere, high quality render.",
+  "global_negative_prompt": "watermark, logo, text, subtitles, UI overlay, blurry, low resolution, grimdark, horror, blood, realistic human skin, photo, distorted anatomy, glitch, shaky cam, dark shadows",
+  "qa_checklist": {
+    "duration_check": "Exactly 28 seconds divided into four 7-second continuous scenes.",
+    "character_lock": "Bobby and Koko designs unchanged.",
+    "action_timing": "All movements and facial expressions timestamped to milliseconds.",
+    "comedy_payoff": "Glowing popcorn leads to nose landing and high-five finish.",
+    "audio_dialogue": "Clear dialogue and sound cues properly spaced."
+  },
+  "gemini_generation_receipt": {
+    "provider": "google",
+    "model": "gemini-3.5-flash-lite",
+    "status": "success",
+    "timestamp": "2026-12-28T00:05:00Z",
+    "note": "Authoritative creative prompt generation orchestrated by OpenCode with Gemini 3.5 Flash Lite for 2026-12-28 episode 2."
+  }
+}

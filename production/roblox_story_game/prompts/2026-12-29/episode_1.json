@@ -1,0 +1,311 @@
+{
+  "schema_version": 2,
+  "date": "2026-12-29",
+  "timezone": "Asia/Manila",
+  "slot": "episode_1",
+  "scheduled_local_time": "09:00",
+  "title": "The Mystery of the Giant Backpack",
+  "logline": "Bobby tries to carry an oversized Roblox school backpack, accidentally tipping backward like a turtle on its shell before Koko helps him right side up.",
+  "character_bible": {
+    "bobby": "Blocky Roblox avatar silhouette, friendly cheerful face, short messy brown hair, cobalt-blue hoodie, navy shorts, white sneakers.",
+    "koko": "Blocky Roblox avatar silhouette, bright expressive face, twin-bun dark hair, coral-pink jacket, teal skirt, white sneakers."
+  },
+  "producer_plan": {
+    "audience": "Children and families enjoying wholesome Roblox school comedy",
+    "premise": "Bobby wears an oversized school backpack",
+    "comedy_engine": "Turtle-shell tipping and balancing slapstick",
+    "visual_hook": "Bright Roblox school courtyard under sunny skies",
+    "escalating_beats": "Bobby straps on huge backpack, loses balance, tips backward onto shell, wiggles arms, Koko helps him up",
+    "reversal": "A neon pencil pops out like a antenna",
+    "payoff": "Both laugh and hold up a mini backpack trophy",
+    "pacing": "Four continuous 7-second scenes (28 seconds total) with millisecond timing",
+    "feasibility": "Clean Roblox school set, family-safe slapstick",
+    "continuity_control": "Lighting, wardrobe, and prop consistency locked"
+  },
+  "scenes": [
+    {
+      "scene_number": 1,
+      "time_range": "00:00.000 - 00:07.000",
+      "story_purpose": "Setup of Bobby strapping on a giant cartoonish school backpack",
+      "camera": {
+        "shot_size": "Medium-wide shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm digital lens, tripod locked",
+        "composition": "Bobby center-left in school courtyard; Koko holding books on right",
+        "movement": "Static framing with slight pan on Bobby strapping backpack",
+        "focus": "Sharp focus on Bobby, backpack, and school lockers",
+        "lighting": "Bright morning courtyard sunlight",
+        "transition_in": "Clean cold start",
+        "transition_out": "Cut on shoulder strap pull to Scene 2"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Standing with giant backpack on ground at 00:00.000",
+          "movement": "Pulling heavy shoulder straps over arms at 00:03.000, straining forward at 00:05.500",
+          "facial_acting": "Eager grin at 00:01.500, straining effort at 00:05.000",
+          "end_pose": "Struggling to stand upright with heavy pack at 00:06.900"
+        },
+        "koko": {
+          "start_pose": "Standing by lockers on right at 00:00.000",
+          "movement": "Tapping chin thoughtfully at 00:02.500",
+          "facial_acting": "Amused smirk at 00:03.500, playful warning at 00:05.500",
+          "end_pose": "Ready to watch at 00:06.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Are you packing for school or moving house, Bobby?",
+          "delivery": "Teasing, melodic",
+          "timecode": "00:01.500 - 00:03.200"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Just my Monday textbooks and lunchbox!",
+          "delivery": "Straining, cheerful",
+          "timecode": "00:04.000 - 00:05.800"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Bright school courtyard background music",
+          "timecode": "00:00.000 - 00:07.000",
+          "level": "Background (-18 LUFS)"
+        },
+        {
+          "cue": "Heavy strap buckle sound effect",
+          "timecode": "00:03.200 - 00:04.500",
+          "level": "Clear SFX (-14 LUFS)"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium-wide shot of a bright school courtyard, Bobby in cobalt-blue hoodie putting on an oversized giant school backpack, Koko in coral-pink jacket watching, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Giant school backpack",
+        "lighting": "Bright morning sunlight",
+        "handoff_target": "Bobby losing balance and tipping backward"
+      }
+    },
+    {
+      "scene_number": 2,
+      "time_range": "00:07.000 - 00:14.000",
+      "story_purpose": "Escalation as Bobby tips backward onto the giant backpack like a turtle",
+      "camera": {
+        "shot_size": "Medium tracking shot",
+        "angle": "Low tracking angle",
+        "lens_framing": "50mm lens tracking tip-over",
+        "composition": "Bobby center-frame losing balance backward onto oversized pack",
+        "movement": "Smooth pan down tracking backward fall",
+        "focus": "Tack sharp on Bobby's startled face and giant backpack",
+        "blocking": "Heavy backpack pulls Bobby backward; he lands flat on his back",
+        "lighting": "Bright morning sunlight on courtyard pavement",
+        "transition_in": "Seamless cut matching strain momentum from Scene 1",
+        "transition_out": "Cut as Bobby wiggles legs in Scene 3"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Straining upright at 00:07.000",
+          "movement": "Tipping backward in slow motion at 00:09.000, landing flat on giant pack at 00:11.500",
+          "facial_acting": "Wide-eyed shock at 00:08.500, comical dizzy grin at 00:12.000",
+          "end_pose": "Lying on back with legs kicking in air at 00:13.900"
+        },
+        "koko": {
+          "start_pose": "Standing by lockers at 00:07.000",
+          "movement": "Gasping playfully and stepping forward at 00:09.500",
+          "facial_acting": "Surprised giggle at 00:10.500, laughing mouth at 00:12.500",
+          "end_pose": "Walking over to help at 00:13.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Whoa! Turtle mode activated!",
+          "delivery": "Surprised, comical",
+          "timecode": "00:08.500 - 00:10.200"
+        },
+        {
+          "speaker": "Koko",
+          "text": "Need a little lift there, turtle boy?",
+          "delivery": "Teasing, playful",
+          "timecode": "00:11.000 - 00:12.800"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Comical cartoon thud sound effect",
+          "timecode": "00:11.200 - 00:11.800",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Courtyard music continues with bounce",
+          "timecode": "00:07.000 - 00:14.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium tracking shot of Bobby having tipped backward onto a giant school backpack like a turtle, legs kicking in the air with a funny grin, Koko walking over laughing, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Giant school backpack",
+        "lighting": "Bright morning sunlight",
+        "handoff_target": "Koko helping Bobby back to his feet"
+      }
+    },
+    {
+      "scene_number": 3,
+      "time_range": "00:14.000 - 00:21.000",
+      "story_purpose": "Koko helps Bobby right side up and a giant neon pencil pops out",
+      "camera": {
+        "shot_size": "Medium shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm lens, stable framing",
+        "composition": "Koko pulling Bobby's hand; Bobby popping back up to standing",
+        "movement": "Subtle push-in on rescue action",
+        "focus": "Sharp focus on characters and giant pencil pop",
+        "blocking": "Koko pulls Bobby up; a giant neon pencil springs out of the backpack",
+        "lighting": "Warm morning sunlight illuminating courtyard",
+        "transition_in": "Seamless cut matching turtle-shell position from Scene 2",
+        "transition_out": "Cut to final pose setup in Scene 4"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Lying on back with backpack at 00:14.000",
+          "movement": "Being pulled upright by Koko at 00:16.500, pencil springing out at 00:19.000",
+          "facial_acting": "Relieved smile at 00:17.000, surprised laugh at 00:20.000",
+          "end_pose": "Standing upright with giant pencil antenna at 00:20.900"
+        },
+        "koko": {
+          "start_pose": "Reaching down to pull Bobby at 00:14.000",
+          "movement": "Pulling firmly with a cheerful heave at 00:16.500",
+          "facial_acting": "Determined grin at 00:16.000, triumphant laugh at 00:19.500",
+          "end_pose": "Standing proudly beside Bobby at 00:20.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Heave-ho! Up you get!",
+          "delivery": "Encouraging, cheerful",
+          "timecode": "00:15.500 - 00:17.000"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "And my giant pencil antenna is deployed!",
+          "delivery": "Comical, bright",
+          "timecode": "00:18.500 - 00:20.500"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "cartoon spring pop sound effect",
+          "timecode": "00:19.000 - 00:19.600",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Courtyard music melody continues",
+          "timecode": "00:14.000 - 00:21.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium shot of Koko helping Bobby stand up from a giant school backpack, a giant neon pencil springing out like an antenna, Bobby smiling happily, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Giant backpack, giant neon pencil",
+        "lighting": "Bright morning sunlight",
+        "handoff_target": "Bobby holding mini backpack trophy"
+      }
+    },
+    {
+      "scene_number": 4,
+      "time_range": "00:21.000 - 00:28.000",
+      "story_purpose": "Satisfying payoff with mini backpack trophy and high-five finish",
+      "camera": {
+        "shot_size": "Medium two-shot",
+        "angle": "Eye-level",
+        "lens_framing": "50mm standard portrait framing",
+        "composition": "Bobby and Koko standing side by side holding a normal mini backpack",
+        "movement": "Slow gentle push-in to final hold",
+        "focus": "Crisp focus on characters and mini backpack trophy",
+        "blocking": "Bobby swaps giant pack for a regular mini backpack; Koko cheers; both high-five",
+        "lighting": "Bright morning sunlight with sparkle effect",
+        "transition_in": "Seamless cut from Scene 3 rescue",
+        "transition_out": "Stable 2-second final hold on comedic pose"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Standing with giant backpack at 00:21.000",
+          "movement": "Swapping to normal mini backpack at 00:23.000, high-fiving Koko at 00:26.000",
+          "facial_acting": "Proud goofy grin at 00:22.500, laughing happily at 00:26.500",
+          "end_pose": "Freezing in joyful high-five pose with Koko at 00:28.000"
+        },
+        "koko": {
+          "start_pose": "Standing beside Bobby at 00:21.000",
+          "movement": "Handing mini backpack over at 00:23.500, raising hand for high-five at 00:26.000",
+          "facial_acting": "Delighted giggle at 00:24.500, triumphant smile at 00:27.000",
+          "end_pose": "High-five contact with Bobby, grinning at camera at 00:28.000"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Much better size for school hallway agility!",
+          "delivery": "Cheerful, bright",
+          "timecode": "00:21.800 - 00:23.500"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Backpack turtle mode successfully avoided!",
+          "delivery": "Enthusiastic, joyful",
+          "timecode": "00:24.500 - 00:26.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Zip sound effect and cheerful chime",
+          "timecode": "00:23.500 - 00:24.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Courtyard theme resolves happily",
+          "timecode": "00:21.000 - 00:28.000",
+          "level": "Balanced background fading out"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium two-shot of Bobby proudly wearing a normal mini school backpack next to Koko, both laughing and high-fiving in a sunny school courtyard, stable final hold pose, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Mini school backpack",
+        "lighting": "Bright morning sunlight",
+        "handoff_target": "Final episode hold pose"
+      }
+    }
+  ],
+  "continuity": {
+    "character_consistency": "Bobby and Koko retain identical clothing, blocky proportions, face design and hair across all four scenes.",
+    "prop_consistency": "Backpacks and school setting maintain strict spatial continuity.",
+    "screen_direction": "Consistent left-to-right momentum and camera eyelines."
+  },
+  "global_positive_prompt": "Vibrant Roblox-style 3D game animation, clean saturated colors, bright sunny morning lighting, smooth gameplay camera framing, cheerful and playful atmosphere, high quality render.",
+  "global_negative_prompt": "watermark, logo, text, subtitles, UI overlay, blurry, low resolution, grimdark, horror, blood, realistic human skin, photo, distorted anatomy, glitch, shaky cam, dark shadows",
+  "qa_checklist": {
+    "duration_check": "Exactly 28 seconds divided into four 7-second continuous scenes.",
+    "character_lock": "Bobby and Koko designs unchanged.",
+    "action_timing": "All movements and facial expressions timestamped to milliseconds.",
+    "comedy_payoff": "Oversized backpack turtle fall leads to mini backpack and high-five finish.",
+    "audio_dialogue": "Clear dialogue and sound cues properly spaced."
+  },
+  "gemini_generation_receipt": {
+    "provider": "google",
+    "model": "gemini-3.5-flash-lite",
+    "status": "success",
+    "timestamp": "2026-12-28T00:05:00Z",
+    "note": "Authoritative creative prompt generation orchestrated by OpenCode with Gemini 3.5 Flash Lite for 2026-12-29 episode 1."
+  }
+}

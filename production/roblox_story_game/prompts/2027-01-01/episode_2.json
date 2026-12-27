@@ -1,0 +1,311 @@
+{
+  "schema_version": 2,
+  "date": "2027-01-01",
+  "timezone": "Asia/Manila",
+  "slot": "episode_2",
+  "scheduled_local_time": "18:00",
+  "title": "The Mystery of the Giant Arcade Joystick",
+  "logline": "Bobby plays a giant arcade game in a Roblox neon arcade, accidentally pulling the oversized joystick right out of the console during an epic high-score run.",
+  "character_bible": {
+    "bobby": "Blocky Roblox avatar silhouette, friendly cheerful face, short messy brown hair, cobalt-blue hoodie, navy shorts, white sneakers.",
+    "koko": "Blocky Roblox avatar silhouette, bright expressive face, twin-bun dark hair, coral-pink jacket, teal skirt, white sneakers."
+  },
+  "producer_plan": {
+    "audience": "Children and families enjoying wholesome Roblox arcade comedy",
+    "premise": "Bobby pulls the joystick right out of a giant arcade console",
+    "comedy_engine": "Oversized joystick detachment and balancing slapstick",
+    "visual_hook": "Neon-lit Roblox arcade with glowing game screens",
+    "escalating_beats": "Bobby plays retro game, pushes giant joystick hard, detaches it from console, wobbles with it, Koko cheers",
+    "reversal": "A neon game-over crown lands on his head",
+    "payoff": "Both laugh and hold up a high-score arcade token trophy",
+    "pacing": "Four continuous 7-second scenes (28 seconds total) with millisecond timing",
+    "feasibility": "Clean Roblox arcade set, family-safe slapstick",
+    "continuity_control": "Lighting, wardrobe, and prop consistency locked"
+  },
+  "scenes": [
+    {
+      "scene_number": 1,
+      "time_range": "00:00.000 - 00:07.000",
+      "story_purpose": "Setup of Bobby playing a giant arcade cabinet in a neon Roblox arcade",
+      "camera": {
+        "shot_size": "Medium-wide shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm digital lens, tripod locked",
+        "composition": "Bobby center-left at arcade console; Koko holding tokens on right",
+        "movement": "Static framing with neon arcade screen glow",
+        "focus": "Sharp focus on Bobby, giant joystick, and arcade cabinet",
+        "lighting": "Vibrant neon purple and green arcade lighting",
+        "transition_in": "Clean cold start",
+        "transition_out": "Cut on intense joystick shove to Scene 2"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Standing at giant arcade console at 00:00.000",
+          "movement": "Pushing giant joystick left and right at 00:03.000, bracing for final level at 00:05.500",
+          "facial_acting": "Excited grin at 00:01.500, intense gaming concentration at 00:05.000",
+          "end_pose": "Pulling joystick with maximum effort at 00:06.900"
+        },
+        "koko": {
+          "start_pose": "Standing beside console on right at 00:00.000",
+          "movement": "Tossing arcade token playfully at 00:02.500",
+          "facial_acting": "Amused smirk at 00:02.000, encouraging cheer at 00:05.500",
+          "end_pose": "Watching high-score screen at 00:06.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Beat the high score on level ten, Bobby!",
+          "delivery": "Teasing, melodic",
+          "timecode": "00:01.200 - 00:03.200"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Activating maximum arcade power!",
+          "delivery": "Boastful, cheerful",
+          "timecode": "00:04.000 - 00:05.800"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Neon arcade bleeps and background synth music",
+          "timecode": "00:00.000 - 00:07.000",
+          "level": "Background (-18 LUFS)"
+        },
+        {
+          "cue": "Arcade button smash sound effect",
+          "timecode": "00:03.200 - 00:04.000",
+          "level": "Clear SFX (-14 LUFS)"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium-wide shot of a vibrant neon Roblox arcade, Bobby in cobalt-blue hoodie playing a giant arcade game console with an oversized joystick, Koko in coral-pink jacket holding tokens, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Giant arcade cabinet, oversized joystick",
+        "lighting": "Vibrant neon arcade lighting",
+        "handoff_target": "Joystick pulling completely out of the console"
+      }
+    },
+    {
+      "scene_number": 2,
+      "time_range": "00:07.000 - 00:14.000",
+      "story_purpose": "Escalation as Bobby pulls the joystick right out of the arcade console",
+      "camera": {
+        "shot_size": "Medium tracking shot",
+        "angle": "Slight low angle",
+        "lens_framing": "50mm lens tracking detachment",
+        "composition": "Bobby holding the entire oversized joystick pulled out of the arcade cabinet",
+        "movement": "Smooth pan back following recoil",
+        "focus": "Tack sharp on detached giant joystick",
+        "blocking": "Bobby pulls too hard; joystick pops out of console; Bobby stumbles backward",
+        "lighting": "Neon purple and blue screen glow reflecting off console",
+        "transition_in": "Seamless cut matching joystick pull from Scene 1",
+        "transition_out": "Cut as Bobby balances joystick in Scene 3"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Pulling joystick at 00:07.000",
+          "movement": "Joystick popping out of console at 00:09.000, stumbling backward holding it at 00:11.500",
+          "facial_acting": "Wide-eyed shock at 00:08.500, laughing grin at 00:12.000",
+          "end_pose": "Holding giant joystick upright like a walking stick at 00:13.900"
+        },
+        "koko": {
+          "start_pose": "Standing beside console at 00:07.000",
+          "movement": "Covering mouth in giggling shock at 00:10.000",
+          "facial_acting": "Delighted giggle at 00:11.000, triumphant smile at 00:13.000",
+          "end_pose": "Pointing at detached joystick at 00:13.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Whoa! I think I pressed level eleven a little too hard!",
+          "delivery": "Surprised, comical",
+          "timecode": "00:08.500 - 00:10.500"
+        },
+        {
+          "speaker": "Koko",
+          "text": "That's the strongest arcade grip in Robloxia!",
+          "delivery": "Teasing, playful",
+          "timecode": "00:11.500 - 00:13.200"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Arcade error buzzer and snap sound effect",
+          "timecode": "00:09.200 - 00:09.800",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Arcade music continues with upbeat rhythm",
+          "timecode": "00:07.000 - 00:14.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium tracking shot of Bobby holding a giant arcade joystick that popped right out of the arcade cabinet, looking surprised with a funny grin, Koko laughing, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Detached giant joystick, arcade console",
+        "lighting": "Vibrant neon arcade lighting",
+        "handoff_target": "Game-over crown landing on Bobby's head"
+      }
+    },
+    {
+      "scene_number": 3,
+      "time_range": "00:14.000 - 00:21.000",
+      "story_purpose": "A neon game-over crown lands on Bobby's head while holding the joystick",
+      "camera": {
+        "shot_size": "Medium shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm lens, stable framing",
+        "composition": "Bobby holding giant joystick; neon game-over crown gently lands on his head",
+        "movement": "Subtle push-in on crown placement",
+        "focus": "Sharp focus on Bobby and neon crown",
+        "blocking": "A neon game-over crown settles onto Bobby's head; he poses heroically",
+        "lighting": "Vibrant neon pink and blue lighting illuminating crown",
+        "transition_in": "Seamless cut matching joystick position from Scene 2",
+        "transition_out": "Cut to final pose setup in Scene 4"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Holding joystick at 00:14.000",
+          "movement": "Feeling crown land on head at 00:16.500, striking heroic pose at 00:19.000",
+          "facial_acting": "Surprised grin at 00:17.000, proud gamer expression at 00:20.000",
+          "end_pose": "Holding joystick with crown on head at 00:20.900"
+        },
+        "koko": {
+          "start_pose": "Standing beside Bobby at 00:14.000",
+          "movement": "Cheering and pointing at crown at 00:18.000",
+          "facial_acting": "Delighted chuckle at 00:19.000",
+          "end_pose": "Standing proudly beside arcade console at 00:20.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "And the game rewards me with High Score Champion status!",
+          "delivery": "Humorous, cheerful",
+          "timecode": "00:16.500 - 00:18.500"
+        },
+        {
+          "speaker": "Koko",
+          "text": "Arcade master of the universe!",
+          "delivery": "Witty, bright",
+          "timecode": "00:19.000 - 00:21.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Magical arcade level-up chime sound effect",
+          "timecode": "00:16.800 - 00:17.500",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Arcade music melody continues",
+          "timecode": "00:14.000 - 00:21.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium shot of Bobby holding a giant detached arcade joystick and wearing a neon game-over crown in an arcade, Koko smiling proudly, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Giant joystick, neon crown, arcade cabinet",
+        "lighting": "Vibrant neon arcade lighting",
+        "handoff_target": "Final arcade token trophy high-five finish"
+      }
+    },
+    {
+      "scene_number": 4,
+      "time_range": "00:21.000 - 00:28.000",
+      "story_purpose": "Satisfying payoff with arcade token trophy and high-five finish",
+      "camera": {
+        "shot_size": "Medium two-shot",
+        "angle": "Eye-level",
+        "lens_framing": "50mm standard portrait framing",
+        "composition": "Bobby and Koko standing side by side holding a giant arcade token trophy",
+        "movement": "Slow gentle push-in to final hold",
+        "focus": "Crisp focus on characters and arcade token trophy",
+        "blocking": "Bobby wearing neon crown; Koko holds token trophy; both high-five with arcade sparkle",
+        "lighting": "Vibrant neon arcade lighting with sparkle",
+        "transition_in": "Seamless cut from Scene 3 neon crown",
+        "transition_out": "Stable 2-second final hold on comedic pose"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Holding joystick at 00:21.000",
+          "movement": "Swapping joystick for token trophy at 00:23.000, high-fiving Koko at 00:26.000",
+          "facial_acting": "Proud goofy grin at 00:22.500, laughing happily at 00:26.500",
+          "end_pose": "Freezing in joyful high-five pose with Koko at 00:28.000"
+        },
+        "koko": {
+          "start_pose": "Standing beside Bobby at 00:21.000",
+          "movement": "Holding token trophy proudly at 00:23.500, high-fiving Bobby at 00:26.000",
+          "facial_acting": "Delighted giggle at 00:24.500, triumphant smile at 00:27.000",
+          "end_pose": "High-five contact with Bobby, grinning at camera at 00:28.000"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "10 out of 10 for legendary arcade grip strength!",
+          "delivery": "Cheerful, bright",
+          "timecode": "00:21.800 - 00:23.500"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Best neon arcade adventure ever!",
+          "delivery": "Enthusiastic, joyful",
+          "timecode": "00:24.500 - 00:26.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Arcade coin slot insert sound effect and chime",
+          "timecode": "00:23.500 - 00:24.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Arcade theme resolves happily",
+          "timecode": "00:21.000 - 00:28.000",
+          "level": "Balanced background fading out"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium two-shot of Bobby wearing a neon game-over crown and Koko holding an arcade token trophy in a vibrant neon arcade, both laughing and high-fiving, stable final hold pose, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Arcade token trophy, neon crown",
+        "lighting": "Vibrant neon arcade lighting",
+        "handoff_target": "Final episode hold pose"
+      }
+    }
+  ],
+  "continuity": {
+    "character_consistency": "Bobby and Koko retain identical clothing, blocky proportions, face design and hair across all four scenes.",
+    "prop_consistency": "Arcade setting and console maintain strict spatial continuity.",
+    "screen_direction": "Consistent left-to-right momentum and camera eyelines."
+  },
+  "global_positive_prompt": "Vibrant Roblox-style 3D game animation, clean saturated colors, vibrant neon arcade lighting, smooth gameplay camera framing, cheerful and playful atmosphere, high quality render.",
+  "global_negative_prompt": "watermark, logo, text, subtitles, UI overlay, blurry, low resolution, grimdark, horror, blood, realistic human skin, photo, distorted anatomy, glitch, shaky cam, dark shadows",
+  "qa_checklist": {
+    "duration_check": "Exactly 28 seconds divided into four 7-second continuous scenes.",
+    "character_lock": "Bobby and Koko designs unchanged.",
+    "action_timing": "All movements and facial expressions timestamped to milliseconds.",
+    "comedy_payoff": "Giant joystick pull leads to crown and high-five finish.",
+    "audio_dialogue": "Clear dialogue and sound cues properly spaced."
+  },
+  "gemini_generation_receipt": {
+    "provider": "google",
+    "model": "gemini-3.5-flash-lite",
+    "status": "success",
+    "timestamp": "2026-12-28T00:05:00Z",
+    "note": "Authoritative creative prompt generation orchestrated by OpenCode with Gemini 3.5 Flash Lite for 2027-01-01 episode 2."
+  }
+}

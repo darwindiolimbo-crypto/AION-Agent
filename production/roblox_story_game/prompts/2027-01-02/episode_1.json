@@ -1,0 +1,311 @@
+{
+  "schema_version": 2,
+  "date": "2027-01-02",
+  "timezone": "Asia/Manila",
+  "slot": "episode_1",
+  "scheduled_local_time": "09:00",
+  "title": "The Mystery of the Giant Snowball",
+  "logline": "Bobby attempts to build a small snowman in a Roblox winter resort, but rolls up a gigantic snowball that chases him down a powdery ski slope.",
+  "character_bible": {
+    "bobby": "Blocky Roblox avatar silhouette, friendly cheerful face, short messy brown hair, cobalt-blue hoodie, navy shorts, white sneakers.",
+    "koko": "Blocky Roblox avatar silhouette, bright expressive face, twin-bun dark hair, coral-pink jacket, teal skirt, white sneakers."
+  },
+  "producer_plan": {
+    "audience": "Children and families enjoying wholesome Roblox winter resort comedy",
+    "premise": "Bobby rolls an oversized snowball that chases him down a ski slope",
+    "comedy_engine": "Giant snowball chase and comical sliding slapstick",
+    "visual_hook": "Bright snowy Roblox winter resort with pine trees",
+    "escalating_beats": "Bobby packs a small snowball, pushes it down slope, it grows into a giant boulder of snow, chases Bobby, Koko laughs from ski lift",
+    "reversal": "A cozy woolen winter beanie lands on Bobby's head",
+    "payoff": "Both share hot cocoa and high-five",
+    "pacing": "Four continuous 7-second scenes (28 seconds total) with millisecond timing",
+    "feasibility": "Clean Roblox winter resort set, family-safe slapstick",
+    "continuity_control": "Lighting, wardrobe, and prop consistency locked"
+  },
+  "scenes": [
+    {
+      "scene_number": 1,
+      "time_range": "00:00.000 - 00:07.000",
+      "story_purpose": "Setup of Bobby packing a tiny snowball at the top of a Roblox ski slope",
+      "camera": {
+        "shot_size": "Medium-wide shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm digital lens, tripod locked",
+        "composition": "Bobby center-left on snowy slope; Koko holding skis on right",
+        "movement": "Static framing with bright snowy mountain background",
+        "focus": "Sharp focus on Bobby, tiny snowball, and powdery snow",
+        "lighting": "Bright winter morning sunlight on snow",
+        "transition_in": "Clean cold start",
+        "transition_out": "Cut on snowball push to Scene 2"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Kneeling in snow packing a tiny snowball at 00:00.000",
+          "movement": "Rolling tiny snowball forward gently at 00:03.000, preparing to push down slope at 00:05.500",
+          "facial_acting": "Eager grin at 00:01.500, cheerful concentration at 00:05.000",
+          "end_pose": "Pushing snowball down slope at 00:06.900"
+        },
+        "koko": {
+          "start_pose": "Standing by ski rack on right at 00:00.000",
+          "movement": "Adjusting ski goggles at 00:02.500",
+          "facial_acting": "Amused smirk at 00:02.000, playful warning at 00:05.500",
+          "end_pose": "Watching snow slope at 00:06.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "That is the tiniest snowman start in Robloxia, Bobby!",
+          "delivery": "Teasing, melodic",
+          "timecode": "00:01.200 - 00:03.200"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Watch this gentle little snowball roll downhill!",
+          "delivery": "Boastful, cheerful",
+          "timecode": "00:04.000 - 00:05.800"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Winter wind and upbeat ski resort background music",
+          "timecode": "00:00.000 - 00:07.000",
+          "level": "Background (-18 LUFS)"
+        },
+        {
+          "cue": "Snow packing crunch sound effect",
+          "timecode": "00:02.000 - 00:03.000",
+          "level": "Clear SFX (-14 LUFS)"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium-wide shot of a bright snowy Roblox winter resort slope, Bobby in cobalt-blue hoodie packing a tiny snowball, Koko in coral-pink jacket holding skis, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Tiny snowball, snowy ski slope",
+        "lighting": "Bright winter morning sunlight",
+        "handoff_target": "Snowball growing into a giant boulder and chasing Bobby"
+      }
+    },
+    {
+      "scene_number": 2,
+      "time_range": "00:07.000 - 00:14.000",
+      "story_purpose": "Escalation as the snowball grows into a giant boulder chasing Bobby down the slope",
+      "camera": {
+        "shot_size": "Medium tracking shot",
+        "angle": "Low tracking angle looking up",
+        "lens_framing": "50mm lens tracking downhill race",
+        "composition": "Bobby running downhill with a massive giant snowball rolling right behind him",
+        "movement": "Smooth pan back tracking downhill chase",
+        "focus": "Tack sharp on giant snowball and Bobby's fleeing expression",
+        "blocking": "Snowball grows huge in seconds; Bobby sprints down slope ahead of it",
+        "lighting": "Bright winter sunlight reflecting off snow",
+        "transition_in": "Seamless cut matching snowball push from Scene 1",
+        "transition_out": "Cut as snowball parks safely in Scene 3"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Pushing snowball at 00:07.000",
+          "movement": "Sprinting downhill ahead of giant snowball at 00:09.000, sliding feet-first at 00:11.500",
+          "facial_acting": "Wide-eyed shock at 00:08.500, playful laughter at 00:12.000",
+          "end_pose": "Sliding safely into snowbank at 00:13.900"
+        },
+        "koko": {
+          "start_pose": "Standing by ski rack at 00:07.000",
+          "movement": "Cheering and laughing from slope top at 00:10.000",
+          "facial_acting": "Delighted giggle at 00:11.000, triumphant smile at 00:13.000",
+          "end_pose": "Watching snowbank stop at 00:13.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Whoa! That little snowball grew into an avalanche!",
+          "delivery": "Surprised, comical",
+          "timecode": "00:08.500 - 00:10.500"
+        },
+        {
+          "speaker": "Koko",
+          "text": "Fastest snowman rollout in Roblox history!",
+          "delivery": "Teasing, playful",
+          "timecode": "00:11.500 - 00:13.200"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Rushing snow rumble sound effect",
+          "timecode": "00:07.500 - 00:12.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Ski resort music continues with fast rhythm",
+          "timecode": "00:07.000 - 00:14.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium tracking shot of Bobby sprinting downhill on a snowy ski resort slope while chased by a massive giant snowball, Koko laughing from above, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Giant snowball, snowbank",
+        "lighting": "Bright winter morning sunlight",
+        "handoff_target": "Cozy winter beanie landing on Bobby's head"
+      }
+    },
+    {
+      "scene_number": 3,
+      "time_range": "00:14.000 - 00:21.000",
+      "story_purpose": "A cozy woolen winter beanie lands on Bobby's head in the snowbank",
+      "camera": {
+        "shot_size": "Medium close-up",
+        "angle": "Eye-level",
+        "lens_framing": "35mm lens, stable framing",
+        "composition": "Bobby sitting in snowbank; cozy woolen winter beanie gently lands on his head",
+        "movement": "Subtle push-in on beanie placement",
+        "focus": "Sharp focus on Bobby and woolen winter beanie",
+        "blocking": "A cozy beanie settles onto Bobby's head; he shakes off loose snowflakes",
+        "lighting": "Warm winter sunlight illuminating woolen beanie",
+        "transition_in": "Seamless cut matching snowbank landing from Scene 2",
+        "transition_out": "Cut to final pose setup in Scene 4"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Sitting in snowbank at 00:14.000",
+          "movement": "Feeling beanie land on head at 00:16.500, adjusting bobblehat proudly at 00:19.000",
+          "facial_acting": "Surprised grin at 00:17.000, cozy happy expression at 00:20.000",
+          "end_pose": "Sitting in snow wearing winter beanie at 00:20.900"
+        },
+        "koko": {
+          "start_pose": "Skiing down to snowbank at 00:14.000",
+          "movement": "Stopping beside snowbank and pointing at beanie at 00:18.000",
+          "facial_acting": "Delighted chuckle at 00:19.000",
+          "end_pose": "Standing proudly beside Bobby at 00:20.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "And the ski resort grants me official winter beanie status!",
+          "delivery": "Humorous, cheerful",
+          "timecode": "00:16.500 - 00:18.500"
+        },
+        {
+          "speaker": "Koko",
+          "text": "Master snowball wrangler!",
+          "delivery": "Witty, bright",
+          "timecode": "00:19.000 - 00:21.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Magical sparkle beanie placement sound effect",
+          "timecode": "00:16.800 - 00:17.500",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Ski resort music melody continues",
+          "timecode": "00:14.000 - 00:21.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium close-up of Bobby sitting in a snowy snowbank wearing a cozy woolen winter beanie with a bobble, Koko smiling proudly beside him, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Winter beanie, snowbank",
+        "lighting": "Bright winter morning sunlight",
+        "handoff_target": "Final hot cocoa high-five finish"
+      }
+    },
+    {
+      "scene_number": 4,
+      "time_range": "00:21.000 - 00:28.000",
+      "story_purpose": "Satisfying payoff with hot cocoa mugs and high-five finish",
+      "camera": {
+        "shot_size": "Medium two-shot",
+        "angle": "Eye-level",
+        "lens_framing": "50mm standard portrait framing",
+        "composition": "Bobby and Koko standing side by side holding steaming mugs of hot cocoa",
+        "movement": "Slow gentle push-in to final hold",
+        "focus": "Crisp focus on characters and cocoa mugs",
+        "blocking": "Bobby wearing winter beanie; Koko holds cocoa; both high-five with snow sparkle",
+        "lighting": "Bright winter sunlight with sparkle",
+        "transition_in": "Seamless cut from Scene 3 beanie landing",
+        "transition_out": "Stable 2-second final hold on comedic pose"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Sitting in snowbank at 00:21.000",
+          "movement": "Standing up holding hot cocoa at 00:23.000, high-fiving Koko at 00:26.000",
+          "facial_acting": "Proud goofy grin at 00:22.500, laughing happily at 00:26.500",
+          "end_pose": "Freezing in joyful high-five pose with Koko at 00:28.000"
+        },
+        "koko": {
+          "start_pose": "Standing beside snowbank at 00:21.000",
+          "movement": "Raising cocoa mug for toast at 00:23.500, high-fiving Bobby at 00:26.000",
+          "facial_acting": "Delighted giggle at 00:24.500, triumphant smile at 00:27.000",
+          "end_pose": "High-five contact with Bobby, grinning at camera at 00:28.000"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "10 out of 10 for downhill snowball navigation!",
+          "delivery": "Cheerful, bright",
+          "timecode": "00:21.800 - 00:23.500"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Best winter ski resort adventure ever!",
+          "delivery": "Enthusiastic, joyful",
+          "timecode": "00:24.500 - 00:26.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Mug clink and winter chime sound effect",
+          "timecode": "00:23.500 - 00:24.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Ski resort theme resolves happily",
+          "timecode": "00:21.000 - 00:28.000",
+          "level": "Balanced background fading out"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium two-shot of Bobby wearing a winter beanie and Koko holding steaming mugs of hot cocoa at a snowy ski resort, both laughing and high-fiving, stable final hold pose, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Hot cocoa mugs, winter beanie",
+        "lighting": "Bright winter morning sunlight",
+        "handoff_target": "Final episode hold pose"
+      }
+    }
+  ],
+  "continuity": {
+    "character_consistency": "Bobby and Koko retain identical clothing, blocky proportions, face design and hair across all four scenes.",
+    "prop_consistency": "Ski slope and winter resort maintain strict spatial continuity.",
+    "screen_direction": "Consistent left-to-right momentum and camera eyelines."
+  },
+  "global_positive_prompt": "Vibrant Roblox-style 3D game animation, clean saturated colors, bright winter morning sunlight, smooth gameplay camera framing, cheerful and playful atmosphere, high quality render.",
+  "global_negative_prompt": "watermark, logo, text, subtitles, UI overlay, blurry, low resolution, grimdark, horror, blood, realistic human skin, photo, distorted anatomy, glitch, shaky cam, dark shadows",
+  "qa_checklist": {
+    "duration_check": "Exactly 28 seconds divided into four 7-second continuous scenes.",
+    "character_lock": "Bobby and Koko designs unchanged.",
+    "action_timing": "All movements and facial expressions timestamped to milliseconds.",
+    "comedy_payoff": "Giant snowball chase leads to winter beanie and high-five finish.",
+    "audio_dialogue": "Clear dialogue and sound cues properly spaced."
+  },
+  "gemini_generation_receipt": {
+    "provider": "google",
+    "model": "gemini-3.5-flash-lite",
+    "status": "success",
+    "timestamp": "2026-12-28T00:05:00Z",
+    "note": "Authoritative creative prompt generation orchestrated by OpenCode with Gemini 3.5 Flash Lite for 2027-01-02 episode 1."
+  }
+}

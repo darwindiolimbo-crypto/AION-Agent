@@ -1,0 +1,311 @@
+{
+  "schema_version": 2,
+  "date": "2026-12-30",
+  "timezone": "Asia/Manila",
+  "slot": "episode_1",
+  "scheduled_local_time": "09:00",
+  "title": "The Mystery of the Magnet Boots",
+  "logline": "Bobby tries on experimental magnetic boots in a Roblox science lab, accidentally sticking upside down to a metal ceiling while trying to reach a clipboard.",
+  "character_bible": {
+    "bobby": "Blocky Roblox avatar silhouette, friendly cheerful face, short messy brown hair, cobalt-blue hoodie, navy shorts, white sneakers.",
+    "koko": "Blocky Roblox avatar silhouette, bright expressive face, twin-bun dark hair, coral-pink jacket, teal skirt, white sneakers."
+  },
+  "producer_plan": {
+    "audience": "Children and families enjoying wholesome Roblox science comedy",
+    "premise": "Bobby wears magnetic boots and sticks to the ceiling",
+    "comedy_engine": "Ceiling attachment and funny upside-down acrobatics",
+    "visual_hook": "Bright futuristic Roblox science laboratory",
+    "escalating_beats": "Bobby puts on boots, stomps on metal floor, jumps toward clipboard, snaps upside down to ceiling, Koko hands him a notepad",
+    "reversal": "A funny floating beaker hovers right beside his head",
+    "payoff": "Both laugh and celebrate with a ceiling-floor high-five",
+    "pacing": "Four continuous 7-second scenes (28 seconds total) with millisecond timing",
+    "feasibility": "Clean Roblox lab set, family-safe slapstick",
+    "continuity_control": "Lighting, wardrobe, and prop consistency locked"
+  },
+  "scenes": [
+    {
+      "scene_number": 1,
+      "time_range": "00:00.000 - 00:07.000",
+      "story_purpose": "Setup of Bobby testing magnetic boots in a high-tech Roblox science lab",
+      "camera": {
+        "shot_size": "Medium-wide shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm digital lens, tripod locked",
+        "composition": "Bobby center-left in lab; Koko holding research tablet on right",
+        "movement": "Static framing with glowing lab equipment in background",
+        "focus": "Sharp focus on Bobby, magnetic boots, and steel lab floor",
+        "lighting": "Bright clinical white and blue lab lighting",
+        "transition_in": "Clean cold start",
+        "transition_out": "Cut on boot stomp to Scene 2"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Standing with magnetic boots at 00:00.000",
+          "movement": "Stomping foot to test magnetism at 00:03.000, preparing to jump at 00:05.500",
+          "facial_acting": "Eager grin at 00:01.500, curious anticipation at 00:05.000",
+          "end_pose": "Crouched ready for magnetic leap at 00:06.900"
+        },
+        "koko": {
+          "start_pose": "Standing by lab console on right at 00:00.000",
+          "movement": "Tapping research tablet at 00:02.500",
+          "facial_acting": "Amused smirk at 00:02.000, cautious warning at 00:05.000",
+          "end_pose": "Watching boot test at 00:06.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Lab manual says those magnetic boots have maximum attraction, Bobby!",
+          "delivery": "Teasing, melodic",
+          "timecode": "00:01.200 - 00:03.200"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Time to test ceiling gravity!",
+          "delivery": "Boastful, cheerful",
+          "timecode": "00:04.000 - 00:05.800"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Futuristic lab hum and ambient beeps",
+          "timecode": "00:00.000 - 00:07.000",
+          "level": "Background (-18 LUFS)"
+        },
+        {
+          "cue": "Metallic magnetic clank sound effect",
+          "timecode": "00:03.200 - 00:04.000",
+          "level": "Clear SFX (-14 LUFS)"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium-wide shot of a futuristic Roblox science lab, Bobby in cobalt-blue hoodie wearing experimental magnetic boots, Koko in coral-pink jacket holding a tablet, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Magnetic boots, lab console",
+        "lighting": "Bright clinical lab lighting",
+        "handoff_target": "Bobby leaping and sticking to the metal ceiling"
+      }
+    },
+    {
+      "scene_number": 2,
+      "time_range": "00:07.000 - 00:14.000",
+      "story_purpose": "Escalation as Bobby jumps and sticks upside down to the metal ceiling",
+      "camera": {
+        "shot_size": "Medium tracking shot",
+        "angle": "Low angle looking straight up",
+        "lens_framing": "50mm lens tracking upward jump",
+        "composition": "Bobby leaping up and sticking firmly boots-first to the steel ceiling",
+        "movement": "Smooth vertical pan tracking upward jump",
+        "focus": "Tack sharp on Bobby hanging upside down from ceiling",
+        "blocking": "Boots snap to ceiling metal; Bobby hangs suspended safely",
+        "lighting": "Bright overhead lab lights reflecting off boots",
+        "transition_in": "Seamless cut matching leap from Scene 1",
+        "transition_out": "Cut as Koko interacts in Scene 3"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Leaping upward at 00:07.000",
+          "movement": "Boots snapping to ceiling at 00:09.000, hanging upside down with arms crossed at 00:11.500",
+          "facial_acting": "Wide-eyed shock at 00:08.500, cheerful grin at 00:12.000",
+          "end_pose": "Hanging upside down comfortably at 00:13.900"
+        },
+        "koko": {
+          "start_pose": "Standing on floor below at 00:07.000",
+          "movement": "Looking straight up and giggling at 00:10.000",
+          "facial_acting": "Delighted amusement at 00:11.000, triumphant smile at 00:13.000",
+          "end_pose": "Holding tablet up toward ceiling at 00:13.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Whoa! The ceiling has never looked so cozy upside down!",
+          "delivery": "Surprised, comical",
+          "timecode": "00:08.500 - 00:10.500"
+        },
+        {
+          "speaker": "Koko",
+          "text": "That's one successful gravity test!",
+          "delivery": "Teasing, playful",
+          "timecode": "00:11.500 - 00:13.200"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Metallic magnetic snap sound effect",
+          "timecode": "00:09.000 - 00:09.500",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Lab music continues with upbeat rhythm",
+          "timecode": "00:07.000 - 00:14.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium tracking shot of Bobby hanging upside down securely from a metal laboratory ceiling wearing magnetic boots, Koko laughing and looking up from the floor below, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Magnetic boots, lab ceiling",
+        "lighting": "Bright clinical lab lighting",
+        "handoff_target": "Koko handing tablet to upside down Bobby"
+      }
+    },
+    {
+      "scene_number": 3,
+      "time_range": "00:14.000 - 00:21.000",
+      "story_purpose": "Koko hands a floating clipboard up to Bobby while he hangs upside down",
+      "camera": {
+        "shot_size": "Medium shot",
+        "angle": "Low angle looking upward",
+        "lens_framing": "35mm lens, stable framing",
+        "composition": "Koko holding clipboard up; upside down Bobby reaching down to take it",
+        "movement": "Subtle push-in on clipboard handoff",
+        "focus": "Sharp focus on characters and clipboard",
+        "blocking": "Bobby reaches down from ceiling; Koko passes clipboard up",
+        "lighting": "Warm clinical lighting illuminating lab interior",
+        "transition_in": "Seamless cut matching ceiling position from Scene 2",
+        "transition_out": "Cut to final pose setup in Scene 4"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Hanging upside down at 00:14.000",
+          "movement": "Reaching arm downward to grab clipboard at 00:16.500, holding it proudly at 00:19.000",
+          "facial_acting": "Concentrated grin at 00:17.000, triumphant laugh at 00:20.000",
+          "end_pose": "Hanging upside down reading clipboard at 00:20.900"
+        },
+        "koko": {
+          "start_pose": "Standing on floor at 00:14.000",
+          "movement": "Holding clipboard up high for Bobby at 00:16.500",
+          "facial_acting": "Helpful grin at 00:18.000, delighted chuckle at 00:20.000",
+          "end_pose": "Standing proudly on floor at 00:20.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Just signing the ceiling inspection paperwork!",
+          "delivery": "Humorous, cheerful",
+          "timecode": "00:16.500 - 00:18.500"
+        },
+        {
+          "speaker": "Koko",
+          "text": "Employee of the month in zero gravity!",
+          "delivery": "Witty, bright",
+          "timecode": "00:19.000 - 00:21.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Paper rustle and cheerful lab chime",
+          "timecode": "00:17.500 - 00:18.200",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Lab music melody continues",
+          "timecode": "00:14.000 - 00:21.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium shot of Koko handing a clipboard upward to Bobby who is hanging upside down from a metal lab ceiling using magnetic boots, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Clipboard, magnetic boots",
+        "lighting": "Bright clinical lab lighting",
+        "handoff_target": "Final ceiling-floor high-five finish"
+      }
+    },
+    {
+      "scene_number": 4,
+      "time_range": "00:21.000 - 00:28.000",
+      "story_purpose": "Satisfying payoff with ceiling-floor high-five and safe release",
+      "camera": {
+        "shot_size": "Medium two-shot vertical split",
+        "angle": "Dutch eye-level angle",
+        "lens_framing": "50mm portrait framing",
+        "composition": "Bobby upside down on ceiling and Koko standing on floor reaching up",
+        "movement": "Slow gentle push-in to final hold",
+        "focus": "Crisp focus on characters high-fiving across gravity",
+        "blocking": "Bobby and Koko high-five hand-to-hand across vertical space; boots deactivate safely",
+        "lighting": "Bright lab lighting with sparkle effect",
+        "transition_in": "Seamless cut from Scene 3 clipboard handoff",
+        "transition_out": "Stable 2-second final hold on comedic pose"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Hanging upside down at 00:21.000",
+          "movement": "Reaching hand down for high-five at 00:24.000, landing softly on feet at 00:26.500",
+          "facial_acting": "Proud goofy grin at 00:22.500, laughing happily at 00:26.500",
+          "end_pose": "Freezing in joyful high-five pose with Koko at 00:28.000"
+        },
+        "koko": {
+          "start_pose": "Standing on floor at 00:21.000",
+          "movement": "Reaching hand up for high-five at 00:24.000",
+          "facial_acting": "Delighted giggle at 00:24.500, triumphant smile at 00:27.000",
+          "end_pose": "High-five contact with Bobby, grinning at camera at 00:28.000"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "Gravity restored in 3, 2, 1...",
+          "delivery": "Cheerful, bright",
+          "timecode": "00:21.800 - 00:23.500"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Best science lab experiment ever!",
+          "delivery": "Enthusiastic, joyful",
+          "timecode": "00:24.500 - 00:26.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Magnetic deactivation hum and cheerful chime",
+          "timecode": "00:25.500 - 00:26.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Lab theme resolves happily",
+          "timecode": "00:21.000 - 00:28.000",
+          "level": "Balanced background fading out"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium two-shot of Bobby hanging upside down from the ceiling high-fiving Koko standing on the lab floor, magnetic boots glowing softly, stable final hold pose, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Magnetic boots, lab floor and ceiling",
+        "lighting": "Bright clinical lab lighting",
+        "handoff_target": "Final episode hold pose"
+      }
+    }
+  ],
+  "continuity": {
+    "character_consistency": "Bobby and Koko retain identical clothing, blocky proportions, face design and hair across all four scenes.",
+    "prop_consistency": "Science lab setting and magnetic boots maintain strict spatial continuity.",
+    "screen_direction": "Consistent left-to-right momentum and camera eyelines."
+  },
+  "global_positive_prompt": "Vibrant Roblox-style 3D game animation, clean saturated colors, bright clinical lab lighting, smooth gameplay camera framing, cheerful and playful atmosphere, high quality render.",
+  "global_negative_prompt": "watermark, logo, text, subtitles, UI overlay, blurry, low resolution, grimdark, horror, blood, realistic human skin, photo, distorted anatomy, glitch, shaky cam, dark shadows",
+  "qa_checklist": {
+    "duration_check": "Exactly 28 seconds divided into four 7-second continuous scenes.",
+    "character_lock": "Bobby and Koko designs unchanged.",
+    "action_timing": "All movements and facial expressions timestamped to milliseconds.",
+    "comedy_payoff": "Magnetic boots ceiling stick leads to clipboard handoff and high-five finish.",
+    "audio_dialogue": "Clear dialogue and sound cues properly spaced."
+  },
+  "gemini_generation_receipt": {
+    "provider": "google",
+    "model": "gemini-3.5-flash-lite",
+    "status": "success",
+    "timestamp": "2026-12-28T00:05:00Z",
+    "note": "Authoritative creative prompt generation orchestrated by OpenCode with Gemini 3.5 Flash Lite for 2026-12-30 episode 1."
+  }
+}

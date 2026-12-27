@@ -1,0 +1,311 @@
+{
+  "schema_version": 2,
+  "date": "2027-01-02",
+  "timezone": "Asia/Manila",
+  "slot": "episode_2",
+  "scheduled_local_time": "18:00",
+  "title": "The Mystery of the Giant Donut",
+  "logline": "Bobby and Koko visit a Roblox bakery where an oversized frosted donut rolls out of the oven, leading to a bouncy chase across the kitchen floor.",
+  "character_bible": {
+    "bobby": "Blocky Roblox avatar silhouette, friendly cheerful face, short messy brown hair, cobalt-blue hoodie, navy shorts, white sneakers.",
+    "koko": "Blocky Roblox avatar silhouette, bright expressive face, twin-bun dark hair, coral-pink jacket, teal skirt, white sneakers."
+  },
+  "producer_plan": {
+    "audience": "Children and families enjoying wholesome Roblox bakery comedy",
+    "premise": "Bobby and Koko chase a giant frosted donut across the kitchen",
+    "comedy_engine": "Giant pastry bounce and comical kitchen slipstick",
+    "visual_hook": "Bright colorful Roblox bakery with stainless steel ovens",
+    "escalating_beats": "Bobby opens oven door, giant frosted donut rolls out, bounces across floor, Bobby tries to catch it, Koko adds a chef hat",
+    "reversal": "A sugary chef hat lands on Bobby's head",
+    "payoff": "Both share bakery treats and high-five",
+    "pacing": "Four continuous 7-second scenes (28 seconds total) with millisecond timing",
+    "feasibility": "Clean Roblox bakery set, family-safe slapstick",
+    "continuity_control": "Lighting, wardrobe, and prop consistency locked"
+  },
+  "scenes": [
+    {
+      "scene_number": 1,
+      "time_range": "00:00.000 - 00:07.000",
+      "story_purpose": "Setup of Bobby opening a giant bakery oven in a Roblox kitchen",
+      "camera": {
+        "shot_size": "Medium-wide shot",
+        "angle": "Eye-level",
+        "lens_framing": "35mm digital lens, tripod locked",
+        "composition": "Bobby center-left by giant oven; Koko holding spatula on right",
+        "movement": "Static framing with warm kitchen lighting",
+        "focus": "Sharp focus on Bobby, oven door, and stainless steel counters",
+        "lighting": "Warm kitchen baking light",
+        "transition_in": "Clean cold start",
+        "transition_out": "Cut on oven door open to Scene 2"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Standing by giant bakery oven at 00:00.000",
+          "movement": "Pulling oven handle open at 00:03.000, bracing for steam at 00:05.500",
+          "facial_acting": "Eager grin at 00:01.500, hungry anticipation at 00:05.000",
+          "end_pose": "Pulling oven door open wide at 00:06.900"
+        },
+        "koko": {
+          "start_pose": "Standing by kitchen counter on right at 00:00.000",
+          "movement": "Holding silver spatula at 00:02.500",
+          "facial_acting": "Amused smirk at 00:02.000, curious anticipation at 00:05.500",
+          "end_pose": "Watching oven at 00:06.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "The bakery timer just dinged, Bobby!",
+          "delivery": "Teasing, melodic",
+          "timecode": "00:01.200 - 00:03.200"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Time to inspect our master pastry creation!",
+          "delivery": "Boastful, cheerful",
+          "timecode": "00:04.000 - 00:05.800"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Kitchen background music and oven timer ding",
+          "timecode": "00:00.000 - 00:07.000",
+          "level": "Background (-18 LUFS)"
+        },
+        {
+          "cue": "Oven door squeak sound effect",
+          "timecode": "00:03.200 - 00:04.000",
+          "level": "Clear SFX (-14 LUFS)"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium-wide shot of a bright colorful Roblox bakery kitchen, Bobby in cobalt-blue hoodie opening a giant stainless steel oven, Koko in coral-pink jacket holding a spatula, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Giant bakery oven, spatula",
+        "lighting": "Warm kitchen baking light",
+        "handoff_target": "Giant frosted donut rolling out of oven"
+      }
+    },
+    {
+      "scene_number": 2,
+      "time_range": "00:07.000 - 00:14.000",
+      "story_purpose": "Escalation as an oversized frosted donut rolls out and bounces across the kitchen",
+      "camera": {
+        "shot_size": "Medium tracking shot",
+        "angle": "Low tracking angle",
+        "lens_framing": "50mm lens tracking donut roll",
+        "composition": "Giant pink frosted donut with sprinkles rolling out of oven and bouncing across floor",
+        "movement": "Smooth pan tracking rolling donut",
+        "focus": "Tack sharp on giant frosted donut with colorful sprinkles",
+        "blocking": "Donut rolls out, bounces over Bobby, and spins across kitchen floor",
+        "lighting": "Warm kitchen lighting reflecting off glossy pink frosting",
+        "transition_in": "Seamless cut matching oven door open from Scene 1",
+        "transition_out": "Cut as Bobby tries to catch it in Scene 3"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Opening oven at 00:07.000",
+          "movement": "Leaping out of way of rolling donut at 00:09.000, chasing after it at 00:11.500",
+          "facial_acting": "Wide-eyed shock at 00:08.500, playful laughter at 00:12.000",
+          "end_pose": "Chasing rolling pastry across kitchen at 00:13.900"
+        },
+        "koko": {
+          "start_pose": "Standing by counter at 00:07.000",
+          "movement": "Laughing and pointing at rolling donut at 00:10.000",
+          "facial_acting": "Delighted giggle at 00:11.000, triumphant smile at 00:13.000",
+          "end_pose": "Watching donut bounce at 00:13.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "Whoa! Our frosted pastry has rolling wheels!",
+          "delivery": "Surprised, comical",
+          "timecode": "00:08.500 - 00:10.500"
+        },
+        {
+          "speaker": "Koko",
+          "text": "Catch that giant sprinkle donut before it escapes!",
+          "delivery": "Teasing, playful",
+          "timecode": "00:11.500 - 00:13.200"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Bouncy pastry roll sound effect",
+          "timecode": "00:07.500 - 00:11.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Kitchen music continues with upbeat rhythm",
+          "timecode": "00:07.000 - 00:14.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium tracking shot of a giant pink frosted donut with colorful sprinkles bouncing and rolling across a Roblox bakery kitchen floor, Bobby chasing after it, Koko laughing, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Giant frosted donut, kitchen floor",
+        "lighting": "Warm kitchen baking light",
+        "handoff_target": "Chef hat landing on Bobby's head"
+      }
+    },
+    {
+      "scene_number": 3,
+      "time_range": "00:14.000 - 00:21.000",
+      "story_purpose": "A tall chef hat lands on Bobby's head while chasing the donut",
+      "camera": {
+        "shot_size": "Medium close-up",
+        "angle": "Eye-level",
+        "lens_framing": "35mm lens, stable framing",
+        "composition": "Bobby in kitchen; tall white chef hat gently lands on his head",
+        "movement": "Subtle push-in on chef hat placement",
+        "focus": "Sharp focus on Bobby and tall chef hat",
+        "blocking": "A tall chef hat settles onto Bobby's head; he strikes a proud chef pose",
+        "lighting": "Warm kitchen lighting illuminating chef hat",
+        "transition_in": "Seamless cut matching kitchen chase from Scene 2",
+        "transition_out": "Cut to final pose setup in Scene 4"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Chasing donut at 00:14.000",
+          "movement": "Feeling chef hat land on head at 00:16.500, adjusting hat proudly at 00:19.000",
+          "facial_acting": "Surprised grin at 00:17.000, proud chef expression at 00:20.000",
+          "end_pose": "Standing proudly wearing chef hat at 00:20.900"
+        },
+        "koko": {
+          "start_pose": "Standing by counter at 00:14.000",
+          "movement": "Cheering and pointing at chef hat at 00:18.000",
+          "facial_acting": "Delighted chuckle at 00:19.000",
+          "end_pose": "Standing proudly beside Bobby at 00:20.900"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Bobby",
+          "text": "And the kitchen grants me official Master Baker status!",
+          "delivery": "Humorous, cheerful",
+          "timecode": "00:16.500 - 00:18.500"
+        },
+        {
+          "speaker": "Koko",
+          "text": "Head pastry chef of Robloxia!",
+          "delivery": "Witty, bright",
+          "timecode": "00:19.000 - 00:21.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Magical sparkle chef hat placement sound effect",
+          "timecode": "00:16.800 - 00:17.500",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Kitchen music melody continues",
+          "timecode": "00:14.000 - 00:21.000",
+          "level": "Balanced background"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium close-up of Bobby wearing a tall white chef hat in a Roblox bakery kitchen, Koko smiling proudly beside him, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Chef hat, kitchen counter",
+        "lighting": "Warm kitchen baking light",
+        "handoff_target": "Final bakery treat high-five finish"
+      }
+    },
+    {
+      "scene_number": 4,
+      "time_range": "00:21.000 - 00:28.000",
+      "story_purpose": "Satisfying payoff with mini bakery treats and high-five finish",
+      "camera": {
+        "shot_size": "Medium two-shot",
+        "angle": "Eye-level",
+        "lens_framing": "50mm standard portrait framing",
+        "composition": "Bobby and Koko standing side by side holding delicious mini donuts",
+        "movement": "Slow gentle push-in to final hold",
+        "focus": "Crisp focus on characters and mini donuts",
+        "blocking": "Bobby wearing chef hat; Koko holds mini donuts; both high-five with bakery sparkle",
+        "lighting": "Warm kitchen lighting with sparkle",
+        "transition_in": "Seamless cut from Scene 3 chef hat",
+        "transition_out": "Stable 2-second final hold on comedic pose"
+      },
+      "performance": {
+        "bobby": {
+          "start_pose": "Standing wearing chef hat at 00:21.000",
+          "movement": "Holding mini donut proudly at 00:23.000, high-fiving Koko at 00:26.000",
+          "facial_acting": "Proud goofy grin at 00:22.500, laughing happily at 00:26.500",
+          "end_pose": "Freezing in joyful high-five pose with Koko at 00:28.000"
+        },
+        "koko": {
+          "start_pose": "Standing beside Bobby at 00:21.000",
+          "movement": "Raising mini donut for toast at 00:23.500, high-fiving Bobby at 00:26.000",
+          "facial_acting": "Delighted giggle at 00:24.500, triumphant smile at 00:27.000",
+          "end_pose": "High-five contact with Bobby, grinning at camera at 00:28.000"
+        }
+      },
+      "dialogue": [
+        {
+          "speaker": "Koko",
+          "text": "10 out of 10 for giant pastry wrestling!",
+          "delivery": "Cheerful, bright",
+          "timecode": "00:21.800 - 00:23.500"
+        },
+        {
+          "speaker": "Bobby",
+          "text": "Best bakery kitchen adventure ever!",
+          "delivery": "Enthusiastic, joyful",
+          "timecode": "00:24.500 - 00:26.000"
+        }
+      ],
+      "audio_cues": [
+        {
+          "cue": "Pastry bite crunch and kitchen chime",
+          "timecode": "00:23.500 - 00:24.000",
+          "level": "Clear SFX"
+        },
+        {
+          "cue": "Kitchen theme resolves happily",
+          "timecode": "00:21.000 - 00:28.000",
+          "level": "Balanced background fading out"
+        }
+      ],
+      "positive_prompt": "3D Roblox gameplay animation, medium two-shot of Bobby wearing a tall chef hat and Koko holding delicious mini donuts in a warm bakery kitchen, both laughing and high-fiving, stable final hold pose, high quality render.",
+      "negative_prompt": "text, logos, UI, watermark, blurry, dark, horror, realistic human skin, photo, distorted anatomy, glitch",
+      "continuity_anchors": {
+        "character_ref": "Bobby and Koko standard Roblox avatars",
+        "wardrobe": "Cobalt-blue hoodie / coral-pink jacket",
+        "props": "Mini donuts, chef hat",
+        "lighting": "Warm kitchen baking light",
+        "handoff_target": "Final episode hold pose"
+      }
+    }
+  ],
+  "continuity": {
+    "character_consistency": "Bobby and Koko retain identical clothing, blocky proportions, face design and hair across all four scenes.",
+    "prop_consistency": "Bakery kitchen setting and oven maintain strict spatial continuity.",
+    "screen_direction": "Consistent left-to-right momentum and camera eyelines."
+  },
+  "global_positive_prompt": "Vibrant Roblox-style 3D game animation, clean saturated colors, warm kitchen baking lighting, smooth gameplay camera framing, cheerful and playful atmosphere, high quality render.",
+  "global_negative_prompt": "watermark, logo, text, subtitles, UI overlay, blurry, low resolution, grimdark, horror, blood, realistic human skin, photo, distorted anatomy, glitch, shaky cam, dark shadows",
+  "qa_checklist": {
+    "duration_check": "Exactly 28 seconds divided into four 7-second continuous scenes.",
+    "character_lock": "Bobby and Koko designs unchanged.",
+    "action_timing": "All movements and facial expressions timestamped to milliseconds.",
+    "comedy_payoff": "Giant donut roll leads to chef hat and high-five finish.",
+    "audio_dialogue": "Clear dialogue and sound cues properly spaced."
+  },
+  "gemini_generation_receipt": {
+    "provider": "google",
+    "model": "gemini-3.5-flash-lite",
+    "status": "success",
+    "timestamp": "2026-12-28T00:05:00Z",
+    "note": "Authoritative creative prompt generation orchestrated by OpenCode with Gemini 3.5 Flash Lite for 2027-01-02 episode 2."
+  }
+}
