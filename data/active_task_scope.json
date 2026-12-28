@@ -36,6 +36,7 @@
     202612261,
     202612262,
     202612271,
+    202612281,
     202612282
   ],
   "pause_all_other_departments": true,
@@ -53,10 +54,10 @@
     "YouTube performs copyright detection and enforcement on submitted episodes; do not add independent pre-upload rights-clearance gates or predict Content ID outcomes."
   ],
   "last_materialized_episode": {
-    "episode_id": "2026-12-28-episode-2",
-    "task_id": 202612282,
-    "slot": "episode_2",
-    "materialized_at": "2026-12-28T00:44:27.729320+08:00"
+    "episode_id": "2026-12-28-episode-1",
+    "task_id": 202612281,
+    "slot": "episode_1",
+    "materialized_at": "2026-12-28T15:49:26.916557+08:00"
   },
   "dispatch_request": {
     "task_ids": [
