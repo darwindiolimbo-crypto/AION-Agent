@@ -1,14 +1,14 @@
 # KoalaTV Gemini Hourly Supervisor
 
-- Checked: 2026-12-27T23:13:16.813153+00:00
+- Checked: 2026-12-28T03:14:04.565107+00:00
 - AI supervisor: Gemini/gemini-3.1-flash-lite
 - Overall status: blocked
-- Summary: The KoalaTV weekly music production (Task #4) is blocked due to a lack of complete assets and the presence of invalid media quality in historical entries. No new uploads have been attempted for the current chart slate, and the previous invalidation of 10 Global entries remains unaddressed.
+- Summary: Task #4 (weekly music) remains blocked due to missing source media, missing lyric alignment, and ongoing YouTube upload limitations for the current 20-entry slate. The roblox_story_game department is active but requires completion of scene-based footage production for all scheduled slots.
 
 ## Findings
-- [critical] Asset Availability: 18 of 20 entries are missing audio files; 19 of 20 are missing lyrics/SRT files and artwork. — Action: Execute the source-intake adapter to acquire exact full-length chart MP3s and metadata; verify full-track coverage and SHA-256 for all 20 entries.
-- [high] Release Ledger: 10 historical Global entries are flagged as 'invalidated_bad_media_quality'; no new valid releases exist for the current 20-entry slate. — Action: Conduct a fresh YouTube read-back to verify current visibility of historical videos before further uploads; do not attempt new uploads until the production pipeline produces verified 1080p outputs.
-- [medium] Workflow Dispatch: The automated cloud-worker workflow is not integrated with the phone-side Android/Gemini Apps asset path, causing a consistent BLOCKED_EXTERNAL status. — Action: Verify if the local Termux environment has successfully materialized the missing assets; perform manual synchronization if the cloud-worker discovery continues to report 0 files.
+- [critical] asset_integrity: 19 out of 20 entries in Task #4 are missing audio files; 20 out of 20 entries are missing lyrics, SRT, and background artwork; 0 MP4 renders completed. — Action: Execute targeted source-intake for the 20 chart entries and verify file integrity/SHA-256.
+- [high] publishing: Historical Global entries (1-10) are status 'invalidated_bad_media_quality'; Philippines entries (11-20) were rejected by YouTube API with 'uploadLimitExceeded'. — Action: Coordinate with youtube_account_manager to verify current channel standing and clear upload limits before proceeding with new uploads.
+- [medium] roblox_story_game: Roblox production remains in 'planned' status; no footage, rendering, or compositing evidence for daily slots. — Action: Dispatch the mandatory 2D pixel-art worker pipeline as per Task #42 definition.
 
 ## Automatic recovery attempts
 - No safe transient retry was justified.
@@ -77,12 +77,11 @@
 - entry 16 srt_file missing
 
 ## Blockers
-- Missing audio, lyric, SRT, and background assets for nearly all entries.
-- Historical 400 uploadLimitExceeded rejections for Philippines entries.
-- Missing integration between phone-side Android asset production and cloud-worker repository.
+- Missing source MP3s, lyrics, and artwork for Task #4 entries.
+- YouTube API uploadLimitExceeded error for Task #4.
+- Incomplete pixel-art worker pipeline for roblox_story_game episodes.
 
 ## Next actions
-- Perform a file-system audit in the production/music_lyric_videos/ directory to confirm if assets exist locally despite the manifest report.
-- Run the local asset verification script to generate the missing SHA-256 hashes for all existing full-track MP3s.
-- Request a fresh YouTube read-back for the 10 invalid entries to determine if they remain public or were removed by the platform.
-- Wait for the next scheduled supervisor cycle to confirm if the Android Termux environment has updated the repository with the missing media files.
+- Verify Task #4 asset intake completion before rendering.
+- Dispatch pixel_art_director and team for current daily Roblox story-game episodes.
+- Monitor YouTube account health/limits through youtube_account_manager.
