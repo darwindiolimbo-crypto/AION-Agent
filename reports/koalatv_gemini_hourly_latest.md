@@ -1,14 +1,14 @@
 # KoalaTV Gemini Hourly Supervisor
 
-- Checked: 2026-12-28T22:55:43.085078+00:00
+- Checked: 2026-12-29T04:53:38.292660+00:00
 - AI supervisor: Gemini/gemini-3.1-flash-lite
 - Overall status: blocked
-- Summary: The Roblox story-game production, mandated as the P0 priority since 2026-12-11, remains non-operational for daily episode production. The music lyric-video department (Task #4) is paused and contains 20 stale entries with missing assets, 10 invalidated renders, and 10 rejected upload attempts. No video production, rendering, or publishing is occurring in the active Roblox department.
+- Summary: Production is blocked due to an unresolved source-acquisition limitation and media file shortages for the required 20-entry chart slate. No valid render or publication has been achieved. The Roblox department is the current priority, and no music lyric-video production is authorized or in progress.
 
 ## Findings
-- [critical] roblox_story_game: Task #42 is marked as 'planned' but has zero materialized episodes for the daily 09:00 and 18:00 slots; no actual scene footage or finished MP4 renders exist. — Action: Execute the mandatory 2D pixel-art worker pipeline for current date slots.
-- [high] weekly_music_task_4: 20 entries are in the manifest but missing lyrics, SRT, and background artwork; no valid YouTube releases exist. — Action: Maintain pause on music tasks per owner directive to prioritize Roblox story-game production.
-- [medium] infrastructure: Cloud worker is queued, but hourly supervisor is in progress; no evidence of automated daily Roblox slot materialization. — Action: Verify scheduler triggers for daily 09:00 and 18:00 slots.
+- [critical] production_scope: Owner-mandated scope shift on 2026-12-11 replaced the Top 10 music lyric-video department with Roblox story-game production. Music task #4 is currently superseded. — Action: Maintain current task scope; continue focus on Roblox episode production as per the 2026-12-11 directive.
+- [high] media_integrity: 18 of 20 entries in the current music manifest are missing audio files, lyrics, SRTs, and background artwork. Discovery found candidates but downloaded 0 files. — Action: Do not attempt renders or uploads until media acquisition and integrity checks are resolved, should production of this task ever be reactivated.
+- [medium] workflow_dispatch: Targeted API `/api/tasks/{task_id}/run` exists, but lacks the requested parser for peers/scope; cloud worker relies on global task filters. Dispatch for music Task #4 remains blocked. — Action: Review dispatch logic only if task scope is reverted by the owner.
 
 ## Automatic recovery attempts
 - No safe transient retry was justified.
@@ -77,10 +77,11 @@
 - entry 16 srt_file missing
 
 ## Blockers
-- Lack of materialized episode assets (scripts, sprites, composited footage) for the Roblox story-game department.
-- Music lyric-video department is currently prioritized in backlog but superseded by Roblox P0 directives.
+- Music lyric-video department is currently paused by owner directive in favor of Roblox story-game production.
+- Missing audio, lyric, and artwork assets for the majority of the 20-entry chart slate.
+- Unresolved Android Termux/Cloud Worker integration for asset intake.
 
 ## Next actions
-- Materialize episode task for current date (2026-12-28) slot 18:00.
-- Dispatch pixel_art_director and team for scene composition.
-- Verify production of initial MP4 episode master before initiating YouTube publisher gate.
+- Continue monitoring Roblox episode production slots (09:00 and 18:00 Asia/Manila).
+- Preserve all existing music task manifests and historical assets; do not delete or overwrite.
+- Await explicit owner instructions before considering reactivation of the music lyric-video department.
