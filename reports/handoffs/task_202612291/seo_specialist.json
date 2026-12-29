@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "task_id": 202612291,
+  "agent_id": "seo_specialist",
+  "inputs": [
+    {
+      "task_id": 202612291,
+      "agent_status": "responded"
+    }
+  ],
+  "outputs": [
+    {
+      "log_path": "reports/agent_runs/task_202612291/20261229T080036022126Z_seo_specialist_responded.md"
+    }
+  ],
+  "evidence": [],
+  "next_owner": "task_supervisor",
+  "created_at": "2026-12-29T08:00:36+00:00"
+}
