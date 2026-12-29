@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "task_id": 202612302,
+  "agent_id": "thumbnail_designer",
+  "inputs": [
+    {
+      "task_id": 202612302,
+      "agent_status": "failed"
+    }
+  ],
+  "outputs": [
+    {
+      "log_path": "reports/agent_runs/task_202612302/20261229T174638374270Z_thumbnail_designer_failed.md"
+    }
+  ],
+  "evidence": [],
+  "next_owner": "task_supervisor",
+  "created_at": "2026-12-29T17:46:38+00:00"
+}
