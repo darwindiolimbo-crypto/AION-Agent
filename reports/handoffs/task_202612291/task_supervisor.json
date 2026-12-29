@@ -5,15 +5,15 @@
   "inputs": [
     {
       "task_id": 202612291,
-      "agent_status": "pending"
+      "agent_status": "failed"
     }
   ],
   "outputs": [
     {
-      "log_path": "reports/agent_runs/task_202612291/20261229T075611488107Z_task_supervisor_pending.md"
+      "log_path": "reports/agent_runs/task_202612291/20261229T093050683157Z_task_supervisor_failed.md"
     }
   ],
   "evidence": [],
   "next_owner": "task_supervisor",
-  "created_at": "2026-12-29T07:56:11+00:00"
+  "created_at": "2026-12-29T09:30:50+00:00"
 }
