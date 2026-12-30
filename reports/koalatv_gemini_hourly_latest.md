@@ -1,14 +1,14 @@
 # KoalaTV Gemini Hourly Supervisor
 
-- Checked: 2026-12-30T17:57:30.580483+00:00
+- Checked: 2026-12-30T23:58:12.882033+00:00
 - AI supervisor: Gemini/gemini-3.1-flash-lite
 - Overall status: blocked
-- Summary: Roblox story-game production is currently stalled. Task 202612122 (Episode 2 recovery) has no record of execution or asset generation. Music Task #4 remains blocked by source-intake limitations and technical media quality rejection.
+- Summary: The Roblox story-game production remains at a standstill; no video assets have been created or rendered, and the required 2D pixel-art pipeline (pixel_art_director, etc.) has not been dispatched. The weekly music program (Task #4) is also blocked due to media acquisition gaps and invalidated historical uploads.
 
 ## Findings
-- [critical] roblox_story_game: Task 202612122 was requested for recovery but lacks associated production output, logs, or evidence files. The pipeline is failing to trigger the mandatory pixel-art worker workflow. — Action: Execute the mandatory pixel-art worker pipeline for episode 2 as defined in Task 42 instructions.
-- [high] music_production: 20 music entries are present in the manifest, but 0 audio files are present for the 10 Philippines entries, and none have backgrounds, lyrics, or SRTs. — Action: Verify local MP3 asset integrity and proceed with lyric/SRT generation for the current chart slate.
-- [medium] workflow_dispatch: The AION Cloud Worker is running successfully, but the specific targeted task dispatch for Task #4 and the daily Roblox episodes is not reflected in recent worker logs. — Action: Verify the task ID filtering mechanism in cloud_worker.py against the `AION_TASK_IDS` environment variable.
+- [critical] roblox_story_game: Task #42 remains in 'planned' status; zero video assets, sprites, or renders have been produced. The mandatory pixel-art worker pipeline has not been executed. — Action: Execute the approved Roblox episode workflow to materialize slot-specific tasks and dispatch the full specialist team.
+- [high] music_chart_researcher: 20 chart entries listed; 0 background files, 17 missing lyrics/SRT files, and 10 missing audio files. No renders exist. — Action: Acquire exact full-length chart MP3s and metadata to proceed with hash-bound pipeline.
+- [medium] youtube_publisher: 10 historical global entries are marked as 'invalidated_bad_media_quality'; 10 Philippines entry attempts returned 'uploadLimitExceeded'. — Action: Consult YouTube Studio for current visibility and limits; do not re-attempt uploads without clearing limits.
 
 ## Automatic recovery attempts
 - No safe transient retry was justified.
@@ -77,11 +77,11 @@
 - entry 16 srt_file missing
 
 ## Blockers
-- Missing assets for music entries (Task #4)
-- Lack of physical footage output for Roblox Story Game episodes (Task 42)
-- Runtime environment connectivity between GitHub Actions and Android Termux
+- Missing assets for Task #4 music production (audio, lyrics, background files).
+- Roblox animation pipeline (Task #42) has not been triggered or initialized.
+- YouTube API uploadLimitExceeded error for recent attempts.
 
 ## Next actions
-- Invoke pixel_art_director for Task 202612122 to begin asset generation.
-- Run local asset integrity checks for music entries 1-10 in production/music_lyric_videos/.
-- Re-trigger the targeted worker run for Task #4 using the validated API endpoint in web/workplace.py.
+- Initiate Task #42 specialist dispatch for Roblox episode production.
+- Source missing MP3s and assets for Task #4 per the free-first source-discovery policy.
+- Verify YouTube account status to resolve uploadLimitExceeded state before further publishing.
