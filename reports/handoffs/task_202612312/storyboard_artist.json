@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "task_id": 202612312,
+  "agent_id": "storyboard_artist",
+  "inputs": [
+    {
+      "task_id": 202612312,
+      "agent_status": "responded"
+    }
+  ],
+  "outputs": [
+    {
+      "log_path": "reports/agent_runs/task_202612312/20261230T173330194244Z_storyboard_artist_responded.md"
+    }
+  ],
+  "evidence": [],
+  "next_owner": "task_supervisor",
+  "created_at": "2026-12-30T17:33:30+00:00"
+}
