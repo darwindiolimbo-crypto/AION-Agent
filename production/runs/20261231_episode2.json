@@ -1,0 +1,40 @@
+{
+  "run_id": "20261231_episode2",
+  "completed_at": "2026-12-31T07:32:39.616561+00:00",
+  "video_path": "/home/runner/work/AION-Agent/AION-Agent/production/video_out/aion_20261231_episode2.mp4",
+  "video_url": "",
+  "publication_verified": false,
+  "plan": {
+    "topic_slug": "mischievous-little-koala-ep2",
+    "title": "The Mischievous Little Koala: Episode 2",
+    "description": "Join Barnaby the curious koala in Episode 2 as he discovers a mysterious tin and dances through the eucalyptus trees! #KoalaAdventure #FamilyAnimation",
+    "tags": [
+      "KoalaAdventure",
+      "ChildrenAnimation",
+      "Storytime",
+      "BarnabyTheKoala"
+    ],
+    "scenes": [
+      {
+        "narration": "Barnaby launches a sneeze-fueled tumble right into a blossom patch, spotting a mysterious shiny metal box!",
+        "headline": "Part I: Eucalyptus Tickle-Trouble",
+        "accent_color": "#38BDF8"
+      },
+      {
+        "narration": "Pip catches Barnaby trying to crack open Mama Koala's emergency candy tin for science and aerodynamics!",
+        "headline": "Part II: The Shiny Tin Surprise",
+        "accent_color": "#34D399"
+      },
+      {
+        "narration": "The forest rhythm begins with a cheerful song, revealing painted play-stones hidden inside the magical tin.",
+        "headline": "Part III: The Great Gum-Leaf Concerto",
+        "accent_color": "#FBBF24"
+      },
+      {
+        "narration": "As twilight falls, Barnaby mumbles sleepily about teaching the gum-blossoms how to tap-dance before drifting off.",
+        "headline": "Part IV: Sunset Nap and Sweet Dreams",
+        "accent_color": "#A78BFA"
+      }
+    ]
+  }
+}
