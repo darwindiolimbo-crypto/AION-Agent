@@ -1,14 +1,14 @@
 # KoalaTV Gemini Hourly Supervisor
 
-- Checked: 2026-12-31T07:13:29.634041+00:00
+- Checked: 2026-12-31T15:41:12.256806+00:00
 - AI supervisor: Gemini/gemini-3.1-flash-lite
 - Overall status: blocked
-- Summary: Task #4 remains blocked by unresolved source-media and metadata quality issues for all 20 chart entries; no valid production renders or successful uploads exist. The current scope is restricted to Roblox story-game production, effectively superseding the music-video program pending owner action.
+- Summary: Production of Task #4 (Weekly Top 10 Music) is stalled due to a critical missing media state and a lack of valid renders. Despite 20 entries in the manifest, 10 previous global uploads were invalidated by the owner for quality issues, and Philippines uploads are currently rejected by YouTube's API (uploadLimitExceeded).
 
 ## Findings
-- [critical] Asset Integrity: 19/20 entries lack full audio; all 20 entries lack background artwork, lyrics, and timed SRT/LRC files. — Action: Verify local repository for MP3 assets before proceeding to rendering or automated metadata generation.
-- [high] Production Scope: Owner directive (2026-12-11) mandates roblox_story_game production; current Task #4 remains in backlog with P0 priority, conflicting with the single-department focus. — Action: Await owner confirmation to either resume or definitively retire Task #4 given the transition to Roblox story-games.
-- [medium] YouTube Ledger: 10 historical global uploads are marked 'invalidated_bad_media_quality'; 10 subsequent Philippines attempts returned 'uploadLimitExceeded'. — Action: None; preserve historical receipts as evidence and await owner instructions on channel restoration.
+- [critical] media_assets: 19 of 20 entries lack background files; 19 of 20 entries lack lyrics/SRT files; 10 of 20 entries lack audio files. No MP4s are rendered. — Action: Execute the music_producer and lyric_video_producer workflows for verified MP3 and asset intake per the established pipeline.
+- [critical] youtube_publishing: Philippines-territory uploads are failing with 400 uploadLimitExceeded error; Global-territory uploads are marked invalid. — Action: Wait for YouTube upload limits to reset; do not attempt further uploads for these entries until the uploadLimitExceeded block clears.
+- [medium] workflow_dispatch: The requested /task-run command does not exist in the codebase, leading to manual-dispatch confusion. — Action: Use the authorized Workplace UI POST /api/tasks/4/run as specified in web/workplace.py documentation.
 
 ## Automatic recovery attempts
 - No safe transient retry was justified.
@@ -77,11 +77,12 @@
 - entry 16 srt_file missing
 
 ## Blockers
-- Missing audio/artwork/lyric assets for Task #4 entries
-- Conflicting owner directive prioritizing Roblox story-game production
-- YouTube upload limit restrictions on the target channel
+- YouTube API uploadLimitExceeded for Philippines territory
+- Missing audio, lyrics, and background assets for majority of manifest entries
+- Invalidated media quality status for existing historical uploads
 
 ## Next actions
-- Awaiting explicit owner instruction to reconcile Task #4 status with the active roblox_story_game department.
-- Maintain system state; do not trigger unauthorized renders or uploads for Task #4.
-- Focus on roblox_story_game production to satisfy the two-episode-per-day directive.
+- Verify asset existence for all 20 manifest entries before triggering any further render/upload cycle
+- Re-run music_producer for missing audio source files (entries 11-20)
+- Consult with Account Manager regarding YouTube upload limit recovery status before attempting new uploads
+- Execute /api/tasks/4/run via Workplace to initiate the next sequential production step once assets are verified present
