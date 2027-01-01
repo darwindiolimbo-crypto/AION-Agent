@@ -1,14 +1,14 @@
 # KoalaTV Gemini Hourly Supervisor
 
-- Checked: 2026-12-31T22:08:16.476961+00:00
+- Checked: 2027-01-01T03:10:12.933700+00:00
 - AI supervisor: Gemini/gemini-3.1-flash-lite
 - Overall status: blocked
-- Summary: Task #4 (Top 10 Music) is stalled due to pervasive missing media assets and a historical production backlog. All 20 entries require full asset intake (MP3/lyrics/SRT/artwork). Roblox Story Game production is active and progressing, but the music department remains blocked by incomplete asset manifests.
+- Summary: Task #4 (Weekly Top 10 Music) is blocked by missing assets and YouTube upload limitations; no production has been completed for the current slate.
 
 ## Findings
-- [critical] music_lyric_videos: Manifest shows 20 entries but 0 rendered MP4s; 11+ entries lack audio files; none have lyrics, SRTs, or background artwork. — Action: Execute source-intake for remaining 11 audio files and proceed with lyric alignment and asset generation per AION Music Policy.
-- [high] youtube_upload_ledger: 10 historical global entries are 'invalidated_bad_media_quality'; 10 Philippines entries are 'upload_rejected' (uploadLimitExceeded). — Action: Do not attempt further uploads until media quality is QA-verified for new master files; do not clear historical ledger.
-- [medium] workplace_dispatch: Task #4 remains 'blocked_external' due to lack of connection between Android/Termux and the GitHub Cloud Worker. — Action: Continue independent Roblox production; music department requires manual asset verification for individual tracks before automated rendering.
+- [critical] media_production: 19 of 20 entries lack required media assets (audio, lyrics, SRT, or backgrounds); 0 MP4 files rendered. — Action: Prioritize acquisition of verified full-length chart MP3s and generation of required assets for entry #1, followed by sequential production.
+- [high] publishing: 10 previous global uploads were invalidated due to media quality; 10 subsequent Philippines attempts triggered 'uploadLimitExceeded' (HTTP 400). — Action: Verify current YouTube account status and wait for quota reset before attempting further uploads; perform technical QA on renders before submission.
+- [medium] workflow: The KoalaTV Hourly Gemini Supervisor workflow is currently 'in_progress' (run ID 53080333776). — Action: Monitor existing workflow execution for completion; do not start parallel supervisor runs.
 
 ## Automatic recovery attempts
 - No safe transient retry was justified.
@@ -77,11 +77,12 @@
 - entry 16 srt_file missing
 
 ## Blockers
-- Missing media files for all 20 Task #4 entries.
-- YouTube 'uploadLimitExceeded' for Philippines territory prevents automated retries.
-- Cloud worker unable to access local Android/Termux media assets.
+- YouTube uploadLimitExceeded (400)
+- Missing media assets for all entries in the 20-song manifest
+- Lack of verified technical QA and independent hash-bound approvals
 
 ## Next actions
-- Prioritize manual verification of the 9 available audio files in the repository for Task #4.
-- Generate unique Gemini Apps artwork for the first 2 entries.
-- Maintain current Roblox Story Game production schedule for the 2 daily slots.
+- Wait for the current supervisor run (53080333776) to finalize.
+- Verify MP3 codec and duration for entry #1 and proceed with hash-bound asset collection.
+- Execute FFmpeg rendering for entry #1 only after all assets and independent reviews are finalized.
+- Consult YouTube Account Manager regarding quota reset status before initiating new uploads.
