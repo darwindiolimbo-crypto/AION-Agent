@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "task_id": 202701022,
+  "agent_id": "educational_researcher",
+  "inputs": [
+    {
+      "task_id": 202701022,
+      "agent_status": "responded"
+    }
+  ],
+  "outputs": [
+    {
+      "log_path": "reports/agent_runs/task_202701022/20270101T175341804669Z_educational_researcher_responded.md"
+    }
+  ],
+  "evidence": [],
+  "next_owner": "task_supervisor",
+  "created_at": "2027-01-01T17:53:41+00:00"
+}

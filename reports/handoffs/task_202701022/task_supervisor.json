@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "task_id": 202701022,
+  "agent_id": "task_supervisor",
+  "inputs": [
+    {
+      "task_id": 202701022,
+      "agent_status": "pending"
+    }
+  ],
+  "outputs": [
+    {
+      "log_path": "reports/agent_runs/task_202701022/20270101T174945192227Z_task_supervisor_pending.md"
+    }
+  ],
+  "evidence": [],
+  "next_owner": "task_supervisor",
+  "created_at": "2027-01-01T17:49:45+00:00"
+}
