@@ -1,14 +1,14 @@
 # KoalaTV Gemini Hourly Supervisor
 
-- Checked: 2027-01-02T01:34:30.189820+00:00
+- Checked: 2027-01-02T08:28:05.967042+00:00
 - AI supervisor: Gemini/gemini-3.1-flash-lite
 - Overall status: blocked
-- Summary: Current production for Task #4 is blocked by missing source assets and the requirement to resolve the invalidation of historical media. The worker reports missing media for all 20 entries, and no current renders exist. The supervisor workflow is active, but the production pipeline is stalled.
+- Summary: Task #4 (Weekly Music) remains blocked due to missing media assets, failure to acquire full-track MP3s for the majority of the current chart slate, and YouTube API upload limitations. No renders have been produced, and no valid YouTube releases exist for the current 20-entry set.
 
 ## Findings
-- [critical] Asset Integrity: 19 of 20 entries are missing essential assets (audio, lyrics, SRT, or background files); only entry 1 has audio and lyrics present. 0 MP4 files rendered. — Action: Verify local repository path for source MP3s and lyrics; confirm the asset importer is correctly mapped to current directories.
-- [high] Production History: 10 historical Global Top 10 entries are marked 'invalidated_bad_media_quality'. — Action: Conduct a fresh YouTube visibility read-back for these 10 video IDs before proceeding with any new uploads to ensure the current state is accurately documented.
-- [medium] Workflow: Current hourly supervisor run 53230192740 is 'in_progress'. — Action: Allow the supervisor run to complete; if it stalls, verify Gemini API connectivity in the current worker environment.
+- [critical] media_acquisition: 18 of 20 entries are missing audio files; 20 of 20 entries are missing lyric, SRT, and background artwork files. — Action: Verify local repository for MP3 assets; if missing, perform manual acquisition per source-discovery policy.
+- [critical] production: Zero MP4 renders produced. FFmpeg rendering pipeline requires complete MP3, LRC, and unique Gemini JPG. — Action: Complete individual asset packages before initiating rendering sequence.
+- [high] publishing: Historical upload attempts failed due to YouTube 'uploadLimitExceeded' (HTTP 400). — Action: Review account quota status and channel activity; do not retry uploads until current limits are addressed by the account manager.
 
 ## Automatic recovery attempts
 - No safe transient retry was justified.
@@ -77,11 +77,12 @@
 - entry 16 srt_file missing
 
 ## Blockers
-- Missing audio, lyric, and background assets for Task #4 production entries.
-- Historical media quality invalidation requires resolution/clearance before new publication.
-- No valid released videos for the current 20-entry chart slate.
+- Missing source MP3s for entries 11-20
+- Missing lyric/SRT/artwork assets for all entries
+- YouTube upload quota limits (uploadLimitExceeded)
 
 ## Next actions
-- Run a fresh YouTube visibility check for the 10 historical video IDs: gji6faI8b3M, X0h4BMDmlUY, W71IWe9NhrY, DGIRluPCyWY, 6cQjRqlz9uw, 6qgyx-ESUIA, yaVa883Y45U, qWXrHDy1UWQ, xlBI9DRYLas, mQ3OztsKwd4.
-- Verify the asset-intake path against the repository's production/music_lyric_videos/ directory structure.
-- Proceed with asset discovery for entries 11-20 once the local repository directory is validated.
+- Music_producer must identify and populate the production folder with verified full-length MP3s for missing entries.
+- Lyric_video_producer must generate and verify timed LRC/SRT files and unique Gemini JPGs for each entry.
+- Account manager must verify current YouTube upload limits and reset/request quota increase if necessary.
+- Do not proceed to render or upload until asset hashes and independent QA are complete.
