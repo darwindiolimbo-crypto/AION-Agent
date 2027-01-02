@@ -1,0 +1,40 @@
+{
+  "run_id": "20270102_episode2",
+  "completed_at": "2027-01-02T07:21:02.799813+00:00",
+  "video_path": "/home/runner/work/AION-Agent/AION-Agent/production/video_out/aion_20270102_episode2.mp4",
+  "video_url": "",
+  "publication_verified": false,
+  "plan": {
+    "topic_slug": "the-mischievous-little-koala-ep-2",
+    "title": "The Mischievous Little Koala: Episode 2",
+    "description": "Join Barnaby the koala and his friends for funny forest adventures, tricky crossings, and sweet surprises. #KoalaAdventures #KidsAnimation",
+    "tags": [
+      "Koala",
+      "KidsAnimation",
+      "FamilyFun",
+      "AnimatedAdventures"
+    ],
+    "scenes": [
+      {
+        "narration": "Morning, gum leaves! Morning, sunshine! Time for my favorite breakfast branch.",
+        "headline": "Barnaby's Morning Stretch",
+        "accent_color": "#38BDF8"
+      },
+      {
+        "narration": "Tap-a-tap-tap on the hollow old log, waiting for my friend to say hello!",
+        "headline": "Pip's Ticklish Surprise",
+        "accent_color": "#FACC15"
+      },
+      {
+        "narration": "That middle branch looks wobbly enough for a grand crossing and a superhero pose!",
+        "headline": "The Wobbly Bridge Dilemma",
+        "accent_color": "#4ADE80"
+      },
+      {
+        "narration": "Special delivery for my best bouncing buddy! Picnics are always best when we share.",
+        "headline": "The Great Eucalyptus Sharing",
+        "accent_color": "#F43F5E"
+      }
+    ]
+  }
+}
