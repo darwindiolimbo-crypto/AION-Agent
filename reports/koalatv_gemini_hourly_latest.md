@@ -1,13 +1,14 @@
 # KoalaTV Gemini Hourly Supervisor
 
-- Checked: 2027-01-01T20:25:05.213589+00:00
+- Checked: 2027-01-02T01:34:30.189820+00:00
 - AI supervisor: Gemini/gemini-3.1-flash-lite
 - Overall status: blocked
-- Summary: The Roblox story-game production remains in a planned state with no active footage or episode assets. The active task scope prioritizes the Top 10 music program (Task #4), which is currently blocked by media acquisition limitations, while Roblox episodes (Task 42) are missing implementation of the mandatory 2D pixel-art worker pipeline.
+- Summary: Current production for Task #4 is blocked by missing source assets and the requirement to resolve the invalidation of historical media. The worker reports missing media for all 20 entries, and no current renders exist. The supervisor workflow is active, but the production pipeline is stalled.
 
 ## Findings
-- [critical] roblox_story_game: Task #42 is status 'planned'. No pixel-art assets, scene composites, or video edits generated. Pipeline dispatch for pixel-art agents is not executed. — Action: Execute the pixel-art worker pipeline for Task #42 episode slots.
-- [high] weekly_music: 10 of 20 chart entries have no associated audio/media. 10 historical entries invalidated due to poor quality. 0 valid releases for current slate. — Action: Acquire verified full-track MP3s and align assets per current policy.
+- [critical] Asset Integrity: 19 of 20 entries are missing essential assets (audio, lyrics, SRT, or background files); only entry 1 has audio and lyrics present. 0 MP4 files rendered. — Action: Verify local repository path for source MP3s and lyrics; confirm the asset importer is correctly mapped to current directories.
+- [high] Production History: 10 historical Global Top 10 entries are marked 'invalidated_bad_media_quality'. — Action: Conduct a fresh YouTube visibility read-back for these 10 video IDs before proceeding with any new uploads to ensure the current state is accurately documented.
+- [medium] Workflow: Current hourly supervisor run 53230192740 is 'in_progress'. — Action: Allow the supervisor run to complete; if it stalls, verify Gemini API connectivity in the current worker environment.
 
 ## Automatic recovery attempts
 - No safe transient retry was justified.
@@ -76,10 +77,11 @@
 - entry 16 srt_file missing
 
 ## Blockers
-- Missing 2D pixel-art worker pipeline execution for Roblox episode production.
-- Unresolved media-acquisition and quality-assurance gate for Task #4 music assets.
+- Missing audio, lyric, and background assets for Task #4 production entries.
+- Historical media quality invalidation requires resolution/clearance before new publication.
+- No valid released videos for the current 20-entry chart slate.
 
 ## Next actions
-- Materialize Task #42 episode-specific slots for 09:00/18:00 and dispatch pixel-art director.
-- Continue music asset acquisition for Task #4 sequential chart entries.
-- Perform technical QA on any new renders before YouTube upload authorization.
+- Run a fresh YouTube visibility check for the 10 historical video IDs: gji6faI8b3M, X0h4BMDmlUY, W71IWe9NhrY, DGIRluPCyWY, 6cQjRqlz9uw, 6qgyx-ESUIA, yaVa883Y45U, qWXrHDy1UWQ, xlBI9DRYLas, mQ3OztsKwd4.
+- Verify the asset-intake path against the repository's production/music_lyric_videos/ directory structure.
+- Proceed with asset discovery for entries 11-20 once the local repository directory is validated.
