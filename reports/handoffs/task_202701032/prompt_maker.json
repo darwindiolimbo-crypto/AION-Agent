@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "task_id": 202701032,
+  "agent_id": "prompt_maker",
+  "inputs": [
+    {
+      "task_id": 202701032,
+      "agent_status": "responded"
+    }
+  ],
+  "outputs": [
+    {
+      "log_path": "reports/agent_runs/task_202701032/20270102T164547671625Z_prompt_maker_responded.md"
+    }
+  ],
+  "evidence": [],
+  "next_owner": "task_supervisor",
+  "created_at": "2027-01-02T16:45:47+00:00"
+}
