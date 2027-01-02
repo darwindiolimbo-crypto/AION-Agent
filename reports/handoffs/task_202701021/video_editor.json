@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "task_id": 202701021,
+  "agent_id": "video_editor",
+  "inputs": [
+    {
+      "task_id": 202701021,
+      "agent_status": "failed"
+    }
+  ],
+  "outputs": [
+    {
+      "log_path": "reports/agent_runs/task_202701021/20270102T073818718948Z_video_editor_failed.md"
+    }
+  ],
+  "evidence": [],
+  "next_owner": "task_supervisor",
+  "created_at": "2027-01-02T07:38:18+00:00"
+}
